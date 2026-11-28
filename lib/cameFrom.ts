@@ -61,10 +61,15 @@ export function oneStepBackIsSafe(trail: readonly Visit[], historyLength: number
   return top?.len !== undefined && top.len === historyLength;
 }
 
+/** The trip's slug when `path` is a trip page (/trasa/<slug>, Slovak or English), else null. */
+export function tripSlug(path: string): string | null {
+  return /^\/trasa\/([^/]+)$/.exec(bare(path))?.[1] ?? null;
+}
+
 /** The trips on the trail (their slugs): the trip pages a back link can still lead to. */
 export function tripsOn(trail: readonly Visit[]): string[] {
   return trail.flatMap((v) => {
-    const slug = /^\/trasa\/([^/]+)$/.exec(bare(v.path))?.[1];
+    const slug = tripSlug(v.path);
     return slug ? [slug] : [];
   });
 }

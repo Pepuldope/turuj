@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useSyncExternalStore, type MouseEvent } from "react";
-import { arrive, cameFrom, oneStepBackIsSafe, readTrail, tripsOn, type Visit } from "@/lib/cameFrom";
+import { arrive, cameFrom, oneStepBackIsSafe, readTrail, tripSlug, tripsOn, type Visit } from "@/lib/cameFrom";
 import { useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 
@@ -154,12 +154,15 @@ export function backClick(e: MouseEvent, from: Visit): void {
 
 /**
  * The text link at the top of a plain page: "← Popradské pleso" back to the page the visitor came
- * from, "← Všetky výlety" home when the page was opened directly.
+ * from, "← Všetky výlety" home when the page was opened directly. `noTrips`: never back to a trip page,
+ * home instead. Moje výlety lists the trips already, and a back link to the trip just left turned the
+ * trip's "← Moje výlety" and this one into a loop (Peter, 28 Nov 2026).
  */
-export function PageBackLink() {
+export function PageBackLink({ noTrips = false }: { noTrips?: boolean }) {
   const t = useT();
   const lang = useLang();
-  const from = useCameFrom();
+  const came = useCameFrom();
+  const from = noTrips && came && tripSlug(came.path) ? null : came;
   return (
     <Link
       href={from ? from.href : langPath(lang, "/")}

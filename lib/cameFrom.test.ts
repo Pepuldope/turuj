@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arrive, cameFrom, oneStepBackIsSafe, readTrail, tripsOn, type Visit } from "@/lib/cameFrom";
+import { arrive, cameFrom, oneStepBackIsSafe, readTrail, tripSlug, tripsOn, type Visit } from "@/lib/cameFrom";
 
 const v = (path: string, label = path, href = path): Visit => ({ path, href, label });
 const HOME = v("/", "Všetky výlety");
@@ -117,5 +117,14 @@ describe("one step back in the browser's history", () => {
 
   it("is not safe with a trail from before lengths were kept", () => {
     expect(oneStepBackIsSafe(arrive(arrive([], PLESO, false), SAVED, false), 2)).toBe(false);
+  });
+});
+
+describe("trip pages", () => {
+  it("knows a trip page, Slovak and English, and nothing else", () => {
+    expect(tripSlug("/trasa/popradske-pleso")).toBe("popradske-pleso");
+    expect(tripSlug("/en/trasa/popradske-pleso")).toBe("popradske-pleso");
+    expect(tripSlug("/trasa/popradske-pleso/okruh")).toBeNull();
+    expect(tripSlug("/ulozene")).toBeNull();
   });
 });
