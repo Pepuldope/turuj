@@ -7,7 +7,7 @@ with Pillow. Run by hand after a
 design change and commit the output; scripts/season-icon.mjs picks the current
 season's files before each build.
 
-    python3 scripts/build_icons.py
+    python3 scripts/build_icons.py [season ...]
 """
 import math
 import os
@@ -26,6 +26,9 @@ LAND = {
     "leto": dict(sky1="#9fd2f5", sky2="#fff6dc", far="#86a7c7", back="#5f9f62", front="#c3cf63", sun="#ffb000", scale=1.15),
     "jesen": dict(sky1="#c6dcef", sky2="#fde9cf", far="#8f9fb8", back="#a97a55", front="#e59d4c", sun="#ffbe2e", scale=1.0),
     "zima": dict(sky1="#d3e1ef", sky2="#f6f1ea", far="#9fb3cb", back="#c8d4e3", front="#f4f7fb", sun="#ffd27a", scale=0.9),
+    # Year-round: the site's own icon since 28 Nov 2026 (Peter: iPhones never refresh a home-screen icon,
+    # so a seasonal one goes stale). Green hills, no flowers, trees or snow, like social/profile-general-1080.png.
+    "rok": dict(sky1="#a9d6f5", sky2="#f6f8ec", far="#86a7c7", back="#5f9f62", front="#9cc96b", sun="#ffb000", scale=1.05),
 }
 
 CAPS = (
@@ -61,7 +64,7 @@ def front_hill(season):
     elif season == "leto":
         for x, y in [(10, 50), (16, 51), (53, 48.5)]:
             out += f'<path d="M{x - 3} {y + 3} L{x} {y - 7} L{x + 3} {y + 3}Z" fill="#3f7d42"/>'
-    else:
+    elif season == "jar":
         for x, y, c in [(8, 52, "#fff"), (14, 53, "#f59bc0"), (20, 53.5, "#ffd84d"), (48, 51, "#fff"), (55, 50, "#f59bc0")]:
             out += f'<circle cx="{x}" cy="{y}" r="1.7" fill="{c}"/>'
     return out
@@ -106,8 +109,8 @@ def png(svg, size, path):
         Image.open(shot).crop((0, 0, size, size)).save(path, optimize=True)
 
 
-def main():
-    for season in LAND:
+def main(only=None):
+    for season in only or LAND:
         d = OUT / season
         d.mkdir(parents=True, exist_ok=True)
         rounded = icon_svg(season)
@@ -120,4 +123,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1:] or None)
