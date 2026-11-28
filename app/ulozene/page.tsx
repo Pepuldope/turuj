@@ -14,7 +14,7 @@ export default function SavedTripsPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-6">
       <div className="flex items-center justify-between gap-3">
-        <PageBackLink />
+        <PageBackLink noTrips />
         <Here label="Moje výlety" translate />
       </div>
       <header className="flex flex-col gap-1">
