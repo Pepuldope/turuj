@@ -1,12 +1,10 @@
-// Puts the current season's icon in place before `next build`
-// (npm runs it as "prebuild"). The drawings live in public/icons/season/<season>/
-// (made by scripts/build_icons.py); the site rebuilds at least weekly with the
-// trip data, so the icon follows the season like the headers do.
-// Seasons match seasonOf() in lib/season.ts.
+// Puts the site icon in place before `next build` (npm runs it as "prebuild").
+// Since 28 Nov 2026 it is one year-round icon, public/icons/season/rok/ (made by
+// scripts/build_icons.py): iPhones never refresh a home-screen icon, so a seasonal
+// one stayed autumn all winter (Peter). The seasonal drawings stay for the socials.
 import { copyFileSync } from "node:fs";
 
-const m = new Date().getMonth() + 1;
-const season = m === 12 || m <= 2 ? "zima" : m <= 5 ? "jar" : m <= 8 ? "leto" : "jesen";
+const season = "rok";
 const from = `public/icons/season/${season}`;
 
 const copies = {
