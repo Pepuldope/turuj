@@ -542,8 +542,14 @@ export function PlanStep({
         </span>
         {done && <span className="sr-only">{t("hotovo")}</span>}
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex items-center gap-1.5 text-[17px] leading-tight font-bold">
-            {icon && <UiIcon name={icon} size={17} className="shrink-0 text-[var(--accent)]" />}
+          {/* One line (Peter, 29 Nov 2026: the icon pushed "Zastávky a prestávky" onto two lines on a phone). A phone
+              narrower than 390 px has no room for it, so the icon stays away there. */}
+          <span className="flex min-w-0 items-center gap-1 text-[17px] leading-tight font-bold min-[390px]:whitespace-nowrap">
+            {icon && (
+              <span className="hidden shrink-0 text-[var(--accent)] min-[390px]:flex">
+                <UiIcon name={icon} size={16} />
+              </span>
+            )}
             {title}
           </span>
           <span className={`flex min-w-0 items-start gap-1.5 text-[13.5px] leading-snug font-semibold ${warn ? "text-[var(--warn)]" : "text-[var(--muted)]"}`}>
