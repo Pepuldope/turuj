@@ -254,7 +254,8 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   const day = saved && today ? planDay(saved.date, today, lang) : null;
 
   const saveButton = (
-        <button type="button" onClick={() => onSave()} disabled={status === "saving" || saving.notReady} className={closedDay ? `${secondary} min-h-11 w-full` : primary}>
+        <button type="button" onClick={() => onSave()} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${closedDay ? `${secondary} min-h-11 w-full` : primary}`}>
+          {status !== "saving" && <UiIcon name="bookmark" size={19} />}
           {status === "saving"
             ? t(installed ? "Ukladám aj na cestu bez signálu... ({done}/{total})" : "Ukladám... ({done}/{total})", { done: progress.done, total: progress.total || "?" })
             : saved

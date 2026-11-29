@@ -74,6 +74,7 @@ export function ShareButton({ plan, date, time, hasDrive, closures = [], label =
   return (
     <>
       <button type="button" onClick={share} disabled={!plan} className={className}>
+        <UiIcon name="share" size={18} />
         {t(label)}
       </button>
       {sender.box}

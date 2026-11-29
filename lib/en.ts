@@ -421,6 +421,7 @@ export const EN: Record<string, string> = {
   "Tam": "There",
   "Späť": "Back",
   "Tam aj späť": "Both ways",
+  "Ktorým smerom:": "Which way:",
   "cestou tam": "on the way there",
   "cestou späť": "on the way back",
   "cestou tam aj späť": "both ways",

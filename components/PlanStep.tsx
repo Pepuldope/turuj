@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import type { ComponentProps, ReactNode } from "react";
 import { PhoneTripMap } from "@/components/PhoneTripMap";
 import { UiIcon } from "@/components/UiIcon";
+import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
 import { hasKeptMap, keptMapKey } from "@/lib/keptMap";
 import { landAfterRoutePick, noteStepWhileRouteLoads, pickedAnchor, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
@@ -434,6 +435,7 @@ export function PlanStep({
   id,
   n,
   title,
+  icon,
   summary,
   warn = false,
   children,
@@ -441,6 +443,8 @@ export function PlanStep({
   id: string;
   n: number;
   title: string;
+  /** What the step is about, as a small glyph before the title (icon audit, Peter 29 Nov 2026). */
+  icon?: UiIconName;
   /** The current pick, shown on one line. */
   summary: ReactNode;
   /** The pick has a problem (too late a start): the summary carries the warning sign. */
@@ -538,7 +542,16 @@ export function PlanStep({
         </span>
         {done && <span className="sr-only">{t("hotovo")}</span>}
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[17px] leading-tight font-bold">{title}</span>
+          {/* One line (Peter, 29 Nov 2026: the icon pushed "Zastávky a prestávky" onto two lines on a phone). A phone
+              narrower than 390 px has no room for it, so the icon stays away there. */}
+          <span className="flex min-w-0 items-center gap-1 text-[17px] leading-tight font-bold min-[390px]:whitespace-nowrap">
+            {icon && (
+              <span className="hidden shrink-0 text-[var(--accent)] min-[390px]:flex">
+                <UiIcon name={icon} size={16} />
+              </span>
+            )}
+            {title}
+          </span>
           <span className={`flex min-w-0 items-start gap-1.5 text-[13.5px] leading-snug font-semibold ${warn ? "text-[var(--warn)]" : "text-[var(--muted)]"}`}>
             {warn && <UiIcon name="warn" size={14} className="mt-0.5 shrink-0" />}
             <FadeOnToggle on={open} className="line-clamp-2 min-w-0">{summary}</FadeOnToggle>
