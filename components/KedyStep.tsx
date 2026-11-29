@@ -23,7 +23,6 @@ import {
   barEnds,
   barSegments,
   darkSpans,
-  dayBand,
   dayMinutes,
   dayTiles,
   dryFix,
@@ -759,7 +758,16 @@ function HourRow({ plan, cells }: { plan: DayPlan; cells: RowCell[] }) {
   const t = useT();
   const marks = sunMarks(plan);
   const cell = (c: RowCell) => {
-    const style = c.state === "rain" ? "bg-[var(--warn-bg)] text-[var(--warn)]" : c.state === "storm" ? "bg-[var(--danger-bg)] text-[var(--danger)]" : c.dark ? "text-[var(--night-ink)]" : "text-[var(--muted)]";
+    // Night is shaded by whole hours (Peter, 29 Nov 2026): an hour is dark or light as a whole, by its middle, so its sky
+    // and numbers never straddle the edge. The exact sunrise and sunset stay marked under the row.
+    const style =
+      c.state === "rain"
+        ? "rounded-lg bg-[var(--warn-bg)] text-[var(--warn)]"
+        : c.state === "storm"
+          ? "rounded-lg bg-[var(--danger-bg)] text-[var(--danger)]"
+          : c.dark
+            ? "bg-[var(--sky-night)] text-[var(--night-ink)]"
+            : "text-[var(--muted)]";
     // Apple's order (Peter, 29 Nov 2026): the hour on top, the sky, the temperature under it. No warmth tint (it blended
     // with the sun glyphs): a cold or a hot hour colours only its number.
     const tempInk =
@@ -767,7 +775,7 @@ function HourRow({ plan, cells }: { plan: DayPlan; cells: RowCell[] }) {
     return (
       <span
         key={c.t}
-        className={`flex min-w-0 flex-col items-center gap-1 rounded-lg py-1.5 ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
+        className={`flex min-w-0 flex-col items-center gap-1 py-1.5 ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
       >
         <span className="font-data text-[12px] leading-none font-semibold opacity-80">{c.h}</span>
         {c.kind ? <Sky kind={c.kind} night={c.dark} size={18} onNight={c.dark} /> : <span className="h-[18px]" />}
@@ -779,7 +787,7 @@ function HourRow({ plan, cells }: { plan: DayPlan; cells: RowCell[] }) {
   };
   return (
     <div>
-      <div className="grid rounded-xl" style={{ gridTemplateColumns: `repeat(${SCALE_HOURS.length}, minmax(0, 1fr))`, background: dayBand(plan, 2) }} role="img" aria-label={t("Počasie hodinu po hodine")}>
+      <div className="grid overflow-hidden rounded-xl bg-[var(--segment-bg)]" style={{ gridTemplateColumns: `repeat(${SCALE_HOURS.length}, minmax(0, 1fr))` }} role="img" aria-label={t("Počasie hodinu po hodine")}>
         {cells.map(cell)}
       </div>
       <div aria-hidden="true" className="relative h-12">
