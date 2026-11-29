@@ -9,6 +9,7 @@ import {
   transitTeaser,
   departureSentence,
   durationSentence,
+  isShortVisit,
   hasDatedClosure,
   howLongHeading,
   monthTable,
@@ -98,6 +99,20 @@ describe("headings and sentences", () => {
     expect(subtitle("sk", "Nad Černovou", "vrchol")).toBe("Túra: Nad Černovou");
     expect(howLongHeading("sk", "Nad Černovou", "vrchol")).toBe("Koľko trvá túra: Nad Černovou?");
     expect(howLongHeading("en", "Kriváň", "vrchol")).toBe("How long does the hike to Kriváň take?");
+  });
+
+  it("calls a short visit a výlet, never a peak (C61)", () => {
+    expect(isShortVisit("hrad", 40)).toBe(true);
+    expect(isShortVisit("jaskyna", 60)).toBe(true);
+    expect(isShortVisit("hrad", 90)).toBe(false);
+    expect(isShortVisit("vodopad", 45)).toBe(true);
+    expect(isShortVisit("vodopad", 50)).toBe(false);
+    expect(isShortVisit("vrchol", 20)).toBe(false);
+    expect(subtitle("sk", "Nad Černovou", "hrad", true)).toBe("Výlet: Nad Černovou");
+    expect(howLongHeading("sk", "Nad Černovou", "hrad", true)).toBe("Koľko trvá výlet: Nad Černovou?");
+    expect(howLongHeading("en", "Spiš Castle", "hrad", true)).toBe("How long does the trip to Spiš Castle take?");
+    const line = (label: string, min: number): StartLine => ({ slug: label, label, min, m: 1000, ascentM: 50, current: true });
+    expect(durationSentence("sk", [line("A", 40)], false, true)).toBe("Výlet trvá 40\u00a0min chôdze tam a späť.");
   });
 
   it("never reads a missing closure rule as open", () => {

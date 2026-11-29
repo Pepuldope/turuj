@@ -1,5 +1,6 @@
 "use client";
 
+import { useModalFocus } from "@/lib/dialogFocus";
 import { useEffect, useRef, useState } from "react";
 import { addDaysIso, shortDate, weekdayName } from "@/lib/days";
 import { useLang, useT } from "@/lib/i18n";
@@ -80,6 +81,9 @@ export function VisitSheet({
   const saved = useRef(false);
   const close = () => leave(onClose);
   useScrollLock();
+  // Tab stays in the window; closing gives the focus back to the button that opened it (C98).
+  const dlg = useRef<HTMLDivElement>(null);
+  useModalFocus(dlg);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && leave(onClose);
@@ -133,7 +137,7 @@ export function VisitSheet({
   }
 
   const shell = (children: React.ReactNode) => (
-    <div role="dialog" aria-modal="true" aria-label={tx(asksRoute ? "Vaša návšteva" : "Kedy ste tu boli?")} className="fixed inset-0 z-50 grid place-items-center p-4">
+    <div ref={dlg} role="dialog" aria-modal="true" aria-label={tx(asksRoute ? "Vaša návšteva" : "Kedy ste tu boli?")} className="fixed inset-0 z-50 grid place-items-center p-4 outline-none">
       <div data-state={motion} className="pres pres-backdrop absolute inset-0 touch-none bg-black/45" onClick={phase === "form" ? close : undefined} />
       <div data-state={motion} className="pres pres-pop relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[420px] flex-col gap-4 overflow-y-auto overscroll-contain rounded-[var(--radius-card)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-float)]">
         {children}

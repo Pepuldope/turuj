@@ -22,17 +22,32 @@ export function hikeDirection(lang: Lang, name: string, kind: DestinationKind): 
   return lang === "sk" ? directionTo(name, kind) : null;
 }
 
-/** Subtitle under the place name: "Túra na Babiu horu", else "Túra: Babia hora" ("Hike to X" in English). */
-export function subtitle(lang: Lang, name: string, kind: DestinationKind): string {
-  if (lang === "en") return tr(lang, "Túra: {name}", { name });
+/**
+ * A short visit, not a hike (Peter, 7 Nov 2026, C61: "think about the trip, not the hike"): a castle, a show cave or
+ * another goal that is not a peak, a short walk from the car park. Those pages say "výlet", never "túra".
+ * `walkMin` is the walk there and back, as the page's duration line counts it.
+ */
+export const SHORT_VISIT_MIN = 45;
+/** Castles and show caves are visits even with a longer walk up to the gate. */
+export const SHORT_VISIT_GATE_MIN = 60;
+export function isShortVisit(kind: DestinationKind, walkMin: number): boolean {
+  if (kind === "vrchol") return false;
+  return walkMin <= (kind === "hrad" || kind === "jaskyna" ? SHORT_VISIT_GATE_MIN : SHORT_VISIT_MIN);
+}
+
+/** Subtitle under the place name: "Túra na Babiu horu", else "Túra: Babia hora" ("Hike to X" in English); a short visit is "Výlet na Spišský hrad". */
+export function subtitle(lang: Lang, name: string, kind: DestinationKind, short = false): string {
+  if (lang === "en") return tr(lang, short ? "Výlet: {name}" : "Túra: {name}", { name });
   const to = hikeDirection(lang, name, kind);
+  if (short) return to ? tr(lang, "Výlet {to}", { to }) : tr(lang, "Výlet: {name}", { name });
   return to ? tr(lang, "Túra {to}", { to }) : tr(lang, "Túra: {name}", { name });
 }
 
-/** Heading of the duration section: "Koľko trvá túra na Kriváň?", else "Koľko trvá túra: Kriváň?". */
-export function howLongHeading(lang: Lang, name: string, kind: DestinationKind): string {
+/** Heading of the duration section: "Koľko trvá túra na Kriváň?", else "Koľko trvá túra: Kriváň?"; a short visit asks "Koľko trvá výlet …?". */
+export function howLongHeading(lang: Lang, name: string, kind: DestinationKind, short = false): string {
   const to = hikeDirection(lang, name, kind);
-  if (lang === "en") return tr(lang, "Koľko trvá túra: {name}?", { name });
+  if (lang === "en") return tr(lang, short ? "Koľko trvá výlet: {name}?" : "Koľko trvá túra: {name}?", { name });
+  if (short) return to ? tr(lang, "Koľko trvá výlet {to}?", { to }) : tr(lang, "Koľko trvá výlet: {name}?", { name });
   return to ? tr(lang, "Koľko trvá túra {to}?", { to }) : tr(lang, "Koľko trvá túra: {name}?", { name });
 }
 
@@ -88,14 +103,15 @@ export function startLines(
   }
 }
 
-/** "Od 2 h 40 min do 5 h chôdze tam a späť podľa štartu." / "Túra trvá 3 h chôdze tam a späť." */
-export function durationSentence(lang: Lang, lines: StartLine[], loop: boolean): string {
+/** "Od 2 h 40 min do 5 h chôdze tam a späť podľa štartu." / "Túra trvá 3 h chôdze tam a späť." ("Výlet trvá …" for a short visit). */
+export function durationSentence(lang: Lang, lines: StartLine[], loop: boolean, short = false): string {
   const mins = lines.map((l) => l.min);
   const a = Math.min(...mins);
   const b = Math.max(...mins);
   if (lines.length > 1 && a !== b) {
     return tr(lang, loop ? "Od {a} do {b} chôdze okruhom podľa štartu." : "Od {a} do {b} chôdze tam a späť podľa štartu.", { a: formatDuration(a), b: formatDuration(b) });
   }
+  if (short) return tr(lang, loop ? "Výlet trvá {a} chôdze okruhom." : "Výlet trvá {a} chôdze tam a späť.", { a: formatDuration(a) });
   return tr(lang, loop ? "Túra trvá {a} chôdze okruhom." : "Túra trvá {a} chôdze tam a späť.", { a: formatDuration(a) });
 }
 

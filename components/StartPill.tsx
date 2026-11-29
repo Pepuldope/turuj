@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLeave } from "@/lib/usePresence";
+import { noteOpener, useModalFocus } from "@/lib/dialogFocus";
 import { StartChip } from "@/components/StartChip";
 import { UiIcon } from "@/components/UiIcon";
 import { useUserLocation } from "@/lib/userLocation";
@@ -83,6 +84,7 @@ export function focusStandIn() {
     el.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0";
     document.body.append(el);
   }
+  if (document.activeElement !== el) noteOpener();
   el.focus({ preventScroll: true });
 }
 
@@ -96,6 +98,8 @@ export function StartSheet({ onClose, focusSearch = false }: { onClose: () => vo
   }, [focusSearch]);
   // Closing slides the sheet down and fades the backdrop first, then tells the parent (Peter, 17 Nov).
   const { state, leave } = useLeave();
+  // Tab stays in the sheet; closing gives the focus back to the button that opened it (C98).
+  useModalFocus(box);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && leave(onClose);
     window.addEventListener("keydown", onKey);
@@ -104,7 +108,7 @@ export function StartSheet({ onClose, focusSearch = false }: { onClose: () => vo
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={t("Odkiaľ vyrážate")}>
       <div data-state={state} className="pres pres-backdrop absolute inset-0 bg-black/45" onClick={() => leave(onClose)} />
-      <div ref={box} data-state={state} className="pres pres-sheet absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[20px] bg-[var(--card-bg)] px-4 pt-[18px] pb-[max(28px,env(safe-area-inset-bottom))] shadow-[var(--shadow-float)] lg:w-[460px]">
+      <div ref={box} tabIndex={-1} data-state={state} className="pres pres-sheet outline-none absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[20px] bg-[var(--card-bg)] px-4 pt-[18px] pb-[max(28px,env(safe-area-inset-bottom))] shadow-[var(--shadow-float)] lg:w-[460px]">
         <StartChip onDone={() => leave(onClose)} />
       </div>
     </div>

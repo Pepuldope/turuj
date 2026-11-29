@@ -38,6 +38,7 @@ export function ClosureBanner({ closures, region = null, nearbyHref = "/" }: Pro
     const park = region ? PARK_CLOSURES[region] : undefined;
     return (
       // Neutral grey box of its own (design brief: "unknown", not a warning and not good news), set apart from the trip's facts.
+      // C162 (29 Nov): a dark left stripe + "?" sign was tried; Peter kept the plain box for now (idea saved for other elements).
       <div className="flex flex-col gap-1.5 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--neutral-bg)] p-4">
         <p className="text-base font-bold">{t("Stav chodníka neoverený")}</p>
         <p className="text-sm text-[var(--muted)]">
@@ -122,7 +123,7 @@ export function ClosureBanner({ closures, region = null, nearbyHref = "/" }: Pro
     // park closures are tracked, so this is not "verified open".
     <div className="rounded-xl border border-[var(--border)] bg-[var(--neutral-bg)] p-4">
       <p className="font-semibold">{t("V deň výletu ({date}) nepoznáme uzáveru tohto chodníka", { date: formatDateSk(checkDate, lang) })}</p>
-      <p className="text-sm opacity-70">
+      <p className="text-sm text-[var(--muted)]">
         {t("Sledujeme sezónne uzávery národných parkov, iné (ťažba, opravy) nie. Pravidlá overené {date}.", { date: formatDateSk(mostRecentlyVerified.verified_on, lang) })}
       </p>
     </div>

@@ -1,7 +1,8 @@
 "use client";
 
+import { useModalFocus } from "@/lib/dialogFocus";
 import { UiIcon } from "@/components/UiIcon";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ReviewFields } from "@/components/ReviewFields";
 import { keptReview } from "@/lib/reviewed";
 import { sendReview } from "@/lib/sendReview";
@@ -29,6 +30,9 @@ export function ReviewSheet({ slug, name, onDone }: { slug: string; name: string
   // Fades and scales away before the parent removes it (Peter, 17 Nov).
   const { state: motion, leave } = useLeave();
   useScrollLock();
+  // Tab stays in the window; closing gives the focus back to the button that opened it (C98).
+  const dlg = useRef<HTMLDivElement>(null);
+  useModalFocus(dlg);
 
   async function send() {
     setState("sending");
@@ -40,7 +44,7 @@ export function ReviewSheet({ slug, name, onDone }: { slug: string; name: string
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={tx("Hodnotenie: {name}", { name })} className="fixed inset-0 z-50 grid place-items-center p-4">
+    <div ref={dlg} role="dialog" aria-modal="true" aria-label={tx("Hodnotenie: {name}", { name })} className="fixed inset-0 z-50 grid place-items-center p-4 outline-none">
       <div data-state={motion} className="pres pres-backdrop absolute inset-0 touch-none bg-black/45" />
       <div data-state={motion} className="pres pres-pop relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[420px] flex-col gap-4 overflow-y-auto overscroll-contain rounded-[var(--radius-card)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-float)]">
         <div>

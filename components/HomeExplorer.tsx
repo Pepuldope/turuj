@@ -1,5 +1,6 @@
 "use client";
 
+import { useModalFocus } from "@/lib/dialogFocus";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Difficulty, LatLng, TrailDetail } from "@/lib/types";
 import { driveDestination, longerFit, nearestStop, realMatchesFirst, primaryTrailhead, routeWalk, sunLocation, trailDetailFrom } from "@/lib/data";
@@ -316,10 +317,16 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   useEffect(() => {
     if (!fullMap) return;
     document.body.style.overflow = "hidden";
+    // Escape closes the full-screen map like the trip page's (C98); while a start is being picked, that has its own way out.
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !picking && setFullMap(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
-  }, [fullMap]);
+  }, [fullMap, picking]);
+  // Full screen, Tab stays in the map and closing gives the focus back to its button.
+  useModalFocus(mapCardRef, fullMap);
   const showMapCard = useCallback(() => mapCardRef.current?.scrollIntoView({ block: "nearest", behavior: smoothScroll() }), []);
   // Back on the home page the map opens where it was left (kept for this visit, not stored).
   const [mapView, setMapView] = useState<MapView | null>(() => lastView);
@@ -1211,9 +1218,10 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
           // A card with gutters: a thumb beside it still scrolls the page past the map.
           <div
             ref={mapCardRef}
+            {...(fullMap ? { role: "dialog", "aria-modal": true, "aria-label": t("Celá mapa") } : {})}
             className={
               fullMap
-                ? "fixed inset-0 z-50 bg-[var(--background)] pt-[env(safe-area-inset-top)]"
+                ? "fixed inset-0 z-50 bg-[var(--background)] pt-[env(safe-area-inset-top)] outline-none"
                 : "relative h-[58vh] max-h-[560px] min-h-[340px] md:max-h-[720px] overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)]"
             }
           >
