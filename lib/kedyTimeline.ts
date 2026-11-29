@@ -209,6 +209,8 @@ export interface RowCell {
   h: number;
   t: number;
   kind: SkyKind | null;
+  /** Air temperature that hour, °C; null without a forecast step. */
+  temp: number | null;
   dark: boolean;
   /** rain/storm: amber/red fill, hours of the hike with bad weather. ring: night hours under the hike get an amber ring, not a fill. */
   state: CellState;
@@ -234,9 +236,34 @@ export function rowCells(plan: DayPlan, cells: HourCell[]): RowCell[] {
     const dark = mid < plan.sunrise.getTime() || mid > plan.sunset.getTime();
     const underHike = t < b && t + HOUR > a;
     const state: CellState = underHike && dark ? "ring" : bad[i] === "danger" ? "storm" : bad[i] ? "rain" : "plain";
-    return { h, t, kind: c?.kind ?? null, dark, state };
+    return { h, t, kind: c?.kind ?? null, temp: c?.temp ?? null, dark, state };
   });
 }
+
+/** Cold enough that the warmest hours are worth naming, and hot enough that the hottest are worth avoiding (°C). */
+export const COLD_DAY = 8;
+export const HOT_DAY = 27;
+
+/**
+ * The one temperature line under the hour row (Peter, 29 Nov 2026: in winter people go when it's warmest, in summer before
+ * the heat). Only on a cold or a hot day; a mild day says nothing. Looks at the daylight hours only.
+ */
+export function tempHint(cells: RowCell[]): { kind: "cold"; at: number; temp: number } | { kind: "hot"; from: number; to: number; temp: number } | null {
+  const day = cells.filter((c) => !c.dark && c.temp !== null) as (RowCell & { temp: number })[];
+  if (day.length === 0) return null;
+  const max = Math.max(...day.map((c) => c.temp));
+  if (max <= COLD_DAY) {
+    const warm = day.filter((c) => c.temp === max);
+    // The middle of the warmest stretch.
+    return { kind: "cold", at: warm[Math.floor((warm.length - 1) / 2)].h, temp: max };
+  }
+  if (max >= HOT_DAY) {
+    const hot = day.filter((c) => c.temp >= HOT_DAY);
+    return { kind: "hot", from: hot[0].h, to: hot[hot.length - 1].h + 1, temp: max };
+  }
+  return null;
+}
+
 
 /**
  * The row's background: night, a soft peach edge at sunrise and sunset, day. It carries meaning (where the

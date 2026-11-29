@@ -255,6 +255,8 @@ export const EN: Record<string, string> = {
   "do hodiniek alebo Mapy.com": "to a watch or Mapy.com",
   "Navigácia a zdieľanie": "Navigation and sharing",
   "Na cestu": "For the road",
+  "Najteplejšie okolo {time} ({temp}).": "Warmest around {time} ({temp}).",
+  "Horúco od {from}:00 do {to}:00 (až {temp}), vyrazte skôr.": "Hot from {from}:00 to {to}:00 (up to {temp}), set off earlier.",
   "Späť na krok: {title}": "Back to step: {title}",
   "Zastávky a prestávky": "Stops and breaks",
   "Stiahnuť GPX trasu": "Download GPX route",

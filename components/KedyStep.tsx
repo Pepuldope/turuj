@@ -23,7 +23,6 @@ import {
   barEnds,
   barSegments,
   darkSpans,
-  dayBand,
   dayMinutes,
   dayTiles,
   dryFix,
@@ -42,6 +41,7 @@ import {
   sunMarks,
 } from "@/lib/kedyTimeline";
 import type { BarPiece, KedyCandidate, KedyCard, KedyWarning, RowCell, WarnFix } from "@/lib/kedyTimeline";
+import { HOT_DAY, tempHint } from "@/lib/kedyTimeline";
 import { usePlanDay } from "@/lib/planDay";
 import { edgeScroll, latestThumbMin } from "@/lib/trackDrag";
 import { getSunTimes } from "@/lib/sun";
@@ -478,6 +478,7 @@ function StartBlock({
           </div>
         </div>
       </ScrollStrip>
+      <TempHint cells={cells} />
     </div>
   );
 }
@@ -757,20 +758,36 @@ function HourRow({ plan, cells }: { plan: DayPlan; cells: RowCell[] }) {
   const t = useT();
   const marks = sunMarks(plan);
   const cell = (c: RowCell) => {
-    const style = c.state === "rain" ? "bg-[var(--warn-bg)] text-[var(--warn)]" : c.state === "storm" ? "bg-[var(--danger-bg)] text-[var(--danger)]" : c.dark ? "text-[var(--night-ink)]" : "text-[var(--muted)]";
+    // Night is shaded by whole hours (Peter, 29 Nov 2026): an hour is dark or light as a whole, by its middle, so its sky
+    // and numbers never straddle the edge. The exact sunrise and sunset stay marked under the row.
+    const style =
+      c.state === "rain"
+        ? "rounded-lg bg-[var(--warn-bg)] text-[var(--warn)]"
+        : c.state === "storm"
+          ? "rounded-lg bg-[var(--danger-bg)] text-[var(--danger)]"
+          : c.dark
+            ? "bg-[var(--sky-night)] text-[var(--night-ink)]"
+            : "text-[var(--muted)]";
+    // Apple's order (Peter, 29 Nov 2026): the hour on top, the sky, the temperature under it. No warmth tint (it blended
+    // with the sun glyphs): a cold or a hot hour colours only its number.
+    const tempInk =
+      c.dark || c.state !== "plain" || c.temp === null ? "" : c.temp >= HOT_DAY ? "text-[var(--warn)]" : c.temp <= 0 ? "text-[var(--temp-cold-ink)]" : "text-[var(--foreground)]";
     return (
       <span
         key={c.t}
-        className={`flex min-w-0 flex-col items-center gap-0.5 rounded-lg py-1.5 ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
+        className={`flex min-w-0 flex-col items-center gap-1 py-1.5 ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
       >
+        <span className="font-data text-[12px] leading-none font-semibold opacity-80">{c.h}</span>
         {c.kind ? <Sky kind={c.kind} night={c.dark} size={18} onNight={c.dark} /> : <span className="h-[18px]" />}
-        <span className="font-data text-[13px] leading-none font-semibold">{c.h}</span>
+        {/* A plain hyphen: the true minus sign made "−10°" too wide for an hour cell. */}
+        <span className={`font-data h-[13px] text-[12px] leading-none font-bold tracking-[-0.04em] whitespace-nowrap ${tempInk}`}>{/* "-10°" and colder don't fit a cell with the degree sign. */}
+        {c.temp !== null ? (c.temp <= -10 ? String(c.temp) : `${c.temp}°`) : ""}</span>
       </span>
     );
   };
   return (
     <div>
-      <div className="grid rounded-xl" style={{ gridTemplateColumns: `repeat(${SCALE_HOURS.length}, minmax(0, 1fr))`, background: dayBand(plan) }} role="img" aria-label={t("Počasie hodinu po hodine")}>
+      <div className="grid overflow-hidden rounded-xl bg-[var(--segment-bg)]" style={{ gridTemplateColumns: `repeat(${SCALE_HOURS.length}, minmax(0, 1fr))` }} role="img" aria-label={t("Počasie hodinu po hodine")}>
         {cells.map(cell)}
       </div>
       <div aria-hidden="true" className="relative h-12">
@@ -789,6 +806,21 @@ function HourRow({ plan, cells }: { plan: DayPlan; cells: RowCell[] }) {
         })}
       </div>
     </div>
+  );
+}
+
+/** One line, only on a cold or a hot day: when it is warmest, or when the heat starts (tempHint). */
+function TempHint({ cells }: { cells: RowCell[] }) {
+  const t = useT();
+  const hint = tempHint(cells);
+  if (!hint) return null;
+  const deg = (n: number) => `${String(n).replace("-", "−")}\u00a0°C`;
+  // The hot line is a warning: it sits in the warnings card (Warnings). Here only the cold day's quiet line.
+  if (hint.kind !== "cold") return null;
+  return (
+      <p className="text-[13.5px] leading-snug font-semibold text-[var(--temp-cold-ink)]">
+        {t("Najteplejšie okolo {time} ({temp}).", { time: `${hint.at}:00`, temp: deg(hint.temp) })}
+      </p>
   );
 }
 
@@ -879,7 +911,7 @@ export function KedyBody(p: KedyProps) {
                 <>
                   <StartBlock plan={plan} strip={strip} cells={cells!} way={way} late={homeAfterSunset} onSet={setStart} onTyped={p.onTyped} />
                   {!strip && <p className="text-sm text-[var(--muted)]">{p.weather.loading ? t("Načítavame predpoveď počasia…") : p.weather.strip ? t("Predpoveď na tento deň ešte nie je.") : ""}</p>}
-                  <Warnings warnings={warnings} leg={leg} onFix={apply} />
+                  <Warnings warnings={warnings} cells={cells} leg={leg} onFix={apply} />
                   {limit && (
                     <p className="text-[13.5px] text-[var(--muted)]">
                       {t(leg ? "Najneskôr vyrazte o" : "Najneskôr začnite túru o")} <span className="font-data text-[17px] font-semibold text-[var(--time)]">{limit}</span>
@@ -899,10 +931,13 @@ export function KedyBody(p: KedyProps) {
   );
 }
 
-function Warnings({ warnings, leg, onFix }: { warnings: KedyWarning[]; leg: boolean; onFix: (f: WarnFix) => void }) {
+function Warnings({ warnings, cells, leg, onFix }: { warnings: KedyWarning[]; cells: RowCell[] | null; leg: boolean; onFix: (f: WarnFix) => void }) {
   const t = useT();
   const lang = useLang();
-  if (warnings.length === 0) return null;
+  const hint = cells ? tempHint(cells) : null;
+  const hot = hint?.kind === "hot" ? hint : null;
+  if (warnings.length === 0 && !hot) return null;
+  const danger = warnings.some((w) => w.tone === "danger");
   const link = (fix: WarnFix): ReactNode => {
     const time = <span className="font-data text-[16px]">{fix.start.replace(/^0/, "")}</span>;
     if (fix.kind === "day") {
@@ -926,8 +961,21 @@ function Warnings({ warnings, leg, onFix }: { warnings: KedyWarning[]; leg: bool
       </>
     );
   };
+  // A card of its own, a little apart from the slider (Peter, 29 Nov 2026): it reads as "this needs solving" and stays tidy.
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul
+      className={`mt-2 flex flex-col gap-3 rounded-xl border p-3.5 ${
+        danger ? "border-[color-mix(in_srgb,var(--danger)_35%,transparent)] bg-[var(--danger-bg)]" : "border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--warn-bg)]"
+      }`}
+    >
+      {hot && (
+        <li className="flex items-start gap-2 text-[14.5px] leading-snug font-semibold text-[var(--warn)]">
+          <UiIcon name="warn" size={18} className="mt-0.5" />
+          <span>
+            {t("Horúco od {from}:00 do {to}:00 (až {temp}), vyrazte skôr.", { from: hot.from, to: hot.to, temp: `${String(hot.temp).replace("-", "−")}\u00a0°C` })}
+          </span>
+        </li>
+      )}
       {warnings.map((w) => (
         <li key={w.key} className={`flex items-start gap-2 text-[14.5px] leading-snug font-semibold ${w.tone === "danger" ? "text-[var(--danger)]" : "text-[var(--warn)]"}`}>
           <UiIcon name="warn" size={18} className="mt-0.5" />
