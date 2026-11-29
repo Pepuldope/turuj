@@ -102,8 +102,9 @@ interface Props extends ShareInfo {
 }
 
 /** One of the page's three cards, set off from the darker page so each step reads on its own. */
+// More air on a phone (Peter, 29 Nov 2026: "too much at once"; variant 2 of the spacing comparison). The wide screen keeps its spacing.
 const part =
-  "flex flex-col gap-4 rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-card)]";
+  "flex flex-col gap-[22px] rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-card)] lg:gap-4 lg:p-4";
 
 
 /**

@@ -556,7 +556,7 @@ export function PlanStep({
         <div className="reveal" data-open={expanded} data-fade={fade || undefined} data-still={still || undefined}>
         <div className="reveal-clip">
         <div className="reveal-body">
-        <div id={bodyId} className="flex flex-col gap-2.5 px-3 pt-3 pb-3">
+        <div id={bodyId} className="flex flex-col gap-4 px-3.5 py-4 lg:gap-2.5 lg:px-3 lg:py-3">
           {children}
           {/* On to the next choice: the filled accent button (Peter, 2026-11-11), "Späť" stays quiet. */}
           <div className="flex flex-col items-start gap-0.5 pt-1">
