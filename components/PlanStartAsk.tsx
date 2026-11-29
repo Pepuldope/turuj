@@ -6,12 +6,13 @@ import { UiIcon } from "@/components/UiIcon";
 import { PickStartMap } from "@/components/PickStartMap";
 import { useUserLocation } from "@/lib/userLocation";
 import { useT } from "@/lib/i18n";
+import { PlanStep, usePlanSteps } from "@/components/PlanStep";
 
 /**
  * Top of "Váš plán" (Peter, 2026-11-12): with no start the plan asks for it in a highlighted card, because the
  * ride, the departure and the time home all depend on it; with a start it is the quiet row again. Follows the state, no toggle.
  */
-export function PlanStartAsk() {
+export function PlanStartAsk({ inStep = false }: { /** Inside the "Odkiaľ vyrážate" step: no card or title of its own (the step has them). */ inStep?: boolean } = {}) {
   const { ready, start, status, message, locate } = useUserLocation();
   const [open, setOpen] = useState(false);
   const [pickMap, setPickMap] = useState(false);
@@ -19,13 +20,19 @@ export function PlanStartAsk() {
   if (!ready || start) return <StartPill quiet />;
   return (
     <>
-      <section id="plan-start" aria-label={t("Odkiaľ vyrážate?")} className="flex scroll-mt-[calc(64px+env(safe-area-inset-top))] flex-col gap-3.5 rounded-[var(--radius-card)] border-[1.5px] border-[var(--accent)] bg-[var(--accent-soft)] p-[18px] lg:scroll-mt-3">
-        <p className="flex items-center gap-2 text-base font-bold">
-          <span className="text-[var(--accent)]">
-            <UiIcon name="pin" size={20} />
-          </span>
-          {t("Odkiaľ vyrážate?")}
-        </p>
+      <section
+        id="plan-start"
+        aria-label={t("Odkiaľ vyrážate?")}
+        className={`flex scroll-mt-[calc(64px+env(safe-area-inset-top))] flex-col gap-3.5 lg:scroll-mt-3 ${inStep ? "" : "rounded-[var(--radius-card)] border-[1.5px] border-[var(--accent)] bg-[var(--accent-soft)] p-[18px]"}`}
+      >
+        {!inStep && (
+          <p className="flex items-center gap-2 text-base font-bold">
+            <span className="text-[var(--accent)]">
+              <UiIcon name="pin" size={20} />
+            </span>
+            {t("Odkiaľ vyrážate?")}
+          </p>
+        )}
         <p className="text-sm">{t("Dopočítame cestu autom, kedy vyraziť a kedy budete doma.")}</p>
         {/* Full width, one under the other (Peter, 2026-11-14), in the home start panel's order: search, my location, a point
             on the map (Peter, 16 Nov). */}
@@ -82,14 +89,33 @@ export function PlanStartAsk() {
 }
 
 /**
+ * The start as a numbered step of the plan (Peter's testers, 29 Nov 2026: a separate box above the steps got skipped).
+ * Folded it says where the day starts; without a start "Ďalej" first asks for one, with a quiet way on without it.
+ */
+export function StartStep({ n }: { n: number }) {
+  const { ready, start } = useUserLocation();
+  const t = useT();
+  const missing = ready && !start;
+  const summary = !ready ? "…" : start ? (start.label.trim() ? t(start.label.split(",")[0]) : t("Vaša poloha")) : t("Zatiaľ nezadaný");
+  return (
+    <PlanStep id="start" n={n} title={t("Odkiaľ vyrážate")} summary={summary} warn={missing} gate={missing ? { label: t("Najprv zadajte štart"), skip: t("Pokračovať bez štartu") } : undefined}>
+      <PlanStartAsk inStep />
+    </PlanStep>
+  );
+}
+
+/**
  * A box at the top of a step while there is no start (Peter, 2026-11-12: every step's data depends on it a little):
  * what that step can't work out (already translated by the caller), and a button up to the card that asks.
  */
 export function NoStartNote({ children }: { children: string }) {
   const { ready, start } = useUserLocation();
+  const steps = usePlanSteps();
   const t = useT();
   if (!ready || start) return null;
   const toCard = () => {
+    // The start is a step of the plan: open it (it comes into view and takes the focus).
+    if (steps) return steps.openStep("start");
     const card = document.getElementById("plan-start");
     if (!card) return;
     card.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });

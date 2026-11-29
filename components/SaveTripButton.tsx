@@ -63,11 +63,11 @@ interface Props {
   saving: TripSave;
   /** Where the walk starts (parking, stop or trailhead), as the calendar event's place. */
   where?: { name: string; location: LatLng } | null;
+  /** The trip for "Zdieľať", which sits next to Save (Peter's testers, 29 Nov 2026: share was hard to find further down). */
+  share?: ShareInfo;
 }
 
-interface HandoffProps extends ShareInfo {
-  tripPlan: TripPlan;
-  closures?: Closure[];
+interface HandoffProps {
   /** The navigation buttons. */
   nav?: ReactNode;
   /** The GPX download, the last action of the card. */
@@ -237,8 +237,8 @@ export type TripSave = ReturnType<typeof useTripSave>;
  * directly above), the button, the green "Uložené" block with the way to Moje výlety, the reminder question,
  * then HeardFrom and the error line, and the reminder switch.
  */
-export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = null }: Props) {
-  const { plan, date } = tripPlan;
+export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = null, share }: Props) {
+  const { plan, date, time, hikeMin, driveMin, route, loading } = tripPlan;
   const { saved, changed, closedDay, status, progress, askHeard, touched, onSave, patch, remove } = saving;
   // The reminder question shows where the save was tapped: here, or in the box of a friend's plan.
   const askEve = saving.askEve === "card";
@@ -279,11 +279,36 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
     </p>
   );
 
+  // "Zdieľať" next to Save (C247, Peter 29 Nov 2026): the two things you do with a finished plan, side by side.
+  const shareButton = (wide: boolean) =>
+    share && (
+      <ShareButton
+        {...share}
+        plan={loading ? null : plan}
+        date={date}
+        time={time}
+        hikeMin={hikeMin}
+        hasDrive={route !== null || driveMin !== null}
+        closures={closures}
+        label="Zdieľať"
+        className={`${secondary} inline-flex min-h-12 items-center justify-center gap-2 !text-base ${wide ? "w-full" : "shrink-0 px-5"}`}
+      />
+    );
+  const withButton = showButton && !(saved && status === "saving");
+
   return (
     <div className="flex flex-col gap-3">
       {/* A closed day says so right above the button or the saved block (the closure warning moves with Save). Without a closure nothing stands here: "Stav chodníka neoverený" has its own box near the top of the page (Peter, 27 Nov 2026: a grey line here looked like part of the button). */}
       <ClosureGuard closures={closures} date={date} />
-      {showButton && !(saved && status === "saving") && saveButton}
+      {withButton &&
+        (share ? (
+          <div className="flex items-stretch gap-2 [&>button:first-child]:min-w-0 [&>button:first-child]:flex-1">
+            {saveButton}
+            {shareButton(false)}
+          </div>
+        ) : (
+          saveButton
+        ))}
       {showButton && !saved && keepLine}
 
       {/* Order: the green saved block, the reminder question under it, then the first-save question, the error, the switch. */}
@@ -350,27 +375,18 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
         </p>
       )}
 
+      {!withButton && status !== "saving" && shareButton(true)}
+
       {saved && status !== "saving" && !askEve && <EveReminder trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
     </div>
   );
 }
 
-/** The "Navigácia a zdieľanie" card's content: the navigation buttons, the share button, the GPX download. */
-export function TripHandoff({ tripPlan, closures = [], nav = null, gpx = null, ...trip }: HandoffProps) {
-  const { plan, date, time, hikeMin, driveMin, route, loading } = tripPlan;
+/** The "Na cestu" card's content: the navigation buttons and the GPX download (sharing moved next to Save, C247). */
+export function TripHandoff({ nav = null, gpx = null }: HandoffProps) {
   return (
     <div className="flex flex-col gap-3">
       {nav}
-      <ShareButton
-        {...trip}
-        plan={loading ? null : plan}
-        date={date}
-        time={time}
-        hikeMin={hikeMin}
-        hasDrive={route !== null || driveMin !== null}
-        closures={closures}
-        className={`${secondary} min-h-11 w-full`}
-      />
       {gpx}
     </div>
   );

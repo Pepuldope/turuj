@@ -367,7 +367,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             hasPlaces={detail.pois.length > 0}
             routeCount={routes.length}
             // Kadiaľ pôjdete is the first step since 2026-11-12 (TripPlanner numbers the others from it).
-            routesStep={routes.length > 1 ? <RoutesStep key="routes-step" n={1} slug={current} routes={routes} walks={walks} map={<StepMap key="routes" {...mapProps} focus="routes" />} /> : null}
+            routesStep={routes.length > 1 ? <RoutesStep key="routes-step" n={3} slug={current} routes={routes} walks={walks} map={<StepMap key="routes" {...mapProps} focus="routes" />} /> : null}
             accessMap={<StepMap key="access" {...mapProps} focus="access" />}
             placesMap={detail.pois.length > 0 ? <StepMap key="places" {...mapProps} focus="places" /> : null}
             dayMap={<StepMap key="day" {...mapProps} focus="day" always joined />}
