@@ -46,7 +46,7 @@ export function ShareButton({ plan, date, time, hasDrive, closures = [], label =
   const t = useT();
   const lang = useLang();
   const { transit, choice, stopPick, stop } = useTripAccess();
-  const [copied, setCopied] = useState(false);
+  const sender = useShareSend();
 
   async function share() {
     if (!plan || !date || !time) return;
@@ -64,32 +64,101 @@ export function ShareButton({ plan, date, time, hasDrive, closures = [], label =
       facts: trip.facts,
       url,
     }, lang);
+    sender.send({ text, url, slug: trip.slug, onShared });
+  }
+
+  return (
+    <>
+      <button type="button" onClick={share} disabled={!plan} className={className}>
+        {sender.copied ? t("Skopírované, vložte do chatu") : t(label)}
+      </button>
+      {sender.box}
+    </>
+  );
+}
+
+/** A computer with a mouse: its share sheet (Windows, macOS) shows apps but never the link, so it gets the copy box instead. */
+function onComputer(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+/**
+ * Sends a plan: a phone opens its share sheet; a computer copies the whole message at once and shows the link with
+ * "Kopírovať odkaz" under the button, plus the system's own sheet as "Ďalšie možnosti" where there is one (Peter's
+ * testers, 29 Nov 2026: on a PC sharing showed no link at all). `box` goes right under the button.
+ */
+export function useShareSend() {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  const [shown, setShown] = useState<{ text: string; url: string; slug: string } | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  async function copy(text: string, slug: string, what: "copy" | "link"): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      track("share_sent", { trail: slug, how: what, took: sinceArrival() });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function send({ text, url, slug, onShared }: { text: string; url: string; slug: string; onShared?: () => void }) {
     // The URL is already the text's last line; passing it twice duplicates it in most chat apps.
-    track("share", { trail: trip.slug, took: sinceArrival() });
-    if (navigator.share) {
+    track("share", { trail: slug, took: sinceArrival() });
+    if (navigator.share && !onComputer()) {
       try {
         await navigator.share({ text });
-        track("share_sent", { trail: trip.slug, how: "sheet", took: sinceArrival() });
+        track("share_sent", { trail: slug, how: "sheet", took: sinceArrival() });
         onShared?.();
       } catch {
         // Closed the sheet: nothing to do.
       }
       return;
     }
-    try {
-      await navigator.clipboard.writeText(text);
-      track("share_sent", { trail: trip.slug, how: "copy", took: sinceArrival() });
+    setShown({ text, url, slug });
+    setLinkCopied(false);
+    if (await copy(text, slug, "copy")) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
       onShared?.();
-    } catch {
-      window.prompt(t("Skopírujte plán:"), text);
     }
   }
 
-  return (
-    <button type="button" onClick={share} disabled={!plan} className={className}>
-      {copied ? t("Skopírované, vložte do chatu") : t(label)}
-    </button>
+  const box = shown && (
+    <div className="flex flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3 text-sm">
+      <p className="text-[13px] text-[var(--muted)]">{t(copied ? "Celý plán je skopírovaný. Vložte ho do chatu alebo pošlite len odkaz:" : "Pošlite tento odkaz:")}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          readOnly
+          value={shown.url}
+          aria-label={t("Odkaz na plán")}
+          onFocus={(e) => e.currentTarget.select()}
+          className="font-data min-w-0 flex-1 basis-48 truncate rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-[13px]"
+        />
+        <button
+          type="button"
+          onClick={async () => {
+            if (await copy(shown.url, shown.slug, "link")) {
+              setLinkCopied(true);
+              setTimeout(() => setLinkCopied(false), 2500);
+            }
+          }}
+          className="shrink-0 rounded-lg bg-[var(--accent)] px-3 py-2 font-bold text-[var(--accent-contrast)]"
+        >
+          {t(linkCopied ? "Skopírované" : "Kopírovať odkaz")}
+        </button>
+      </div>
+      {typeof navigator !== "undefined" && !!navigator.share && (
+        <button
+          type="button"
+          onClick={() => navigator.share({ text: shown.text }).catch(() => undefined)}
+          className="w-fit text-[13px] font-semibold text-[var(--accent)] underline underline-offset-[3px]"
+        >
+          {t("Ďalšie možnosti zdieľania")}
+        </button>
+      )}
+    </div>
   );
+  return { send, copied, box };
 }

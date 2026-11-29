@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
+import { UiIcon } from "@/components/UiIcon";
 
 /** The soft fade at an edge, px. */
 const FADE = 24;
@@ -22,6 +23,7 @@ export function ScrollStrip({
   className = "",
   startAt,
   startKey = "",
+  arrows,
   children,
 }: {
   scrollerRef: RefObject<HTMLDivElement | null>;
@@ -29,6 +31,11 @@ export function ScrollStrip({
   startAt?: (el: HTMLDivElement) => number;
   /** Open at `startAt` again when this changes (the day, for the trip track). */
   startKey?: string;
+  /**
+   * ‹ › buttons at the ends, on a computer with a mouse only (a mouse wheel can't scroll sideways, so the days
+   * beyond the edge were out of reach: Peter's testers, 29 Nov 2026). The two are the buttons' names for screen readers.
+   */
+  arrows?: { prev: string; next: string };
   children: ReactNode;
 }) {
   const [fade, setFade] = useState({ left: false, right: false });
@@ -87,13 +94,36 @@ export function ScrollStrip({
     };
   }, [scrollerRef, startKey]);
   const mask = `linear-gradient(to right, ${fade.left ? "transparent" : "black"} 0, black ${FADE}px, black calc(100% - ${FADE}px), ${fade.right ? "transparent" : "black"} 100%)`;
-  return (
+  const strip = (
     <div
       ref={scrollerRef}
       className={`touch-pan-x touch-pan-y overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
       style={{ maskImage: mask, WebkitMaskImage: mask }}
     >
       {children}
+    </div>
+  );
+  if (!arrows) return strip;
+  const page = (dir: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (el) el.scrollBy({ left: dir * Math.max(80, el.clientWidth * 0.7), behavior: scrollBehavior() });
+  };
+  const arrow = (dir: -1 | 1, show: boolean) => (
+    <button
+      type="button"
+      aria-label={dir < 0 ? arrows.prev : arrows.next}
+      tabIndex={-1}
+      onClick={() => page(dir)}
+      className={`absolute top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--accent)] shadow-sm transition-opacity duration-150 pointer-fine:grid hover:border-[var(--accent)] motion-reduce:transition-none ${dir < 0 ? "-left-2 rotate-180" : "-right-2"} ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
+    >
+      <UiIcon name="chev" size={16} />
+    </button>
+  );
+  return (
+    <div className="relative">
+      {strip}
+      {arrow(-1, fade.left)}
+      {arrow(1, fade.right)}
     </div>
   );
 }

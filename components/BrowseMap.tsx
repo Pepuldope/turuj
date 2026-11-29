@@ -28,6 +28,8 @@ type Box = [number, number, number, number];
 /** A trip as the home map needs it. */
 export interface BrowseTrip {
   slug: string;
+  /** Shown under the square on a touch screen once zoomed in. */
+  name: string;
   goal: DestinationKind;
   rank: number;
   /** The goal (peak, waterfall...): where its square sits. */
@@ -157,6 +159,8 @@ export function areaShift(width: number): number {
 /** Squares by popularity: the best known show from SQUARE_MIN, every trip by SQUARE_MAX. */
 const SQUARE_MIN = AREA_ZOOM;
 const SQUARE_MAX = 12;
+/** From this zoom a touch screen shows the trips' names under their squares. */
+const NAME_ZOOM = 11;
 /** Pixels between squares at the zoom where they first show. */
 const SPACING = 54;
 /** How far past the area zoom a new start zooms in: its surroundings, about an hour's drive across. */
@@ -568,6 +572,36 @@ export function BrowseMap({
             paint: { "icon-opacity": fade },
           });
         }
+        // The trips' names next to their squares once zoomed in, on touch screens only: a phone can't hover, so
+        // finding the trip meant tapping every square (Peter's testers, 29 Nov 2026). With a mouse the hover card names it.
+        // Names that would overlap leave out the less known one (sorted by rank); squares stay whatever happens.
+        if (!window.matchMedia("(pointer: fine)").matches) {
+          for (let z = SQUARE_MIN; z <= SQUARE_MAX; z++) {
+            const from = Math.max(z - shift, NAME_ZOOM);
+            m.addLayer({
+              id: `sq-name-${z}`,
+              type: "symbol",
+              source: "squares",
+              minzoom: from,
+              filter: ["all", ["==", ["get", "z"], z], ["!", ["get", "d"]]] as unknown as ExpressionSpecification,
+              layout: {
+                "text-field": ["get", "n"] as unknown as ExpressionSpecification,
+                "text-font": ["Noto Sans Bold"],
+                "text-size": 12,
+                "text-anchor": "top",
+                "text-offset": [0, 0.75],
+                "text-max-width": 9,
+                "symbol-sort-key": ["-", 0, ["get", "r"]] as unknown as ExpressionSpecification,
+              },
+              paint: {
+                "text-color": NIGHT,
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.6,
+                "text-opacity": ["interpolate", ["linear"], ["zoom"], from, 0, from + 0.3, 1] as unknown as ExpressionSpecification,
+              },
+            });
+          }
+        }
         // A filtered handful: every square from the overview on, until the levels take over.
         for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-big-${kind}`, squareImage(colour, "#ffffff", 20), { pixelRatio: 2 });
         m.addLayer({
@@ -948,7 +982,7 @@ export function BrowseMap({
     showDots(areaEls.current, !few && map.getZoom() < AREA_ZOOM - ctx.shift);
     squares.current.all = trips.map((t) => ({
       type: "Feature",
-      properties: { s: t.slug, g: t.goal, r: t.rank, z: level.get(t.slug), d: !!t.dim, c: !!t.closed, f: few && !t.dim, v: !!t.visited },
+      properties: { s: t.slug, n: t.name, g: t.goal, r: t.rank, z: level.get(t.slug), d: !!t.dim, c: !!t.closed, f: few && !t.dim, v: !!t.visited },
       geometry: { type: "Point", coordinates: [t.location.lon, t.location.lat] },
     }));
     squares.current.full = false;

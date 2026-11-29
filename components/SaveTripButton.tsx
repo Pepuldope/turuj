@@ -305,7 +305,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
                     <span className="font-data text-[17px]">{day ? day.date : shortDate(saved.date, lang)}</span>
                   </span>{" "}
                   <span className="whitespace-nowrap">
-                    {t("o")} <span className="font-data text-[17px]">{saved.time}</span>
+                    {t(saved.driveMin !== null ? "vyraziť o" : "začať o")} <span className="font-data text-[17px]">{saved.time}</span>
                   </span>
                 </p>
                 {saved.offline === "ok" && installed && <p className="mt-0.5 text-[13.5px]">{t("Funguje aj bez signálu.")}</p>}
