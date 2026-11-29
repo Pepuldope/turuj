@@ -863,6 +863,36 @@ h2,
   }
 }
 
+/* "Zadať štart" in a step points up to the start card: the card pulses three times (components/PlanStartAsk.tsx). */
+.start-call {
+  animation: start-call 600ms ease-in-out 3;
+}
+@keyframes start-call {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 5px var(--accent);
+    transform: scale(1.015);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-call {
+    animation: start-call-still 1800ms linear 1;
+  }
+}
+@keyframes start-call-still {
+  0%,
+  85% {
+    box-shadow: 0 0 0 4px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
 /* Small phone maps (components/PhoneTripMap.tsx): no +/- buttons, pinch and scroll still zoom. */
 [data-small-map] .maplibregl-ctrl-top-right {
   display: none;

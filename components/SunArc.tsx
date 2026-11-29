@@ -5,7 +5,7 @@ import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import type { DayPlan } from "@/lib/dayPlan";
 import { formatDuration, formatDurationShort, formatTime } from "@/lib/format";
 import { publishDayMoment, UNMARKED_COLOUR } from "@/lib/dayClock";
-import { LAND, seasonDetails, seasonOf, seeded, snowSvg } from "@/lib/season";
+import { LAND, seasonDetails, seasonOf, seeded } from "@/lib/season";
 import { UI_ICON, iconEdge } from "@/lib/uiIcons";
 import { MARKING_COLOR, MARKING_LABEL } from "@/lib/mapLayers";
 import { KIND_ICON } from "@/lib/kindIcons";
@@ -304,27 +304,20 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
       spots.push([sx0, HOR + 1 + r() * 2]);
     }
     const deco = seasonDetails(season, r, (i) => spots[i], spots.length);
-    const snow = season === "zima" ? snowSvg(W, HOR, 9, 20) : "";
     const topY = Math.min(...walk.map((p) => p.y));
     const capY = topY + (HOR - topY) * 0.28;
-    // The snow line: tongues of snow reaching down the gullies and rock showing between them,
-    // softly rounded (Peter, 2026-10-22: a straight cut looked unlike a mountain).
+    // The snow line: sharp, angled tongues of snow down the gullies with rock between them, like the
+    // winter pictures (Peter, 29 Nov 2026: the softly rounded edge looked odd; before, 22 Oct: a straight cut looked unlike a mountain).
     const cr = seeded(9);
-    const pts: [number, number][] = [];
+    let capEdge = `M0,0 H${W}`;
     for (let cx = W; cx > 0; ) {
-      pts.push([cx, capY + (cr() < 0.5 ? 1 : -1) * (2 + cr() * 6) + (cr() < 0.25 ? 5 : 0)]);
-      cx -= 9 + cr() * 9;
+      const step = 7 + cr() * 8;
+      const down = cr() < 0.35 ? 6 + cr() * 7 : 2 + cr() * 3;
+      // A point reaching down, then a notch back up: straight lines only, so every corner is sharp.
+      capEdge += ` L${cx.toFixed(1)},${(capY - 1 - cr() * 3).toFixed(1)} L${Math.max(0, cx - step * 0.45).toFixed(1)},${(capY + down).toFixed(1)}`;
+      cx -= step;
     }
-    pts.push([0, capY]);
-    // A smooth curve through the points (Catmull-Rom), so the edge has no sharp corners.
-    let capEdge = `M0,0 H${W} V${pts[0][1].toFixed(1)}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const [a, b, c, d] = [pts[Math.max(0, i - 1)], pts[i], pts[i + 1], pts[Math.min(pts.length - 1, i + 2)]];
-      const c1 = [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6];
-      const c2 = [c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6];
-      capEdge += ` C${c1.map((v) => v.toFixed(1)).join(",")} ${c2.map((v) => v.toFixed(1)).join(",")} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
-    }
-    capEdge += " Z";
+    capEdge += ` L0,${capY.toFixed(1)} Z`;
 
     const sky = weather ? weatherSkySvg(weather, lo, hi, x, HOR, (at) => sunAltitude(new Date(at), sun.lat, sun.lon) < -3) : null;
 
@@ -351,7 +344,7 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
     // The flag stands in the middle of the time spent at the goal (C190), not at its start (Peter, 17 Nov).
     const goalStay = pauses.find((pa) => pa.goal);
     const flag = goalStay ? { x: goalStay.x, y: goalStay.y } : { x: walk[goalIndex].x, y: walk[goalIndex].y };
-    return { lo, hi, x, tAt, y, arcX, sunY, walk, pauses, sky, flag, goal: walk[goalIndex], goalT: walk[goalIndex].t, arc, dash, ridge, hill, ticks, breaks, season, deco, snow, capY, capEdge };
+    return { lo, hi, x, tAt, y, arcX, sunY, walk, pauses, sky, flag, goal: walk[goalIndex], goalT: walk[goalIndex].t, arc, dash, ridge, hill, ticks, breaks, season, deco, capY, capEdge };
   }, [first, home, hs, he, sunrise, sunset, dusk, plan.dawn, profile, sun.lat, sun.lon, weather]);
   const land = LAND[scene.season];
   const sunR = 8.5 * land.sunScale;
@@ -642,8 +635,8 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
             <circle key={`${x}-${y}`} cx={x} cy={y} r={1.1} fill="#fff" />
           ))}
         </g>
-        {/* Constant markup from lib/season.ts. */}
-        <g dangerouslySetInnerHTML={{ __html: scene.snow }} />
+        {/* No falling snow from the season alone: it snowed all winter, even above the clouds (Peter's testers, 29 Nov 2026).
+            Snow falls only where the forecast has it, from under the clouds (lib/weatherSky.ts). */}
         {scene.sky && <g dangerouslySetInnerHTML={{ __html: scene.sky.back }} />}
         <path d={scene.ridge} fill="#6d7fa6" opacity={0.18} />
         <clipPath id={capId}>

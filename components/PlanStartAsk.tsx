@@ -93,7 +93,28 @@ export function NoStartNote({ children }: { children: string }) {
     const card = document.getElementById("plan-start");
     if (!card) return;
     card.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    card.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+    const field = card.querySelector<HTMLElement>("button");
+    field?.focus({ preventScroll: true });
+    // Once the card is in view it pulses a few times and its search field carries a focus ring (Peter, 29 Nov 2026:
+    // testers tapped "Zadať štart" and then didn't see what it pointed to).
+    const call = () => {
+      for (const el of [card, field]) {
+        if (!el) continue;
+        el.classList.remove("start-call");
+        void el.offsetWidth;
+        el.classList.add("start-call");
+        el.addEventListener("animationend", () => el.classList.remove("start-call"), { once: true });
+      }
+    };
+    let done = false;
+    const once = () => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("scrollend", once, true);
+      call();
+    };
+    window.addEventListener("scrollend", once, true);
+    setTimeout(once, 900);
   };
   return (
     <div className="flex items-start gap-3 rounded-xl bg-[var(--accent-soft)] p-3">

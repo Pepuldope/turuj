@@ -102,8 +102,9 @@ interface Props extends ShareInfo {
 }
 
 /** One of the page's three cards, set off from the darker page so each step reads on its own. */
+// More air on a phone (Peter, 29 Nov 2026: "too much at once"; variant 2 of the spacing comparison). The wide screen keeps its spacing.
 const part =
-  "flex flex-col gap-4 rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-card)]";
+  "flex flex-col gap-[22px] rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-card)] lg:gap-4 lg:p-4";
 
 
 /**
@@ -337,7 +338,8 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   // A trip with one route has no route choice: its numbers are plain info and the steps count on.
   const routeChoice = routeCount > 1;
   // Peter, 2026-11-12: route, stops, access, then Kedy last (the whole day is known there). Without a route
-  // choice the first numbered step is the stops.
+  // choice the first numbered step is the stops. (Kedy first was tried on 29 Nov 2026 and dropped: without a route
+  // you can't know how much of the day the trip takes; Peter may come back to it.)
   const placesN = routeChoice ? 2 : 1;
   const accessN = placesN + 1;
   const whenN = accessN + 1;
@@ -349,7 +351,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       : `${t("Autom")} · ${parking ? [parkingTitle(parking.name, t, true), summaryWalk(parking, lang), feeLabel(parking, lang)].filter(Boolean).join(", ") : t("bez parkoviska")}`;
   const steps: StepDef[] = [
     ...(routeChoice ? [{ id: "route", n: 1, title: t("Kadiaľ pôjdete"), open: true, fit: "routes" as const }] : []),
-    { id: "places", n: placesN, title: t("Zastávky po ceste"), open: !routeChoice, fit: "places" as const },
+    { id: "places", n: placesN, title: t("Zastávky a prestávky"), open: !routeChoice, fit: "places" as const },
     { id: "access", n: accessN, title: t("Ako pôjdete"), fit: "access" as const },
     { id: "when", n: whenN, title: t("Kedy") },
   ];
@@ -489,11 +491,13 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       {/* Buttons and links here are pointer targets (Tailwind 4 leaves buttons on the arrow); a washed-out one keeps its own cursor. */}
       <section id={PLAN_CARD_ID} data-nosnippet aria-label={t("Váš plán")} className={`${part} scroll-mt-[calc(64px+env(safe-area-inset-top))] lg:scroll-mt-3 [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
         <h2 className="text-[1.35rem] leading-tight font-bold">{t("Váš plán")}</h2>
-        {/* Quiet once there is a start (Peter, 2026-11-11); without one a card asks for it (2026-11-12). */}
+        {/* Quiet once there is a start (Peter, 2026-11-11); without one a card asks for it (2026-11-12). Not a step of its
+            own: tried 29 Nov 2026, Peter disliked it. */}
         <PlanStartAsk />
 
         <PlanDayProvider value={planDay}>
         <PlanStepsProvider steps={steps} resultId="vas-den">
+
         {routeChoice ? (
           routesStep
         ) : (
@@ -515,7 +519,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
         <PlanStep
           id="places"
           n={placesN}
-          title={t("Zastávky po ceste")}
+          title={t("Zastávky a prestávky")}
           // The stops alone push the walk past sunset: the step's own box (PoiList, R1w) says why and how out.
           warn={ready && stopsAdvice(plan, stops.map((s) => ({ id: s.id, name: s.name, minutes: s.min }))) !== null}
           summary={
@@ -637,7 +641,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
 
         {/* Saving sits at the end of the day card (Peter's pick, 26 Nov 2026), also with no plan yet. */}
         <div data-nosnippet className="border-t border-[var(--border)] pt-4 [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer">
-          <SaveTripButton sun={sun} tripPlan={tripPlan} closures={closures} saving={saving} where={calendarPlace} />
+          <SaveTripButton sun={sun} tripPlan={tripPlan} closures={closures} saving={saving} where={calendarPlace} share={trip} />
         </div>
         {/* The visited row, the card's last row (Peter, 27 Nov 2026: in the same card as Save, not a card of its own). */}
         {visit}
@@ -646,10 +650,10 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
         </PlanDayProvider>
       </section>
 
-      {/* Its own card (Peter, 2026-11-11): navigate, share and the GPX are what you do with a finished plan. Named "Navigácia a zdieľanie" since 26 Nov 2026 (was "Uložiť a navigovať"; saving moved into the day card above). */}
-      <section data-nosnippet aria-label={t("Navigácia a zdieľanie")} className={`${part} [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
-        <h2 className="text-[1.35rem] leading-tight font-bold">{t("Navigácia a zdieľanie")}</h2>
-        <TripHandoff tripPlan={tripPlan} closures={closures} {...trip} nav={<NavHandoff slug={trip.slug} drive={destination} start={start} walkFrom={walkStart} walk={walk} join={trailJoin} />} gpx={gpxAction} />
+      {/* Its own card (Peter, 2026-11-11): navigate, share and the GPX are what you do with a finished plan. Named "Na cestu" since 29 Nov 2026 (share moved next to Save, C247; "Navigácia a zdieľanie" from 26 Nov 2026 (was "Uložiť a navigovať"; saving moved into the day card above). */}
+      <section data-nosnippet aria-label={t("Na cestu")} className={`${part} [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
+        <h2 className="text-[1.35rem] leading-tight font-bold">{t("Na cestu")}</h2>
+        <TripHandoff nav={<NavHandoff slug={trip.slug} drive={destination} start={start} walkFrom={walkStart} walk={walk} join={trailJoin} />} gpx={gpxAction} />
       </section>
       <AppPromo />
 

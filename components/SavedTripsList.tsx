@@ -14,7 +14,10 @@ import { useRouter } from "next/navigation";
 import { activeClosures } from "@/lib/closures";
 import { planDay } from "@/lib/dayPlan";
 import { UiIcon } from "@/components/UiIcon";
-import { isoDate } from "@/lib/days";
+import { isoDate, longDay } from "@/lib/days";
+import { sharePath, shareText } from "@/lib/links";
+import { clock } from "@/lib/zoned";
+import { useShareSend } from "@/components/ShareButton";
 import { VERDICT_SHORT, formatDateSk, formatDuration, formatTime } from "@/lib/format";
 import { useSavedTrips, keySlug, planKey } from "@/lib/savedTrips";
 import { noteOpenedPlan } from "@/lib/openPlan";
@@ -333,6 +336,16 @@ function TripCard({
   const good = plan?.verdict === "ok" || plan?.verdict === "close";
   const weather = useSavedWeather(trip, plan, past);
   const installed = useInstalled();
+  const sender = useShareSend();
+  // "Poslať" right from the list (Peter's testers, 29 Nov 2026), the same message and link as the trip page sends:
+  // the day and the meeting time at the car park or stop, never the sender's start (the main car park: the list keeps no pick).
+  const send = () => {
+    if (!plan) return;
+    const byStop = transit && trip.driveMin !== null;
+    const url = new URL(sharePath(trip.slug, { date: trip.date, meet: clock(plan.hikeStart), transit: byStop, withKids: !!trip.withKids, pick: 0 }, lang), window.location.origin).toString();
+    const text = shareText({ name: trip.name, dayLabel: longDay(trip.date, lang), withKids: !!trip.withKids, closedOnDay: activeClosures(trip.closures ?? [], trip.date).length > 0, url }, lang);
+    sender.send({ text, url, slug: trip.slug });
+  };
   return (
           <div
             // A tap anywhere on the card that is not one of its buttons opens the planned trip, as "Otvoriť" does
@@ -351,8 +364,16 @@ function TripCard({
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
               <h2 className="text-lg font-semibold">{trip.name}</h2>
               <span className="text-sm tabular-nums">
-                {formatDateSk(trip.date, lang)} {t("o")} {trip.time}
-                {past && ` · ${t("už prebehol")}`}
+                {formatDateSk(trip.date, lang)}
+                {past ? ` · ${t("už prebehol")}` : (
+                  // When to leave, said in words: "o 7:40" alone read as any time of the day (Peter's testers, 29 Nov 2026).
+                  <>
+                    {" · "}
+                    <span className="font-bold">
+                      {t(trip.driveMin !== null ? "Vyrazte o" : "Začnite o")} {trip.time}
+                    </span>
+                  </>
+                )}
               </span>
             </div>
             <p className="text-sm opacity-70">
@@ -403,6 +424,15 @@ function TripCard({
               >
                 {t("Otvoriť")}
               </button>
+              {plan && (
+                <button
+                  type="button"
+                  onClick={send}
+                  className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]"
+                >
+                  {t("Poslať")}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => went(trip)}
@@ -419,6 +449,7 @@ function TripCard({
               </button>
             </div>
             )}
+            {!past && sender.box}
           </div>
   );
 }

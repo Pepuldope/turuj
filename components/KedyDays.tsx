@@ -63,7 +63,7 @@ export function KedyDays({ tiles, current }: { tiles: DayTile[]; current: string
   return (
     <div className="flex flex-col gap-2">
       <h3 className="text-base font-bold">{t("Ktorý deň?")}</h3>
-      <ScrollStrip scrollerRef={scroller} className="-mx-1 px-1 pb-1">
+      <ScrollStrip scrollerRef={scroller} className="-mx-1 px-1 pb-1" arrows={{ prev: t("Skoršie dni"), next: t("Ďalšie dni") }}>
         <div role="group" aria-label={t("Deň výletu")} className="flex w-max items-stretch gap-1.5">
           {tiles.map((x, i) => {
             const sd = shortDay(x.iso, lang);
