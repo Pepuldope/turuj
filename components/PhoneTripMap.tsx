@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useModalFocus } from "@/lib/dialogFocus";
 import { KindIcon } from "@/components/KindIcon";
 import { MapExpandButton } from "@/components/MapExpandButton";
 import { TripMap } from "@/components/TripMap";
@@ -51,6 +52,9 @@ export function PhoneTripMap({
   const t = useT();
   const [tab, setTab] = useState(false);
   const pois = detail.pois;
+  // Full screen it is a window over the page: Tab stays in it and Escape or "Zavrieť" gives the focus back to "Celá mapa" (C98).
+  const box = useRef<HTMLDivElement>(null);
+  useModalFocus(box, full);
 
   useEffect(() => {
     if (!full) return;
@@ -65,11 +69,13 @@ export function PhoneTripMap({
 
   return (
     <div
+      ref={box}
+      {...(full ? { role: "dialog", "aria-modal": true, "aria-label": t("Celá mapa") } : {})}
       // Small maps hide MapLibre's +/- (pinch and scroll still zoom); full screen shows them (globals.css).
       data-small-map={full ? undefined : ""}
       className={
         full
-          ? "fixed inset-0 z-50 bg-[var(--background)] pt-[env(safe-area-inset-top)]"
+          ? "fixed inset-0 z-50 bg-[var(--background)] pt-[env(safe-area-inset-top)] outline-none"
           : `relative ${compact ? "h-full" : "h-[45vh]"} overflow-hidden ${joined ? "" : "rounded-xl border border-[var(--border)]"}`
       }
     >
@@ -114,7 +120,7 @@ export function PhoneTripMap({
             aria-expanded={tab}
             className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 text-sm font-bold shadow-[var(--shadow-float)]"
           >
-            Na trase
+            {t("Na trase")}
             <span className="font-medium text-[var(--muted)]">{pois.length}</span>
             <span className={`text-[var(--muted)] transition-transform motion-reduce:transition-none ${tab ? "rotate-90" : "-rotate-90"}`}>
               <UiIcon name="chev" size={14} />

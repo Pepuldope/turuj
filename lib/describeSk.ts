@@ -5,6 +5,7 @@ import { townFrom } from "@/lib/townNames";
 import { regionGenitive } from "@/lib/regionNames";
 import { closurePeriod, closureManager } from "@/lib/closures";
 import type { WalkFacts } from "@/lib/walkFacts";
+import { isShortVisit } from "@/lib/tripAnswers";
 
 // "O výlete": a few Slovak sentences about one trip, written from its own facts (length, climb,
 // heights, what the walk passes, parking, bus or train, the drive from the nearest town). Every
@@ -15,6 +16,13 @@ const DIFFICULTY: Record<TripDetail["difficulty"], string> = {
   lahka: "ľahká",
   stredna: "stredne náročná",
   tazka: "náročná",
+};
+
+/** The same words for "výlet" (masculine), which a short visit is called (C61). */
+const DIFFICULTY_TRIP: Record<TripDetail["difficulty"], string> = {
+  lahka: "ľahký",
+  stredna: "stredne náročný",
+  tazka: "náročný",
 };
 
 const BY: Record<NonNullable<TripDetail["transit"]>["mode"], [string, string]> = {
@@ -42,10 +50,12 @@ export interface AboutInput {
 export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutInput): string[] {
   const out: string[] = [];
   const loop = trip.route === "okruh";
+  // A castle or show cave a short walk from the car park is a "výlet", not a "túra" (C61).
+  const short = isShortVisit(trip.destination.kind, facts?.min ?? trip.duration_min);
 
   // The walk itself.
   const walk = [
-    `Je to ${DIFFICULTY[trip.difficulty]} túra${loop ? " (okruh)" : " tam a späť"}: ${formatDistance(facts?.m ?? trip.distance_m)} a ${facts?.ascentM ?? trip.ascent_m} m stúpania, chôdza bez prestávok trvá asi ${formatDuration(facts?.min ?? trip.duration_min)}.`,
+    `Je to ${short ? `${DIFFICULTY_TRIP[trip.difficulty]} výlet` : `${DIFFICULTY[trip.difficulty]} túra`}${loop ? " (okruh)" : " tam a späť"}: ${formatDistance(facts?.m ?? trip.distance_m)} a ${facts?.ascentM ?? trip.ascent_m} m stúpania, chôdza bez prestávok trvá asi ${formatDuration(facts?.min ?? trip.duration_min)}.`,
   ];
   const startEle = trip.start.ele_m;
   // The goal's own height wins over the terrain model's top, which can miss a sharp summit.

@@ -22,6 +22,7 @@ import {
   hasDatedClosure,
   durationSentence,
   howLongHeading,
+  isShortVisit,
   monthGroups,
   monthName,
   monthTable,
@@ -272,7 +273,7 @@ export function TripHeaderFacts({ lang, walk, starts, parking, stops, closures, 
           </div>
         ))}
       </dl>
-      {updated && <p className="text-xs text-[var(--muted)] opacity-80">{tr(lang, "Údaje aktualizované {date}", { date: formatDateSk(updated, lang) })}</p>}
+      {updated && <p className="text-xs text-[var(--muted)]">{tr(lang, "Údaje aktualizované {date}", { date: formatDateSk(updated, lang) })}</p>}
     </div>
   );
 }
@@ -313,6 +314,8 @@ export function TripAnswers({ lang, name, kind, startName, lines, loop, parking,
   const feeOf = parking ? parkingFeeNote(lang, parking) : null;
   const more = otherStops(lang, stops);
   const hzs = !!region && (HZS_REGIONS.has(region) || HZS_SHORT_REGIONS.has(region));
+  // A castle or show cave a short walk from the car park is a "výlet", not a "túra" (C61).
+  const short = isShortVisit(kind, walkMin);
   const t = terrain ? terrainOf(terrain) : null;
   const places = pickRoutePlaces(pois);
   const placesTeaser = onRouteTeaser(lang, places);
@@ -326,8 +329,8 @@ export function TripAnswers({ lang, name, kind, startName, lines, loop, parking,
   return (
     <Card>
       <>
-          <Row title={howLongHeading(lang, name, kind)} teaser={durationTeaser(lang, lines)}>
-            <p>{durationSentence(lang, lines, loop)}</p>
+          <Row title={howLongHeading(lang, name, kind, short)} teaser={durationTeaser(lang, lines)}>
+            <p>{durationSentence(lang, lines, loop, short)}</p>
             <ul className="flex flex-col gap-1">
               {lines.map((l) => (
                 <li key={l.slug}>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useModalFocus } from "@/lib/dialogFocus";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { UiIcon } from "@/components/UiIcon";
 import { useLeave } from "@/lib/usePresence";
@@ -188,6 +189,9 @@ function ShareWindow({
   const { state: motion, leave } = useLeave();
   const close = () => leave(onClose);
   useScrollLock();
+  // Tab stays in the window; closing gives the focus back to the button that opened it (C98).
+  const dlg = useRef<HTMLDivElement>(null);
+  useModalFocus(dlg);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && leave(onClose);
     window.addEventListener("keydown", onKey);
@@ -195,7 +199,7 @@ function ShareWindow({
   }, [leave, onClose]);
   const more = typeof navigator !== "undefined" && !!navigator.share;
   return (
-    <div role="dialog" aria-modal="true" aria-label={t("Zdieľať")} className="fixed inset-0 z-50 grid place-items-center p-4">
+    <div ref={dlg} role="dialog" aria-modal="true" aria-label={t("Zdieľať")} className="fixed inset-0 z-50 grid place-items-center p-4 outline-none">
       <div data-state={motion} className="pres pres-backdrop absolute inset-0 touch-none bg-black/45" onClick={close} />
       <div data-state={motion} className="pres pres-pop relative flex w-full max-w-[460px] flex-col gap-5 rounded-[var(--radius-card)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-float)]">
         <div className="flex items-center justify-between gap-3">
