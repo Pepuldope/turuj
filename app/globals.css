@@ -14,6 +14,9 @@
   --accent-soft: #e3effc;     /* secondary buttons, tinted chips */
   --warn: #9a4a06;            /* jantár, 5.6:1 on --warn-bg */
   --warn-bg: #fff0d2;
+  --temp-cold: #3d8fe8;       /* warmth tint of a cold hour (Kedy hour row) */
+  --temp-hot: #f07a1a;        /* ... and of a hot one */
+  --temp-cold-ink: #1d5fae;   /* "Najteplejšie okolo" line */
   --ok-bg: #e1f4e7;
   --card-bg: #ffffff;
   --border: #dde7f1;
@@ -64,6 +67,9 @@
     --accent-soft: #1b2c47;
     --warn: #ffb53d;
     --warn-bg: #3a2a10;
+    --temp-cold: #5aa2f0;
+    --temp-hot: #f08a30;
+    --temp-cold-ink: #8cc2ff;
     --ok-bg: #143322;
     --card-bg: #172233;
     --border: #283750;

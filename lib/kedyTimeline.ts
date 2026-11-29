@@ -209,6 +209,8 @@ export interface RowCell {
   h: number;
   t: number;
   kind: SkyKind | null;
+  /** Air temperature that hour, °C; null without a forecast step. */
+  temp: number | null;
   dark: boolean;
   /** rain/storm: amber/red fill, hours of the hike with bad weather. ring: night hours under the hike get an amber ring, not a fill. */
   state: CellState;
@@ -234,8 +236,43 @@ export function rowCells(plan: DayPlan, cells: HourCell[]): RowCell[] {
     const dark = mid < plan.sunrise.getTime() || mid > plan.sunset.getTime();
     const underHike = t < b && t + HOUR > a;
     const state: CellState = underHike && dark ? "ring" : bad[i] === "danger" ? "storm" : bad[i] ? "rain" : "plain";
-    return { h, t, kind: c?.kind ?? null, dark, state };
+    return { h, t, kind: c?.kind ?? null, temp: c?.temp ?? null, dark, state };
   });
+}
+
+/** Cold enough that the warmest hours are worth naming, and hot enough that the hottest are worth avoiding (°C). */
+export const COLD_DAY = 8;
+export const HOT_DAY = 27;
+
+/**
+ * The one temperature line under the hour row (Peter, 29 Nov 2026: in winter people go when it's warmest, in summer before
+ * the heat). Only on a cold or a hot day; a mild day says nothing. Looks at the daylight hours only.
+ */
+export function tempHint(cells: RowCell[]): { kind: "cold"; at: number; temp: number } | { kind: "hot"; from: number; to: number; temp: number } | null {
+  const day = cells.filter((c) => !c.dark && c.temp !== null) as (RowCell & { temp: number })[];
+  if (day.length === 0) return null;
+  const max = Math.max(...day.map((c) => c.temp));
+  if (max <= COLD_DAY) {
+    const warm = day.filter((c) => c.temp === max);
+    // The middle of the warmest stretch.
+    return { kind: "cold", at: warm[Math.floor((warm.length - 1) / 2)].h, temp: max };
+  }
+  if (max >= HOT_DAY) {
+    const hot = day.filter((c) => c.temp >= HOT_DAY);
+    return { kind: "hot", from: hot[0].h, to: hot[hot.length - 1].h + 1, temp: max };
+  }
+  return null;
+}
+
+/**
+ * A faint warmth tint for an hour cell: blue on a cold hour, orange on a hot one, nothing in between, so the warmest or
+ * the hottest stretch shows without reading numbers.
+ */
+export function tempTint(temp: number | null): string | undefined {
+  if (temp === null) return undefined;
+  if (temp <= 5) return `color-mix(in srgb, var(--temp-cold) ${Math.round(Math.min(30, 8 + (5 - temp) * 2))}%, transparent)`;
+  if (temp >= 22) return `color-mix(in srgb, var(--temp-hot) ${Math.round(Math.min(36, 8 + (temp - 22) * 2.5))}%, transparent)`;
+  return undefined;
 }
 
 /**
