@@ -118,19 +118,39 @@ export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutIn
 const MAX_DESCRIPTION = 155;
 
 /** The search-result text: the trip's facts in one line, under about 160 characters where it can. */
+// The answers come first (29 Nov 2026): Search Console showed page-1 results with no clicks whose text
+// only said "Parkovanie, vlak, …" without saying where. Now: where to park and whether it's free,
+// the nearest stop and how far, a closure note, and only then the generic line, dropped first when long.
 export function metaDescription(trip: TripDetail, facts: string): string {
-  const how = [trip.parking ? "parkovanie" : null, trip.transit ? (trip.transit.mode === "vlak" ? "vlak" : "autobus") : null]
-    .filter(Boolean)
-    .join(", ");
   const start = trip.variant_of ? ` zo štartu ${trip.start.name}` : "";
   const where = trip.region_name ? ` (${trip.region_name})` : "";
   const head = `${trip.name}${start}${where}: ${facts}.`;
-  // Search results cut at about 155 characters: the tail goes shorter, then away, on long names.
-  for (const tail of [
-    ` ${how ? `${how[0].toUpperCase()}${how.slice(1)}, ` : ""}kedy najneskôr vyraziť a stihnúť návrat za svetla.`,
-    ` ${how ? `${how[0].toUpperCase()}${how.slice(1)} a ` : ""}čas návratu za svetla.`,
-  ]) {
-    if (head.length + tail.length <= MAX_DESCRIPTION) return head + tail;
+  const p = trip.parking;
+  const park = p
+    ? `Parkovisko ${p.walk_m <= 150 ? "pri štarte" : `${formatWalk(p.walk_m)} od štartu`}${p.fee === false ? ", zadarmo" : p.fee ? ", platené" : ""}.`
+    : null;
+  const t = trip.transit;
+  // Some stop names come with an empty part from the timetable ("Brezová pod Bradlom,,RD").
+  const ride = t ? `${BY[t.mode][0]}: ${t.name.replace(/\s*,[\s,]*/g, ", ")}, ${formatWalk(t.walk_m)} od štartu.` : null;
+  const closed = trip.closure_rule_ids.length ? "Pozor na sezónnu uzáveru." : null;
+  const late = "Kedy najneskôr vyraziť a stihnúť návrat za svetla.";
+  // Search results cut at about 155 characters: drop the least useful part first.
+  const tries = [
+    [park, ride, closed, late],
+    [park, ride, closed],
+    [park, closed, late],
+    [park, ride],
+    [park, closed],
+    [ride, closed],
+    [park],
+    [ride],
+    [closed],
+    [late],
+  ];
+  for (const parts of tries) {
+    const tail = parts.filter(Boolean).join(" ");
+    if (!tail) continue;
+    if (head.length + 1 + tail.length <= MAX_DESCRIPTION) return `${head} ${tail}`;
   }
   return head;
 }

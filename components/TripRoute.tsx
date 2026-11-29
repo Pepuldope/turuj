@@ -15,12 +15,15 @@ import { redirectTarget } from "@/lib/slugRedirects";
 import { getAllTrips } from "@/lib/tripFiles";
 import { isIndexedVariant, variantHeading } from "@/lib/variantTitles";
 import { hikeDirection } from "@/lib/tripAnswers";
+import { withSearchName } from "@/lib/searchNames";
 import type { DestinationKind } from "@/lib/tripSchema";
 import type { Lang } from "@/lib/lang";
 
 /** One database read per request, shared by the metadata and the page. */
 const loadTrip = cache(async (slug: string) => {
-  const { trip } = await getTripLive(slug);
+  const { trip: found } = await getTripLive(slug);
+  // The place named as people search it (lib/searchNames.ts): page, title and description alike.
+  const trip = found ? withSearchName(found) : null;
   return trip ? { trip, detail: trailDetailFrom(trip) } : null;
 });
 
