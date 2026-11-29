@@ -874,6 +874,7 @@ export const EN: Record<string, string> = {
   "Radšej ho presunúť sem": "Move it here instead",
   "Vaše plány": "Your plans",
   "Minulý plán": "Last plan",
+  "Zmena uložená": "Change saved",
   "Použiť znova": "Use again",
   "Použiť znova minulý plán, okrem dňa": "Use the last plan again, except the day",
   "Uložené.": "Saved.",
