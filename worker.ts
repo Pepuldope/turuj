@@ -104,6 +104,57 @@ function pageFile(req: Request, url: URL): string | null {
   return `http://assets.local/cdn-cgi/_next_cache/${table.buildId}/route-cache/APP_PAGE/${route[1]}/$${name}.cache`;
 }
 
+/** The edge-cache key of a built page's HTML: the deploy's build id is part of it, so a new deploy never serves an old page. */
+function pageKey(url: URL): Request {
+  return new Request(`https://${url.hostname}/__page/${table.buildId}${url.pathname}`, { method: "GET" });
+}
+
+/** Holds the page's own Cache-Control while the copy in the edge cache carries a long one. */
+const OWN_CC = "x-turuj-cc";
+/** A day: the build id in the key retires every copy on the next deploy anyway. */
+const PAGE_KEEP_S = 86400;
+
+/**
+ * Built pages' HTML from Cloudflare's edge cache, else from the deploy's page cache (and kept).
+ * Why (29 Nov 2026): OAI-SearchBot, ChatGPT's search crawler, made 60% of all requests in a week and
+ * got ~3,000 "503 exceeded CPU" answers a day, most on the home page; a kept copy costs no parse.
+ * Only plain HTML loads: the RSC data a tap fetches varies by headers and stays on the fast path.
+ */
+async function cachedFastPage(req: Request, env: Env, ctx: Ctx): Promise<Response | null> {
+  const url = new URL(req.url);
+  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  const plain = cache && req.headers.get("RSC") !== "1" && pageFile(req, url) !== null && url.search === "";
+  if (!plain) return fastPage(req, env);
+  const key = pageKey(url);
+  try {
+    const hit = await cache.match(key);
+    if (hit) {
+      const headers = new Headers(hit.headers);
+      const own = headers.get(OWN_CC);
+      headers.delete(OWN_CC);
+      if (own) headers.set("Cache-Control", own);
+      else headers.delete("Cache-Control");
+      headers.set("Vary", VARY);
+      headers.set("x-turuj-fast", "edge");
+      return new Response(hit.body, { status: hit.status, headers });
+    }
+  } catch {
+    // A cache hiccup must not cost the page.
+  }
+  const res = await fastPage(req, env);
+  if (!res) return null;
+  const kept = new Headers(res.headers);
+  const own = kept.get("Cache-Control");
+  if (own) kept.set(OWN_CC, own);
+  kept.set("Cache-Control", `public, max-age=${PAGE_KEEP_S}`);
+  kept.delete("Set-Cookie");
+  // The key has no RSC headers to vary on; the answer gets its Vary back on a hit.
+  kept.delete("Vary");
+  const [mine, theirs] = res.body ? res.body.tee() : [null, null];
+  ctx.waitUntil(cache.put(key, new Response(theirs, { status: res.status, headers: kept })).catch(() => undefined));
+  return new Response(mine, { status: res.status, headers: res.headers });
+}
+
 async function fastPage(req: Request, env: Env): Promise<Response | null> {
   const url = new URL(req.url);
   const file = pageFile(req, url);
@@ -169,7 +220,7 @@ const worker = {
       return env.ASSETS.fetch(req);
     }
     try {
-      const page = (await fastPage(req, env)) ?? (await keptAnswer(req));
+      const page = (await cachedFastPage(req, env, ctx)) ?? (await keptAnswer(req));
       if (page) return page;
     } catch (err) {
       // Anything odd in the fast path: Next.js answers as before.

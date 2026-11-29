@@ -51,11 +51,11 @@ export function ReviewSheet({ slug, name, onDone }: { slug: string; name: string
         {/* More than the quick choices (C2): an idea for us, or something wrong on this trip. */}
         <p className="text-[13px] text-[var(--muted)]">
           {tx("Chcete nám napísať viac?")}{" "}
-          <LangLink href={`/napiste-nam?vylet=${slug}&nazov=${encodeURIComponent(name)}`} className="font-semibold text-[var(--accent)] underline">
+          <LangLink rel="nofollow" href={`/napiste-nam?vylet=${slug}&nazov=${encodeURIComponent(name)}`} className="font-semibold text-[var(--accent)] underline">
             {tx("Napíšte nám")}
           </LangLink>{" "}
           ·{" "}
-          <LangLink href={`/nahlasit-chybu?vylet=${slug}&nazov=${encodeURIComponent(name)}`} className="font-semibold text-[var(--accent)] underline">
+          <LangLink rel="nofollow" href={`/nahlasit-chybu?vylet=${slug}&nazov=${encodeURIComponent(name)}`} className="font-semibold text-[var(--accent)] underline">
             {tx("Nahlásiť chybu")}
           </LangLink>
         </p>

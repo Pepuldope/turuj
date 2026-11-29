@@ -63,15 +63,18 @@ const NEARBY_COUNT = 14;
 /** Trips without a yearly closure the nearby list always has to offer (C70). */
 const NEARBY_OPEN = 7;
 
+/** A photo's address in full: Google wants https://…, the page's own photos are stored as /photos/…. */
+const fullUrl = (u: string) => (/^https?:/.test(u) ? u : absoluteUrl(u));
+
 /**
  * The photo as a schema.org ImageObject with the credit fields Google's image metadata reads (F17):
  * only for Commons photos. `license` is always set (lib/photoLicense.ts); author fields only when known. Others stay a bare URL.
  */
 function photoImage(photo: PlacePhoto) {
-  if (photoSource(photo) !== "Wikimedia Commons") return photo.url;
+  if (photoSource(photo) !== "Wikimedia Commons") return fullUrl(photo.url);
   return {
     "@type": "ImageObject",
-    contentUrl: photo.url,
+    contentUrl: fullUrl(photo.url),
     license: photoLicenseUrl(photo),
     acquireLicensePage: photo.page,
     ...(photo.author ? { creditText: `${photo.author}, ${photo.license}, Wikimedia Commons`, creator: { "@type": "Person", name: photo.author } } : {}),
@@ -79,7 +82,7 @@ function photoImage(photo: PlacePhoto) {
 }
 
 /** schema.org data: the trail as a place to visit + breadcrumbs (all trips > the nearest town's page > this one). */
-function trailJsonLd(detail: TrailDetail, photo: PlacePhoto | null, town: Town | null, lang: Lang, about: string[], enDescription: string | null, updated: string | null) {
+function trailJsonLd(detail: TrailDetail, photo: PlacePhoto | null, town: Town | null, lang: Lang, about: string[], enDescription: string | null, updated: string | null, mapName?: string) {
   const { trail } = detail;
   const url = absoluteUrl(langPath(lang, `/trasa/${trail.slug}`));
   const start = primaryTrailhead(detail)?.location;
@@ -94,6 +97,8 @@ function trailJsonLd(detail: TrailDetail, photo: PlacePhoto | null, town: Town |
         "@type": "TouristAttraction",
         "@id": `${url}#trail`,
         name: trail.name,
+        // The map's name when the page uses the searched one (lib/searchNames.ts): "Mohyla generála M. R. Štefánika" for Bradlo.
+        ...(mapName ? { alternateName: mapName } : {}),
         url,
         // The page's own "O výlete" text when there is one (Slovak pages); English pages get an English line from the trip data (F18), else the short line.
         ...(about.length ? { description: about.join(" ") } : enDescription ? { description: enDescription } : trail.description ? { description: trail.description } : {}),
@@ -255,7 +260,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
   return (
     <TripAccessProvider slug={trail.slug} parkingLots={parkingLots} transitStops={transitStops} trailStart={trailStart} trail={trailNumbers}>
       <main className="flex flex-1 flex-col bg-[var(--page-sunk)] lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
-        <JsonLd data={trailJsonLd(detail, photo, town, lang, about, lang === "en" ? describeTripEn(trip, detail) : null, loopBack ? null : updated)} />
+        <JsonLd data={trailJsonLd(detail, photo, town, lang, about, lang === "en" ? describeTripEn(trip, detail) : null, loopBack ? null : updated, (trip as { name_osm?: string }).name_osm)} />
         <TrackEvent name="trip_open" data={{ trail: trail.slug }} />
         <TripSeenFlag />
         <div className="mx-auto flex w-full max-w-[640px] flex-col gap-7 px-4 pt-4 pb-6 max-lg:[&_p]:leading-[1.55] md:max-w-[760px] lg:mx-0 lg:gap-5 lg:w-[460px] lg:max-w-none lg:shrink-0 relative lg:overflow-y-auto lg:overscroll-contain">
@@ -332,6 +337,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
               {!photo && (
                 <a
                   href={`${langPath(lang, "/poslat-fotku")}?vylet=${encodeURIComponent(trail.slug)}`}
+                  rel="nofollow"
                   data-umami-event="photo_ask_open"
                   className="inline-flex w-fit items-center gap-1.5 text-[12.5px] font-semibold text-white underline decoration-white/60 underline-offset-2 [text-shadow:0_1px_2px_rgba(0,0,0,.6),0_0_10px_rgba(0,0,0,.45)]"
                 >
@@ -464,6 +470,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
           {/* C2: something wrong on this trip (closed trail, car park, photo) goes straight to us. */}
           <Link
             href={langPath(lang, `/nahlasit-chybu?vylet=${trail.slug}&nazov=${encodeURIComponent(trail.name)}`)}
+            rel="nofollow"
             className="w-fit text-sm text-[var(--muted)] underline"
           >
             {tr(lang, "Nesedí tu niečo? Nahlásiť chybu")}
