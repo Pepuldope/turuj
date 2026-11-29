@@ -760,13 +760,14 @@ function HourRow({ plan, cells }: { plan: DayPlan; cells: RowCell[] }) {
   const marks = sunMarks(plan);
   const cell = (c: RowCell) => {
     const style = c.state === "rain" ? "bg-[var(--warn-bg)] text-[var(--warn)]" : c.state === "storm" ? "bg-[var(--danger-bg)] text-[var(--danger)]" : c.dark ? "text-[var(--night-ink)]" : "text-[var(--muted)]";
-    // The warmth tint only on plain daylight hours: rain, storm and night keep their own look.
+    // The warmth tint only on plain daylight hours: rain, storm and night keep their own look. Square cells, so the tinted
+    // hours read as one band like the day band behind them (Peter, 29 Nov 2026: rounded pills looked terrible).
     const tint = c.state === "plain" && !c.dark ? tempTint(c.temp) : undefined;
     return (
       <span
         key={c.t}
         style={tint ? { background: tint } : undefined}
-        className={`flex min-w-0 flex-col items-center gap-0.5 rounded-lg py-1.5 ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
+        className={`flex min-w-0 flex-col items-center gap-0.5 py-1.5 ${tint ? "" : "rounded-lg"} ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
       >
         {c.kind ? <Sky kind={c.kind} night={c.dark} size={18} onNight={c.dark} /> : <span className="h-[18px]" />}
         {/* The hour's temperature (Peter, 29 Nov 2026), small, under its sky; the hour stays the cell's anchor below it. */}
