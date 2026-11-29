@@ -130,7 +130,8 @@ export function metaDescription(trip: TripDetail, facts: string): string {
     ? `Parkovisko ${p.walk_m <= 150 ? "pri štarte" : `${formatWalk(p.walk_m)} od štartu`}${p.fee === false ? ", zadarmo" : p.fee ? ", platené" : ""}.`
     : null;
   const t = trip.transit;
-  const ride = t ? `${BY[t.mode][0]}: ${t.name}, ${formatWalk(t.walk_m)} od štartu.` : null;
+  // Some stop names come with an empty part from the timetable ("Brezová pod Bradlom,,RD").
+  const ride = t ? `${BY[t.mode][0]}: ${t.name.replace(/\s*,[\s,]*/g, ", ")}, ${formatWalk(t.walk_m)} od štartu.` : null;
   const closed = trip.closure_rule_ids.length ? "Pozor na sezónnu uzáveru." : null;
   const late = "Kedy najneskôr vyraziť a stihnúť návrat za svetla.";
   // Search results cut at about 155 characters: drop the least useful part first.
