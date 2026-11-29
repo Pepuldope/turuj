@@ -1,5 +1,6 @@
 "use client";
 
+import { useModalFocus } from "@/lib/dialogFocus";
 import { UiIcon } from "@/components/UiIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TrailMap } from "@/components/TrailMapClient";
@@ -96,6 +97,8 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
   const t = useT();
   const lang = useLang();
   const { patch } = useSavedTrips();
+  const dlg = useRef<HTMLDivElement>(null);
+  useModalFocus(dlg);
   const [trail, setTrail] = useState<SavedTrail | null>(trip.trail ?? null);
   const [status, setStatus] = useState<Status>(trip.trail ? "locating" : "loading");
   const [fix, setFix] = useState<(LatLng & { accuracy: number }) | null>(null);
@@ -319,7 +322,7 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[var(--background)] pt-[env(safe-area-inset-top)]" role="dialog" aria-modal="true" aria-label={trip.name}>
+    <div ref={dlg} className="fixed inset-0 z-50 flex flex-col bg-[var(--background)] pt-[env(safe-area-inset-top)] outline-none" role="dialog" aria-modal="true" aria-label={trip.name}>
       <header className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-2.5">
         <button type="button" onClick={onClose} className="shrink-0 text-sm font-semibold text-[var(--accent)]">
           ← {t("Moje výlety")}

@@ -4,7 +4,7 @@ import { track } from "@/lib/analytics";
 import { useLang, useT } from "@/lib/i18n";
 import { smoothScroll } from "@/lib/motion";
 import { PLAN_CARD_ID, planDay, stillPlanned } from "@/lib/nextPlan";
-import { usePutPlanBack } from "@/lib/openPlan";
+import { usePutPlanBack, useReusePlan } from "@/lib/openPlan";
 import { planKey, useSavedTrips } from "@/lib/savedTrips";
 import type { SavedTrip } from "@/lib/savedTrips";
 import { useTripSettings } from "@/lib/tripSettings";
@@ -14,23 +14,57 @@ import { UiIcon } from "@/components/UiIcon";
  * The way back to a plan on the planned trip's own page (Peter, 25 Nov 2026, C213): a row at the bottom of
  * the first card, "Váš plán: sobota 28. 11. o 09:00 · Otvoriť". "Otvoriť" puts the plan's day, time, start
  * and stops back on this page and moves down to the plan. Shown while the trip is still ahead; the day
- * after, "Boli ste tu?" takes over (VisitLink here, the answer itself in the VisitRow card).
+ * after, "Boli ste tu?" takes over (VisitLink here, the answer itself in the VisitRow card), and this row turns into
+ * "Minulý plán: sobota 21. 11. o 09:00 · Použiť znova", which puts back everything but the day (C230).
  */
 export function PlanRow({ slug }: { slug: string }) {
   const { trips } = useSavedTrips();
   const { today, date: pageDate } = useTripSettings();
   const putBack = usePutPlanBack();
+  const reuse = useReusePlan();
   const t = useT();
   const lang = useLang();
   const ahead = today ? trips.filter((x) => x.slug === slug && stillPlanned(x, today)).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time)) : [];
   const plan = ahead[0];
-  if (!today || !plan) return null;
-  const day = planDay(plan.date, today, lang);
+  // No plan ahead: the latest one whose day has passed and that was not marked as walked (a walked one has
+  // "Naplánovať znova" in the visit card). Its choices come back only on a tap, never by themselves (C230, Peter's pick).
+  const passed = today && !plan ? trips.filter((x) => x.slug === slug && !x.doneAt && x.date < today).sort((a, b) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time))[0] : undefined;
+  if (!today || (!plan && !passed)) return null;
+  const toPlan = () => document.getElementById(PLAN_CARD_ID)?.scrollIntoView({ block: "start", behavior: smoothScroll() });
   const openIt = (p: SavedTrip) => {
     putBack(p);
     track("plan_open", { from: "trip" });
-    document.getElementById(PLAN_CARD_ID)?.scrollIntoView({ block: "start", behavior: smoothScroll() });
+    toPlan();
   };
+
+  if (!plan && passed) {
+    const was = planDay(passed.date, today, lang);
+    return (
+      <p className="mt-1 flex min-h-10 items-center gap-2 border-t border-[var(--border)] pt-3 text-[14.5px]">
+        <UiIcon name="cal" size={20} className="text-[var(--muted)] max-[379px]:hidden" />
+        <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-1.5">
+          <b className="whitespace-nowrap">{t("Minulý plán")}:</b>
+          <span className="whitespace-nowrap text-[var(--muted)]">
+            {was.word} <span className="font-data text-[17px]">{was.date}</span> {t("o")} <span className="font-data text-[17px]">{passed.time}</span>
+          </span>
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            reuse(passed);
+            track("plan_open", { from: "passed" });
+            toPlan();
+          }}
+          aria-label={t("Použiť znova minulý plán, okrem dňa")}
+          className="-my-2 -mr-2 shrink-0 py-2 pr-2 pl-1 text-sm font-bold text-[var(--accent)] underline underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+        >
+          {t("Použiť znova")}
+        </button>
+      </p>
+    );
+  }
+  if (!plan) return null;
+  const day = planDay(plan.date, today, lang);
 
   // Several plans for this route (C235, Peter's pick B): one chip per plan, the one for the page's day ticked.
   if (ahead.length > 1)

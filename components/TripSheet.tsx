@@ -21,6 +21,7 @@ import { UiIcon } from "@/components/UiIcon";
 import { NearbyTrips } from "@/components/NearbyTrips";
 import { nearestMainTrips, noYearlyClosure, withoutYearlyClosure } from "@/lib/nearbyTrips";
 import { TripAnswers, TripHeaderFacts } from "@/components/TripAnswers";
+import { TripGuide } from "@/components/TripGuide";
 import { TripPlanner } from "@/components/TripPlanner";
 import { TripReviews } from "@/components/TripReviews";
 import { PlanRow } from "@/components/PlanRow";
@@ -49,7 +50,7 @@ import type { Lang } from "@/lib/lang";
 import { describeEn } from "@/lib/describeEn";
 import { describeTripEn } from "@/lib/tripJsonLdEn";
 import { markSigns } from "@/lib/markSigns";
-import { startLines, subtitle } from "@/lib/tripAnswers";
+import { isShortVisit, startLines, subtitle } from "@/lib/tripAnswers";
 import { photoFocus } from "@/lib/photoFocus";
 import { photoLicenseUrl } from "@/lib/photoLicense";
 import { bannerScene, terrainKeyOf } from "@/lib/terrainScene";
@@ -329,7 +330,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 )}
               </div>
               <h1 className={`${h1.length > 30 ? "text-[1.85rem]" : "text-[2.4rem]"} break-words leading-none font-extrabold tracking-tight [text-shadow:0_1px_3px_rgba(0,0,0,.45),0_1px_14px_rgba(0,0,0,.3)]`}>{h1}</h1>
-              {!loopBack && <p className="text-[15px] leading-tight font-bold [text-shadow:0_1px_2px_rgba(0,0,0,.6),0_0_10px_rgba(0,0,0,.45)]">{subtitle(lang, trail.name, trip.destination.kind)}</p>}
+              {!loopBack && <p className="text-[15px] leading-tight font-bold [text-shadow:0_1px_2px_rgba(0,0,0,.6),0_0_10px_rgba(0,0,0,.45)]">{subtitle(lang, trail.name, trip.destination.kind, isShortVisit(trip.destination.kind, ownWalk?.min ?? trail.duration_min))}</p>}
               <p className="text-[13.5px] font-semibold [text-shadow:0_1px_2px_rgba(0,0,0,.6),0_0_10px_rgba(0,0,0,.45)]">
                 {[trail.region_name ? regionIn(lang, trail.region_name) : null, trip ? tr(lang, "štart {name}", { name: trip.start.name }) : null].filter(Boolean).join(" · ")}
               </p>
@@ -421,6 +422,9 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
               />
             }
             outro={
+              <>
+              {/* The hand-written place guide, where one exists (C41 D1): above the question rows, read as the page's own text. */}
+              <TripGuide lang={lang} place={trip.variant_of ?? trail.slug} name={trail.name} kind={trip.destination.kind} />
               <TripAnswers
                 lang={lang}
                 name={trail.name}
@@ -440,6 +444,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 about={about}
                 region={trail.region_name}
               />
+              </>
             }
             trail={{
               path: trip.path.map(([lon, lat, ele]) => [+lon.toFixed(5), +lat.toFixed(5), ele === null ? null : Math.round(ele)]),

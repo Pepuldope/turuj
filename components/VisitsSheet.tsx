@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useModalFocus } from "@/lib/dialogFocus";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { usePlanAgain } from "@/lib/openPlan";
@@ -80,6 +81,9 @@ export function VisitsSheet({
   const stars = useReviewed()[reviewSlug];
   const planAgain = usePlanAgain();
   useScrollLock();
+  // Tab stays in the window; closing gives the focus back to the button that opened it (C98).
+  const dlg = useRef<HTMLDivElement>(null);
+  useModalFocus(dlg);
 
   // Last time: the route walked, and from the plan of that day (while the device still has it) how the group went.
   const walk = lastWalk(visits, trips) ?? { route, plan: null, how: null };
@@ -158,7 +162,7 @@ export function VisitsSheet({
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={tx("Vaše návštevy")} className="fixed inset-0 z-50 grid place-items-center p-4">
+    <div ref={dlg} role="dialog" aria-modal="true" aria-label={tx("Vaše návštevy")} className="fixed inset-0 z-50 grid place-items-center p-4 outline-none">
       <div data-state={motion} className="pres pres-backdrop absolute inset-0 touch-none bg-black/45" onClick={() => leave(onClose)} />
       <div data-state={motion} className="pres pres-pop relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[420px] flex-col gap-3 overflow-y-auto overscroll-contain rounded-[var(--radius-card)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-float)]">
         <div>

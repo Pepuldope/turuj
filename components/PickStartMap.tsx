@@ -1,5 +1,6 @@
 "use client";
 
+import { useModalFocus } from "@/lib/dialogFocus";
 import { useEffect, useRef, useState } from "react";
 import type { Map as MlMap } from "maplibre-gl";
 import { pageLang } from "@/lib/lang";
@@ -33,6 +34,8 @@ export function PickStartMap({ onClose }: { onClose: (picked: boolean) => void }
   const { start, pickPoint } = useUserLocation();
   const t = useT();
   const boxRef = useRef<HTMLDivElement>(null);
+  const dlg = useRef<HTMLDivElement>(null);
+  useModalFocus(dlg);
   const [map, setMap] = useState<MlMap | null>(null);
   const startRef = useRef(start);
 
@@ -70,7 +73,7 @@ export function PickStartMap({ onClose }: { onClose: (picked: boolean) => void }
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-[70] bg-[var(--background)]" role="dialog" aria-modal="true" aria-label={t("Vybrať bod na mape")}>
+    <div ref={dlg} className="fixed inset-0 z-[70] bg-[var(--background)] outline-none" role="dialog" aria-modal="true" aria-label={t("Vybrať bod na mape")}>
       <div ref={boxRef} className="h-full w-full" />
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-[2] -translate-x-1/2 -translate-y-full">
         <PickPin />

@@ -1,5 +1,6 @@
 "use client";
 
+import { useModalFocus } from "@/lib/dialogFocus";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -196,6 +197,9 @@ export function TopBar() {
       document.removeEventListener("keydown", onKey);
     };
   }, [panel]);
+
+  // While the menu or the account panel is open, Tab stays in the bar and the panel; closing gives the focus back to its button (C98).
+  useModalFocus(boxRef, panel !== null);
 
   const toggle = (p: Exclude<Panel, null>) => setPanel((cur) => (cur === p ? null : p));
   const initial = account ? (account.name ?? account.email).trim().charAt(0).toUpperCase() : null;

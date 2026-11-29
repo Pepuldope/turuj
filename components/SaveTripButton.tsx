@@ -130,6 +130,43 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       (saved.withKids ?? false) !== withKids ||
       saved.hikeMin !== hikeMin);
 
+  // A saved plan saves its own changes while it is edited (C234, Peter 26 + 29 Nov 2026: "only if its already been saved
+  // and you are just editing it"). It starts only once the page has shown this plan exactly as saved (opened with
+  // "Otvoriť", or the same choices), so a trip opened fresh from the home list with other defaults never overwrites a
+  // plan: that one keeps "Uložiť zmeny". A new day is not an edit (it is another plan, C235), so the day never autosaves.
+  const savedKey = saved ? planKey(saved) : null;
+  const sameStops = saved !== null && JSON.stringify(saved.stops ?? []) === JSON.stringify(stops);
+  const [editing, setEditing] = useState<string | null>(null);
+  if (savedKey && !changed && sameStops && !loading && editing !== savedKey) setEditing(savedKey);
+  const [autoSaved, setAutoSaved] = useState(0);
+  const autoKey = saved && editing === savedKey && (changed || !sameStops) && saved.date === date && !loading && status !== "saving" ? savedKey : null;
+  useEffect(() => {
+    if (!autoKey || !time) return;
+    const id = window.setTimeout(() => {
+      patch(autoKey, {
+        time,
+        start: start ? { lat: start.lat, lon: start.lon, label: start.label } : null,
+        driveMin,
+        hikeMin,
+        travel,
+        transit,
+        withKids,
+        fixed,
+        profile,
+        stops,
+      });
+      setAutoSaved(Date.now());
+      track("plan_autosave", { trail: slug });
+    }, 600);
+    return () => window.clearTimeout(id);
+  }, [autoKey, time, start, driveMin, hikeMin, travel, transit, withKids, fixed, profile, stops, patch, slug]);
+  // The green box says "Zmena uložená" for a few seconds after a change was saved by itself.
+  useEffect(() => {
+    if (!autoSaved) return;
+    const id = window.setTimeout(() => setAutoSaved(0), 4000);
+    return () => window.clearTimeout(id);
+  }, [autoSaved]);
+
   async function onSave(from: SaveFrom = "card", move = false) {
     setTouched(true);
     // While the drive or the trains load, the plan is still missing them: saving now would keep a wrong day.
@@ -203,7 +240,10 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
 
   return {
     saved,
-    changed,
+    /** Changed but not saved by itself: the plan was not shown as saved first (opened fresh with other choices). */
+    changed: changed && editing !== savedKey,
+    /** A change was just saved by itself (C234): the green box says so for a moment. */
+    autoSaved: autoSaved > 0,
     /** How many plans this route has (this day's included). */
     plans: own.length,
     closedDay,
@@ -322,7 +362,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
               </span>
               <div className="min-w-0 flex-1 leading-tight">
                 <p role="status" className="text-[15px] font-bold">
-                  {t("Uložené")}
+                  {saving.autoSaved ? t("Zmena uložená") : t("Uložené")}
                 </p>
                 <p className="text-[14.5px]">
                   {/* Two pieces that never break inside: on a 320 px phone "o 08:00" goes under the day as one piece. */}

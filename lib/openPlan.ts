@@ -55,6 +55,24 @@ export function usePutPlanBack(): (trip: SavedTrip) => void {
 }
 
 /**
+ * The way back to a plan whose day has passed (Peter, 26 Nov 2026, C230: "your previous defaults there ... except the
+ * day"), on a tap of "Použiť znova" in PlanRow: the plan's departure time, way of travel, kids, start and stops come
+ * back on this page; the day stays the one the page has, because the plan's day is over. A new plan is saved as usual.
+ */
+export function useReusePlan(): (trip: SavedTrip) => void {
+  const { update } = useTripSettings();
+  const { setManualStart } = useUserLocation();
+  return useCallback(
+    (trip: SavedTrip) => {
+      update({ time: trip.time, ...(trip.travel ? { travel: trip.travel } : {}), ...(trip.withKids !== undefined ? { withKids: trip.withKids } : {}) });
+      if (trip.start) setManualStart(trip.start, "remembered");
+      setTripStops(trip.slug, trip.stops ?? []);
+    },
+    [update, setManualStart]
+  );
+}
+
+/**
  * "Naplánovať znova" on a visited place (Peter, 26 Nov 2026: "easily copy paste it and go on it again"): opens
  * the route walked last time at its plan card. When that visit came from a saved plan that is still on the
  * device, the plan's departure time, way of travel, kids, start and stops are put back; never its day, which
