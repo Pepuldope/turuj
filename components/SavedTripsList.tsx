@@ -430,7 +430,7 @@ function TripCard({
                   onClick={send}
                   className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]"
                 >
-                  {sender.copied ? t("Skopírované, vložte do chatu") : t("Poslať")}
+                  {t("Poslať")}
                 </button>
               )}
               <button

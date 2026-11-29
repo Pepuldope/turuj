@@ -114,9 +114,10 @@ export function ScrollStrip({
       aria-label={dir < 0 ? arrows.prev : arrows.next}
       tabIndex={-1}
       onClick={() => page(dir)}
-      className={`absolute top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--accent)] shadow-sm transition-opacity duration-150 pointer-fine:grid hover:border-[var(--accent)] motion-reduce:transition-none ${dir < 0 ? "-left-2 rotate-180" : "-right-2"} ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      // Big and filled, so they read as buttons on the strip rather than a faint hint (Peter, 29 Nov 2026).
+      className={`absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] shadow-[0_2px_8px_rgba(20,35,59,0.35)] ring-2 ring-[var(--card-bg)] transition-[opacity,scale] duration-150 pointer-fine:grid hover:scale-110 motion-reduce:transition-none ${dir < 0 ? "-left-1 rotate-180" : "-right-1"} ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
-      <UiIcon name="chev" size={16} />
+      <UiIcon name="chev" size={22} />
     </button>
   );
   return (
