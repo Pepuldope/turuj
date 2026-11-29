@@ -264,16 +264,6 @@ export function tempHint(cells: RowCell[]): { kind: "cold"; at: number; temp: nu
   return null;
 }
 
-/**
- * A faint warmth tint for an hour cell: blue on a cold hour, orange on a hot one, nothing in between, so the warmest or
- * the hottest stretch shows without reading numbers.
- */
-export function tempTint(temp: number | null): string | undefined {
-  if (temp === null) return undefined;
-  if (temp <= 5) return `color-mix(in srgb, var(--temp-cold) ${Math.round(Math.min(30, 8 + (5 - temp) * 2))}%, transparent)`;
-  if (temp >= 22) return `color-mix(in srgb, var(--temp-hot) ${Math.round(Math.min(36, 8 + (temp - 22) * 2.5))}%, transparent)`;
-  return undefined;
-}
 
 /**
  * The row's background: night, a soft peach edge at sunrise and sunset, day. It carries meaning (where the

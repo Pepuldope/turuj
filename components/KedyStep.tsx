@@ -42,7 +42,7 @@ import {
   sunMarks,
 } from "@/lib/kedyTimeline";
 import type { BarPiece, KedyCandidate, KedyCard, KedyWarning, RowCell, WarnFix } from "@/lib/kedyTimeline";
-import { tempHint, tempTint } from "@/lib/kedyTimeline";
+import { HOT_DAY, tempHint } from "@/lib/kedyTimeline";
 import { usePlanDay } from "@/lib/planDay";
 import { edgeScroll, latestThumbMin } from "@/lib/trackDrag";
 import { getSunTimes } from "@/lib/sun";
@@ -760,28 +760,26 @@ function HourRow({ plan, cells }: { plan: DayPlan; cells: RowCell[] }) {
   const marks = sunMarks(plan);
   const cell = (c: RowCell) => {
     const style = c.state === "rain" ? "bg-[var(--warn-bg)] text-[var(--warn)]" : c.state === "storm" ? "bg-[var(--danger-bg)] text-[var(--danger)]" : c.dark ? "text-[var(--night-ink)]" : "text-[var(--muted)]";
-    // The warmth tint only on plain daylight hours: rain, storm and night keep their own look. Square cells, so the tinted
-    // hours read as one band like the day band behind them (Peter, 29 Nov 2026: rounded pills looked terrible).
-    const tint = c.state === "plain" && !c.dark ? tempTint(c.temp) : undefined;
+    // Apple's order (Peter, 29 Nov 2026): the hour on top, the sky, the temperature under it. No warmth tint (it blended
+    // with the sun glyphs): a cold or a hot hour colours only its number.
+    const tempInk =
+      c.dark || c.state !== "plain" || c.temp === null ? "" : c.temp >= HOT_DAY ? "text-[var(--warn)]" : c.temp <= 0 ? "text-[var(--temp-cold-ink)]" : "text-[var(--foreground)]";
     return (
       <span
         key={c.t}
-        style={tint ? { background: tint } : undefined}
-        className={`flex min-w-0 flex-col items-center gap-0.5 py-1.5 ${tint ? "" : "rounded-lg"} ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
+        className={`flex min-w-0 flex-col items-center gap-1 rounded-lg py-1.5 ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
       >
+        <span className="font-data text-[12px] leading-none font-semibold opacity-80">{c.h}</span>
         {c.kind ? <Sky kind={c.kind} night={c.dark} size={18} onNight={c.dark} /> : <span className="h-[18px]" />}
-        {/* The hour's temperature (Peter, 29 Nov 2026), small, under its sky; the hour stays the cell's anchor below it. */}
-        <span className={`font-data h-[13px] text-[11px] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap ${c.dark || c.state !== "plain" ? "" : "text-[var(--foreground)]"}`}>
-          {/* A plain hyphen: the true minus sign made "−10°" too wide for an hour cell. */}
-          {c.temp !== null ? `${c.temp}°` : ""}
-        </span>
-        <span className="font-data text-[13px] leading-none font-semibold opacity-75">{c.h}</span>
+        {/* A plain hyphen: the true minus sign made "−10°" too wide for an hour cell. */}
+        <span className={`font-data h-[13px] text-[12px] leading-none font-bold tracking-[-0.04em] whitespace-nowrap ${tempInk}`}>{/* "-10°" and colder don't fit a cell with the degree sign. */}
+        {c.temp !== null ? (c.temp <= -10 ? String(c.temp) : `${c.temp}°`) : ""}</span>
       </span>
     );
   };
   return (
     <div>
-      <div className="grid rounded-xl" style={{ gridTemplateColumns: `repeat(${SCALE_HOURS.length}, minmax(0, 1fr))`, background: dayBand(plan) }} role="img" aria-label={t("Počasie hodinu po hodine")}>
+      <div className="grid rounded-xl" style={{ gridTemplateColumns: `repeat(${SCALE_HOURS.length}, minmax(0, 1fr))`, background: dayBand(plan, 2) }} role="img" aria-label={t("Počasie hodinu po hodine")}>
         {cells.map(cell)}
       </div>
       <div aria-hidden="true" className="relative h-12">

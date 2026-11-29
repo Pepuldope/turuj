@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tempHint, tempTint } from "@/lib/kedyTimeline";
+import { tempHint } from "@/lib/kedyTimeline";
 import type { RowCell } from "@/lib/kedyTimeline";
 
 const row = (temps: (number | null)[], darkBefore = 7, darkAfter = 17): RowCell[] =>
@@ -20,11 +20,3 @@ describe("tempHint", () => {
   });
 });
 
-describe("tempTint", () => {
-  it("tints only cold and hot hours", () => {
-    expect(tempTint(15)).toBeUndefined();
-    expect(tempTint(null)).toBeUndefined();
-    expect(tempTint(-5)).toContain("--temp-cold");
-    expect(tempTint(30)).toContain("--temp-hot");
-  });
-});
