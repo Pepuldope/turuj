@@ -11,7 +11,7 @@ import { LUNCH, stopFor, useTripStops, visits } from "@/lib/tripStops";
 import type { TripStop } from "@/lib/tripStops";
 import { Reveal } from "@/components/Reveal";
 import { ShowMore, shownRows } from "@/components/ShowMore";
-import { LunchTime, WaySwitch, useLunchPick } from "@/components/StopsRow";
+import { LunchTime, WaySwitch, useAtTurn, useLunchPick } from "@/components/StopsRow";
 import { floorTo5 } from "@/lib/days";
 import { formatDurationShort, formatTime as clock } from "@/lib/format";
 import { useLang, useT } from "@/lib/i18n";
@@ -61,6 +61,7 @@ export function PoiList({
   const lang = useLang();
   const day = usePlanDay();
   const lunch = useLunchPick(slug);
+  const atTurn = useAtTurn(slug);
   const [all, setAll] = useState(false);
   // Motion only once the visitor has pressed something: the stops come out of storage right after hydration, and that is not an event.
   const [touched, setTouched] = useState(false);
@@ -140,6 +141,7 @@ export function PoiList({
                         <LunchTime lunch={lunch} at={s.at} onPick={(at) => stops.patch(LUNCH.id, { at })} />
                       ) : null
                     }
+                    atTurn={atTurn(s.id)}
                     onWay={(way) => stops.setWay(s.id, way)}
                     onRemove={() => {
                       setTouched(true);
@@ -316,6 +318,7 @@ function PickedRow({
   loop,
   near,
   lunchTime,
+  atTurn,
   onWay,
   onRemove,
 }: {
@@ -324,11 +327,14 @@ function PickedRow({
   loop: boolean;
   near?: LatLng;
   lunchTime: React.ReactNode;
+  atTurn: boolean;
   onWay: (way: NonNullable<TripStop["way"]>) => void;
   onRemove: () => void;
 }) {
   const t = useT();
   const isLunch = stop.id === LUNCH.id;
+  // A loop, the lunch break and a place at the turn are passed once: no way picker.
+  const twoWays = !loop && !isLunch && !atTurn;
   // The lunch break has no pin.
   const row = usePinRow(p ? `poi-${p.id}` : null);
   const colour = p ? POI_COLOUR[p.kind] : POI_COLOUR.obcerstvenie;
@@ -367,10 +373,11 @@ function PickedRow({
           <UiIcon name="check" size={20} />
         </button>
       </div>
-      {((!loop && !isLunch) || lunchTime) && (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pb-1 pl-[54px]">
-          {!loop && !isLunch && <WaySwitch name={stop.name} way={stop.way} onPick={onWay} />}
-          {lunchTime}
+      {lunchTime && <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pb-1 pl-[54px]">{lunchTime}</div>}
+      {/* Its own line, the width of the row, so a phone fits the three choices (Peter, 29 Nov 2026). */}
+      {twoWays && (
+        <div className="pt-1 pb-1">
+          <WaySwitch name={stop.name} way={stop.way} onPick={onWay} />
         </div>
       )}
     </div>

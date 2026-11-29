@@ -36,7 +36,7 @@ import type { StepDef } from "@/components/PlanStep";
 import { ParkingOptions, feeLabel, parkingTitle, summaryWalk } from "@/components/ParkingBlock";
 import { NoStartNote, PlanStartAsk } from "@/components/PlanStartAsk";
 import { tripsBehind } from "@/components/CameFrom";
-import { StopsRow } from "@/components/StopsRow";
+import { StopsRow, publishTurnPlaces } from "@/components/StopsRow";
 import { GoalStayRow } from "@/components/GoalStayRow";
 import { SunArc } from "@/components/SunArc";
 import { DayMapLegend } from "@/components/DayMapLegend";
@@ -160,7 +160,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   const tripPlan = useTripPlan(sun, rideTo, baseHikeMin, transitAccess && stop?.mode === "vlak" ? stop.location : null, transitAccess, trip.slug, walking ? walkThere : null, stayMin);
   const { plan, date, time, driveMin, roadMin, driveApprox, driveStatus, rail } = tripPlan;
   // The stops the group added stand on the walk where it passes them (lunch at the goal).
-  const { stops, minutes: stopMin } = useTripStops(trip.slug);
+  const { stops, minutes: stopMin, setWay } = useTripStops(trip.slug);
   // Stops belong to this visit: opening another trip or the list forgets them (a saved trip keeps
   // its own copy); the route comparison and the loop of this trip keep them, and so does a trip the
   // back link can still lead back to.
@@ -186,6 +186,23 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       }, goalAt * walkOnlyMin < elapsed ? stayMin : 0);
     return Math.min(1, Math.max(0, (elapsed - before) / walkOnlyMin));
   }, [walkProfile, lunchTime, hikeStartMs, stops, walkOnlyMin, stayMin]);
+  // Places the walk passes only once, at the turn (under 10 min of walking between the two passes): no way
+  // picker on their row, and a stop there counts once even if an older plan said both ways.
+  const turnIds = useMemo(() => {
+    if (!walkProfile || walkProfile.loop) return undefined;
+    return (walkProfile.places ?? [])
+      .filter((p) => p.back !== null && Math.abs(p.back - p.out) * walkOnlyMin < 10)
+      .map((p) => p.id)
+      .join(" ");
+  }, [walkProfile, walkOnlyMin]);
+  useEffect(() => {
+    publishTurnPlaces(trip.slug, turnIds);
+    return () => publishTurnPlaces(trip.slug, undefined);
+  }, [trip.slug, turnIds]);
+  useEffect(() => {
+    const ids = turnIds?.split(" ") ?? [];
+    for (const s of stops) if (s.way && s.way !== "tam" && ids.includes(s.id)) setWay(s.id, "tam");
+  }, [turnIds, stops, setWay]);
   const profile = useMemo(() => {
     if (!walkProfile || (!stops.length && !stayMin)) return walkProfile;
     // The time at the goal first: arrive, look round, then lunch there if it's at the goal too.

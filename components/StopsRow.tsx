@@ -151,30 +151,53 @@ export function LunchTime({ lunch, at, onPick }: { lunch: LunchPick; at: string 
 }
 
 /**
- * Stop on the way there, back, or both times (a there-and-back walk passes each place twice): a small
- * dropdown, the phone's own picker, so it fits beside the stop instead of a three-button switch.
+ * Stop on the way there, back, or both times (a there-and-back walk passes each place twice): its own line
+ * under the stop, "Ktorým smerom:" and three buttons (Peter, 29 Nov 2026: the small dropdown was easy to miss).
  */
 export function WaySwitch({ name, way, onPick }: { name: string; way: StopWay | undefined; onPick: (way: StopWay) => void }) {
   const t = useT();
+  const now = way ?? "tam";
   return (
-    // Same as LunchTime: visible pill at 13 px, the invisible picker on top at 16 px (no iPhone zoom).
-    <span className="relative inline-flex h-7 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] pr-6 pl-2.5 text-[13px] font-semibold text-[var(--foreground)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--accent)]">
-      <span aria-hidden>{t(WAYS.find(([w]) => w === (way ?? "tam"))?.[1] ?? WAYS[0][1])}</span>
-      <select
-        value={way ?? "tam"}
-        onChange={(e) => onPick(e.target.value as StopWay)}
-        aria-label={t("Kedy sa zastavíte: {name}", { name: t(name) })}
-        className="absolute inset-0 h-full w-full cursor-pointer appearance-none text-base opacity-0"
-      >
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span className="text-[13px] font-semibold text-[var(--muted)]">{t("Ktorým smerom:")}</span>
+      <div role="group" aria-label={t("Kedy sa zastavíte: {name}", { name: t(name) })} className="grid min-w-[232px] flex-1 grid-cols-[auto_auto_1fr] gap-[3px] rounded-xl bg-[var(--segment-bg)] p-[3px]">
         {WAYS.map(([w, label]) => (
-          <option key={w} value={w}>
+          <button
+            key={w}
+            type="button"
+            aria-pressed={now === w}
+            onClick={() => onPick(w)}
+            className={`min-h-9 rounded-[10px] px-3 text-[13px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+              now === w ? "bg-[var(--accent)] text-[var(--accent-contrast)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"
+            }`}
+          >
             {t(label)}
-          </option>
+          </button>
         ))}
-      </select>
-      <span aria-hidden className="pointer-events-none absolute right-2 text-[10px] text-[var(--muted)]">
-        ▼
-      </span>
-    </span>
+      </div>
+    </div>
   );
+}
+
+// Places the walk passes only once, right at the turn (a hut at the goal): there or back is the same stop, so
+// their row has no way picker. The planner knows where each place is on the walk; PoiList reads it from here.
+const TURN_EVENT = "turuj-turn-places";
+let turnPlaces: Record<string, string | undefined> = {};
+
+function subscribeTurn(cb: () => void) {
+  window.addEventListener(TURN_EVENT, cb);
+  return () => window.removeEventListener(TURN_EVENT, cb);
+}
+
+/** Ids of the trip's places at the turn, joined by spaces ("" when none, undefined until the planner has them). */
+export function publishTurnPlaces(slug: string, ids: string | undefined) {
+  if (turnPlaces[slug] === ids) return;
+  turnPlaces = { ...turnPlaces, [slug]: ids };
+  window.dispatchEvent(new Event(TURN_EVENT));
+}
+
+/** Whether a place of this trip sits at the turn of the walk. */
+export function useAtTurn(slug: string): (id: string) => boolean {
+  const ids = useSyncExternalStore(subscribeTurn, () => turnPlaces[slug], () => undefined);
+  return (id: string) => !!ids && ids.split(" ").includes(id);
 }
