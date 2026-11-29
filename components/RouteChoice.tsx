@@ -65,6 +65,7 @@ export function RoutesStep({ n, slug, routes, walks, map }: Props) {
       id="route"
       n={n}
       title={t("Kadiaľ pôjdete")}
+      icon="boot"
       summary={
         <>
           {routeNameIn(lang, routeLabel(current))} · <span className="font-data">{formatDuration(numbers[at].min)}</span>

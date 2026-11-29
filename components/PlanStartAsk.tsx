@@ -123,7 +123,8 @@ export function NoStartNote({ children }: { children: string }) {
       </span>
       <div className="flex min-w-0 flex-col items-start gap-2">
         <p className="text-sm text-[var(--foreground)]">{children}</p>
-        <button type="button" onClick={toCard} className="min-h-10 cursor-pointer rounded-full bg-[var(--accent)] px-3 py-1.5 text-sm font-bold text-[var(--accent-contrast)] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+        <button type="button" onClick={toCard} className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-1.5 text-sm font-bold text-[var(--accent-contrast)] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+          <UiIcon name="pin" size={15} />
           {t("Zadať štart")}
         </button>
       </div>

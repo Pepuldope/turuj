@@ -520,6 +520,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           id="places"
           n={placesN}
           title={t("Zastávky a prestávky")}
+          icon="cup"
           // The stops alone push the walk past sunset: the step's own box (PoiList, R1w) says why and how out.
           warn={ready && stopsAdvice(plan, stops.map((s) => ({ id: s.id, name: s.name, minutes: s.min }))) !== null}
           summary={
@@ -548,7 +549,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           {places}
         </PlanStep>
 
-        <PlanStep id="access" n={accessN} title={t("Ako pôjdete")} summary={accessSummary}>
+        <PlanStep id="access" n={accessN} title={t("Ako pôjdete")} icon={walking ? "walker" : transit ? "bus" : "car"} summary={accessSummary}>
           <NoStartNote>{t("Bez štartu nepočítame cestu autom ani autobusom.")}</NoStartNote>
           <TravelSwitch roadMin={roadMin} busTotal={stopTotals[stopChoice] ?? null} busPending={stopsPending} noCar={noCar} noBus={noBus} walkMin={walkThere} walking={walking} onWalk={setOnFoot} />
           {/* The sub-heading follows the choice (Peter, 2026-11-13, mockup D1): where to park, or where to get off; on foot there is none. */}
@@ -576,7 +577,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           {transit && <TransitHandoff plan={plan} rail={rail} />}
         </PlanStep>
 
-        <PlanStep id="when" n={whenN} title={t("Kedy")} warn={kedy.warn} summary={kedy.summary}>
+        <PlanStep id="when" n={whenN} title={t("Kedy")} icon="cal" warn={kedy.warn} summary={kedy.summary}>
           <NoStartNote>{t("Bez štartu nevieme, kedy vyraziť ani kedy budete doma.")}</NoStartNote>
           <KedyBody {...kedyProps} />
         </PlanStep>

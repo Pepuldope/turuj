@@ -1419,8 +1419,9 @@ function StartReminder() {
             // Ready to type once it is back in view.
             setTimeout(() => (document.querySelector("[data-start-search]") as HTMLInputElement | null)?.focus({ preventScroll: true }), 450);
           }}
-          className="h-9 shrink-0 rounded-lg bg-[var(--accent)] px-3.5 text-sm font-bold text-[var(--accent-contrast)]"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 text-sm font-bold text-[var(--accent-contrast)]"
         >
+          <UiIcon name="pin" size={15} />
           {t("Vybrať štart")}
         </button>
       </div>
