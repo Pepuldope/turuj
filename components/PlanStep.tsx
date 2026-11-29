@@ -512,6 +512,7 @@ export function PlanStep({
     <section
       ref={sectionRef}
       aria-label={title}
+      data-step-open={open || undefined}
       className={`overflow-hidden rounded-[14px] bg-[var(--card-bg)] transition-[border-color,box-shadow] duration-200 ${
         open ? "border-2 border-[var(--accent)] shadow-[var(--shadow-float)]" : "border-[1.5px] border-[var(--card-edge)]"
       }`}
@@ -638,8 +639,16 @@ function useFloatingNext(
         const bottom = window.innerHeight;
         const onScreen = s.top < bottom - 140 && s.bottom > 120;
         if (onScreen) seen = true;
+        // Several steps can be open at once: no way back to this one while another open step is in view.
+        const otherInView =
+          !onScreen &&
+          [...document.querySelectorAll<HTMLElement>("section[data-step-open]")].some((el) => {
+            if (el === sec) return false;
+            const r = el.getBoundingClientRect();
+            return r.top < bottom - 140 && r.bottom > 120;
+          });
         // Under the top edge (the step's header and some body showing) and the button below the bottom edge.
-        const mode = onScreen ? (b.top > bottom - 8 ? "next" : null) : s.bottom <= 120 ? "up" : seen ? "down" : null;
+        const mode = onScreen ? (b.top > bottom - 8 ? "next" : null) : otherInView ? null : s.bottom <= 120 ? "up" : seen ? "down" : null;
         setAt((prev) => {
           if (!mode) return null;
           const next = { left: Math.round(s.left), width: Math.round(s.width), mode } as const;
