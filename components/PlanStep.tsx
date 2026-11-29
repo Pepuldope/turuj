@@ -52,11 +52,6 @@ let keptDone: Record<string, boolean> = {};
 
 const StepsContext = createContext<StepsApi | null>(null);
 
-/** The plan's steps, for a part of a step that opens another (the start's "Zadať štart"); null outside the plan. */
-export function usePlanSteps(): Pick<StepsApi, "openStep" | "isOpen"> | null {
-  return useContext(StepsContext);
-}
-
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The gap kept between what a scroll brings up and the edge above it. */
@@ -441,7 +436,6 @@ export function PlanStep({
   title,
   summary,
   warn = false,
-  gate,
   children,
 }: {
   id: string;
@@ -451,11 +445,6 @@ export function PlanStep({
   summary: ReactNode;
   /** The pick has a problem (too late a start): the summary carries the warning sign. */
   warn?: boolean;
-  /**
-   * The step wants an answer before "Ďalej" (the start, Peter's testers 29 Nov 2026: people went past it): the button
-   * says `label` and leads into the step instead, and a quiet `skip` link goes on without it.
-   */
-  gate?: { label: string; skip: string };
   children: ReactNode;
 }) {
   const api = useContext(StepsContext)!;
@@ -503,21 +492,18 @@ export function PlanStep({
   const float = useFloatingNext(open && expanded, sectionRef, nextRef);
   const goOn = () => (next ? api.go(id, next.id) : api.toResult(id));
   const nextLabel = next ? t("Ďalej: {n}. {title}", { n: next.n, title: next.title }) : t("Hotovo: pozrite si svoj deň");
-  // A step that wants an answer first: the button leads into it (its first control gets the focus).
-  const intoStep = () => document.getElementById(bodyId)?.querySelector<HTMLElement>("button, input, select, a")?.focus();
   const nextButton = (floating: boolean) => (
     <button
       type="button"
       ref={floating ? undefined : nextRef}
       tabIndex={floating ? -1 : undefined}
-      onClick={gate ? intoStep : goOn}
-      aria-disabled={gate ? true : undefined}
+      onClick={goOn}
       className={`flex min-h-12 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-base font-bold transition-[filter] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-        gate ? "bg-[var(--off-bg)] text-[var(--off-fg)]" : "bg-[var(--accent)] text-[var(--accent-contrast)] hover:brightness-110"
+        "bg-[var(--accent)] text-[var(--accent-contrast)] hover:brightness-110"
       } ${floating ? "shadow-[0_8px_24px_rgba(20,35,59,0.28)]" : ""}`}
     >
-      {gate ? gate.label : nextLabel}
-      {!gate && <UiIcon name={next ? "chev" : "down"} size={16} />}
+      {nextLabel}
+      <UiIcon name={next ? "chev" : "down"} size={16} />
     </button>
   );
   // The open step stands out and the folded ones are quiet, so moving on reads as a change of step, not more of one
@@ -575,15 +561,6 @@ export function PlanStep({
           {/* On to the next choice: the filled accent button (Peter, 2026-11-11), "Späť" stays quiet. */}
           <div className="flex flex-col items-start gap-0.5 pt-1">
             {nextButton(false)}
-            {gate && (
-              <button
-                type="button"
-                onClick={goOn}
-                className="min-h-10 cursor-pointer self-center px-1 text-sm font-semibold text-[var(--muted)] underline underline-offset-2 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
-              >
-                {gate.skip}
-              </button>
-            )}
             {prev && (
               <button
                 type="button"
@@ -601,11 +578,30 @@ export function PlanStep({
       )}
       {float &&
         createPortal(
-          // The same "Ďalej", held at the bottom of the screen (of the plan's column on a wide screen) while this step is
-          // open and its own button is still further down: at the end of a long list it went unseen (testers, 29 Nov 2026).
-          <div className="pres pres-bar fixed bottom-[calc(12px+env(safe-area-inset-bottom))] z-30" data-state="open" style={{ left: float.left, width: float.width }} aria-hidden="true">
-            {nextButton(true)}
-          </div>,
+          float.mode === "next" ? (
+            // The same "Ďalej", held at the bottom of the screen (of the plan's column on a wide screen) while this step is
+            // open and its own button is still further down: at the end of a long list it went unseen (testers, 29 Nov 2026).
+            <div className="pres pres-bar fixed bottom-[calc(12px+env(safe-area-inset-bottom))] z-30" data-state="open" style={{ left: float.left, width: float.width }} aria-hidden="true">
+              {nextButton(true)}
+            </div>
+          ) : (
+            // Scrolled away from the open step (Peter, 29 Nov 2026: easy to overshoot it): one tap brings it back.
+            <div className="pres pres-bar pointer-events-none fixed bottom-[calc(12px+env(safe-area-inset-bottom))] z-30 flex justify-center" data-state="open" style={{ left: float.left, width: float.width }}>
+              <button
+                type="button"
+                onClick={() => api.openStep(id)}
+                className="pointer-events-auto flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-full border-2 border-[var(--accent)] bg-[var(--card-bg)] py-1.5 pr-4 pl-1.5 text-[15px] font-bold text-[var(--accent)] shadow-[0_8px_24px_rgba(20,35,59,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                <span aria-hidden className="font-data grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full bg-[var(--accent)] text-[15px] font-extrabold text-[var(--accent-contrast)]">
+                  {n}
+                </span>
+                <span className="truncate">{t("Späť na krok: {title}", { title })}</span>
+                <span aria-hidden className={float.mode === "up" ? "rotate-180" : ""}>
+                  <UiIcon name="down" size={16} />
+                </span>
+              </button>
+            </div>
+          ),
           document.body
         )}
     </section>
@@ -616,8 +612,12 @@ export function PlanStep({
  * Where the floating "Ďalej" goes (left and width, the step's own), or null while it should not show: the step is
  * open, some of it is on the screen and its own button is below the bottom edge.
  */
-function useFloatingNext(active: boolean, section: React.RefObject<HTMLElement | null>, button: React.RefObject<HTMLButtonElement | null>): { left: number; width: number } | null {
-  const [at, setAt] = useState<{ left: number; width: number } | null>(null);
+function useFloatingNext(
+  active: boolean,
+  section: React.RefObject<HTMLElement | null>,
+  button: React.RefObject<HTMLButtonElement | null>
+): { left: number; width: number; mode: "next" | "up" | "down" } | null {
+  const [at, setAt] = useState<{ left: number; width: number; mode: "next" | "up" | "down" } | null>(null);
   useEffect(() => {
     const sec = section.current;
     const btn = button.current;
@@ -626,6 +626,9 @@ function useFloatingNext(active: boolean, section: React.RefObject<HTMLElement |
       setAt(null);
       return;
     }
+    // "Back to the step" below the step only once the visitor has been at it: on arrival the open first step is
+    // further down the page, and that is no reason to point at it.
+    let seen = false;
     let raf = 0;
     const check = () => {
       cancelAnimationFrame(raf);
@@ -633,12 +636,14 @@ function useFloatingNext(active: boolean, section: React.RefObject<HTMLElement |
         const s = sec.getBoundingClientRect();
         const b = btn.getBoundingClientRect();
         const bottom = window.innerHeight;
+        const onScreen = s.top < bottom - 140 && s.bottom > 120;
+        if (onScreen) seen = true;
         // Under the top edge (the step's header and some body showing) and the button below the bottom edge.
-        const show = s.top < bottom - 140 && s.bottom > 120 && b.top > bottom - 8;
+        const mode = onScreen ? (b.top > bottom - 8 ? "next" : null) : s.bottom <= 120 ? "up" : seen ? "down" : null;
         setAt((prev) => {
-          if (!show) return null;
-          const next = { left: Math.round(s.left), width: Math.round(s.width) };
-          return prev && prev.left === next.left && prev.width === next.width ? prev : next;
+          if (!mode) return null;
+          const next = { left: Math.round(s.left), width: Math.round(s.width), mode } as const;
+          return prev && prev.left === next.left && prev.width === next.width && prev.mode === next.mode ? prev : next;
         });
       });
     };

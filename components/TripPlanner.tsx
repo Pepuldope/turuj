@@ -34,7 +34,7 @@ import type { ShareInfo } from "@/components/ShareButton";
 import { PlanStep, PlanStepsProvider, PlanWarningsRecap, StepInfo } from "@/components/PlanStep";
 import type { StepDef } from "@/components/PlanStep";
 import { ParkingOptions, feeLabel, parkingTitle, summaryWalk } from "@/components/ParkingBlock";
-import { NoStartNote, StartStep } from "@/components/PlanStartAsk";
+import { NoStartNote, PlanStartAsk } from "@/components/PlanStartAsk";
 import { tripsBehind } from "@/components/CameFrom";
 import { StopsRow } from "@/components/StopsRow";
 import { GoalStayRow } from "@/components/GoalStayRow";
@@ -336,14 +336,12 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   // The plan's four choices, each folded to its current pick (components/PlanStep.tsx).
   // A trip with one route has no route choice: its numbers are plain info and the steps count on.
   const routeChoice = routeCount > 1;
-  // Peter, 29 Nov 2026 (testing): Kedy first, as people think ("mám čas v sobotu, čo s ním"), then the start as a step of its
-  // own, the route, stops and breaks, and how to get there. (Was route, stops, access, Kedy: 12 Nov.) Without a route
-  // choice the route is plain info and the numbers count on past it.
-  const whenN = 1;
-  const startN = 2;
-  const routeN = 3;
-  const placesN = routeChoice ? 4 : 3;
+  // Peter, 2026-11-12: route, stops, access, then Kedy last (the whole day is known there). Without a route
+  // choice the first numbered step is the stops. (Kedy first was tried on 29 Nov 2026 and dropped: without a route
+  // you can't know how much of the day the trip takes; Peter may come back to it.)
+  const placesN = routeChoice ? 2 : 1;
   const accessN = placesN + 1;
+  const whenN = accessN + 1;
   const dayWord = !date ? "…" : date === today ? t("Dnes") : today && date === addDaysIso(today, 1) ? t("Zajtra") : longDay(date, lang);
   const accessSummary = walking
     ? t("Pešo")
@@ -351,11 +349,10 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       ? `${t(stop?.mode === "vlak" ? "Vlakom" : "Autobusom")} · ${stop ? `${t("zastávka")} ${stopLabel(stop.name)}` : t("bez zastávky")}`
       : `${t("Autom")} · ${parking ? [parkingTitle(parking.name, t, true), summaryWalk(parking, lang), feeLabel(parking, lang)].filter(Boolean).join(", ") : t("bez parkoviska")}`;
   const steps: StepDef[] = [
-    { id: "when", n: whenN, title: t("Kedy"), open: true },
-    { id: "start", n: startN, title: t("Odkiaľ vyrážate") },
-    ...(routeChoice ? [{ id: "route", n: routeN, title: t("Kadiaľ pôjdete"), fit: "routes" as const }] : []),
-    { id: "places", n: placesN, title: t("Zastávky a prestávky"), fit: "places" as const },
+    ...(routeChoice ? [{ id: "route", n: 1, title: t("Kadiaľ pôjdete"), open: true, fit: "routes" as const }] : []),
+    { id: "places", n: placesN, title: t("Zastávky a prestávky"), open: !routeChoice, fit: "places" as const },
     { id: "access", n: accessN, title: t("Ako pôjdete"), fit: "access" as const },
+    { id: "when", n: whenN, title: t("Kedy") },
   ];
   // The recap "Pred odchodom skontrolujte": every warning the steps show now, in their own words, each with the step that fixes it.
   // Closures are not repeated: the red line next to Uložiť (ClosureGuard) already says it where it is acted on.
@@ -493,14 +490,12 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       {/* Buttons and links here are pointer targets (Tailwind 4 leaves buttons on the arrow); a washed-out one keeps its own cursor. */}
       <section id={PLAN_CARD_ID} data-nosnippet aria-label={t("Váš plán")} className={`${part} scroll-mt-[calc(64px+env(safe-area-inset-top))] lg:scroll-mt-3 [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
         <h2 className="text-[1.35rem] leading-tight font-bold">{t("Váš plán")}</h2>
+        {/* Quiet once there is a start (Peter, 2026-11-11); without one a card asks for it (2026-11-12). Not a step of its
+            own: tried 29 Nov 2026, Peter disliked it. */}
+        <PlanStartAsk />
+
         <PlanDayProvider value={planDay}>
         <PlanStepsProvider steps={steps} resultId="vas-den">
-        <PlanStep id="when" n={whenN} title={t("Kedy")} warn={kedy.warn} summary={kedy.summary}>
-          <KedyBody {...kedyProps} />
-        </PlanStep>
-
-        {/* The start is a step of its own (testers, 29 Nov 2026: the box above the steps got skipped). */}
-        <StartStep n={startN} />
 
         {routeChoice ? (
           routesStep
@@ -578,6 +573,11 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           {accessMap}
           {transit ? <StopOptions /> : <ParkingOptions />}
           {transit && <TransitHandoff plan={plan} rail={rail} />}
+        </PlanStep>
+
+        <PlanStep id="when" n={whenN} title={t("Kedy")} warn={kedy.warn} summary={kedy.summary}>
+          <NoStartNote>{t("Bez štartu nevieme, kedy vyraziť ani kedy budete doma.")}</NoStartNote>
+          <KedyBody {...kedyProps} />
         </PlanStep>
 
         <div id="vas-den" className="flex scroll-mt-[calc(64px+env(safe-area-inset-top))] flex-col gap-4 lg:scroll-mt-3">
