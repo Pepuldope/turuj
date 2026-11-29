@@ -809,17 +809,12 @@ function TempHint({ cells }: { cells: RowCell[] }) {
   const hint = tempHint(cells);
   if (!hint) return null;
   const deg = (n: number) => `${String(n).replace("-", "−")}\u00a0°C`;
-  if (hint.kind === "cold")
-    return (
+  // The hot line is a warning: it sits in the warnings card (Warnings). Here only the cold day's quiet line.
+  if (hint.kind !== "cold") return null;
+  return (
       <p className="text-[13.5px] leading-snug font-semibold text-[var(--temp-cold-ink)]">
         {t("Najteplejšie okolo {time} ({temp}).", { time: `${hint.at}:00`, temp: deg(hint.temp) })}
       </p>
-    );
-  return (
-    <p className="flex items-start gap-1.5 text-[13.5px] leading-snug font-semibold text-[var(--warn)]">
-      <UiIcon name="warn" size={15} className="mt-0.5 shrink-0" />
-      <span>{t("Horúco od {from}:00 do {to}:00 (až {temp}), vyrazte skôr.", { from: hint.from, to: hint.to, temp: deg(hint.temp) })}</span>
-    </p>
   );
 }
 
@@ -910,7 +905,7 @@ export function KedyBody(p: KedyProps) {
                 <>
                   <StartBlock plan={plan} strip={strip} cells={cells!} way={way} late={homeAfterSunset} onSet={setStart} onTyped={p.onTyped} />
                   {!strip && <p className="text-sm text-[var(--muted)]">{p.weather.loading ? t("Načítavame predpoveď počasia…") : p.weather.strip ? t("Predpoveď na tento deň ešte nie je.") : ""}</p>}
-                  <Warnings warnings={warnings} leg={leg} onFix={apply} />
+                  <Warnings warnings={warnings} cells={cells} leg={leg} onFix={apply} />
                   {limit && (
                     <p className="text-[13.5px] text-[var(--muted)]">
                       {t(leg ? "Najneskôr vyrazte o" : "Najneskôr začnite túru o")} <span className="font-data text-[17px] font-semibold text-[var(--time)]">{limit}</span>
@@ -930,10 +925,13 @@ export function KedyBody(p: KedyProps) {
   );
 }
 
-function Warnings({ warnings, leg, onFix }: { warnings: KedyWarning[]; leg: boolean; onFix: (f: WarnFix) => void }) {
+function Warnings({ warnings, cells, leg, onFix }: { warnings: KedyWarning[]; cells: RowCell[] | null; leg: boolean; onFix: (f: WarnFix) => void }) {
   const t = useT();
   const lang = useLang();
-  if (warnings.length === 0) return null;
+  const hint = cells ? tempHint(cells) : null;
+  const hot = hint?.kind === "hot" ? hint : null;
+  if (warnings.length === 0 && !hot) return null;
+  const danger = warnings.some((w) => w.tone === "danger");
   const link = (fix: WarnFix): ReactNode => {
     const time = <span className="font-data text-[16px]">{fix.start.replace(/^0/, "")}</span>;
     if (fix.kind === "day") {
@@ -957,8 +955,21 @@ function Warnings({ warnings, leg, onFix }: { warnings: KedyWarning[]; leg: bool
       </>
     );
   };
+  // A card of its own, a little apart from the slider (Peter, 29 Nov 2026): it reads as "this needs solving" and stays tidy.
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul
+      className={`mt-2 flex flex-col gap-3 rounded-xl border p-3.5 ${
+        danger ? "border-[color-mix(in_srgb,var(--danger)_35%,transparent)] bg-[var(--danger-bg)]" : "border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--warn-bg)]"
+      }`}
+    >
+      {hot && (
+        <li className="flex items-start gap-2 text-[14.5px] leading-snug font-semibold text-[var(--warn)]">
+          <UiIcon name="warn" size={18} className="mt-0.5" />
+          <span>
+            {t("Horúco od {from}:00 do {to}:00 (až {temp}), vyrazte skôr.", { from: hot.from, to: hot.to, temp: `${String(hot.temp).replace("-", "−")}\u00a0°C` })}
+          </span>
+        </li>
+      )}
       {warnings.map((w) => (
         <li key={w.key} className={`flex items-start gap-2 text-[14.5px] leading-snug font-semibold ${w.tone === "danger" ? "text-[var(--danger)]" : "text-[var(--warn)]"}`}>
           <UiIcon name="warn" size={18} className="mt-0.5" />
