@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-11-23T15:32:17+00:00",
- "osm_data_at": "2026-11-22T21:20:48Z",
+ "generated_at": "2026-11-30T16:20:06+00:00",
+ "osm_data_at": "2026-11-29T21:21:19Z",
  "attribution": "© OpenStreetMap contributors (ODbL); popularity from Wikipedia page views (Wikimedia, CC0)",
  "grid": {
   "lon0": 16.75,
@@ -80,20 +80,20 @@
   "9_7"
  ],
  "levels": 5,
- "km": 19925,
- "pieces": 72800,
+ "km": 19928,
+ "pieces": 72839,
  "level_km": [
-  7970,
-  4981,
-  3586,
+  7971,
+  4982,
+  3587,
   2192,
   1196
  ],
  "cuts": [
-  431,
+  432,
   1328,
-  3249,
-  10592
+  3250,
+  10595
  ],
  "top_goals": [
   {
