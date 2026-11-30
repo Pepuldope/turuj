@@ -111,7 +111,7 @@ export interface TownTrips {
   /** Null outside the season, for the smaller towns and when too few trips fit. */
   holiday: TownHoliday | null;
   /** The other trips within an hour by car that no row shows, nearest first: plain links at the page's end,
-   *  so every trip is a click or two from a town page Google already knows (C253). */
+   *  so every trip is a click or two from a town page Google already knows (C255). */
   more: { slug: string; name: string; carMin: number }[];
 }
 

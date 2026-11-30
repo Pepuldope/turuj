@@ -81,7 +81,7 @@ def load(root):
 def parents_from_slugs(slugs):
     """{route slug: its place's slug} from the slug table (pipeline/slugs.json): a route's key is
     `v|<place key>|<start key>[|alt]`, its place's key is `<place key>`. The table keeps every slug ever
-    given out, so this knows the place of a route that was never in a published file (C253)."""
+    given out, so this knows the place of a route that was never in a published file (C255)."""
     out = {}
     for k, v in slugs.items():
         parts = k.split("|")
