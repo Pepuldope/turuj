@@ -597,7 +597,8 @@ export function BrowseMap({
                 "text-color": NIGHT,
                 "text-halo-color": "#ffffff",
                 "text-halo-width": 1.6,
-                "text-opacity": ["interpolate", ["linear"], ["zoom"], from, 0, from + 0.3, 1] as unknown as ExpressionSpecification,
+                // Full strength from the first zoom they show at: they used to fade in over 0.3 of a zoom level,
+                // and a name left half see-through there read as blurry on phones (Peter, 30 Nov 2026).
               },
             });
           }
