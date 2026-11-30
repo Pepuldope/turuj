@@ -17,6 +17,8 @@ const IN_TOWN_M = 5000;
 
 /** Tiles per row; the rest are on the map. */
 const PER_ROW = 10;
+/** At most this many plain links under the rows (a big town has ~600 trips within an hour). */
+const MORE_MAX = 400;
 
 /** A town worth a home-page button: at least this many well-known trips within half an hour. */
 const KNOWN_TRIPS = 3;
@@ -108,6 +110,9 @@ export interface TownTrips {
   rows: TownRow[];
   /** Null outside the season, for the smaller towns and when too few trips fit. */
   holiday: TownHoliday | null;
+  /** The other trips within an hour by car that no row shows, nearest first: plain links at the page's end,
+   *  so every trip is a click or two from a town page Google already knows (C253). */
+  more: { slug: string; name: string; carMin: number }[];
 }
 
 export function getTown(id: string): Town | null {
@@ -159,7 +164,12 @@ export async function getTownTrips(id: string, lang: Lang = "sk"): Promise<TownT
   const kids = outside.filter((r) => r.trip.family_friendly && r.carMin <= 60);
   rows.push(row("S deťmi do hodiny autom", kids.filter((r) => !shown.has(r.trip.slug))));
   const hour = reach.filter((r) => r.carMin <= 60);
-  return { town, total: reach.length, withinHour: hour.length, kidsWithinHour: hour.filter((r) => r.trip.family_friendly).length, kidsTotal: reach.filter((r) => r.trip.family_friendly).length, rows: rows.filter((r) => r.tiles.length > 0), holiday: holiday() };
+  const more = hour
+    .filter((r) => !shown.has(r.trip.slug))
+    .sort((a, b) => a.carMin - b.carMin || a.trip.name.localeCompare(b.trip.name, "sk"))
+    .slice(0, MORE_MAX)
+    .map((r) => ({ slug: r.trip.slug, name: r.trip.name, carMin: r.carMin }));
+  return { town, total: reach.length, withinHour: hour.length, kidsWithinHour: hour.filter((r) => r.trip.family_friendly).length, kidsTotal: reach.filter((r) => r.trip.family_friendly).length, rows: rows.filter((r) => r.tiles.length > 0), holiday: holiday(), more };
 
   /** Short trips with kids for the Christmas holidays, best known first, each with its "leave by" time. */
   function holiday(): TownHoliday | null {

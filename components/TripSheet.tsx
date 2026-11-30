@@ -3,7 +3,7 @@ import { primaryTrailhead, routeWalk, sunLocation } from "@/lib/data";
 import { pickWalk, stopsByWalk } from "@/lib/walkFacts";
 import { gpxUrlFor } from "@/lib/gpx";
 import { GpxDownload } from "@/components/GpxDownload";
-import { getAllTrips, getCarWalks, getRouteWalks, getTerrainBanner, getTownDrives, getTrip, getTripIndex, getTripPhoto, photoSource, withLoopRoutes } from "@/lib/tripFiles";
+import { getAllTrips, getCarWalks, getRouteWalks, getTerrainBanner, getTownDrives, getTrip, getTripIndex, getTripPhoto, photoSource, withLoopRoutes, englishTripsAhead } from "@/lib/tripFiles";
 import type { PlacePhoto } from "@/lib/tripFiles";
 import { aboutTrip } from "@/lib/describeSk";
 import { buildProfile } from "@/lib/tripProfile";
@@ -458,7 +458,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             walk={{ points: trip.path.map(([lon, lat]) => [+lat.toFixed(5), +lon.toFixed(5)]), loop: trip.route === "okruh" }}
           />
 
-          <NearbyTrips lang={lang} items={nearby} walks={nearbyWalks} />
+          <NearbyTrips lang={lang} items={nearby} walks={nearbyWalks} offered={lang === "en" ? await englishTripsAhead() : undefined} />
 
           {town && (
             // Its own card, so it reads as another place to go and not as more of the list above.

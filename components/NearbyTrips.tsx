@@ -14,7 +14,7 @@ import type { Nearby } from "@/lib/nearbyTrips";
  * from here. Server HTML, so every trip page links to its neighbours without JavaScript (C53).
  * Same separate cards as the question cards above (components/TripAnswers.tsx).
  */
-export function NearbyTrips({ lang, items, walks }: { lang: Lang; items: Nearby[]; walks: Map<string, number> }) {
+export function NearbyTrips({ lang, items, walks, offered }: { lang: Lang; items: Nearby[]; walks: Map<string, number>; /** English pages: the trips whose English page search engines are offered; the rest get nofollow. */ offered?: Set<string> }) {
   if (items.length === 0) return null;
   // The yearly rule only (the page is built once): the browser decides which ones are closed today (NearbyList).
   const list: NearbyItem[] = items.map(({ trip, m }) => {
@@ -23,6 +23,7 @@ export function NearbyTrips({ lang, items, walks }: { lang: Lang; items: Nearby[
     return {
       slug: trip.slug,
       href: langPath(lang, `/trasa/${trip.slug}`),
+      rel: offered && !offered.has(trip.slug) ? "nofollow" : undefined,
       name: trip.name,
       meta: `${formatDuration(walks.get(trip.slug) ?? trip.duration_min)} · ${tr(lang, "{km} km odtiaľto", { km: roundKm(m) })}`,
       chip: closed ? tr(lang, "zatvorené {when}", { when: closed }) : null,

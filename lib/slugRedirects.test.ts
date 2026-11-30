@@ -17,3 +17,17 @@ describe("redirectTarget", () => {
     expect(redirectTarget("loop1", table)).not.toBe("loop1");
   });
 });
+
+describe("the shipped redirect table", () => {
+  it("only leads to trips that exist, never from one", async () => {
+    const { readFileSync } = await import("node:fs");
+    const table = JSON.parse(readFileSync("data/slug-redirects.json", "utf8")).redirects as Record<string, string>;
+    const live = new Set<string>();
+    for (const f of ["public/data/trips/index.json", "data/trip-variants.json"])
+      for (const t of JSON.parse(readFileSync(f, "utf8")).trips as { slug: string }[]) live.add(t.slug);
+    for (const from of Object.keys(table)) {
+      expect(live.has(from), from).toBe(false);
+      expect(live.has(redirectTarget(from, table) ?? ""), from).toBe(true);
+    }
+  });
+});

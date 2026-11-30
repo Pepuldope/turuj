@@ -14,6 +14,8 @@ import { UiIcon } from "@/components/UiIcon";
 export interface NearbyItem {
   slug: string;
   href: string;
+  /** "nofollow" on a link to a page search engines aren't offered (an English copy not built ahead). */
+  rel?: string;
   name: string;
   meta: string;
   /** The yearly closure chip text ("zatvorené 1. 11.–31. 5."), when a rule covers the trip. */
@@ -38,7 +40,7 @@ function Card({ item, hidden, animate }: { item: NearbyItem; hidden?: boolean; a
     // inside the reveal, so a folded card leaves no space behind.
     <Reveal as="li" open={!hidden} keepMounted animate={animate}>
     <div className={`${CARD} mt-2.5 hover:border-[var(--accent)]`}>
-      <Link href={item.href} className="flex min-h-14 items-center gap-3 rounded-[var(--radius-card)] px-4 py-3">
+      <Link href={item.href} rel={item.rel} className="flex min-h-14 items-center gap-3 rounded-[var(--radius-card)] px-4 py-3">
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-base font-semibold leading-snug text-[var(--foreground)]">{item.name}</span>
           <span className="text-sm leading-snug text-[var(--muted)]">
