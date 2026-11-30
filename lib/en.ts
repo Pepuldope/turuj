@@ -954,7 +954,7 @@ export const EN: Record<string, string> = {
   "naposledy": "last",
   "Upraviť": "Edit",
   "Už ste tu boli?": "Have you been here?",
-  "Pridajte si návštevu": "Add your visit",
+  "Áno, zapísať": "Yes, note it",
   "Vybrali sme trasu z plánu vyššie. Ak ste išli inou, zmeňte ju.": "We picked the route from the plan above. Change it if you took another one.",
   "Odpovedať": "Answer",
   "Boli sme tu": "We were here",

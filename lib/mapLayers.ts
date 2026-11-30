@@ -19,6 +19,14 @@ export function mapPixelRatio(): number {
   return Math.min(window.devicePixelRatio || 1, 3);
 }
 
+/**
+ * Pixels per point to draw the maps' own pictures at (trip squares, direction arrows): whole, at least 2,
+ * and never fewer than the map draws, so a 3x phone doesn't get 2x pictures stretched by half.
+ */
+export function mapIconScale(): number {
+  return Math.max(2, Math.ceil(mapPixelRatio() - 0.01));
+}
+
 /** KST colours as map line colours (brand tokens --trail-*). */
 export const MARKING_COLOR: Record<TrailMarking, string> = {
   red: "#c4122f",

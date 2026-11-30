@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FilterSpecification, GeoJSONSource, Map as MlMap, Marker, Popup, StyleSpecification } from "maplibre-gl";
 import type { BBox, LatLng } from "@/lib/types";
-import { MAP_STYLE_URL, mapPixelRatio } from "@/lib/mapLayers";
+import { MAP_STYLE_URL, mapIconScale, mapPixelRatio } from "@/lib/mapLayers";
 import { keepMapSharp } from "@/lib/mapSharp";
 import { onMapFocus, recentFocus } from "@/lib/mapFocus";
 import type { MapFocus } from "@/lib/mapFocus";
@@ -235,12 +235,13 @@ function keepPopupInView(map: MlMap, popup: Popup) {
   });
 }
 
-/** A white chevron pointing along the line (east = forwards), drawn at 2x for sharp screens. */
+/** A white chevron pointing along the line (east = forwards), 18 px, drawn at the map's picture scale (mapIconScale). */
 function arrowImage(): ImageData {
-  const size = 36;
+  const size = 18 * mapIconScale();
   const c = document.createElement("canvas");
   c.width = c.height = size;
   const g = c.getContext("2d")!;
+  g.scale(size / 36, size / 36); // the drawing below is in 2x units
   // A white disc with a dark edge, readable on every line colour, and a dark chevron in it.
   g.beginPath();
   g.arc(18, 18, 15, 0, Math.PI * 2);
@@ -561,7 +562,7 @@ export function TrailMap({
           },
         });
         // Which way a loop goes: small white chevrons along the picked line.
-        map.addImage("track-arrow", arrowImage(), { pixelRatio: 2 });
+        map.addImage("track-arrow", arrowImage(), { pixelRatio: mapIconScale() });
         map.addLayer({
           id: "track-arrows",
           type: "symbol",
