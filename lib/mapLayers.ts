@@ -11,12 +11,20 @@ export const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 export const VECTOR_MAX_ZOOM = 14;
 
 /**
- * Pixels per screen point the maps draw at. Phones have up to 3, which means
- * 9 pixels to draw for each point; at 2 it is 4 and the map still looks
- * sharp. Drawing less per frame keeps zooming smooth (2026-10-14).
+ * Pixels per screen point the maps draw at: the screen's own, up to 3. From 14 Oct to 30 Nov 2026 this
+ * stopped at 2 to keep zooming smooth, but on a phone with 3 (most iPhones, many Androids at 2.6 to 3.5)
+ * the map was then stretched by half and its names looked soft next to the page's text (Peter, 30 Nov 2026).
  */
 export function mapPixelRatio(): number {
-  return Math.min(window.devicePixelRatio || 1, 2);
+  return Math.min(window.devicePixelRatio || 1, 3);
+}
+
+/**
+ * Pixels per point to draw the maps' own pictures at (trip squares, direction arrows): whole, at least 2,
+ * and never fewer than the map draws, so a 3x phone doesn't get 2x pictures stretched by half.
+ */
+export function mapIconScale(): number {
+  return Math.max(2, Math.ceil(mapPixelRatio() - 0.01));
 }
 
 /** KST colours as map line colours (brand tokens --trail-*). */

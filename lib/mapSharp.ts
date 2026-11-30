@@ -47,7 +47,7 @@ export function keepMapSharp(map: MlMap): void {
   const slot = map.getContainer();
   layer.style.position = "relative";
   if (!slot.style.backgroundColor) slot.style.backgroundColor = MAP_LAND;
-  // True while the screen has as many pixels a point as the map draws (phones with 3 draw at 2 on purpose, lib/mapLayers.ts).
+  // True while the screen has as many pixels a point as the map draws (over 3 the map stops at 3, lib/mapLayers.ts).
   const oneToOne = () => Math.abs((window.devicePixelRatio || 1) - mapPixelRatio()) < 0.001;
 
   // MapLibre asks this for the slot's size on every resize (not public, so checked: without it only the pins are fixed).

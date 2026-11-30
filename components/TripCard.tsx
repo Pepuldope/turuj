@@ -191,6 +191,16 @@ function NoPhotoScene({ goal, colour, slug }: { goal: DestinationKind; colour: s
   );
 }
 
+/**
+ * The card photo at twice the size too, for sharp screens: the 250 px thumbnail fills a card about 170 px wide
+ * once cropped to its tall slot, which a 3x phone stretched to double (soft, Peter 30 Nov 2026). 500 px is
+ * another of Commons' standard steps, so the browser takes it only where the screen needs it.
+ */
+export function thumbSrcSet(thumb: string): { srcSet?: string; sizes?: string } {
+  if (!thumb.includes("/250px-")) return {};
+  return { srcSet: `${thumb} 250w, ${thumb.replace("/250px-", "/500px-")} 500w`, sizes: "170px" };
+}
+
 let thumbsP: Promise<Record<string, string>> | null = null;
 
 /** Card photos by trip slug (scripts/photo-thumbs.mjs), loaded once for every card. */
@@ -281,7 +291,7 @@ export function TripCard({ item, dayWord, transit, active, onClose, onActive, re
             style={{ background: colour, maskImage: STRIP_FADE, WebkitMaskImage: STRIP_FADE }}
           >
             {thumb ? (
-              <FadeImg src={thumb} style={{ objectPosition: photoFocus(thumb) }} alt="" loading="lazy" decoding="async" crossOrigin="anonymous" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+              <FadeImg src={thumb} {...thumbSrcSet(thumb)} style={{ objectPosition: photoFocus(thumb) }} alt="" loading="lazy" decoding="async" crossOrigin="anonymous" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
             ) : (
               // No photo: the kind's colour and icon in front of quiet hills whose outline hints at the kind (Peter, 15 Nov).
               <NoPhotoScene goal={goal} colour={colour} slug={trail.slug} />
@@ -301,7 +311,7 @@ export function TripCard({ item, dayWord, transit, active, onClose, onActive, re
       ) : thumb ? (
         // A photo of the place in place of the kind icon (Peter, 2026-10-22); the kind sits on it as a small badge.
         <span aria-hidden className={`relative h-[64px] w-[64px] overflow-hidden rounded-[14px] ${dim ? "opacity-50 grayscale-[75%]" : ""}`} style={{ background: colour }}>
-          <FadeImg src={thumb} style={{ objectPosition: photoFocus(thumb) }} alt={trail.name} loading="lazy" decoding="async" crossOrigin="anonymous" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+          <FadeImg src={thumb} {...thumbSrcSet(thumb)} style={{ objectPosition: photoFocus(thumb) }} alt={trail.name} loading="lazy" decoding="async" crossOrigin="anonymous" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
           <span
             className="absolute bottom-1 left-1 grid h-[22px] w-[22px] place-items-center rounded-[7px] text-white shadow-[0_0_0_1.5px_#fff]"
             style={{ background: colour }}

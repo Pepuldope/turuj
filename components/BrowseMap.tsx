@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ExpressionSpecification, GeoJSONSource, LineLayerSpecification, Map as MlMap, MapMouseEvent, Marker } from "maplibre-gl";
 import type { LatLng } from "@/lib/types";
 import type { DestinationKind } from "@/lib/tripSchema";
-import { MAP_STYLE_URL, mapPixelRatio } from "@/lib/mapLayers";
+import { MAP_STYLE_URL, mapIconScale, mapPixelRatio } from "@/lib/mapLayers";
 import { keepMapSharp } from "@/lib/mapSharp";
 import { keepInSlovakia } from "@/lib/slovakia";
 import { GOAL_COLOUR, POPULARITY_DASH, POPULARITY_RAMP, POPULARITY_TOP_OUTLINE, QUIET_THREAD, desaturate } from "@/lib/palette";
@@ -208,12 +208,12 @@ function roundSquare(g: CanvasRenderingContext2D, x: number, y: number, size: nu
 const VISITED_BADGE = 11;
 
 /**
- * The site's square trail mark (16 px, white edge, soft shadow), drawn for the map at 2x. `visited` adds the
+ * The site's square trail mark (16 px, white edge, soft shadow), drawn at the map's picture scale (mapIconScale). `visited` adds the
  * visited mark on the top right corner: a white circle with an ink check (never green). The picture grows on
  * every side by the same amount, so the square stays in its middle, on the place itself.
  */
 function squareImage(fill: string, edge: string, size: number, lock = false, visited = false): ImageData {
-  const r = 2;
+  const r = mapIconScale();
   const pad = (visited ? 3 + Math.ceil(VISITED_BADGE / 2) : 3) * r;
   const s = size * r;
   const c = document.createElement("canvas");
@@ -350,6 +350,13 @@ function declutter(all: HTMLElement[]) {
     el.style.zIndex = String(els.length - i);
     el.dataset.side = "";
     (el.lastElementChild as HTMLElement).style.visibility = "";
+  });
+  // An even whole width: the marker centres itself by moving half its width left, and half of a name's
+  // width (say 83.2 px) left the dot and name between screen pixels, soft on phones (Peter, 30 Nov 2026).
+  for (const el of els) el.style.width = "";
+  const widths = els.map((el) => el.getBoundingClientRect().width);
+  els.forEach((el, i) => {
+    if (widths[i] > 0) el.style.width = `${Math.ceil(widths[i] / 2 - 0.01) * 2}px`;
   });
 }
 
@@ -547,16 +554,16 @@ export function BrowseMap({
         m.addLayer({ id: "sel-start", type: "circle", source: "sel-start", paint: { "circle-color": "#ffffff", "circle-radius": 6, "circle-stroke-color": NIGHT, "circle-stroke-width": 3 } });
 
         // Squares: one layer per level, each fading in as its zoom is reached.
-        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-${kind}`, squareImage(colour, "#ffffff", 16), { pixelRatio: 2 });
-        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-dim-${kind}`, squareImage(desaturate(colour), "#ffffff", 16), { pixelRatio: 2 });
-        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-lock-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, true), { pixelRatio: 2 });
-        m.addImage("sq-active", squareImage(SUN, NIGHT, 22), { pixelRatio: 2 });
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-${kind}`, squareImage(colour, "#ffffff", 16), { pixelRatio: mapIconScale() });
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-dim-${kind}`, squareImage(desaturate(colour), "#ffffff", 16), { pixelRatio: mapIconScale() });
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-lock-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, true), { pixelRatio: mapIconScale() });
+        m.addImage("sq-active", squareImage(SUN, NIGHT, 22), { pixelRatio: mapIconScale() });
         // The same squares with the visited check on the corner ("v-" before the kind).
         for (const [kind, colour] of Object.entries(GOAL_COLOUR)) {
-          m.addImage(`sq-v-${kind}`, squareImage(colour, "#ffffff", 16, false, true), { pixelRatio: 2 });
-          m.addImage(`sq-dim-v-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, false, true), { pixelRatio: 2 });
-          m.addImage(`sq-lock-v-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, true, true), { pixelRatio: 2 });
-          m.addImage(`sq-big-v-${kind}`, squareImage(colour, "#ffffff", 20, false, true), { pixelRatio: 2 });
+          m.addImage(`sq-v-${kind}`, squareImage(colour, "#ffffff", 16, false, true), { pixelRatio: mapIconScale() });
+          m.addImage(`sq-dim-v-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, false, true), { pixelRatio: mapIconScale() });
+          m.addImage(`sq-lock-v-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, true, true), { pixelRatio: mapIconScale() });
+          m.addImage(`sq-big-v-${kind}`, squareImage(colour, "#ffffff", 20, false, true), { pixelRatio: mapIconScale() });
         }
         const seen = ["case", ["get", "v"], "v-", ""];
         m.addSource("squares", { type: "geojson", data: EMPTY });
@@ -597,13 +604,14 @@ export function BrowseMap({
                 "text-color": NIGHT,
                 "text-halo-color": "#ffffff",
                 "text-halo-width": 1.6,
-                "text-opacity": ["interpolate", ["linear"], ["zoom"], from, 0, from + 0.3, 1] as unknown as ExpressionSpecification,
+                // Full strength from the first zoom they show at: they used to fade in over 0.3 of a zoom level,
+                // and a name left half see-through there read as blurry on phones (Peter, 30 Nov 2026).
               },
             });
           }
         }
         // A filtered handful: every square from the overview on, until the levels take over.
-        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-big-${kind}`, squareImage(colour, "#ffffff", 20), { pixelRatio: 2 });
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-big-${kind}`, squareImage(colour, "#ffffff", 20), { pixelRatio: mapIconScale() });
         m.addLayer({
           id: "sq-few",
           type: "symbol",
