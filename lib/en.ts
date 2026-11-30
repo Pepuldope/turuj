@@ -1207,6 +1207,8 @@ export const EN: Record<string, string> = {
   "V {m1} treba vyraziť {a}, v {m2} {b}.": "In {m1} set off {a}, in {m2} {b}.",
   "Počítame s chôdzou {t} bez prestávok a rezervou {buffer} min pred západom slnka; 15. deň v mesiaci, slovenský čas.": "Assumes {t} of walking without breaks and a {buffer} min buffer before sunset; the 15th of each month, Slovak time.",
   "Ďalšie výlety v okolí": "More trips nearby",
+  "Ďalšie výlety do hodiny autom": "More trips within an hour by car",
+  "Zobraziť zoznam": "Show the list",
   "Čas chôdze": "Walking time",
   "Prevýšenie": "Ascent",
   "Štarty": "Starts",

@@ -74,6 +74,8 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
       <LangLink
         // Opened from a town page, the town stays with the trip, so its back link still leads there (C170).
         href={`/trasa/${r.slug}${town ? `?z=${town.id}` : ""}`}
+        // English copies of the other routes are not offered to search engines (noindex, lib/seo.ts): don't send them there.
+        rel={lang === "en" && r.variant_of ? "nofollow" : undefined}
         prefetch={i !== at && ++ahead <= PREFETCH_MAX ? true : undefined}
         aria-current={(picked ? r.slug === picked : i === at) ? "page" : undefined}
         scroll={false}

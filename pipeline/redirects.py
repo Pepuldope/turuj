@@ -8,13 +8,57 @@ a route of its place); the page of the old address answers with a permanent redi
   else (a retired variant) to the place it was a route of;
 - chains are followed (a -> b -> c becomes a -> c), and an entry is dropped when its target is not a
   live trip, so a redirect never leads to a 404;
-- a live slug never redirects: the page that exists wins.
+- a live slug never redirects: the page that exists wins;
+- a retired place with no new slug and no parent (its OSM object was removed or renamed past
+  recognition) goes to the nearest live main trip within NEAR_KM (else FAR_KM) of where it was, so Google and old
+  links land on a trip in the same spot instead of a 404 (252 such 404s in Search Console, 30 Nov 2026).
 """
 
 import json
+import math
 from pathlib import Path
 
 FILE = Path("data") / "slug-redirects.json"
+NEAR_KM = 3.0
+# Nothing that close: a trip in the same area still beats a 404 (a lookout in a town park, a spring in a field).
+FAR_KM = 10.0
+
+
+def km(a, b):
+    """Distance in km between two (lat, lon) points (equirectangular: fine at a few km)."""
+    x = math.radians(b[1] - a[1]) * math.cos(math.radians((a[0] + b[0]) / 2))
+    y = math.radians(b[0] - a[0])
+    return 6371.0 * math.hypot(x, y)
+
+
+def where(trip):
+    """(lat, lon) of a trip's destination, or None."""
+    loc = (trip.get("destination") or {}).get("location") or {}
+    return (loc["lat"], loc["lon"]) if "lat" in loc and "lon" in loc else None
+
+
+def nearest(point, mains, limit=NEAR_KM):
+    """The live main trip closest to `point` within `limit` km, or None. `mains` is {slug: (lat, lon)}."""
+    best = None
+    for slug, p in mains.items():
+        d = km(point, p)
+        if d <= limit and (best is None or d < best[0] or (d == best[0] and slug < best[1])):
+            best = (d, slug)
+    return best[1] if best else None
+
+
+def previous_places(root):
+    """Where each slug published last time was, `{slug: (lat, lon)}`, read before this build overwrites them."""
+    root = Path(root)
+    out = {}
+    for rel in ("public/data/trips/index.json", "data/trip-variants.json"):
+        f = root / rel
+        if f.exists():
+            for t in json.loads(f.read_text()).get("trips", []):
+                p = where(t)
+                if p:
+                    out[t["slug"]] = p
+    return out
 
 
 def previous(root):
@@ -34,16 +78,49 @@ def load(root):
     return json.loads(f.read_text()).get("redirects", {}) if f.exists() else {}
 
 
-def update(table, prev, live, renames):
+def parents_from_slugs(slugs):
+    """{route slug: its place's slug} from the slug table (pipeline/slugs.json): a route's key is
+    `v|<place key>|<start key>[|alt]`, its place's key is `<place key>`. The table keeps every slug ever
+    given out, so this knows the place of a route that was never in a published file (C255)."""
+    out = {}
+    for k, v in slugs.items():
+        parts = k.split("|")
+        if parts[0] == "v" and len(parts) >= 3 and parts[1] in slugs:
+            out[v] = slugs[parts[1]]
+    return out
+
+
+def update(table, prev, live, renames, prev_where=None, live_mains=None, parents=None):
     """New redirect table. `table` is the old one, `prev` the slugs published last time ({slug: variant_of}),
-    `live` the slugs of this build, `renames` {old slug: new slug} for slugs this build changed."""
+    `live` the slugs of this build, `renames` {old slug: new slug} for slugs this build changed.
+    `prev_where` ({slug: (lat, lon)} of last time) and `live_mains` ({slug: (lat, lon)} of this build's
+    main trips) add the nearest-place fallback for a retired place with nowhere else to go.
+    `parents` ({route slug: place slug}, parents_from_slugs) sends any known route that is not live,
+    published last time or not, to its place."""
     out = dict(table)
+    for old, place in (parents or {}).items():
+        if old not in live and old not in out and place != old:
+            out[old] = place  # dropped below when the place leads nowhere live
     for old, variant_of in prev.items():
         if old in live:
             continue
         target = renames.get(old) or variant_of
         if target and target != old:
             out[old] = target
+    if prev_where and live_mains:
+        for old in prev:
+            if old in live:
+                continue
+            t, seen = out.get(old), {old}
+            while t is not None and t not in live and t in out and t not in seen:
+                seen.add(t)
+                t = out[t]
+            if t in live:
+                continue
+            p = prev_where.get(old)  # its place is gone too: the nearest trip in the same spot
+            near = (nearest(p, live_mains) or nearest(p, live_mains, FAR_KM)) if p else None
+            if near:
+                out[old] = near
     final = {}
     for old, target in out.items():
         if old in live:

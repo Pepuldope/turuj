@@ -67,12 +67,17 @@ const nextConfig: NextConfig = {
   // turuj.sk for good (301/308), so shared links keep working and Google moves its index over.
   // Not /api/: an open tab or the service worker on the old address still reaches it there.
   async redirects() {
-    return OLD_HOSTS.map((host) => ({
-      source: "/:path((?!api/).*)",
-      has: [{ type: "host" as const, value: host }],
-      destination: "https://turuj.sk/:path",
-      permanent: true,
-    }));
+    return [
+      ...OLD_HOSTS.map((host) => ({
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://turuj.sk/:path",
+        permanent: true,
+      })),
+      // A loop page's "compare routes" once linked one level too deep; Google still asks for these (404s, 30 Nov 2026).
+      { source: "/trasa/:slug/okruh/cesty", destination: "/trasa/:slug/cesty", permanent: true },
+      { source: "/en/trasa/:slug/okruh/cesty", destination: "/en/trasa/:slug/cesty", permanent: true },
+    ];
   },
   async headers() {
     return [

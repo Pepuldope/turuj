@@ -113,6 +113,7 @@ def main(argv=None):
     slugs_before = dict(slugs)
     redirects.apply_renames(slugs, cfg.get("slug_renames") or {})
     published = redirects.previous(root)
+    published_where = redirects.previous_places(root)
     probe_names = {n for r in closures + fees for n in (r.get("selector") or {}).get("probes", [])}
     boxes = [b for r in cfg["regions"] for b in r["bboxes"]]
 
@@ -202,7 +203,8 @@ def main(argv=None):
     publish.write(root, trips, dem, drive, slugs, tb.report, a.osm_timestamp)
     # Slugs this build changed (a key's slug differs from last week's), and the old addresses that still lead somewhere.
     renames = {v: slugs[k] for k, v in slugs_before.items() if k in slugs and slugs[k] != v}
-    table = redirects.update(redirects.load(root), published, {t["slug"] for t in trips}, renames)
+    live_mains = {t["slug"]: p for t in trips if not t.get("variant_of") and (p := redirects.where(t))}
+    table = redirects.update(redirects.load(root), published, {t["slug"] for t in trips}, renames, published_where, live_mains, redirects.parents_from_slugs(slugs))
     redirects.write(root, table)
     log(f"slug redirects: {len(table)}")
     log("map lines: %d trips in %d cells" % maplines.write(root))

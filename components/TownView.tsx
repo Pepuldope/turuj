@@ -4,6 +4,7 @@ import { Here, PageBackLink } from "@/components/CameFrom";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ClosedSinks } from "@/components/ClosedSinks";
 import { TownTile } from "@/components/TownTile";
+import { TownTripLink } from "@/components/TownTripLink";
 import { ShownBetween } from "@/components/ShownBetween";
 import { UiIcon } from "@/components/UiIcon";
 import { dayMonthOf, todayMonthDay } from "@/lib/closedToday";
@@ -16,7 +17,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/site";
 import { langPath, tr } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
-import { photoSource } from "@/lib/tripFiles";
+import { englishTripsAhead, photoSource } from "@/lib/tripFiles";
 
 /** "12 túr" (1 túra, 2-4 túry, 5+ túr); "12 hikes" in English. */
 function hikesCount(n: number, lang: Lang): string {
@@ -63,6 +64,11 @@ export async function TownView({ id, lang }: { id: string; lang: Lang }) {
   const data = await getTownTrips(id, lang);
   if (!data) notFound();
   const { town, total, rows, holiday } = data;
+  // English pages link to English trip pages search engines aren't offered only with nofollow, and list
+  // only the offered ones below (30 Nov 2026: 1,953 "noindex" pages in Search Console, crawled for nothing).
+  const offered = lang === "en" ? await englishTripsAhead() : null;
+  const relOf = (slug: string) => (offered && !offered.has(slug) ? "nofollow" : undefined);
+  const more = offered ? data.more.filter((t) => offered.has(t.slug)) : data.more;
   const url = absoluteUrl(langPath(lang, `/vylety-z/${town.id}`));
   const around = townOf(lang, town.id, town.name);
   const listed = rows.flatMap((r) => r.tiles).filter((t, i, all) => all.findIndex((x) => x.slug === t.slug) === i);
@@ -144,7 +150,7 @@ export async function TownView({ id, lang }: { id: string; lang: Lang }) {
             <div className={RAIL}>
               {holiday.tiles.map((tile) => (
                 <div key={tile.slug} className="flex-none snap-start">
-                  <TownTile tile={tile} lang={lang} townId={town.id} />
+                  <TownTile tile={tile} lang={lang} townId={town.id} rel={relOf(tile.slug)} />
                 </div>
               ))}
             </div>
@@ -169,12 +175,33 @@ export async function TownView({ id, lang }: { id: string; lang: Lang }) {
           <div className={RAIL}>
             {row.tiles.map((tile) => (
               <ClosedSinks key={tile.slug} range={tile.closedRange}>
-                <TownTile tile={tile} lang={lang} townId={town.id} />
+                <TownTile tile={tile} lang={lang} townId={town.id} rel={relOf(tile.slug)} />
               </ClosedSinks>
             ))}
           </div>
         </section>
       ))}
+      {more.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h2 className="flex items-baseline justify-between gap-2 text-[1.35rem] leading-tight font-extrabold tracking-tight">
+            {tr(lang, "Ďalšie výlety do hodiny autom")}
+            <span className="text-sm font-medium text-[var(--muted)]">{more.length}</span>
+          </h2>
+          <details className="details-roll">
+            <summary className="cursor-pointer text-sm font-semibold text-[var(--accent)]">{tr(lang, "Zobraziť zoznam")}</summary>
+            <ul className="mt-2 grid gap-x-6 gap-y-1 text-[14px] sm:grid-cols-2 lg:grid-cols-3">
+              {more.map((t) => (
+                <li key={t.slug} className="flex items-baseline justify-between gap-2">
+                  <TownTripLink href={langPath(lang, `/trasa/${t.slug}`)} town={town.id} className="truncate text-[var(--foreground)] underline-offset-2 hover:underline">
+                    {t.name}
+                  </TownTripLink>
+                  <span className="flex-none text-xs text-[var(--muted)]">{t.carMin} min</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      )}
       <Link
         href={langPath(lang, "/")}
         className="flex h-11 items-center justify-center rounded-xl bg-[var(--accent)] font-bold text-[var(--accent-contrast)] lg:w-fit lg:px-10"
