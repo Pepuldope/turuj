@@ -73,11 +73,26 @@ export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions):
     }
     return `${d} L${x1} ${h} L${x0} ${h}Z`;
   };
-  const cap = (x0: number, x1: number, top: number, base: number) => {
-    const cx = (x0 + x1) / 2;
-    const sp = (x1 - x0) * 0.13;
-    const at = (f: number) => r1(top + (base - top) * f);
-    return `<path d="M${r1(cx - sp)} ${at(0.24)} L${r1(cx)} ${r1(top - 2)} L${r1(cx + sp)} ${at(0.24)} L${r1(cx + sp * 0.4)} ${at(0.18)} L${r1(cx - sp * 0.2)} ${at(0.27)}Z" fill="#fff" opacity="${season === "zima" ? 1 : 0.8}"/>`;
+  const cap = (x0: number, x1: number, top: number, base: number, jag: number) => {
+    // Snow follows the mountain's own outline (the same points as peak()), down to a snow line
+    // under the summit, with a ragged lower edge, so it sits ON the top instead of inside it.
+    const pts: [number, number][] = [];
+    for (let i = 0; i <= 9; i++) {
+      const k = Math.sin((Math.PI * i) / 9);
+      pts.push([x0 + ((x1 - x0) * i) / 9, base - (base - top) * k - (i % 2 ? jag : 0) * k]);
+    }
+    // Low, wide ranges get a shallower cap, so the snow stays on the summit instead of a long band.
+    const depth = (base - top) * Math.min(0.3, (0.6 * (base - top)) / (x1 - x0));
+    const snow = top + depth, tooth = depth * 0.25;
+    const s = pts.findIndex((p) => p[1] < snow), e = pts.length - 1 - [...pts].reverse().findIndex((p) => p[1] < snow);
+    const cross = (a: [number, number], b: [number, number]) => a[0] + ((b[0] - a[0]) * (snow - a[1])) / (b[1] - a[1]);
+    const xl = cross(pts[s - 1], pts[s]), xr = cross(pts[e + 1], pts[e]);
+    let d = `M${r1(xl)} ${r1(snow)}`;
+    for (let i = s; i <= e; i++) d += ` L${r1(pts[i][0])} ${r1(pts[i][1])}`;
+    d += ` L${r1(xr)} ${r1(snow)}`;
+    // Two uneven dips, not a zigzag, so it reads as snow and not as frosting.
+    for (const [f, t] of [[0.3, 1], [0.52, -0.3], [0.74, 0.7]]) d += ` L${r1(xr + (xl - xr) * f)} ${r1(snow + tooth * t)}`;
+    return `<path d="${d}Z" fill="#fff" opacity="${season === "zima" ? 1 : 0.8}"/>`;
   };
 
   let out = `<defs><linearGradient id="${o.id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky1}"/><stop offset="1" stop-color="${L.sky2}"/></linearGradient></defs>`;
@@ -93,7 +108,7 @@ export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions):
   const f1: [number, number, number, number] = [-20, w * 0.62, h * (0.38 + D), h * (0.66 + D * 0.6)];
   const f2: [number, number, number, number] = [w * 0.38, w + 30, h * (0.44 + D), h * (0.68 + D * 0.6)];
   out += `<path d="${peak(...f1, 6)}" fill="${L.far}"/><path d="${peak(...f2, 7)}" fill="${L.far}"/>`;
-  if (season === "zima" || season === "jar") out += cap(...f1) + cap(...f2);
+  if (season === "zima" || season === "jar") out += cap(...f1, 6) + cap(...f2, 7);
 
   let back = `M0 ${r1(h * (0.74 + D * 0.5))}`;
   for (let x = 0; x <= w; x += w / 8) back += ` Q${r1(x + w / 16)} ${r1(h * (0.62 + D * 0.6 + r() * 0.08))} ${r1(x + w / 8)} ${r1(h * (0.72 + D * 0.5 + r() * 0.05))}`;
