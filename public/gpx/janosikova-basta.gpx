@@ -925,10 +925,11 @@
     <trkpt lat="48.855718" lon="21.224350"><ele>251</ele></trkpt>
   </trkseg></trk>
   <trk><name>Jánošíkova Bašta</name><desc>janosikova-basta-lubovec</desc><trkseg>
+    <trkpt lat="48.910406" lon="21.178337"><ele>314</ele></trkpt>
     <trkpt lat="48.910380" lon="21.178307"><ele>314</ele></trkpt>
     <trkpt lat="48.910229" lon="21.178797"><ele>314</ele></trkpt>
-    <trkpt lat="48.909803" lon="21.181141"><ele>305</ele></trkpt>
-    <trkpt lat="48.909680" lon="21.181621"><ele>304</ele></trkpt>
+    <trkpt lat="48.909803" lon="21.181147"><ele>305</ele></trkpt>
+    <trkpt lat="48.909687" lon="21.181626"><ele>304</ele></trkpt>
     <trkpt lat="48.909495" lon="21.181562"><ele>303</ele></trkpt>
     <trkpt lat="48.909217" lon="21.181642"><ele>303</ele></trkpt>
     <trkpt lat="48.908961" lon="21.181815"><ele>305</ele></trkpt>
@@ -957,7 +958,7 @@
     <trkpt lat="48.902221" lon="21.187410"><ele>328</ele></trkpt>
     <trkpt lat="48.901999" lon="21.187707"><ele>326</ele></trkpt>
     <trkpt lat="48.901653" lon="21.188035"><ele>323</ele></trkpt>
-    <trkpt lat="48.901403" lon="21.188387"><ele>319</ele></trkpt>
+    <trkpt lat="48.901376" lon="21.188416"><ele>319</ele></trkpt>
     <trkpt lat="48.900934" lon="21.188913"><ele>312</ele></trkpt>
     <trkpt lat="48.900576" lon="21.189603"><ele>315</ele></trkpt>
     <trkpt lat="48.900463" lon="21.189893"><ele>317</ele></trkpt>
@@ -1329,7 +1330,7 @@
     <trkpt lat="48.900463" lon="21.189893"><ele>317</ele></trkpt>
     <trkpt lat="48.900576" lon="21.189603"><ele>315</ele></trkpt>
     <trkpt lat="48.900934" lon="21.188913"><ele>312</ele></trkpt>
-    <trkpt lat="48.901403" lon="21.188387"><ele>319</ele></trkpt>
+    <trkpt lat="48.901376" lon="21.188416"><ele>319</ele></trkpt>
     <trkpt lat="48.901653" lon="21.188035"><ele>323</ele></trkpt>
     <trkpt lat="48.901999" lon="21.187707"><ele>326</ele></trkpt>
     <trkpt lat="48.902221" lon="21.187410"><ele>328</ele></trkpt>
@@ -1358,9 +1359,10 @@
     <trkpt lat="48.908961" lon="21.181815"><ele>305</ele></trkpt>
     <trkpt lat="48.909217" lon="21.181642"><ele>303</ele></trkpt>
     <trkpt lat="48.909495" lon="21.181562"><ele>303</ele></trkpt>
-    <trkpt lat="48.909680" lon="21.181621"><ele>304</ele></trkpt>
-    <trkpt lat="48.909803" lon="21.181141"><ele>305</ele></trkpt>
+    <trkpt lat="48.909687" lon="21.181626"><ele>304</ele></trkpt>
+    <trkpt lat="48.909803" lon="21.181147"><ele>305</ele></trkpt>
     <trkpt lat="48.910229" lon="21.178797"><ele>314</ele></trkpt>
     <trkpt lat="48.910380" lon="21.178307"><ele>314</ele></trkpt>
+    <trkpt lat="48.910406" lon="21.178337"><ele>314</ele></trkpt>
   </trkseg></trk>
 </gpx>

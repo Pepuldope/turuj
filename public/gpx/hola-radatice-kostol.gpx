@@ -668,11 +668,14 @@
     <trkpt lat="48.959348" lon="21.117423"><ele>339</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hoľa (Ľubovec)</name><desc>hola-radatice-kostol-lubovec</desc><trkseg>
+    <trkpt lat="48.910406" lon="21.178337"><ele>314</ele></trkpt>
     <trkpt lat="48.910380" lon="21.178307"><ele>314</ele></trkpt>
-    <trkpt lat="48.910675" lon="21.177510"><ele>313</ele></trkpt>
+    <trkpt lat="48.910620" lon="21.177623"><ele>313</ele></trkpt>
+    <trkpt lat="48.910828" lon="21.177242"><ele>313</ele></trkpt>
     <trkpt lat="48.911133" lon="21.176809"><ele>314</ele></trkpt>
     <trkpt lat="48.910903" lon="21.176269"><ele>312</ele></trkpt>
-    <trkpt lat="48.910911" lon="21.175655"><ele>316</ele></trkpt>
+    <trkpt lat="48.910892" lon="21.175973"><ele>313</ele></trkpt>
+    <trkpt lat="48.910948" lon="21.175680"><ele>315</ele></trkpt>
     <trkpt lat="48.910674" lon="21.175537"><ele>319</ele></trkpt>
     <trkpt lat="48.910383" lon="21.175095"><ele>326</ele></trkpt>
     <trkpt lat="48.909944" lon="21.174672"><ele>330</ele></trkpt>
@@ -776,10 +779,13 @@
     <trkpt lat="48.909944" lon="21.174672"><ele>330</ele></trkpt>
     <trkpt lat="48.910383" lon="21.175095"><ele>326</ele></trkpt>
     <trkpt lat="48.910674" lon="21.175537"><ele>319</ele></trkpt>
-    <trkpt lat="48.910911" lon="21.175655"><ele>316</ele></trkpt>
+    <trkpt lat="48.910948" lon="21.175680"><ele>315</ele></trkpt>
+    <trkpt lat="48.910892" lon="21.175973"><ele>313</ele></trkpt>
     <trkpt lat="48.910903" lon="21.176269"><ele>312</ele></trkpt>
     <trkpt lat="48.911133" lon="21.176809"><ele>314</ele></trkpt>
-    <trkpt lat="48.910675" lon="21.177510"><ele>313</ele></trkpt>
+    <trkpt lat="48.910828" lon="21.177242"><ele>313</ele></trkpt>
+    <trkpt lat="48.910620" lon="21.177623"><ele>313</ele></trkpt>
     <trkpt lat="48.910380" lon="21.178307"><ele>314</ele></trkpt>
+    <trkpt lat="48.910406" lon="21.178337"><ele>314</ele></trkpt>
   </trkseg></trk>
 </gpx>

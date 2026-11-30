@@ -397,9 +397,10 @@
   </trkseg></trk>
   <trk><name>Zadná sosnina</name><desc>zadna-sosnina-klenov-ina-cesta</desc><trkseg>
     <trkpt lat="48.925179" lon="21.047015"><ele>614</ele></trkpt>
-    <trkpt lat="48.924975" lon="21.047239"><ele>612</ele></trkpt>
-    <trkpt lat="48.922561" lon="21.048065"><ele>616</ele></trkpt>
-    <trkpt lat="48.922263" lon="21.048125"><ele>618</ele></trkpt>
+    <trkpt lat="48.925022" lon="21.047214"><ele>612</ele></trkpt>
+    <trkpt lat="48.924878" lon="21.047123"><ele>613</ele></trkpt>
+    <trkpt lat="48.923219" lon="21.047739"><ele>615</ele></trkpt>
+    <trkpt lat="48.922526" lon="21.047890"><ele>617</ele></trkpt>
     <trkpt lat="48.922157" lon="21.048106"><ele>618</ele></trkpt>
     <trkpt lat="48.921993" lon="21.048238"><ele>618</ele></trkpt>
     <trkpt lat="48.921857" lon="21.048419"><ele>621</ele></trkpt>
@@ -481,8 +482,8 @@
     <trkpt lat="48.916539" lon="21.083915"><ele>483</ele></trkpt>
     <trkpt lat="48.916558" lon="21.084089"><ele>484</ele></trkpt>
     <trkpt lat="48.916617" lon="21.084277"><ele>485</ele></trkpt>
-    <trkpt lat="48.916895" lon="21.084648"><ele>485</ele></trkpt>
-    <trkpt lat="48.917146" lon="21.084900"><ele>488</ele></trkpt>
+    <trkpt lat="48.916720" lon="21.084430"><ele>485</ele></trkpt>
+    <trkpt lat="48.917182" lon="21.084904"><ele>488</ele></trkpt>
     <trkpt lat="48.917835" lon="21.085098"><ele>493</ele></trkpt>
     <trkpt lat="48.918039" lon="21.085234"><ele>495</ele></trkpt>
     <trkpt lat="48.918104" lon="21.085166"><ele>496</ele></trkpt>
@@ -741,8 +742,8 @@
     <trkpt lat="48.918104" lon="21.085166"><ele>496</ele></trkpt>
     <trkpt lat="48.918039" lon="21.085234"><ele>495</ele></trkpt>
     <trkpt lat="48.917835" lon="21.085098"><ele>493</ele></trkpt>
-    <trkpt lat="48.917146" lon="21.084900"><ele>488</ele></trkpt>
-    <trkpt lat="48.916895" lon="21.084648"><ele>485</ele></trkpt>
+    <trkpt lat="48.917182" lon="21.084904"><ele>488</ele></trkpt>
+    <trkpt lat="48.916720" lon="21.084430"><ele>485</ele></trkpt>
     <trkpt lat="48.916617" lon="21.084277"><ele>485</ele></trkpt>
     <trkpt lat="48.916558" lon="21.084089"><ele>484</ele></trkpt>
     <trkpt lat="48.916539" lon="21.083915"><ele>483</ele></trkpt>
@@ -824,9 +825,10 @@
     <trkpt lat="48.921857" lon="21.048419"><ele>621</ele></trkpt>
     <trkpt lat="48.921993" lon="21.048238"><ele>618</ele></trkpt>
     <trkpt lat="48.922157" lon="21.048106"><ele>618</ele></trkpt>
-    <trkpt lat="48.922263" lon="21.048125"><ele>618</ele></trkpt>
-    <trkpt lat="48.922561" lon="21.048065"><ele>616</ele></trkpt>
-    <trkpt lat="48.924975" lon="21.047239"><ele>612</ele></trkpt>
+    <trkpt lat="48.922526" lon="21.047890"><ele>617</ele></trkpt>
+    <trkpt lat="48.923219" lon="21.047739"><ele>615</ele></trkpt>
+    <trkpt lat="48.924878" lon="21.047123"><ele>613</ele></trkpt>
+    <trkpt lat="48.925022" lon="21.047214"><ele>612</ele></trkpt>
     <trkpt lat="48.925179" lon="21.047015"><ele>614</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zadná sosnina</name><desc>zadna-sosnina-sedlice</desc><trkseg>

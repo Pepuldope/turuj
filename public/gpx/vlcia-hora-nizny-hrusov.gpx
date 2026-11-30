@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Vlčia hora (Nižný Hrušov)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Vlčia hora (Nižný Hrušov)</name><desc>vlcia-hora-nizny-hrusov</desc><trkseg>
+  <metadata><name>Vlčia hora</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Vlčia hora</name><desc>vlcia-hora-nizny-hrusov</desc><trkseg>
     <trkpt lat="48.807356" lon="21.772785"><ele>121</ele></trkpt>
     <trkpt lat="48.807661" lon="21.774703"><ele>132</ele></trkpt>
     <trkpt lat="48.807709" lon="21.775251"><ele>136</ele></trkpt>
@@ -96,7 +96,7 @@
     <trkpt lat="48.807661" lon="21.774703"><ele>132</ele></trkpt>
     <trkpt lat="48.807356" lon="21.772785"><ele>121</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vlčia hora (Nižný Hrušov)</name><desc>vlcia-hora-nizny-hrusov-lesne</desc><trkseg>
+  <trk><name>Vlčia hora</name><desc>vlcia-hora-nizny-hrusov-lesne</desc><trkseg>
     <trkpt lat="48.798942" lon="21.815900"><ele>139</ele></trkpt>
     <trkpt lat="48.799459" lon="21.813657"><ele>149</ele></trkpt>
     <trkpt lat="48.799518" lon="21.813274"><ele>151</ele></trkpt>

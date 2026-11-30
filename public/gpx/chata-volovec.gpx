@@ -232,7 +232,7 @@
   </trkseg></trk>
   <trk><name>Chata Volovec</name><desc>chata-volovec-henclova</desc><trkseg>
     <trkpt lat="48.786158" lon="20.597979"><ele>632</ele></trkpt>
-    <trkpt lat="48.786097" lon="20.597897"><ele>633</ele></trkpt>
+    <trkpt lat="48.786099" lon="20.597900"><ele>633</ele></trkpt>
     <trkpt lat="48.786043" lon="20.597659"><ele>633</ele></trkpt>
     <trkpt lat="48.785892" lon="20.596739"><ele>636</ele></trkpt>
     <trkpt lat="48.785892" lon="20.596513"><ele>638</ele></trkpt>
@@ -507,7 +507,7 @@
     <trkpt lat="48.785892" lon="20.596513"><ele>638</ele></trkpt>
     <trkpt lat="48.785892" lon="20.596739"><ele>636</ele></trkpt>
     <trkpt lat="48.786043" lon="20.597659"><ele>633</ele></trkpt>
-    <trkpt lat="48.786097" lon="20.597897"><ele>633</ele></trkpt>
+    <trkpt lat="48.786099" lon="20.597900"><ele>633</ele></trkpt>
     <trkpt lat="48.786158" lon="20.597979"><ele>632</ele></trkpt>
   </trkseg></trk>
 </gpx>
