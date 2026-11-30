@@ -165,7 +165,9 @@ trips:
 include:
   - {osm: way/65383743, kind: chata, name: Sliezsky dom}   # tourism=hotel above Tatranská Polianka
   - {osm: way/73167805, kind: ine, name: Kláštorisko}      # amenity=monastery, ruins=yes
-  - {osm: relation/22180338, kind: hrad, name: Bratislavský hrad}  # redrawn as a multipolygon on 20 Nov 2026 (was way/1128350263) and dropped out of the 23 Nov build; Peter 30 Nov: must stay
+  # Bratislavský hrad: in the city centre, so the town filter left it out of every build; Peter 30 Nov 2026: the
+  # country's best-known castle must be a trip. allow_city skips the city-centre and city-walk checks for it alone.
+  - {osm: relation/22180338, kind: hrad, name: Bratislavský hrad, limits: {allow_city: true, min_ascent_m: 40, min_round_trip_m: 1000, min_marked_share: 0.3}}
 
 # Per-place trip limits for places found automatically (keyed by the goal's OSM id); `include:` entries use their own `limits:`.
 # The whole walk the page shows (trail + 2 x the walk from the car park or stop) must fit max_duration_min.
