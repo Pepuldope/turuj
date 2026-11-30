@@ -83,15 +83,20 @@ export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions):
     }
     // Low, wide ranges get a shallower cap, so the snow stays on the summit instead of a long band.
     const depth = (base - top) * Math.min(0.3, (0.6 * (base - top)) / (x1 - x0));
-    const snow = top + depth, tooth = depth * 0.25;
+    const snow = top + depth;
     const s = pts.findIndex((p) => p[1] < snow), e = pts.length - 1 - [...pts].reverse().findIndex((p) => p[1] < snow);
     const cross = (a: [number, number], b: [number, number]) => a[0] + ((b[0] - a[0]) * (snow - a[1])) / (b[1] - a[1]);
     const xl = cross(pts[s - 1], pts[s]), xr = cross(pts[e + 1], pts[e]);
     let d = `M${r1(xl)} ${r1(snow)}`;
     for (let i = s; i <= e; i++) d += ` L${r1(pts[i][0])} ${r1(pts[i][1])}`;
     d += ` L${r1(xr)} ${r1(snow)}`;
-    // Two uneven dips, not a zigzag, so it reads as snow and not as frosting.
-    for (const [f, t] of [[0.3, 1], [0.52, -0.3], [0.74, 0.7]]) d += ` L${r1(xr + (xl - xr) * f)} ${r1(snow + tooth * t)}`;
+    // Snow in gullies (Peter 30 Nov, option C4): steep close-up peaks get two tongues and one notch,
+    // low wide ranges (site headers) get three tongues and more small notches.
+    const steep = (base - top) / (x1 - x0) > 0.45;
+    const edge = steep
+      ? [[0.2, 0.05], [0.23, 0.7], [0.32, 0.06], [0.5, 0.1], [0.55, 0], [0.6, 0.08], [0.66, 0.55], [0.76, 0.05]]
+      : [[0.1, 0.1], [0.13, -0.05], [0.15, 0.06], [0.17, 0.45], [0.25, 0.05], [0.3, 0.12], [0.33, -0.04], [0.37, 0.1], [0.4, 0.85], [0.5, 0.08], [0.55, 0.14], [0.6, 0.12], [0.64, 0], [0.69, 0.08], [0.71, 0.55], [0.8, 0.05], [0.85, 0.12], [0.88, -0.03]];
+    for (const [f, t] of edge) d += ` L${r1(xr + (xl - xr) * f)} ${r1(snow + depth * t)}`;
     return `<path d="${d}Z" fill="#fff" opacity="${season === "zima" ? 1 : 0.8}"/>`;
   };
 
