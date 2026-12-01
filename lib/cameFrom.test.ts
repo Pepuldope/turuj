@@ -128,3 +128,25 @@ describe("trip pages", () => {
     expect(tripSlug("/ulozene")).toBeNull();
   });
 });
+
+describe("trying other routes of the same trip (Peter, 1 Dec 2026)", () => {
+  const ROUTE2 = v("/trasa/popradske-pleso--z-popradu", "Popradské pleso");
+  const LOOP = v("/trasa/popradske-pleso/okruh", "Popradské pleso");
+  const swapTo = (trail: Visit[], here: Visit) => arrive(trail, { ...here, len: 9 }, false, true);
+
+  it("keeps the trip list one back away however many routes were tried", () => {
+    let trail = walk([[HOME], [{ ...PLESO, len: 2 }]]);
+    trail = swapTo(trail, ROUTE2);
+    trail = swapTo(trail, LOOP);
+    trail = swapTo(trail, PLESO);
+    expect(trail.map((t) => t.path)).toEqual([HOME.path, PLESO.path]);
+    expect(cameFrom(trail, PLESO.path)).toEqual(HOME);
+    // The history length is the first route's: the page took its place, it added no entry.
+    expect(trail[1].len).toBe(2);
+  });
+
+  it("never names the page itself when the route under it is picked again", () => {
+    const trail = swapTo(walk([[HOME], [PLESO], [ROUTE2]]), PLESO);
+    expect(trail.map((t) => t.path)).toEqual([HOME.path, PLESO.path]);
+  });
+});
