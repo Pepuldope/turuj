@@ -1186,9 +1186,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         <SkyEdge colour={LAND[season].sky1} />
         <header className="relative -mx-4 -mt-4 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
           {/* C257 (Peter 1 Dec 2026): the start card covered most of the scene. Phone: 40 px taller, mountains raised
-              (his pick C), then tips under the subtitle with paler snow so nothing bright sits behind the words. Computer: 85 px taller, mountains where they were (his pick A). Trees on the far hills
+              (his pick C), then tips lowered under the subtitle (paler snow was tried: it blended into the mountains). Computer: 85 px taller, mountains where they were (his pick A). Trees on the far hills
               in both, above the card. Same viewBox and sun, so SunPull fits both. */}
-          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.15} onHills soft details={44} noSnow noSun className="absolute inset-0 h-full w-full lg:hidden" />
+          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.15} onHills details={44} noSnow noSun className="absolute inset-0 h-full w-full lg:hidden" />
           <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.2} onHills details={44} noSnow noSun className="absolute inset-0 hidden h-full w-full lg:block" />
           {season === "zima" && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -1205,7 +1205,8 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
           </nav>
           <div className="relative flex flex-col gap-2 px-4 pt-6 pb-[104px] text-[#14233b] lg:pb-[148px]">
             <h1 className="text-[2.15rem] leading-none font-extrabold tracking-tight">{t(HEADLINE)}</h1>
-            <p className="max-w-[30ch] text-[15px] font-medium">{t("Výlety, z ktorých budete späť za svetla.")}</p>
+            {/* A slight shadow lifts the subtitle off the snowy peaks behind it; the big headline stays without (Peter 1 Dec 2026). */}
+            <p className="max-w-[30ch] text-[15px] font-medium [text-shadow:0_1px_2px_rgba(20,35,59,.18),0_2px_10px_rgba(20,35,59,.22)]">{t("Výlety, z ktorých budete späť za svetla.")}</p>
           </div>
         </header>
 
