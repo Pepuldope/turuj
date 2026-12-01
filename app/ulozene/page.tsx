@@ -22,7 +22,7 @@ export default function SavedTripsPage() {
         <SyncLine />
       </header>
       <SavedTripsList />
-      <SiteFooter />
+      <SiteFooter wide />
     </main>
   );
 }

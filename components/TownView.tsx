@@ -224,7 +224,7 @@ export async function TownView({ id, lang }: { id: string; lang: Lang }) {
           </ul>
         </details>
       )}
-      <SiteFooter />
+      <SiteFooter wide />
     </main>
   );
 }

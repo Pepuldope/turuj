@@ -21,7 +21,7 @@ export function InfoPage({ title, intro, children }: { title: ReactNode; intro?:
       <div className="flex flex-col gap-4 text-sm leading-relaxed [&_a]:text-[var(--accent)] [&_a]:underline [&_h2]:pt-2 [&_h2]:text-base [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1">
         {children}
       </div>
-      <SiteFooter />
+      <SiteFooter wide />
     </main>
   );
 }

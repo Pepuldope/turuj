@@ -481,7 +481,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             {tr(lang, "Nesedí tu niečo? Nahlásiť chybu")}
           </Link>
 
-          <SiteFooter />
+          <SiteFooter sunk />
         </div>
 
         <div className="hidden lg:sticky lg:top-0 lg:block lg:h-dvh lg:flex-1 lg:border-l lg:border-[var(--border)]">

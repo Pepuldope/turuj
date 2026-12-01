@@ -12,7 +12,7 @@ import { TOWN_EXACT_KM, quickDriveMin, transitMinutes } from "@/lib/drive";
 import { DIFFICULTY_LABEL, GOAL_LABEL, GOAL_PLURAL, formatDurationShort } from "@/lib/format";
 import { kindSvg } from "@/lib/kindIcons";
 import { GOAL_COLOUR, POPULARITY_RAMP } from "@/lib/palette";
-import { LAND, seasonOf } from "@/lib/season";
+import { LAND, seasonOf, snowSvg } from "@/lib/season";
 import type { DestinationKind } from "@/lib/tripSchema";
 import { unpackList } from "@/lib/packedList";
 import type { PackedList } from "@/lib/packedList";
@@ -1176,10 +1176,26 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     <main className="flex flex-1 flex-col lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
       <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pt-4 pb-6 md:max-w-[760px] lg:mx-0 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-y-auto lg:overscroll-contain">
         <PullSky season={season} />
+        {/* The same flakes again behind the page, so they keep falling past the header behind the start card and
+            the trips instead of vanishing at the header's edge (Peter 1 Dec 2026). The header's own copy covers it up there. */}
+        {season === "zima" && (
+          <div aria-hidden="true" className="snow-below pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" style={{ height: SNOW_H }}>
+            <HeaderSnow />
+          </div>
+        )}
         <SkyEdge colour={LAND[season].sky1} />
         <header className="relative -mx-4 -mt-4 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
-          <SeasonScene season={season} width={440} height={250} seed={11} sunX={HEADER_SUN_X} sunY={0.26} drop={0.2} noSun className="absolute inset-0 h-full w-full" />
-          <SunPull season={season} width={440} height={250} sunX={HEADER_SUN_X} sunY={0.26} moveRef={columnRef} />
+          {/* C257 (Peter 1 Dec 2026): the start card covered most of the scene. Phone: 40 px taller, mountains raised
+              (his pick C), then tips lowered under the subtitle (paler snow was tried: it blended into the mountains). Computer: 85 px taller, mountains where they were (his pick A). Trees on the far hills
+              in both, above the card. Same viewBox and sun, so SunPull fits both. */}
+          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.15} onHills details={44} noSnow noSun className="absolute inset-0 h-full w-full lg:hidden" />
+          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.2} onHills details={44} noSnow noSun className="absolute inset-0 hidden h-full w-full lg:block" />
+          {season === "zima" && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+              <HeaderSnow />
+            </div>
+          )}
+          <SunPull season={season} width={440} height={300} sunX={HEADER_SUN_X} sunY={0.22} moveRef={columnRef} />
           <nav aria-label={t("Hlavná navigácia")} className="relative flex items-center justify-between gap-3 px-4 pt-4">
             <LangLink href="/" aria-label="Túruj" className="block">
               {/* Name only: the seasonal mark blends into the header scene. The hero sky is light in both themes, so dark ink always. */}
@@ -1187,9 +1203,10 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
               <img src="/brand/turuj-wordmark.svg" alt="Túruj" width={61} height={26} className="h-[26px] w-auto" />
             </LangLink>
           </nav>
-          <div className="relative flex flex-col gap-2 px-4 pt-6 pb-16 text-[#14233b]">
+          <div className="relative flex flex-col gap-2 px-4 pt-6 pb-[104px] text-[#14233b] lg:pb-[148px]">
             <h1 className="text-[2.15rem] leading-none font-extrabold tracking-tight">{t(HEADLINE)}</h1>
-            <p className="max-w-[30ch] text-[15px] font-medium">{t("Výlety, z ktorých budete späť za svetla.")}</p>
+            {/* A slight shadow lifts the subtitle off the snowy peaks behind it; the big headline stays without (Peter 1 Dec 2026). */}
+            <p className="max-w-[30ch] text-[15px] font-medium [text-shadow:0_1px_2px_rgba(20,35,59,.18),0_2px_10px_rgba(20,35,59,.22)]">{t("Výlety, z ktorých budete späť za svetla.")}</p>
           </div>
         </header>
 
@@ -1444,6 +1461,22 @@ function StartReminder() {
  * 2026-11-04; the page starts below the clock there, safe-area-inset-top is 0). A thin fixed
  * band in the sky's own top colour gives it the right colour; gone once you scroll.
  */
+const SNOW_H = 700;
+
+/** Falling snow over the home header and below it, drawn in page pixels so both copies line up. */
+function HeaderSnow() {
+  return (
+    <svg
+      viewBox={`0 0 440 ${SNOW_H}`}
+      preserveAspectRatio="xMidYMin slice"
+      className="absolute inset-x-0 top-0 w-full"
+      style={{ height: SNOW_H }}
+      // Generated from constants in lib/season.ts, no user data.
+      dangerouslySetInnerHTML={{ __html: snowSvg(440, SNOW_H, 13, 48, 110) }}
+    />
+  );
+}
+
 function SkyEdge({ colour }: { colour: string }) {
   const [top, setTop] = useState(true);
   useEffect(() => {
