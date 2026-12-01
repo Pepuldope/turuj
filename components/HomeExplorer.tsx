@@ -12,7 +12,7 @@ import { TOWN_EXACT_KM, quickDriveMin, transitMinutes } from "@/lib/drive";
 import { DIFFICULTY_LABEL, GOAL_LABEL, GOAL_PLURAL, formatDurationShort } from "@/lib/format";
 import { kindSvg } from "@/lib/kindIcons";
 import { GOAL_COLOUR, POPULARITY_RAMP } from "@/lib/palette";
-import { LAND, seasonOf, snowSvg } from "@/lib/season";
+import { LAND, seasonOf, seeded } from "@/lib/season";
 import type { DestinationKind } from "@/lib/tripSchema";
 import { unpackList } from "@/lib/packedList";
 import type { PackedList } from "@/lib/packedList";
@@ -1176,13 +1176,6 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     <main className="flex flex-1 flex-col lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
       <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pt-4 pb-6 md:max-w-[760px] lg:mx-0 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-y-auto lg:overscroll-contain">
         <PullSky season={season} />
-        {/* The same flakes again behind the page, so they keep falling past the header behind the start card and
-            the trips instead of vanishing at the header's edge (Peter 1 Dec 2026). The header's own copy covers it up there. */}
-        {season === "zima" && (
-          <div aria-hidden="true" className="snow-below pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" style={{ height: SNOW_H }}>
-            <HeaderSnow />
-          </div>
-        )}
         <SkyEdge colour={LAND[season].sky1} />
         <header className="relative -mx-4 -mt-4 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
           {/* C257 (Peter 1 Dec 2026): the start card covered most of the scene. Phone: 40 px taller, mountains raised
@@ -1461,18 +1454,31 @@ function StartReminder() {
  * 2026-11-04; the page starts below the clock there, safe-area-inset-top is 0). A thin fixed
  * band in the sky's own top colour gives it the right colour; gone once you scroll.
  */
-const SNOW_H = 700;
+/** Snow height in page pixels: past the bottom of both headers (phone ~256 px, computer ~300 px). */
+const SNOW_H = 340;
 
-/** Falling snow over the home header and below it, drawn in page pixels so both copies line up. */
+/**
+ * Falling snow in the home header only. Every flake falls from above the picture to below its bottom edge,
+ * so it slips away under the start card instead of vanishing mid-air (Peter 1 Dec 2026: nothing on the page
+ * below, it should look like they keep falling behind everything). Staggered starts spread them out.
+ */
 function HeaderSnow() {
+  const r = seeded(13);
+  let flakes = "";
+  for (let i = 0; i < 40; i++) {
+    const x = (r() * 440).toFixed(1);
+    const rad = (0.9 + r() * 1.3).toFixed(1);
+    const dur = 11 + r() * 8;
+    flakes += `<circle class="mt-flake" cx="${x}" cy="-8" r="${rad}" fill="#fff" opacity=".9"><animate attributeName="cy" from="-8" to="${SNOW_H + 8}" dur="${dur.toFixed(1)}s" begin="-${(r() * dur).toFixed(1)}s" repeatCount="indefinite"/></circle>`;
+  }
   return (
     <svg
       viewBox={`0 0 440 ${SNOW_H}`}
       preserveAspectRatio="xMidYMin slice"
       className="absolute inset-x-0 top-0 w-full"
       style={{ height: SNOW_H }}
-      // Generated from constants in lib/season.ts, no user data.
-      dangerouslySetInnerHTML={{ __html: snowSvg(440, SNOW_H, 13, 48, 110) }}
+      // Generated from constants, no user data.
+      dangerouslySetInnerHTML={{ __html: flakes }}
     />
   );
 }
