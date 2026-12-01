@@ -80,7 +80,7 @@ export function RouteCompare({ slug, destination, goal, routes, walks, children 
 
   return (
     <>
-      <div className="flex w-full flex-col gap-4 lg:w-[460px] lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain">
+      <div className="flex w-full flex-col gap-4 lg:w-[460px] lg:shrink-0 lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-contain">
         <div className="px-4 pt-4">{children}</div>
         <div className="h-[42vh] border-y border-[var(--border)] lg:hidden">
           <TrailMap tracks={tracks} markers={markers} bounds={bounds} onSelectTrail={(s) => setSel(routes.findIndex((r) => r.slug === s))} onHoverTrail={onHoverTrail} ariaLabel={t("Cesty k cieľu {name} na mape", { name: destination })} />
