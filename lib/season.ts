@@ -55,17 +55,26 @@ interface SceneOptions {
   /** Trees stand on the far hills' top edge instead of the front meadow, so the home header's start card
    *  doesn't hide them (Peter 1 Dec 2026: show the trees; their foot must touch the ground). */
   onHills?: boolean;
+  /** Paler snow caps and far range, so the mountains sit quietly behind a headline (phone home header, Peter 1 Dec 2026). */
+  soft?: boolean;
   /** How many trees / flowers to scatter (default 18; winter and summer draw every second one). */
   details?: number;
 }
 
 const r1 = (n: number) => n.toFixed(1);
 
+/** `a` moved share `k` of the way to `b` (both #rrggbb). */
+function mix(a: string, b: string, k: number): string {
+  const c = (h: string, i: number) => parseInt(h.slice(1 + 2 * i, 3 + 2 * i), 16);
+  return `#${[0, 1, 2].map((i) => Math.round(c(a, i) + (c(b, i) - c(a, i)) * k).toString(16).padStart(2, "0")).join("")}`;
+}
+
 /** The SVG body of a seasonal landscape (sky, sun, ranges, hills, details), w x h. */
 export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions): string {
   const L = LAND[season];
   const r = seeded(o.seed ?? 7);
   const D = o.drop ?? 0;
+  const snowFill = o.soft ? mix("#ffffff", L.far, 0.3) : "#fff";
   const sunR = 11 * L.sunScale * 1.5;
   const sx = w * (o.sunX ?? 0.78);
   const sy = h * (o.sunY ?? 0.3);
@@ -104,7 +113,7 @@ export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions):
       ? [[0.15, 0.06], [0.17, 0.45], [0.25, 0.05], [0.37, 0.1], [0.4, 0.85], [0.5, 0.08], [0.6, 0.12], [0.64, 0], [0.69, 0.08], [0.71, 0.55], [0.8, 0.05]]
       : [[0.1, 0.1], [0.13, -0.05], [0.15, 0.06], [0.17, 0.45], [0.25, 0.05], [0.3, 0.12], [0.33, -0.04], [0.37, 0.1], [0.4, 0.85], [0.5, 0.08], [0.55, 0.14], [0.6, 0.12], [0.64, 0], [0.69, 0.08], [0.71, 0.55], [0.8, 0.05], [0.85, 0.12], [0.88, -0.03]];
     for (const [f, t] of edge) d += ` L${r1(xr + (xl - xr) * f)} ${r1(snow + depth * t)}`;
-    return `<path d="${d}Z" fill="#fff" />`;
+    return `<path d="${d}Z" fill="${snowFill}" />`;
   };
 
   let out = `<defs><linearGradient id="${o.id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky1}"/><stop offset="1" stop-color="${L.sky2}"/></linearGradient></defs>`;
@@ -119,7 +128,8 @@ export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions):
 
   const f1: [number, number, number, number] = [-20, w * 0.62, h * (0.38 + D), h * (0.66 + D * 0.6)];
   const f2: [number, number, number, number] = [w * 0.38, w + 30, h * (0.44 + D), h * (0.68 + D * 0.6)];
-  out += `<path d="${peak(...f1, 6)}" fill="${L.far}"/><path d="${peak(...f2, 7)}" fill="${L.far}"/>`;
+  const far = o.soft ? mix(L.far, L.sky2, 0.3) : L.far;
+  out += `<path d="${peak(...f1, 6)}" fill="${far}"/><path d="${peak(...f2, 7)}" fill="${far}"/>`;
   if (season === "zima" || season === "jar") out += cap(...f1, 6) + cap(...f2, 7);
 
   let back = `M0 ${r1(h * (0.74 + D * 0.5))}`;

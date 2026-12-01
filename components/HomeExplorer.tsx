@@ -1186,9 +1186,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         <SkyEdge colour={LAND[season].sky1} />
         <header className="relative -mx-4 -mt-4 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
           {/* C257 (Peter 1 Dec 2026): the start card covered most of the scene. Phone: 40 px taller, mountains raised
-              (his pick C). Computer: 85 px taller, mountains where they were (his pick A). Trees on the far hills
+              (his pick C), then tips under the subtitle with paler snow so nothing bright sits behind the words. Computer: 85 px taller, mountains where they were (his pick A). Trees on the far hills
               in both, above the card. Same viewBox and sun, so SunPull fits both. */}
-          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.08} onHills details={44} noSnow noSun className="absolute inset-0 h-full w-full lg:hidden" />
+          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.15} onHills soft details={44} noSnow noSun className="absolute inset-0 h-full w-full lg:hidden" />
           <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.2} onHills details={44} noSnow noSun className="absolute inset-0 hidden h-full w-full lg:block" />
           {season === "zima" && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
