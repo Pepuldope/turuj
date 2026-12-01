@@ -225,7 +225,8 @@ class TripBuilder:
         streets are a big part of the way to a goal in nature (kept only when no start out of
         town is about as quick), else None. A goal in town (a castle above it) gets only the
         hard check."""
-        if len(path) < 2:
+        if len(path) < 2 or lim.get("allow_city"):
+            # A hand-picked place in town (`include:` limits allow_city): its streets are the way there.
             return 0.0, None
         g = self.g
         idx = g.edges(path)
@@ -617,11 +618,13 @@ class TripBuilder:
         """The main route to a destination, with the other routes to it under `_others`."""
         dest = dict(name=c.feature.name, kind=c.kind, lat=c.feature.lat, lon=c.feature.lon,
                     ele=_num(c.feature.tags.get("ele")), osm=c.feature.osm, tags=c.feature.tags)
-        if self._city_core(dest["lat"], dest["lon"]):
+        # A hand-picked place with `limits: {allow_city: true}` is kept in town (Bratislavský hrad, Peter 30 Nov 2026).
+        city_ok = c.included and bool((c.limits or {}).get("allow_city"))
+        if not city_ok and self._city_core(dest["lat"], dest["lon"]):
             # UFO, the castle, Slavín: you take the tram there, not a hiking trip.
             self.report.setdefault("town", []).append((dest["name"], c.kind, "city centre", "", 0))
             return self._reject("sight in a city centre")
-        if c.kind not in TOWN_GOALS and self._in_town(dest["lat"], dest["lon"]):
+        if not city_ok and c.kind not in TOWN_GOALS and self._in_town(dest["lat"], dest["lon"]):
             # A tower or viewpoint in a town is a sight you go straight to, not a trip (UFO).
             self.report.setdefault("town", []).append((dest["name"], c.kind, "in town", "", 0))
             return self._reject("sight in a town")
