@@ -29,12 +29,19 @@ function bare(path: string): string {
 /**
  * The trail after arriving at `here`. `back` says the visitor got here by going back or forward in
  * the browser's history (or by our own back link): then the trail is cut back to that page instead of
- * growing, so A → B → back to A leaves A with the back link it had before.
+ * growing, so A → B → back to A leaves A with the back link it had before. `swap` says the visitor picked another
+ * route of the trip they are planning: that page replaces the last one instead of piling up behind it.
  */
-export function arrive(trail: readonly Visit[], here: Visit, back: boolean): Visit[] {
+export function arrive(trail: readonly Visit[], here: Visit, back: boolean, swap = false): Visit[] {
   const top = trail[trail.length - 1];
   // A reload, a changed query string or the language switch: still the same page, and still the first arrival's history length.
-  if (top && bare(top.path) === bare(here.path)) return [...trail.slice(0, -1), top.len === undefined ? here : { ...here, len: top.len }];
+  // `swap`: another route of the same trip took this page's place in the history (Peter, 1 Dec 2026): one page, not two.
+  if (top && (swap || bare(top.path) === bare(here.path))) {
+    const rest = trail.slice(0, -1);
+    // Swapped back to the page under it (route A, B, then A again): that one page, never a back link to itself.
+    if (swap && rest.length && bare(rest[rest.length - 1].path) === bare(here.path)) rest.pop();
+    return [...rest, top.len === undefined ? here : { ...here, len: top.len }];
+  }
   if (back) {
     for (let i = trail.length - 2; i >= 0; i--) {
       if (trail[i].path === here.path) return [...trail.slice(0, i), here];

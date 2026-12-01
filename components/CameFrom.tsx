@@ -18,6 +18,8 @@ const CHANGED = "turuj-trail-changed";
 
 /** The address a step in the browser's history (back, forward, our link) has just landed on. */
 let stepped: string | null = null;
+/** The page (pathname) that is about to take the current one's place: another route of the same trip (swapRoute). */
+let swapTo: string | null = null;
 /** True until the first page of this page load has been counted. */
 let fresh = true;
 
@@ -39,19 +41,31 @@ function stored(): string | null {
 function visit(path: string, label: string): void {
   let back = stepped === path;
   stepped = null;
+  const swap = swapTo === path;
+  swapTo = null;
   if (fresh) {
     fresh = false;
     // Going back to a page that had to load anew (after a reload there is no popstate to hear).
     const nav = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
     if (nav?.type === "back_forward") back = true;
   }
-  const trail = arrive(readTrail(stored()), { path, href: path + window.location.search, label, len: window.history.length }, back);
+  const trail = arrive(readTrail(stored()), { path, href: path + window.location.search, label, len: window.history.length }, back && !swap, swap);
   try {
     sessionStorage.setItem(KEY, JSON.stringify(trail));
   } catch {
     return;
   }
   window.dispatchEvent(new Event(CHANGED));
+}
+
+/**
+ * Call just before opening another route of the trip being planned, as a replace (not a push) in the browser's
+ * history: the route list, a route line on the map, "Dá sa aj kratšie". Each pick used to be a page of its own, so
+ * after trying a few routes it took that many backs to reach the trip list (Peter, 1 Dec 2026). `path` is the new
+ * page's pathname, language prefix included.
+ */
+export function swapRoute(path: string): void {
+  swapTo = path;
 }
 
 /** The trips the visitor can still step back to in this tab (their slugs). */
