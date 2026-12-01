@@ -1200,7 +1200,8 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
               <HeaderSnow />
             </div>
           )}
-          <SunPull season={season} width={440} height={300} sunX={HEADER_SUN_X} sunY={0.22} moveRef={columnRef} />
+          {/* Computer: the taller header (C257) had brought the sun down behind "Kam na výlet?"; it sits in the clear sky on the right there (Peter 1 Dec 2026). */}
+          <SunPull season={season} width={440} height={300} sunX={HEADER_SUN_X} sunY={0.22} sunXLg={0.8} sunYLg={0.2} moveRef={columnRef} />
           <nav aria-label={t("Hlavná navigácia")} className="relative flex items-center justify-between gap-3 px-4 pt-4">
             <LangLink href="/" aria-label="Túruj" className="block">
               {/* Name only: the seasonal mark blends into the header scene. The hero sky is light in both themes, so dark ink always. */}

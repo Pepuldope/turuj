@@ -21,6 +21,9 @@ interface Props {
   height: number;
   sunX: number;
   sunY: number;
+  /** Another sun spot on a computer (1024 px and wider), e.g. clear of a headline the phone layout keeps it above. */
+  sunXLg?: number;
+  sunYLg?: number;
   /** The block that moves down with the finger (the home column). */
   moveRef: RefObject<HTMLElement | null>;
 }
@@ -34,7 +37,7 @@ const ease = (f: number) => 1 - Math.pow(1 - f, 3);
  * letting go there reloads the page. Draws over the scene in the same
  * coordinates (same viewBox and slice), so at rest it is the scene's sun.
  */
-export function SunPull({ season, width, height, sunX, sunY, moveRef }: Props) {
+export function SunPull({ season, width, height, sunX, sunY, sunXLg, sunYLg, moveRef }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const sunRef = useRef<SVGGElement>(null);
   const raysRef = useRef<SVGGElement>(null);
@@ -51,6 +54,7 @@ export function SunPull({ season, width, height, sunX, sunY, moveRef }: Props) {
     const move = moveRef.current;
     if (!svg || !sun || !rays) return;
     const phone = window.matchMedia("(max-width: 639px)");
+    const lg = window.matchMedia("(min-width: 1024px)");
     const lines = Array.from(rays.children) as SVGLineElement[];
     let pull = 0;
     let state: "idle" | "pulling" | "refreshing" | "back" = "idle";
@@ -68,9 +72,11 @@ export function SunPull({ season, width, height, sunX, sunY, moveRef }: Props) {
       const s = Math.max(box.width / width, box.height / height) || 1;
       const top = (height - box.height / s) / 2;
       // At rest the sun sits at sunY, but never so high that the crop of a wide header cuts it (Peter 2026-11-04).
-      const rest = Math.max(y0, top + sunR + (summer ? 10 : 6) + EDGE / s);
+      const sx = lg.matches && sunXLg != null ? width * sunXLg : x0;
+      const sy = lg.matches && sunYLg != null ? height * sunYLg : y0;
+      const rest = Math.max(sy, top + sunR + (summer ? 10 : 6) + EDGE / s);
       const e = ease(Math.min(1, pull / READY));
-      const x = x0 + (width / 2 - x0) * e;
+      const x = sx + (width / 2 - sx) * e;
       const y = rest + (top - (pull * 0.52) / s - rest) * e;
       // The sky band would cover the rising sun while pulling.
       document.documentElement.toggleAttribute("data-pull", pull > 0);
@@ -143,6 +149,7 @@ export function SunPull({ season, width, height, sunX, sunY, moveRef }: Props) {
 
     draw();
     window.addEventListener("resize", draw);
+    lg.addEventListener("change", draw);
     // The browser's own pull-to-refresh would fight this one.
     const root = document.documentElement;
     const before = root.style.overscrollBehaviorY;
@@ -159,10 +166,11 @@ export function SunPull({ season, width, height, sunX, sunY, moveRef }: Props) {
       window.removeEventListener("touchend", onEnd);
       window.removeEventListener("touchcancel", onEnd);
       window.removeEventListener("resize", draw);
+      lg.removeEventListener("change", draw);
       document.documentElement.removeAttribute("data-pull");
       if (move) move.style.transform = "";
     };
-  }, [moveRef, width, height, x0, y0, sunR, summer]);
+  }, [moveRef, width, height, x0, y0, sunXLg, sunYLg, sunR, summer]);
 
   return (
     <svg
