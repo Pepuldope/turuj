@@ -199,15 +199,15 @@ function FooterScene({ wide, sunk }: { wide: boolean; sunk: boolean }) {
   };
   return (
     <div
-      className={`relative mt-8 -mb-6 h-[210px] overflow-hidden lg:h-[240px] ${
+      className={`relative mt-8 -mb-6 h-[270px] overflow-hidden lg:h-[300px] ${
         wide ? "left-1/2 w-screen -translate-x-1/2" : "-mx-4"
       }`}
     >
       {/* A wide drawing for a whole window, so the slice keeps the mountains instead of a thin middle strip. */}
       {wide ? (
-        <SeasonScene season={seasonOf(new Date())} width={1280} height={260} seed={5} sunX={0.78} sunY={0.3} drop={0.1} className="absolute inset-0 h-full w-full" />
+        <SeasonScene season={seasonOf(new Date())} width={1280} height={300} seed={5} sunX={0.78} sunY={0.42} drop={0.1} details={60} className="absolute inset-0 h-full w-full" />
       ) : (
-        <SeasonScene season={seasonOf(new Date())} width={440} height={220} seed={5} sunX={0.6} sunY={0.3} drop={0.05} className="absolute inset-0 h-full w-full" />
+        <SeasonScene season={seasonOf(new Date())} width={440} height={270} seed={5} sunX={0.62} sunY={0.4} drop={0.05} details={30} className="absolute inset-0 h-full w-full" />
       )}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20" style={{ background: `linear-gradient(${fade}, transparent)` }} />
       <div className={`relative mx-auto flex items-start justify-between gap-3 px-4 pt-11 ${wide ? "max-w-2xl" : ""}`}>
