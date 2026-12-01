@@ -349,19 +349,17 @@
     <trkpt lat="49.144608" lon="19.172864"><ele>444</ele></trkpt>
   </trkseg></trk>
   <trk><name>Párnické jazerá</name><desc>parnicke-jazera-studnicna</desc><trkseg>
-    <trkpt lat="49.135277" lon="19.263472"><ele>756</ele></trkpt>
-    <trkpt lat="49.135403" lon="19.263484"><ele>754</ele></trkpt>
+    <trkpt lat="49.135270" lon="19.263472"><ele>756</ele></trkpt>
+    <trkpt lat="49.135404" lon="19.263501"><ele>754</ele></trkpt>
     <trkpt lat="49.135439" lon="19.263212"><ele>753</ele></trkpt>
     <trkpt lat="49.135516" lon="19.263031"><ele>752</ele></trkpt>
     <trkpt lat="49.135975" lon="19.262514"><ele>747</ele></trkpt>
     <trkpt lat="49.136235" lon="19.262066"><ele>745</ele></trkpt>
-    <trkpt lat="49.136493" lon="19.261526"><ele>739</ele></trkpt>
-    <trkpt lat="49.136622" lon="19.261045"><ele>736</ele></trkpt>
-    <trkpt lat="49.136698" lon="19.260631"><ele>736</ele></trkpt>
-    <trkpt lat="49.136780" lon="19.259359"><ele>736</ele></trkpt>
-    <trkpt lat="49.136725" lon="19.257837"><ele>728</ele></trkpt>
-    <trkpt lat="49.136963" lon="19.256550"><ele>714</ele></trkpt>
-    <trkpt lat="49.136986" lon="19.256271"><ele>711</ele></trkpt>
+    <trkpt lat="49.136493" lon="19.261522"><ele>739</ele></trkpt>
+    <trkpt lat="49.136638" lon="19.260934"><ele>736</ele></trkpt>
+    <trkpt lat="49.136774" lon="19.259609"><ele>738</ele></trkpt>
+    <trkpt lat="49.136721" lon="19.257910"><ele>729</ele></trkpt>
+    <trkpt lat="49.136983" lon="19.256261"><ele>710</ele></trkpt>
     <trkpt lat="49.136857" lon="19.254919"><ele>694</ele></trkpt>
     <trkpt lat="49.136878" lon="19.254709"><ele>692</ele></trkpt>
     <trkpt lat="49.136973" lon="19.254476"><ele>691</ele></trkpt>
@@ -695,18 +693,16 @@
     <trkpt lat="49.136973" lon="19.254476"><ele>691</ele></trkpt>
     <trkpt lat="49.136878" lon="19.254709"><ele>692</ele></trkpt>
     <trkpt lat="49.136857" lon="19.254919"><ele>694</ele></trkpt>
-    <trkpt lat="49.136986" lon="19.256271"><ele>711</ele></trkpt>
-    <trkpt lat="49.136963" lon="19.256550"><ele>714</ele></trkpt>
-    <trkpt lat="49.136725" lon="19.257837"><ele>728</ele></trkpt>
-    <trkpt lat="49.136780" lon="19.259359"><ele>736</ele></trkpt>
-    <trkpt lat="49.136698" lon="19.260631"><ele>736</ele></trkpt>
-    <trkpt lat="49.136622" lon="19.261045"><ele>736</ele></trkpt>
-    <trkpt lat="49.136493" lon="19.261526"><ele>739</ele></trkpt>
+    <trkpt lat="49.136983" lon="19.256261"><ele>710</ele></trkpt>
+    <trkpt lat="49.136721" lon="19.257910"><ele>729</ele></trkpt>
+    <trkpt lat="49.136774" lon="19.259609"><ele>738</ele></trkpt>
+    <trkpt lat="49.136638" lon="19.260934"><ele>736</ele></trkpt>
+    <trkpt lat="49.136493" lon="19.261522"><ele>739</ele></trkpt>
     <trkpt lat="49.136235" lon="19.262066"><ele>745</ele></trkpt>
     <trkpt lat="49.135975" lon="19.262514"><ele>747</ele></trkpt>
     <trkpt lat="49.135516" lon="19.263031"><ele>752</ele></trkpt>
     <trkpt lat="49.135439" lon="19.263212"><ele>753</ele></trkpt>
-    <trkpt lat="49.135403" lon="19.263484"><ele>754</ele></trkpt>
-    <trkpt lat="49.135277" lon="19.263472"><ele>756</ele></trkpt>
+    <trkpt lat="49.135404" lon="19.263501"><ele>754</ele></trkpt>
+    <trkpt lat="49.135270" lon="19.263472"><ele>756</ele></trkpt>
   </trkseg></trk>
 </gpx>

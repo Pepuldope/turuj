@@ -2,16 +2,14 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Topoľky</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Topoľky</name><desc>topolky</desc><trkseg>
-    <trkpt lat="49.192014" lon="20.960351"><ele>495</ele></trkpt>
-    <trkpt lat="49.192077" lon="20.960369"><ele>495</ele></trkpt>
-    <trkpt lat="49.192114" lon="20.960556"><ele>495</ele></trkpt>
-    <trkpt lat="49.192400" lon="20.960468"><ele>497</ele></trkpt>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
     <trkpt lat="49.193884" lon="20.960770"><ele>504</ele></trkpt>
     <trkpt lat="49.194198" lon="20.961686"><ele>513</ele></trkpt>
     <trkpt lat="49.194312" lon="20.962280"><ele>517</ele></trkpt>
     <trkpt lat="49.194394" lon="20.962243"><ele>517</ele></trkpt>
     <trkpt lat="49.194523" lon="20.962376"><ele>519</ele></trkpt>
-    <trkpt lat="49.194844" lon="20.962973"><ele>530</ele></trkpt>
+    <trkpt lat="49.194774" lon="20.962876"><ele>528</ele></trkpt>
+    <trkpt lat="49.194930" lon="20.963028"><ele>532</ele></trkpt>
     <trkpt lat="49.195078" lon="20.963089"><ele>536</ele></trkpt>
     <trkpt lat="49.195196" lon="20.962970"><ele>538</ele></trkpt>
     <trkpt lat="49.195313" lon="20.963207"><ele>543</ele></trkpt>
@@ -20,7 +18,9 @@
     <trkpt lat="49.195643" lon="20.963125"><ele>554</ele></trkpt>
     <trkpt lat="49.195890" lon="20.963189"><ele>560</ele></trkpt>
     <trkpt lat="49.196050" lon="20.963406"><ele>562</ele></trkpt>
-    <trkpt lat="49.196465" lon="20.964255"><ele>572</ele></trkpt>
+    <trkpt lat="49.196309" lon="20.963915"><ele>568</ele></trkpt>
+    <trkpt lat="49.196459" lon="20.964238"><ele>572</ele></trkpt>
+    <trkpt lat="49.196458" lon="20.964320"><ele>572</ele></trkpt>
     <trkpt lat="49.196328" lon="20.964756"><ele>575</ele></trkpt>
     <trkpt lat="49.196360" lon="20.964937"><ele>578</ele></trkpt>
     <trkpt lat="49.196291" lon="20.965005"><ele>578</ele></trkpt>
@@ -30,8 +30,8 @@
     <trkpt lat="49.196618" lon="20.965273"><ele>586</ele></trkpt>
     <trkpt lat="49.196994" lon="20.965609"><ele>595</ele></trkpt>
     <trkpt lat="49.197493" lon="20.965729"><ele>602</ele></trkpt>
+    <trkpt lat="49.197709" lon="20.965868"><ele>606</ele></trkpt>
     <trkpt lat="49.197993" lon="20.966076"><ele>611</ele></trkpt>
-    <trkpt lat="49.198229" lon="20.966382"><ele>615</ele></trkpt>
     <trkpt lat="49.198319" lon="20.966534"><ele>616</ele></trkpt>
     <trkpt lat="49.198393" lon="20.966773"><ele>617</ele></trkpt>
     <trkpt lat="49.198420" lon="20.967524"><ele>623</ele></trkpt>
@@ -385,8 +385,8 @@
     <trkpt lat="49.198420" lon="20.967524"><ele>623</ele></trkpt>
     <trkpt lat="49.198393" lon="20.966773"><ele>617</ele></trkpt>
     <trkpt lat="49.198319" lon="20.966534"><ele>616</ele></trkpt>
-    <trkpt lat="49.198229" lon="20.966382"><ele>615</ele></trkpt>
     <trkpt lat="49.197993" lon="20.966076"><ele>611</ele></trkpt>
+    <trkpt lat="49.197709" lon="20.965868"><ele>606</ele></trkpt>
     <trkpt lat="49.197493" lon="20.965729"><ele>602</ele></trkpt>
     <trkpt lat="49.196994" lon="20.965609"><ele>595</ele></trkpt>
     <trkpt lat="49.196618" lon="20.965273"><ele>586</ele></trkpt>
@@ -396,7 +396,9 @@
     <trkpt lat="49.196291" lon="20.965005"><ele>578</ele></trkpt>
     <trkpt lat="49.196360" lon="20.964937"><ele>578</ele></trkpt>
     <trkpt lat="49.196328" lon="20.964756"><ele>575</ele></trkpt>
-    <trkpt lat="49.196465" lon="20.964255"><ele>572</ele></trkpt>
+    <trkpt lat="49.196458" lon="20.964320"><ele>572</ele></trkpt>
+    <trkpt lat="49.196459" lon="20.964238"><ele>572</ele></trkpt>
+    <trkpt lat="49.196309" lon="20.963915"><ele>568</ele></trkpt>
     <trkpt lat="49.196050" lon="20.963406"><ele>562</ele></trkpt>
     <trkpt lat="49.195890" lon="20.963189"><ele>560</ele></trkpt>
     <trkpt lat="49.195643" lon="20.963125"><ele>554</ele></trkpt>
@@ -405,25 +407,18 @@
     <trkpt lat="49.195313" lon="20.963207"><ele>543</ele></trkpt>
     <trkpt lat="49.195196" lon="20.962970"><ele>538</ele></trkpt>
     <trkpt lat="49.195078" lon="20.963089"><ele>536</ele></trkpt>
-    <trkpt lat="49.194844" lon="20.962973"><ele>530</ele></trkpt>
+    <trkpt lat="49.194930" lon="20.963028"><ele>532</ele></trkpt>
+    <trkpt lat="49.194774" lon="20.962876"><ele>528</ele></trkpt>
     <trkpt lat="49.194523" lon="20.962376"><ele>519</ele></trkpt>
     <trkpt lat="49.194394" lon="20.962243"><ele>517</ele></trkpt>
     <trkpt lat="49.194312" lon="20.962280"><ele>517</ele></trkpt>
     <trkpt lat="49.194198" lon="20.961686"><ele>513</ele></trkpt>
     <trkpt lat="49.193884" lon="20.960770"><ele>504</ele></trkpt>
-    <trkpt lat="49.192400" lon="20.960468"><ele>497</ele></trkpt>
-    <trkpt lat="49.192114" lon="20.960556"><ele>495</ele></trkpt>
-    <trkpt lat="49.192077" lon="20.960369"><ele>495</ele></trkpt>
-    <trkpt lat="49.192014" lon="20.960351"><ele>495</ele></trkpt>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Topoľky</name><desc>topolky-kamenica-kostol-ina-cesta</desc><trkseg>
-    <trkpt lat="49.192014" lon="20.960351"><ele>495</ele></trkpt>
-    <trkpt lat="49.192077" lon="20.960369"><ele>495</ele></trkpt>
-    <trkpt lat="49.192059" lon="20.960225"><ele>496</ele></trkpt>
-    <trkpt lat="49.192254" lon="20.960204"><ele>496</ele></trkpt>
-    <trkpt lat="49.192978" lon="20.959945"><ele>499</ele></trkpt>
-    <trkpt lat="49.193260" lon="20.959961"><ele>500</ele></trkpt>
-    <trkpt lat="49.193874" lon="20.960133"><ele>503</ele></trkpt>
+  <trk><name>Topoľky</name><desc>topolky-kamenica-ina-cesta</desc><trkseg>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
+    <trkpt lat="49.194192" lon="20.960495"><ele>504</ele></trkpt>
     <trkpt lat="49.194093" lon="20.960145"><ele>504</ele></trkpt>
     <trkpt lat="49.194345" lon="20.959995"><ele>505</ele></trkpt>
     <trkpt lat="49.194909" lon="20.959543"><ele>507</ele></trkpt>
@@ -433,7 +428,7 @@
     <trkpt lat="49.196111" lon="20.959639"><ele>510</ele></trkpt>
     <trkpt lat="49.196310" lon="20.959574"><ele>510</ele></trkpt>
     <trkpt lat="49.196833" lon="20.959172"><ele>512</ele></trkpt>
-    <trkpt lat="49.196940" lon="20.959144"><ele>513</ele></trkpt>
+    <trkpt lat="49.196978" lon="20.959145"><ele>513</ele></trkpt>
     <trkpt lat="49.197183" lon="20.959165"><ele>513</ele></trkpt>
     <trkpt lat="49.197397" lon="20.959274"><ele>515</ele></trkpt>
     <trkpt lat="49.197533" lon="20.959425"><ele>516</ele></trkpt>
@@ -461,7 +456,8 @@
     <trkpt lat="49.206190" lon="20.952009"><ele>566</ele></trkpt>
     <trkpt lat="49.207079" lon="20.951058"><ele>573</ele></trkpt>
     <trkpt lat="49.207439" lon="20.950825"><ele>575</ele></trkpt>
-    <trkpt lat="49.208529" lon="20.949711"><ele>587</ele></trkpt>
+    <trkpt lat="49.208043" lon="20.950192"><ele>581</ele></trkpt>
+    <trkpt lat="49.208622" lon="20.949652"><ele>588</ele></trkpt>
     <trkpt lat="49.209568" lon="20.949229"><ele>594</ele></trkpt>
     <trkpt lat="49.210520" lon="20.949111"><ele>597</ele></trkpt>
     <trkpt lat="49.210989" lon="20.949208"><ele>599</ele></trkpt>
@@ -833,7 +829,8 @@
     <trkpt lat="49.210989" lon="20.949208"><ele>599</ele></trkpt>
     <trkpt lat="49.210520" lon="20.949111"><ele>597</ele></trkpt>
     <trkpt lat="49.209568" lon="20.949229"><ele>594</ele></trkpt>
-    <trkpt lat="49.208529" lon="20.949711"><ele>587</ele></trkpt>
+    <trkpt lat="49.208622" lon="20.949652"><ele>588</ele></trkpt>
+    <trkpt lat="49.208043" lon="20.950192"><ele>581</ele></trkpt>
     <trkpt lat="49.207439" lon="20.950825"><ele>575</ele></trkpt>
     <trkpt lat="49.207079" lon="20.951058"><ele>573</ele></trkpt>
     <trkpt lat="49.206190" lon="20.952009"><ele>566</ele></trkpt>
@@ -861,7 +858,7 @@
     <trkpt lat="49.197533" lon="20.959425"><ele>516</ele></trkpt>
     <trkpt lat="49.197397" lon="20.959274"><ele>515</ele></trkpt>
     <trkpt lat="49.197183" lon="20.959165"><ele>513</ele></trkpt>
-    <trkpt lat="49.196940" lon="20.959144"><ele>513</ele></trkpt>
+    <trkpt lat="49.196978" lon="20.959145"><ele>513</ele></trkpt>
     <trkpt lat="49.196833" lon="20.959172"><ele>512</ele></trkpt>
     <trkpt lat="49.196310" lon="20.959574"><ele>510</ele></trkpt>
     <trkpt lat="49.196111" lon="20.959639"><ele>510</ele></trkpt>
@@ -871,13 +868,8 @@
     <trkpt lat="49.194909" lon="20.959543"><ele>507</ele></trkpt>
     <trkpt lat="49.194345" lon="20.959995"><ele>505</ele></trkpt>
     <trkpt lat="49.194093" lon="20.960145"><ele>504</ele></trkpt>
-    <trkpt lat="49.193874" lon="20.960133"><ele>503</ele></trkpt>
-    <trkpt lat="49.193260" lon="20.959961"><ele>500</ele></trkpt>
-    <trkpt lat="49.192978" lon="20.959945"><ele>499</ele></trkpt>
-    <trkpt lat="49.192254" lon="20.960204"><ele>496</ele></trkpt>
-    <trkpt lat="49.192059" lon="20.960225"><ele>496</ele></trkpt>
-    <trkpt lat="49.192077" lon="20.960369"><ele>495</ele></trkpt>
-    <trkpt lat="49.192014" lon="20.960351"><ele>495</ele></trkpt>
+    <trkpt lat="49.194192" lon="20.960495"><ele>504</ele></trkpt>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
   </trkseg></trk>
   <trk><name>Topoľky</name><desc>topolky-livovska-huta</desc><trkseg>
     <trkpt lat="49.243903" lon="21.033690"><ele>651</ele></trkpt>

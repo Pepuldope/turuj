@@ -2,7 +2,8 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Príslop (Podhradie)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Príslop (Podhradie)</name><desc>prislop-nad-nolcovom-pristresok</desc><trkseg>
-    <trkpt lat="49.102297" lon="19.084398"><ele>450</ele></trkpt>
+    <trkpt lat="49.102197" lon="19.084388"><ele>450</ele></trkpt>
+    <trkpt lat="49.102272" lon="19.084321"><ele>450</ele></trkpt>
     <trkpt lat="49.102379" lon="19.084994"><ele>458</ele></trkpt>
     <trkpt lat="49.102560" lon="19.085509"><ele>471</ele></trkpt>
     <trkpt lat="49.102746" lon="19.085880"><ele>489</ele></trkpt>
@@ -226,14 +227,12 @@
     <trkpt lat="49.102746" lon="19.085880"><ele>489</ele></trkpt>
     <trkpt lat="49.102560" lon="19.085509"><ele>471</ele></trkpt>
     <trkpt lat="49.102379" lon="19.084994"><ele>458</ele></trkpt>
-    <trkpt lat="49.102297" lon="19.084398"><ele>450</ele></trkpt>
+    <trkpt lat="49.102272" lon="19.084321"><ele>450</ele></trkpt>
+    <trkpt lat="49.102197" lon="19.084388"><ele>450</ele></trkpt>
   </trkseg></trk>
   <trk><name>Príslop (Podhradie)</name><desc>prislop-nad-nolcovom-pristresok-nad-nolcovom-pristresok-ina-cesta</desc><trkseg>
-    <trkpt lat="49.102297" lon="19.084398"><ele>450</ele></trkpt>
-    <trkpt lat="49.102272" lon="19.084321"><ele>450</ele></trkpt>
     <trkpt lat="49.102197" lon="19.084388"><ele>450</ele></trkpt>
-    <trkpt lat="49.101799" lon="19.084939"><ele>455</ele></trkpt>
-    <trkpt lat="49.101689" lon="19.085043"><ele>455</ele></trkpt>
+    <trkpt lat="49.101748" lon="19.084992"><ele>454</ele></trkpt>
     <trkpt lat="49.100565" lon="19.085783"><ele>474</ele></trkpt>
     <trkpt lat="49.100210" lon="19.085925"><ele>480</ele></trkpt>
     <trkpt lat="49.099649" lon="19.086011"><ele>478</ele></trkpt>
@@ -597,11 +596,8 @@
     <trkpt lat="49.099649" lon="19.086011"><ele>478</ele></trkpt>
     <trkpt lat="49.100210" lon="19.085925"><ele>480</ele></trkpt>
     <trkpt lat="49.100565" lon="19.085783"><ele>474</ele></trkpt>
-    <trkpt lat="49.101689" lon="19.085043"><ele>455</ele></trkpt>
-    <trkpt lat="49.101799" lon="19.084939"><ele>455</ele></trkpt>
+    <trkpt lat="49.101748" lon="19.084992"><ele>454</ele></trkpt>
     <trkpt lat="49.102197" lon="19.084388"><ele>450</ele></trkpt>
-    <trkpt lat="49.102272" lon="19.084321"><ele>450</ele></trkpt>
-    <trkpt lat="49.102297" lon="19.084398"><ele>450</ele></trkpt>
   </trkseg></trk>
   <trk><name>Príslop (Podhradie)</name><desc>prislop-nad-nolcovom-pristresok-vodna-nadrz-krpelany</desc><trkseg>
     <trkpt lat="49.128075" lon="19.096793"><ele>420</ele></trkpt>
@@ -612,13 +608,12 @@
     <trkpt lat="49.125488" lon="19.098072"><ele>417</ele></trkpt>
     <trkpt lat="49.125474" lon="19.098277"><ele>418</ele></trkpt>
     <trkpt lat="49.125588" lon="19.099201"><ele>427</ele></trkpt>
-    <trkpt lat="49.125522" lon="19.099656"><ele>431</ele></trkpt>
-    <trkpt lat="49.125601" lon="19.100415"><ele>434</ele></trkpt>
-    <trkpt lat="49.125590" lon="19.100630"><ele>436</ele></trkpt>
-    <trkpt lat="49.125566" lon="19.100827"><ele>439</ele></trkpt>
-    <trkpt lat="49.125337" lon="19.101676"><ele>446</ele></trkpt>
-    <trkpt lat="49.125309" lon="19.101904"><ele>445</ele></trkpt>
-    <trkpt lat="49.125330" lon="19.102497"><ele>450</ele></trkpt>
+    <trkpt lat="49.125528" lon="19.099640"><ele>431</ele></trkpt>
+    <trkpt lat="49.125583" lon="19.100197"><ele>433</ele></trkpt>
+    <trkpt lat="49.125581" lon="19.100660"><ele>437</ele></trkpt>
+    <trkpt lat="49.125558" lon="19.100835"><ele>440</ele></trkpt>
+    <trkpt lat="49.125328" lon="19.101684"><ele>446</ele></trkpt>
+    <trkpt lat="49.125327" lon="19.102531"><ele>451</ele></trkpt>
     <trkpt lat="49.125276" lon="19.103414"><ele>464</ele></trkpt>
     <trkpt lat="49.125062" lon="19.104077"><ele>474</ele></trkpt>
     <trkpt lat="49.124704" lon="19.104541"><ele>479</ele></trkpt>
@@ -1008,13 +1003,12 @@
     <trkpt lat="49.124704" lon="19.104541"><ele>479</ele></trkpt>
     <trkpt lat="49.125062" lon="19.104077"><ele>474</ele></trkpt>
     <trkpt lat="49.125276" lon="19.103414"><ele>464</ele></trkpt>
-    <trkpt lat="49.125330" lon="19.102497"><ele>450</ele></trkpt>
-    <trkpt lat="49.125309" lon="19.101904"><ele>445</ele></trkpt>
-    <trkpt lat="49.125337" lon="19.101676"><ele>446</ele></trkpt>
-    <trkpt lat="49.125566" lon="19.100827"><ele>439</ele></trkpt>
-    <trkpt lat="49.125590" lon="19.100630"><ele>436</ele></trkpt>
-    <trkpt lat="49.125601" lon="19.100415"><ele>434</ele></trkpt>
-    <trkpt lat="49.125522" lon="19.099656"><ele>431</ele></trkpt>
+    <trkpt lat="49.125327" lon="19.102531"><ele>451</ele></trkpt>
+    <trkpt lat="49.125328" lon="19.101684"><ele>446</ele></trkpt>
+    <trkpt lat="49.125558" lon="19.100835"><ele>440</ele></trkpt>
+    <trkpt lat="49.125581" lon="19.100660"><ele>437</ele></trkpt>
+    <trkpt lat="49.125583" lon="19.100197"><ele>433</ele></trkpt>
+    <trkpt lat="49.125528" lon="19.099640"><ele>431</ele></trkpt>
     <trkpt lat="49.125588" lon="19.099201"><ele>427</ele></trkpt>
     <trkpt lat="49.125474" lon="19.098277"><ele>418</ele></trkpt>
     <trkpt lat="49.125488" lon="19.098072"><ele>417</ele></trkpt>
