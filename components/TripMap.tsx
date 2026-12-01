@@ -28,6 +28,7 @@ import { setHoveredRoute, useHoveredRoute, useRouteStepOpen } from "@/lib/routeH
 import { NETWORK_ON } from "@/lib/trailNetwork";
 import { useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
+import { swapRoute } from "@/components/CameFrom";
 import { keptMapKey } from "@/lib/keptMap";
 import { UNMARKED_COLOUR, useDayModel } from "@/lib/dayClock";
 import { attachDayWalker } from "@/lib/dayWalker";
@@ -622,7 +623,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           const lons = other.points.map((p) => p[1]);
           if (other.points.length > 1) focusOnMap({ scope: "routes", location: { lat: lats[0], lon: lons[0] }, fit: [{ lat: Math.min(...lats), lon: Math.min(...lons) }, { lat: Math.max(...lats), lon: Math.max(...lons) }] });
         }
-        router.push(langPath(lang, `/trasa/${slug}`), { scroll: false });
+        // Another route of the same trip takes this page's place in the history (Peter, 1 Dec 2026).
+        swapRoute(langPath(lang, `/trasa/${slug}`));
+        router.replace(langPath(lang, `/trasa/${slug}`), { scroll: false });
       }}
       onHoverTrail={others.length && routeHover ? (slug) => setHoveredRoute(others.some((o) => o.slug === slug) ? slug : null) : undefined}
       // The day map ("Priebeh dňa") has no hover at all.

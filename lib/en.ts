@@ -822,6 +822,8 @@ export const EN: Record<string, string> = {
   "Ste už v Safari? Tento krok preskočte. Ak ste túto stránku otvorili v inej appke (Messenger, Instagram), najprv ťuknite na tri bodky a vyberte Otvoriť v Safari.": "Already in Safari? Skip this step. If you opened this page inside another app (Messenger, Instagram), first tap the three dots and choose Open in Safari.",
   "Ťuknite na tri bodky vedľa adresy (1) a potom na Zdieľať (2). Ak ste Zdieľať našli už v kroku 2, tento krok preskočte.": "Tap the three dots next to the address (1), then Share (2). If you already found Share in step 2, skip this step.",
   "Pätička": "Footer",
+  "Pekný výlet!": "Have a great trip!",
+  "Späť hore": "Back to top",
   "Kontakt": "Contact",
   "O projekte": "About the project",
   "Neplánuj.": "Don't plan.",

@@ -691,6 +691,16 @@ h2,
   pointer-events: none;
 }
 
+/* Home snow below the header falls on the pale page, where white flakes would vanish (Peter 1 Dec 2026). */
+.snow-below .mt-flake {
+  fill: #b9cbe0;
+}
+@media (prefers-color-scheme: dark) {
+  .snow-below .mt-flake {
+    fill: #dfe8f3;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mt-flake {
     display: none;

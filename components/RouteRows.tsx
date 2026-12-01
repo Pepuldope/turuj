@@ -19,6 +19,8 @@ import { BusOk, Dot, NoParkingChip, routeAccess, routeLabel } from "@/components
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { routeNameIn } from "@/lib/lang";
 import { useTownParam } from "@/components/TripBackLink";
+import { swapRoute } from "@/components/CameFrom";
+import { langPath } from "@/lib/lang";
 import { VisitMark } from "@/components/VisitMark";
 import { useWalkedRoutes } from "@/lib/visits";
 
@@ -79,6 +81,8 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
         prefetch={i !== at && ++ahead <= PREFETCH_MAX ? true : undefined}
         aria-current={(picked ? r.slug === picked : i === at) ? "page" : undefined}
         scroll={false}
+        // Another route of the same trip takes this page's place: trying routes never piles up pages to go back through (Peter, 1 Dec 2026).
+        replace
         // A mouse that drifts a few pixels between press and release starts dragging the link instead of
         // clicking it ("I hover instead of clicking", Peter, 2026-11-11): the rows are not draggable.
         draggable={false}
@@ -89,6 +93,7 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
         onClick={(e) => {
           setHoveredRoute(null);
           if (i !== at) setTapped({ slug: r.slug, at });
+          if (i !== at) swapRoute(langPath(lang, `/trasa/${r.slug}`));
           // The page changes to that route's, the plan card stays as it is (lib/planUi.ts).
           markRoutePicked(r.slug, e.currentTarget.closest("section")?.getBoundingClientRect().top ?? 0);
           // The map beside it fits the chosen route's whole line.
@@ -184,6 +189,8 @@ export function ShorterRouteHint({ routes, at, walks }: { routes: RouteBrief[]; 
     <LangLink
       href={`/trasa/${r.slug}`}
       scroll={false}
+      replace
+      onClick={() => swapRoute(langPath(lang, `/trasa/${r.slug}`))}
       className="flex items-center gap-3 rounded-[var(--radius-card)] border border-[var(--ok)] bg-[var(--ok-bg)] px-3.5 py-2.5 text-[var(--ok)]"
     >
       <Dot i={best} />
