@@ -52,6 +52,9 @@ interface SceneOptions {
   id: string;
   /** Leave the sun out when it is drawn separately (the home header's pull-to-refresh sun). */
   noSun?: boolean;
+  /** Where trees / flowers stand, as shares of the height (default the front meadow, 0.8-0.97).
+   *  The home header puts them on the far hills, above the start card (Peter 1 Dec: "don't cut off the trees"). */
+  ground?: [number, number];
 }
 
 const r1 = (n: number) => n.toFixed(1);
@@ -123,7 +126,8 @@ export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions):
   let front = `M0 ${r1(h * 0.86)}`;
   for (let x = 0; x <= w; x += w / 5) front += ` Q${r1(x + w / 10)} ${r1(h * (0.78 + r() * 0.06))} ${r1(x + w / 5)} ${r1(h * (0.84 + r() * 0.04))}`;
   out += `<path d="${front} L${w} ${h} L0 ${h}Z" fill="${L.front}"/>`;
-  out += seasonDetails(season, r, () => [r() * w, h * (0.8 + r() * 0.17)], 18);
+  const [g0, g1] = o.ground ?? [0.8, 0.97];
+  out += seasonDetails(season, r, () => [r() * w, h * (g0 + r() * (g1 - g0))], 18);
   return out;
 }
 

@@ -1178,8 +1178,12 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         <PullSky season={season} />
         <SkyEdge colour={LAND[season].sky1} />
         <header className="relative -mx-4 -mt-4 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
-          <SeasonScene season={season} width={440} height={250} seed={11} sunX={HEADER_SUN_X} sunY={0.26} drop={0.2} noSun className="absolute inset-0 h-full w-full" />
-          <SunPull season={season} width={440} height={250} sunX={HEADER_SUN_X} sunY={0.26} moveRef={columnRef} />
+          {/* C257 (Peter 1 Dec 2026): the start card covered most of the scene. Phone: 40 px taller, mountains raised
+              (his pick C). Computer: 85 px taller, mountains where they were (his pick A). Trees on the far hills
+              in both, above the card. Same viewBox and sun, so SunPull fits both. */}
+          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.04} ground={[0.72, 0.77]} noSun className="absolute inset-0 h-full w-full lg:hidden" />
+          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.2} ground={[0.76, 0.81]} noSun className="absolute inset-0 hidden h-full w-full lg:block" />
+          <SunPull season={season} width={440} height={300} sunX={HEADER_SUN_X} sunY={0.22} moveRef={columnRef} />
           <nav aria-label={t("Hlavná navigácia")} className="relative flex items-center justify-between gap-3 px-4 pt-4">
             <LangLink href="/" aria-label="Túruj" className="block">
               {/* Name only: the seasonal mark blends into the header scene. The hero sky is light in both themes, so dark ink always. */}
@@ -1187,7 +1191,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
               <img src="/brand/turuj-wordmark.svg" alt="Túruj" width={61} height={26} className="h-[26px] w-auto" />
             </LangLink>
           </nav>
-          <div className="relative flex flex-col gap-2 px-4 pt-6 pb-16 text-[#14233b]">
+          <div className="relative flex flex-col gap-2 px-4 pt-6 pb-[104px] text-[#14233b] lg:pb-[148px]">
             <h1 className="text-[2.15rem] leading-none font-extrabold tracking-tight">{t(HEADLINE)}</h1>
             <p className="max-w-[30ch] text-[15px] font-medium">{t("Výlety, z ktorých budete späť za svetla.")}</p>
           </div>
