@@ -12,27 +12,6 @@
     }
    ]
   },
-  "node/11821506529": {
-   "name": "Tanečnica",
-   "kind": "vyhliadka",
-   "files": [
-    {
-     "file": "Malý Rozsutec, Mala Fatra (agost 2012) - panoramio.jpg",
-     "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Mal%C3%BD_Rozsutec%2C_Mala_Fatra_%28agost_2012%29_-_panoramio.jpg/500px-Mal%C3%BD_Rozsutec%2C_Mala_Fatra_%28agost_2012%29_-_panoramio.jpg"
-    },
-    {
-     "file": "Pohľad z Tanečnice - panoramio.jpg",
-     "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Poh%C4%BEad_z_Tane%C4%8Dnice_-_panoramio.jpg/500px-Poh%C4%BEad_z_Tane%C4%8Dnice_-_panoramio.jpg"
-    },
-    {
-     "file": "Veľký Rozsutec, Mala Fatra (agost 2012) - panoramio.jpg",
-     "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Ve%C4%BEk%C3%BD_Rozsutec%2C_Mala_Fatra_%28agost_2012%29_-_panoramio.jpg/500px-Ve%C4%BEk%C3%BD_Rozsutec%2C_Mala_Fatra_%28agost_2012%29_-_panoramio.jpg"
-    }
-   ]
-  },
   "node/1383463406": {
    "name": "Rozhľadňa Rozbehy",
    "kind": "vyhliadka",
@@ -60,30 +39,35 @@
     }
    ]
   },
-  "node/253655804": {
-   "name": "Chata Hostinec",
-   "kind": "chata",
-   "files": [
-    {
-     "file": "Rodnover sanctuary at Smrečník, Slovakia.jpg",
-     "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rodnover_sanctuary_at_Smre%C4%8Dn%C3%ADk%2C_Slovakia.jpg/500px-Rodnover_sanctuary_at_Smre%C4%8Dn%C3%ADk%2C_Slovakia.jpg"
-    }
-   ]
-  },
   "node/409758850": {
    "name": "Zobor",
    "kind": "vrchol",
    "files": [
     {
+     "file": "Panoramatický výhľad z vrchu Zobor v Nitre (ID SKUEV0130).jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Panoramatick%C3%BD_v%C3%BDh%C4%BEad_z_vrchu_Zobor_v_Nitre_%28ID_SKUEV0130%29.jpg/500px-Panoramatick%C3%BD_v%C3%BDh%C4%BEad_z_vrchu_Zobor_v_Nitre_%28ID_SKUEV0130%29.jpg"
+    },
+    {
+     "file": "Zobor pohľad dolu - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Zobor_poh%C4%BEad_dolu_-_panoramio.jpg/500px-Zobor_poh%C4%BEad_dolu_-_panoramio.jpg"
+    },
+    {
      "file": "Calamogrostis Epigejos.jpg",
      "via": "category",
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Calamogrostis_Epigejos.jpg/500px-Calamogrostis_Epigejos.jpg"
-    },
+    }
+   ]
+  },
+  "node/4400008530": {
+   "name": "Prameň Hlbokô",
+   "kind": "vyhliadka",
+   "files": [
     {
-     "file": "Chemtrails over Nitra Slovakia - panoramio.jpg",
-     "via": "category",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Chemtrails_over_Nitra_Slovakia_-_panoramio.jpg/500px-Chemtrails_over_Nitra_Slovakia_-_panoramio.jpg"
+     "file": "Jánská dolina, Nízké Tatry, Liptovský Ján, Slovensko 05.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/J%C3%A1nsk%C3%A1_dolina%2C_N%C3%ADzk%C3%A9_Tatry%2C_Liptovsk%C3%BD_J%C3%A1n%2C_Slovensko_05.jpg/500px-J%C3%A1nsk%C3%A1_dolina%2C_N%C3%ADzk%C3%A9_Tatry%2C_Liptovsk%C3%BD_J%C3%A1n%2C_Slovensko_05.jpg"
     }
    ]
   },
@@ -91,6 +75,11 @@
    "name": "Skalka",
    "kind": "vrchol",
    "files": [
+    {
+     "file": "Skalka v pohybe - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Skalka_v_pohybe_-_panoramio.jpg/500px-Skalka_v_pohybe_-_panoramio.jpg"
+    },
     {
      "file": "Perina krahulských jedlí - panoramio.jpg",
      "via": "category",
@@ -108,14 +97,19 @@
    "kind": "vrchol",
    "files": [
     {
+     "file": "Veľká Javorina - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ve%C4%BEk%C3%A1_Javorina_-_panoramio.jpg/500px-Ve%C4%BEk%C3%A1_Javorina_-_panoramio.jpg"
+    },
+    {
+     "file": "Javorina winter 07 - panoramio - Jiri Novak.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Javorina_winter_07_-_panoramio_-_Jiri_Novak.jpg/500px-Javorina_winter_07_-_panoramio_-_Jiri_Novak.jpg"
+    },
+    {
      "file": "Biele Karpaty z Poriadia.jpg",
      "via": "category",
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Biele_Karpaty_z_Poriadia.jpg/500px-Biele_Karpaty_z_Poriadia.jpg"
-    },
-    {
-     "file": "Památník česko-moravsko-slovenské vzájemnosti - panoramio.jpg",
-     "via": "category",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Pam%C3%A1tn%C3%ADk_%C4%8Desko-moravsko-slovensk%C3%A9_vz%C3%A1jemnosti_-_panoramio.jpg/500px-Pam%C3%A1tn%C3%ADk_%C4%8Desko-moravsko-slovensk%C3%A9_vz%C3%A1jemnosti_-_panoramio.jpg"
     }
    ]
   },

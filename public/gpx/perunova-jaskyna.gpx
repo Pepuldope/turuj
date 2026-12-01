@@ -48,14 +48,9 @@
     <trkpt lat="49.208545" lon="20.927153"><ele>584</ele></trkpt>
     <trkpt lat="49.208649" lon="20.927038"><ele>585</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Perúnova jaskyňa</name><desc>perunova-jaskyna-kamenica-kostol</desc><trkseg>
-    <trkpt lat="49.192014" lon="20.960351"><ele>495</ele></trkpt>
-    <trkpt lat="49.192077" lon="20.960369"><ele>495</ele></trkpt>
-    <trkpt lat="49.192059" lon="20.960225"><ele>496</ele></trkpt>
-    <trkpt lat="49.192254" lon="20.960204"><ele>496</ele></trkpt>
-    <trkpt lat="49.192978" lon="20.959945"><ele>499</ele></trkpt>
-    <trkpt lat="49.193260" lon="20.959961"><ele>500</ele></trkpt>
-    <trkpt lat="49.193874" lon="20.960133"><ele>503</ele></trkpt>
+  <trk><name>Perúnova jaskyňa</name><desc>perunova-jaskyna-kamenica</desc><trkseg>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
+    <trkpt lat="49.194192" lon="20.960495"><ele>504</ele></trkpt>
     <trkpt lat="49.194093" lon="20.960145"><ele>504</ele></trkpt>
     <trkpt lat="49.194345" lon="20.959995"><ele>505</ele></trkpt>
     <trkpt lat="49.194909" lon="20.959543"><ele>507</ele></trkpt>
@@ -65,7 +60,7 @@
     <trkpt lat="49.196111" lon="20.959639"><ele>510</ele></trkpt>
     <trkpt lat="49.196310" lon="20.959574"><ele>510</ele></trkpt>
     <trkpt lat="49.196833" lon="20.959172"><ele>512</ele></trkpt>
-    <trkpt lat="49.196940" lon="20.959144"><ele>513</ele></trkpt>
+    <trkpt lat="49.196978" lon="20.959145"><ele>513</ele></trkpt>
     <trkpt lat="49.197183" lon="20.959165"><ele>513</ele></trkpt>
     <trkpt lat="49.197397" lon="20.959274"><ele>515</ele></trkpt>
     <trkpt lat="49.197533" lon="20.959425"><ele>516</ele></trkpt>
@@ -94,7 +89,6 @@
     <trkpt lat="49.207440" lon="20.948617"><ele>603</ele></trkpt>
     <trkpt lat="49.208238" lon="20.948046"><ele>605</ele></trkpt>
     <trkpt lat="49.208434" lon="20.947739"><ele>607</ele></trkpt>
-    <trkpt lat="49.208516" lon="20.947326"><ele>611</ele></trkpt>
     <trkpt lat="49.209677" lon="20.940769"><ele>667</ele></trkpt>
     <trkpt lat="49.210504" lon="20.937544"><ele>673</ele></trkpt>
     <trkpt lat="49.210881" lon="20.936309"><ele>689</ele></trkpt>
@@ -113,7 +107,6 @@
     <trkpt lat="49.210881" lon="20.936309"><ele>689</ele></trkpt>
     <trkpt lat="49.210504" lon="20.937544"><ele>673</ele></trkpt>
     <trkpt lat="49.209677" lon="20.940769"><ele>667</ele></trkpt>
-    <trkpt lat="49.208516" lon="20.947326"><ele>611</ele></trkpt>
     <trkpt lat="49.208434" lon="20.947739"><ele>607</ele></trkpt>
     <trkpt lat="49.208238" lon="20.948046"><ele>605</ele></trkpt>
     <trkpt lat="49.207440" lon="20.948617"><ele>603</ele></trkpt>
@@ -142,7 +135,7 @@
     <trkpt lat="49.197533" lon="20.959425"><ele>516</ele></trkpt>
     <trkpt lat="49.197397" lon="20.959274"><ele>515</ele></trkpt>
     <trkpt lat="49.197183" lon="20.959165"><ele>513</ele></trkpt>
-    <trkpt lat="49.196940" lon="20.959144"><ele>513</ele></trkpt>
+    <trkpt lat="49.196978" lon="20.959145"><ele>513</ele></trkpt>
     <trkpt lat="49.196833" lon="20.959172"><ele>512</ele></trkpt>
     <trkpt lat="49.196310" lon="20.959574"><ele>510</ele></trkpt>
     <trkpt lat="49.196111" lon="20.959639"><ele>510</ele></trkpt>
@@ -152,13 +145,8 @@
     <trkpt lat="49.194909" lon="20.959543"><ele>507</ele></trkpt>
     <trkpt lat="49.194345" lon="20.959995"><ele>505</ele></trkpt>
     <trkpt lat="49.194093" lon="20.960145"><ele>504</ele></trkpt>
-    <trkpt lat="49.193874" lon="20.960133"><ele>503</ele></trkpt>
-    <trkpt lat="49.193260" lon="20.959961"><ele>500</ele></trkpt>
-    <trkpt lat="49.192978" lon="20.959945"><ele>499</ele></trkpt>
-    <trkpt lat="49.192254" lon="20.960204"><ele>496</ele></trkpt>
-    <trkpt lat="49.192059" lon="20.960225"><ele>496</ele></trkpt>
-    <trkpt lat="49.192077" lon="20.960369"><ele>495</ele></trkpt>
-    <trkpt lat="49.192014" lon="20.960351"><ele>495</ele></trkpt>
+    <trkpt lat="49.194192" lon="20.960495"><ele>504</ele></trkpt>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
   </trkseg></trk>
   <trk><name>Perúnova jaskyňa</name><desc>perunova-jaskyna-kamenica-razc</desc><trkseg>
     <trkpt lat="49.184646" lon="20.953164"><ele>466</ele></trkpt>
