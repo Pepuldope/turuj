@@ -178,6 +178,7 @@ place_limits:
 # as they are. dest = the goal's OSM id, start = the guidepost's OSM id.
 main_start:
   - {dest: node/7264260978, start: node/443412639}  # Šarišský hrad from Veľký Šariš, not the rail halt at Šarišské Michaľany
+  - {dest: relation/22180338, start: node/3366708866}  # Bratislavský hrad: the scenic walk up from Most SNP, not 555 m from the castle garage; Peter 1 Dec 2026 (C255)
 
 # Names for junction-guidepost starts where the automatic label (pipeline/trips.py start_label) picks the wrong
 # village: it takes the nearest one in a straight line, which in the mountains can be over a ridge, with no road
