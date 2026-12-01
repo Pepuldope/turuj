@@ -1176,6 +1176,18 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     <main className="flex flex-1 flex-col lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
       <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pt-4 pb-6 md:max-w-[760px] lg:mx-0 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-y-auto lg:overscroll-contain">
         <PullSky season={season} />
+        {/* The same flakes again behind the page (pale, as white vanishes on it), falling on past the header behind the
+            start card and trips until they slip behind the map (Peter 1 Dec 2026). The header's own copy covers it up there.
+            The last stretch fades, for a computer (no map in this column) or a list that pushes the map lower. */}
+        {season === "zima" && (
+          <div
+            aria-hidden="true"
+            className="snow-below pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden"
+            style={{ height: SNOW_H, maskImage: "linear-gradient(#000 80%, transparent)", WebkitMaskImage: "linear-gradient(#000 80%, transparent)" }}
+          >
+            <HeaderSnow />
+          </div>
+        )}
         <SkyEdge colour={LAND[season].sky1} />
         <header className="relative -mx-4 -mt-4 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
           {/* C257 (Peter 1 Dec 2026): the start card covered most of the scene. Phone: 40 px taller, mountains raised
@@ -1454,21 +1466,21 @@ function StartReminder() {
  * 2026-11-04; the page starts below the clock there, safe-area-inset-top is 0). A thin fixed
  * band in the sky's own top colour gives it the right colour; gone once you scroll.
  */
-/** Snow height in page pixels: past the bottom of both headers (phone ~256 px, computer ~300 px). */
-const SNOW_H = 340;
+/** Snow height in page pixels: down to about the phone map's top edge. */
+const SNOW_H = 880;
 
 /**
- * Falling snow in the home header only. Every flake falls from above the picture to below its bottom edge,
- * so it slips away under the start card instead of vanishing mid-air (Peter 1 Dec 2026: nothing on the page
- * below, it should look like they keep falling behind everything). Staggered starts spread them out.
+ * Falling snow over the home header and, a second copy, behind the page below it (drawn in page pixels so both
+ * line up). Every flake falls the whole way, from above the picture to behind the map, so none vanishes mid-air
+ * (Peter 1 Dec 2026). Staggered starts spread them out.
  */
 function HeaderSnow() {
   const r = seeded(13);
   let flakes = "";
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 70; i++) {
     const x = (r() * 440).toFixed(1);
     const rad = (0.9 + r() * 1.3).toFixed(1);
-    const dur = 11 + r() * 8;
+    const dur = SNOW_H / (14 + r() * 10);
     flakes += `<circle class="mt-flake" cx="${x}" cy="-8" r="${rad}" fill="#fff" opacity=".9"><animate attributeName="cy" from="-8" to="${SNOW_H + 8}" dur="${dur.toFixed(1)}s" begin="-${(r() * dur).toFixed(1)}s" repeatCount="indefinite"/></circle>`;
   }
   return (
