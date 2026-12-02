@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { badDays, baseSymbol, forecastForDay, mergeForecast, betterDay, betterTime, skyKind, summarize, tripWeatherReport, weatherAt, weatherNotes, weatherWords } from "@/lib/weather";
+import { badDays, baseSymbol, forecastForDay, mergeForecast, betterDay, betterTime, skyKind, summarize, tripWeatherReport, weatherAt, weatherNotes, weatherWords, frostAllDay } from "@/lib/weather";
 import type { WeatherForecast } from "@/lib/weather";
 
 const hourly = (h: number, temp: number, rain: number, symbol: string) => ({
@@ -245,5 +245,24 @@ describe("merge forecast (saved trips keep the hours already gone)", () => {
 
   it("drops nothing when the fresh forecast reaches back as far as the copy", () => {
     expect(mergeForecast(fresh, kept)).toBe(kept);
+  });
+});
+
+describe("frostAllDay", () => {
+  const rise = new Date("2026-10-17T06:00:00Z");
+  const set = new Date("2026-10-17T16:00:00Z");
+  const from = new Date("2026-10-17T07:00:00Z");
+  const to = new Date("2026-10-17T10:00:00Z");
+  const temps = (list: number[]): WeatherForecast => ({ updated: "", steps: list.map((temp, i) => hourly(6 + i, temp, 0, "cloudy")) });
+  it("is true when every start in daylight still has frost", () => {
+    expect(frostAllDay(temps([-6, -5, -4, -3, -2, -1, -1, -2, -3, -4, -5]), null, from, to, rise, set)).toBe(true);
+  });
+  it("is false when a later start misses the frost", () => {
+    expect(frostAllDay(temps([-3, -2, -1, 1, 2, 3, 4, 3, 2, 1, 0]), null, from, to, rise, set)).toBe(false);
+  });
+  it("reads the goal's forecast when there is one", () => {
+    const below = temps([2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3]);
+    expect(frostAllDay(below, temps([-2, -2, -1, -1, 0, 0, 0, -1, -1, -2, -2]), from, to, rise, set)).toBe(true);
+    expect(frostAllDay(below, null, from, to, rise, set)).toBe(false);
   });
 });

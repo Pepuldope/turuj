@@ -76,6 +76,7 @@ export const EN: Record<string, string> = {
   "Búrky {when}. Na hrebeni a vrchole nebezpečné, buďte dole skôr.": "Storms {when}. Dangerous on ridges and summits, so be down before then.",
   "Husté sneženie {when}, značky aj chodník môžu zmiznúť pod snehom.": "Heavy snow {when}, the trail and its markings can disappear under snow.",
   "Mráz: chodník môže byť zľadovatený.": "Frost: the trail may be icy.",
+  "Mráz celý deň, iný čas to nezmení. Chodník môže byť zľadovatený, vezmite si teplé oblečenie a nesmeky.": "Frost all day, another time won't change that. The trail may be icy, so bring warm clothes and microspikes.",
   "Môže pršať": "Rain possible",
   "Môže pršať so snehom": "Rain and snow possible",
   "Môže snežiť": "Snow possible",
