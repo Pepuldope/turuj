@@ -48,7 +48,7 @@ import { getSunTimes } from "@/lib/sun";
 import { useTripSettings } from "@/lib/tripSettings";
 import type { Closure, LatLng, TransitMode } from "@/lib/types";
 import type { BadSky, SkyKind } from "@/lib/weather";
-import { FORECAST_DAYS, tripWeatherReport, weatherNotes } from "@/lib/weather";
+import { FORECAST_DAYS, tripWeatherReport, weatherNotes, frostAllDay } from "@/lib/weather";
 import { badSkySvg, hourSkySvg, nightSkySvg } from "@/lib/weatherIcons";
 import { clock, clockShort } from "@/lib/zoned";
 
@@ -161,7 +161,12 @@ export function kedyWarnings(p: KedyProps, t: T, lang: Lang, cards: KedyCard[] |
     const wet = tripWeatherReport(below, p.weather.above, from, to, { from: plan.hikeStart, to: plan.hikeEnd }, lang)?.wet ?? null;
     const dry = cards ? (dryFix(cards) ?? dayFix) : null;
     if (wet && !stormy) out.push({ key: "wet", tone: "warn", text: wetText(wet, lang), fix: dry });
-    notes.forEach((n, i) => out.push({ key: `weather-${i}`, tone: n.strong ? "danger" : "warn", text: n.text, fix: n.strong ? dry : null }));
+    notes.forEach((n, i) => {
+      // Frost at every start of the day (winter): no time clears it, so it says what to take instead (Peter, 2 Dec 2026).
+      if (n.frost && frostAllDay(below, p.weather.above, plan.hikeStart, plan.hikeEnd, plan.sunrise, plan.sunset)) {
+        out.push({ key: "frost-all-day", tone: "warn", text: t("Mráz celý deň, iný čas to nezmení. Chodník môže byť zľadovatený, vezmite si teplé oblečenie a nesmeky."), fix: null, stuck: true });
+      } else out.push({ key: `weather-${i}`, tone: n.strong ? "danger" : "warn", text: n.text, fix: n.strong ? dry : null });
+    });
   }
   return out;
 }
@@ -192,7 +197,8 @@ export function kedySummary(p: KedyProps, t: T, lang: Lang): { summary: ReactNod
         )}
       </>
     ),
-    warn: kedyWarnings(p, t, lang, null).length > 0,
+    // A warning no choice here clears (frost all day) is no reason to come back to this step.
+    warn: kedyWarnings(p, t, lang, null).some((w) => !w.stuck),
   };
 }
 

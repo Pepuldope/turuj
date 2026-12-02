@@ -519,6 +519,8 @@ export interface KedyWarning {
   text: string;
   /** The way out as one tap; null when there is none to offer. */
   fix: WarnFix | null;
+  /** Nothing in this step can clear it (frost all day): it is still said, but never as "fix it in step n". */
+  stuck?: boolean;
 }
 
 /** The first card that is a dry fix for a wet walk: a drier time, or else a drier day. */

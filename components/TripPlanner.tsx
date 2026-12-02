@@ -409,7 +409,8 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
     ready && transit && !!stop && rail.status === "ok" && !rail.back[rail.backChoice] && { key: "no-train-back", step: "access", tone: "warn", text: t("Po túre už v tento deň nejde vlak späť. Skúste skorší odchod alebo autobus.") },
     ready && transit && !!stop && rail.status === "no-day" && !!rail.changeDay && { key: "rail-change", step: "access", tone: "warn", text: t("Cestovný poriadok sa mení {day} Spoj si overte na cp.sk.", { day: rail.changeDay }) },
     // Kedy: the step's own warnings, in its words (departure times with a leg, else walk-start times).
-    ...kedyWarnings(kedyProps, t, lang, null).map((w) => ({ key: w.key, step: "when", tone: w.tone, text: w.text })),
+    // One no time fixes (frost all day) has no step: no "Upraviť v kroku 4" for it.
+    ...kedyWarnings(kedyProps, t, lang, null).map((w) => ({ key: w.key, step: w.stuck ? "none" : "when", tone: w.tone, text: w.text })),
   ]);
 
   // Car, bus or on foot changes what the "how you get there" map shows: the big map frames it again.
