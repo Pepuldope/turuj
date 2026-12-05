@@ -8,7 +8,7 @@ import { TownTile } from "@/components/TownTile";
 import { ClosedSinks } from "@/components/ClosedSinks";
 import { InfoPage } from "@/components/InfoPage";
 import { getAllTrips, getCarWalks, getPhotos, photoSource, readPublicJson, type PlacePhoto } from "@/lib/tripFiles";
-import { DIFFICULTY_LABEL, GOAL_LABEL, formatDistance, formatDurationShort } from "@/lib/format";
+import { DIFFICULTY_LABEL, GOAL_LABEL, GOAL_PLURAL, formatDistance, formatDurationShort } from "@/lib/format";
 import { GOAL_COLOUR } from "@/lib/palette";
 import { HUB_MAX, REGION_IN, THEMES, buildHubs, hubTitle, tripsWord, type Hub } from "@/lib/hubs";
 import { closedRange, closedSeason, type TownTile as Tile } from "@/lib/townTrips";
@@ -144,7 +144,7 @@ function intro(h: Hub): string {
   const ts = h.trips;
   const kinds = new Map<DestinationKind, number>();
   for (const t of ts) kinds.set(t.destination.kind, (kinds.get(t.destination.kind) ?? 0) + 1);
-  const mix = [...kinds].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${n} ${GOAL_LABEL[k].toLowerCase()}`);
+  const mix = [...kinds].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${GOAL_PLURAL[k].toLowerCase()} ${n}`);
   const easy = ts.filter((t) => t.difficulty === "lahka").length;
   const where = (h.region && REGION_IN[h.region]) || "na Slovensku";
   const lines = [
@@ -380,7 +380,7 @@ export async function HubView({ path }: { path: string }) {
 export async function HubIndex() {
   const hubs = await allHubs();
   const [photos, { border }] = await Promise.all([getPhotos(), getShapes()]);
-  const regions = hubs.filter((h) => h.region && !h.theme);
+  const regions = hubs.filter((h) => h.region && !h.theme).sort((a, b) => b.trips.length - a.trips.length);
   const themes = THEMES.flatMap((th) => hubs.filter((h) => !h.region && h.theme === th));
   const all = regions.flatMap((r) => r.trips);
   const photoOf = (t: TripSummary) => photos[t.destination.osm ?? `trip/${t.slug}`] ?? null;

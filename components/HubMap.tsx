@@ -28,18 +28,16 @@ export function HubMap({ border, area, trips, named, focus }: { border: Ring; ar
       {trips.map((t) => (
         <circle key={t.slug} cx={x(t.destination.location.lon)} cy={y(t.destination.location.lat)} r={r} fill={GOAL_COLOUR[t.destination.kind] ?? GOAL_COLOUR.ine} fillOpacity={0.8} stroke="#fff" strokeWidth={1.2} />
       ))}
-      {named.map((t, i) => {
+      {/* Drawn last to first, so number 1 sits on top where dots overlap. */}
+      {named.map((t, i) => ({ t, i })).reverse().map(({ t, i }) => {
         const cx = x(t.destination.location.lon), cy = y(t.destination.location.lat);
-        const left = cx > W * 0.72;
         return (
           <g key={t.slug}>
-            <circle cx={cx} cy={cy} r={r + 6} fill={GOAL_COLOUR[t.destination.kind] ?? GOAL_COLOUR.ine} stroke="#fff" strokeWidth={3} />
-            <text x={cx} y={cy + 6} textAnchor="middle" fontSize={17} fontWeight={800} fill="#fff">
+            <circle cx={cx} cy={cy} r={r + 9} fill={GOAL_COLOUR[t.destination.kind] ?? GOAL_COLOUR.ine} stroke="#fff" strokeWidth={3} />
+            <text x={cx} y={cy + 7} textAnchor="middle" fontSize={20} fontWeight={800} fill="#fff">
               {i + 1}
             </text>
-            <text x={left ? cx - r - 12 : cx + r + 12} y={cy + 7} textAnchor={left ? "end" : "start"} fontSize={22} fontWeight={700} fill="var(--foreground)" style={{ paintOrder: "stroke", stroke: "var(--card-bg)", strokeWidth: 6, strokeLinejoin: "round" }}>
-              {t.name.length > 24 ? t.name.slice(0, 23) + "…" : t.name}
-            </text>
+            {/* Names are in the numbered list beside the map: in a tight cluster they would overlap. */}
           </g>
         );
       })}
