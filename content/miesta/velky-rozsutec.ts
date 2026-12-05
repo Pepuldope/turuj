@@ -6,7 +6,6 @@ export const velkyRozsutec: PlaceGuide = {
   place: "velky-rozsutec",
   verifiedOn: "2026-12-05",
   by: "P.N.",
-  draft: true,
   recheckBy: "2027-02-20",
   route: ["**Zo Štefanovej** je to klasická cesta s parkoviskom aj autobusom. [Z Petrovej](/trasa/velky-rozsutec-petrova-janosikov-dvor) zo severu je menej ľudí, ale aj viac do kopca. Je to celodenná túra s vyše 1 000 m stúpania, nie pre malé deti ani úplných začiatočníkov."],
   sources: [
