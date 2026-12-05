@@ -1,0 +1,151 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// The Túruj iPhone app (ios/) shows these same pages in its own window and adds what a browser can't do:
+// recording the walk with the phone locked, reminders planned on the phone (they come without signal),
+// keeping the screen on. The app puts `window.TurujApp` on every page before the page's own scripts run
+// (ios/Turuj/Bridge.swift); in a browser it is simply not there and every helper here says "no app".
+
+/** What the app puts on the page. `call` sends one command and resolves with the app's answer. */
+export interface NativeApp {
+  platform: "ios";
+  version: string;
+  /** Grows when the app learns a command, so a page can tell what an older app can't do. */
+  api: number;
+  call: (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
+}
+
+export function nativeApp(): NativeApp | null {
+  if (typeof window === "undefined") return null;
+  const app = (window as unknown as { TurujApp?: NativeApp }).TurujApp;
+  return app && typeof app.call === "function" ? app : null;
+}
+
+/** The app once the page knows it runs inside it; null on the server, in a browser, and for the first render. */
+export function useNativeApp(): NativeApp | null {
+  const [app, setApp] = useState<NativeApp | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setApp(nativeApp());
+  }, []);
+  return app;
+}
+
+/** The app's news for the page ("track": a new point of the walk; "front": the app is on screen again). */
+export function onNativeEvent(type: string, fn: (detail: Record<string, unknown>) => void): () => void {
+  const listener = (e: Event) => {
+    const detail = (e as CustomEvent<Record<string, unknown>>).detail;
+    if (detail && detail.type === type) fn(detail);
+  };
+  window.addEventListener("turujapp", listener);
+  return () => window.removeEventListener("turujapp", listener);
+}
+
+// Reminders planned on the phone itself.
+
+export interface NativeReminder {
+  /** One per kind in a group: planning the group again replaces them. */
+  kind: string;
+  /** When it comes, ms since 1970. Items in the past are dropped by the app. */
+  at: number;
+  title: string;
+  body: string;
+  /** The page of ours a tap opens ("/ulozene?na-trase=krivan"). */
+  url: string;
+}
+
+/** The walk's two reminders and the evening-before one are separate groups, so each can be dropped on its own. */
+export const walkGroup = (slug: string) => `walk:${slug}`;
+export const eveGroup = (key: string) => `eve:${key}`;
+
+/**
+ * Replaces the group's reminders. The first call shows iPhone's "allow notifications" question.
+ * "denied": notifications are off for Túruj; "failed": the app did not answer.
+ */
+export async function setNativeReminders(group: string, items: NativeReminder[]): Promise<"planned" | "denied" | "failed"> {
+  const app = nativeApp();
+  if (!app) return "failed";
+  try {
+    const got = (await app.call("reminders.set", { group, items })) as { permission?: string } | null;
+    return got?.permission === "granted" ? "planned" : got?.permission === "denied" ? "denied" : "failed";
+  } catch {
+    return "failed";
+  }
+}
+
+export async function cancelNativeReminders(group: string, kind?: string): Promise<void> {
+  try {
+    await nativeApp()?.call("reminders.cancel", { group, ...(kind ? { kind } : {}) });
+  } catch {
+    // The app did not answer: the reminder may still come; it says "if you're already on the way back, all good".
+  }
+}
+
+/** Has the person already allowed notifications for the app? "default": never asked. */
+export async function nativeNotifications(): Promise<"granted" | "denied" | "default"> {
+  try {
+    const info = (await nativeApp()?.call("info")) as { notifications?: string } | undefined;
+    return info?.notifications === "granted" ? "granted" : info?.notifications === "denied" ? "denied" : "default";
+  } catch {
+    return "default";
+  }
+}
+
+// The recorded walk.
+
+/** A walk the app recorded, or is recording (no `endedAt`). Distances in metres, times in ms since 1970. */
+export interface NativeTrack {
+  id: string;
+  slug: string;
+  name: string;
+  startedAt: number;
+  endedAt?: number;
+  points: number;
+  distanceM: number;
+  ascentM: number;
+}
+
+export type RecordingStatus = (NativeTrack & { recording: true }) | { recording: false };
+
+function asTrack(v: unknown): NativeTrack | null {
+  const t = v as Partial<NativeTrack> | null;
+  if (!t || typeof t.id !== "string" || typeof t.startedAt !== "number") return null;
+  return {
+    id: t.id,
+    slug: String(t.slug ?? ""),
+    name: String(t.name ?? ""),
+    startedAt: t.startedAt,
+    ...(typeof t.endedAt === "number" ? { endedAt: t.endedAt } : {}),
+    points: Number(t.points) || 0,
+    distanceM: Number(t.distanceM) || 0,
+    ascentM: Number(t.ascentM) || 0,
+  };
+}
+
+/** What the app says about the walk being recorded, from an answer or from a "track" event. */
+export function asRecording(v: unknown): RecordingStatus {
+  const t = (v as { recording?: boolean } | null)?.recording === true ? asTrack(v) : null;
+  return t ? { ...t, recording: true } : { recording: false };
+}
+
+export function asTracks(v: unknown): NativeTrack[] {
+  return Array.isArray(v) ? v.map(asTrack).filter((t): t is NativeTrack => t !== null) : [];
+}
+
+/** Ends the recording if it is this trip's (the walker tapped "Ukončiť" on the trail screen). Another trip's goes on. */
+export async function stopRecordingOf(slug: string): Promise<void> {
+  const app = nativeApp();
+  if (!app) return;
+  try {
+    const now = asRecording(await app.call("track.status"));
+    if (now.recording && now.slug === slug) await app.call("track.stop");
+  } catch {
+    // The app did not answer: the recording goes on and can be ended from the trail screen.
+  }
+}
+
+/** How long a recorded walk took, in minutes (a running one: up to `now`). */
+export function trackMinutes(t: NativeTrack, now: number): number {
+  return Math.max(0, Math.round(((t.endedAt ?? now) - t.startedAt) / 60_000));
+}

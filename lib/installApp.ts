@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { nativeApp } from "@/lib/nativeApp";
 
 /** Chrome's install prompt event (not in the DOM typings). */
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
-/** Opened from the home screen icon (Android, desktop Chrome, and iPhone's own flag). */
+/** Opened from the home screen icon (Android, desktop Chrome, and iPhone's own flag), or inside the iPhone app. */
 export function isInstalled(): boolean {
   if (typeof window === "undefined") return false;
+  if (nativeApp()) return true;
   const ios = (navigator as Navigator & { standalone?: boolean }).standalone === true;
   return ios || window.matchMedia("(display-mode: standalone)").matches;
 }

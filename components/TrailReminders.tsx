@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { LangLink, useLang, useT } from "@/lib/i18n";
-import { SUNSET_LEAD_MIN } from "@/lib/pushPlan";
+import { SUNSET_LEAD_MIN, messageFor } from "@/lib/pushPlan";
 import type { ReminderKind } from "@/lib/pushPlan";
+import { cancelNativeReminders, nativeApp, setNativeReminders, walkGroup } from "@/lib/nativeApp";
 import { clockShort, wallClock } from "@/lib/zoned";
 
 // The switch for the calm walk reminders (lib/pushPlan.ts) in the trail screen. Off until the
 // group turns it on: the browser's permission prompt only ever follows that tap.
+// In the iPhone app the same two reminders are planned on the phone itself (lib/nativeApp.ts),
+// so they come at their time with no signal; the server is not asked.
 
 /** Which reminders are planned for which trip today, on this device. */
 const KEY = "turuj-reminders";
@@ -42,10 +45,12 @@ function writePlanned(v: Planned | null) {
   }
 }
 
-export type Support = "ok" | "iphone-browser" | "no";
+/** "app": inside the iPhone app, which plans reminders on the phone. "ok": this browser has web push. */
+export type Support = "ok" | "app" | "iphone-browser" | "no";
 
 export function support(): Support {
   if (typeof window === "undefined") return "no";
+  if (nativeApp()) return "app";
   const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
   const installed = window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
   if (iOS && !installed) return "iphone-browser";
@@ -85,6 +90,7 @@ export async function endReminders(slug: string, kind?: ReminderKind) {
   const planned = readPlanned(slug);
   if (!planned) return;
   writePlanned(kind ? { ...planned, [kind]: null } : null);
+  if (nativeApp()) return cancelNativeReminders(walkGroup(slug), kind);
   try {
     const sub = await currentSub();
     if (sub) await post({ action: "cancel", sub: sub.toJSON(), slug, ...(kind ? { kind } : {}) });
@@ -142,6 +148,21 @@ export function TrailReminders({
   async function turnOn() {
     setState("busy");
     try {
+      if (can === "app") {
+        const kinds: { kind: ReminderKind; at: number }[] = [...(turn ? [{ kind: "turn" as const, at: turn }] : []), ...(sun ? [{ kind: "sunset" as const, at: sun }] : [])];
+        const got = await setNativeReminders(
+          walkGroup(slug),
+          kinds.map((i) => {
+            const m = messageFor(i.kind, name, slug, i.at, lang);
+            return { kind: i.kind, at: i.at, title: m.title, body: m.body, url: m.url };
+          })
+        );
+        if (got !== "planned") return setState(got === "denied" ? "denied" : "failed");
+        const p = { slug, day: today(), turn, sunset: sun };
+        writePlanned(p);
+        setPlanned(p);
+        return setState("on");
+      }
       if ((await Notification.requestPermission()) !== "granted") return setState("denied");
       const sub = await subscribe();
       const items = [...(turn ? [{ kind: "turn", at: turn }] : []), ...(sun ? [{ kind: "sunset", at: sun }] : [])];
@@ -163,6 +184,12 @@ export function TrailReminders({
   }
 
   async function test() {
+    if (can === "app") {
+      // A few seconds from now, so there is time to lock the phone and see it arrive.
+      const m = messageFor("test", name, slug, Date.now(), lang);
+      await setNativeReminders(`test:${slug}`, [{ kind: "test", at: Date.now() + 5000, title: m.title, body: m.body, url: m.url }]);
+      return;
+    }
     const sub = await currentSub().catch(() => null);
     if (sub) await post({ action: "test", sub: sub.toJSON(), slug, lang });
   }
@@ -220,11 +247,20 @@ export function TrailReminders({
         {state === "denied"
           ? t("Upozornenia sú pre Túruj vypnuté v nastaveniach telefónu.")
           : state === "failed"
-            ? t("Pripomienky sa nepodarilo zapnúť. Skúste to znova so signálom.")
+            ? can === "app"
+              ? t("Pripomienky sa nepodarilo zapnúť. Skúste to znova.")
+              : t("Pripomienky sa nepodarilo zapnúť. Skúste to znova so signálom.")
             : !turn && !sun
               ? t("Dnes už nič neostáva, nič vám nepošleme.")
-              : t("Najviac dve správy: kedy sa otočiť, aby ste boli späť za svetla, a pred západom slnka. Prídu aj so zamknutým mobilom.")}
+              : can === "app"
+                ? t("Najviac dve správy: kedy sa otočiť, aby ste boli späť za svetla, a pred západom slnka. Prídu aj bez signálu a so zamknutým mobilom.")
+                : t("Najviac dve správy: kedy sa otočiť, aby ste boli späť za svetla, a pred západom slnka. Prídu aj so zamknutým mobilom.")}
       </p>
+      {state === "denied" && can === "app" && (
+        <button type="button" onClick={() => void nativeApp()?.call("settings.open")} className="w-fit font-semibold text-[var(--accent)] underline">
+          {t("Otvoriť nastavenia")}
+        </button>
+      )}
     </div>
   );
 }
