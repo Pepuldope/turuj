@@ -1,0 +1,15 @@
+name: Photo candidates (temporary)
+# One-off: lists Commons photos for one place and saves small thumbnails as a run artifact,
+# so a thread can show Peter options to pick from. Remove after use.
+on:
+  push:
+    branches: ["claude/castle-photo-*"]
+    paths: [".github/workflows/photo-candidates.yml", "scripts/tmp/photo_candidates.py"]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/tmp/photo_candidates.py
+      - uses: actions/upload-artifact@v4
+        with: {name: candidates, path: out/}
