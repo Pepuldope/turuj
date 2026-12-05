@@ -42,9 +42,21 @@ final class WalkFlowTests: XCTestCase {
     /// Waits for the element, brings it on screen if the page is longer than the phone, and taps it.
     private func tap(_ element: XCUIElement, _ what: String, timeout: TimeInterval = 30, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: timeout), "\(what) did not appear", file: file, line: line)
-        for _ in 0..<14 where !element.isHittable { web.swipeUp(velocity: .slow) }
-        for _ in 0..<14 where !element.isHittable { web.swipeDown(velocity: .slow) }
-        XCTAssertTrue(element.isHittable, "\(what) is not on screen", file: file, line: line)
+        // Below the fold: scroll by dragging the page's left edge (a drag in the middle would move the map instead).
+        let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.25))
+        let bottom = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.75))
+        let screen = app.frame
+        for _ in 0..<30 {
+            let frame = element.frame
+            if frame.midY > screen.height * 0.78 {
+                bottom.press(forDuration: 0.05, thenDragTo: top, withVelocity: .slow, thenHoldForDuration: 0.2)
+            } else if frame.midY < screen.height * 0.18 {
+                top.press(forDuration: 0.05, thenDragTo: bottom, withVelocity: .slow, thenHoldForDuration: 0.2)
+            } else {
+                break
+            }
+        }
+        XCTAssertTrue(element.isHittable, "\(what) is not on screen (at \(element.frame))", file: file, line: line)
         element.tap()
     }
 
@@ -68,7 +80,7 @@ final class WalkFlowTests: XCTestCase {
     }
 
     func testSaveRemindRecordAndExport() throws {
-        app.launchArguments = ["-site", site, "-open", "/trasa/sitno"]
+        app.launchArguments = ["-site", site, "-open", "/trasa/sitno", "-reset"]
         app.launch()
 
         // 1. The trip page, shown by the app.

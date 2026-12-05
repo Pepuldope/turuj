@@ -1,4 +1,5 @@
 import UIKit
+import UserNotifications
 import WebKit
 
 /// The one screen of the app: turuj.sk in a web view that is bound to the site's own domain.
@@ -50,6 +51,22 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             return
         }
         #endif
+        #if DEBUG
+        // "-reset": a test starts as a freshly installed app (no saved trips, no recorded walks, no reminders).
+        if ProcessInfo.processInfo.arguments.contains("-reset") {
+            UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+            TrackRecorder.shared.stop()
+            TrackRecorder.shared.store.all().forEach { TrackRecorder.shared.store.delete($0.id) }
+            webView.configuration.websiteDataStore.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) { [weak self] in
+                self?.loadFirstPage()
+            }
+            return
+        }
+        #endif
+        loadFirstPage()
+    }
+
+    private func loadFirstPage() {
         if let path = Reminders.shared.takePendingOpen() ?? Site.firstPath { open(path: path) } else { webView.load(URLRequest(url: Site.home)) }
     }
 
