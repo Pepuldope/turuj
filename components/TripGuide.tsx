@@ -49,7 +49,7 @@ export function GuideCard({ guide: g, name, kind }: { guide: PlaceGuide; name: s
           Sprievodca
         </p>
         <p className="text-sm text-[var(--muted)]">
-          Napísané a overené {formatDateSk(g.verifiedOn, "sk")}, {g.by}
+          {g.draft ? "Návrh: ešte ho nikto neoveril" : `Overené ${formatDateSk(g.verifiedOn, "sk")}, ${g.by}`}
         </p>
       </header>
       {g.route && g.route.length > 0 && (
@@ -105,7 +105,7 @@ export function GuideCard({ guide: g, name, kind }: { guide: PlaceGuide; name: s
           <li>Údaje o trase: © prispievatelia OpenStreetMap</li>
         </ul>
         <p className="text-xs text-[var(--muted)]">
-          Overené {formatDateSk(g.verifiedOn, "sk")}, {g.by}. Uzávery a poplatky na tento deň sú v políčkach vyššie a nižšie, nie v tomto texte.
+          {g.draft ? "Návrh na kontrolu." : `Overené ${formatDateSk(g.verifiedOn, "sk")}, ${g.by}.`} Uzávery a poplatky na tento deň sú v políčkach vyššie a nižšie, nie v tomto texte.
         </p>
       </Part>
     </article>
