@@ -30,7 +30,7 @@ uniq = uniq[:150]
 os.makedirs("out/img", exist_ok=True)
 rows = []
 for i in range(0, len(uniq), 40):
-    r = q(action="query", prop="imageinfo", titles="|".join(uniq[i:i+40]), iiprop="url|size|extmetadata", iiurlwidth="500")
+    r = q(action="query", prop="imageinfo", titles="|".join(uniq[i:i+40]), iiprop="url|size|extmetadata", iiurlwidth="320")
     for p in r["query"]["pages"]:
         ii = (p.get("imageinfo") or [{}])[0]
         if not ii.get("thumburl"): continue
@@ -45,3 +45,10 @@ for n, row in enumerate(rows):
         print("thumb fail", row["title"], e)
 json.dump({"categories": cats, "rows": rows}, open("out/list.json", "w"), ensure_ascii=False, indent=1)
 print(len(rows), "candidates")
+
+import base64
+for r in rows: print("ROW", json.dumps({k: r[k] for k in ("file","title","w","h","page","author","license","thumb")}, ensure_ascii=False))
+for r in rows:
+    if not os.path.exists(r["file"]): continue
+    b = base64.b64encode(open(r["file"], "rb").read()).decode()
+    for k in range(0, len(b), 8000): print("IMG", r["file"][8:11], k // 8000, b[k:k+8000])
