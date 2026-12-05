@@ -1,5 +1,5 @@
-/** The sitemap groups (app/sitemaps/sitemap.ts), one per page type: trips, towns, home + info pages. */
-export const SITEMAP_GROUPS = ["trasy", "mesta", "info"] as const;
+/** The sitemap groups (app/sitemaps/sitemap.ts), one per page type: trips, towns, hubs (C250), home + info pages. */
+export const SITEMAP_GROUPS = ["trasy", "mesta", "vylety", "info"] as const;
 export type SitemapGroup = (typeof SITEMAP_GROUPS)[number];
 
 /** The sitemap index at /sitemap.xml, the address robots.txt, Search Console and Bing already know. */

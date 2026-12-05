@@ -25,7 +25,7 @@ interface AssetsBinding {
 // those collided on its SQLite files (SQLITE_BUSY, the 21 Oct branch builds).
 const building = process.env.NEXT_PHASE === "phase-production-build";
 
-async function readPublicJson<T>(path: string): Promise<T | null> {
+export async function readPublicJson<T>(path: string): Promise<T | null> {
   try {
     if (building) throw new Error("build");
     const { env } = await getCloudflareContext({ async: true });

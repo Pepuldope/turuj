@@ -9,7 +9,7 @@ import type { Lang } from "@/lib/lang";
 import { photoFocus } from "@/lib/photoFocus";
 
 /** A town page tile: the place's photo (or its kind's colour and a hill), name, drive and walk. */
-export function TownTile({ tile, lang = "sk", townId, rel }: { tile: Tile; lang?: Lang; /** The town page this tile is on: the trip page then starts from it (?z=) unless a start is already chosen. */ townId?: string; /** "nofollow" for an English trip page search engines aren't offered. */ rel?: string }) {
+export function TownTile({ tile, lang = "sk", townId, rel, facts }: { tile: Tile; lang?: Lang; /** The town page this tile is on: the trip page then starts from it (?z=) unless a start is already chosen. */ townId?: string; /** "nofollow" for an English trip page search engines aren't offered. */ rel?: string; /** Hub pages (no town): the lines under the name instead of the drive and the walk. */ facts?: string[] }) {
   const colour = GOAL_COLOUR[tile.kind] ?? GOAL_COLOUR.ine;
   return (
     <TownTripLink href={langPath(lang, `/trasa/${tile.slug}`)} town={townId} rel={rel} className="flex w-[150px] flex-none snap-start flex-col gap-1.5 text-inherit no-underline lg:w-auto">
@@ -58,10 +58,18 @@ export function TownTile({ tile, lang = "sk", townId, rel }: { tile: Tile; lang?
       </span>
       <span className="text-[15px] leading-tight font-bold">{tile.name}</span>
       {/* With a "leave by" line under it, drive and walk each get their own line, so the times line up along the row. */}
-      <span className={`flex text-[13px] text-[var(--muted)] ${tile.leaveBy ? "flex-col" : "flex-wrap gap-x-2"}`}>
-        <span>{tr(lang, "{t} autom", { t: formatDurationShort(tile.carMin) })}</span>
-        <span>{tr(lang, "{t} pešo", { t: formatDurationShort(tile.walkMin) })}</span>
-      </span>
+      {facts ? (
+        <span className="flex flex-col text-[13px] text-[var(--muted)]">
+          {facts.map((f) => (
+            <span key={f}>{f}</span>
+          ))}
+        </span>
+      ) : (
+        <span className={`flex text-[13px] text-[var(--muted)] ${tile.leaveBy ? "flex-col" : "flex-wrap gap-x-2"}`}>
+          <span>{tr(lang, "{t} autom", { t: formatDurationShort(tile.carMin) })}</span>
+          <span>{tr(lang, "{t} pešo", { t: formatDurationShort(tile.walkMin) })}</span>
+        </span>
+      )}
       {tile.leaveBy && (
         <span className="text-[13px] whitespace-nowrap text-[var(--muted)]">
           {tr(lang, "vyrazte do")} <span className="font-data text-[17px] text-[var(--time)]">{tile.leaveBy}</span>
