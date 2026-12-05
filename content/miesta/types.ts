@@ -15,6 +15,11 @@ export interface PlaceGuide {
   verifiedOn: string;
   /** Initials of who checked it ("P.N.", "R.N."). */
   by: string;
+  /**
+   * A draft nobody has checked yet (drafted from Túruj data and official pages, 5 Dec 2026): the card says so in place of
+   * "Overené". Drafts stay on a branch preview and are never merged to main while this is true.
+   */
+  draft?: boolean;
   /** Next re-check (before 1 Nov, 1 Mar and 1 Jun, or when closure rules change), ISO. */
   recheckBy: string;
   /** "Ktorá cesta … sa oplatí?": which start or route, for whom (60–100 words). */
