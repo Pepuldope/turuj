@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The site's own domain: only pages on it get the service worker (saved trips without signal)
+	     and the bridge to the app. Everything else opens in Safari. -->
+	<key>WKAppBoundDomains</key>
+	<array>
+		<string>turuj.sk</string>
+	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Túruj ukáže, kde ste na trase, a nájde výlety z vášho miesta.</string>
+</dict>
+</plist>
