@@ -19,6 +19,7 @@ import { ClosureBanner } from "@/components/ClosureBanner";
 import { isIndexedVariant, variantHeading } from "@/lib/variantTitles";
 import { UiIcon } from "@/components/UiIcon";
 import { NearbyTrips } from "@/components/NearbyTrips";
+import { hubsOfTrip } from "@/lib/hubs";
 import { nearestMainTrips, noYearlyClosure, withoutYearlyClosure } from "@/lib/nearbyTrips";
 import { TripAnswers, TripHeaderFacts } from "@/components/TripAnswers";
 import { TripGuide } from "@/components/TripGuide";
@@ -470,6 +471,17 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
               <span className="min-w-0 flex-1 leading-snug">{tr(lang, "Ďalšie výlety okolo {town}", { town: townOf(lang, town.id, town.name) })}</span>
               <UiIcon name="chev" size={16} />
             </Link>
+          )}
+
+          {/* C250: the hub pages this trip is listed on (Slovak only, the hubs have no English copy). */}
+          {lang === "sk" && hubsOfTrip(trip).length > 0 && (
+            <nav aria-label="Podobné výlety" className="mt-2 flex flex-wrap gap-2 text-sm">
+              {hubsOfTrip(trip).map((h) => (
+                <Link key={h.path} href={h.path} className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 font-semibold hover:border-[var(--accent)]">
+                  {h.label}
+                </Link>
+              ))}
+            </nav>
           )}
 
           {/* C2: something wrong on this trip (closed trail, car park, photo) goes straight to us. */}

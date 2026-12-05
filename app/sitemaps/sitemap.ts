@@ -4,6 +4,7 @@ import { EN_TRIPS_AHEAD, absoluteUrl } from "@/lib/site";
 import { getTowns } from "@/lib/trips";
 import { SATELLITE_TOWNS } from "@/lib/townTrips";
 import { bothLanguages, tripEntries } from "@/lib/sitemapEntries";
+import { allHubs } from "@/components/HubView";
 import { SITEMAP_GROUPS, type SitemapGroup } from "@/lib/sitemapGroups";
 
 // Built once per deploy (every push to main, including the weekly trip refresh), so new
@@ -43,6 +44,10 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
         .filter((t) => !SATELLITE_TOWNS[t.id])
         .map((t) => ({ url: absoluteUrl(`/vylety-z/${t.id}`) })),
     ]);
+  }
+  if (id === "vylety") {
+    // Hubs are Slovak only (C250): no English copy, so no `en` alternate.
+    return [{ url: absoluteUrl("/vylety") }, ...(await allHubs()).map((h) => ({ url: absoluteUrl(h.path) }))];
   }
   return bothLanguages([
     { url: absoluteUrl("/") },

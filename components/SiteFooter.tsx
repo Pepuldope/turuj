@@ -2,13 +2,13 @@
 
 import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, TESTER_FORM_URL } from "@/lib/site";
 import { useAccount } from "@/lib/account";
-import { LangLink, useT } from "@/lib/i18n";
+import { LangLink, useLang, useT } from "@/lib/i18n";
 import { UiIcon } from "@/components/UiIcon";
 import { SeasonScene } from "@/components/SeasonScene";
 import { seasonOf } from "@/lib/season";
 import type { UiIconName } from "@/lib/uiIcons";
 
-type FooterLink = { href: string; label: string; icon: UiIconName; external?: true; event?: string };
+type FooterLink = { href: string; label: string; icon: UiIconName; external?: true; event?: string; skOnly?: true };
 
 /** Four short groups, so a new link (e.g. "Získať aplikáciu") just joins one. */
 // `cls`: place in the three-column layout. "O projekte" (the long one) fills the third column, so "Pridajte sa"
@@ -18,6 +18,8 @@ const GROUPS: { title: string; links: FooterLink[]; cls?: string }[] = [
     title: "Výlety",
     links: [
       { href: "/vylety-z", label: "Výlety z miest", icon: "peak" },
+      // Hubs have no English copy (C250).
+      { href: "/vylety", label: "Výlety podľa pohoria", icon: "map", skOnly: true },
       { href: "/aplikacia", label: "Získať appku", icon: "phone" },
       { href: "/zdroje", label: "Zdroje", icon: "book" },
     ],
@@ -64,6 +66,7 @@ export function SiteFooter({ wide = false, sunk = false }: {
   sunk?: boolean;
 } = {}) {
   const t = useT();
+  const lang = useLang();
   const { account } = useAccount();
   // Signed in: also tell the site, so this account's days of use are counted (the form opens as always).
   const joinTesters = () => {
@@ -121,7 +124,7 @@ export function SiteFooter({ wide = false, sunk = false }: {
               <h2 className="pb-1 text-[11px] font-extrabold tracking-[0.07em] text-[var(--foreground)] uppercase">
                 {t(g.title)}
               </h2>
-              {g.links.map((l) =>
+              {g.links.filter((l) => !l.skOnly || lang === "sk").map((l) =>
                 l.external ? (
                   <a
                     key={l.href}
