@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Here, PageBackLink } from "@/components/CameFrom";
 import { HubMap } from "@/components/HubMap";
+import { HubLiveMap, type HubPoint } from "@/components/HubLiveMap";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TownTile } from "@/components/TownTile";
@@ -42,6 +43,8 @@ function getShapes() {
   }));
   return shapes;
 }
+
+const point = (t: TripSummary): HubPoint => ({ slug: t.slug, name: t.name, colour: GOAL_COLOUR[t.destination.kind] ?? GOAL_COLOUR.ine, lon: t.destination.location.lon, lat: t.destination.location.lat });
 
 const names = (ts: TripSummary[], n: number) => ts.slice(0, n).map((t) => t.name).join(", ");
 
@@ -237,7 +240,11 @@ export async function HubView({ path }: { path: string }) {
 
       <section className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
         <div className="flex flex-col gap-2">
-          <HubMap border={border} area={area} trips={h.trips} named={named} focus={focus} />
+          {/* The real map loads over the drawn one when it comes into view; the drawn one stays for no-JS and crawlers. */}
+          <div className="relative h-[340px] overflow-hidden rounded-2xl bg-[var(--card-bg)] sm:h-[420px] [&>svg]:h-full [&>svg]:w-full [&>svg]:object-contain">
+            <HubMap border={border} area={area} trips={h.trips} named={named} focus={focus} />
+            <HubLiveMap points={h.trips.map(point)} top={named.map(point)} area={area} bounds={focus} />
+          </div>
           <p className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-[var(--muted)]">
             {kindsShown.map((k) => (
               <span key={k} className="flex items-center gap-1">
@@ -386,7 +393,10 @@ export async function HubIndex() {
   const photoOf = (t: TripSummary) => photos[t.destination.osm ?? `trip/${t.slug}`] ?? null;
   return (
     <InfoPage title="Výlety podľa pohoria a témy" intro="Jednodňové výlety na Slovensku podľa pohoria alebo podľa toho, čo hľadáte: s deťmi, k hradom, k vodopádom alebo bez auta.">
-      <HubMap border={border} area={null} trips={all} named={[]} focus={[16.83, 47.73, 22.57, 49.62]} />
+      <div className="relative h-[300px] overflow-hidden rounded-2xl bg-[var(--card-bg)] sm:h-[400px] [&>svg]:h-full [&>svg]:w-full">
+        <HubMap border={border} area={null} trips={all} named={[]} focus={[16.83, 47.73, 22.57, 49.62]} />
+        <HubLiveMap points={all.map(point)} top={[]} area={null} bounds={[16.83, 47.73, 22.57, 49.62]} />
+      </div>
       <h2>Podľa pohoria</h2>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {regions.map((h) => {

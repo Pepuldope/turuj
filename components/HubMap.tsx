@@ -22,7 +22,7 @@ export function HubMap({ border, area, trips, named, focus }: { border: Ring; ar
   const big = W / 1000;
   const r = trips.length > 400 ? 4 : trips.length > 120 ? 5.5 : 7.5;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mapa výletov" className="block h-auto w-full rounded-2xl bg-[var(--card-bg)]">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mapa výletov" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full rounded-2xl bg-[var(--card-bg)]">
       <path d={path(border)} fill="var(--ground)"  stroke="var(--border)" strokeWidth={2 * big} />
       {area && <path d={path(area)} fill="var(--accent)" fillOpacity={0.1} stroke="var(--accent)" strokeOpacity={0.55} strokeWidth={2.5 * big} strokeDasharray="10 7" />}
       {trips.map((t) => (
