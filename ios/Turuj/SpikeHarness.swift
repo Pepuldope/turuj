@@ -5,18 +5,26 @@ import WebKit
 
 /// Debug-only checks run from the command line, so the app can be tested in the simulator without tapping:
 ///   xcrun simctl launch --console-pty <device> sk.turuj.app -spike save -slug krivan
-///   xcrun simctl launch --console-pty <device> sk.turuj.app -spike cold -slug krivan
+/// Modes: save, cold, bridge, track, shot (see ios/README.md). Add "-site http://localhost:3210" for a site on this Mac.
 /// Every result line starts with "SPIKE " and the app quits when the run is over.
 final class SpikeHarness {
     private let controller: WebViewController
     private let mode: String
     private let slug: String
+    private let path: String
+    private let seconds: Double
     private var web: WKWebView { controller.webView }
 
     init?(arguments: [String], controller: WebViewController) {
-        guard let i = arguments.firstIndex(of: "-spike"), i + 1 < arguments.count else { return nil }
-        self.mode = arguments[i + 1]
-        if let s = arguments.firstIndex(of: "-slug"), s + 1 < arguments.count { self.slug = arguments[s + 1] } else { self.slug = "krivan" }
+        func value(_ flag: String) -> String? {
+            guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }
+            return arguments[i + 1]
+        }
+        guard let mode = value("-spike") else { return nil }
+        self.mode = mode
+        self.slug = value("-slug") ?? "krivan"
+        self.path = value("-path") ?? "/"
+        self.seconds = Double(value("-seconds") ?? "") ?? 20
         self.controller = controller
     }
 
@@ -26,6 +34,10 @@ final class SpikeHarness {
                 switch mode {
                 case "save": try await save()
                 case "cold": try await coldWithoutNetwork()
+                case "bridge": try await bridge()
+                case "track": try await track()
+                case "shot": try await shot()
+                case "page": try await page()
                 default: log("unknown mode \(mode)")
                 }
             } catch {
@@ -41,13 +53,16 @@ final class SpikeHarness {
         fflush(stdout)
     }
 
+    private func address(_ path: String) -> String {
+        URL(string: path, relativeTo: Site.origin)!.absoluteString
+    }
+
     // MARK: Steps
 
     /// Does the site's offline copy work in the app's web view? Part 1, with network: save a trip the way the page does it.
     @MainActor
     private func save() async throws {
-        let trip = "https://\(Site.host)/trasa/\(slug)"
-        try await load(trip)
+        try await load(address("/trasa/\(slug)"))
         log("features \(try await js(Self.featuresJS))")
 
         // The page registers the service worker after load; the first visit is not controlled until it claims the page.
@@ -62,25 +77,101 @@ final class SpikeHarness {
     /// the first load so no open connection is reused): the saved trip, the saved-trips page, a page never saved.
     @MainActor
     private func coldWithoutNetwork() async throws {
-        let trip = "https://\(Site.host)/trasa/\(slug)"
         let dead = ProxyConfiguration(httpCONNECTProxy: .hostPort(host: "127.0.0.1", port: 9))
         web.configuration.websiteDataStore.proxyConfigurations = [dead]
         log("network cut")
 
-        try await load(trip)
+        try await load(address("/trasa/\(slug)"))
         try await pause(8)
         log("offline trip \(try await js(Self.pageStateJS))")
         try await snapshot("2-offline-trip")
 
-        try await load("https://\(Site.host)/ulozene")
+        try await load(address("/ulozene"))
         try await pause(3)
         log("offline saved list \(try await js(Self.pageStateJS))")
         try await snapshot("3-offline-saved")
 
-        try await load("https://\(Site.host)/trasa/chopok")
+        try await load(address("/trasa/chopok"))
         try await pause(3)
         log("offline unsaved page \(try await js(Self.pageStateJS))")
         try await snapshot("4-offline-unsaved")
+    }
+
+    /// The page ↔ app bridge: what the page sees, and reminders planned, listed and dropped.
+    /// Grant notifications first: xcrun simctl privacy can't, so the run answers the system prompt itself only when already granted.
+    @MainActor
+    private func bridge() async throws {
+        try await load(address(path))
+        log("app \(try await js("return JSON.stringify({ app: window.TurujApp || null, standalone: navigator.standalone })"))")
+        log("info \(try await js("return JSON.stringify(await window.TurujApp.call('info'))"))")
+        log("unknown \(try await js("try { await window.TurujApp.call('nope'); return 'answered'; } catch (e) { return 'refused: ' + e.message; }"))")
+        let soon = (Date().timeIntervalSince1970 + 3600) * 1000
+        let set = """
+        const r = await window.TurujApp.call('reminders.set', { group: 'walk:' + slug, items: [
+          { kind: 'turn', at: at, title: 'Čas na návrat · Kriváň', body: 'Skúška', url: '/ulozene?na-trase=' + slug },
+          { kind: 'sunset', at: at + 600000, title: 'Slnko zapadá o 16:00', body: 'Skúška', url: '/ulozene?na-trase=' + slug },
+          { kind: 'past', at: at - 7200000, title: 'V minulosti', body: '', url: '/' },
+        ] });
+        return JSON.stringify(r);
+        """
+        log("reminders.set \(try await js(set, ["slug": slug, "at": soon]))")
+        log("reminders.planned \(try await js("return JSON.stringify(await window.TurujApp.call('reminders.planned'))"))")
+        log("reminders.cancel turn \(try await js("await window.TurujApp.call('reminders.cancel', { group: 'walk:' + slug, kind: 'turn' }); return JSON.stringify(await window.TurujApp.call('reminders.planned'))", ["slug": slug]))")
+        log("reminders.cancel all \(try await js("await window.TurujApp.call('reminders.cancel', { group: 'walk:' + slug }); return JSON.stringify(await window.TurujApp.call('reminders.planned'))", ["slug": slug]))")
+        log("keepOn \(try await js("return JSON.stringify([await window.TurujApp.call('screen.keepOn', { on: true }), await window.TurujApp.call('screen.keepOn', { on: false })])"))")
+    }
+
+    /// Records a walk for -seconds while the simulator is fed a route (xcrun simctl location … start), part of it
+    /// with the app in the background, then stops and reads the GPX back.
+    @MainActor
+    private func track() async throws {
+        try await load(address(path))
+        var events = 0
+        let listen = """
+        window.__events = 0;
+        window.addEventListener('turujapp', (e) => { if (e.detail.type === 'track') window.__events++; });
+        return 'listening';
+        """
+        log(try await js(listen))
+        log("track.start \(try await js("return JSON.stringify(await window.TurujApp.call('track.start', { slug, name: 'Kriváň' }))", ["slug": slug]))")
+        try await pause(seconds / 2)
+        log("half \(try await js("return JSON.stringify(await window.TurujApp.call('track.status'))"))")
+        log("app state \(UIApplication.shared.applicationState == .active ? "front" : "background")")
+        try await pause(seconds / 2)
+        log("app state \(UIApplication.shared.applicationState == .active ? "front" : "background")")
+        events = Int(try await js("return String(window.__events)")) ?? -1
+        log("events seen by the page \(events)")
+        let stopped = try await js("return JSON.stringify(await window.TurujApp.call('track.stop'))")
+        log("track.stop \(stopped)")
+        log("track.list \(try await js("return JSON.stringify(await window.TurujApp.call('track.list'))"))")
+        if let newest = TrackRecorder.shared.store.all().first, let file = TrackRecorder.shared.store.gpxFile(newest.id) {
+            let text = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+            log("gpx \(file.lastPathComponent) \(text.count) characters, \(text.components(separatedBy: "<trkpt").count - 1) points")
+            log("gpx head \(text.prefix(420).replacingOccurrences(of: "\n", with: " "))")
+        } else {
+            log("gpx none")
+        }
+    }
+
+    /// A picture of one page after it settled: -path /ulozene -seconds 6.
+    @MainActor
+    private func shot() async throws {
+        try await load(address(path))
+        try await pause(seconds)
+        log("page \(try await js(Self.pageStateJS))")
+        try await snapshot("shot")
+    }
+
+    /// Runs the script in the file named by TURUJ_SCRIPT's sibling: -path to open, then the JS in the app's Documents/spike.js.
+    /// Lets a test drive the page (tap, wait, read) without rebuilding the app.
+    @MainActor
+    private func page() async throws {
+        try await load(address(path))
+        let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        guard let script = try? String(contentsOf: folder.appendingPathComponent("spike.js"), encoding: .utf8) else { return log("no Documents/spike.js") }
+        log("result \(try await js(script, ["slug": slug]))")
+        try await pause(seconds)
+        try await snapshot("page")
     }
 
     // MARK: Helpers
@@ -187,7 +278,7 @@ final class SpikeHarness {
 
     private static let pageStateJS = """
     const canvas = document.querySelector('canvas');
-    const probe = await fetch('https://turuj.sk/api/health?probe=' + Date.now(), { cache: 'no-store' }).then((r) => 'answered ' + r.status, (e) => 'failed');
+    const probe = await fetch(location.origin + '/api/auth/me?probe=' + Date.now(), { cache: 'no-store' }).then((r) => 'answered ' + r.status, (e) => 'failed');
     return JSON.stringify({
       network: probe,
       canvases: document.querySelectorAll('canvas').length,
@@ -195,9 +286,8 @@ final class SpikeHarness {
       title: document.title,
       h1: (document.querySelector('h1') || {}).textContent || null,
       controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
-      onLine: navigator.onLine,
       map: canvas ? canvas.width + 'x' + canvas.height : null,
-      hydrated: [...document.querySelectorAll('button')].length,
+      buttons: [...document.querySelectorAll('button')].length,
       textLength: document.body ? document.body.innerText.length : 0,
     });
     """
