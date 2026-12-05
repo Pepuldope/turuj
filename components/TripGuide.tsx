@@ -43,7 +43,7 @@ function Paras({ items }: { items: string[] }) {
 export function GuideCard({ guide: g, name, kind }: { guide: PlaceGuide; name: string; kind: DestinationKind }) {
   const to = directionTo(name, kind);
   return (
-    <article aria-labelledby="sprievodca" className="flex flex-col gap-5 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-4 sm:p-5">
+    <article aria-labelledby="sprievodca" className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-4 sm:p-5">
       <header className="flex flex-col gap-0.5">
         <p id="sprievodca" className="text-[13px] font-bold tracking-wide text-[var(--accent)] uppercase">
           Sprievodca
@@ -93,21 +93,19 @@ export function GuideCard({ guide: g, name, kind }: { guide: PlaceGuide; name: s
           </dl>
         </Part>
       )}
-      <Part title="Zdroje a overenie">
-        <ul className="flex list-disc flex-col gap-1 pl-5 text-sm [&_a]:underline">
-          {g.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.label}
-              </a>
-            </li>
-          ))}
-          <li>Údaje o trase: © prispievatelia OpenStreetMap</li>
-        </ul>
-        <p className="text-xs text-[var(--muted)]">
-          {g.draft ? "Návrh na kontrolu." : `Overené ${formatDateSk(g.verifiedOn, "sk")}, ${g.by}.`} Uzávery a poplatky na tento deň sú v políčkach vyššie a nižšie, nie v tomto texte.
-        </p>
-      </Part>
+      {/* Sources as one quiet line: the boxes below already carry the data, this only says where the text comes from. */}
+      <p className="text-xs text-[var(--muted)] [&_a]:underline">
+        Zdroje:{" "}
+        {g.sources.map((src, i) => (
+          <span key={src.url}>
+            {i > 0 && " · "}
+            <a href={src.url} target="_blank" rel="noopener noreferrer">
+              {src.label}
+            </a>
+          </span>
+        ))}
+        {" · "}údaje o trase © prispievatelia OpenStreetMap. Uzávery a poplatky na dnešný deň sú v políčkach nižšie.
+      </p>
     </article>
   );
 }
