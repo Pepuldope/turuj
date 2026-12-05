@@ -9,9 +9,9 @@ name: Deploy
 on:
   push:
     branches: [main]
-    # Workflow-only changes can't change the site, so they don't spend one of the day's deploys
+    # Workflow-only and docs-only changes can't change the site, so they don't spend one of the day's deploys
     # (Peter's 5-a-day rule). A push that also touches anything else still deploys.
-    paths-ignore: [".github/**"]
+    paths-ignore: [".github/**", "docs/**", "README.md"]
   # The data workflows push to main with GITHUB_TOKEN, which starts no push event,
   # so deploy after each of them instead. "Place photos" is not listed: it starts this
   # workflow itself, and only when it committed new photos (a no-change run used to deploy too).

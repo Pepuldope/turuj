@@ -17,10 +17,12 @@ decided along the way is in `docs/ROADMAP.md` (a dated log).
 - A trip page (`/trasa/[slug]`): the route on a map with parking, stops and POIs,
   the plan for the day with the sunset check, closures and fees, the other routes
   to the same place (`/trasa/[slug]/cesty` compares them), and a save button.
-- Saved trips (`/ulozene`): per-device, and each saved trip works offline.
+- Saved trips (`/ulozene`): each saved trip works offline; with an optional account
+  they sync across devices, and walk reminders come as web push.
 
-Out of scope: turn-by-turn navigation, accounts, reviews or other community
-features, multi-day trips.
+Out of scope: turn-by-turn navigation, community features, multi-day trips.
+
+Reviewing the code? Start with [`docs/REVIEW-GUIDE.md`](docs/REVIEW-GUIDE.md).
 
 ## Stack
 
@@ -35,7 +37,8 @@ features, multi-day trips.
   tables in `public/data/drive/`), with the public OSRM demo as a keyless
   fallback in development
 - Weather: MET Norway (`/api/weather`); sunrise and sunset computed locally
-- No auth, no user accounts
+- Optional accounts (password, emailed code or Google) in D1 (`lib/auth.ts`),
+  account sync (`lib/syncStore.ts`) and web push (`lib/webPush.ts`)
 
 ## Running it
 
