@@ -10,7 +10,7 @@ pbf = sys.argv[1]
 for name, la, lo, ela, elo in GOALS:
     print("==", name)
     box = (lo - 0.004, la - 0.003, lo + 0.004, la + 0.003)
-    for w in osmium.FileProcessor(pbf, osmium.osm.WAY).with_locations():
+    for w in osmium.FileProcessor(pbf, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY)):
         if "highway" not in w.tags: continue
         try:
             pts = [(n.lat, n.lon) for n in w.nodes]
