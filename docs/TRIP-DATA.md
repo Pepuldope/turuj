@@ -33,6 +33,15 @@ A walk from a **start** (a KST guidepost with public parking or a stop nearby; a
 the same way back (`route: "tam-a-spat"`); a loop (`"okruh"`) when a path is one-way,
 like the gorges in Slovenský raj.
 
+A route ends **at the goal**, not where the marked trail is nearest it (since 2026-12-06): the goal is
+found on a marked trail (150 m for peaks and viewpoints, 350 m for other sights), then the route walks on
+over any open path or road to the way nearest the goal, when that brings it at least 20 m closer and is at
+most 3 times the gap and 700 m long (a castle may always take 600 m: the way in winds up through the gates,
+517 m at Trenčiansky hrad). Lakes stay reached at the shore. Those last steps don't count against
+`marked_share`. When they cross ground only for paying visitors (`access=customers` or `fee=yes`, a castle's
+courtyards), the trip gets an entry fee without an amount, with that way as its source
+(`TripBuilder.to_goal` in pipeline/trips.py).
+
 Key fields of `TripSummary` (see `lib/tripSchema.ts` for all):
 
 - `slug`: one per destination and stable across runs, even when a better start is found (`pipeline/slugs.json`); safe for URLs, saved trips and share links.
