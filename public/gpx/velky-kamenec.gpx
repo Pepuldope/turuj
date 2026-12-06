@@ -3,7 +3,17 @@
   <metadata><name>Hrad Veľký Kamenec</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Veľký Kamenec</name><desc>velky-kamenec</desc><trkseg>
     <trkpt lat="48.358781" lon="21.806487"><ele>108</ele></trkpt>
-    <trkpt lat="48.358953" lon="21.806409"><ele>109</ele></trkpt>
+    <trkpt lat="48.358567" lon="21.806512"><ele>108</ele></trkpt>
+    <trkpt lat="48.358584" lon="21.806699"><ele>110</ele></trkpt>
+    <trkpt lat="48.358663" lon="21.806788"><ele>110</ele></trkpt>
+    <trkpt lat="48.358654" lon="21.807428"><ele>119</ele></trkpt>
+    <trkpt lat="48.358731" lon="21.807627"><ele>123</ele></trkpt>
+    <trkpt lat="48.358754" lon="21.808038"><ele>131</ele></trkpt>
+    <trkpt lat="48.358731" lon="21.807627"><ele>123</ele></trkpt>
+    <trkpt lat="48.358654" lon="21.807428"><ele>119</ele></trkpt>
+    <trkpt lat="48.358663" lon="21.806788"><ele>110</ele></trkpt>
+    <trkpt lat="48.358584" lon="21.806699"><ele>110</ele></trkpt>
+    <trkpt lat="48.358567" lon="21.806512"><ele>108</ele></trkpt>
     <trkpt lat="48.358781" lon="21.806487"><ele>108</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Veľký Kamenec</name><desc>velky-kamenec-streda-nad-bodrogom</desc><trkseg>
@@ -131,6 +141,20 @@
     <trkpt lat="48.359417" lon="21.803942"><ele>115</ele></trkpt>
     <trkpt lat="48.359390" lon="21.804023"><ele>115</ele></trkpt>
     <trkpt lat="48.359502" lon="21.806402"><ele>108</ele></trkpt>
+    <trkpt lat="48.358953" lon="21.806409"><ele>109</ele></trkpt>
+    <trkpt lat="48.358781" lon="21.806487"><ele>108</ele></trkpt>
+    <trkpt lat="48.358567" lon="21.806512"><ele>108</ele></trkpt>
+    <trkpt lat="48.358584" lon="21.806699"><ele>110</ele></trkpt>
+    <trkpt lat="48.358663" lon="21.806788"><ele>110</ele></trkpt>
+    <trkpt lat="48.358654" lon="21.807428"><ele>119</ele></trkpt>
+    <trkpt lat="48.358731" lon="21.807627"><ele>123</ele></trkpt>
+    <trkpt lat="48.358754" lon="21.808038"><ele>131</ele></trkpt>
+    <trkpt lat="48.358731" lon="21.807627"><ele>123</ele></trkpt>
+    <trkpt lat="48.358654" lon="21.807428"><ele>119</ele></trkpt>
+    <trkpt lat="48.358663" lon="21.806788"><ele>110</ele></trkpt>
+    <trkpt lat="48.358584" lon="21.806699"><ele>110</ele></trkpt>
+    <trkpt lat="48.358567" lon="21.806512"><ele>108</ele></trkpt>
+    <trkpt lat="48.358781" lon="21.806487"><ele>108</ele></trkpt>
     <trkpt lat="48.358953" lon="21.806409"><ele>109</ele></trkpt>
     <trkpt lat="48.359502" lon="21.806402"><ele>108</ele></trkpt>
     <trkpt lat="48.359390" lon="21.804023"><ele>115</ele></trkpt>

@@ -322,27 +322,30 @@
   </trkseg></trk>
   <trk><name>Rozsypok</name><desc>rozsypok-dobroc</desc><trkseg>
     <trkpt lat="48.732886" lon="19.703050"><ele>569</ele></trkpt>
-    <trkpt lat="48.732896" lon="19.704150"><ele>571</ele></trkpt>
+    <trkpt lat="48.732888" lon="19.703713"><ele>570</ele></trkpt>
+    <trkpt lat="48.732926" lon="19.704382"><ele>570</ele></trkpt>
     <trkpt lat="48.733235" lon="19.706419"><ele>571</ele></trkpt>
-    <trkpt lat="48.733226" lon="19.707618"><ele>577</ele></trkpt>
-    <trkpt lat="48.733283" lon="19.708245"><ele>576</ele></trkpt>
-    <trkpt lat="48.733659" lon="19.709396"><ele>577</ele></trkpt>
-    <trkpt lat="48.733737" lon="19.709791"><ele>576</ele></trkpt>
+    <trkpt lat="48.733231" lon="19.707616"><ele>577</ele></trkpt>
+    <trkpt lat="48.733286" lon="19.708192"><ele>577</ele></trkpt>
+    <trkpt lat="48.733395" lon="19.708681"><ele>577</ele></trkpt>
+    <trkpt lat="48.733649" lon="19.709381"><ele>577</ele></trkpt>
+    <trkpt lat="48.733733" lon="19.709787"><ele>576</ele></trkpt>
     <trkpt lat="48.733786" lon="19.710346"><ele>575</ele></trkpt>
     <trkpt lat="48.733785" lon="19.711050"><ele>576</ele></trkpt>
-    <trkpt lat="48.733475" lon="19.712977"><ele>582</ele></trkpt>
-    <trkpt lat="48.733484" lon="19.713254"><ele>583</ele></trkpt>
+    <trkpt lat="48.733514" lon="19.712627"><ele>579</ele></trkpt>
+    <trkpt lat="48.733471" lon="19.713079"><ele>582</ele></trkpt>
+    <trkpt lat="48.733503" lon="19.713418"><ele>584</ele></trkpt>
     <trkpt lat="48.733842" lon="19.715151"><ele>587</ele></trkpt>
-    <trkpt lat="48.733888" lon="19.716207"><ele>585</ele></trkpt>
+    <trkpt lat="48.733891" lon="19.716032"><ele>586</ele></trkpt>
     <trkpt lat="48.733826" lon="19.716950"><ele>585</ele></trkpt>
-    <trkpt lat="48.733888" lon="19.717728"><ele>584</ele></trkpt>
+    <trkpt lat="48.733867" lon="19.717599"><ele>585</ele></trkpt>
+    <trkpt lat="48.733975" lon="19.718165"><ele>587</ele></trkpt>
     <trkpt lat="48.734124" lon="19.718737"><ele>587</ele></trkpt>
     <trkpt lat="48.734966" lon="19.721512"><ele>597</ele></trkpt>
     <trkpt lat="48.735766" lon="19.723536"><ele>607</ele></trkpt>
-    <trkpt lat="48.735882" lon="19.724025"><ele>609</ele></trkpt>
-    <trkpt lat="48.735984" lon="19.724664"><ele>606</ele></trkpt>
+    <trkpt lat="48.735938" lon="19.724494"><ele>605</ele></trkpt>
     <trkpt lat="48.736274" lon="19.725731"><ele>595</ele></trkpt>
-    <trkpt lat="48.736404" lon="19.726566"><ele>596</ele></trkpt>
+    <trkpt lat="48.736382" lon="19.726633"><ele>596</ele></trkpt>
     <trkpt lat="48.736387" lon="19.727358"><ele>596</ele></trkpt>
     <trkpt lat="48.736321" lon="19.727703"><ele>596</ele></trkpt>
     <trkpt lat="48.735626" lon="19.729830"><ele>601</ele></trkpt>
@@ -668,27 +671,30 @@
     <trkpt lat="48.735626" lon="19.729830"><ele>601</ele></trkpt>
     <trkpt lat="48.736321" lon="19.727703"><ele>596</ele></trkpt>
     <trkpt lat="48.736387" lon="19.727358"><ele>596</ele></trkpt>
-    <trkpt lat="48.736404" lon="19.726566"><ele>596</ele></trkpt>
+    <trkpt lat="48.736382" lon="19.726633"><ele>596</ele></trkpt>
     <trkpt lat="48.736274" lon="19.725731"><ele>595</ele></trkpt>
-    <trkpt lat="48.735984" lon="19.724664"><ele>606</ele></trkpt>
-    <trkpt lat="48.735882" lon="19.724025"><ele>609</ele></trkpt>
+    <trkpt lat="48.735938" lon="19.724494"><ele>605</ele></trkpt>
     <trkpt lat="48.735766" lon="19.723536"><ele>607</ele></trkpt>
     <trkpt lat="48.734966" lon="19.721512"><ele>597</ele></trkpt>
     <trkpt lat="48.734124" lon="19.718737"><ele>587</ele></trkpt>
-    <trkpt lat="48.733888" lon="19.717728"><ele>584</ele></trkpt>
+    <trkpt lat="48.733975" lon="19.718165"><ele>587</ele></trkpt>
+    <trkpt lat="48.733867" lon="19.717599"><ele>585</ele></trkpt>
     <trkpt lat="48.733826" lon="19.716950"><ele>585</ele></trkpt>
-    <trkpt lat="48.733888" lon="19.716207"><ele>585</ele></trkpt>
+    <trkpt lat="48.733891" lon="19.716032"><ele>586</ele></trkpt>
     <trkpt lat="48.733842" lon="19.715151"><ele>587</ele></trkpt>
-    <trkpt lat="48.733484" lon="19.713254"><ele>583</ele></trkpt>
-    <trkpt lat="48.733475" lon="19.712977"><ele>582</ele></trkpt>
+    <trkpt lat="48.733503" lon="19.713418"><ele>584</ele></trkpt>
+    <trkpt lat="48.733471" lon="19.713079"><ele>582</ele></trkpt>
+    <trkpt lat="48.733514" lon="19.712627"><ele>579</ele></trkpt>
     <trkpt lat="48.733785" lon="19.711050"><ele>576</ele></trkpt>
     <trkpt lat="48.733786" lon="19.710346"><ele>575</ele></trkpt>
-    <trkpt lat="48.733737" lon="19.709791"><ele>576</ele></trkpt>
-    <trkpt lat="48.733659" lon="19.709396"><ele>577</ele></trkpt>
-    <trkpt lat="48.733283" lon="19.708245"><ele>576</ele></trkpt>
-    <trkpt lat="48.733226" lon="19.707618"><ele>577</ele></trkpt>
+    <trkpt lat="48.733733" lon="19.709787"><ele>576</ele></trkpt>
+    <trkpt lat="48.733649" lon="19.709381"><ele>577</ele></trkpt>
+    <trkpt lat="48.733395" lon="19.708681"><ele>577</ele></trkpt>
+    <trkpt lat="48.733286" lon="19.708192"><ele>577</ele></trkpt>
+    <trkpt lat="48.733231" lon="19.707616"><ele>577</ele></trkpt>
     <trkpt lat="48.733235" lon="19.706419"><ele>571</ele></trkpt>
-    <trkpt lat="48.732896" lon="19.704150"><ele>571</ele></trkpt>
+    <trkpt lat="48.732926" lon="19.704382"><ele>570</ele></trkpt>
+    <trkpt lat="48.732888" lon="19.703713"><ele>570</ele></trkpt>
     <trkpt lat="48.732886" lon="19.703050"><ele>569</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rozsypok</name><desc>rozsypok-jasenina</desc><trkseg>

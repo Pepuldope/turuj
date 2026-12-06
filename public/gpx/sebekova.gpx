@@ -55,7 +55,7 @@
     <trkpt lat="48.658847" lon="20.295299"><ele>669</ele></trkpt>
   </trkseg></trk>
   <trk><name>Šebeková</name><desc>sebekova-rozlozna</desc><trkseg>
-    <trkpt lat="48.618310" lon="20.350232"><ele>284</ele></trkpt>
+    <trkpt lat="48.618345" lon="20.350246"><ele>284</ele></trkpt>
     <trkpt lat="48.618038" lon="20.350132"><ele>286</ele></trkpt>
     <trkpt lat="48.617798" lon="20.349939"><ele>286</ele></trkpt>
     <trkpt lat="48.617596" lon="20.349949"><ele>285</ele></trkpt>
@@ -367,7 +367,7 @@
     <trkpt lat="48.617596" lon="20.349949"><ele>285</ele></trkpt>
     <trkpt lat="48.617798" lon="20.349939"><ele>286</ele></trkpt>
     <trkpt lat="48.618038" lon="20.350132"><ele>286</ele></trkpt>
-    <trkpt lat="48.618310" lon="20.350232"><ele>284</ele></trkpt>
+    <trkpt lat="48.618345" lon="20.350246"><ele>284</ele></trkpt>
   </trkseg></trk>
   <trk><name>Šebeková</name><desc>sebekova-stitnik</desc><trkseg>
     <trkpt lat="48.657742" lon="20.364723"><ele>287</ele></trkpt>

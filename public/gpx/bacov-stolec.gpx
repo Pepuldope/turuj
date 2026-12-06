@@ -122,22 +122,7 @@
     <trkpt lat="49.206008" lon="19.364691"><ele>741</ele></trkpt>
     <trkpt lat="49.206509" lon="19.363245"><ele>751</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Bačov stolec</name><desc>bacov-stolec-pod-mostkami</desc><trkseg>
-    <trkpt lat="49.190395" lon="19.437830"><ele>852</ele></trkpt>
-    <trkpt lat="49.190302" lon="19.437432"><ele>850</ele></trkpt>
-    <trkpt lat="49.190301" lon="19.437282"><ele>849</ele></trkpt>
-    <trkpt lat="49.190409" lon="19.436306"><ele>842</ele></trkpt>
-    <trkpt lat="49.190432" lon="19.435769"><ele>840</ele></trkpt>
-    <trkpt lat="49.190393" lon="19.435351"><ele>840</ele></trkpt>
-    <trkpt lat="49.190451" lon="19.434600"><ele>840</ele></trkpt>
-    <trkpt lat="49.190271" lon="19.432985"><ele>845</ele></trkpt>
-    <trkpt lat="49.190169" lon="19.431373"><ele>852</ele></trkpt>
-    <trkpt lat="49.190274" lon="19.430627"><ele>850</ele></trkpt>
-    <trkpt lat="49.190418" lon="19.430055"><ele>846</ele></trkpt>
-    <trkpt lat="49.190504" lon="19.429120"><ele>840</ele></trkpt>
-    <trkpt lat="49.190709" lon="19.428006"><ele>838</ele></trkpt>
-    <trkpt lat="49.190289" lon="19.428095"><ele>836</ele></trkpt>
-    <trkpt lat="49.190206" lon="19.427985"><ele>835</ele></trkpt>
+  <trk><name>Bačov stolec</name><desc>bacov-stolec-malatina-kut</desc><trkseg>
     <trkpt lat="49.190151" lon="19.427709"><ele>835</ele></trkpt>
     <trkpt lat="49.190169" lon="19.427414"><ele>835</ele></trkpt>
     <trkpt lat="49.190141" lon="19.427210"><ele>835</ele></trkpt>
@@ -235,20 +220,5 @@
     <trkpt lat="49.190141" lon="19.427210"><ele>835</ele></trkpt>
     <trkpt lat="49.190169" lon="19.427414"><ele>835</ele></trkpt>
     <trkpt lat="49.190151" lon="19.427709"><ele>835</ele></trkpt>
-    <trkpt lat="49.190206" lon="19.427985"><ele>835</ele></trkpt>
-    <trkpt lat="49.190289" lon="19.428095"><ele>836</ele></trkpt>
-    <trkpt lat="49.190709" lon="19.428006"><ele>838</ele></trkpt>
-    <trkpt lat="49.190504" lon="19.429120"><ele>840</ele></trkpt>
-    <trkpt lat="49.190418" lon="19.430055"><ele>846</ele></trkpt>
-    <trkpt lat="49.190274" lon="19.430627"><ele>850</ele></trkpt>
-    <trkpt lat="49.190169" lon="19.431373"><ele>852</ele></trkpt>
-    <trkpt lat="49.190271" lon="19.432985"><ele>845</ele></trkpt>
-    <trkpt lat="49.190451" lon="19.434600"><ele>840</ele></trkpt>
-    <trkpt lat="49.190393" lon="19.435351"><ele>840</ele></trkpt>
-    <trkpt lat="49.190432" lon="19.435769"><ele>840</ele></trkpt>
-    <trkpt lat="49.190409" lon="19.436306"><ele>842</ele></trkpt>
-    <trkpt lat="49.190301" lon="19.437282"><ele>849</ele></trkpt>
-    <trkpt lat="49.190302" lon="19.437432"><ele>850</ele></trkpt>
-    <trkpt lat="49.190395" lon="19.437830"><ele>852</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -105,6 +105,16 @@
     <trkpt lat="49.233161" lon="19.697488"><ele>1620</ele></trkpt>
     <trkpt lat="49.233159" lon="19.697137"><ele>1626</ele></trkpt>
     <trkpt lat="49.233272" lon="19.696994"><ele>1629</ele></trkpt>
+    <trkpt lat="49.233276" lon="19.696796"><ele>1630</ele></trkpt>
+    <trkpt lat="49.233487" lon="19.696909"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233678" lon="19.696917"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233727" lon="19.696957"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233736" lon="19.697013"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233727" lon="19.696957"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233678" lon="19.696917"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233487" lon="19.696909"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233276" lon="19.696796"><ele>1630</ele></trkpt>
+    <trkpt lat="49.233272" lon="19.696994"><ele>1629</ele></trkpt>
     <trkpt lat="49.233159" lon="19.697137"><ele>1626</ele></trkpt>
     <trkpt lat="49.233161" lon="19.697488"><ele>1620</ele></trkpt>
     <trkpt lat="49.233309" lon="19.697863"><ele>1612</ele></trkpt>
@@ -378,7 +388,13 @@
     <trkpt lat="49.233074" lon="19.696480"><ele>1632</ele></trkpt>
     <trkpt lat="49.233232" lon="19.696687"><ele>1630</ele></trkpt>
     <trkpt lat="49.233276" lon="19.696796"><ele>1630</ele></trkpt>
-    <trkpt lat="49.233272" lon="19.696994"><ele>1629</ele></trkpt>
+    <trkpt lat="49.233386" lon="19.696878"><ele>1630</ele></trkpt>
+    <trkpt lat="49.233678" lon="19.696917"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233727" lon="19.696957"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233736" lon="19.697013"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233727" lon="19.696957"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233678" lon="19.696917"><ele>1631</ele></trkpt>
+    <trkpt lat="49.233487" lon="19.696909"><ele>1631</ele></trkpt>
     <trkpt lat="49.233276" lon="19.696796"><ele>1630</ele></trkpt>
     <trkpt lat="49.233232" lon="19.696687"><ele>1630</ele></trkpt>
     <trkpt lat="49.233074" lon="19.696480"><ele>1632</ele></trkpt>
