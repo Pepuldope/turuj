@@ -75,7 +75,8 @@ GOAL_TAIL_FACTOR = 3.0  # ... and at most this many times the straight-line gap 
 # A castle sits on its hill behind walls: the way in zigzags up through the gates (Trenčiansky hrad: 135 m
 # in a straight line, 517 m on foot from where the marked trail stops), so it may always take this much.
 GOAL_TAIL_CASTLE_M = 600
-GOAL_TAIL_SKIP = {"pleso"}  # a lake is reached at its shore; its mapped point is the middle of the water
+GOAL_TAIL_SKIP = {"pleso"}
+PAID_TAGS = {"access=customers", "fee=yes"}  # a way only for paying visitors  # a lake is reached at its shore; its mapped point is the middle of the water
 SHORT_MAIN_KINDS = {"hrad", "jaskyna"}  # a show cave or castle: people drive to it, so the car-park visit can be the main route
 # A car park whose OSM name says nothing ("Parkovisko", "TANAP parking", "P") names no start: it is treated as unnamed.
 GENERIC_PARKING = re.compile(
@@ -1208,6 +1209,15 @@ class TripBuilder:
         closure_ids = self.closures.match(rl, ro, refs, tags, (dest["lat"], dest["lon"]), dest.get("name"))
         fee_rule_ids = self.fees.match(rl, ro, refs, tags)
         fees = self._fees(dest, fee_rule_ids)
+        # The last steps to the goal cross ground for paying visitors (a castle's courtyards behind the ticket
+        # office, Trenčiansky hrad): say there is an entry fee, even when the goal itself has no fee tag
+        # (Peter 6 Dec 2026). The amount comes only from a tag or a fee rule, never guessed.
+        if tail_n and not any(f["kind"] == "vstupne" for f in fees):
+            first = len(out_path) - 1 - tail_n
+            paid = next((w for w in e_way[first: len(out_path) - 1] if PAID_TAGS & w.tags), None)
+            if paid is not None:
+                fees.append(dict(kind="vstupne", text="Vstupné", amount_eur=None, source="osm",
+                                 source_url=f"https://www.openstreetmap.org/way/{paid.id}", rule_id=None))
 
         # path for the JSON: simplified, with elevation and colour runs
         xy = self.proj.xy(lat, lon)

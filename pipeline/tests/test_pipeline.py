@@ -82,7 +82,7 @@ def osm_xml(two_routes=False):
         # the marked trail stops 200 m below the castle; a plain path goes on up to the gate
         ways.append(('<way id="3003" version="1">' + "".join(f'<nd ref="{900 + k}"/>' for k in range(12))
                      + '<tag k="highway" v="path"/></way>'))
-        ways.append('<way id="3005" version="1"><nd ref="911"/><nd ref="31"/><tag k="highway" v="path"/></way>')
+        ways.append('<way id="3005" version="1"><nd ref="911"/><nd ref="31"/><tag k="highway" v="path"/><tag k="access" v="customers"/></way>')
         ways.append('<way id="3004" version="1"><nd ref="34"/><nd ref="35"/><nd ref="31"/><tag k="highway" v="footway"/></way>')
         ways.append(('<way id="3002" version="1"><nd ref="700"/>' + "".join(f'<nd ref="{800 + k}"/>' for k in range(5))
                      + '<nd ref="27"/><tag k="highway" v="path"/></way>'))
@@ -199,6 +199,9 @@ def test_end_to_end(tmp_path):
         lon, lat = d["path"][d["turnaround_index"]][:2]
         assert abs(lat - 49.29921) < 0.0002 and abs(lon - 19.29921) < 0.0002, (t["slug"], lat, lon)
     assert hike["marked_share"] == 1.0  # the last steps to the gate don't count against the marking
+    # ... and they cross the castle grounds, for paying visitors only: the trip says there is an entry fee
+    assert [(f["kind"], f["amount_eur"], f["source_url"]) for f in hike["fees"]] == [
+        ("vstupne", None, "https://www.openstreetmap.org/way/3005")]
     # each route's file lists all of them, main first, with its way up, so the trip page reads only that file
     for t in (main, other, alt):
         routes = json.loads((tmp_path / "public" / "data" / "trips" / f"{t['slug']}.json").read_text())["routes"]

@@ -27,7 +27,7 @@ KST_COLOURS = {"red": "red", "blue": "blue", "green": "green", "yellow": "yellow
 NO_ACCESS = {"no", "private"}
 FOOT_OK = {"yes", "designated", "permissive"}
 # way tags kept for rule selectors (way_tags in fee-rules.json and closure-rules.json)
-WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale"}
+WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee"}
 # A path graded as a via ferrata (any grade but 0, "protected path, no gear") needs a ferrata set:
 # no trip walks it (Peter, 2026-11-24). highway=via_ferrata is not in WALK_HIGHWAYS at all.
 NO_GEAR_FERRATA = {None, "0"}
