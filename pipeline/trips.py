@@ -72,6 +72,9 @@ GOAL_REACHED_M = 30  # this close to the mapped goal is there
 GOAL_GAIN_M = 20  # the last steps must bring you at least this much closer
 GOAL_TAIL_MAX_M = 700  # and be at most this long ...
 GOAL_TAIL_FACTOR = 3.0  # ... and at most this many times the straight-line gap (no long way round to the far side)
+# A castle sits on its hill behind walls: the way in zigzags up through the gates (Trenčiansky hrad: 135 m
+# in a straight line, 517 m on foot from where the marked trail stops), so it may always take this much.
+GOAL_TAIL_CASTLE_M = 600
 GOAL_TAIL_SKIP = {"pleso"}  # a lake is reached at its shore; its mapped point is the middle of the water
 SHORT_MAIN_KINDS = {"hrad", "jaskyna"}  # a show cave or castle: people drive to it, so the car-park visit can be the main route
 # A car park whose OSM name says nothing ("Parkovisko", "TANAP parking", "P") names no start: it is treated as unnamed.
@@ -1110,7 +1113,7 @@ class TripBuilder:
         node = g.snap(dest["lat"], dest["lon"], gap - GOAL_GAIN_M)
         if node is None or node == end:
             return path, 0
-        cap = min(GOAL_TAIL_MAX_M, GOAL_TAIL_FACTOR * gap)
+        cap = min(GOAL_TAIL_MAX_M, max(GOAL_TAIL_FACTOR * gap, GOAL_TAIL_CASTLE_M if dest.get("kind") == "hrad" else 0))
         key = (end, node)
         if key not in self._tails:
             dist, pred = g.costs_from(end, cap * 1.6)  # graph cost: a road counts 1.6 times its length
