@@ -1,0 +1,149 @@
+{
+ "_comment": "Automatic photo matches held back until looked at (pipeline/photos.py). Good ones go to data/photo-checked.json, bad ones to block or no_auto in data/photo-overrides.json.",
+ "waiting": {
+  "node/1005878582": {
+   "name": "Babice",
+   "kind": "vyhliadka",
+   "files": [
+    {
+     "file": "Babice - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Babice_-_panoramio.jpg/500px-Babice_-_panoramio.jpg"
+    }
+   ]
+  },
+  "node/1383463406": {
+   "name": "Rozhľadňa Rozbehy",
+   "kind": "vyhliadka",
+   "files": [
+    {
+     "file": "Cerová Rozbehy vyhliadka 02.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Cerov%C3%A1_Rozbehy_vyhliadka_02.jpg/500px-Cerov%C3%A1_Rozbehy_vyhliadka_02.jpg"
+    },
+    {
+     "file": "Rozbehy značka.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Rozbehy_zna%C4%8Dka.jpg/500px-Rozbehy_zna%C4%8Dka.jpg"
+    }
+   ]
+  },
+  "node/2461743627": {
+   "name": "Diel",
+   "kind": "vrchol",
+   "files": [
+    {
+     "file": "Tunel Diel Nosický most 2019a.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tunel_Diel_Nosick%C3%BD_most_2019a.jpg/500px-Tunel_Diel_Nosick%C3%BD_most_2019a.jpg"
+    }
+   ]
+  },
+  "node/409758850": {
+   "name": "Zobor",
+   "kind": "vrchol",
+   "files": [
+    {
+     "file": "Panoramatický výhľad z vrchu Zobor v Nitre (ID SKUEV0130).jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Panoramatick%C3%BD_v%C3%BDh%C4%BEad_z_vrchu_Zobor_v_Nitre_%28ID_SKUEV0130%29.jpg/500px-Panoramatick%C3%BD_v%C3%BDh%C4%BEad_z_vrchu_Zobor_v_Nitre_%28ID_SKUEV0130%29.jpg"
+    },
+    {
+     "file": "Zobor pohľad dolu - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Zobor_poh%C4%BEad_dolu_-_panoramio.jpg/500px-Zobor_poh%C4%BEad_dolu_-_panoramio.jpg"
+    },
+    {
+     "file": "Calamogrostis Epigejos.jpg",
+     "via": "category",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Calamogrostis_Epigejos.jpg/500px-Calamogrostis_Epigejos.jpg"
+    }
+   ]
+  },
+  "node/4400008530": {
+   "name": "Prameň Hlbokô",
+   "kind": "vyhliadka",
+   "files": [
+    {
+     "file": "Jánská dolina, Nízké Tatry, Liptovský Ján, Slovensko 05.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/J%C3%A1nsk%C3%A1_dolina%2C_N%C3%ADzk%C3%A9_Tatry%2C_Liptovsk%C3%BD_J%C3%A1n%2C_Slovensko_05.jpg/500px-J%C3%A1nsk%C3%A1_dolina%2C_N%C3%ADzk%C3%A9_Tatry%2C_Liptovsk%C3%BD_J%C3%A1n%2C_Slovensko_05.jpg"
+    }
+   ]
+  },
+  "node/519265048": {
+   "name": "Skalka",
+   "kind": "vrchol",
+   "files": [
+    {
+     "file": "Skalka v pohybe - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Skalka_v_pohybe_-_panoramio.jpg/500px-Skalka_v_pohybe_-_panoramio.jpg"
+    },
+    {
+     "file": "Perina krahulských jedlí - panoramio.jpg",
+     "via": "category",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Perina_krahulsk%C3%BDch_jedl%C3%AD_-_panoramio.jpg/500px-Perina_krahulsk%C3%BDch_jedl%C3%AD_-_panoramio.jpg"
+    },
+    {
+     "file": "Skalka arena.JPG",
+     "via": "category",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Skalka_arena.JPG/500px-Skalka_arena.JPG"
+    }
+   ]
+  },
+  "node/8357625695": {
+   "name": "Veľká Javorina",
+   "kind": "vrchol",
+   "files": [
+    {
+     "file": "Veľká Javorina - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ve%C4%BEk%C3%A1_Javorina_-_panoramio.jpg/500px-Ve%C4%BEk%C3%A1_Javorina_-_panoramio.jpg"
+    },
+    {
+     "file": "Javorina winter 07 - panoramio - Jiri Novak.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Javorina_winter_07_-_panoramio_-_Jiri_Novak.jpg/500px-Javorina_winter_07_-_panoramio_-_Jiri_Novak.jpg"
+    },
+    {
+     "file": "Biele Karpaty z Poriadia.jpg",
+     "via": "category",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Biele_Karpaty_z_Poriadia.jpg/500px-Biele_Karpaty_z_Poriadia.jpg"
+    }
+   ]
+  },
+  "relation/14503754": {
+   "name": "Strečno",
+   "kind": "hrad",
+   "files": [
+    {
+     "file": "013 24 Strečno, Slovakia - panoramio (17).jpg",
+     "via": "category",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/013_24_Stre%C4%8Dno%2C_Slovakia_-_panoramio_%2817%29.jpg/500px-013_24_Stre%C4%8Dno%2C_Slovakia_-_panoramio_%2817%29.jpg"
+    },
+    {
+     "file": "Castle Strečno - panoramio (1).jpg",
+     "via": "category",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Castle_Stre%C4%8Dno_-_panoramio_%281%29.jpg/500px-Castle_Stre%C4%8Dno_-_panoramio_%281%29.jpg"
+    },
+    {
+     "file": "Castle Strečno - panoramio (2).jpg",
+     "via": "category",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Castle_Stre%C4%8Dno_-_panoramio_%282%29.jpg/500px-Castle_Stre%C4%8Dno_-_panoramio_%282%29.jpg"
+    }
+   ]
+  },
+  "relation/8096411": {
+   "name": "Devínske jazero",
+   "kind": "pleso",
+   "files": [
+    {
+     "file": "SKUEV0313 Devínske jazero.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/SKUEV0313_Dev%C3%ADnske_jazero.jpg/500px-SKUEV0313_Dev%C3%ADnske_jazero.jpg"
+    }
+   ]
+  }
+ }
+}

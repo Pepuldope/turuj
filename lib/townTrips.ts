@@ -1,7 +1,12 @@
 import { getAllTrips, getCarWalks, getPhotos, getTownDrives } from "@/lib/tripFiles";
 import type { PlacePhoto } from "@/lib/tripFiles";
 import { haversineM } from "@/lib/geo";
+import { monthDayOf, todayMonthDay } from "@/lib/closedToday";
+import { HOLIDAY_MIN_TILES, HOLIDAY_TILES, fitsHoliday, holidayLeaveBy, holidayShown, holidaySunset, holidayYear } from "@/lib/holidayBlock";
+import { wallClock } from "@/lib/zoned";
 import { closureRulesFor, getTowns } from "@/lib/trips";
+import { seasonDateIn } from "@/lib/closures";
+import type { Lang } from "@/lib/lang";
 import type { DestinationKind, Town, TripSummary } from "@/lib/tripSchema";
 
 /** How far a town page reaches by car. */
@@ -12,20 +17,46 @@ const IN_TOWN_M = 5000;
 
 /** Tiles per row; the rest are on the map. */
 const PER_ROW = 10;
+/** At most this many plain links under the rows (a big town has ~600 trips within an hour). */
+const MORE_MAX = 400;
 
 /** A town worth a home-page button: at least this many well-known trips within half an hour. */
 const KNOWN_TRIPS = 3;
 const KNOWN_RANK = 70;
 const KNOWN_MIN = 30;
 
+/**
+ * Small towns right next to a bigger one, whose page lists nearly the same trips (C40, research
+ * register B02; Peter picked "short list" on 21 Nov 2026). Their pages stay for visitors but are
+ * noindex,follow and left out of the sitemap, so search engines rank the bigger town's page.
+ * Value: the bigger town. Bojnice and Rajecké Teplice are kept on purpose (people stay there on holiday).
+ */
+export const SATELLITE_TOWNS: Record<string, string> = {
+  "nova-dubnica": "dubnica-nad-vahom",
+  nemsova: "dubnica-nad-vahom",
+  ilava: "dubnica-nad-vahom",
+  leopoldov: "hlohovec",
+  vrutky: "martin",
+  sliac: "zvolen",
+  "velky-saris": "presov",
+  "krasno-nad-kysucou": "cadca",
+  sladkovicovo: "galanta",
+  svit: "poprad",
+  novaky: "prievidza",
+  "liptovsky-hradok": "liptovsky-mikulas",
+  podolinec: "spisska-bela",
+  gbely: "holic",
+};
+
 /** The biggest towns, shown first in the town list. */
 export const BIG_TOWNS = ["bratislava", "kosice", "presov", "zilina", "nitra", "banska-bystrica", "trnava", "trencin", "martin", "poprad"];
 
 /** Rows of a town page after "V meste", by what the trip leads to. */
 const KIND_ROWS: { title: string; kinds: DestinationKind[] }[] = [
-  { title: "Hrady a zrúcaniny", kinds: ["hrad"] },
-  { title: "Vrcholy", kinds: ["vrchol"] },
-  { title: "Vyhliadky", kinds: ["vyhliadka"] },
+  // Headings in the words people search (research 02 #5, C40); the town only in the first, so it doesn't read as stuffing.
+  { title: "Hrady a zrúcaniny v okolí {town}", kinds: ["hrad"] },
+  { title: "Túry na vrcholy", kinds: ["vrchol"] },
+  { title: "Vyhliadky a rozhľadne", kinds: ["vyhliadka"] },
   { title: "Jaskyne, plesá a vodopády", kinds: ["jaskyna", "pleso", "vodopad", "roklina"] },
 ];
 
@@ -39,13 +70,20 @@ export interface TownTile {
   photo: PlacePhoto | null;
   /** A yearly closure covers the trip: "1. 11. – 31. 5." (the page is built once, so the season, not today's state). */
   closedSeason: string | null;
+  /** The same yearly closure as "MM-DD" start and end, for the browser to compare with today's date. */
+  closedRange: { from: string; to: string } | null;
+  /** Holiday block only: the latest time to leave the town, "13:40" (lib/holidayBlock.ts). */
+  leaveBy?: string;
 }
 
-const dayMonth = (iso: string) => `${Number(iso.slice(8, 10))}.\u00a0${Number(iso.slice(5, 7))}.`;
-
-function closedSeason(trip: TripSummary): string | null {
+export function closedSeason(trip: TripSummary, lang: Lang = "sk"): string | null {
   const rule = closureRulesFor(trip).find((r) => r.kind === "rocna");
-  return rule ? `${dayMonth(rule.starts_on)}–${dayMonth(rule.ends_on)}` : null;
+  return rule ? `${seasonDateIn(lang, rule.starts_on)}–${seasonDateIn(lang, rule.ends_on)}` : null;
+}
+
+export function closedRange(trip: TripSummary): { from: string; to: string } | null {
+  const rule = closureRulesFor(trip).find((r) => r.kind === "rocna");
+  return rule ? { from: monthDayOf(rule.starts_on), to: monthDayOf(rule.ends_on) } : null;
 }
 
 export interface TownRow {
@@ -55,10 +93,26 @@ export interface TownRow {
   tiles: TownTile[];
 }
 
+/** The Christmas-holiday block of a big town's page (lib/holidayBlock.ts). */
+export interface TownHoliday {
+  tiles: TownTile[];
+  /** Sunset in the town on the block's day, "16:01". */
+  sunset: string;
+}
+
 export interface TownTrips {
   town: Town;
   total: number;
+  /** Trips within an hour by car, and how many of them suit kids (title and description). */
+  withinHour: number;
+  kidsWithinHour: number;
+  kidsTotal: number;
   rows: TownRow[];
+  /** Null outside the season, for the smaller towns and when too few trips fit. */
+  holiday: TownHoliday | null;
+  /** The other trips within an hour by car that no row shows, nearest first: plain links at the page's end,
+   *  so every trip is a click or two from a town page Google already knows (C255). */
+  more: { slug: string; name: string; carMin: number }[];
 }
 
 export function getTown(id: string): Town | null {
@@ -77,7 +131,7 @@ async function reachable(id: string): Promise<{ trip: TripSummary; carMin: numbe
 }
 
 /** A town page: trips in town, then rows by kind and one for kids, as photo tiles. */
-export async function getTownTrips(id: string): Promise<TownTrips | null> {
+export async function getTownTrips(id: string, lang: Lang = "sk"): Promise<TownTrips | null> {
   const town = getTown(id);
   if (!town) return null;
   const [reach, photos, walks] = await Promise.all([reachable(id), getPhotos(), getCarWalks()]);
@@ -90,7 +144,8 @@ export async function getTownTrips(id: string): Promise<TownTrips | null> {
     walkMin: walks.get(trip.slug) ?? trip.duration_min,
     kids: trip.family_friendly,
     photo: photos[trip.destination.osm ?? `trip/${trip.slug}`] ?? null,
-    closedSeason: closedSeason(trip),
+    closedSeason: closedSeason(trip, lang),
+    closedRange: closedRange(trip),
   });
   const inTown = reach.filter((r) => haversineM(r.trip.start.location, town.location) <= IN_TOWN_M);
   const outside = reach.filter((r) => !inTown.includes(r));
@@ -107,8 +162,35 @@ export async function getTownTrips(id: string): Promise<TownTrips | null> {
   ];
   // Kids get their own row of trips not already shown above, so the page doesn't repeat itself.
   const kids = outside.filter((r) => r.trip.family_friendly && r.carMin <= 60);
-  rows.push(row("S deťmi do hodiny", kids.filter((r) => !shown.has(r.trip.slug))));
-  return { town, total: reach.length, rows: rows.filter((r) => r.tiles.length > 0) };
+  rows.push(row("S deťmi do hodiny autom", kids.filter((r) => !shown.has(r.trip.slug))));
+  const hour = reach.filter((r) => r.carMin <= 60);
+  const more = hour
+    .filter((r) => !shown.has(r.trip.slug))
+    .sort((a, b) => a.carMin - b.carMin || a.trip.name.localeCompare(b.trip.name, "sk"))
+    .slice(0, MORE_MAX)
+    .map((r) => ({ slug: r.trip.slug, name: r.trip.name, carMin: r.carMin }));
+  return { town, total: reach.length, withinHour: hour.length, kidsWithinHour: hour.filter((r) => r.trip.family_friendly).length, kidsTotal: reach.filter((r) => r.trip.family_friendly).length, rows: rows.filter((r) => r.tiles.length > 0), holiday: holiday(), more };
+
+  /** Short trips with kids for the Christmas holidays, best known first, each with its "leave by" time. */
+  function holiday(): TownHoliday | null {
+    if (!BIG_TOWNS.includes(town!.id) || !holidayShown(todayMonthDay())) return null;
+    const year = holidayYear(wallClock(new Date()));
+    const sunset = holidaySunset(year, town!.location);
+    if (!sunset) return null;
+    const tiles: TownTile[] = [];
+    for (const r of reach) {
+      const t = tile(r);
+      if (!fitsHoliday({ kids: t.kids, kind: t.kind, carMin: t.carMin, walkMin: t.walkMin, maxEleM: r.trip.max_ele_m, hasClosure: r.trip.closure_rule_ids.length > 0 })) continue;
+      // One tile per place: a second route to the same goal adds nothing here.
+      if (tiles.some((x) => x.name === t.name)) continue;
+      const leaveBy = holidayLeaveBy(year, r.trip.start.location, t.carMin, t.walkMin);
+      if (!leaveBy) continue;
+      tiles.push({ ...t, leaveBy });
+      if (tiles.length === HOLIDAY_TILES) break;
+    }
+    if (tiles.length < HOLIDAY_MIN_TILES) return null;
+    return { tiles: tiles.sort((a, b) => Number(!a.photo) - Number(!b.photo)), sunset };
+  }
 }
 
 /** Towns with enough well-known trips close by to earn the home-page button. */

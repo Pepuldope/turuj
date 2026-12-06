@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_IMAGE, SITE_NAME } from "@/lib/site";
+import { OG_IMAGE, OG_IMAGE_EN, SITE_NAME } from "@/lib/site";
 import { langPath } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 
@@ -13,8 +13,9 @@ export function pageMetadata({
   description,
   path,
   absoluteTitle = false,
-  image = OG_IMAGE,
+  image,
   lang = "sk",
+  english = true,
 }: {
   title: string;
   description: string;
@@ -25,13 +26,21 @@ export function pageMetadata({
   image?: { url: string; width: number; height: number; alt: string };
   /** The page's language; `path` is always the Slovak address ("/o-nas"), the English one is under /en. */
   lang?: Lang;
+  /** false = no English version offered to search engines (an English trip page not built ahead). */
+  english?: boolean;
 }): Metadata {
+  const picture = image ?? (lang === "en" ? OG_IMAGE_EN : OG_IMAGE);
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     // Each language is its own page; hreflang tells search engines which one to show whom.
-    alternates: { canonical: langPath(lang, path), languages: { sk: path, en: langPath("en", path), "x-default": path } },
+    alternates: {
+      canonical: langPath(lang, path),
+      ...(english ? { languages: { sk: path, en: langPath("en", path), "x-default": path } } : {}),
+    },
+    // An English page search engines aren't offered: people can open it, crawlers shouldn't list it.
+    ...(!english && lang === "en" ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "website",
       locale: lang === "en" ? "en_GB" : "sk_SK",
@@ -40,8 +49,8 @@ export function pageMetadata({
       title: fullTitle,
       description,
       url: langPath(lang, path),
-      images: [image],
+      images: [picture],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [picture.url] },
   };
 }

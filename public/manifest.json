@@ -2,7 +2,7 @@
   "name": "Túruj",
   "short_name": "Túruj",
   "description": "Kam dnes na výlet do hôr, aby ste boli späť za svetla",
-  "start_url": "/",
+  "start_url": "/?utm_source=pwa",
   "display": "standalone",
   "background_color": "#f3f6fa",
   "theme_color": "#17213a",
@@ -24,6 +24,29 @@
       "src": "/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screens/sk-home.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Výlety podľa cesty z vášho štartu, s časom, kedy najneskôr vyraziť"
+    },
+    {
+      "src": "/screens/sk-plan.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Váš deň: cesta autom, túra, slnko a počasie po hodinách"
+    },
+    {
+      "src": "/screens/sk-saved.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Uložené výlety fungujú aj bez signálu"
     }
   ]
 }

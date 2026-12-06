@@ -1,41 +1,62 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { UiIcon } from "@/components/UiIcon";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import type { DayPlan, Verdict } from "@/lib/dayPlan";
-import { EARLIEST_DEPARTURE_HOUR, dayAfterNa, dayStrip, floorTo5, longDay } from "@/lib/days";
+import { outsideDaylight } from "@/lib/dayPlan";
+import type { Verdict } from "@/lib/dayPlan";
+import { EARLIEST_DEPARTURE_HOUR, addDaysIso, dayAfterNa, dayStrip, floorTo5, longDay } from "@/lib/days";
 import { badDays } from "@/lib/weather";
-import { formatDuration, formatTime, stopLabel } from "@/lib/format";
+import { collectPlanWarnings } from "@/lib/planWarnings";
+import { PlanDayProvider } from "@/lib/planDay";
+import { stopsAdvice } from "@/lib/stopsAdvice";
+import type { PlanDay } from "@/lib/planDay";
+import { formatDuration, formatDurationShort, formatTime, stopLabel } from "@/lib/format";
 import { haversineM } from "@/lib/geo";
 import { walkThereMinutes } from "@/lib/walkThere";
+import { formatKm, walkMinutes } from "@/lib/walkFacts";
+import { fitOnMap } from "@/lib/mapFocus";
 import { parkingPlace, readSharedPlan } from "@/lib/links";
 import { track } from "@/lib/analytics";
 import type { SharedPlan, WalkRoute } from "@/lib/links";
 import { useTripSettings } from "@/lib/tripSettings";
 import { useTripPlan } from "@/lib/useTripPlan";
 import { useUserLocation } from "@/lib/userLocation";
-import { clock, hourOf, zonedDate } from "@/lib/zoned";
+import { clock, clockShort, hourOf, zonedDate } from "@/lib/zoned";
 import type { BBox, Closure, LatLng } from "@/lib/types";
-import { FilterChips, KidsRow } from "@/components/FilterChips";
+import { KidsRow } from "@/components/FilterChips";
+import { KedyBody, kedySummary, kedyWarnings } from "@/components/KedyStep";
+import type { KedyProps } from "@/components/KedyStep";
+import { hasLeg, latestSetStart } from "@/lib/kedyTimeline";
 import { NavHandoff } from "@/components/NavHandoff";
-import { SaveTripButton } from "@/components/SaveTripButton";
+import { AppPromo, SaveTripButton, SharedSave, TripHandoff, useTripSave } from "@/components/SaveTripButton";
 import type { ShareInfo } from "@/components/ShareButton";
-import { StartChip } from "@/components/StartChip";
-import { StartPill } from "@/components/StartPill";
-import { StopsRow } from "@/components/StopsRow";
+import { PlanStep, PlanStepsProvider, PlanWarningsRecap, StepInfo } from "@/components/PlanStep";
+import type { StepDef } from "@/components/PlanStep";
+import { ParkingOptions, feeLabel, parkingTitle, summaryWalk } from "@/components/ParkingBlock";
+import { NoStartNote, PlanStartAsk } from "@/components/PlanStartAsk";
+import { tripsBehind } from "@/components/CameFrom";
+import { StopsRow, publishTurnPlaces } from "@/components/StopsRow";
+import { GoalStayRow } from "@/components/GoalStayRow";
 import { SunArc } from "@/components/SunArc";
+import { DayMapLegend } from "@/components/DayMapLegend";
+import { goalTime, trailColours } from "@/lib/dayClock";
+import { usePublishDay } from "@/lib/usePublishDay";
 import { useTripAccess } from "@/components/TripAccess";
-import { WeatherReport, useTripWeather } from "@/components/WeatherBlock";
-import { TransitHandoff, TransitLegs } from "@/components/TransitBlock";
+import { useTripWeather } from "@/components/WeatherBlock";
+import { StopOptions, TransitHandoff, TransitLegs } from "@/components/TransitBlock";
 import { TravelSwitch } from "@/components/TravelSwitch";
 import { GOAL_WORDS, trimProfile, withApproach, withStops } from "@/lib/tripProfile";
 import { LUNCH, STAY_MIN, keepStopsOf, stopsMinutes, useTripStops } from "@/lib/tripStops";
+import { PLAN_CARD_ID } from "@/lib/nextPlan";
+import { goalStayDefault, useGoalStay } from "@/lib/goalStay";
 import type { LunchPick } from "@/components/StopsRow";
 import type { PauseAt, TripProfile } from "@/lib/tripProfile";
-import { useLang, useT } from "@/lib/i18n";
+import { LangLink, useLang, useT } from "@/lib/i18n";
 import { tr } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 import type { SavedTrail } from "@/lib/savedTrips";
+import { useLeave } from "@/lib/usePresence";
 
 interface Props extends ShareInfo {
   sun: LatLng | null;
@@ -44,25 +65,46 @@ interface Props extends ShareInfo {
   profile: TripProfile | null;
   gpxUrl: string | null;
   bbox: BBox | null;
+  /** The main trip's slug of this place, and the route this page shows as step 1 names it; a saved plan keeps both for its visit. */
+  place?: string;
+  route?: string;
   /** The trail's closure rules (empty when none is known). */
   closures?: Closure[];
   /** The trail itself, for the walking hand-off. */
   walk: WalkRoute;
   /** Top of the first card: the trail's facts and route choice. */
   intro?: ReactNode;
-  /** Shown between the plan and Uložiť: parking, the map, fees... (Uložiť and navigation come last). */
+  /** After the plan card: the quiet "no closure data" note. */
   children?: ReactNode;
-  /** Under Uložiť and navigation, in the last card. */
+  /** Under the plan card, in the last card. */
   outro?: ReactNode;
+  /** The visited row (components/VisitRow.tsx), the plan card's last row under Save. */
+  visit?: ReactNode;
+  /** How many routes the trip has: with one there is no route choice, only a line of plain info. */
+  routeCount?: number;
+  /** The "Kadiaľ pôjdete" step (several routes only; components/RouteChoice.tsx). */
+  routesStep?: ReactNode;
+  /** A phone's map for the "Ako pôjdete" step, and for the "Zastávky po ceste" one. */
+  accessMap?: ReactNode;
+  placesMap?: ReactNode;
+  /** The small map above the sun dial: the whole day on a map, with a walker that follows the dial (components/TripSheet.tsx). */
+  dayMap?: ReactNode;
+  /** The places on the way, with their "+" buttons (components/PoiList.tsx). */
+  places?: ReactNode;
   /** The trip has places on or near the walk that can be added as stops. */
   hasPlaces?: boolean;
+  /** The GPX download, an action of the "Navigácia a zdieľanie" card. */
+  gpxAction?: ReactNode;
   /** The walk, kept with the saved trip for the trail screen ("Začať výlet"). */
   trail?: SavedTrail;
+  /** The trip is in the Tatras: TANAP allows walking outside villages only from sunrise to sunset. */
+  tanap?: boolean;
 }
 
 /** One of the page's three cards, set off from the darker page so each step reads on its own. */
+// More air on a phone (Peter, 29 Nov 2026: "too much at once"; variant 2 of the spacing comparison). The wide screen keeps its spacing.
 const part =
-  "flex flex-col gap-4 rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-card)]";
+  "flex flex-col gap-[22px] rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-card)] lg:gap-4 lg:p-4";
 
 
 /**
@@ -77,12 +119,12 @@ function meetingAt(date: string, hhmm: string): Date {
   return zonedDate(y, mo, d, h, mi);
 }
 
-export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, closures = [], walk, intro, children, outro, hasPlaces = false, trail, ...trip }: Props) {
+export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routesStep, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
   const { start } = useUserLocation();
-  const { today, update } = useTripSettings();
+  const { today, update, withKids } = useTripSettings();
   const t = useT();
   const lang = useLang();
-  const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, chooseStop, setWalking } = useTripAccess();
+  const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, pickStop, stopChoice, stopTotals, stopsPending, setWalking } = useTripAccess();
   // The walk from the parking (by car) or the stop (by train/bus) to the trail and back belongs to the day,
   // with or without a start: the walk back to the car must fit the light too. Parked up the trail, the
   // stretch below is skipped both ways.
@@ -101,16 +143,31 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
   useEffect(() => setWalking(walking), [walking, setWalking]);
   // On foot there is no bus either: everything below reads `transit` as the ride actually taken.
   const transit = transitAccess && !walking;
-  const tripPlan = useTripPlan(sun, rideTo, baseHikeMin, transitAccess && stop?.mode === "vlak" ? stop.location : null, transitAccess, trip.slug, walking ? walkThere : null);
+  // Where the hike starts, as the calendar event's place: the stop by train or bus, else the parking, else the trail start.
+  const calendarPlace = useMemo(() => {
+    if (transit && stop) return { name: `${t("Zastávka")} ${stopLabel(stop.name)}`, location: stop.location };
+    if (parking) {
+      const own = parking.name.trim() !== "Parkovisko" ? parking.name.replace(/^parkovisko\s+/i, "").trim() : "";
+      return { name: own ? `${t("Parkovisko")} ${own}` : `${t("Parkovisko")}, ${trip.name}`, location: parking.location };
+    }
+    return trailStart ? { name: trip.name, location: trailStart } : null;
+  }, [transit, stop, parking, trailStart, trip.name, t]);
+  // Time at the goal (C190): the kind's default, a guided tour's own number, or the visitor's; it lengthens the day like a stop.
+  const goalKind = fullProfile?.goalKind ?? null;
+  const stayDefault = goalKind ? goalStayDefault(goalKind, goal?.name) : null;
+  const goalStay = useGoalStay(trip.slug, stayDefault?.min ?? 0);
+  const stayMin = goalKind ? goalStay.min : 0;
+  const tripPlan = useTripPlan(sun, rideTo, baseHikeMin, transitAccess && stop?.mode === "vlak" ? stop.location : null, transitAccess, trip.slug, walking ? walkThere : null, stayMin);
   const { plan, date, time, driveMin, roadMin, driveApprox, driveStatus, rail } = tripPlan;
   // The stops the group added stand on the walk where it passes them (lunch at the goal).
-  const { stops } = useTripStops(trip.slug);
+  const { stops, minutes: stopMin, setWay } = useTripStops(trip.slug);
   // Stops belong to this visit: opening another trip or the list forgets them (a saved trip keeps
-  // its own copy); the route comparison and the loop of this trip keep them.
-  useEffect(() => keepStopsOf(trip.slug), [trip.slug]);
+  // its own copy); the route comparison and the loop of this trip keep them, and so does a trip the
+  // back link can still lead back to.
+  useEffect(() => keepStopsOf(trip.slug, tripsBehind()), [trip.slug]);
   // Walking time alone (the plan's time less the stops), and when the walk starts: the lunch break's
   // clock time maps onto the walk with these (Peter 2026-10-27: lunch when you want it, not only at the goal).
-  const walkOnlyMin = Math.max(1, tripPlan.hikeMin - stopsMinutes(stops));
+  const walkOnlyMin = Math.max(1, tripPlan.hikeMin - stopsMinutes(stops) - stayMin);
   const hikeStartMs = plan?.hikeStart.getTime() ?? null;
   const lunchTime = stops.find((s) => s.id === LUNCH.id)?.at;
   const lunchFrac = useMemo(() => {
@@ -126,11 +183,30 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
       .reduce((sum, s) => {
         const place = walkProfile.places?.find((p) => p.id === s.id);
         return place && place.out * walkOnlyMin < elapsed ? sum + s.min : sum;
-      }, 0);
+      }, goalAt * walkOnlyMin < elapsed ? stayMin : 0);
     return Math.min(1, Math.max(0, (elapsed - before) / walkOnlyMin));
-  }, [walkProfile, lunchTime, hikeStartMs, stops, walkOnlyMin]);
+  }, [walkProfile, lunchTime, hikeStartMs, stops, walkOnlyMin, stayMin]);
+  // Places the walk passes only once, at the turn (under 10 min of walking between the two passes): no way
+  // picker on their row, and a stop there counts once even if an older plan said both ways.
+  const turnIds = useMemo(() => {
+    if (!walkProfile || walkProfile.loop) return undefined;
+    return (walkProfile.places ?? [])
+      .filter((p) => p.back !== null && Math.abs(p.back - p.out) * walkOnlyMin < 10)
+      .map((p) => p.id)
+      .join(" ");
+  }, [walkProfile, walkOnlyMin]);
+  useEffect(() => {
+    publishTurnPlaces(trip.slug, turnIds);
+    return () => publishTurnPlaces(trip.slug, undefined);
+  }, [trip.slug, turnIds]);
+  useEffect(() => {
+    const ids = turnIds?.split(" ") ?? [];
+    for (const s of stops) if (s.way && s.way !== "tam" && ids.includes(s.id)) setWay(s.id, "tam");
+  }, [turnIds, stops, setWay]);
   const profile = useMemo(() => {
-    if (!walkProfile || !stops.length) return walkProfile;
+    if (!walkProfile || (!stops.length && !stayMin)) return walkProfile;
+    // The time at the goal first: arrive, look round, then lunch there if it's at the goal too.
+    const atGoal: PauseAt[] = stayMin > 0 ? [{ at: walkProfile.points[walkProfile.goalIndex].at, min: stayMin, name: goal?.name ?? trip.name, goal: walkProfile.goalKind }] : [];
     const pauses = stops.flatMap((s): PauseAt[] => {
       // Lunch shows as food on the sun dial, like a buffet stop.
       if (s.id === LUNCH.id) return [{ at: lunchFrac ?? 0, min: s.min, name: s.name, kind: "obcerstvenie", icon: "restauracia" }];
@@ -142,8 +218,8 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
         ...(way !== "tam" && place.back !== null ? [{ at: place.back, min: s.min, name: s.name, kind: place.kind, icon: place.icon }] : []),
       ];
     });
-    return withStops(walkProfile, pauses, tripPlan.hikeMin);
-  }, [walkProfile, stops, tripPlan.hikeMin, lunchFrac]);
+    return withStops(walkProfile, [...atGoal, ...pauses], tripPlan.hikeMin);
+  }, [walkProfile, stops, tripPlan.hikeMin, lunchFrac, stayMin, goal?.name, trip.name]);
   // Lunch: times to pick, and food places (or huts) the walk passes around then.
   const lunch = useMemo<LunchPick | undefined>(() => {
     if (!walkProfile || hikeStartMs === null || !plan) return undefined;
@@ -152,7 +228,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
       const stood = stops.reduce((sum, s) => {
         const at = walkProfile.places?.find((p) => p.id === s.id)?.out;
         return at != null && at < frac ? sum + s.min : sum;
-      }, 0);
+      }, walkProfile.points[walkProfile.goalIndex].at < frac ? stayMin : 0);
       return new Date(hikeStartMs + (frac * walkOnlyMin + stood) * 60000);
     };
     const goal = clock(walkProfile.points[walkProfile.goalIndex].at);
@@ -181,7 +257,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
         time: formatTime(clock(at)),
       }));
     return { times, goalTime: formatTime(goal), foods };
-  }, [walkProfile, hikeStartMs, plan, walkOnlyMin, lunchFrac, stops]);
+  }, [walkProfile, hikeStartMs, plan, walkOnlyMin, lunchFrac, stops, stayMin]);
   const [shared, setShared] = useState<SharedPlan | null>(null);
   const weather = useTripWeather(plan, trailStart, goal, walkProfile?.points[0]?.ele ?? null);
   // The day strip marks the days in the forecast whose walk (same start time) gets rain, snow, fog or storms.
@@ -189,6 +265,9 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
     () => (plan && weather.strip ? badDays(weather.strip, plan.hikeStart, plan.hikeEnd, dayStrip(new Date()).map((d) => d.iso)) : undefined),
     [plan, weather.strip]
   );
+
+  // One save for the page: the save block of the day card and the box of a friend's shared plan both use it.
+  const saving = useTripSave({ slug: trip.slug, place, route, name: trip.name, gpxUrl, bbox, sun, tripPlan, profile, trail, closures, weather });
 
   // A shared link opens the sender's day, kids pace and parking or stop (once, then it's ours to change).
   // Friends leave from different places, so it brings a meeting time where the walk starts and this
@@ -207,7 +286,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
     setShared(fromLink);
     // Until the ride is known, the meeting time itself: the walk starts then.
     update({ date: fromLink.date, time: fromLink.meet ?? fromLink.time, withKids: fromLink.withKids, ...(fromLink.withKids ? { easier: true } : {}) });
-    if (fromLink.transit) chooseStop(fromLink.pick);
+    if (fromLink.transit) pickStop(fromLink.pick);
     else choose(fromLink.pick);
     // Once per link: the trip's own setters and slug don't change while the page is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -232,6 +311,8 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
   }, [following, plan, tripPlan.loading, meet, time, update]);
 
   const hasDrive = driveMin !== null;
+  // The day map above the sun dial reads the same plan (lib/dayClock.ts).
+  usePublishDay({ plan, profile, fullProfile, skip, approachShare: approachMin / Math.max(1, baseHikeMin), mode: walking ? "foot" : transit ? (rail.status === "ok" ? "train" : "bus") : "car", startName: start ? (start.label.trim() ? t(start.label.split(",")[0]) : t("Vaša poloha")) : null });
   // The walk starts where the ride ends: the parking (or the trail start, with no parking) or the stop.
   const walkStart = walking ? start : (walkFrom ?? destination);
   const latest = plan ? floorTo5(plan.latestStart) : null;
@@ -244,11 +325,12 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
     plan !== null &&
     latest !== null &&
     (plan.noTrainInLight === true || latest.getTime() < plan.sunrise.getTime() - (driveMin ?? 0) * 60_000 || hourOf(latest) < EARLIEST_DEPARTURE_HOUR);
-  const startWord = hasDrive || walking ? t("Vyrazte") : transit && stop ? t("Buďte na zastávke {stop}", { stop: stopLabel(stop.name) }) : t("Začnite túru");
 
   // A time picked by hand that is far off a usual day out (back only in the dark, or leaving in the
   // middle of the night) is asked about once: change it to the latest good start, or keep it.
+  // `asked` is the stored time (what `time` is compared with); `confirm` is what the person typed, for the question (the same time).
   const [asked, setAsked] = useState<string | null>(null);
+  const [askedWalk, setAskedWalk] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<string | null>(null);
   const unusual =
     plan !== null &&
@@ -258,21 +340,113 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
     if (!asked || asked !== time) return;
     // Wait for the typing (and the route) to settle; the question is about the final time.
     const timer = setTimeout(() => {
-      if (unusual) setConfirm(asked);
+      if (unusual) setConfirm(askedWalk ?? asked);
       setAsked(null);
     }, 800);
     return () => clearTimeout(timer);
-  }, [asked, time, unusual]);
-  const better = latest && !tooLong && !latestPassed ? formatTime(latest) : null;
+  }, [asked, askedWalk, time, unusual]);
+  // The Kedy step speaks in the time you LEAVE HOME when a leg comes before the walk (a drive, or the way to the stop), else in
+  // the walk start (Peter, 2026-11-13; the 12 Nov walk-start rule made people subtract the drive). That is the stored time itself.
+  const leg = plan !== null && hasLeg(plan);
+  const betterSet = plan && !tooLong && !latestPassed ? clock(latestSetStart(plan)) : null;
+  const latestSet = plan ? clockShort(latestSetStart(plan)) : "";
+
+  // The plan's four choices, each folded to its current pick (components/PlanStep.tsx).
+  // A trip with one route has no route choice: its numbers are plain info and the steps count on.
+  const routeChoice = routeCount > 1;
+  // Peter, 2026-11-12: route, stops, access, then Kedy last (the whole day is known there). Without a route
+  // choice the first numbered step is the stops. (Kedy first was tried on 29 Nov 2026 and dropped: without a route
+  // you can't know how much of the day the trip takes; Peter may come back to it.)
+  const placesN = routeChoice ? 2 : 1;
+  const accessN = placesN + 1;
+  const whenN = accessN + 1;
+  const dayWord = !date ? "…" : date === today ? t("Dnes") : today && date === addDaysIso(today, 1) ? t("Zajtra") : longDay(date, lang);
+  const accessSummary = walking
+    ? t("Pešo")
+    : transit
+      ? `${t(stop?.mode === "vlak" ? "Vlakom" : "Autobusom")} · ${stop ? `${t("zastávka")} ${stopLabel(stop.name)}` : t("bez zastávky")}`
+      : `${t("Autom")} · ${parking ? [parkingTitle(parking.name, t, true), summaryWalk(parking, lang), feeLabel(parking, lang)].filter(Boolean).join(", ") : t("bez parkoviska")}`;
+  const steps: StepDef[] = [
+    ...(routeChoice ? [{ id: "route", n: 1, title: t("Kadiaľ pôjdete"), open: true, fit: "routes" as const }] : []),
+    { id: "places", n: placesN, title: t("Zastávky a prestávky"), open: !routeChoice, fit: "places" as const },
+    { id: "access", n: accessN, title: t("Ako pôjdete"), fit: "access" as const },
+    { id: "when", n: whenN, title: t("Kedy") },
+  ];
+  // The recap "Pred odchodom skontrolujte": every warning the steps show now, in their own words, each with the step that fixes it.
+  // Closures are not repeated: the red line next to Uložiť (ClosureGuard) already says it where it is acted on.
+  const ready = plan !== null && !tripPlan.loading;
+  const lateRow = ready && (late || !!latestPassed);
+  const tanapLate = ready && tanap ? outsideDaylight(plan) : null;
+  const lateFor = lateRow
+    ? (latestStart: string) => lateText(plan.verdict, { latestPassed: !!latestPassed, tooLong, noTrain: !!plan.noTrainInLight, startWord: t(leg ? "Vyrazte" : "Začnite túru"), latest: latestStart }, lang)
+    : null;
+  const kedyProps: KedyProps = {
+    plan,
+    loading: tripPlan.loading,
+    weather,
+    dayWeather,
+    dayWord,
+    transit,
+    walking,
+    stopMode: stop?.mode ?? null,
+    lateText: lateFor,
+    latestPassed: !!latestPassed,
+    tooLong,
+    tanapLate,
+    sun,
+    closures,
+    driveNote: driveStatus === "loading" && !walking ? (transit ? t("Počítame cestu na zastávku…") : t("Počítame cestu autom…")) : null,
+    onTyped: (hhmm) => {
+      setAskedWalk(hhmm);
+      setAsked(hhmm);
+    },
+  };
+  const kedy = kedySummary(kedyProps, t, lang);
+  const warnings = collectPlanWarnings([
+    // Kadiaľ pôjdete / Ako pôjdete: no car park at this route's start (another route can fix it), no stop, no train back.
+    noCar && { key: "no-car", step: routeChoice ? "route" : "access", tone: "warn", text: `${t("Autom sa sem nedá.")} ${t("Pri štarte tejto cesty nie je kde nechať auto, preto plánujeme cestu autobusom alebo vlakom. Ak chcete ísť autom, vyberte inú cestu s parkoviskom.")}` },
+    ready && transit && !stop && { key: "no-stop", step: "access", tone: "warn", text: t("Pri začiatku trasy sme nenašli zastávku vlaku ani autobusu. Táto túra je lepšia autom.") },
+    ready && transit && !!stop && rail.status === "ok" && !rail.back[rail.backChoice] && { key: "no-train-back", step: "access", tone: "warn", text: t("Po túre už v tento deň nejde vlak späť. Skúste skorší odchod alebo autobus.") },
+    ready && transit && !!stop && rail.status === "no-day" && !!rail.changeDay && { key: "rail-change", step: "access", tone: "warn", text: t("Cestovný poriadok sa mení {day} Spoj si overte na cp.sk.", { day: rail.changeDay }) },
+    // Kedy: the step's own warnings, in its words (departure times with a leg, else walk-start times).
+    // One no time fixes (frost all day) has no step: no "Upraviť v kroku 4" for it.
+    ...kedyWarnings(kedyProps, t, lang, null).map((w) => ({ key: w.key, step: w.stuck ? "none" : "when", tone: w.tone, text: w.text })),
+  ]);
+
+  // Car, bus or on foot changes what the "how you get there" map shows: the big map frames it again.
+  const wayKey = `${transit}-${walking}`;
+  const lastWay = useRef(wayKey);
+  useEffect(() => {
+    if (lastWay.current === wayKey) return;
+    lastWay.current = wayKey;
+    fitOnMap("access");
+  }, [wayKey]);
+  // The chosen day for the steps before Kedy (route notes, stops' return time): lib/planDay.tsx.
+  const planDay: PlanDay = {
+    plan,
+    loading: tripPlan.loading,
+    dayWord,
+    dayNa: !date ? "" : date === today ? t("dnes") : today && date === addDaysIso(today, 1) ? t("zajtra") : dayAfterNa(date, lang),
+    stopMin,
+    leadMs: plan ? plan.hikeStart.getTime() - plan.segments[0].start.getTime() : 0,
+    setStart: (hhmm) => {
+      if (date) update({ time: hhmm });
+    },
+  };
+  // On a friend's plan: the way to a trip of one's own (C202).
+  const ownTrip = (
+    <p>
+      <LangLink href="/" onClick={() => track("own_trip_link", { trail: trip.slug })} className="inline-flex min-h-6 items-center gap-0.5 font-semibold underline">
+        {t("Naplánujte si vlastný výlet")}
+        <UiIcon name="chev" size={14} />
+      </LangLink>
+    </p>
+  );
+  const stopsWord = t(stops.length === 1 ? "{n} zastávka" : stops.length < 5 ? "{n} zastávky" : "{n} zastávok", { n: stops.length });
 
   return (
     <div className="flex flex-col gap-5">
-      {/* First thing under the header: where the day is planned from, changeable without scrolling. */}
-      <div className="flex items-center gap-2">
-        <StartPill />
-      </div>
-      {/* Three cards, so the eye takes one step at a time:
-          plan the trip, see the day, then get there. */}
+      {/* The trip's facts: what it is, how others found it, a shorter way and closures. The choices are in the plan card below. */}
       <section aria-label={t("Plán výletu")} className={part}>
         {intro}
 
@@ -299,51 +473,19 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
             ) : (
               <p className="text-[var(--muted)]">{t("Odchod {time} z miesta kamaráta, nižšie je prepočítaný z vášho.", { time: shared.time ?? "" })}</p>
             )}
+            <SharedSave saving={saving} plan={plan} sun={sun} closures={closures} where={calendarPlace} />
+            {ownTrip}
           </div>
         )}
 
         {expired && (
-          <p className="rounded-[var(--radius-card)] bg-[var(--accent-soft)] p-4 text-sm">
-            {t("Plán od kamaráta bol na")} <strong>{dayAfterNa(expired.date, lang)}</strong>{t(", ten deň už prešiel. Nižšie si vyberte nový deň.")}
-          </p>
-        )}
-
-        {/* In the order of the day: where from, how, which day and time. */}
-        <StartChip />
-
-        <TravelSwitch roadMin={roadMin} trainMin={rail.status === "ok" ? driveMin : null} noCar={noCar} noBus={noBus} walkMin={walkThere} walking={walking} onWalk={setOnFoot} />
-        {transit && <TransitHandoff />}
-
-        {/* Kids along, in the plan itself (Peter 2026-10-22: the pill above the card went unnoticed on a phone). */}
-        <KidsRow />
-
-        <section aria-label={t("Deň a odchod")} className="flex flex-col gap-3">
-          <FilterChips variant="trip" activeDate={date} dayWeather={dayWeather} />
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-2 text-sm font-semibold">
-              {hasDrive || walking ? t("Odchod") : transit && stop ? t("Na zastávke") : t("Začiatok túry")}
-              <input
-                type="time"
-                step={300}
-                value={time ?? ""}
-                onChange={(e) => {
-                  if (!e.target.value) return;
-                  update({ time: e.target.value });
-                  setAsked(e.target.value);
-                }}
-                className="font-data w-32 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-lg"
-              />
-            </label>
-          </div>
-          {/* Right under the time it is about (Peter). Not from the quick guess shown while the route loads:
-              a warning that then vanishes would only confuse. */}
-          {plan && !tripPlan.loading && (late || latestPassed) && (
-            <p role="status" className="rounded-xl bg-[var(--warn-bg)] px-3.5 py-3 text-base font-semibold text-[var(--warn)]">
-              {lateText(plan.verdict, { latestPassed: !!latestPassed, tooLong, noTrain: !!plan.noTrainInLight, startWord, latest: formatTime(latest!) }, lang)}
+          <div className="flex flex-col gap-2 rounded-[var(--radius-card)] bg-[var(--accent-soft)] p-4 text-sm">
+            <p>
+              {t("Plán od kamaráta bol na")} <strong>{dayAfterNa(expired.date, lang)}</strong>{t(", ten deň už prešiel. Nižšie si vyberte nový deň.")}
             </p>
-          )}
-          {driveStatus === "loading" && !walking && <p className="text-xs text-[var(--muted)]">{transit ? t("Počítame cestu na zastávku…") : t("Počítame cestu autom…")}</p>}
-        </section>
+            {ownTrip}
+          </div>
+        )}
       </section>
 
       {confirm && plan && (
@@ -351,64 +493,202 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, bbox, clo
           time={confirm}
           text={
             late || latestPassed
-              ? lateText(plan.verdict, { latestPassed: !!latestPassed, tooLong, noTrain: !!plan.noTrainInLight, startWord, latest: better ?? "" }, lang)
+              ? lateText(plan.verdict, { latestPassed: !!latestPassed, tooLong, noTrain: !!plan.noTrainInLight, startWord: t(leg ? "Vyrazte" : "Začnite túru"), latest: latestSet }, lang)
               : t("To je uprostred noci, cesta by začínala po tme. Nemysleli ste ráno?")
           }
-          better={late || latestPassed ? better : NIGHT_FIX}
+          better={late || latestPassed ? betterSet : NIGHT_FIX}
           onBetter={() => {
-            update({ time: better! });
+            planDay.setStart((late || latestPassed ? betterSet : NIGHT_FIX)!);
             setConfirm(null);
           }}
           onKeep={() => setConfirm(null)}
         />
       )}
 
-      {plan && (
-        <section aria-label={t("Priebeh dňa")} className={part}>
-          {sun && (
-            // Framed inside the card: its sky would otherwise blend into the page.
-            <div className="overflow-hidden rounded-xl">
-              <SunArc key={date ?? ""} plan={plan} profile={profile} sun={sun} hasDrive={hasDrive} byBus={transit} byTrain={transit && rail.status === "ok"} weather={weather.below} />
-            </div>
+      {/* F9: interactive planner chrome stays out of Google's snippets (data-nosnippet). */}
+      {/* Buttons and links here are pointer targets (Tailwind 4 leaves buttons on the arrow); a washed-out one keeps its own cursor. */}
+      <section id={PLAN_CARD_ID} data-nosnippet aria-label={t("Váš plán")} className={`${part} scroll-mt-[calc(64px+env(safe-area-inset-top))] lg:scroll-mt-3 [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
+        <h2 className="text-[1.35rem] leading-tight font-bold">{t("Váš plán")}</h2>
+        {/* Quiet once there is a start (Peter, 2026-11-11); without one a card asks for it (2026-11-12). Not a step of its
+            own: tried 29 Nov 2026, Peter disliked it. */}
+        <PlanStartAsk />
+
+        <PlanDayProvider value={planDay}>
+        <PlanStepsProvider steps={steps} resultId="vas-den">
+
+        {routeChoice ? (
+          routesStep
+        ) : (
+          // The kids' switch changes this walk time, so it sits here and not in Kedy (Peter, 2026-11-12).
+          <StepInfo
+            title={t("Kadiaľ pôjdete")}
+            extra={
+              <div className="flex flex-col gap-2.5">
+                <KidsRow boxed />
+                <NoStartNote>{t("Časy trás platia od parkoviska, cestu k nemu bez štartu nepočítame.")}</NoStartNote>
+              </div>
+            }
+          >
+            <span className="font-data">{formatDuration(walkMinutes(onFoot, withKids))}</span> · <span className="font-data">{formatKm(onFoot.m, lang)}</span> · <span className="font-data">+{onFoot.ascentM} m</span>
+            {withKids ? ` · ${t("s deťmi")}` : ""}
+          </StepInfo>
+        )}
+
+        <PlanStep
+          id="places"
+          n={placesN}
+          title={t("Zastávky a prestávky")}
+          icon="cup"
+          // The stops alone push the walk past sunset: the step's own box (PoiList, R1w) says why and how out.
+          warn={ready && stopsAdvice(plan, stops.map((s) => ({ id: s.id, name: s.name, minutes: s.min }))) !== null}
+          summary={
+            <>
+              {goalKind && (
+                <>
+                  {t("V cieli")} <span className="font-data">{formatDurationShort(stayMin)}</span> ·{" "}
+                </>
+              )}
+              {stops.length === 0 ? (
+                hasPlaces ? t("Zatiaľ žiadna nevybraná") : t("Prestávka na obed? Pridajte ju nižšie")
+              ) : (
+                <>
+                  {stopsWord} · <span className="font-data">+{formatDurationShort(stopMin)}</span>
+                </>
+              )}
+            </>
+          }
+        >
+          <NoStartNote>{t("Návrat počítame bez cesty autom.")}</NoStartNote>
+          {goalKind && stayDefault && (
+            <GoalStayRow min={stayMin} changed={goalStay.changed} fallback={stayDefault} kind={goalKind} onSet={goalStay.set} onReset={goalStay.reset} />
           )}
-          {plan.startsInDark && <p className="text-sm text-[var(--warn)]">{t("Túra začína pred východom slnka, vezmite si čelovku.")}</p>}
-          {/* Peter: the arrival is the first big time; the departure (also set in the box above) sits
-              small over it, a chip set apart from the labels below it. */}
-          {hasDrive && (
-            <p className="font-data -mb-2.5 w-fit rounded-full bg-[var(--segment-bg)] px-2 py-0.5 text-[14px] leading-tight font-semibold">
-              {t("odchod")} {formatTime(plan.segments[0].start)}
-            </p>
-          )}
-          <ol className="font-data grid grid-cols-[repeat(4,auto)] justify-between gap-x-2 text-[1.3rem] leading-tight font-bold sm:text-[1.6rem]">
-            <Step
-              label={t(transit && stop ? "zastávka" : hasDrive ? (parking ? "parkovisko" : "na mieste") : "túra")}
-              time={plan.hikeStart}
-            />
-            {profile && <Step label={t(GOAL_WORDS[profile.goalKind].noun)} time={goalTime(plan, profile)} approx />}
-            {/* One line each on a phone (Peter): "späť na zastávke" wrapped. */}
-            <Step label={t(transit && stop ? "na zastávke" : hasDrive ? "pri aute" : "späť")} time={plan.hikeEnd} />
-            {plan.segments[plan.segments.length - 1].kind === "drive-back" && <Step label={t("doma")} time={plan.segments[plan.segments.length - 1].end} />}
-          </ol>
+          {placesMap}
           <StopsRow slug={trip.slug} hasPlaces={hasPlaces} loop={!!walkProfile?.loop} lunch={lunch} />
-          <WeatherReport plan={plan} weather={weather} goal={goal} wholeDay={transit} sunAt={sun} closures={closures} onPickDay={(iso) => update({ date: iso })} onPickTime={(time) => update({ time })} />
-          {transit && <TransitLegs plan={plan} rail={rail} />}
-          {transit && rail.status === "ok" && <p className="text-xs text-[var(--muted)]">{t("Podľa cestovného poriadku vlakov, spoj si vyberiete nižšie.")}</p>}
-          {driveApprox && !transit && (
-            <p className="text-xs text-[var(--muted)]">{t("Cestu autom teraz odhadujeme podľa vzdialenosti (~{t}).", { t: formatDuration(driveMin!) })}</p>
+          {places}
+        </PlanStep>
+
+        <PlanStep id="access" n={accessN} title={t("Ako pôjdete")} icon={walking ? "walker" : transit ? "bus" : "car"} summary={accessSummary}>
+          <NoStartNote>{t("Bez štartu nepočítame cestu autom ani autobusom.")}</NoStartNote>
+          <TravelSwitch roadMin={roadMin} busTotal={stopTotals[stopChoice] ?? null} busPending={stopsPending} noCar={noCar} noBus={noBus} walkMin={walkThere} walking={walking} onWalk={setOnFoot} />
+          {/* The sub-heading follows the choice (Peter, 2026-11-13, mockup D1): where to park, or where to get off; on foot there is none. */}
+          {!walking && (
+            <h3 className="flex items-center gap-2 text-base font-bold">
+              {transit ? (
+                <>
+                  <span className="text-[var(--accent)]">
+                    <UiIcon name="bus" size={20} />
+                  </span>
+                  {t("Kde vystúpite")}
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true" className="grid h-[18px] w-[18px] place-items-center rounded bg-[var(--accent)] text-[12px] leading-none font-extrabold text-[var(--accent-contrast)]">
+                    P
+                  </span>
+                  {t("Kde zaparkujete")}
+                </>
+              )}
+            </h3>
           )}
-          {!start && !transit && <p className="text-xs text-[var(--muted)]">{t("Vyberte, odkiaľ vyrážate, a pridáme aj cestu autom.")}</p>}
-        </section>
-      )}
+          {accessMap}
+          {transit ? <StopOptions /> : <ParkingOptions />}
+          {transit && <TransitHandoff plan={plan} rail={rail} />}
+        </PlanStep>
 
-      <section aria-label={t("Na mieste")} className={part}>
-        {children}
+        <PlanStep id="when" n={whenN} title={t("Kedy")} icon="cal" warn={kedy.warn} summary={kedy.summary}>
+          <NoStartNote>{t("Bez štartu nevieme, kedy vyraziť ani kedy budete doma.")}</NoStartNote>
+          <KedyBody {...kedyProps} />
+        </PlanStep>
 
-        <section aria-label={t("Uložiť a zdieľať")} className="flex flex-col gap-3">
-          <SaveTripButton gpxUrl={gpxUrl} bbox={bbox} sun={sun} tripPlan={tripPlan} profile={profile} trail={trail} {...trip} />
-          <NavHandoff drive={destination} start={start} walkFrom={walkStart} walk={walk} join={trailJoin} />
-        </section>
+        <div id="vas-den" className="flex scroll-mt-[calc(64px+env(safe-area-inset-top))] flex-col gap-4 lg:scroll-mt-3">
+        {plan && (
+          <section aria-label={t("Priebeh dňa")} className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+            {(dayMap || sun) && (
+              // The map and the sun dial are one block (Peter, 2026-11-13: a legend between them made the map feel
+              // disconnected), with one legend under it for both.
+              <div className="flex flex-col gap-2">
+                {/* Framed inside the card: the dial's sky would otherwise blend into the page. */}
+                <div className="overflow-hidden rounded-xl border border-[var(--border)]">
+                  {dayMap}
+                  {sun && <SunArc key={date ?? ""} plan={plan} profile={profile} sun={sun} hasDrive={hasDrive} byBus={transit} byTrain={transit && rail.status === "ok"} weather={weather.below} legend={false} />}
+                </div>
+                <DayMapLegend
+                  colours={dayMap && profile ? trailColours(profile, plan.hikeStart.getTime(), plan.hikeEnd.getTime(), plan.sunset.getTime()) : []}
+                  mode={walking ? "foot" : transit ? (rail.status === "ok" ? "train" : "bus") : "car"}
+                  stopKinds={dayMap ? [...new Set(stops.flatMap((s) => (s.id === LUNCH.id ? ["obcerstvenie" as const] : walkProfile?.places?.find((p) => p.id === s.id)?.kind ?? [])))] : []}
+                  map={!!dayMap}
+                  sun={!!sun}
+                  hasDrive={hasDrive}
+                  late={plan.hikeEnd > plan.sunset}
+                />
+              </div>
+            )}
+            {plan.startsInDark && (
+              <p className="flex items-start gap-1.5 text-sm text-[var(--warn)]">
+                <UiIcon name="warn" size={16} className="mt-0.5" />
+                <span>{t("Túra začína pred východom slnka, vezmite si čelovku.")}</span>
+              </p>
+            )}
+            {/* Peter: the arrival is the first big time; the departure (also set in the box above) sits
+                small over it, a chip centred over the row (Peter 2026-11-14: not stuck in the left corner). */}
+            {hasDrive && (
+              <p className="font-data -mb-2.5 w-fit self-center rounded-full bg-[var(--segment-bg)] px-2.5 py-0.5 text-[14px] leading-tight font-semibold">
+                {t("odchod z domu")} {formatTime(plan.segments[0].start)}
+              </p>
+            )}
+            <ol className="font-data grid grid-cols-[repeat(4,auto)] justify-between gap-x-2 text-[1.3rem] leading-tight font-bold sm:text-[1.6rem]">
+              <Step
+                label={t(transit && stop ? "zastávka" : hasDrive ? (parking ? "parkovisko" : "na mieste") : "túra")}
+                time={plan.hikeStart}
+              />
+              {profile && <Step label={t(GOAL_WORDS[profile.goalKind].noun)} time={goalTime(plan, profile)} approx />}
+              {/* One line each on a phone (Peter): "späť na zastávke" wrapped. */}
+              <Step label={t(transit && stop ? "na zastávke" : hasDrive ? "pri aute" : "späť")} time={plan.hikeEnd} />
+              {plan.segments[plan.segments.length - 1].kind === "drive-back" && <Step label={t("doma")} time={plan.segments[plan.segments.length - 1].end} />}
+            </ol>
+            {/* The TANAP daylight rule is one of the recap's rows (same condition and words), so its separate box
+                here is gone: it showed the same text twice in a row. */}
+            <PlanWarningsRecap warnings={warnings} />
+            {transit && <TransitLegs plan={plan} rail={rail} />}
+            {transit && rail.status === "ok" && <p className="text-xs text-[var(--muted)]">{t("Podľa cestovného poriadku vlakov, spoj si vyberiete nižšie.")}</p>}
+            {driveApprox && !transit && (
+              <p className="text-xs text-[var(--muted)]">{t("Cestu autom teraz odhadujeme podľa vzdialenosti (~{t}).", { t: formatDuration(driveMin!) })}</p>
+            )}
+            {!start && !transit && <p className="text-xs text-[var(--muted)]">{t("Vyberte, odkiaľ vyrážate, a pridáme aj cestu autom.")}</p>}
+          </section>
+        )}
+
+        {/* Saving sits at the end of the day card (Peter's pick, 26 Nov 2026), also with no plan yet. */}
+        <div data-nosnippet className="border-t border-[var(--border)] pt-4 [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer">
+          <SaveTripButton sun={sun} tripPlan={tripPlan} closures={closures} saving={saving} where={calendarPlace} share={trip} />
+        </div>
+        {/* The visited row, the card's last row (Peter, 27 Nov 2026: in the same card as Save, not a card of its own). */}
+        {visit}
+        </div>
+        </PlanStepsProvider>
+        </PlanDayProvider>
+      </section>
+
+      {/* Its own card (Peter, 2026-11-11): navigate, share and the GPX are what you do with a finished plan. Named "Na cestu" since 29 Nov 2026 (share moved next to Save, C247; "Navigácia a zdieľanie" from 26 Nov 2026 (was "Uložiť a navigovať"; saving moved into the day card above). */}
+      <section data-nosnippet aria-label={t("Na cestu")} className={`${part} [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
+        <h2 className="text-[1.35rem] leading-tight font-bold">{t("Na cestu")}</h2>
+        <TripHandoff nav={<NavHandoff slug={trip.slug} drive={destination} start={start} walkFrom={walkStart} walk={walk} join={trailJoin} />} gpx={gpxAction} />
+      </section>
+      <AppPromo />
+
+      {/* The "no closure data" box stands alone between the cards, not as a row among the trail's facts. */}
+      {children}
+
+      <section aria-label={t("Dobré vedieť pred výletom")} className={part}>
+        <h2 className="px-1 text-base font-semibold text-[var(--foreground)]">{t("Dobré vedieť pred výletom")}</h2>
 
         {outro}
+        <p className="text-xs text-[var(--muted)]">
+          {t("Čo si overiť pred odchodom a kto platí záchranu:")}{" "}
+          <LangLink href="/upozornenie" className="underline">
+            {t("Upozornenie")}
+          </LangLink>
+        </p>
       </section>
     </div>
   );
@@ -420,25 +700,30 @@ const UNUSUAL_BEFORE_HOUR = 4;
 const NIGHT_FIX = "08:00";
 
 /** "Naozaj o 16:30?": change to the latest good start, or keep the odd time. */
+/** "09:40" as the rest of the plan writes it: "9:40". Display only. */
+const shortTime = (hhmm: string) => hhmm.replace(/^0/, "");
+
 function UnusualTime({ time, text, better, onBetter, onKeep }: { time: string; text: string; better: string | null; onBetter: () => void; onKeep: () => void }) {
   const t = useT();
+  // A choice fades the dialog out first, then applies it (Peter, 17 Nov).
+  const { state, leave } = useLeave();
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onKeep();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && leave(onKeep);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onKeep]);
+  }, [leave, onKeep]);
   return (
     // In the middle of the screen, also on phones (Peter: a bottom sheet looked too unimportant).
     <div className="fixed inset-0 z-[60] flex items-center justify-center px-4" role="alertdialog" aria-modal="true" aria-labelledby="unusual-time">
-      <div className="absolute inset-0 bg-black/50" onClick={onKeep} />
-      <div className="relative flex w-full max-w-[420px] flex-col gap-3 rounded-[20px] border-2 border-[var(--warn)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-float)]">
+      <div data-state={state} className="pres pres-backdrop absolute inset-0 bg-black/50" onClick={() => leave(onKeep)} />
+      <div data-state={state} className="pres pres-pop relative flex w-full max-w-[420px] flex-col gap-3 rounded-[20px] border-2 border-[var(--warn)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-float)]">
         <h2 id="unusual-time" className="flex items-center gap-2 text-lg font-bold">
           <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-[var(--warn)]" aria-hidden="true">
             <path d="M12 3 22 20H2z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
             <path d="M12 9.5v4.5M12 16.8v.4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
           <span>
-            {t("Naozaj o")} <span className="font-data">{time}</span>?
+            {t("Naozaj o")} <span className="font-data">{shortTime(time)}</span>?
           </span>
         </h2>
         <p className="text-[15px]">{text}</p>
@@ -446,20 +731,20 @@ function UnusualTime({ time, text, better, onBetter, onKeep }: { time: string; t
           {better && (
             <button
               type="button"
-              onClick={onBetter}
+              onClick={() => leave(onBetter)}
               autoFocus
               className="rounded-xl bg-[var(--accent)] px-4 py-3 text-[15px] font-bold text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
-              {t("Zmeniť na")} <span className="font-data">{better}</span>
+              {t("Zmeniť na")} <span className="font-data">{shortTime(better)}</span>
             </button>
           )}
           <button
             type="button"
-            onClick={onKeep}
+            onClick={() => leave(onKeep)}
             autoFocus={!better}
             className="rounded-xl border border-[var(--border)] px-4 py-3 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            {t("Ponechať")} <span className="font-data">{time}</span>
+            {t("Ponechať")} <span className="font-data">{shortTime(time)}</span>
           </button>
         </div>
       </div>
@@ -475,7 +760,7 @@ function lateText(
 ): string {
   const t = (sk: string, vars?: Record<string, string>) => tr(lang, sk, vars);
   if (o.tooLong && o.noTrain) return t("Vlakom to v tento deň za svetla nestihnete: žiadny vlak nepríde dosť skoro. Skúste autobus, kratšiu trasu alebo iný deň.");
-  if (o.tooLong) return t("V tento deň je táto túra na denné svetlo pridlhá. Skúste deň s dlhším svetlom alebo si vyberte kratšiu trasu.");
+  if (o.tooLong) return t("Na tento deň je túra pridlhá, za svetla ju nestihnete. Skúste deň s dlhším svetlom alebo kratšiu trasu.");
   if (o.latestPassed) return t("Na dnes je to už neskoro, späť by ste boli po tme. Skúste zajtra ráno.");
   const leave = t("{start} najneskôr o {time}.", { start: o.startWord, time: o.latest });
   if (verdict === "tight") return t("Stihnete to tesne pred západom slnka. Pre rezervu {start} najneskôr o {time}.", { start: `${o.startWord.charAt(0).toLowerCase()}${o.startWord.slice(1)}`, time: o.latest });
@@ -494,11 +779,5 @@ function Step({ label, time, approx = false }: { label: string; time: Date; appr
       </span>
     </li>
   );
-}
-
-/** When the walk reaches its goal (peak, lake, castle...). */
-function goalTime(plan: DayPlan, profile: TripProfile): Date {
-  const at = profile.points[profile.goalIndex].at;
-  return new Date(plan.hikeStart.getTime() + at * (plan.hikeEnd.getTime() - plan.hikeStart.getTime()));
 }
 

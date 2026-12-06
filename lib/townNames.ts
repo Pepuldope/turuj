@@ -1,7 +1,9 @@
+import { zOrZo } from "@/lib/slovakCase";
 /**
  * Town names after "okolo" (genitive), e.g. "Výlety okolo Nitry". Hand-written:
  * Slovak town names don't decline by a rule. A town missing here falls back to
- * "mesta {name}".
+ * "mesta {name}". "Vysoké Tatry" is left out on purpose: bare "Z Vysokých Tatier" reads as the
+ * mountain range, so the town is always "mesta Vysoké Tatry".
  */
 const GENITIVE: Record<string, string> = {
   "banovce-nad-bebravou": "Bánoviec nad Bebravou",
@@ -138,7 +140,6 @@ const GENITIVE: Record<string, string> = {
   "vranov-nad-toplou": "Vranova nad Topľou",
   vrbove: "Vrbového",
   vrutky: "Vrútok",
-  "vysoke-tatry": "Vysokých Tatier",
   zarnovica: "Žarnovice",
   zeliezovce: "Želiezoviec",
   "ziar-nad-hronom": "Žiaru nad Hronom",
@@ -150,6 +151,13 @@ const GENITIVE: Record<string, string> = {
 /** "Nitry" for Nitra, for "okolo …"; "mesta X" when the form isn't known. */
 export function townGenitive(id: string, name: string): string {
   return GENITIVE[id] ?? `mesta ${name}`;
+}
+
+/** "z Bratislavy" / "zo Senca" (zo before s, z, š, ž), "from Bratislava" in English. */
+export function townFrom(lang: "sk" | "en", id: string, name: string): string {
+  if (lang === "en") return `from ${name}`;
+  const gen = townGenitive(id, name);
+  return `${zOrZo(gen)} ${gen}`;
 }
 
 /** The town as "okolo {town}" needs it: genitive in Slovak, the plain name in English. */

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useModalFocus } from "@/lib/dialogFocus";
 import { KindIcon } from "@/components/KindIcon";
 import { MapExpandButton } from "@/components/MapExpandButton";
 import { TripMap } from "@/components/TripMap";
@@ -8,6 +9,7 @@ import type { OtherRoute } from "@/components/TripMap";
 import { UiIcon } from "@/components/UiIcon";
 import { poiIcon, poiLabel } from "@/lib/food";
 import { focusOnMap } from "@/lib/mapFocus";
+import type { MapFit } from "@/lib/mapFocus";
 import { POI_COLOUR } from "@/lib/palette";
 import type { TrailDetail } from "@/lib/types";
 import { useT } from "@/lib/i18n";
@@ -25,6 +27,10 @@ export function PhoneTripMap({
   loop = false,
   marks,
   colour,
+  focus,
+  placeKey,
+  compact = false,
+  joined = false,
 }: {
   detail: TrailDetail;
   gpxUrl: string | null;
@@ -33,11 +39,22 @@ export function PhoneTripMap({
   loop?: boolean;
   marks?: MarkSigns;
   colour?: string;
+  /** What the map first frames (inside a plan step). */
+  focus?: MapFit;
+  /** The place the routes belong to: its map is kept across the route pages (lib/keptMap.ts). */
+  placeKey?: string;
+  /** A short map filling its parent (a plan step's), instead of the tall stand-alone one. */
+  compact?: boolean;
+  /** The map is the top of a joined block (the day map over the sun dial): no border or rounding of its own. */
+  joined?: boolean;
 }) {
   const [full, setFull] = useState(false);
   const t = useT();
   const [tab, setTab] = useState(false);
   const pois = detail.pois;
+  // Full screen it is a window over the page: Tab stays in it and Escape or "Zavrieť" gives the focus back to "Celá mapa" (C98).
+  const box = useRef<HTMLDivElement>(null);
+  useModalFocus(box, full);
 
   useEffect(() => {
     if (!full) return;
@@ -52,16 +69,21 @@ export function PhoneTripMap({
 
   return (
     <div
+      ref={box}
+      {...(full ? { role: "dialog", "aria-modal": true, "aria-label": t("Celá mapa") } : {})}
+      // Small maps hide MapLibre's +/- (pinch and scroll still zoom); full screen shows them (globals.css).
+      data-small-map={full ? undefined : ""}
       className={
         full
-          ? "fixed inset-0 z-50 bg-[var(--background)] pt-[env(safe-area-inset-top)]"
-          : "relative h-[45vh] overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)]"
+          ? "fixed inset-0 z-50 bg-[var(--background)] pt-[env(safe-area-inset-top)] outline-none"
+          : `relative ${compact ? "h-full" : "h-[45vh]"} overflow-hidden ${joined ? "" : "rounded-xl border border-[var(--border)]"}`
       }
     >
-      <TripMap detail={detail} gpxUrl={gpxUrl} path={path} others={others} loop={loop} marks={marks} colour={colour} />
+      <TripMap detail={detail} gpxUrl={gpxUrl} path={path} others={others} loop={loop} marks={marks} colour={colour} focus={focus} placeKey={placeKey} />
       {/* Top left: the map's zoom buttons sit top right. */}
       <MapExpandButton
         side="left"
+        small
         full={full}
         onClick={() => {
           setFull((f) => !f);
@@ -76,7 +98,7 @@ export function PhoneTripMap({
                 <li key={p.id}>
                   <button
                     type="button"
-                    onClick={() => focusOnMap({ id: `poi-${p.id}`, location: p.location })}
+                    onClick={() => focusOnMap({ id: `poi-${p.id}`, location: p.location, scope: focus })}
                     className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-[var(--segment-bg)]"
                   >
                     <KindIcon kind={poiIcon(p)} colour={POI_COLOUR[p.kind]} />
@@ -98,9 +120,9 @@ export function PhoneTripMap({
             aria-expanded={tab}
             className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3.5 text-sm font-bold shadow-[var(--shadow-float)]"
           >
-            Na trase
+            {t("Na trase")}
             <span className="font-medium text-[var(--muted)]">{pois.length}</span>
-            <span className={`text-[var(--muted)] transition-transform ${tab ? "rotate-90" : "-rotate-90"}`}>
+            <span className={`text-[var(--muted)] transition-transform motion-reduce:transition-none ${tab ? "rotate-90" : "-rotate-90"}`}>
               <UiIcon name="chev" size={14} />
             </span>
           </button>

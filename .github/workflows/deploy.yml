@@ -9,10 +9,14 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # Workflow-only and docs-only changes can't change the site, so they don't spend one of the day's deploys
+    # (Peter's 5-a-day rule). A push that also touches anything else still deploys.
+    paths-ignore: [".github/**", "docs/**", "README.md"]
   # The data workflows push to main with GITHUB_TOKEN, which starts no push event,
-  # so deploy after each of them instead.
+  # so deploy after each of them instead. "Place photos" is not listed: it starts this
+  # workflow itself, and only when it committed new photos (a no-change run used to deploy too).
   workflow_run:
-    workflows: [Place photos, Weekly trip data, Weekly trail map, Weekly train timetable, Monthly report]
+    workflows: [Weekly trip data, Weekly trail map, Weekly train timetable, Monthly report]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -22,7 +26,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The deploy guard (C132): type check and tests first, the same commands as ci.yml's "check"
+  # job (lint and the build are left out: the build happens in "deploy" anyway, and lint is not a
+  # safety check). A failure stops the deploy, so a broken main never goes live. Data-workflow
+  # runs get the same check; the timeout keeps a hung install from holding the one deploy slot.
+  test:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
   deploy:
+    needs: test
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
@@ -43,16 +66,75 @@ jobs:
           cache: npm
       - if: env.CF_READY == 'true'
         run: npm ci
+      # Self-host the place photos so image search credits turuj.sk, not Wikimedia (C196). Commons URLs
+      # stay as the fallback for any photo that fails to download; the cache saves re-downloading.
+      - if: env.CF_READY == 'true'
+        uses: actions/cache@v6
+        with:
+          path: public/photos/c
+          key: commons-photos-${{ hashFiles('public/data/photos.json') }}
+          restore-keys: commons-photos-
+      # Link-preview pictures (C207): photo + logo + kind icon + name as a 1200x630 JPEG per place, made here
+      # (not in git) and cached. A place without a photo gets its drawn terrain picture instead (data/terrain.json,
+      # lib/terrainScene.ts, both in the key; data/share-terrain.json, written here, lists them for the build).
+      # The cache sits before fetch-photos so its key is the photos.json as checked
+      # out. Browser is installed only when something is missing. Never fails the deploy: a problem only
+      # means that page shares the raw photo.
+      - if: env.CF_READY == 'true'
+        uses: actions/cache@v6
+        with:
+          path: public/og/p
+          key: share-pics-v1-${{ hashFiles('public/data/photos.json', 'public/data/trips/**', 'data/terrain.json', 'lib/terrainScene.ts', 'scripts/share-pics.ts') }}
+          restore-keys: share-pics-v1-
+      - if: env.CF_READY == 'true'
+        run: node scripts/fetch-photos.mjs
+      - if: env.CF_READY == 'true'
+        id: sharepics
+        run: npx vite-node scripts/share-pics.ts --plan || echo "::warning::share-pics plan failed"
+      - if: env.CF_READY == 'true' && steps.sharepics.outputs.missing != '0'
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+      - if: env.CF_READY == 'true'
+        run: npx vite-node scripts/share-pics.ts || echo "::warning::share-pics failed; trip pages share the raw photo"
       # Same commands as Workers Builds. WORKERS_CI_COMMIT_SHA gives the build its
       # deployment id (next.config.ts), so open tabs reload after a deploy.
       - if: env.CF_READY == 'true'
         run: npx opennextjs-cloudflare build && node scripts/fast-pages.mjs
         env:
           WORKERS_CI_COMMIT_SHA: ${{ github.sha }}
+      # Trip files are served from D1 (lib/tripJson.ts), not as static assets: Cloudflare's free plan allows
+      # 20,000 files per deploy (C198). Dropped only when D1 holds them; if that can't be confirmed the
+      # files stay (the budget check below then fails the deploy if there are too many). To undo: delete this step.
+      - if: env.CF_READY == 'true'
+        # Reads D1 with the Trip database workflow's token (D1 access); the deploy token may not have it.
+        run: node scripts/prune-trip-assets.mjs || echo "::warning::Trip files NOT pruned from the assets (D1 not confirmed to hold them); see the log above."
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: env.CF_READY == 'true'
+        run: node scripts/asset-budget.mjs
       # Cloudflare's asset upload sometimes answers "unknown error [code: 10013]"; a second try passes.
       - if: env.CF_READY == 'true'
         run: npx opennextjs-cloudflare deploy || (sleep 60 && npx opennextjs-cloudflare deploy)
         env:
           WORKERS_CI_COMMIT_SHA: ${{ github.sha }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # The 06:30 Ship batch timer (lib/shipTimer.ts) needs the secret SHIP_BATCH_TOKEN at Cloudflare. `wrangler secret
+      # put` is refused while a newer Worker version than the deployed one exists, and every preview build uploads one
+      # (25 Nov 2026); right after the deploy is the one moment it works. So the token is kept in this repository's
+      # Actions secrets and handed to Cloudflare here on every deploy (the same value again changes nothing).
+      # Never fails the deploy: without the token, or when Cloudflare refuses, the timer just stays off.
+      - if: env.CF_READY == 'true'
+        run: |
+          if [ -z "$SHIP_BATCH_TOKEN" ]; then
+            echo "::notice::No SHIP_BATCH_TOKEN in the repository secrets; the 06:30 Ship batch timer stays off."
+            exit 0
+          fi
+          printf '%s' "$SHIP_BATCH_TOKEN" | npx wrangler secret put SHIP_BATCH_TOKEN \
+            || echo "::warning::SHIP_BATCH_TOKEN was NOT set at Cloudflare; the 06:30 Ship batch timer stays off (docs/DEPLOY-CLOUDFLARE.md, Ship batch timer)."
+        env:
+          SHIP_BATCH_TOKEN: ${{ secrets.SHIP_BATCH_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

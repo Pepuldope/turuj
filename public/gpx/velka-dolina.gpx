@@ -2,11 +2,8 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Veľká dolina</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Veľká dolina</name><desc>velka-dolina</desc><trkseg>
-    <trkpt lat="49.102297" lon="19.084398"><ele>450</ele></trkpt>
-    <trkpt lat="49.102272" lon="19.084321"><ele>450</ele></trkpt>
     <trkpt lat="49.102197" lon="19.084388"><ele>450</ele></trkpt>
-    <trkpt lat="49.101799" lon="19.084939"><ele>455</ele></trkpt>
-    <trkpt lat="49.101689" lon="19.085043"><ele>455</ele></trkpt>
+    <trkpt lat="49.101748" lon="19.084992"><ele>454</ele></trkpt>
     <trkpt lat="49.100565" lon="19.085783"><ele>474</ele></trkpt>
     <trkpt lat="49.100210" lon="19.085925"><ele>480</ele></trkpt>
     <trkpt lat="49.099649" lon="19.086011"><ele>478</ele></trkpt>
@@ -77,10 +74,9 @@
     <trkpt lat="49.071267" lon="19.106271"><ele>689</ele></trkpt>
     <trkpt lat="49.070972" lon="19.106444"><ele>691</ele></trkpt>
     <trkpt lat="49.070826" lon="19.106590"><ele>690</ele></trkpt>
-    <trkpt lat="49.070761" lon="19.106711"><ele>691</ele></trkpt>
     <trkpt lat="49.070712" lon="19.106882"><ele>692</ele></trkpt>
     <trkpt lat="49.070688" lon="19.107187"><ele>692</ele></trkpt>
-    <trkpt lat="49.070784" lon="19.107261"><ele>693</ele></trkpt>
+    <trkpt lat="49.070517" lon="19.107808"><ele>690</ele></trkpt>
     <trkpt lat="49.070688" lon="19.107187"><ele>692</ele></trkpt>
     <trkpt lat="49.070712" lon="19.106882"><ele>692</ele></trkpt>
     <trkpt lat="49.070826" lon="19.106590"><ele>690</ele></trkpt>
@@ -153,10 +149,7 @@
     <trkpt lat="49.099649" lon="19.086011"><ele>478</ele></trkpt>
     <trkpt lat="49.100210" lon="19.085925"><ele>480</ele></trkpt>
     <trkpt lat="49.100565" lon="19.085783"><ele>474</ele></trkpt>
-    <trkpt lat="49.101689" lon="19.085043"><ele>455</ele></trkpt>
-    <trkpt lat="49.101799" lon="19.084939"><ele>455</ele></trkpt>
+    <trkpt lat="49.101748" lon="19.084992"><ele>454</ele></trkpt>
     <trkpt lat="49.102197" lon="19.084388"><ele>450</ele></trkpt>
-    <trkpt lat="49.102272" lon="19.084321"><ele>450</ele></trkpt>
-    <trkpt lat="49.102297" lon="19.084398"><ele>450</ele></trkpt>
   </trkseg></trk>
 </gpx>

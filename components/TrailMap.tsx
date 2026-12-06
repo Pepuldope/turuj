@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { GeoJSONSource, Map as MlMap, Marker, StyleSpecification } from "maplibre-gl";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { FilterSpecification, GeoJSONSource, Map as MlMap, Marker, Popup, StyleSpecification } from "maplibre-gl";
 import type { BBox, LatLng } from "@/lib/types";
-import { MAP_STYLE_URL, mapPixelRatio } from "@/lib/mapLayers";
-import { onMapFocus } from "@/lib/mapFocus";
+import { MAP_STYLE_URL, mapIconScale, mapPixelRatio } from "@/lib/mapLayers";
+import { keepMapSharp } from "@/lib/mapSharp";
+import { onMapFocus, recentFocus } from "@/lib/mapFocus";
+import type { MapFocus } from "@/lib/mapFocus";
+import type { MapFit } from "@/lib/mapFocus";
 import { keepInSlovakia } from "@/lib/slovakia";
 import { UI_ICON } from "@/lib/uiIcons";
 import { POPULARITY_RAMP, POPULARITY_TOP_OUTLINE } from "@/lib/palette";
@@ -12,6 +15,11 @@ import { attachTrailNetwork } from "@/lib/trailNetwork";
 import type { NetworkMode } from "@/lib/trailNetwork";
 import { useUserLocation } from "@/lib/userLocation";
 import { pageLang, tr } from "@/lib/lang";
+import { mapLocale } from "@/lib/mapLocale";
+import { keepMap, mapShown, takeKeptMap } from "@/lib/keptMap";
+import type { KeptLive, KeptMap } from "@/lib/keptMap";
+import { foldAttribution } from "@/lib/mapAttribution";
+import { isHoverablePin, setHoveredPin, setPinOpen, useHoveredPin, useOpenPins } from "@/lib/pinHover";
 
 type MapLibre = typeof import("maplibre-gl");
 
@@ -31,6 +39,8 @@ export interface MapTrack {
 
 /** The way off the trail to an added stop and back, in the place's own colour. */
 export interface SideLeg {
+  /** The stop's place id: its row in the plan lights this leg up on a hover. */
+  id?: string;
   points: [number, number][];
   colour: string;
 }
@@ -56,6 +66,10 @@ export interface MapMarker {
   icon?: string;
   /** A button in the popup (a place on the way: add it as a stop). */
   action?: { label: string; onClick: () => void };
+  /** A short text by the pin, always shown (the day map: the time you are there). */
+  label?: string;
+  /** Which side of the pin the label sits on (default right). */
+  labelSide?: "left" | "right";
 }
 
 interface Props {
@@ -63,9 +77,19 @@ interface Props {
   markers: MapMarker[];
   /** The map re-fits to this box whenever it changes. */
   bounds: BBox | null;
+  /** Changes to fit `bounds` again although the box itself stayed the same (a plan step opened again). */
+  refit?: number | string;
+  /** Which plan step this map belongs to: it answers only "show it on the map" events of that scope (lib/mapFocus.ts). The big map has none and answers all. */
+  scope?: MapFit;
+  /** The frame of a step's default view: the least zoomed-out a centred pick may be. */
+  focusFloor?: (scope?: MapFit) => BBox | null;
+  /** On first view, centre on this (a parking picked earlier) instead of fitting `bounds`. */
+  openOn?: { location: LatLng; context?: LatLng };
   onSelectTrail?: (slug: string) => void;
   /** The pointer moved onto a track (its slug) or off every track (null). */
   onHoverTrail?: (slug: string | null) => void;
+  /** False: no hover highlight at all on this map's pins (the day map). Default true. */
+  hover?: boolean;
   /** Drive from the trip's start to the parking, drawn dashed under the trail. */
   driveLeg?: [number, number][];
   /** On foot from where the car stops to the trail start, drawn dotted. */
@@ -76,6 +100,13 @@ interface Props {
   network?: NetworkMode;
   ariaLabel: string;
   className?: string;
+  /**
+   * Keeps this map alive across a soft navigation: while it unmounts it is parked under this key, and the map
+   * that mounts next with the same key takes it over (lib/keptMap.ts). The routes of one place share the key.
+   */
+  persistKey?: string;
+  /** Adds its own layer to the map once it is ready (the day map's walker); returns what removes it. Keep the function stable: a new one re-adds the layer. */
+  onMap?: (ml: MapLibre, map: MlMap) => (() => void) | void;
 }
 
 const MARKER_GLYPH: Record<MarkerKind, string> = {
@@ -157,12 +188,60 @@ function popupContent(title: string, lines: string[] = [], action?: MapMarker["a
   return el;
 }
 
-/** A white chevron pointing along the line (east = forwards), drawn at 2x for sharp screens. */
+/** Space kept between an open popup and the map's border, px (the bottom one clears the attribution button). */
+/** Half the size of a pin, px (the active ones are 30 wide). */
+const PIN_HALF = 16;
+const POPUP_PAD = { top: 12, right: 12, bottom: 30, left: 12 };
+
+/**
+ * A place's popup, always whole inside the map frame: no wider than the map, and the map pans by just enough
+ * to bring all of it (the "+" button last) into view. MapLibre picks the side the popup opens to, but it can't
+ * see the zoom buttons or a short map, and its own pan-to-fit is off.
+ */
+function keepPopupInView(map: MlMap, popup: Popup) {
+  const fitOnce = (pass: number) => {
+    const el = popup.getElement();
+    if (!el || !popup.isOpen()) return;
+    const box = map.getContainer().getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    // The place's own pin counts too: the popup and the pin must be in view together.
+    const at = map.project(popup.getLngLat());
+    const pin = { left: box.left + at.x - PIN_HALF, right: box.left + at.x + PIN_HALF, top: box.top + at.y - PIN_HALF, bottom: box.top + at.y + PIN_HALF };
+    const lo = { x: box.left + POPUP_PAD.left, y: box.top + POPUP_PAD.top };
+    const hi = { x: box.right - POPUP_PAD.right, y: box.bottom - POPUP_PAD.bottom };
+    // Per axis: the least shift that brings both in; when they can't both fit, the pin stays in (and the popup's far
+    // edge, where the "+" button is, as far as that allows).
+    const shift = (min: number, max: number, pMin: number, pMax: number, loE: number, hiE: number, keepFar: boolean) => {
+      const uMin = Math.min(min, pMin);
+      const uMax = Math.max(max, pMax);
+      let d = 0;
+      if (uMax - uMin <= hiE - loE) d = uMin < loE ? loE - uMin : uMax > hiE ? hiE - uMax : 0;
+      else d = keepFar ? hiE - uMax : loE - uMin;
+      // The pin never leaves the frame.
+      if (pMin + d < loE) d = loE - pMin;
+      if (pMax + d > hiE) d = hiE - pMax;
+      return d;
+    };
+    const dx = shift(r.left, r.right, pin.left, pin.right, lo.x, hi.x, false);
+    const dy = shift(r.top, r.bottom, pin.top, pin.bottom, lo.y, hi.y, true);
+    if (!dx && !dy) return;
+    // The popup's own box moves with the map, so check again once it stopped (the side it opens to can flip).
+    if (pass < 2) map.once("moveend", () => fitOnce(pass + 1));
+    map.panBy([-dx, -dy], { duration: reducedMotion() ? 0 : 250, essential: true });
+  };
+  popup.on("open", () => {
+    popup.setMaxWidth(`${Math.max(140, Math.min(240, map.getContainer().clientWidth - POPUP_PAD.left - POPUP_PAD.right))}px`);
+    requestAnimationFrame(() => fitOnce(0));
+  });
+}
+
+/** A white chevron pointing along the line (east = forwards), 18 px, drawn at the map's picture scale (mapIconScale). */
 function arrowImage(): ImageData {
-  const size = 36;
+  const size = 18 * mapIconScale();
   const c = document.createElement("canvas");
   c.width = c.height = size;
   const g = c.getContext("2d")!;
+  g.scale(size / 36, size / 36); // the drawing below is in 2x units
   // A white disc with a dark edge, readable on every line colour, and a dark chevron in it.
   g.beginPath();
   g.arc(18, 18, 15, 0, Math.PI * 2);
@@ -183,6 +262,8 @@ function arrowImage(): ImageData {
   return g.getImageData(0, 0, size, size);
 }
 
+const NO_PINS: ReadonlySet<string> = new Set();
+
 function pinElement(className: string, glyph: string, title: string): HTMLElement {
   const el = document.createElement("div");
   el.className = `mt-pin ${className}`;
@@ -193,14 +274,58 @@ function pinElement(className: string, glyph: string, title: string): HTMLElemen
   return el;
 }
 
-function fit(map: MlMap, b: BBox, duration = 0) {
+/**
+ * The day map frames the walk with small margins (Peter, 17 Nov, C187), more on top for the walker's time pill at a
+ * summit. The pins' labels switch sides where they would run off the map (the markers effect).
+ */
+const DAY_FIT_PADDING = { top: 44, bottom: 14, left: 14, right: 14 };
+type FitPadding = number | typeof DAY_FIT_PADDING;
+
+function fit(map: MlMap, b: BBox, duration = 0, padding: FitPadding = FIT_PADDING) {
   map.fitBounds(
     [
       [b.sw.lon, b.sw.lat],
       [b.ne.lon, b.ne.lat],
     ],
-    { padding: FIT_PADDING, maxZoom: 15, duration }
+    { padding, maxZoom: 15, duration }
   );
+}
+
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Never closer than this when centring on a pick. */
+const CENTRE_MAX_ZOOM = 16;
+
+/**
+ * Centre on `item` at a zoom that shows `context` too (the trailhead, the join point): the box around
+ * both, mirrored about the item so it stays in the middle. Not closer than 16, not wider than `floor`
+ * (the step's default view).
+ */
+function centreOn(map: MlMap, item: LatLng, context: LatLng | undefined, floor: BBox | null, duration: number) {
+  let zoom = CENTRE_MAX_ZOOM;
+  if (context) {
+    const lons = [context.lon, 2 * item.lon - context.lon];
+    const lats = [context.lat, 2 * item.lat - context.lat];
+    const cam = map.cameraForBounds(
+      [
+        [Math.min(...lons), Math.min(...lats)],
+        [Math.max(...lons), Math.max(...lats)],
+      ],
+      { padding: 40, maxZoom: CENTRE_MAX_ZOOM }
+    );
+    if (cam?.zoom !== undefined) zoom = Math.min(zoom, cam.zoom);
+  }
+  if (floor) {
+    const base = map.cameraForBounds(
+      [
+        [floor.sw.lon, floor.sw.lat],
+        [floor.ne.lon, floor.ne.lat],
+      ],
+      { padding: FIT_PADDING, maxZoom: 15 }
+    );
+    if (base?.zoom !== undefined) zoom = Math.max(zoom, base.zoom);
+  }
+  map.easeTo({ center: [item.lon, item.lat], zoom: Math.min(zoom, CENTRE_MAX_ZOOM), duration, essential: true });
 }
 
 /**
@@ -229,51 +354,118 @@ export function TrailMap({
   tracks,
   markers,
   bounds,
+  refit = 0,
+  scope,
+  focusFloor,
+  openOn,
   onSelectTrail,
   onHoverTrail,
+  hover = true,
   driveLeg,
   walkLeg,
   sideLegs,
   network,
   ariaLabel,
   className,
+  persistKey,
+  onMap,
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [ctx, setCtx] = useState<{ ml: MapLibre; map: MlMap } | null>(null);
   const onSelectRef = useRef(onSelectTrail);
   const onHoverRef = useRef(onHoverTrail);
+  // The fit's margin, kept in a ref for the map's own handlers (resize) set up once.
+  const padRef = useRef<FitPadding>(FIT_PADDING);
+  useLayoutEffect(() => {
+    padRef.current = scope === "day" ? DAY_FIT_PADDING : FIT_PADDING;
+  }, [scope]);
   const fittedRef = useRef(false);
+  // The map came from the last page of this place: it is already placed, and a focus request made just before
+  // (the route pick) was answered by that page's map.
+  const adoptedRef = useRef(false);
+  const persistRef = useRef(persistKey);
   const networkRef = useRef(network);
   const boundsRef = useRef<BBox | null>(bounds);
-  const markerRefs = useRef<Marker[]>([]);
-  const markerIds = useRef<string[]>([]);
-  const userMarkerRefs = useRef<Marker[]>([]);
+  // The view was centred on a pick: a resize keeps it instead of fitting the step's default view again.
+  const centredRef = useRef(false);
+  // The visitor pressed, touched or scrolled the map since the last fit: it is theirs now, no settling refit.
+  const touchedRef = useRef(false);
+  const floorRef = useRef(focusFloor);
+  const openOnRef = useRef(openOn);
+  // The pins and what the map's handlers call live on the map itself, so they go with it when it is kept.
+  const liveRef = useRef<KeptLive>({ select: () => {}, hover: () => {}, hoverOn: () => false, hovered: null, markers: [], markerIds: [], userMarkers: [] });
   const { fix, start } = useUserLocation();
 
   useEffect(() => {
     onSelectRef.current = onSelectTrail;
     onHoverRef.current = onHoverTrail;
-  }, [onSelectTrail, onHoverTrail]);
+    floorRef.current = focusFloor;
+    openOnRef.current = openOn;
+    persistRef.current = persistKey;
+  }, [onSelectTrail, onHoverTrail, focusFloor, openOn, persistKey]);
 
-  // Create the map once; tear it down on unmount.
-  useEffect(() => {
+  // Create the map once (or take over the parked one of this place); park or tear it down on unmount.
+  // A layout effect: the kept map is back in the page in the same frame the new page shows, with no empty one between.
+  useLayoutEffect(() => {
     let cancelled = false;
-    let map: MlMap | null = null;
+    let entry: KeptMap | null = null;
     let observer: ResizeObserver | null = null;
-    let detachNetwork: (() => void) | null = null;
-    let detachLimit: (() => void) | null = null;
+
+    // Puts the map into this component's slot and hands it to the effects below once it is loaded.
+    function bind(e: KeptMap) {
+      entry = e;
+      if (persistRef.current) mapShown(persistRef.current, true);
+      liveRef.current = e.live;
+      e.live.select = (slug) => onSelectRef.current?.(slug);
+      e.live.hover = (slug) => onHoverRef.current?.(slug);
+      e.live.hoverOn = () => !!onHoverRef.current;
+      containerRef.current!.appendChild(e.el);
+      const map = e.map;
+      // The map sits in flex/sticky containers whose size can change: keep the
+      // requested area in view rather than whatever zoom fit the old size.
+      let firstResize = true;
+      observer = new ResizeObserver(() => {
+        // The first call is the initial size: the bounds effect places the view (maybe gliding).
+        if (firstResize) {
+          firstResize = false;
+          return;
+        }
+        map.resize();
+        if (boundsRef.current && !centredRef.current) fit(map, boundsRef.current, 0, padRef.current);
+      });
+      observer.observe(e.el);
+      for (const ev of ["pointerdown", "wheel", "touchstart"]) e.el.addEventListener(ev, () => (touchedRef.current = true), { passive: true });
+      const ready = () => !cancelled && setCtx({ ml: e.ml, map });
+      if (e.loaded) ready();
+      else e.onLoad = ready;
+    }
 
     async function init() {
+      // The map of the route page just left: same canvas, same tiles, no rebuild.
+      const kept = takeKeptMap(persistRef.current);
+      if (kept) {
+        fittedRef.current = true;
+        adoptedRef.current = true;
+        bind(kept);
+        // It sat detached (zero-sized) for a moment: its canvas takes the slot's size again.
+        kept.map.resize();
+        return;
+      }
       const ml = await import("maplibre-gl");
       if (cancelled || !containerRef.current) return;
 
       const from = lastCamera && Date.now() - lastCamera.at < GLIDE_WITHIN_MS ? lastCamera : null;
       if (from) fittedRef.current = true; // the first fit glides from there
-      map = new ml.Map({
-        container: containerRef.current,
+      const el = document.createElement("div");
+      el.className = "h-full w-full";
+      // In the page before the map is made, so it measures the slot.
+      containerRef.current.appendChild(el);
+      const map = new ml.Map({
+        container: el,
         style: MAP_STYLE_URL,
         ...(from ? { center: from.center, zoom: from.zoom } : { bounds: SLOVAKIA }),
         attributionControl: { compact: true },
+        locale: mapLocale(pageLang()),
         cooperativeGestures: false,
         dragRotate: false,
         pitchWithRotate: false,
@@ -282,9 +474,29 @@ export function TrailMap({
         maxPitch: 0,
         pixelRatio: mapPixelRatio(),
       });
+      keepMapSharp(map);
+      let detachNetwork: (() => void) | null = null;
+      let detachLimit: (() => void) | null = null;
+      const live: KeptLive = { select: () => {}, hover: () => {}, hoverOn: () => false, hovered: null, markers: [], markerIds: [], userMarkers: [] };
+      const e: KeptMap = {
+        el,
+        map,
+        ml,
+        live,
+        loaded: false,
+        onLoad: null,
+        timer: null,
+        dispose: () => {
+          if (e.timer) clearTimeout(e.timer);
+          detachNetwork?.();
+          detachLimit?.();
+          map.remove();
+          el.remove();
+        },
+      };
       map.touchZoomRotate.disableRotation();
+      foldAttribution(el, map);
       map.on("moveend", () => {
-        if (!map) return;
         const c = map.getCenter();
         lastCamera = { center: [c.lng, c.lat], zoom: map.getZoom(), at: Date.now() };
       });
@@ -293,14 +505,13 @@ export function TrailMap({
       // Base map unreachable (offline, blocked): fall back to a plain background
       // so the trail, pins and drive leg still show.
       let styleFailed = false;
-      map.on("error", (e) => {
-        if (styleFailed || !map || map.isStyleLoaded() || !String(e.error?.message).includes(MAP_STYLE_URL)) return;
+      map.on("error", (ev) => {
+        if (styleFailed || map.isStyleLoaded() || !String(ev.error?.message).includes(MAP_STYLE_URL)) return;
         styleFailed = true;
         map.setStyle(FALLBACK_STYLE);
       });
 
       map.on("load", () => {
-        if (!map || cancelled) return;
         hideBasePois(map);
         detachLimit = keepInSlovakia(map);
         // Under everything of ours: the whole trail network.
@@ -351,7 +562,7 @@ export function TrailMap({
           },
         });
         // Which way a loop goes: small white chevrons along the picked line.
-        map.addImage("track-arrow", arrowImage(), { pixelRatio: 2 });
+        map.addImage("track-arrow", arrowImage(), { pixelRatio: mapIconScale() });
         map.addLayer({
           id: "track-arrows",
           type: "symbol",
@@ -397,6 +608,25 @@ export function TrailMap({
           layout: { "line-cap": "round", "line-join": "round" },
           paint: { "line-color": ["get", "colour"], "line-width": 5 },
         });
+        // The leg of the stop the mouse is on (its row or its pin): the site blue on top, a bit thicker.
+        // Filtered to nothing until a hover sets the id (the map stays light in both themes).
+        const noSide = ["==", ["get", "id"], ""];
+        map.addLayer({
+          id: "side-hover-casing",
+          type: "line",
+          source: "side",
+          filter: noSide as FilterSpecification,
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": "#ffffff", "line-width": 11 },
+        });
+        map.addLayer({
+          id: "side-hover-line",
+          type: "line",
+          source: "side",
+          filter: noSide as FilterSpecification,
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": "#1769d1", "line-width": 7 },
+        });
         // Wide invisible line so thin tracks are easy to tap.
         map.addLayer({
           id: "track-hit",
@@ -405,73 +635,75 @@ export function TrailMap({
           paint: { "line-color": "#000000", "line-width": 18, "line-opacity": 0 },
         });
         // The pin closest to a tap, if the tap landed within a finger's width of it.
-        const nearestMarker = (at: { x: number; y: number }): Marker | null => {
+        const nearestMarker = (at: { x: number; y: number }) => {
           let best: Marker | null = null;
           let bestD = PIN_REACH_PX;
-          for (const m of markerRefs.current) {
-            const p = map!.project(m.getLngLat());
+          for (const m of live.markers) {
+            const p = map.project(m.getLngLat());
             const d = Math.hypot(p.x - at.x, p.y - at.y);
             if (d < bestD) [best, bestD] = [m, d];
           }
           return best;
         };
-        map.on("click", "track-hit", (e) => {
+        map.on("click", "track-hit", (ev) => {
           // A tap on a pin, or right beside one, is for the pin (its popup, "Pridať zastávku"), not the route under it.
-          const target = e.originalEvent.target as Element | null;
+          const target = ev.originalEvent.target as Element | null;
           if (target?.closest?.(".maplibregl-marker, .maplibregl-popup")) return;
-          const near = nearestMarker(e.point);
+          const near = nearestMarker(ev.point);
           if (near) {
             // Its own tap actions (pick the parking...) and its popup, as if the pin itself was hit.
             near.getElement().dispatchEvent(new MouseEvent("click"));
             if (!near.getPopup()?.isOpen()) near.togglePopup();
             return;
           }
-          const slug = e.features?.[0]?.properties?.slug as string | undefined;
-          if (slug) onSelectRef.current?.(slug);
+          const slug = ev.features?.[0]?.properties?.slug as string | undefined;
+          if (slug) live.select(slug);
         });
-        map.on("mousemove", "track-hit", (e) => {
-          const slug = e.features?.[0]?.properties?.slug as string | undefined;
-          if (!map || !onHoverRef.current) return;
+        map.on("mousemove", "track-hit", (ev) => {
+          if (!live.hoverOn()) return;
           map.getCanvas().style.cursor = "pointer";
-          onHoverRef.current(slug ?? null);
+          // Where routes overlap the topmost feature under the cursor is whichever is drawn last, and the hovered
+          // route is drawn on top: so keep the hovered one while it is still under the cursor, or it flips back and forth.
+          const slugs = map
+            .queryRenderedFeatures(ev.point, { layers: ["track-hit"] })
+            .map((f) => f.properties?.slug as string | undefined)
+            .filter((x): x is string => !!x);
+          const first = ev.features?.[0]?.properties?.slug as string | undefined;
+          const keep = live.hovered && slugs.includes(live.hovered) ? live.hovered : null;
+          live.hovered = keep ?? first ?? null;
+          live.hover(live.hovered);
         });
         map.on("mouseleave", "track-hit", () => {
-          if (!map || !onHoverRef.current) return;
+          if (!live.hoverOn()) return;
           map.getCanvas().style.cursor = "";
-          onHoverRef.current(null);
+          live.hovered = null;
+          live.hover(null);
         });
-        setCtx({ ml, map });
+        e.loaded = true;
+        e.onLoad?.();
+        e.onLoad = null;
       });
 
-      // The map sits in flex/sticky containers whose size can change: keep the
-      // requested area in view rather than whatever zoom fit the old size.
-      let firstResize = true;
-      observer = new ResizeObserver(() => {
-        if (!map) return;
-        // The first call is the initial size: the bounds effect places the view (maybe gliding).
-        if (firstResize) {
-          firstResize = false;
-          return;
-        }
-        map.resize();
-        if (boundsRef.current) fit(map, boundsRef.current);
-      });
-      observer.observe(containerRef.current);
+      bind(e);
     }
 
     init();
 
     return () => {
       cancelled = true;
-      if (map) {
-        const c = map.getCenter();
-        lastCamera = { center: [c.lng, c.lat], zoom: map.getZoom(), at: Date.now() };
-      }
       observer?.disconnect();
-      detachNetwork?.();
-      detachLimit?.();
-      map?.remove();
-      map = null;
+      if (entry) {
+        if (persistRef.current) mapShown(persistRef.current, false);
+        entry.onLoad = null;
+        const c = entry.map.getCenter();
+        lastCamera = { center: [c.lng, c.lat], zoom: entry.map.getZoom(), at: Date.now() };
+        const key = persistRef.current;
+        if (key) {
+          // The next route page of this place takes the map over; the page's slot goes without it.
+          entry.el.remove();
+          keepMap(key, entry);
+        } else entry.dispose();
+      }
       setCtx(null);
     };
   }, []);
@@ -482,11 +714,25 @@ export function TrailMap({
     boundsRef.current = bounds;
     if (!ctx || !bounds) return;
     // The first view appears at once; later changes (another route) glide there.
-    fit(ctx.map, bounds, fittedRef.current ? 700 : 0);
+    // A step map opened after a parking was picked starts centred on it.
+    const first = openOnRef.current;
+    centredRef.current = !fittedRef.current && !!first;
+    if (centredRef.current) centreOn(ctx.map, first!.location, first!.context, bounds, 0);
+    else fit(ctx.map, bounds, fittedRef.current && !reducedMotion() ? 600 : 0, padRef.current);
     fittedRef.current = true;
+    // The slot can still be settling (a wider layout, a gliding start): once it has, size the map to it and frame the
+    // area again, unless the visitor already took the map in hand.
+    touchedRef.current = false;
+    const map = ctx.map;
+    const settle = setTimeout(() => {
+      if (touchedRef.current || centredRef.current || !boundsRef.current) return;
+      map.resize();
+      fit(map, boundsRef.current, 0, padRef.current);
+    }, 900);
+    return () => clearTimeout(settle);
     // `bounds` is tracked via boundsKey so a new-but-equal object doesn't refit.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ctx, boundsKey]);
+  }, [ctx, boundsKey, refit]);
 
   // Tracks: dimmed first, then the picked line, other routes thin on top.
   useEffect(() => {
@@ -550,7 +796,7 @@ export function TrailMap({
           type: "FeatureCollection",
           features: legs.map((l) => ({
             type: "Feature",
-            properties: { colour: l.colour },
+            properties: { colour: l.colour, id: l.id ?? "" },
             geometry: { type: "LineString", coordinates: l.points.map(lngLat) },
           })),
         }
@@ -562,11 +808,13 @@ export function TrailMap({
   useEffect(() => {
     if (!ctx) return;
     const { ml, map } = ctx;
-    for (const m of markerRefs.current) m.remove();
+    for (const m of liveRef.current.markers) m.remove();
+    // The rebuilt pins' popups start closed.
+    for (const id of liveRef.current.markerIds) setPinOpen(id, false);
     // Active last so it sits on top.
     const sorted = [...markers].sort((a, b) => Number(!!a.active) - Number(!!b.active));
-    markerIds.current = sorted.map((m) => m.id);
-    markerRefs.current = sorted
+    liveRef.current.markerIds = sorted.map((m) => m.id);
+    liveRef.current.markers = sorted
       .map((m) => {
         const el = pinElement(
           `${MARKER_CLASS[m.kind]}${m.dimmed ? " mt-pin-dimmed" : ""}${m.active ? " is-active" : ""}`,
@@ -577,10 +825,25 @@ export function TrailMap({
         // Constant markup from lib/kindIcons.ts and lib/uiIcons.ts, no user data.
         const icon = m.icon ?? MARKER_ICON[m.kind];
         if (icon) el.innerHTML = icon;
-        const marker = new ml.Marker({ element: el })
-          .setLngLat([m.location.lon, m.location.lat])
-          .setPopup(new ml.Popup({ offset: 14, closeButton: false }).setDOMContent(popupContent(m.title, m.lines, m.action)))
-          .addTo(map);
+        if (m.label) {
+          const label = document.createElement("span");
+          label.className = `mt-pin-label font-data ${m.labelSide === "left" ? "is-left" : ""}`;
+          label.textContent = m.label;
+          el.appendChild(label);
+        }
+        const popup = new ml.Popup({ offset: 14, closeButton: false }).setDOMContent(popupContent(m.title, m.lines, m.action));
+        keepPopupInView(map, popup);
+        if (hover && isHoverablePin(m.id)) {
+          popup.on("open", () => setPinOpen(m.id, true));
+          popup.on("close", () => setPinOpen(m.id, false));
+        }
+        const marker = new ml.Marker({ element: el }).setLngLat([m.location.lon, m.location.lat]).setPopup(popup).addTo(map);
+        // The pin and its plan row light up together; a real mouse only, as the rows (a tap is no hover).
+        if (hover && isHoverablePin(m.id)) {
+          el.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && setHoveredPin(m.id));
+          el.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && setHoveredPin(null));
+          el.addEventListener("click", () => setHoveredPin(null));
+        }
         const slug = m.trailSlug;
         const onPick = m.onClick;
         if (slug) el.addEventListener("click", () => onSelectRef.current?.(slug));
@@ -595,30 +858,105 @@ export function TrailMap({
           });
         return marker;
       });
-  }, [ctx, markers]);
+    // A pin's time label (the day map) that would run off the map moves to the pin's other side: with the frame tight
+    // round the walk (C187), a goal at the map's edge lost its name. Checked again whenever the map moves or resizes.
+    const labels = [...map.getContainer().querySelectorAll<HTMLElement>(".mt-pin-label")];
+    if (labels.length === 0) return;
+    const keepIn = () => {
+      const box = map.getContainer().getBoundingClientRect();
+      for (const label of labels) {
+        const pin = label.parentElement!.getBoundingClientRect();
+        const w = label.offsetWidth + 5;
+        const roomRight = box.right - pin.right;
+        const roomLeft = pin.left - box.left;
+        const left = label.dataset.side ? label.dataset.side === "left" : label.classList.contains("is-left");
+        label.dataset.side ??= left ? "left" : "right";
+        // The side it asked for while it fits there, else the side with more room.
+        const want = label.dataset.side === "left" ? roomLeft >= w || roomLeft >= roomRight : !(roomRight >= w || roomRight >= roomLeft);
+        label.classList.toggle("is-left", want);
+      }
+    };
+    keepIn();
+    map.on("move", keepIn);
+    map.on("resize", keepIn);
+    return () => {
+      map.off("move", keepIn);
+      map.off("resize", keepIn);
+    };
+  }, [ctx, markers, hover]);
+
+  // The pin (and for a stop the side walk to it) of the row the mouse is on. A class on the live element, not
+  // the `markers` prop: that would rebuild every pin and close an open popup. Re-applied after a rebuild.
+  const globalPin = useHoveredPin();
+  const globalOpen = useOpenPins();
+  const hoveredPin = hover ? globalPin : null;
+  const openPins = hover ? globalOpen : NO_PINS;
+  useEffect(() => {
+    if (!ctx) return;
+    liveRef.current.markerIds.forEach((id, i) => liveRef.current.markers[i]?.getElement().classList.toggle("is-hover", id === hoveredPin || openPins.has(id)));
+    const pois = [hoveredPin, ...openPins].filter((id): id is string => !!id && id.startsWith("poi-")).map((id) => id.slice(4));
+    for (const layer of ["side-hover-casing", "side-hover-line"])
+      if (ctx.map.getLayer(layer)) ctx.map.setFilter(layer, ["in", ["get", "id"], ["literal", pois.length ? pois : [""]]] as FilterSpecification);
+  }, [ctx, markers, hoveredPin, openPins, sideLegs]);
+  // A map that goes away takes its open popups with it.
+  useEffect(() => {
+    const live = liveRef;
+    return () => {
+      for (const id of live.current.markerIds) setPinOpen(id, false);
+    };
+  }, []);
 
 
-  // A row in a list below ("Na trase") asks for its place: bring the map into view, glide there, open the pin.
+  // A row in a list below, or a pick in a plan step, asks for its place: bring the map into view, centre on it
+  // with the trail in view, open the pin. Only the map of that step answers (the big map answers all).
   useEffect(() => {
     if (!ctx) return;
     const { map } = ctx;
-    return onMapFocus(({ id, location }) => {
-      containerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      map.flyTo({ center: [location.lon, location.lat], zoom: Math.max(map.getZoom(), 15), essential: true });
-      for (const m of markerRefs.current) if (m.getPopup()?.isOpen()) m.togglePopup();
-      const i = markerIds.current.indexOf(id);
-      if (i >= 0) map.once("moveend", () => markerRefs.current[i]?.togglePopup());
-    });
-  }, [ctx]);
+    // `replay`: the request came just before this map mounted; jump there without scrolling or gliding.
+    const apply = ({ id, location, scope: asked, context, fit: points }: MapFocus, replay = false) => {
+      if (scope && (asked ? asked !== scope : scope !== "places")) return;
+      // A route pick fits the line where the map is: the page must not move.
+      if (!replay && !points?.length) containerRef.current?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+      const duration = replay || reducedMotion() ? 0 : 600;
+      centredRef.current = !points?.length;
+      if (points?.length) {
+        const lons = points.map((p) => p.lon);
+        const lats = points.map((p) => p.lat);
+        map.fitBounds(
+          [
+            [Math.min(...lons), Math.min(...lats)],
+            [Math.max(...lons), Math.max(...lats)],
+          ],
+          { padding: 40, maxZoom: CENTRE_MAX_ZOOM, duration }
+        );
+        return;
+      }
+      for (const m of liveRef.current.markers) if (m.getPopup()?.isOpen()) m.togglePopup();
+      const i = id ? liveRef.current.markerIds.indexOf(id) : -1;
+      if (i >= 0) map.once("moveend", () => liveRef.current.markers[i]?.togglePopup());
+      if (context || asked) centreOn(map, location, context, floorRef.current?.(asked ?? scope) ?? null, duration);
+      else map.flyTo({ center: [location.lon, location.lat], zoom: Math.max(map.getZoom(), 15), essential: true, duration });
+    };
+    const recent = recentFocus(4000);
+    // A kept map was there when it was asked: it has already answered.
+    if (recent && !adoptedRef.current) apply(recent, true);
+    return onMapFocus((target) => apply(target));
+  }, [ctx, scope]);
+
+  // The owner's own layer (the day map's walker).
+  useEffect(() => {
+    if (!ctx || !onMap) return;
+    return onMap(ctx.ml, ctx.map) ?? undefined;
+  }, [ctx, onMap]);
 
   // Start pin (typed place) and "you are here" dot (GPS).
   useEffect(() => {
     if (!ctx) return;
     const { ml, map } = ctx;
-    for (const m of userMarkerRefs.current) m.remove();
-    userMarkerRefs.current = [];
+    for (const m of liveRef.current.userMarkers) m.remove();
+    liveRef.current.userMarkers = [];
     if (start?.source === "manual") {
-      userMarkerRefs.current.push(
+      liveRef.current.userMarkers.push(
         new ml.Marker({ element: pinElement("mt-pin-start", "S", start.label) })
           .setLngLat([start.lon, start.lat])
           .setPopup(new ml.Popup({ offset: 14, closeButton: false }).setDOMContent(popupContent(tr(pageLang(), "Štart"), [tr(pageLang(), start.label)])))
@@ -626,7 +964,7 @@ export function TrailMap({
       );
     }
     if (fix) {
-      userMarkerRefs.current.push(
+      liveRef.current.userMarkers.push(
         new ml.Marker({ element: pinElement("mt-pin-me", "", tr(pageLang(), "Vaša poloha")) }).setLngLat([fix.lon, fix.lat]).addTo(map)
       );
     }

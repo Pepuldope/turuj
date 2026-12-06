@@ -1,0 +1,85 @@
+name: SEO check
+
+# Runs Lighthouse's SEO audits against the LIVE site and prints what fails, plus the
+# robots headers and tags each page sends. Read-only: it deploys nothing.
+
+on:
+  push:
+    branches: ["claude/project-thread-tenkmx"]
+    paths: [".github/workflows/seo-check.yml"]
+  workflow_dispatch:
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: html lang on the branch preview
+        run: |
+          P=https://project-thread-tenkmx-turuj.nemcok-peter123.workers.dev
+          for u in /en /en/trasa/krivan /en/vylety-z/zilina /en/o-nas /trasa/krivan /; do
+            curl -sS -D h.txt -A 'Mozilla/5.0 Chrome/141' "$P$u" -o p.html
+            echo "$u -> $(grep -iE '^(x-turuj-fast|content-type)' h.txt | tr -d '\r' | tr '\n' ' ') $(grep -oE '<html[^>]{0,40}|<title>[^<]*' p.html | tr '\n' ' ')"
+          done
+      - name: Regression guard on live trip pages (F1)
+        run: |
+          UA='Mozilla/5.0 Chrome/141'
+          curl -sS -A "$UA" https://turuj.sk/trasa/krivan -o a.html
+          curl -sS -A "$UA" https://turuj.sk/trasa/krivan-tri-studnicky-stara -o b.html
+          grep -q '>O výlete<' a.html || { echo '::error::/trasa/krivan has no "O výlete" heading in the server HTML'; exit 1; }
+          ta=$(grep -oE '<title>[^<]*</title>' a.html | head -1)
+          tb=$(grep -oE '<title>[^<]*</title>' b.html | head -1)
+          echo "krivan: $ta"; echo "krivan-tri-studnicky-stara: $tb"
+          [ -n "$ta" ] && [ "$ta" != "$tb" ] || { echo '::error::the two Kriváň pages share a <title> (or it is missing)'; exit 1; }
+      - name: Lighthouse SEO on live pages
+        run: |
+          npm i -g lighthouse@12 >/dev/null 2>&1
+          for u in https://turuj.sk/ https://turuj.sk/en https://turuj.sk/vylety-z https://turuj.sk/vylety-z/poprad https://turuj.sk/trasa/krivan https://turuj.sk/trasa/velky-choc https://turuj.sk/o-nas https://turuj.nemcok-peter123.workers.dev/; do
+            echo "## $u" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            for ua in "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse"; do
+              echo "UA: ${ua:0:40}... -> $(curl -sS -o page.html -w '%{http_code}' -A "$ua" "$u") $(grep -oiE '<title>[^<]*</title>|<meta name="robots"[^>]*>' page.html | tr '\n' ' ')" >> "$GITHUB_STEP_SUMMARY"
+            done
+            lighthouse "$u" --only-categories=seo --output=json --output-path=lh.json --quiet --chrome-flags="--headless=new --no-sandbox" || true
+            node -e '
+              const r = require("./lh.json");
+              console.log("SEO score:", Math.round(r.categories.seo.score * 100), "| seen:", r.finalDisplayedUrl, "| title audit:", r.audits["document-title"].score);
+              for (const ref of r.categories.seo.auditRefs) {
+                const a = r.audits[ref.id];
+                if (a.score !== null && a.score < 1) console.log("FAIL", a.id, "-", a.title, JSON.stringify((a.details && a.details.items || []).slice(0, 5)).slice(0, 600));
+              }' >> "$GITHUB_STEP_SUMMARY" 2>&1 || echo "lighthouse failed" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo '## PageSpeed Insights (Google servers)' >> "$GITHUB_STEP_SUMMARY"
+          for u in https://turuj.sk/ https://turuj.sk/trasa/krivan; do
+            curl -sS "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=$u&category=seo&strategy=mobile" -o psi.json || true
+            node -e '
+              const r = require("./psi.json"); if (!r.lighthouseResult) { console.log("PSI error", JSON.stringify(r.error || r).slice(0, 300)); process.exit(0); }
+              const l = r.lighthouseResult; console.log(process.argv[1], "PSI SEO:", Math.round(l.categories.seo.score * 100));
+              for (const ref of l.categories.seo.auditRefs) { const a = l.audits[ref.id]; if (a.score !== null && a.score < 1) console.log("FAIL", a.id, JSON.stringify((a.details && a.details.items || []).slice(0, 3)).slice(0, 400)); }' "$u" >> "$GITHUB_STEP_SUMMARY" 2>&1 || true
+          done
+          echo '## Caching and compression of what the home page loads' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          ua="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
+          curl -sS -A "$ua" https://turuj.sk/ -o home.html
+          for a in / /data/home-list.json /data/search.json /data/map/areas.json /data/photo-thumbs.json /icons/icon-192.png /og-image.png /manifest.json /sw.js $(grep -oE '/_next/static/[^"]+\.(js|css|woff2)' home.html | sort -u | head -4); do
+            echo "$a -> $(curl -sS -o /dev/null -D - -A "$ua" -H 'Accept-Encoding: gzip, br' "https://turuj.sk$a" | grep -iE '^(HTTP|cache-control|content-encoding|expires|cf-cache-status|content-length)' | tr -d '\r' | tr '\n' ' ')" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "Scripts/styles/fonts in home HTML: $(grep -oE '/_next/static/[^"]+' home.html | sort -u | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          lighthouse https://turuj.sk/ --only-categories=performance --output=json --output-path=perf.json --quiet --chrome-flags="--headless=new --no-sandbox" || true
+          node -e '
+            const r = require("./perf.json"); const A = r.audits;
+            console.log("Performance (mobile):", Math.round(r.categories.performance.score * 100));
+            for (const id of ["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index","network-requests","total-byte-weight","uses-long-cache-ttl","uses-text-compression","redirects","render-blocking-resources","unused-javascript"]) {
+              const a = A[id]; if (!a) continue;
+              console.log(id, "|", a.displayValue || "", "| score", a.score, id === "network-requests" ? "| count " + (a.details.items || []).length : "");
+            }
+            const lc = A["uses-long-cache-ttl"]; if (lc && lc.details) for (const i of lc.details.items.slice(0, 12)) console.log("  short cache:", i.url.slice(0, 90), Math.round(i.cacheLifetimeMs / 1000) + "s");' >> "$GITHUB_STEP_SUMMARY" 2>&1 || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo '## robots.txt' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          curl -sS https://turuj.sk/robots.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"

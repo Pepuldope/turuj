@@ -6,9 +6,13 @@ name: Place photos
 # pipeline/photos.py keeps the old file when far fewer photos come back (a bad
 # hour at Commons), and the site's tests run before the commit.
 on:
+  # Only the weekly build on main. Without the branch filter, every PR check of "Weekly trip data"
+  # started this job too, and GitHub runs workflow_run jobs on main: each one committed photos.json
+  # to main and deployed (15 Nov: 7 deploys, and the photos.json clash that stopped PR #231's merge).
   workflow_run:
     workflows: ["Weekly trip data"]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       only:
@@ -18,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # start deploy.yml after a commit to main
 
 concurrency:
   group: photos-${{ github.ref }}
@@ -25,7 +30,9 @@ concurrency:
 
 jobs:
   photos:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -47,20 +54,41 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx vitest run lib/assetBudget.test.ts
       - name: Commit the photo list
+        id: commit
         run: |
           git config user.name "turuj-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp public/data/photos.json "$RUNNER_TEMP/photos.json"
+          cp data/photo-waiting.json "$RUNNER_TEMP/photo-waiting.json"
           mkdir -p public/photos/m && cp -r public/photos/m "$RUNNER_TEMP/mly"
           for attempt in 1 2 3; do
             git fetch origin "${GITHUB_REF_NAME}"
             git checkout -f --detach "origin/${GITHUB_REF_NAME}"
+            # A run that started before the photo code or the photo files changed on the branch
+            # would put its older result over them (31 Oct: a run started before #189 wiped the
+            # 132 photos #189 had brought back). Leave those to next week's run instead.
+            if ! git diff --quiet "$GITHUB_SHA" HEAD -- pipeline/photos.py data/photo-overrides.json data/photo-checked.json public/data/photos.json public/photos/m; then
+              echo "Photo code or files changed on ${GITHUB_REF_NAME} during this run: not committing."; exit 0
+            fi
             cp "$RUNNER_TEMP/photos.json" public/data/photos.json
+            cp "$RUNNER_TEMP/photo-waiting.json" data/photo-waiting.json
             rm -rf public/photos/m && mkdir -p public/photos && cp -r "$RUNNER_TEMP/mly" public/photos/m
-            git add public/data/photos.json public/photos/m
+            git add public/data/photos.json public/photos/m data/photo-waiting.json
             if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+            # data/photo-waiting.json is the list of automatic matches held back for a look: the site
+            # doesn't read it, so a commit that changes only that list needs no deploy.
+            live=true; git diff --cached --quiet -- public/data/photos.json public/photos/m && live=false
             git commit -m "Place photos from Wikimedia Commons"
-            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "committed=$live" >> "$GITHUB_OUTPUT"; exit 0
+            fi
             sleep $((attempt * 5))
           done
           exit 1
+      # Deploy only when new photos actually landed on main (deploy.yml no longer follows this
+      # workflow by itself). A GITHUB_TOKEN may start workflow_dispatch runs.
+      - name: Deploy the new photos
+        if: steps.commit.outputs.committed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main -R "$GITHUB_REPOSITORY"

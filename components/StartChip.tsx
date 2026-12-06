@@ -1,17 +1,25 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { searchPlaces } from "@/lib/geocode";
+import { getTowns } from "@/lib/trips";
+import { suggestTowns } from "@/lib/townSuggest";
+import type { StartHow } from "@/lib/analytics";
 import type { Place } from "@/lib/geocode";
-import { TOWNS } from "@/lib/towns";
 import { useUserLocation } from "@/lib/userLocation";
 import { UiIcon } from "@/components/UiIcon";
-import { useT } from "@/lib/i18n";
+import { Reveal } from "@/components/Reveal";
+import { smoothScroll } from "@/lib/motion";
+import { PickStartMap } from "@/components/PickStartMap";
+import { useLang, useT } from "@/lib/i18n";
+import { useStartFlash } from "@/lib/startFlash";
 
 type SearchState = "idle" | "searching" | "results" | "empty" | "error";
 
 // Notes sit on a card.
 const note = "w-fit rounded-lg bg-[var(--card-bg)] px-2.5 py-1.5 text-xs font-medium";
+/** A warning note: its sign beside the text, both in the warning colour. */
+const warnNote = "flex items-start gap-1.5 text-[var(--warn)] [&>svg]:mt-px";
 
 /**
  * "Odkiaľ vyrážate?" as the page's first question: a card open until a start is
@@ -20,8 +28,9 @@ const note = "w-fit rounded-lg bg-[var(--card-bg)] px-2.5 py-1.5 text-xs font-me
  * travel times and sorts by them.
  */
 export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Zmeniť štart"): always open, closed by this. */ onDone?: () => void } = {}) {
-  const { status, message, locate, start, setManualStart, setPicking } = useUserLocation();
+  const { status, message, locate, start, setManualStart, setPicking, auto } = useUserLocation();
   const t = useT();
+  const lang = useLang();
   const [openState, setOpenState] = useState(false);
   const open = onDone ? true : openState;
   const setOpen = (v: boolean) => (onDone ? !v && onDone() : setOpenState(v));
@@ -30,7 +39,34 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
   const [search, setSearch] = useState<SearchState>("idle");
   const [results, setResults] = useState<Place[]>([]);
   const abortRef = useRef<AbortController | null>(null);
-  const expanded = open || !start;
+  // Instant suggestions from the towns the site ships; Nominatim waits for Enter.
+  const listId = useId();
+  const allTowns = useMemo(() => getTowns(), []);
+  const suggestions = useMemo(() => suggestTowns(query, allTowns, 6), [query, allTowns]);
+  const [active, setActive] = useState(-1);
+  const [listShut, setListShut] = useState(false);
+  const listOpen = suggestions.length > 0 && !listShut && search !== "results";
+  const activeId = listOpen && active >= 0 && active < suggestions.length ? `${listId}-${active}` : undefined;
+  const n = suggestions.length;
+  // Errors ("nothing found", "didn't load", location problems) are role="alert" lines below, so they are not repeated here.
+  const liveText = !listOpen && search !== "searching"
+    ? ""
+    : search === "searching"
+      ? t("Hľadáme miesto…")
+      : n === 1
+          ? t("{n} návrh", { n })
+          : n < 5
+            ? t("{n} návrhy", { n })
+            : t("{n} návrhov", { n });
+  // Finding the location on its own (allowed before): the short line waits instead of the open card.
+  const autoLoading = auto && status === "locating" && !start;
+  const expanded = open || (!start && !autoLoading);
+  const autoGps = auto && start?.source === "gps";
+  // An automatic start (the browser already lets us find the location) lights its row up once per session
+  // instead of a banner (Peter, 2026-11-11). Never for a typed or picked start, never in a panel.
+  const flash = useStartFlash(autoGps && !onDone);
+  // Pages without the browse map (the trip page) pick the point on a full-screen map instead.
+  const [pickOwn, setPickOwn] = useState(false);
 
   async function runSearch() {
     if (query.trim().length < 2) return;
@@ -39,7 +75,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
     abortRef.current = ctrl;
     setSearch("searching");
     try {
-      const found = await searchPlaces(query, ctrl.signal);
+      const found = await searchPlaces(query, ctrl.signal, lang);
       setResults(found);
       setSearch(found.length ? "results" : "empty");
     } catch (err) {
@@ -47,12 +83,38 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
     }
   }
 
-  function choose(place: Place) {
-    setManualStart(place);
+  function choose(place: Place, how: StartHow) {
+    setManualStart(place, how);
     setResults([]);
     setSearch("idle");
     setQuery("");
+    setActive(-1);
+    setListShut(false);
     setOpen(false);
+  }
+
+  function chooseTown(i: number) {
+    const town = suggestions[i];
+    if (town) choose({ lat: town.location.lat, lon: town.location.lon, label: town.name }, "suggestion");
+  }
+
+  function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!suggestions.length) return;
+      e.preventDefault();
+      setListShut(false);
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      setActive((a) => (a < 0 ? (step > 0 ? 0 : n - 1) : (a + step + n) % n));
+    } else if (e.key === "Enter" && listOpen && active >= 0) {
+      // A picked suggestion; with none picked, Enter still runs the Nominatim search.
+      e.preventDefault();
+      chooseTown(active);
+    } else if (e.key === "Escape" && listOpen) {
+      // Closes the list only, not the panel around it.
+      e.stopPropagation();
+      setListShut(true);
+      setActive(-1);
+    }
   }
 
   return (
@@ -61,14 +123,17 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       data-start-chip={onDone ? undefined : ""}
       className={onDone ? "flex flex-col gap-2" : "flex flex-col gap-2 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)]"}
     >
-      {start && !open ? (
-        <div className="flex items-center gap-3">
+      {(start || autoLoading) && !open ? (
+        <div className={`flex items-center gap-3 rounded-xl ${flash ? "start-flash" : ""}`}>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[var(--accent-soft)] text-[var(--accent)]">
             <UiIcon name="pin" size={18} />
           </span>
           <div className="min-w-0 flex-1">
-            <span className="block text-[12.5px] text-[var(--muted)]">{t("Vyrážate z")}</span>
-            <strong className="block truncate text-lg leading-tight">{t(start.label.split(",")[0])}</strong>
+            <span className="block text-[12.5px] text-[var(--muted)]">
+              {t("Vyrážate z")}
+              {start?.source === "gps" && ` · ${t("vaša poloha")}`}
+            </span>
+            <strong className="block truncate text-lg leading-tight">{start ? t(start.label.split(",")[0]) : t("Hľadáme vašu polohu…")}</strong>
           </div>
           <button type="button" onClick={() => setOpen(true)} aria-expanded={false} className="p-2 font-bold text-[var(--accent)]">
             {t("Zmeniť")}
@@ -88,10 +153,10 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
         </div>
       )}
 
-      {expanded && (
+      <Reveal open={expanded}>
         <div className="flex flex-col gap-2 pt-1">
           <form
-            className="flex h-12 items-center gap-2 rounded-xl border-2 border-[var(--accent)] bg-[var(--card-bg)] px-3 shadow-[0_2px_8px_rgba(23,105,209,0.12)]"
+            className="flex h-12 items-center gap-2 rounded-xl border-2 border-[var(--accent)] bg-[var(--card-bg)] px-3 shadow-[0_2px_8px_rgba(23,105,209,0.12)] has-[input:focus]:ring-1 has-[input:focus]:ring-[var(--accent)]"
             onSubmit={(e) => {
               e.preventDefault();
               runSearch();
@@ -110,25 +175,66 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
               enterKeyHint="search"
               placeholder={t("Napíšte mesto alebo obec")}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="min-w-0 flex-1 bg-transparent text-base outline-none"
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActive(-1);
+                setListShut(false);
+                // Results of an earlier search no longer fit the text.
+                if (search !== "idle") {
+                  abortRef.current?.abort();
+                  setSearch("idle");
+                  setResults([]);
+                }
+              }}
+              onKeyDown={onKeyDown}
+              role="combobox"
+              aria-expanded={listOpen}
+              aria-controls={listId}
+              aria-autocomplete="list"
+              aria-activedescendant={activeId}
+              autoComplete="off"
+              className="min-w-0 flex-1 rounded bg-transparent text-base outline-none"
             />
             {query.trim().length >= 2 && (
-              <button type="submit" className="text-sm font-bold text-[var(--accent)]">
+              <button type="submit" className="min-h-10 px-1 text-sm font-bold text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]">
                 {t("Hľadať")}
               </button>
             )}
           </form>
+          <p role="status" className="sr-only">
+            {liveText}
+          </p>
+          {listOpen && (
+            <ul id={listId} role="listbox" aria-label={t("Návrhy miest")} className="flex flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card-bg)]">
+              {suggestions.map((town, i) => (
+                <li
+                  key={town.id}
+                  id={`${listId}-${i}`}
+                  role="option"
+                  aria-selected={i === active}
+                  // Keep the input focused while tapping.
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => chooseTown(i)}
+                  className={`flex min-h-11 cursor-pointer items-center gap-2 border-b border-[var(--border)] px-3 text-sm font-semibold last:border-b-0 ${
+                    i === active ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "hover:bg-[var(--background)]"
+                  }`}
+                >
+                  <UiIcon name="pin" size={14} />
+                  {town.name}
+                </li>
+              ))}
+            </ul>
+          )}
           {search === "searching" && <p className={`${note} text-[var(--muted)]`}>{t("Hľadáme miesto…")}</p>}
-          {search === "empty" && <p className={`${note} text-[var(--warn)]`}>{t("Také miesto sme nenašli.")}</p>}
-          {search === "error" && <p className={`${note} text-[var(--warn)]`}>{t("Toto sa nenačítalo. Skúste to znova.")}</p>}
+          {search === "empty" && <p role="alert" className={`${note} ${warnNote}`}><UiIcon name="warn" size={14} />{t("Také miesto sme nenašli.")}</p>}
+          {search === "error" && <p role="alert" className={`${note} ${warnNote}`}><UiIcon name="warn" size={14} />{t("Toto sa nenačítalo. Skúste to znova.")}</p>}
           {search === "results" && (
             <ul className="flex flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card-bg)]">
               {results.map((p) => (
                 <li key={`${p.lat},${p.lon}`} className="border-b border-[var(--border)] last:border-b-0">
                   <button
                     type="button"
-                    onClick={() => choose(p)}
+                    onClick={() => choose(p, "typed")}
                     className="w-full px-3 py-2 text-left text-sm hover:bg-[var(--background)]"
                   >
                     {p.label}
@@ -149,41 +255,42 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
             <UiIcon name="pin" size={18} />
             {status === "locating" ? t("Hľadáme vašu polohu…") : t("Použiť moju polohu")}
           </button>
-          <p className="-mt-1 text-center text-xs text-[var(--muted)]">{t("Polohu si neukladáme, použijeme ju len na výpočet cesty.")}</p>
-          <div className="grid grid-cols-2 gap-2">
-            {TOWNS.slice(0, 6).map((town) => (
-              <button
-                key={town.label}
-                type="button"
-                onClick={() => choose(town)}
-                className={`h-11 truncate rounded-[10px] border bg-[var(--segment-bg)] px-3 text-left font-semibold hover:border-[var(--accent)] ${
-                  start?.label === town.label ? "border-[var(--accent)]" : "border-[var(--border)]"
-                }`}
-              >
-                {town.label}
-              </button>
-            ))}
-          </div>
-          {!onDone && (
+          {/* Peter, 2026-11-11: three ways only (search, my location, a point on the map); the six town shortcuts are gone. */}
+          {
             // Anywhere, not only places with an address: a cottage, a crossroads, a car park.
             <button
               type="button"
               onClick={() => {
+                const browse = document.querySelector("[data-browse-map]");
+                if (!browse || onDone) return setPickOwn(true);
                 setPicking(true);
                 setOpen(false);
-                document.querySelector("[data-browse-map]")?.scrollIntoView({ block: "center", behavior: "smooth" });
+                browse.scrollIntoView({ block: "center", behavior: smoothScroll() });
               }}
               className="flex h-10 items-center justify-center gap-2 rounded-[10px] border border-dashed border-[var(--border)] text-sm font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
             >
               <UiIcon name="pin" size={16} />
               {t("Vybrať bod na mape")}
             </button>
-          )}
+          }
+          {/* Under the last button, not between them (Peter, 16 Nov). */}
+          <p className="-mt-1 text-center text-xs text-[var(--muted)]">{t("Polohu si neukladáme, použijeme ju len na výpočet cesty.")}</p>
+
         </div>
+      </Reveal>
+
+      {pickOwn && (
+        <PickStartMap
+          onClose={(picked) => {
+            setPickOwn(false);
+            if (picked) setOpen(false);
+          }}
+        />
       )}
 
       {message && status !== "locating" && (
-        <p role="status" className={`${note} text-[var(--warn)]`}>
+        <p role="alert" className={`${note} ${warnNote}`}>
+          <UiIcon name="warn" size={14} />
           {t(message)}
         </p>
       )}

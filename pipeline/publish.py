@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 
 import numpy as np
 
-from . import names, search
+from . import lastmod, names, search
 from .geo import LocalProjection, rdp_indices
 
 DETAIL_ONLY = ("path", "turnaround_index", "marking_runs", "parking_alternatives", "transit_alternatives", "pois", "routes")
@@ -28,6 +28,7 @@ def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
     tdir.mkdir(parents=True, exist_ok=True)
     gdir.mkdir(parents=True, exist_ok=True)
     keep = {t["slug"] for t in trips}
+    files_before = lastmod.snapshot(root)  # before any trip file is deleted or rewritten
     for f in tdir.glob("*.json"):
         if f.name not in ("index.json", "list.json") and f.stem not in keep:
             f.unlink()
@@ -83,6 +84,8 @@ def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
 
     (root / "pipeline" / "slugs.json").write_text(json.dumps(dict(sorted(slugs.items())), ensure_ascii=False, indent=1) + "\n")
     (root / "data" / "pipeline-report.md").write_text(_report(trips, report, now, osm_data_at, drive))
+    # The day each trip's file last changed, for the sitemap (data/trip-lastmod.json).
+    lastmod.write(root, lastmod.update(lastmod.load(root), files_before, lastmod.snapshot(root), now[:10]))
     # what the home search finds besides trip names: starts, car parks, stops, huts by every trip
     search.write(root, search.load_trips(tdir))
 
@@ -208,6 +211,12 @@ def _report(trips, rep, now, osm_at, drive):
     L += [f"| {n} | {k} | {w} | {st} | {m} |" for n, k, w, st, m in town if not w.startswith("streets")]
     L += [f"| {n} | instead: {k} | streets, start out of town used | {st} | {m} |"
           for n, k, w, st, m in [x for x in town if x[2].startswith("streets")]]
+    wc = rep.get("walk_cap", [])
+    L += ["", "## Walk cap (9 h with the walk from the car park or stop)", "",
+          f"{len(wc)} changes: {sum('removed' in x[1] for x in wc)} routes removed, "
+          f"{sum('left out' in x[1] for x in wc)} routes lost stops, "
+          f"{sum(x[1].startswith('main over') for x in wc)} main routes still over the cap by car.", ""]
+    L += ["| Trip | What | Minutes |", "|---|---|---|"] + [f"| {s} | {w} | {m} |" for s, w, m in wc]
     nm = rep.get("names") or {}
     found = names.problems(trips)
     L += ["", "## Name check", "",
@@ -233,6 +242,12 @@ def _report(trips, rep, now, osm_at, drive):
         L += ["", "## Well-known places by a marked trail that are no trip (no goal kind for them)", "",
               "| Wikipedia languages | Name | OSM tag | Region | OSM |", "|---|---|---|---|---|"]
         L += [f"| {fm} | {n} | {tag} | {r} | {o} |" for fm, n, tag, r, o in rep["unused"]]
+    labels = rep.get("start_labels") or {}
+    used = sorted({(t["start"]["osm"], t["start"]["name"]) for t in trips if t["start"]["osm"] in labels}, key=lambda x: x[1])
+    if used:
+        L += ["", "## Starts named by what is round them (the guidepost is only a junction)", "",
+              "| Guidepost | Start name | OSM |", "|---|---|---|"]
+        L += [f"| {labels[o][0]} | {n} | {o} |" for o, n in used]
     L += ["", "## Rejected candidates", ""] + [f"- {k}: {v}" for k, v in sorted(rep["rejected"].items())]
     if rep.get("unresolved"):
         L += ["", "## Rule place names not found in OSM (check spelling in the rule files)", ""]

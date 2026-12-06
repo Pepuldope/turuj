@@ -1,5 +1,6 @@
 // The Worker's front door (wrangler.jsonc "main"), plus a cron job: every 5 minutes (wrangler.jsonc
-// "triggers") it sends the walk reminders that fall due (lib/pushPlan.ts).
+// "triggers") it sends the walk reminders that fall due (lib/pushPlan.ts), and at 06:30 Slovak time
+// it starts the "Ship batch" GitHub workflow (lib/shipTimer.ts).
 // Pages built ahead (home, every trip and town
 // page, the info pages) are answered here straight from the deploy's page cache, without
 // starting Next.js; everything else goes to the OpenNext Worker as before.
@@ -26,23 +27,48 @@ import fast from "./.open-next/fast-pages.mjs";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: written by opennextjs-cloudflare build
 import { runWithCloudflareRequestContext } from "./.open-next/cloudflare/init.js";
+import { GET as whoAmI } from "./app/api/auth/me/route";
 import { GET as reviewTotals } from "./app/api/review/route";
 import { GET as tripList } from "./app/api/vylety/route";
 import { weatherKey } from "./lib/apiKeys";
+import { sessionToken } from "./lib/auth";
+import { cleanup } from "./lib/cleanup";
 import type { D1Like } from "./lib/d1";
 import { edgeHit, edgeKey } from "./lib/edgeCache";
 import { pick } from "./lib/pageEntry";
+import { tripJson } from "./lib/tripJson";
+import { pulledResponse } from "./lib/pulledTrips";
+import pulledTrips from "./data/pulled-trips.json";
 import { sendDue } from "./lib/pushPlan";
+import { shipTimer } from "./lib/shipTimer";
 import { fromOtherSite } from "./lib/routeGuard";
 
 interface Env {
   ASSETS: { fetch(req: Request | string): Promise<Response> };
   VISITS_DB?: D1Like;
+  // Secrets (set with "wrangler secret put"); both may be missing.
+  SHIP_BATCH_TOKEN?: string;
+  RESEND_API_KEY?: string;
 }
 
 interface Ctx {
   waitUntil(p: Promise<unknown>): void;
 }
+
+// The Workers runtime's streaming HTML editor (no type package for it here).
+declare class HTMLRewriter {
+  on(selector: string, handlers: { element(el: { setAttribute(name: string, value: string): void }): void }): HTMLRewriter;
+  transform(res: Response): Response;
+}
+
+/**
+ * English pages share the root layout, which says lang="sk"; the browser fixes it with a script,
+ * but search engines read the HTML as sent (Ahrefs 2 Nov: 1,880 hreflang/lang mismatches). So the
+ * Worker says "en" in the HTML itself.
+ */
+const isEnglish = (path: string) => path === "/en" || path.startsWith("/en/");
+// The deployed page's tag carries other attributes first (<html data-dpl-id="…" lang="sk" …>).
+const SK_HTML = /(<html\b[^>]*?) lang="sk"/;
 
 interface FastPages {
   buildId: string;
@@ -78,6 +104,57 @@ function pageFile(req: Request, url: URL): string | null {
   return `http://assets.local/cdn-cgi/_next_cache/${table.buildId}/route-cache/APP_PAGE/${route[1]}/$${name}.cache`;
 }
 
+/** The edge-cache key of a built page's HTML: the deploy's build id is part of it, so a new deploy never serves an old page. */
+function pageKey(url: URL): Request {
+  return new Request(`https://${url.hostname}/__page/${table.buildId}${url.pathname}`, { method: "GET" });
+}
+
+/** Holds the page's own Cache-Control while the copy in the edge cache carries a long one. */
+const OWN_CC = "x-turuj-cc";
+/** A day: the build id in the key retires every copy on the next deploy anyway. */
+const PAGE_KEEP_S = 86400;
+
+/**
+ * Built pages' HTML from Cloudflare's edge cache, else from the deploy's page cache (and kept).
+ * Why (29 Nov 2026): OAI-SearchBot, ChatGPT's search crawler, made 60% of all requests in a week and
+ * got ~3,000 "503 exceeded CPU" answers a day, most on the home page; a kept copy costs no parse.
+ * Only plain HTML loads: the RSC data a tap fetches varies by headers and stays on the fast path.
+ */
+async function cachedFastPage(req: Request, env: Env, ctx: Ctx): Promise<Response | null> {
+  const url = new URL(req.url);
+  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  const plain = cache && req.headers.get("RSC") !== "1" && pageFile(req, url) !== null && url.search === "";
+  if (!plain) return fastPage(req, env);
+  const key = pageKey(url);
+  try {
+    const hit = await cache.match(key);
+    if (hit) {
+      const headers = new Headers(hit.headers);
+      const own = headers.get(OWN_CC);
+      headers.delete(OWN_CC);
+      if (own) headers.set("Cache-Control", own);
+      else headers.delete("Cache-Control");
+      headers.set("Vary", VARY);
+      headers.set("x-turuj-fast", "edge");
+      return new Response(hit.body, { status: hit.status, headers });
+    }
+  } catch {
+    // A cache hiccup must not cost the page.
+  }
+  const res = await fastPage(req, env);
+  if (!res) return null;
+  const kept = new Headers(res.headers);
+  const own = kept.get("Cache-Control");
+  if (own) kept.set(OWN_CC, own);
+  kept.set("Cache-Control", `public, max-age=${PAGE_KEEP_S}`);
+  kept.delete("Set-Cookie");
+  // The key has no RSC headers to vary on; the answer gets its Vary back on a hit.
+  kept.delete("Vary");
+  const [mine, theirs] = res.body ? res.body.tee() : [null, null];
+  ctx.waitUntil(cache.put(key, new Response(theirs, { status: res.status, headers: kept })).catch(() => undefined));
+  return new Response(mine, { status: res.status, headers: res.headers });
+}
+
 async function fastPage(req: Request, env: Env): Promise<Response | null> {
   const url = new URL(req.url);
   const file = pageFile(req, url);
@@ -89,8 +166,9 @@ async function fastPage(req: Request, env: Env): Promise<Response | null> {
   }
   const rsc = req.headers.get("RSC") === "1";
   const entry = pick(await res.text(), rsc ? "rsc" : "html");
-  const body = rsc ? entry.rsc : entry.html;
+  let body = rsc ? entry.rsc : entry.html;
   if (entry.type !== "app" || (entry.meta?.status ?? 200) !== 200 || typeof body !== "string") return null;
+  if (!rsc && isEnglish(url.pathname)) body = body.replace(SK_HTML, '$1 lang="en"');
   const headers = new Headers({ "Content-Type": rsc ? "text/x-component" : "text/html; charset=utf-8", Vary: VARY });
   for (const [re, hs] of pageHeaders) if (re.test(url.pathname)) for (const [k, v] of hs) headers.set(k, v);
   const stale = entry.meta?.headers?.["x-nextjs-stale-time"];
@@ -107,6 +185,9 @@ async function fastPage(req: Request, env: Env): Promise<Response | null> {
 const DATA_ROUTES: Record<string, (req: Request) => Promise<Response>> = {
   "/api/review": reviewTotals,
   "/api/vylety": tripList,
+  // Every page asks who is signed in (T1, 2026-11-08: it answered 503 under load). Without a session
+  // cookie the answer is "nobody" and costs no database call, and no Next.js start (see fetch below).
+  "/api/auth/me": whoAmI,
 };
 
 /** Every trip page asks for the weather; a kept answer goes back without Next.js, a miss goes to the route. */
@@ -123,19 +204,52 @@ async function keptAnswer(req: Request): Promise<Response | null> {
 
 const worker = {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
+    // First of all: a trip listed in data/pulled-trips.json gets the "taken down" notice, even
+    // though its page is built ahead (lib/pulledTrips.ts).
+    const pulled = pulledResponse(req, pulledTrips);
+    if (pulled) return pulled;
+    // A trip's own file comes from D1 (lib/tripJson.ts), not from a static file: the deploy is
+    // under Cloudflare's 20,000-file limit only without them. Nothing in D1: the assets answer (or 404).
+    if ((req.method === "GET" || req.method === "HEAD") && new URL(req.url).pathname.startsWith("/data/trips/")) {
+      try {
+        const res = await tripJson(req, env.VISITS_DB, ctx);
+        if (res) return res;
+      } catch (err) {
+        console.warn("[trip-json] fell back to the assets:", err);
+      }
+      return env.ASSETS.fetch(req);
+    }
     try {
-      const page = (await fastPage(req, env)) ?? (await keptAnswer(req));
+      const page = (await cachedFastPage(req, env, ctx)) ?? (await keptAnswer(req));
       if (page) return page;
     } catch (err) {
       // Anything odd in the fast path: Next.js answers as before.
       console.warn("[fast] fell back to Next.js:", err);
     }
     const route = req.method === "GET" ? DATA_ROUTES[new URL(req.url).pathname] : undefined;
-    if (route) return runWithCloudflareRequestContext(req, env, ctx, () => route(req));
-    return openNext.fetch(req, env, ctx);
+    if (route) {
+      if (new URL(req.url).pathname === "/api/auth/me" && !sessionToken(req)) return route(req);
+      return runWithCloudflareRequestContext(req, env, ctx, () => route(req));
+    }
+    const res: Response = await openNext.fetch(req, env, ctx);
+    if (!isEnglish(new URL(req.url).pathname) || !res.headers.get("Content-Type")?.startsWith("text/html")) return res;
+    return new HTMLRewriter().on("html", { element: (el) => el.setAttribute("lang", "en") }).transform(res);
   },
-  async scheduled(_event: unknown, env: Env, ctx: Ctx) {
+  async scheduled(event: unknown, env: Env, ctx: Ctx) {
+    const at = (event as { scheduledTime?: number })?.scheduledTime ?? Date.now();
+    // Once a day (the run at 06:30 Slovak time): start the Ship batch workflow on GitHub.
+    ctx.waitUntil(
+      shipTimer(at, env).then(
+        (r) => (r === "started" || r === "failed") && console.log(`[ship] Ship batch workflow: ${r}`),
+        (err) => console.warn("[ship] timer failed:", err)
+      )
+    );
     if (!env.VISITS_DB) return;
+    // Once an hour (the run at :00): old email codes, sessions and messages (lib/cleanup.ts).
+    if (new Date(at).getUTCMinutes() < 5) {
+      const db = env.VISITS_DB;
+      ctx.waitUntil(cleanup(db, at).then((n) => n > 0 && console.log(`[cleanup] removed ${n} rows`), (err) => console.warn("[cleanup] failed:", err)));
+    }
     ctx.waitUntil(
       sendDue(env.VISITS_DB).then(
         (r) => r.sent + r.dropped > 0 && console.log(`[push] sent ${r.sent}, dropped ${r.dropped}`),

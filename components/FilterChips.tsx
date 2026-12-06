@@ -3,9 +3,11 @@
 import { useMemo, useState } from "react";
 import { BAD_SKY_LABEL, badSkySvg } from "@/lib/weatherIcons";
 import type { BadSky } from "@/lib/weather";
-import { addDaysIso, dayStrip, isoDate, shortDay } from "@/lib/days";
+import { addDaysIso, dayStrip, isoDate, shortDate, shortDay } from "@/lib/days";
 import { useTripSettings } from "@/lib/tripSettings";
+import { Reveal } from "@/components/Reveal";
 import { UiIcon } from "@/components/UiIcon";
+import { track } from "@/lib/analytics";
 import { useLang, useT } from "@/lib/i18n";
 import type { Lang } from "@/lib/lang";
 
@@ -35,6 +37,11 @@ const segBtn = (on: boolean) =>
     on ? "bg-[var(--accent)] text-[var(--accent-contrast)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"
   }`;
 
+/** The day's date next to "Dnes" / "Zajtra" ("16. 11.", never split over two lines). Only drawn once the browser knows today (days), like the rest of the chips, and only in Slovak: "Tomorrow 16 Nov" does not fit a 390 px segment. */
+function ChipDate({ iso, lang }: { iso: string; lang: Lang }) {
+  return <span className="text-[12px] font-medium whitespace-nowrap opacity-80">{shortDate(iso, lang).replaceAll(" ", "\u00a0")}</span>;
+}
+
 /** The day: Dnes, Zajtra, or Iný deň (two weeks to tap, and the full calendar). */
 export function FilterChips({ variant = "home", activeDate, dayWeather }: Props) {
   const { date, today, update } = useTripSettings();
@@ -54,10 +61,11 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
   const other = current !== null && days !== null && current !== days.today && current !== days.tomorrow;
   const showStrip = days !== null && stripOpen;
 
-  function pick(iso: string) {
-    // On home a second tap un-picks the day: back to every trip.
+  function pick(iso: string, day: "dnes" | "zajtra" | "iny" = "iny") {
+    // A day is always picked, one at a time: a second tap on it keeps it (Peter, 16 Nov; it used to un-pick it).
     setStripOpen(false);
-    update({ date: variant === "home" && iso === date ? null : iso });
+    if (iso !== date) track("day_pick", { day });
+    update({ date: iso });
   }
 
   // "Iný deň" is picked at once (the day after tomorrow), then the strip lets you move it.
@@ -65,7 +73,10 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
     if (!days) return;
     if (!other) {
       const next = days.strip.find((d) => d.iso !== days.today && d.iso !== days.tomorrow);
-      if (next) update({ date: next.iso });
+      if (next) {
+        update({ date: next.iso });
+        track("day_pick", { day: "iny" });
+      }
       setStripOpen(true);
       return;
     }
@@ -85,11 +96,13 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
   return (
     <div className="flex flex-col gap-2">
       <div role="group" aria-label={t("Deň výletu")} className={segment}>
-        <button type="button" aria-pressed={!!days && current === days.today} onClick={() => days && pick(days.today)} className={segBtn(!!days && current === days.today)}>
+        <button type="button" aria-pressed={!!days && current === days.today} onClick={() => days && pick(days.today, "dnes")} className={segBtn(!!days && current === days.today)}>
           {t("Dnes")}
+          {days && lang === "sk" && <ChipDate iso={days.today} lang={lang} />}
         </button>
-        <button type="button" aria-pressed={!!days && current === days.tomorrow} onClick={() => days && pick(days.tomorrow)} className={segBtn(!!days && current === days.tomorrow)}>
+        <button type="button" aria-pressed={!!days && current === days.tomorrow} onClick={() => days && pick(days.tomorrow, "zajtra")} className={segBtn(!!days && current === days.tomorrow)}>
           {t("Zajtra")}
+          {days && lang === "sk" && <ChipDate iso={days.tomorrow} lang={lang} />}
         </button>
         <button
           type="button"
@@ -106,11 +119,13 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
         </button>
       </div>
 
-      {showStrip && days && (
+      <Reveal open={showStrip}>
+        {days && (
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between text-[12.5px] font-bold text-[var(--muted)]">
             <span className="capitalize">{stripMonths(days.strip[0].iso, days.strip[days.strip.length - 1].iso, lang)}</span>
-            <span className="relative -my-2 py-2">
+            {/* The date input is invisible (opacity-0), so the label draws its focus ring. */}
+            <span className="relative -my-2 rounded-md py-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)]">
               <span aria-hidden="true" className="inline-flex items-center gap-0.5 font-bold text-[var(--accent)]">
                 {t("Celý kalendár")} <UiIcon name="chev" size={13} />
               </span>
@@ -120,8 +135,13 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
                 min={days.today}
                 value={current ?? ""}
                 onClick={(e) => openCalendar(e.currentTarget)}
-                onChange={(e) => e.target.value && update({ date: e.target.value })}
-                className="absolute inset-0 h-full w-full min-w-0 cursor-pointer appearance-none opacity-0"
+                onChange={(e) => {
+                  if (!e.target.value) return;
+                  track("day_pick", { day: "iny" });
+                  update({ date: e.target.value });
+                }}
+                // 16 px: an iPhone zooms the page into a smaller-text field when it is tapped (the field itself is invisible).
+                className="absolute inset-0 h-full w-full min-w-0 cursor-pointer appearance-none text-base opacity-0"
               />
             </span>
           </div>
@@ -134,7 +154,10 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
                   type="button"
                   role="option"
                   aria-selected={on}
-                  onClick={() => update({ date: d.iso })}
+                  onClick={() => {
+                    if (d.iso !== current) track("day_pick", { day: d.iso === days.today ? "dnes" : d.iso === days.tomorrow ? "zajtra" : "iny" });
+                    update({ date: d.iso });
+                  }}
                   className={`flex w-[42px] shrink-0 flex-col items-center gap-px rounded-[11px] border py-1.5 ${
                     on
                       ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]"
@@ -161,7 +184,8 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
             })}
           </div>
         </div>
-      )}
+        )}
+      </Reveal>
     </div>
   );
 }
@@ -171,9 +195,24 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
  * The one "slower" question (Peter, 2026-10-27, A12): it adds time on the trail and keeps the home list
  * to kid-friendly trips. The list says so (`forList`); a trip page only changes the time.
  */
-export function KidsRow({ forList = false }: { forList?: boolean }) {
+export function KidsRow({ forList = false, boxed = false }: { forList?: boolean; /** Its own box, styled like the plan's "Vyrážate z" row (Peter, 2026-11-13): for the route step. */ boxed?: boolean }) {
   const { withKids, update } = useTripSettings();
   const t = useT();
+  const sw = <Switch on={withKids} label={t("Idete s deťmi")} onChange={(on) => update({ withKids: on, easier: on })} />;
+  if (boxed) {
+    return (
+      <div className="flex min-h-[60px] items-center gap-3 rounded-xl bg-[var(--segment-bg)] py-2 pr-3 pl-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[var(--accent-soft)] text-[var(--accent)]">
+          <UiIcon name="kid" size={20} />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-base leading-snug font-bold">{t("Idete s deťmi?")}</span>
+          <span className="text-[12.5px] leading-snug text-[var(--muted)]">{t("Prispôsobíme čas trasy.")}</span>
+        </span>
+        {sw}
+      </div>
+    );
+  }
   return (
     <div className="flex items-center gap-2.5">
       <span className="inline-flex text-[var(--accent)]">
@@ -183,7 +222,7 @@ export function KidsRow({ forList = false }: { forList?: boolean }) {
         <span className="text-[14.5px] font-bold">{t("Idete s deťmi?")}</span>
         <span className="text-[12.5px] text-[var(--muted)]">{forList ? t("Viac času na trase a len trasy vhodné pre deti.") : t("Prispôsobíme čas trasy.")}</span>
       </span>
-      <Switch on={withKids} label={t("Idete s deťmi")} onChange={(on) => update({ withKids: on, easier: on })} />
+      {sw}
     </div>
   );
 }
@@ -197,12 +236,12 @@ export function Switch({ on, label, onChange, small = false }: { on: boolean; la
       aria-checked={on}
       aria-label={label}
       onClick={() => onChange(!on)}
-      className={`relative shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+      className={`relative shrink-0 rounded-full transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
         small ? "h-[22px] w-9" : "h-7 w-[46px]"
       } ${on ? "bg-[var(--accent)]" : "bg-[#cfd5de]"}`}
     >
       <span
-        className={`absolute top-[3px] left-[3px] rounded-full bg-white shadow transition-transform ${small ? "h-4 w-4" : "h-[22px] w-[22px]"} ${
+        className={`absolute top-[3px] left-[3px] rounded-full bg-white shadow transition-transform motion-reduce:transition-none ${small ? "h-4 w-4" : "h-[22px] w-[22px]"} ${
           on ? (small ? "translate-x-[14px]" : "translate-x-[18px]") : ""
         }`}
       />

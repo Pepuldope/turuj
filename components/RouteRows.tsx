@@ -1,16 +1,28 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { Reveal } from "@/components/Reveal";
 import { formatDuration } from "@/lib/format";
 import type { RouteBrief } from "@/lib/tripSchema";
 import { useTripSettings } from "@/lib/tripSettings";
 import { formatKm, isClearlyShorter, pickWalk, walkMinutes } from "@/lib/walkFacts";
 import type { RouteWalk } from "@/lib/walkFacts";
 import { useTripAccess } from "@/components/TripAccess";
+import { focusOnMap } from "@/lib/mapFocus";
+import { markRoutePicked } from "@/lib/planUi";
+import { usePlanDay } from "@/lib/planDay";
+import { routeNote } from "@/lib/routeNote";
+import type { RouteNote } from "@/lib/routeNote";
+import { UiIcon } from "@/components/UiIcon";
 import { setHoveredRoute, useHoveredRoute } from "@/lib/routeHover";
 import { BusOk, Dot, NoParkingChip, routeAccess, routeLabel } from "@/components/routeBits";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { routeNameIn } from "@/lib/lang";
+import { useTownParam } from "@/components/TripBackLink";
+import { swapRoute } from "@/components/CameFrom";
+import { langPath } from "@/lib/lang";
+import { VisitMark } from "@/components/VisitMark";
+import { useWalkedRoutes } from "@/lib/visits";
 
 export interface RouteNumbers {
   min: number;
@@ -40,29 +52,70 @@ export function useRouteNumbers(routes: RouteBrief[], walks: Record<string, Rout
   );
 }
 
+const PREFETCH_MAX = 6;
+
 /** The routes as rows; the one under the pointer (here or on the map) gets an outline and lights up on the map. */
-export function RouteRows({ routes, at, walks }: { routes: RouteBrief[]; at: number; walks: Record<string, RouteWalk> }) {
+export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; at: number; walks: Record<string, RouteWalk>; shown?: number[] }) {
   const hovered = useHoveredRoute();
+  const town = useTownParam();
   const numbers = useRouteNumbers(routes, walks, routes[at]?.slug ?? null);
   const t = useT();
   const lang = useLang();
+  const day = usePlanDay();
+  // A check by the name of a route the visitor walked (Peter, 25 Nov 2026, C213).
+  const walked = useWalkedRoutes();
+  // The tapped row is marked at once; the new page (a server render) takes a moment and only then changes `at`.
+  const [tapped, setTapped] = useState<{ slug: string; at: number } | null>(null);
+  const picked = tapped && tapped.at === at ? tapped.slug : null;
+  // Pages of the sibling routes are loaded ahead (whole, not just their shell) while the list is open,
+  // so a tap finds its page ready (a route switch hitched on the round trip). At most a handful.
+  let ahead = 0;
+  // The extra rows roll out under "Zobraziť ďalšie" (Peter, 17 Nov), so every row is a Reveal that is open when it is shown.
   return routes.map((r, i) => (
-    <li key={r.slug}>
+    <Reveal as="li" key={r.slug} open={!shown || shown.includes(i)}>
       <LangLink
-        href={`/trasa/${r.slug}`}
-        aria-current={i === at ? "page" : undefined}
+        // Opened from a town page, the town stays with the trip, so its back link still leads there (C170).
+        href={`/trasa/${r.slug}${town ? `?z=${town.id}` : ""}`}
+        // English copies of the other routes are not offered to search engines (noindex, lib/seo.ts): don't send them there.
+        rel={lang === "en" && r.variant_of ? "nofollow" : undefined}
+        prefetch={i !== at && ++ahead <= PREFETCH_MAX ? true : undefined}
+        aria-current={(picked ? r.slug === picked : i === at) ? "page" : undefined}
         scroll={false}
-        onMouseEnter={() => setHoveredRoute(i === at ? null : r.slug)}
-        onMouseLeave={() => setHoveredRoute(null)}
-        onClick={() => setHoveredRoute(null)}
-        className={`flex items-center gap-3 px-3.5 py-2.5 outline-offset-[-2px] ${i === at ? "bg-[var(--accent-soft)]" : ""} ${
+        // Another route of the same trip takes this page's place: trying routes never piles up pages to go back through (Peter, 1 Dec 2026).
+        replace
+        // A mouse that drifts a few pixels between press and release starts dragging the link instead of
+        // clicking it ("I hover instead of clicking", Peter, 2026-11-11): the rows are not draggable.
+        draggable={false}
+        // A real mouse only: iPhone Safari fires mouseenter on the first tap, and a tap that changes the page (outline,
+        // map highlight) counts as a hover there, so it needed a second tap to open the route (Peter, 15 Nov, C173).
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHoveredRoute(i === at ? null : r.slug)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setHoveredRoute(null)}
+        onClick={(e) => {
+          setHoveredRoute(null);
+          if (i !== at) setTapped({ slug: r.slug, at });
+          if (i !== at) swapRoute(langPath(lang, `/trasa/${r.slug}`));
+          // The page changes to that route's, the plan card stays as it is (lib/planUi.ts).
+          markRoutePicked(r.slug, e.currentTarget.closest("section")?.getBoundingClientRect().top ?? 0);
+          // The map beside it fits the chosen route's whole line.
+          const lons = r.up.map((p) => p[0]);
+          const lats = r.up.map((p) => p[1]);
+          if (r.up.length > 1) focusOnMap({ scope: "routes", location: { lat: lats[0], lon: lons[0] }, fit: [{ lat: Math.min(...lats), lon: Math.min(...lons) }, { lat: Math.max(...lats), lon: Math.max(...lons) }] });
+        }}
+        className={`flex flex-col px-3 py-2 select-none outline-offset-[-2px] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${(picked ? r.slug === picked : i === at) ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--segment-bg)]"} ${
           hovered === r.slug ? "outline-2 outline-[var(--accent)] outline" : ""
         }`}
       >
+        <span className="flex items-center gap-2.5">
         <Dot i={i} />
-        <span className="flex min-w-0 flex-col">
+        <span className="flex min-w-0 flex-col leading-snug">
           <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[15px] font-bold">
             {routeNameIn(lang, routeLabel(r))}
+            {walked.has(r.slug) && (
+              <>
+                <VisitMark done />
+                <span className="sr-only">{t("boli ste tu")}</span>
+              </>
+            )}
             {!r.parking && <NoParkingChip />}
           </span>
           <span className="text-[13px] text-[var(--muted)]">
@@ -75,9 +128,44 @@ export function RouteRows({ routes, at, walks }: { routes: RouteBrief[]; at: num
             {numbers[i].km} · +{numbers[i].ascentM} m
           </span>
         </span>
+        </span>
+        {/* Its own line under the row, so it has the full width (3 lines at 360 px beside the text). */}
+          {/* The chosen day's light for this route's walk, not tied to a time: Kedy comes after this step (Peter, 2026-11-12). */}
+          {day && !day.loading && day.plan && <DayNote note={routeNote(day.plan.sunrise, day.plan.sunset, numbers[i].min)} dayWord={day.dayWord} leadMs={day.leadMs} />}
       </LangLink>
-    </li>
+    </Reveal>
   ));
+}
+
+/** "09:50" less the ride, to the 5 minutes before, as "7:25"; the time itself without one. */
+function leaveBy(latestWalk: string, leadMs: number): string {
+  const [h, m] = latestWalk.split(":").map(Number);
+  const min = leadMs > 0 ? Math.floor((h * 60 + m - leadMs / 60000) / 5) * 5 : h * 60 + m;
+  const at = Math.max(0, min);
+  return `${Math.floor(at / 60)}:${String(at % 60).padStart(2, "0")}`;
+}
+
+/** One small note: the route needs an early start or is too long for the day (nothing when it fits). */
+function DayNote({ note, dayWord, leadMs }: { note: RouteNote; dayWord: string; leadMs: number }) {
+  const t = useT();
+  // A route that fits the day says nothing (Peter, 2026-11-14): no note, no empty gap.
+  if (note.kind === "ok") return null;
+  // A note, not a warning (DESIGN-BRIEF §2, Peter 2026-11-12): plain muted text with a clock, no colour, no sign.
+  return (
+    <span className="mt-1.5 flex items-center gap-1 text-[12.5px] leading-tight text-[var(--muted)]">
+      <UiIcon name="clock" size={14} />
+      <span>
+        {note.kind === "too-long" ? (
+          t("na {day} pridlhá", { day: dayWord })
+        ) : (
+          <>
+            {/* With a leg before the walk (a drive, the way to the stop) the note speaks the departure, like the Kedy step (Peter, 2026-11-13). */}
+            {t(leadMs > 0 ? "dlhá · vyrazte do" : "dlhá · začnite do")}&nbsp;<span className="font-data">{leaveBy(note.latest, leadMs)}</span>
+          </>
+        )}
+      </span>
+    </span>
+  );
 }
 
 /**
@@ -101,6 +189,8 @@ export function ShorterRouteHint({ routes, at, walks }: { routes: RouteBrief[]; 
     <LangLink
       href={`/trasa/${r.slug}`}
       scroll={false}
+      replace
+      onClick={() => swapRoute(langPath(lang, `/trasa/${r.slug}`))}
       className="flex items-center gap-3 rounded-[var(--radius-card)] border border-[var(--ok)] bg-[var(--ok-bg)] px-3.5 py-2.5 text-[var(--ok)]"
     >
       <Dot i={best} />

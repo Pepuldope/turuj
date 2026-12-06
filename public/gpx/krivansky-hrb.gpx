@@ -96,8 +96,8 @@
     <trkpt lat="49.155914" lon="19.983565"><ele>1848</ele></trkpt>
     <trkpt lat="49.155794" lon="19.983840"><ele>1851</ele></trkpt>
     <trkpt lat="49.155712" lon="19.984430"><ele>1858</ele></trkpt>
-    <trkpt lat="49.155729" lon="19.984714"><ele>1862</ele></trkpt>
-    <trkpt lat="49.155792" lon="19.984962"><ele>1865</ele></trkpt>
+    <trkpt lat="49.155711" lon="19.984580"><ele>1860</ele></trkpt>
+    <trkpt lat="49.155767" lon="19.984903"><ele>1864</ele></trkpt>
     <trkpt lat="49.156253" lon="19.985660"><ele>1886</ele></trkpt>
     <trkpt lat="49.156619" lon="19.986387"><ele>1904</ele></trkpt>
     <trkpt lat="49.156793" lon="19.986852"><ele>1911</ele></trkpt>
@@ -106,6 +106,14 @@
     <trkpt lat="49.157405" lon="19.988456"><ele>1948</ele></trkpt>
     <trkpt lat="49.157446" lon="19.988716"><ele>1951</ele></trkpt>
     <trkpt lat="49.157760" lon="19.989771"><ele>1975</ele></trkpt>
+    <trkpt lat="49.158096" lon="19.989160"><ele>1984</ele></trkpt>
+    <trkpt lat="49.158330" lon="19.988914"><ele>1988</ele></trkpt>
+    <trkpt lat="49.158375" lon="19.989158"><ele>1986</ele></trkpt>
+    <trkpt lat="49.158206" lon="19.989681"><ele>1989</ele></trkpt>
+    <trkpt lat="49.158375" lon="19.989158"><ele>1986</ele></trkpt>
+    <trkpt lat="49.158330" lon="19.988914"><ele>1988</ele></trkpt>
+    <trkpt lat="49.158096" lon="19.989160"><ele>1984</ele></trkpt>
+    <trkpt lat="49.157760" lon="19.989771"><ele>1975</ele></trkpt>
     <trkpt lat="49.157446" lon="19.988716"><ele>1951</ele></trkpt>
     <trkpt lat="49.157405" lon="19.988456"><ele>1948</ele></trkpt>
     <trkpt lat="49.157207" lon="19.987683"><ele>1932</ele></trkpt>
@@ -113,8 +121,8 @@
     <trkpt lat="49.156793" lon="19.986852"><ele>1911</ele></trkpt>
     <trkpt lat="49.156619" lon="19.986387"><ele>1904</ele></trkpt>
     <trkpt lat="49.156253" lon="19.985660"><ele>1886</ele></trkpt>
-    <trkpt lat="49.155792" lon="19.984962"><ele>1865</ele></trkpt>
-    <trkpt lat="49.155729" lon="19.984714"><ele>1862</ele></trkpt>
+    <trkpt lat="49.155767" lon="19.984903"><ele>1864</ele></trkpt>
+    <trkpt lat="49.155711" lon="19.984580"><ele>1860</ele></trkpt>
     <trkpt lat="49.155712" lon="19.984430"><ele>1858</ele></trkpt>
     <trkpt lat="49.155794" lon="19.983840"><ele>1851</ele></trkpt>
     <trkpt lat="49.155914" lon="19.983565"><ele>1848</ele></trkpt>
@@ -478,6 +486,14 @@
     <trkpt lat="49.157765" lon="19.991869"><ele>2001</ele></trkpt>
     <trkpt lat="49.157770" lon="19.991149"><ele>1993</ele></trkpt>
     <trkpt lat="49.157801" lon="19.990808"><ele>1992</ele></trkpt>
+    <trkpt lat="49.157760" lon="19.989771"><ele>1975</ele></trkpt>
+    <trkpt lat="49.158096" lon="19.989160"><ele>1984</ele></trkpt>
+    <trkpt lat="49.158330" lon="19.988914"><ele>1988</ele></trkpt>
+    <trkpt lat="49.158375" lon="19.989158"><ele>1986</ele></trkpt>
+    <trkpt lat="49.158206" lon="19.989681"><ele>1989</ele></trkpt>
+    <trkpt lat="49.158375" lon="19.989158"><ele>1986</ele></trkpt>
+    <trkpt lat="49.158330" lon="19.988914"><ele>1988</ele></trkpt>
+    <trkpt lat="49.158096" lon="19.989160"><ele>1984</ele></trkpt>
     <trkpt lat="49.157760" lon="19.989771"><ele>1975</ele></trkpt>
     <trkpt lat="49.157801" lon="19.990808"><ele>1992</ele></trkpt>
     <trkpt lat="49.157770" lon="19.991149"><ele>1993</ele></trkpt>
@@ -1007,6 +1023,14 @@
     <trkpt lat="49.157765" lon="19.991869"><ele>2001</ele></trkpt>
     <trkpt lat="49.157770" lon="19.991149"><ele>1993</ele></trkpt>
     <trkpt lat="49.157801" lon="19.990808"><ele>1992</ele></trkpt>
+    <trkpt lat="49.157760" lon="19.989771"><ele>1975</ele></trkpt>
+    <trkpt lat="49.158096" lon="19.989160"><ele>1984</ele></trkpt>
+    <trkpt lat="49.158330" lon="19.988914"><ele>1988</ele></trkpt>
+    <trkpt lat="49.158375" lon="19.989158"><ele>1986</ele></trkpt>
+    <trkpt lat="49.158206" lon="19.989681"><ele>1989</ele></trkpt>
+    <trkpt lat="49.158375" lon="19.989158"><ele>1986</ele></trkpt>
+    <trkpt lat="49.158330" lon="19.988914"><ele>1988</ele></trkpt>
+    <trkpt lat="49.158096" lon="19.989160"><ele>1984</ele></trkpt>
     <trkpt lat="49.157760" lon="19.989771"><ele>1975</ele></trkpt>
     <trkpt lat="49.157801" lon="19.990808"><ele>1992</ele></trkpt>
     <trkpt lat="49.157770" lon="19.991149"><ele>1993</ele></trkpt>

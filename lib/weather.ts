@@ -81,6 +81,23 @@ export function baseSymbol(code: string): string {
   return code.replace(/_(day|night|polartwilight)$/, "");
 }
 
+/**
+ * Only the steps that touch one Slovak calendar day (until 6:00 the next morning), so a saved
+ * trip keeps its day's forecast offline without storing the whole nine days.
+ */
+export function forecastForDay(forecast: WeatherForecast, date: string): WeatherForecast {
+  const [y, mo, d] = date.split("-").map(Number);
+  const a = zonedDate(y, mo, d).getTime();
+  const b = zonedDate(y, mo, d + 1, 6).getTime();
+  return {
+    updated: forecast.updated,
+    steps: forecast.steps.filter((s) => {
+      const t = new Date(s.t).getTime();
+      return t < b && t + s.hours * HOUR > a;
+    }),
+  };
+}
+
 /** Summary of the steps that overlap [from, to]; null when the forecast doesn't reach that far. */
 export function summarize(forecast: WeatherForecast, from: Date, to: Date): WeatherSummary | null {
   const a = from.getTime();
@@ -193,6 +210,8 @@ export interface WeatherNote {
   text: string;
   /** Storms, heavy rain, heavy snow: dangerous on a mountain. Wind and frost are light notes. */
   strong: boolean;
+  /** The frost note (it can turn into the all-day one: frostAllDay). */
+  frost?: boolean;
 }
 
 const hhmm = clockShort;
@@ -233,8 +252,31 @@ export function weatherNotes(below: WeatherForecast, top: WeatherForecast | null
   const wind = Math.round(Math.max(0, ...all.map((s) => s.wind)));
   if (wind >= 15) out.push({ text: tr(lang, "Silný vietor (do {wind} m/s), na hrebeni ešte silnejší.", { wind }), strong: false });
   const cold = Math.min(...all.map((s) => s.temp));
-  if (cold <= 0 && !snow) out.push({ text: tr(lang, "Mráz: chodník môže byť zľadovatený."), strong: false });
+  if (cold <= 0 && !snow) out.push({ text: tr(lang, "Mráz: chodník môže byť zľadovatený."), strong: false, frost: true });
   return out;
+}
+
+/**
+ * True when every start between sunrise and sunset (the walk of the same length, in half-hour steps) still has frost
+ * on the walk, so a different time cannot clear the frost note (hours without a forecast count as no way out). A walk longer than the daylight is checked as it is.
+ */
+export function frostAllDay(below: WeatherForecast, top: WeatherForecast | null, from: Date, to: Date, sunrise: Date, sunset: Date): boolean {
+  const len = to.getTime() - from.getTime();
+  // The coldest hour of the walk started at `a` (up at the goal when that forecast has it); null without a forecast.
+  const coldest = (f: WeatherForecast, a: number) => {
+    const temps = f.steps.filter((s) => s.symbol !== null && new Date(s.t).getTime() < a + len && new Date(s.t).getTime() + s.hours * HOUR > a).map((s) => s.temp);
+    return temps.length ? Math.min(...temps) : null;
+  };
+  const frosty = (a: number) => {
+    const cold = (top ? coldest(top, a) : null) ?? coldest(below, a);
+    return cold === null || cold <= 0;
+  };
+  const step = 30 * 60 * 1000;
+  const first = Math.ceil(sunrise.getTime() / step) * step;
+  const last = sunset.getTime() - len;
+  if (last < first) return frosty(from.getTime());
+  for (let a = first; a <= last; a += step) if (!frosty(a)) return false;
+  return true;
 }
 
 export interface TripWeatherReport {
@@ -248,7 +290,7 @@ export interface TripWeatherReport {
   /** When the worst weather comes ("13:00–15:00"); null when it is the whole time or it is fine weather. */
   worstWhen: string | null;
   /** Any rain, sleet or snow at all: when and the most per hour. */
-  wet: { when: string; mmPerHour: number; snow: boolean } | null;
+  wet: { when: string; mmPerHour: number; snow: boolean; sleet: boolean } | null;
 }
 
 /**
@@ -299,9 +341,22 @@ export function tripWeatherReport(
           when: span(wetSteps),
           mmPerHour: Math.round(Math.max(...wetSteps.map((s) => s.rain / s.hours)) * 10) / 10,
           snow: wetSteps.every((s) => /snow/.test(s.symbol!)),
+          sleet: wetSteps.some((s) => /sleet/.test(s.symbol!)),
         }
       : null,
   };
+}
+
+/**
+ * A newer forecast laid over a kept copy: MET's forecast starts at the current hour, so on the trip day a fresh one has
+ * lost the hours already gone. Those are kept from the copy (every step that starts before the fresh one's first), the
+ * rest is the fresh forecast. Without a copy, the fresh one as it is.
+ */
+export function mergeForecast(kept: WeatherForecast | null | undefined, fresh: WeatherForecast): WeatherForecast {
+  if (!kept?.steps.length || !fresh.steps.length) return fresh.steps.length ? fresh : (kept ?? fresh);
+  const first = new Date(fresh.steps[0].t).getTime();
+  const gone = kept.steps.filter((s) => new Date(s.t).getTime() < first);
+  return gone.length ? { updated: fresh.updated, steps: [...gone, ...fresh.steps] } : fresh;
 }
 
 /** The same Slovak clock time `n` calendar days later (a plain +24 h would slip an hour across a clock change). */

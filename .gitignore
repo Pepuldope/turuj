@@ -65,3 +65,12 @@ public/data/photo-thumbs.json
 public/data/photo-keys.json
 public/data/home-list.json
 /layout-check/
+# Trail overview tiles, cut at build time (scripts/line-tiles.mjs)
+public/data/trails/t/
+# Self-hosted Commons photos (scripts/fetch-photos.mjs, CI only)
+public/photos/c/
+
+# Generated share pictures (scripts/share-pics.ts, CI only)
+public/og/p/
+# Which share picture each no-photo place has (scripts/share-pics.ts, CI only)
+data/share-terrain.json

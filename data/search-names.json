@@ -1,0 +1,7 @@
+{
+  "_comment": "Names people type into Google, by trip slug (lib/searchNames.ts). name = the page's place name; osm = the map's name, kept as alternateName. Add a place only when its map name is one nobody searches, or when it takes a famous place's name.",
+  "mohyla-generala-milana-rastislava-stefanika": { "name": "Bradlo", "osm": "Mohyla generála Milana Rastislava Štefánika" },
+  "bradlo": { "name": "Bradlo pri Trebichave", "osm": "Bradlo" },
+  "chata-generala-milana-rastislava-stefanika": { "name": "Chata M. R. Štefánika", "osm": "Chata generála Milana Rastislava Štefánika" },
+  "zniev": { "name": "Znievsky hrad", "osm": "Hrad Zniev" }
+}

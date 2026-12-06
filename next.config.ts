@@ -15,7 +15,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://tiles.openfreemap.org https://thumb.wikimedia.org https://upload.wikimedia.org",
   "font-src 'self' data:",
-  "connect-src 'self' https://tiles.openfreemap.org https://nominatim.openstreetmap.org https://cloud.umami.is https://api-gateway.umami.dev https://cloudflareinsights.com",
+  "connect-src 'self' https://tiles.openfreemap.org https://nominatim.openstreetmap.org https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev https://cloudflareinsights.com",
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
   "frame-src 'none'",
@@ -33,6 +33,8 @@ const CSP = [
 // via public/_headers.
 const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "DENY" },
+  // HTTPS only from the first visit on (no includeSubDomains: other subdomains may come later).
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "Content-Security-Policy", value: CSP },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -65,12 +67,17 @@ const nextConfig: NextConfig = {
   // turuj.sk for good (301/308), so shared links keep working and Google moves its index over.
   // Not /api/: an open tab or the service worker on the old address still reaches it there.
   async redirects() {
-    return OLD_HOSTS.map((host) => ({
-      source: "/:path((?!api/).*)",
-      has: [{ type: "host" as const, value: host }],
-      destination: "https://turuj.sk/:path",
-      permanent: true,
-    }));
+    return [
+      ...OLD_HOSTS.map((host) => ({
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://turuj.sk/:path",
+        permanent: true,
+      })),
+      // A loop page's "compare routes" once linked one level too deep; Google still asks for these (404s, 30 Nov 2026).
+      { source: "/trasa/:slug/okruh/cesty", destination: "/trasa/:slug/cesty", permanent: true },
+      { source: "/en/trasa/:slug/okruh/cesty", destination: "/en/trasa/:slug/cesty", permanent: true },
+    ];
   },
   async headers() {
     return [

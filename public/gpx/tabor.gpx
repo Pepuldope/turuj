@@ -2,15 +2,15 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Tábor</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Tábor</name><desc>tabor</desc><trkseg>
-    <trkpt lat="49.305280" lon="18.784457"><ele>359</ele></trkpt>
-    <trkpt lat="49.305230" lon="18.784457"><ele>359</ele></trkpt>
+    <trkpt lat="49.305178" lon="18.784090"><ele>358</ele></trkpt>
+    <trkpt lat="49.305318" lon="18.784232"><ele>359</ele></trkpt>
     <trkpt lat="49.305481" lon="18.783741"><ele>358</ele></trkpt>
     <trkpt lat="49.306106" lon="18.784381"><ele>361</ele></trkpt>
     <trkpt lat="49.306157" lon="18.784252"><ele>361</ele></trkpt>
     <trkpt lat="49.305986" lon="18.784081"><ele>361</ele></trkpt>
     <trkpt lat="49.306101" lon="18.783838"><ele>360</ele></trkpt>
     <trkpt lat="49.306318" lon="18.784061"><ele>360</ele></trkpt>
-    <trkpt lat="49.306336" lon="18.784021"><ele>360</ele></trkpt>
+    <trkpt lat="49.306336" lon="18.784020"><ele>360</ele></trkpt>
     <trkpt lat="49.307277" lon="18.784995"><ele>360</ele></trkpt>
     <trkpt lat="49.307290" lon="18.785048"><ele>359</ele></trkpt>
     <trkpt lat="49.309307" lon="18.787123"><ele>360</ele></trkpt>
@@ -118,22 +118,22 @@
     <trkpt lat="49.309307" lon="18.787123"><ele>360</ele></trkpt>
     <trkpt lat="49.307290" lon="18.785048"><ele>359</ele></trkpt>
     <trkpt lat="49.307277" lon="18.784995"><ele>360</ele></trkpt>
-    <trkpt lat="49.306336" lon="18.784021"><ele>360</ele></trkpt>
+    <trkpt lat="49.306336" lon="18.784020"><ele>360</ele></trkpt>
     <trkpt lat="49.306318" lon="18.784061"><ele>360</ele></trkpt>
     <trkpt lat="49.306101" lon="18.783838"><ele>360</ele></trkpt>
     <trkpt lat="49.305986" lon="18.784081"><ele>361</ele></trkpt>
     <trkpt lat="49.306157" lon="18.784252"><ele>361</ele></trkpt>
     <trkpt lat="49.306106" lon="18.784381"><ele>361</ele></trkpt>
     <trkpt lat="49.305481" lon="18.783741"><ele>358</ele></trkpt>
-    <trkpt lat="49.305230" lon="18.784457"><ele>359</ele></trkpt>
-    <trkpt lat="49.305280" lon="18.784457"><ele>359</ele></trkpt>
+    <trkpt lat="49.305318" lon="18.784232"><ele>359</ele></trkpt>
+    <trkpt lat="49.305178" lon="18.784090"><ele>358</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Tábor</name><desc>tabor-kysucke-nove-mesto-ina-cesta</desc><trkseg>
-    <trkpt lat="49.305280" lon="18.784457"><ele>359</ele></trkpt>
-    <trkpt lat="49.305230" lon="18.784457"><ele>359</ele></trkpt>
-    <trkpt lat="49.305274" lon="18.784354"><ele>359</ele></trkpt>
-    <trkpt lat="49.304415" lon="18.783535"><ele>357</ele></trkpt>
-    <trkpt lat="49.303934" lon="18.783005"><ele>358</ele></trkpt>
+  <trk><name>Tábor</name><desc>tabor-kysucke-nove-mesto-ina-cesta-2</desc><trkseg>
+    <trkpt lat="49.305178" lon="18.784090"><ele>358</ele></trkpt>
+    <trkpt lat="49.305048" lon="18.783957"><ele>357</ele></trkpt>
+    <trkpt lat="49.304989" lon="18.784092"><ele>358</ele></trkpt>
+    <trkpt lat="49.304043" lon="18.783142"><ele>357</ele></trkpt>
+    <trkpt lat="49.303808" lon="18.782807"><ele>358</ele></trkpt>
     <trkpt lat="49.303189" lon="18.781702"><ele>357</ele></trkpt>
     <trkpt lat="49.302714" lon="18.781168"><ele>359</ele></trkpt>
     <trkpt lat="49.303234" lon="18.780025"><ele>358</ele></trkpt>
@@ -289,11 +289,11 @@
     <trkpt lat="49.303234" lon="18.780025"><ele>358</ele></trkpt>
     <trkpt lat="49.302714" lon="18.781168"><ele>359</ele></trkpt>
     <trkpt lat="49.303189" lon="18.781702"><ele>357</ele></trkpt>
-    <trkpt lat="49.303934" lon="18.783005"><ele>358</ele></trkpt>
-    <trkpt lat="49.304415" lon="18.783535"><ele>357</ele></trkpt>
-    <trkpt lat="49.305274" lon="18.784354"><ele>359</ele></trkpt>
-    <trkpt lat="49.305230" lon="18.784457"><ele>359</ele></trkpt>
-    <trkpt lat="49.305280" lon="18.784457"><ele>359</ele></trkpt>
+    <trkpt lat="49.303808" lon="18.782807"><ele>358</ele></trkpt>
+    <trkpt lat="49.304043" lon="18.783142"><ele>357</ele></trkpt>
+    <trkpt lat="49.304989" lon="18.784092"><ele>358</ele></trkpt>
+    <trkpt lat="49.305048" lon="18.783957"><ele>357</ele></trkpt>
+    <trkpt lat="49.305178" lon="18.784090"><ele>358</ele></trkpt>
   </trkseg></trk>
   <trk><name>Tábor</name><desc>tabor-neslusa</desc><trkseg>
     <trkpt lat="49.309716" lon="18.748479"><ele>421</ele></trkpt>

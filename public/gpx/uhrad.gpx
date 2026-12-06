@@ -50,7 +50,11 @@
     <trkpt lat="48.651967" lon="18.030832"><ele>673</ele></trkpt>
     <trkpt lat="48.651798" lon="18.030628"><ele>677</ele></trkpt>
     <trkpt lat="48.651640" lon="18.030510"><ele>681</ele></trkpt>
-    <trkpt lat="48.651444" lon="18.030483"><ele>681</ele></trkpt>
+    <trkpt lat="48.651190" lon="18.030487"><ele>681</ele></trkpt>
+    <trkpt lat="48.651299" lon="18.030826"><ele>682</ele></trkpt>
+    <trkpt lat="48.651362" lon="18.031291"><ele>683</ele></trkpt>
+    <trkpt lat="48.651299" lon="18.030826"><ele>682</ele></trkpt>
+    <trkpt lat="48.651190" lon="18.030487"><ele>681</ele></trkpt>
     <trkpt lat="48.651640" lon="18.030510"><ele>681</ele></trkpt>
     <trkpt lat="48.651798" lon="18.030628"><ele>677</ele></trkpt>
     <trkpt lat="48.651967" lon="18.030832"><ele>673</ele></trkpt>
@@ -378,7 +382,9 @@
     <trkpt lat="48.650317" lon="18.030061"><ele>690</ele></trkpt>
     <trkpt lat="48.650802" lon="18.030410"><ele>683</ele></trkpt>
     <trkpt lat="48.651190" lon="18.030487"><ele>681</ele></trkpt>
-    <trkpt lat="48.651444" lon="18.030483"><ele>681</ele></trkpt>
+    <trkpt lat="48.651299" lon="18.030826"><ele>682</ele></trkpt>
+    <trkpt lat="48.651362" lon="18.031291"><ele>683</ele></trkpt>
+    <trkpt lat="48.651299" lon="18.030826"><ele>682</ele></trkpt>
     <trkpt lat="48.651190" lon="18.030487"><ele>681</ele></trkpt>
     <trkpt lat="48.650802" lon="18.030410"><ele>683</ele></trkpt>
     <trkpt lat="48.650317" lon="18.030061"><ele>690</ele></trkpt>
@@ -753,7 +759,11 @@
     <trkpt lat="48.651967" lon="18.030832"><ele>673</ele></trkpt>
     <trkpt lat="48.651798" lon="18.030628"><ele>677</ele></trkpt>
     <trkpt lat="48.651640" lon="18.030510"><ele>681</ele></trkpt>
-    <trkpt lat="48.651444" lon="18.030483"><ele>681</ele></trkpt>
+    <trkpt lat="48.651190" lon="18.030487"><ele>681</ele></trkpt>
+    <trkpt lat="48.651299" lon="18.030826"><ele>682</ele></trkpt>
+    <trkpt lat="48.651362" lon="18.031291"><ele>683</ele></trkpt>
+    <trkpt lat="48.651299" lon="18.030826"><ele>682</ele></trkpt>
+    <trkpt lat="48.651190" lon="18.030487"><ele>681</ele></trkpt>
     <trkpt lat="48.651640" lon="18.030510"><ele>681</ele></trkpt>
     <trkpt lat="48.651798" lon="18.030628"><ele>677</ele></trkpt>
     <trkpt lat="48.651967" lon="18.030832"><ele>673</ele></trkpt>

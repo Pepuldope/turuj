@@ -38,7 +38,7 @@ jobs:
       # (the weekly run stops otherwise, keeping last week's trips).
       - name: Find the rule places on the map
         run: |
-          curl -fsSL --retry 3 -o slovakia.osm.pbf https://download.geofabrik.de/europe/slovakia-latest.osm.pbf
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o slovakia.osm.pbf https://download.geofabrik.de/europe/slovakia-latest.osm.pbf
           python -m pipeline.run --pbf slovakia.osm.pbf --rules-only
 
   build:
@@ -63,7 +63,7 @@ jobs:
       - name: Download OpenStreetMap extract (Geofabrik, Slovakia)
         run: |
           mkdir -p osrm
-          curl -fsSL --retry 3 -o osrm/slovakia.osm.pbf https://download.geofabrik.de/europe/slovakia-latest.osm.pbf
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o osrm/slovakia.osm.pbf https://download.geofabrik.de/europe/slovakia-latest.osm.pbf
           ls -la osrm
           TS=$(python -c "import osmium; r = osmium.io.Reader('osrm/slovakia.osm.pbf', osmium.osm.NOTHING); print(r.header().get('osmosis_replication_timestamp', '')); r.close()")
           echo "OSM_TS=$TS" >> "$GITHUB_ENV"
@@ -155,7 +155,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Lay the fresh files on top of the branch as it is now, so a newer
           # data commit or code push never conflicts: the new build replaces it.
-          OUT="public/data/trips public/data/drive public/data/map public/data/search.json data/towns.json data/trip-variants.json data/pipeline-report.md public/gpx pipeline/slugs.json"
+          OUT="public/data/trips public/data/drive public/data/map public/data/search.json data/towns.json data/trip-variants.json data/slug-redirects.json data/trip-lastmod.json data/pipeline-report.md public/gpx pipeline/slugs.json"
           for attempt in 1 2 3; do
             rm -rf "$RUNNER_TEMP/out" && mkdir -p "$RUNNER_TEMP/out"
             tar cf "$RUNNER_TEMP/out/new.tar" $OUT

@@ -1,0 +1,34 @@
+name: IndexNow
+
+# Tells Bing, Yandex and the other IndexNow engines about the URLs in the live sitemaps (G2),
+# once a deploy to main has succeeded: new ones each time, all of them once a week. The key file public/<key>.txt ships with the site.
+# Never runs on branches or previews; "Run workflow" does it by hand.
+
+on:
+  workflow_run:
+    workflows: [Deploy]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # What was sent last time (scripts/indexnow.mjs --state): new URLs on each deploy, the full list weekly.
+      # Caches can't be overwritten, so each run saves under its own key and the next one restores the newest.
+      - uses: actions/cache/restore@v6
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+      - run: node scripts/indexnow.mjs --state .indexnow-state.json
+      - uses: actions/cache/save@v6
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.run_id }}

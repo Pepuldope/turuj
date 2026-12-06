@@ -20,13 +20,21 @@ import datetime as dt
 import io
 import json
 import sys
+import time
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
 
 
 VERSION = 1
+# The last known file, used when the catalogue cannot be asked (see find_feed).
 FEED_URL = "https://data.slovensko.sk/download?id=c4918871-2860-4e6f-bf67-55e5c902785d"
+# The catalogue's SPARQL endpoint (the same one its website uses) and ŽSR's publisher id (its company number).
+SPARQL_URL = "https://data.slovensko.sk/api/sparql"
+ZSR_PUBLISHER = "https://data.gov.sk/id/legal-subject/31364501"
+UA = "Turuj rail timetable (https://github.com/Pepuldope/turuj)"
+MAX_CANDIDATES = 5
 AGENCY_SHORT = {
     "Železničná spoločnosť Slovensko, a.s.": "ZSSK",
     "RegioJet,a.s.": "RegioJet",
@@ -88,11 +96,24 @@ def feed_end(z):
     return max(ends) if ends else None
 
 
+def feed_start(z):
+    """First day the feed has timetables for: feed_info's start date, else the first calendar day."""
+    names = z.namelist()
+    if "feed_info.txt" in names:
+        start = next(_rows(z, "feed_info.txt"), {}).get("feed_start_date")
+        if start:
+            return _date(start)
+    starts = [_date(r["start_date"]) for r in _rows(z, "calendar.txt")] if "calendar.txt" in names else []
+    starts += [_date(r["date"]) for r in _rows(z, "calendar_dates.txt") if r["exception_type"] == "1"] if "calendar_dates.txt" in names else []
+    return min(starts) if starts else None
+
+
 def build(z, today, n_days):
     # Days past the feed's end (the yearly timetable change in December) have no trains in it yet:
     # leave them out, so the site says "no timetable for this day yet" instead of "no train".
-    end = feed_end(z)
-    days = [d for d in (today + dt.timedelta(days=i) for i in range(n_days)) if end is None or d <= end]
+    # The same for days before its start: the next year's file is out before its first day.
+    start, end = feed_start(z), feed_end(z)
+    days = [d for d in (today + dt.timedelta(days=i) for i in range(n_days)) if (start is None or d >= start) and (end is None or d <= end)]
     runs = service_days(z, days)
 
     agencies, agency_ix = [], {}
@@ -154,13 +175,68 @@ def build(z, today, n_days):
         generated_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         feed_version=feed.get("feed_version"),
         feed_end=feed.get("feed_end_date"),
-        attribution="Cestovný poriadok: ŽSR, data.slovensko.sk (CC0)",
+        attribution="Cestovný poriadok: ŽSR, data.slovensko.sk (CC BY)",
         days=[d.strftime("%Y%m%d") for d in days],
         agencies=agencies,
         stations=stations,
         services=services,
         trips=out,
     )
+
+
+def keep_old_days(old, new, today):
+    """`new` with the days before its first day taken from `old`, the timetable file of the last run.
+
+    The next year's file replaces this year's in the catalogue days before it starts (the change is in
+    mid-December). Switching to it at once would leave the days until then without trains; the last
+    run's file still has them."""
+    if not old or old.get("version") != VERSION or not new["days"]:
+        return new
+    first, now = new["days"][0], today.strftime("%Y%m%d")
+    keep = [i for i, d in enumerate(old.get("days", [])) if now <= d < first]
+    if not keep:
+        return new
+    days = [old["days"][i] for i in keep] + new["days"]
+    agencies = list(new["agencies"])
+    stations = [list(s) for s in new["stations"]]
+    station_ix = {tuple(s): i for i, s in enumerate(stations)}
+    services, service_ix = [], {}
+
+    def service(mask):
+        if mask not in service_ix:
+            service_ix[mask] = len(services)
+            services.append(mask)
+        return service_ix[mask]
+
+    trips = [[label, name, agency, service("0" * len(keep) + new["services"][svc]), flat] for label, name, agency, svc, flat in new["trips"]]
+    kept = 0
+    for label, name, agency, svc, flat in old["trips"]:
+        mask = "".join(old["services"][svc][i] for i in keep)
+        if "1" not in mask:
+            continue
+        operator = old["agencies"][agency]
+        if operator not in agencies:
+            agencies.append(operator)
+        flat = list(flat)
+        for j in range(0, len(flat), 3):
+            station = tuple(old["stations"][flat[j]])
+            if station not in station_ix:
+                station_ix[station] = len(stations)
+                stations.append(list(station))
+            flat[j] = station_ix[station]
+        trips.append([label, name, agencies.index(operator), service(mask + "0" * len(new["days"])), flat])
+        kept += 1
+    trips.sort(key=lambda t: (t[4][2], t[0]))
+    log(f"the new file starts on {first}: kept {kept} trains for {days[0]}..{days[len(keep) - 1]} from the last run")
+    return {**new, "days": days, "agencies": agencies, "stations": stations, "services": services, "trips": trips}
+
+
+def read_last(root):
+    """The timetable file of the last run; None when there is none or it cannot be read."""
+    try:
+        return json.loads((Path(root) / "public" / "data" / "rail" / "timetable.json").read_text())
+    except (OSError, ValueError):
+        return None
 
 
 def write(root, data):
@@ -174,6 +250,82 @@ def write(root, data):
     return out / "timetable.json"
 
 
+def http_get(url, timeout=120, tries=3, headers=None):
+    last = None
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA} | (headers or {})), timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # network trouble: retry, then let the caller decide
+            last = e
+            time.sleep(2 * (i + 1))
+    raise last
+
+
+def discover_urls(get=http_get):
+    """Download addresses of the GTFS files ŽSR lists in the national catalogue, most recently updated dataset first.
+
+    Each new yearly timetable is a new file with a new download id, so the id cannot be pinned."""
+    query = f"""
+    PREFIX dcat: <http://www.w3.org/ns/dcat#>
+    PREFIX dct: <http://purl.org/dc/terms/>
+    SELECT ?url ?mod WHERE {{
+      ?ds a dcat:Dataset ; dct:publisher <{ZSR_PUBLISHER}> ; dcat:distribution ?dist .
+      OPTIONAL {{ ?ds dct:modified ?mod }}
+      ?dist dcat:downloadURL ?url ; dct:title ?title .
+      FILTER(CONTAINS(LCASE(STR(?title)), "gtfs"))
+    }} ORDER BY DESC(?mod) LIMIT 20"""
+    raw = get(SPARQL_URL + "?" + urllib.parse.urlencode({"query": query}), timeout=60, headers={"Accept": "application/sparql-results+json"})
+    rows = json.loads(raw)["results"]["bindings"]
+    urls = []
+    for row in rows:
+        u = row["url"]["value"]
+        if u.startswith("https://data.slovensko.sk/download?id=") and u not in urls:
+            urls.append(u)
+    return urls
+
+
+def newest_feed(blobs):
+    """The (url, blob) whose timetable runs latest (feed end, then feed version); ties keep the earlier one."""
+    best, best_key = None, None
+    for url, blob in blobs:
+        try:
+            with zipfile.ZipFile(io.BytesIO(blob)) as z:
+                end = feed_end(z)
+                version = next(_rows(z, "feed_info.txt"), {}).get("feed_version", "") if "feed_info.txt" in z.namelist() else ""
+        except Exception as e:
+            log(f"skipping {url}: not a usable GTFS zip ({e})")
+            continue
+        log(f"candidate {url}: timetable until {end}, version {version or '?'}")
+        key = (end or dt.date.min, version)
+        if best_key is None or key > best_key:
+            best, best_key = (url, blob), key
+    return best
+
+
+def find_feed(get=http_get):
+    """Download the newest ŽSR GTFS file listed in the catalogue; the fixed FEED_URL when that fails. Never raises
+    because of discovery, so the weekly job keeps working."""
+    try:
+        urls = discover_urls(get)[:MAX_CANDIDATES]
+        log(f"catalogue lists {len(urls)} GTFS file(s)")
+        blobs = []
+        for u in urls:
+            try:
+                blobs.append((u, get(u)))
+            except Exception as e:
+                log(f"could not download {u}: {e}")
+        picked = newest_feed(blobs)
+        if picked:
+            log(f"using {picked[0]}")
+            return picked[1]
+        log("no usable file in the catalogue")
+    except Exception as e:
+        log(f"discovery failed ({type(e).__name__}: {e})")
+    log(f"falling back to the fixed file {FEED_URL}")
+    return get(FEED_URL)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--gtfs", help="local GTFS zip; downloaded from data.slovensko.sk when omitted")
@@ -184,12 +336,11 @@ def main(argv=None):
     if a.gtfs:
         blob = Path(a.gtfs).read_bytes()
     else:
-        log(f"downloading {FEED_URL}")
-        with urllib.request.urlopen(FEED_URL, timeout=120) as r:
-            blob = r.read()
+        blob = find_feed()
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         data = build(z, today, a.days)
+    data = keep_old_days(read_last(a.root), data, today)
     if not data["trips"]:
         log("no trains in the feed for the coming days; keeping the old file")
         return 1

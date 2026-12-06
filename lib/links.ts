@@ -3,13 +3,12 @@
  * navigation hand-offs (Google Maps, Mapy.com) and the cp.sk timetable search.
  * Pure, so the wording and parameters are unit tested.
  */
-import { DIFFICULTY_LABEL, formatDuration } from "@/lib/format";
 import { tr } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 import { haversineM } from "@/lib/geo";
+import { formatDistance, formatDuration } from "@/lib/format";
 import type { LatLng } from "@/lib/types";
 import type { StartPoint } from "@/lib/userLocation";
-import { clockShort } from "@/lib/zoned";
 
 /** The start as a town name for sharing; null for an unnamed GPS fix (we never share coordinates). */
 export function startTown(start: Pick<StartPoint, "label" | "source"> | null, gpsTown?: string | null): string | null {
@@ -17,8 +16,6 @@ export function startTown(start: Pick<StartPoint, "label" | "source"> | null, gp
   if (start.source === "gps") return gpsTown ?? null;
   return start.label.split(",")[0].trim() || null;
 }
-
-const hhmm = clockShort;
 
 /**
  * Query keys of a shared plan: /trasa/pajstun?den=2026-10-17&stretnutie=09:40&deti=1&p=1
@@ -86,46 +83,49 @@ export function readSharedPlan(search: string): SharedPlan | null {
   };
 }
 
+/** The walk in three numbers, as the trip page states them. */
+export interface WalkFacts {
+  distanceM: number;
+  /** Walking time of the whole walk, minutes, no breaks. */
+  walkMin: number;
+  ascentM: number;
+}
+
 export interface ShareTextInput {
   name: string;
   /** "sobota 17. 10." */
   dayLabel: string;
   withKids: boolean;
-  /** When the walk starts: the meeting time. */
-  meet: Date;
-  /** Where: "na parkovisku", "na zastávke Píla"; null = at the trail (no ride, nothing to meet at). */
-  place: string | null;
-  /** Back where the walk started. */
-  end: Date;
-  /** Where the walk ends, matching `place`: by car "pri aute", by bus "na zastávke". */
-  endPlace: "car" | "stop" | null;
-  /** The hike ends before sunset. Otherwise the message warns instead of promising daylight. */
-  inDaylight: boolean;
-  hikeMin: number;
-  difficulty: keyof typeof DIFFICULTY_LABEL;
+  /** The trail is closed on the shared day: the message says so right under the title (safety, kept on purpose). */
+  closedOnDay?: boolean;
+  /** Length, walking time and climb: one line that is true for whoever reads it. */
+  facts?: WalkFacts;
   url: string;
 }
 
 /**
- * Chat-ready plan, one fact a line. Only times that hold for everyone: friends leave from
- * different places, so the message has the meeting time, not the sender's departure or home time.
+ * Chat-ready message: the title line, one line of walk facts and the trip's link (Peter, 15 Nov 2026: the longer message
+ * with the meeting place and times was confusing; the trip page holds the plan. 21 Nov, C78 + C74: length, walking time
+ * and climb come back as one line, because they are true whoever receives it: a friend, family, or someone only told
+ * where the group is going). No times and nothing about the reader. The closure warning stays on a closed day, because
+ * closure data is safety data.
  */
 export function shareText(i: ShareTextInput, lang: Lang = "sk"): string {
   const t = (sk: string) => tr(lang, sk);
-  const meet = i.place ? `${hhmm(i.meet)} ${t("stretnutie")} ${i.place}` : `${hhmm(i.meet)} ${t("začiatok túry")}`;
-  const endWord = t(i.endPlace === "car" ? "späť pri aute" : i.endPlace === "stop" ? "späť na zastávke" : "koniec túry");
-  const walk = tr(lang, "{t} chôdze, {level}", { t: formatDuration(i.hikeMin).replaceAll("\u00a0", " "), level: t(DIFFICULTY_LABEL[i.difficulty]).toLowerCase() });
-  // Step by step, one fact a line (Peter, 2026-10-28: a plain "share trip" message for anyone).
   return [
     `${i.name} · ${i.dayLabel}${i.withKids ? t(" (s deťmi)") : ""}`,
-    `• ${meet}`,
-    `• ${walk}`,
-    `• ${hhmm(i.end)} ${endWord}`,
-    ...(i.inDaylight ? [] : [t("Pozor, z túry zídete až po západe slnka.")]),
-    "",
-    t("Celý plán a kedy vyraziť z tvojho miesta:"),
-    i.url,
+    ...(i.closedOnDay ? [t("Pozor, chodník je v tento deň uzavretý.")] : []),
+    // Plain spaces: chat apps show a non-breaking space as an odd gap or break the line at it anyway.
+    ...(i.facts
+      ? [tr(lang, "{km} · {t} chôdze · +{up} m", { km: formatDistance(i.facts.distanceM, lang), t: formatDuration(i.facts.walkMin), up: String(i.facts.ascentM) }).replaceAll("\u00a0", " ")]
+      : []),
+    `${t("Výlet je na turuj.sk:")} ${i.url}`,
   ].join("\n");
+}
+
+/** A pin on the map: opens in whichever maps app the phone has. */
+export function pinLink(p: LatLng): string {
+  return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
 }
 
 /** "na parkovisku", or with its name when the parking has one ("na parkovisku Pod Kriváňom"). */
@@ -135,8 +135,10 @@ export function parkingPlace(name: string | null, lang: Lang = "sk"): string {
   return own ? `na parkovisku ${own}` : "na parkovisku";
 }
 
-export function googleMapsUrl(to: LatLng): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${to.lat},${to.lon}&travelmode=driving`;
+/** Without `from`, Google starts from where the phone is (best for navigating from right here). */
+export function googleMapsUrl(to: LatLng, from: LatLng | null = null): string {
+  const origin = from ? `&origin=${from.lat},${from.lon}` : "";
+  return `https://www.google.com/maps/dir/?api=1${origin}&destination=${to.lat},${to.lon}&travelmode=driving`;
 }
 
 /** The walk itself, as the trip page hands it to a maps app: [lat, lon] points of the trail. */

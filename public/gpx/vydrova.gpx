@@ -2,7 +2,9 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Roklina Vydrová</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Roklina Vydrová</name><desc>vydrova</desc><trkseg>
-    <trkpt lat="48.746478" lon="19.654553"><ele>540</ele></trkpt>
+    <trkpt lat="48.746466" lon="19.654411"><ele>539</ele></trkpt>
+    <trkpt lat="48.746385" lon="19.654379"><ele>540</ele></trkpt>
+    <trkpt lat="48.746354" lon="19.654485"><ele>541</ele></trkpt>
     <trkpt lat="48.746022" lon="19.654346"><ele>544</ele></trkpt>
     <trkpt lat="48.744874" lon="19.654231"><ele>560</ele></trkpt>
     <trkpt lat="48.743835" lon="19.654498"><ele>582</ele></trkpt>
@@ -102,6 +104,8 @@
     <trkpt lat="48.743835" lon="19.654498"><ele>582</ele></trkpt>
     <trkpt lat="48.744874" lon="19.654231"><ele>560</ele></trkpt>
     <trkpt lat="48.746022" lon="19.654346"><ele>544</ele></trkpt>
-    <trkpt lat="48.746478" lon="19.654553"><ele>540</ele></trkpt>
+    <trkpt lat="48.746354" lon="19.654485"><ele>541</ele></trkpt>
+    <trkpt lat="48.746385" lon="19.654379"><ele>540</ele></trkpt>
+    <trkpt lat="48.746466" lon="19.654411"><ele>539</ele></trkpt>
   </trkseg></trk>
 </gpx>

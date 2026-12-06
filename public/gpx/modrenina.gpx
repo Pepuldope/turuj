@@ -61,10 +61,11 @@
     <trkpt lat="49.233743" lon="20.746717"><ele>623</ele></trkpt>
     <trkpt lat="49.234271" lon="20.746316"><ele>622</ele></trkpt>
     <trkpt lat="49.234904" lon="20.745581"><ele>619</ele></trkpt>
-    <trkpt lat="49.235111" lon="20.745211"><ele>618</ele></trkpt>
-    <trkpt lat="49.235305" lon="20.745013"><ele>617</ele></trkpt>
+    <trkpt lat="49.235123" lon="20.745213"><ele>618</ele></trkpt>
+    <trkpt lat="49.235307" lon="20.745047"><ele>617</ele></trkpt>
+    <trkpt lat="49.235676" lon="20.744919"><ele>617</ele></trkpt>
     <trkpt lat="49.236088" lon="20.744838"><ele>616</ele></trkpt>
-    <trkpt lat="49.236622" lon="20.744614"><ele>614</ele></trkpt>
+    <trkpt lat="49.236577" lon="20.744626"><ele>614</ele></trkpt>
     <trkpt lat="49.237165" lon="20.744631"><ele>612</ele></trkpt>
     <trkpt lat="49.237296" lon="20.744537"><ele>612</ele></trkpt>
     <trkpt lat="49.237557" lon="20.744113"><ele>615</ele></trkpt>
@@ -288,10 +289,11 @@
     <trkpt lat="49.237557" lon="20.744113"><ele>615</ele></trkpt>
     <trkpt lat="49.237296" lon="20.744537"><ele>612</ele></trkpt>
     <trkpt lat="49.237165" lon="20.744631"><ele>612</ele></trkpt>
-    <trkpt lat="49.236622" lon="20.744614"><ele>614</ele></trkpt>
+    <trkpt lat="49.236577" lon="20.744626"><ele>614</ele></trkpt>
     <trkpt lat="49.236088" lon="20.744838"><ele>616</ele></trkpt>
-    <trkpt lat="49.235305" lon="20.745013"><ele>617</ele></trkpt>
-    <trkpt lat="49.235111" lon="20.745211"><ele>618</ele></trkpt>
+    <trkpt lat="49.235676" lon="20.744919"><ele>617</ele></trkpt>
+    <trkpt lat="49.235307" lon="20.745047"><ele>617</ele></trkpt>
+    <trkpt lat="49.235123" lon="20.745213"><ele>618</ele></trkpt>
     <trkpt lat="49.234904" lon="20.745581"><ele>619</ele></trkpt>
     <trkpt lat="49.234271" lon="20.746316"><ele>622</ele></trkpt>
     <trkpt lat="49.233743" lon="20.746717"><ele>623</ele></trkpt>
@@ -319,7 +321,7 @@
   </trkseg></trk>
   <trk><name>Modrenina</name><desc>modrenina-stara-lubovna-vendo-park</desc><trkseg>
     <trkpt lat="49.306054" lon="20.686679"><ele>524</ele></trkpt>
-    <trkpt lat="49.306065" lon="20.686742"><ele>524</ele></trkpt>
+    <trkpt lat="49.306063" lon="20.686739"><ele>524</ele></trkpt>
     <trkpt lat="49.305628" lon="20.687027"><ele>525</ele></trkpt>
     <trkpt lat="49.305232" lon="20.687219"><ele>525</ele></trkpt>
     <trkpt lat="49.305088" lon="20.687276"><ele>526</ele></trkpt>
@@ -503,7 +505,7 @@
     <trkpt lat="49.305088" lon="20.687276"><ele>526</ele></trkpt>
     <trkpt lat="49.305232" lon="20.687219"><ele>525</ele></trkpt>
     <trkpt lat="49.305628" lon="20.687027"><ele>525</ele></trkpt>
-    <trkpt lat="49.306065" lon="20.686742"><ele>524</ele></trkpt>
+    <trkpt lat="49.306063" lon="20.686739"><ele>524</ele></trkpt>
     <trkpt lat="49.306054" lon="20.686679"><ele>524</ele></trkpt>
   </trkseg></trk>
 </gpx>

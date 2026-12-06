@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import type { DayPlan } from "@/lib/dayPlan";
 import { formatDuration, formatDurationShort, formatTime } from "@/lib/format";
-import { LAND, seasonDetails, seasonOf, seeded, snowSvg } from "@/lib/season";
+import { publishDayMoment, UNMARKED_COLOUR } from "@/lib/dayClock";
+import { LAND, seasonDetails, seasonOf, seeded } from "@/lib/season";
 import { UI_ICON, iconEdge } from "@/lib/uiIcons";
-import { MARKING_COLOR } from "@/lib/mapLayers";
+import { MARKING_COLOR, MARKING_LABEL } from "@/lib/mapLayers";
 import { KIND_ICON } from "@/lib/kindIcons";
-import { POI_COLOUR } from "@/lib/palette";
+import { GOAL_COLOUR, POI_COLOUR } from "@/lib/palette";
 import { sunAltitude } from "@/lib/sun";
 import { GOAL_WORDS } from "@/lib/tripProfile";
 import { LAPSE_PER_M, baseSymbol, skyKind, weatherAt, weatherWords } from "@/lib/weather";
@@ -18,6 +19,7 @@ import type { TripProfile } from "@/lib/tripProfile";
 import type { LatLng } from "@/lib/types";
 import { hourOf } from "@/lib/zoned";
 import { useLang, useT } from "@/lib/i18n";
+import { reducedMotion } from "@/lib/motion";
 
 const MIN = 60000;
 const HOUR = 60 * MIN;
@@ -30,10 +32,16 @@ const PAD = 8;
 const SLIDER_KNOB = 36;
 /** Zoomed in on a short trip, the dial still shows at least this many hours. */
 const ZOOM_MIN_H = 6;
+/** Walk lens: on a short trip the walk gets this share of the dial's width, the rides squeeze into the rest. */
+const LENS_WALK = 0.66;
+/** A short trip's dial shows at least this many hours. */
+const LENS_MIN_H = 1.5;
 /** A trip window wider than this share of the whole day shows the whole day. */
 const ZOOM_UNDER = 0.7;
 /** How long "Play" takes to run through the whole day, ms. */
 const PLAY_MS = 10000;
+/** Steps of the phone slider. */
+const SLIDE = 1000;
 // The picture is a sky, so it keeps its own day colours in dark mode too.
 const INK = "#14233b";
 const WALKER = "#1769d1";
@@ -48,16 +56,14 @@ const EDGE = {
 // The white night car keeps its headlights: amber instead of the icon's white.
 const CAR_AT_NIGHT = UI_ICON.car.replaceAll('fill="#fff"', 'fill="#f4a51c"');
 
-const UNMARKED = "#55627a";
-const LATE = "#9a4a06";
-/** The marking colours as the legend names them. */
-const MARKING_WORD: Record<string, string> = {
-  [MARKING_COLOR.red]: "červená značka",
-  [MARKING_COLOR.blue]: "modrá značka",
-  [MARKING_COLOR.green]: "zelená značka",
-  [MARKING_COLOR.yellow]: "žltá značka",
-  [MARKING_COLOR.black]: "čierna značka",
-  [UNMARKED]: "bez značky",
+const UNMARKED = UNMARKED_COLOUR;
+/** The marking you are on as the readout says it ("po červenej"); unmarked is said plainly. */
+const MARKING_SHORT: Record<string, string> = {
+  [MARKING_COLOR.red]: MARKING_LABEL.red,
+  [MARKING_COLOR.blue]: MARKING_LABEL.blue,
+  [MARKING_COLOR.green]: MARKING_LABEL.green,
+  [MARKING_COLOR.yellow]: MARKING_LABEL.yellow,
+  [MARKING_COLOR.black]: MARKING_LABEL.black,
 };
 
 /** Sky colours by sun height (degrees): [height, top, horizon]. */
@@ -103,6 +109,8 @@ interface Props {
   byTrain?: boolean;
   /** Forecast at the trail start, asked for at the start's height; drawn into the sky when given. */
   weather?: WeatherForecast | null;
+  /** Draw its own small legend under the slider. The plan turns it off and shows one combined legend under the map and the dial (DayMapLegend). */
+  legend?: boolean;
 }
 
 interface WalkPoint {
@@ -118,7 +126,7 @@ interface WalkPoint {
  * a timeline of the whole trip, and the walk is drawn as the trail's own
  * height profile. Hover (or drag on touch) to move through the day.
  */
-export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = false, weather = null }: Props) {
+export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = false, weather = null, legend = true }: Props) {
   // `t` is the moment on the dial here, so the translator is `tx`.
   const tx = useT();
   const lang = useLang();
@@ -158,10 +166,47 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
       if (lo > dayLo) lo -= HOUR;
       if (hi - lo < ZOOM_MIN_H * HOUR && hi < dayHi) hi += HOUR;
     }
-    if (hi - lo > ZOOM_UNDER * (dayHi - dayLo)) [lo, hi] = [dayLo, dayHi];
+    const whole = hi - lo > ZOOM_UNDER * (dayHi - dayLo);
+    if (whole) [lo, hi] = [dayLo, dayHi];
     lo = Math.max(lo, dayLo);
     hi = Math.min(hi, dayHi);
-    const x = (t: number) => PAD + ((t - lo) / (hi - lo)) * (W - 2 * PAD);
+    // Walk lens (Peter, 2026-11-02: short trips still looked bad): a short trip's walk takes most of
+    // the width and the rides there and back squeeze into the edges, so the hill is always big.
+    // The rides are only ever squeezed, never stretched.
+    let lens = false;
+    if (!whole && he > hs) {
+      let llo = Math.min(hs, Math.floor((first - 15 * MIN) / (15 * MIN)) * 15 * MIN);
+      let lhi = Math.max(he, Math.ceil((home + 15 * MIN) / (15 * MIN)) * 15 * MIN);
+      // A very short walk still shows a little of the day around it.
+      while (lhi - llo < LENS_MIN_H * HOUR) [llo, lhi] = [llo - 15 * MIN, lhi + 15 * MIN];
+      [lo, hi] = [Math.max(llo, dayLo), Math.min(lhi, dayHi)];
+      lens = (he - hs) / (hi - lo) < LENS_WALK;
+    }
+    const inner = W - 2 * PAD;
+    const sideL = hs - lo;
+    const sideR = hi - he;
+    // Dial x at each knot: the window's ends and, with the lens, the walk's start and end.
+    const knots: [number, number][] = lens
+      ? [
+          [lo, PAD],
+          [hs, PAD + (1 - LENS_WALK) * inner * (sideL / (sideL + sideR || 1))],
+          [he, W - PAD - (1 - LENS_WALK) * inner * (sideR / (sideL + sideR || 1))],
+          [hi, W - PAD],
+        ]
+      : [
+          [lo, PAD],
+          [hi, W - PAD],
+        ];
+    const piece = (v: number, a: 0 | 1) => {
+      let i = 1;
+      while (i < knots.length - 1 && v > knots[i][a]) i++;
+      const [p, q] = [knots[i - 1], knots[i]];
+      const b = (1 - a) as 0 | 1;
+      return p[b] + ((v - p[a]) / (q[a] - p[a] || 1)) * (q[b] - p[b]);
+    };
+    const x = (t: number) => piece(t, 0);
+    /** The moment at dial x (the inverse of x). */
+    const tAt = (px: number) => piece(px, 1);
 
     const points = profile?.points ?? [
       { ele: 0, at: 0, colour: null },
@@ -193,9 +238,17 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
     const peak = altAt((sunrise + sunset) / 2);
     const arcH = Math.min(HOR - 10, Math.max(80, rise + 48) + 18 * Math.min(1, peak / 66));
     const y = (alt: number) => HOR - ((Math.max(alt, -3) - h0) / (peak - h0)) * arcH;
-    const arcPts: [number, number][] = [[x(sunrise), HOR]];
-    for (let t = sunrise + 5 * MIN; t < sunset - 2 * MIN; t += 5 * MIN) arcPts.push([x(t), y(altAt(t))]);
-    arcPts.push([x(sunset), HOR]);
+    // With the walk lens the arc is drawn on an even clock across the picture, not through the lens:
+    // through it, two hours around noon (when the sun hardly climbs) were stretched over most of the
+    // width and the rides squeezed beside them, so the arc became a flat table with sharp corners
+    // (Peter, 2026-11-11). The sun glides along this arc above the time line (`sunY`); the walk, the
+    // ruler and the sky colours keep the real times and heights.
+    const tLin = (px: number) => lo + ((px - PAD) / inner) * (hi - lo);
+    const arcX = lens ? (t: number) => PAD + ((t - lo) / (hi - lo)) * inner : x;
+    const sunY = (px: number) => y(altAt(lens ? tLin(px) : tAt(px)));
+    const arcPts: [number, number][] = [[arcX(sunrise), HOR]];
+    for (let t = sunrise + 5 * MIN; t < sunset - 2 * MIN; t += 5 * MIN) arcPts.push([arcX(t), y(altAt(t))]);
+    arcPts.push([arcX(sunset), HOR]);
     const arc = arcPts.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`).join("");
     // Dashes sized so the line starts and ends with a dash on the dots, not a gap.
     let arcLen = 0;
@@ -214,8 +267,30 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
       walk.map((p) => `L${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("") +
       `L${walk[walk.length - 1].x.toFixed(1)},${HOR}Z`;
 
-    const hours: number[] = [];
-    for (let t = lo; t <= hi; t += HOUR) hours.push(t);
+    // The ruler: whole hours; with the lens a tick every quarter hour along the walk, a label every half
+    // hour, and the departure and home times at the edges.
+    const ticks: { t: number; major: boolean; text?: string; bold?: boolean }[] = [];
+    if (lens || hi - lo <= 4 * HOUR) {
+      const rides = first < hs || home > he;
+      const near = (t: number) => rides && (Math.abs(x(t) - x(first)) < 30 || Math.abs(x(t) - x(home)) < 30);
+      for (let t = Math.ceil((lens ? hs : lo) / (15 * MIN)) * 15 * MIN; t <= (lens ? he : hi); t += 15 * MIN) {
+        const major = t % (30 * MIN) === 0;
+        // No half-hour label crowding the departure and home times.
+        ticks.push({ t, major, text: major && !near(t) ? formatTime(new Date(t)) : undefined });
+      }
+      if (rides) {
+        ticks.push({ t: first, major: true, text: formatTime(new Date(first)), bold: true });
+        ticks.push({ t: home, major: true, text: formatTime(new Date(home)), bold: true });
+      }
+    } else {
+      const every = hi - lo <= 9 * HOUR ? 1 : 3;
+      for (let t = lo; t <= hi; t += HOUR) {
+        const major = hourOf(t) % every === 0;
+        ticks.push({ t, major, text: major ? `${hourOf(t)}:00` : undefined });
+      }
+    }
+    // Where the lens changes scale: a small break mark on the ruler.
+    const breaks = lens ? [hs, he].filter((t) => t > first && t < home).map((t) => x(t)) : [];
 
     // Season: hill colour, snow on the top, trees or flowers on the ground away from the hill.
     const season = seasonOf(new Date(hs));
@@ -229,39 +304,47 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
       spots.push([sx0, HOR + 1 + r() * 2]);
     }
     const deco = seasonDetails(season, r, (i) => spots[i], spots.length);
-    const snow = season === "zima" ? snowSvg(W, HOR, 9, 20) : "";
     const topY = Math.min(...walk.map((p) => p.y));
     const capY = topY + (HOR - topY) * 0.28;
-    // The snow line: tongues of snow reaching down the gullies and rock showing between them,
-    // softly rounded (Peter, 2026-10-22: a straight cut looked unlike a mountain).
+    // The snow line: sharp, angled tongues of snow down the gullies with rock between them, like the
+    // winter pictures (Peter, 29 Nov 2026: the softly rounded edge looked odd; before, 22 Oct: a straight cut looked unlike a mountain).
     const cr = seeded(9);
-    const pts: [number, number][] = [];
+    let capEdge = `M0,0 H${W}`;
     for (let cx = W; cx > 0; ) {
-      pts.push([cx, capY + (cr() < 0.5 ? 1 : -1) * (2 + cr() * 6) + (cr() < 0.25 ? 5 : 0)]);
-      cx -= 9 + cr() * 9;
+      const step = 7 + cr() * 8;
+      const down = cr() < 0.35 ? 6 + cr() * 7 : 2 + cr() * 3;
+      // A point reaching down, then a notch back up: straight lines only, so every corner is sharp.
+      capEdge += ` L${cx.toFixed(1)},${(capY - 1 - cr() * 3).toFixed(1)} L${Math.max(0, cx - step * 0.45).toFixed(1)},${(capY + down).toFixed(1)}`;
+      cx -= step;
     }
-    pts.push([0, capY]);
-    // A smooth curve through the points (Catmull-Rom), so the edge has no sharp corners.
-    let capEdge = `M0,0 H${W} V${pts[0][1].toFixed(1)}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const [a, b, c, d] = [pts[Math.max(0, i - 1)], pts[i], pts[i + 1], pts[Math.min(pts.length - 1, i + 2)]];
-      const c1 = [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6];
-      const c2 = [c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6];
-      capEdge += ` C${c1.map((v) => v.toFixed(1)).join(",")} ${c2.map((v) => v.toFixed(1)).join(",")} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
-    }
-    capEdge += " Z";
+    capEdge += ` L0,${capY.toFixed(1)} Z`;
 
     const sky = weather ? weatherSkySvg(weather, lo, hi, x, HOR, (at) => sunAltitude(new Date(at), sun.lat, sun.lon) < -3) : null;
 
     // The added stops: where on the hill the walk stands still, and when.
+    // The profile line's height at dial x (the walk runs left to right).
+    const yAtX = (px: number) => {
+      const i = walk.findIndex((p) => p.x >= px);
+      if (i <= 0) return walk[Math.max(0, i)].y;
+      const [a, b] = [walk[i - 1], walk[i]];
+      return a.y + ((b.y - a.y) * (px - a.x)) / (b.x - a.x || 1);
+    };
     const pauses = (profile?.pauses ?? []).map((pa) => {
       const t0 = hs + pa.from * (he - hs);
       const t1 = hs + pa.to * (he - hs);
-      const i = Math.max(0, walk.findIndex((p) => p.t >= t0));
-      return { t0, t1, name: pa.name, kind: pa.kind, icon: pa.icon, x: x((t0 + t1) / 2), x0: x(t0), x1: x(t1), y: walk[i].y };
+      const mid = x((t0 + t1) / 2);
+      // At least a few pixels wide, so a short stop on a long day still shows; drawn along the profile line itself,
+      // so a stretch wider than the level part follows the slope instead of floating off it (Peter, 17 Nov, C188).
+      const half = Math.max(3, (x(t1) - x(t0)) / 2);
+      const [xa, xb] = [mid - half, mid + half];
+      const line = [[xa, yAtX(xa)], ...walk.filter((p) => p.x > xa && p.x < xb).map((p) => [p.x, p.y]), [xb, yAtX(xb)]];
+      return { t0, t1, name: pa.name, kind: pa.kind, icon: pa.icon, goal: pa.goal, x: mid, y: yAtX(mid), d: "M" + line.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join("L") };
     });
 
-    return { lo, hi, x, y, walk, pauses, sky, goal: walk[goalIndex], goalT: walk[goalIndex].t, arc, dash, ridge, hill, hours, season, deco, snow, capY, capEdge };
+    // The flag stands in the middle of the time spent at the goal (C190), not at its start (Peter, 17 Nov).
+    const goalStay = pauses.find((pa) => pa.goal);
+    const flag = goalStay ? { x: goalStay.x, y: goalStay.y } : { x: walk[goalIndex].x, y: walk[goalIndex].y };
+    return { lo, hi, x, tAt, y, arcX, sunY, walk, pauses, sky, flag, goal: walk[goalIndex], goalT: walk[goalIndex].t, arc, dash, ridge, hill, ticks, breaks, season, deco, capY, capEdge };
   }, [first, home, hs, he, sunrise, sunset, dusk, plan.dawn, profile, sun.lat, sun.lon, weather]);
   const land = LAND[scene.season];
   const sunR = 8.5 * land.sunScale;
@@ -288,10 +371,12 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
 
   useEffect(() => {
     if (!playing) return;
-    // The whole day in about ten seconds; from where the dial stands, or from the start once it reached the end.
+    // The whole day in about ten seconds. The first play runs from the very start (it began mid-day at the goal,
+    // Peter, 15 Nov, C171); later ones from where the dial stands, or from the start once it reached the end.
     const span = scene.hi - scene.lo;
     const at = scrubRef.current ?? restT;
-    let from = at >= scene.hi - span / 50 ? scene.lo : at;
+    let from = !playedRef.current || at >= scene.hi - span / 50 ? scene.lo : at;
+    playedRef.current = true;
     let last = performance.now();
     let raf = requestAnimationFrame(function step(now) {
       from = Math.min(scene.hi, from + ((now - last) / PLAY_MS) * span);
@@ -306,13 +391,36 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
   }, [playing]);
   const scrubRef = useRef(scrub);
   scrubRef.current = scrub;
+  const playedRef = useRef(false);
+  // When the mouse leaves, the moment eases back to the resting time over 300 ms instead of snapping (Peter, 17 Nov);
+  // with reduced motion it still snaps. Any new touch of the dial cancels the glide.
+  const backRaf = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(backRaf.current), []);
+  const easeBack = () => {
+    cancelAnimationFrame(backRaf.current);
+    const from = scrubRef.current;
+    if (from === null) return;
+    if (reducedMotion()) return setScrub(null);
+    const t0 = performance.now();
+    backRaf.current = requestAnimationFrame(function step(now) {
+      const f = Math.min(1, (now - t0) / 300);
+      if (f < 1) {
+        setScrub(from + (restT - from) * (1 - Math.pow(1 - f, 3)));
+        backRaf.current = requestAnimationFrame(step);
+      } else setScrub(null);
+    });
+  };
   // Any touch on the dial takes over from the playing day.
   const take = (at: number | null) => {
+    cancelAnimationFrame(backRaf.current);
     setPlaying(false);
     setScrub(at);
   };
 
   const t = Math.max(scene.lo, Math.min(scene.hi, scrub ?? intro ?? restT));
+  // The day map above follows this moment with its walker (lib/dayClock.ts).
+  useEffect(() => publishDayMoment(t), [t]);
+  useEffect(() => () => publishDayMoment(null), []);
   const alt = sunAltitude(new Date(t), sun.lat, sun.lon);
   // The weather at this moment greys the sky and dims the sun.
   const now = weather ? weatherAt(weather, t) : null;
@@ -329,12 +437,20 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
   // The slider spans the dial's full width, but its knob centre can only travel
   // from half a knob in on each side. Give it the times found at those two
   // points of the picture so the knob and the time line always line up.
+  // The slider runs 0..SLIDE over the knob's travel; each step is the time under that point of the
+  // picture, so it follows the walk lens too.
   const knob = SLIDER_KNOB / 2;
-  const span = (scene.hi - scene.lo) / (1 - (2 * PAD) / W);
-  const edgeT = sliderW > 2 * knob ? (knob / sliderW) * span - (PAD / W) * span : 0;
-  const slideLo = scene.lo + Math.max(0, edgeT);
-  const slideHi = scene.hi - Math.max(0, edgeT);
-  const sy = scene.y(alt);
+  const travel = sliderW > 2 * knob ? sliderW - 2 * knob : 0;
+  const slideX = (v: number) => (travel ? ((knob + (v / SLIDE) * travel) / sliderW) * W : PAD + (v / SLIDE) * (W - 2 * PAD));
+  const slideLo = Math.max(scene.lo, scene.tAt(slideX(0)));
+  const slideHi = Math.min(scene.hi, scene.tAt(slideX(SLIDE)));
+  const slideOf = (at: number) => {
+    const px = scene.x(Math.max(slideLo, Math.min(slideHi, at)));
+    const v = travel ? ((px / W) * sliderW - knob) / travel : (px - PAD) / (W - 2 * PAD);
+    return Math.round(Math.max(0, Math.min(1, v)) * SLIDE);
+  };
+  // On the drawn arc right above the time line (with the walk lens that is not quite the height at t).
+  const sy = scene.sunY(sx);
 
   const onTrail = t >= hs && t <= he;
   // In the dark sky the car turns light.
@@ -343,11 +459,14 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
   let walker: [number, number] = [sx, HOR];
   let climbed = 0;
   let height: number | null = null;
+  // The trail marking under the walker at this moment.
+  let markColour: string | null = null;
   if (onTrail) {
     const w = scene.walk;
     const i = Math.max(1, w.findIndex((p) => p.t >= t));
     const f = (t - w[i - 1].t) / (w[i].t - w[i - 1].t || 1);
     walker = [w[i - 1].x + (w[i].x - w[i - 1].x) * f, w[i - 1].y + (w[i].y - w[i - 1].y) * f];
+    markColour = w[i].colour;
     if (profile) {
       const ele = w[i - 1].ele + (w[i].ele - w[i - 1].ele) * f;
       climbed = ele - w[0].ele;
@@ -358,22 +477,15 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
   // With the walker right in front of the sun, its glow and white ring would sit round the head like a halo.
   const behindWalker = onTrail && Math.hypot(sx - walker[0], sy - (walker[1] - 18)) < sunR + 18;
   const temp = now ? Math.round(now.temp - climbed * LAPSE_PER_M) : null;
-  const tempW = temp === null ? 0 : 20 + `${temp}`.length * 7;
-  // Height on the trail at that moment (Peter: see how it changes along the route); "1 234 m n. m.".
-  const heightText = height === null ? null : tx("{m} m n. m.", { m: height.toLocaleString(lang === "en" ? "en-GB" : "sk-SK") });
-  const heightW = heightText ? 16 + heightText.length * 6.4 : 0;
-  const heightY = temp !== null ? 45 : 25;
+  // Height on the trail at that moment (Peter: see how it changes along the route): the number in the readout, "m n. m." small after it.
+  const heightText = height === null ? null : height.toLocaleString(lang === "en" ? "en-GB" : "sk-SK");
+  // The trail sign you are on: a small KST mark (white, colour, white) and its word.
+  const markText = markColour ? tx(MARKING_SHORT[markColour] ?? "bez značky") : null;
 
-  // The trail colours worth naming: a few metres of another colour at a junction would only puzzle.
-  const legendColours = useMemo(() => {
-    const share = new Map<string, number>();
-    const w = scene.walk;
-    for (let i = 1; i < w.length; i++) if (w[i].t <= sunset) share.set(w[i].colour, (share.get(w[i].colour) ?? 0) + (w[i].x - w[i - 1].x));
-    const total = [...share.values()].reduce((a, b) => a + b, 0) || 1;
-    return [...share].filter(([, len]) => len / total >= 0.05).map(([c]) => c);
-  }, [scene.walk, sunset]);
   // Standing at an added stop: the walker shows as that place's pin.
-  const atPause = onTrail ? scene.pauses.find((pa) => pa.kind && t >= pa.t0 && t <= pa.t1) : undefined;
+  const atPause = onTrail ? scene.pauses.find((pa) => (pa.kind || pa.goal) && t >= pa.t0 && t <= pa.t1) : undefined;
+  // Its pin: the place's colour and icon, or the goal's own while you are at the goal (C190).
+  const pausePin = atPause ? (atPause.kind ? { colour: POI_COLOUR[atPause.kind], icon: KIND_ICON[atPause.icon ?? atPause.kind] } : { colour: GOAL_COLOUR[atPause.goal!], icon: KIND_ICON[atPause.goal!] }) : null;
   const marker = onTrail ? "walker" : inCar ? (byBus ? (byTrain ? "train" : "bus") : "car") : "dot";
   const goalWords = profile ? GOAL_WORDS[profile.goalKind] : null;
   const what =
@@ -388,7 +500,9 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
         : t > he
           ? tx("Cesta domov")
           : scene.pauses.some((pa) => t >= pa.t0 && t <= pa.t1)
-            ? `${tx("Zastávka")}: ${tx(scene.pauses.find((pa) => t >= pa.t0 && t <= pa.t1)!.name)}`
+            ? scene.pauses.find((pa) => t >= pa.t0 && t <= pa.t1)!.goal && goalWords
+              ? `${tx(goalWords.at)}: ${profile!.goalName}`
+              : `${tx("Zastávka")}: ${tx(scene.pauses.find((pa) => t >= pa.t0 && t <= pa.t1)!.name)}`
             : Math.abs(t - scene.goalT) < 6 * MIN && goalWords
             ? `${tx(goalWords.at)}: ${profile!.goalName}`
             : t < scene.goalT
@@ -419,12 +533,15 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
   const timeAt = (clientX: number) => {
     const r = svgRef.current!.getBoundingClientRect();
     const vx = ((clientX - r.left) / r.width) * W;
-    return scene.lo + ((vx - PAD) / (W - 2 * PAD)) * (scene.hi - scene.lo);
+    return scene.tAt(vx);
   };
   const onMove = (e: ReactPointerEvent) => {
     if (dragging.current) take(timeAt(e.clientX));
     // A mouse just passing over does not stop a playing day (it is on its way to the button).
-    else if (e.pointerType === "mouse" && !playing) setScrub(timeAt(e.clientX));
+    else if (e.pointerType === "mouse" && !playing) {
+      cancelAnimationFrame(backRaf.current);
+      setScrub(timeAt(e.clientX));
+    }
   };
   const timeAtRef = useRef(timeAt);
   timeAtRef.current = timeAt;
@@ -455,6 +572,7 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
         if (!sideways) return;
       }
       if (e.cancelable) e.preventDefault();
+      cancelAnimationFrame(backRaf.current);
       setPlaying(false);
       setScrub(timeAtRef.current(clientX));
     };
@@ -477,7 +595,7 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
     <div
       className="touch-pan-y select-none [-webkit-touch-callout:none]"
       onPointerMove={onMove}
-      onPointerLeave={(e) => e.pointerType === "mouse" && !playing && setScrub(null)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && !playing && easeBack()}
     >
       <div className="relative">
       <svg
@@ -517,8 +635,8 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
             <circle key={`${x}-${y}`} cx={x} cy={y} r={1.1} fill="#fff" />
           ))}
         </g>
-        {/* Constant markup from lib/season.ts. */}
-        <g dangerouslySetInnerHTML={{ __html: scene.snow }} />
+        {/* No falling snow from the season alone: it snowed all winter, even above the clouds (Peter's testers, 29 Nov 2026).
+            Snow falls only where the forecast has it, from under the clouds (lib/weatherSky.ts). */}
         {scene.sky && <g dangerouslySetInnerHTML={{ __html: scene.sky.back }} />}
         <path d={scene.ridge} fill="#6d7fa6" opacity={0.18} />
         <clipPath id={capId}>
@@ -564,34 +682,39 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
           strokeWidth={4.6}
           strokeLinejoin="round"
         />
-        {scene.walk.slice(1).map((p, i) => {
-          const prev = scene.walk[i];
-          const late = p.t > sunset;
-          return (
-            <line
-              key={i}
-              x1={prev.x}
-              y1={prev.y}
-              x2={p.x}
-              y2={p.y}
-              stroke={late ? LATE : p.colour}
-              strokeWidth={2.6}
-              strokeLinecap="round"
-              strokeDasharray={late ? "3 2" : undefined}
-            />
-          );
-        })}
+        {/* After sunset each part keeps its trail-sign colour and is only dashed (Peter, 2026-11-14). The dashes run along a
+            whole same-coloured stretch, one path: on the short per-point lines the pattern restarted at every point and read as solid. */}
+        {(() => {
+          const out: ReactNode[] = [];
+          let run: { colour: string; pts: string[]; at: number } | null = null;
+          const flush = () => {
+            if (!run) return;
+            out.push(<path key={`late${run.at}`} d={"M" + run.pts.join("L")} fill="none" stroke={run.colour} strokeWidth={2.6} strokeDasharray="4 3" />);
+            run = null;
+          };
+          scene.walk.slice(1).forEach((p, i) => {
+            const prev = scene.walk[i];
+            if (p.t > sunset) {
+              if (run && run.colour !== p.colour) flush();
+              if (!run) run = { colour: p.colour, pts: [`${prev.x.toFixed(1)},${prev.y.toFixed(1)}`], at: i };
+              run.pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+              return;
+            }
+            flush();
+            out.push(<line key={i} x1={prev.x} y1={prev.y} x2={p.x} y2={p.y} stroke={p.colour} strokeWidth={2.6} strokeLinecap="round" />);
+          });
+          flush();
+          return out;
+        })()}
 
         {/* Added stops: the time spent there cut out of the walk in the place's colour, its map pin above
             (Peter, 2026-10-24 and 2026-10-26). While the walker is there, the walker turns into the pin. */}
         {scene.pauses.map((pa) => {
-          const c = pa.kind ? POI_COLOUR[pa.kind] : WALKER;
-          // At least a few pixels wide, so a short stop on a long day still shows.
-          const half = Math.max(3, (pa.x1 - pa.x0) / 2);
+          const c = pa.kind ? POI_COLOUR[pa.kind] : pa.goal ? GOAL_COLOUR[pa.goal] : WALKER;
+          // The stretch of the line itself in the place's colour, a little thicker than the line but inside its white edge: it sits on the line, never over it.
           return (
             <g key={pa.t0}>
-              <line x1={pa.x - half} x2={pa.x + half} y1={pa.y} y2={pa.y} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
-              <line x1={pa.x - half} x2={pa.x + half} y1={pa.y} y2={pa.y} stroke={c} strokeWidth={5} strokeLinecap="round" />
+              <path d={pa.d} fill="none" stroke={c} strokeWidth={3.4} strokeLinecap="butt" strokeLinejoin="round" />
               {pa.kind && pa !== atPause && (
                 <g transform={`translate(${pa.x} ${pa.y - 17})`}>
                   <line y1={7} y2={12} stroke={c} strokeWidth={2.2} />
@@ -626,11 +749,11 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
 
         {profile && (
           <g>
-            <line x1={scene.goal.x} x2={scene.goal.x} y1={scene.goal.y} y2={scene.goal.y - 13} stroke="#17213a" strokeWidth={1.2} />
-            <path d={`M${scene.goal.x},${scene.goal.y - 13}l8,3l-8,3z`} fill="#f4a51c" />
+            <line x1={scene.flag.x} x2={scene.flag.x} y1={scene.flag.y} y2={scene.flag.y - 13} stroke="#17213a" strokeWidth={1.2} />
+            <path d={`M${scene.flag.x},${scene.flag.y - 13}l8,3l-8,3z`} fill="#f4a51c" />
             <text
-              x={label(scene.goal.x)}
-              y={scene.goal.y - 18 - (onTrail && Math.abs(walker[0] - scene.goal.x) < 40 ? 18 : 0)}
+              x={label(scene.flag.x)}
+              y={scene.flag.y - 18 - (onTrail && Math.abs(walker[0] - scene.flag.x) < 40 ? 18 : 0)}
               textAnchor="middle"
               fontSize={11}
               fontWeight={700}
@@ -653,9 +776,9 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
           .filter(([at]) => +at >= scene.lo && +at <= scene.hi)
           .map(([at, word]) => (
           <g key={word}>
-            <circle cx={scene.x(+at)} cy={HOR} r={2.6} fill="#f4a51c" stroke="#fff" />
+            <circle cx={scene.arcX(+at)} cy={HOR} r={2.6} fill="#f4a51c" stroke="#fff" />
             <text
-              x={label(scene.x(+at))}
+              x={label(scene.arcX(+at))}
               y={HOR - 7}
               textAnchor="middle"
               fontSize={11}
@@ -673,38 +796,38 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
         ))}
 
         <line x1={PAD} x2={W - PAD} y1={RULER} y2={RULER} stroke="var(--muted)" strokeWidth={0.8} opacity={0.6} />
-        {scene.hours.map((h) => {
-          const x = scene.x(h);
-          const hour = hourOf(h);
-          // Every hour is labelled when the dial is zoomed in on a short trip.
-          const major = hour % (scene.hi - scene.lo <= 9 * HOUR ? 1 : 3) === 0;
+        {scene.ticks.map((tk) => {
+          const x = scene.x(tk.t);
           return (
-            <g key={h}>
-              <line x1={x} x2={x} y1={RULER} y2={RULER + (major ? 5 : 3)} stroke="var(--muted)" />
-              {major && (
+            <g key={tk.t}>
+              <line x1={x} x2={x} y1={RULER} y2={RULER + (tk.major ? 5 : 3)} stroke="var(--muted)" />
+              {tk.text && (
                 <text
                   x={x}
                   y={RULER + 17}
                   textAnchor={x > W - 22 ? "end" : x < 22 ? "start" : "middle"}
                   fontSize={12}
-                  fontWeight={600}
-                  fill="var(--muted)"
+                  fontWeight={tk.bold ? 700 : 600}
+                  fill={tk.bold ? "var(--foreground)" : "var(--muted)"}
                   className="font-data"
                 >
-                  {hour}:00
+                  {tk.text}
                 </text>
               )}
             </g>
           );
         })}
+        {scene.breaks.map((bx) => (
+          <path key={bx} d={`M${bx - 4},${RULER + 4}l4,-8M${bx},${RULER + 4}l4,-8`} fill="none" stroke="var(--muted)" strokeWidth={1.3} />
+        ))}
 
         {/* Who is where: the car on the road, the walker on the trail (the place's pin at a stop), a dot at home. */}
-        {atPause?.kind ? (
+        {pausePin ? (
           <g transform={`translate(${walker[0]} ${walker[1] - 13})`}>
             <circle r={11.2} fill={INK} opacity={0.3} />
-            <circle r={10} fill={POI_COLOUR[atPause.kind]} stroke="#fff" strokeWidth={1.8} />
+            <circle r={10} fill={pausePin.colour} stroke="#fff" strokeWidth={1.8} />
             {/* Constant markup from lib/kindIcons.ts, no user data. */}
-            <g transform="translate(-6.6 -6.6) scale(0.55)" color="#fff" dangerouslySetInnerHTML={{ __html: KIND_ICON[atPause.icon ?? atPause.kind] }} />
+            <g transform="translate(-6.6 -6.6) scale(0.55)" color="#fff" dangerouslySetInnerHTML={{ __html: pausePin.icon }} />
           </g>
         ) : (
         <g transform={`translate(${onTrail ? walker[0] : sx} ${onTrail ? walker[1] - 12 : inCar ? HOR - 11 : HOR + 3}) translate(-12.5 -12.5) scale(1.04)`}>
@@ -723,24 +846,6 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
           <text x={-25} y={16} textAnchor="middle" fontSize={16} fontWeight={700} fill="#14233b" className="font-data">
             {formatTime(new Date(t))}
           </text>
-          {/* The temperature at that moment, right under the time (higher up the trail it is colder). */}
-          {temp !== null && (
-            <>
-              {/* As narrow as its number: "8 °C" needs less room than "-12 °C". */}
-              <rect x={-tempW} y={25} width={tempW} height={16} rx={8} fill="#fff" opacity={0.92} />
-              <text x={-tempW / 2} y={37} textAnchor="middle" fontSize={12} fontWeight={700} fill="#14233b" className="font-data">
-                {temp} °C
-              </text>
-            </>
-          )}
-          {heightText && (
-            <>
-              <rect x={-heightW} y={heightY} width={heightW} height={16} rx={8} fill="#fff" opacity={0.92} />
-              <text x={-heightW / 2} y={heightY + 12} textAnchor="middle" fontSize={12} fontWeight={700} fill="#14233b" className="font-data">
-                {heightText}
-              </text>
-            </>
-          )}
         </g>
       </svg>
       <button
@@ -763,11 +868,11 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
         <input
           ref={sliderRef}
           type="range"
-          min={slideLo}
-          max={slideHi}
-          step={5 * MIN}
-          value={Math.max(slideLo, Math.min(slideHi, t))}
-          onChange={(e) => take(Number(e.target.value))}
+          min={0}
+          max={SLIDE}
+          step={1}
+          value={slideOf(t)}
+          onChange={(e) => take(scene.tAt(slideX(Number(e.target.value))))}
           className="time-slider"
           aria-label={tx("Čas počas dňa")}
           aria-valuetext={formatTime(new Date(t))}
@@ -775,22 +880,18 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
       </div>
 
       {/* What the colours mean (Peter, 2026-10-26: "make it obvious what each one means"): only what this day's picture shows. */}
+      {legend && (
       <ul className="flex flex-wrap gap-x-3 gap-y-1 px-4 pb-2 text-[11.5px] text-[var(--muted)]" aria-label={tx("Vysvetlivky")}>
-        {legendColours.map((c) => (
-          <li key={c} className="inline-flex items-center gap-1.5">
-            <svg width="16" height="6" aria-hidden="true"><line x1="1.5" x2="14.5" y1="3" y2="3" stroke={c} strokeWidth="2.6" strokeLinecap="round" /></svg>
-            {tx(MARKING_WORD[c] ?? "bez značky")}
-          </li>
-        ))}
+        {/* The trail colours are named under the day map above (components/DayMapLegend.tsx). */}
         {scene.walk.some((p) => p.t > sunset) && (
           <li className="inline-flex items-center gap-1.5">
-            <svg width="16" height="6" aria-hidden="true"><line x1="1.5" x2="14.5" y1="3" y2="3" stroke={LATE} strokeWidth="2.6" strokeDasharray="3 2" /></svg>
+            <svg width="16" height="6" aria-hidden="true"><line x1="1.5" x2="14.5" y1="3" y2="3" stroke="var(--muted)" strokeWidth="2.6" strokeDasharray="3 2" /></svg>
             {tx("po západe slnka")}
           </li>
         )}
         {hasDrive && (
           <li className="inline-flex items-center gap-1.5">
-            <svg width="16" height="8" aria-hidden="true"><rect x="0.5" y="0.5" width="15" height="7" rx="3.5" fill={INK} /></svg>
+            <svg width="16" height="8" aria-hidden="true"><rect x="0.5" y="0.5" width="15" height="7" rx="3.5" fill={INK} stroke="var(--foreground)" strokeWidth="1" /></svg>
             {tx(byTrain ? "vo vlaku" : byBus ? "v autobuse" : "v aute")}
           </li>
         )}
@@ -799,18 +900,53 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
           {tx("dráha slnka")}
         </li>
       </ul>
+      )}
 
-      <div className="flex justify-between gap-3 border-t border-[var(--border)] px-4 pt-2.5 pb-3.5 text-sm">
-        <div>
+      {/* Two columns: the weather on the right takes the room it needs, the left gets the rest but never less than the time
+          needs (48.5 px, so 52); its other lines cut off with "…". Only when even that does not fit do the weather words cut
+          off. A grid, because flex shares the squeeze between both sides: the right side lost 0.1 px and showed "…" although
+          it fitted. Before, the right side could not shrink at all, and a long forecast ("slabý dážď so snehom") made a saved
+          trip's card wider than a 320 px phone (C217). */}
+      <div className="grid grid-cols-[minmax(52px,1fr)_auto] gap-3 border-t border-[var(--border)] px-4 pt-2.5 pb-3.5 text-sm">
+        <div className="min-w-0">
           <div className="font-data text-[22px] leading-none">{formatTime(new Date(t))}</div>
-          <div className="font-semibold">{what}</div>
+          <div className="truncate font-semibold">{what}</div>
+          {/* Height and trail sign at that moment, only on the walk (while driving the line stays, empty). Always exactly one
+              line, never wrapping (Peter, 2026-11-11: "neznačený chodník" wrapped to two lines and the readout jumped each time
+              the trail went from marked to unmarked and back). */}
+          <div className="flex h-[19px] min-w-0 flex-nowrap items-center gap-x-3 overflow-hidden text-[13px] text-[var(--muted)]">
+          {onTrail && (heightText || markText) && (
+            <>
+              {heightText && (
+                <span className="shrink-0 whitespace-nowrap">
+                  <span className="font-data text-[14px] font-semibold text-[var(--foreground)]">{heightText}</span> {tx("m n. m.")}
+                </span>
+              )}
+              {markText && markColour && (
+                <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap">
+                  {/* The trail mark as painted on the trees: white band, colour stripe, white band, thin dark edge. */}
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
+                    <rect x="0.5" y="0.5" width="11" height="11" rx="2" fill="#fff" stroke={INK} strokeWidth="1" />
+                    <rect x="1" y="4" width="10" height="4" fill={markColour} />
+                  </svg>
+                  <span className="truncate">{markText}</span>
+                </span>
+              )}
+            </>
+          )}
+          </div>
         </div>
-        <div className="flex flex-col items-end gap-0.5 text-right text-[13px] text-[var(--muted)]">
-          {kind && now && (
-            // One line always (the temperature sits under the time in the picture).
-            <span className="inline-flex items-center gap-1 font-semibold whitespace-nowrap text-[var(--foreground)]">
-              <svg viewBox="0 0 22 22" className="h-[18px] w-[22px]" aria-hidden="true" dangerouslySetInnerHTML={{ __html: weatherIconSvg(kind) }} />
-              {weatherWords(baseSymbol(now.symbol!), lang).split(" (")[0]}
+        <div className="flex min-w-0 flex-col items-end gap-0.5 text-right text-[13px] whitespace-nowrap text-[var(--muted)]">
+          {now && (
+            // One line always: icon, word and the temperature at that moment (higher up the trail it is colder).
+            <span className="inline-flex max-w-full min-w-0 items-center gap-1 font-semibold whitespace-nowrap text-[var(--foreground)]">
+              {kind && <svg viewBox="0 0 22 22" className="h-[18px] w-[22px] shrink-0" aria-hidden="true" dangerouslySetInnerHTML={{ __html: weatherIconSvg(kind) }} />}
+              {kind && <span className="truncate">{weatherWords(baseSymbol(now.symbol!), lang).split(" (")[0]}</span>}
+              {temp !== null && (
+                <span className="shrink-0">
+                  <span className="font-data">{temp}</span> °C
+                </span>
+              )}
             </span>
           )}
           <div>{sunNote}</div>

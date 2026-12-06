@@ -1,8 +1,9 @@
 "use client";
 
-import { startTransition, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useModalFocus } from "@/lib/dialogFocus";
+import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Difficulty, LatLng, TrailDetail } from "@/lib/types";
-import { driveDestination, nearestStop, primaryTrailhead, routeWalk, sunLocation, trailDetailFrom } from "@/lib/data";
+import { driveDestination, longerFit, nearestStop, realMatchesFirst, primaryTrailhead, routeWalk, sunLocation, trailDetailFrom } from "@/lib/data";
 import { formatKm, pickWalk, walkMinutes } from "@/lib/walkFacts";
 import { activeClosures } from "@/lib/closures";
 import { hikeMinutes } from "@/lib/dayPlan";
@@ -11,44 +12,49 @@ import { TOWN_EXACT_KM, quickDriveMin, transitMinutes } from "@/lib/drive";
 import { DIFFICULTY_LABEL, GOAL_LABEL, GOAL_PLURAL, formatDurationShort } from "@/lib/format";
 import { kindSvg } from "@/lib/kindIcons";
 import { GOAL_COLOUR, POPULARITY_RAMP } from "@/lib/palette";
-import { seasonOf } from "@/lib/season";
+import { LAND, seasonOf, seeded } from "@/lib/season";
 import type { DestinationKind } from "@/lib/tripSchema";
 import { unpackList } from "@/lib/packedList";
 import type { PackedList } from "@/lib/packedList";
 import { getTowns, summaryFromList } from "@/lib/trips";
 import { haversineM } from "@/lib/geo";
 import { plain, preparePlaces, searchPlaces } from "@/lib/placeSearch";
+import { fuzzyScore } from "@/lib/fuzzy";
 import type { PlaceSearch, SearchIndexFile } from "@/lib/placeSearch";
-import { useTripSettings } from "@/lib/tripSettings";
+import { useTripSettings, useOwnDay } from "@/lib/tripSettings";
 import { knownDriveMin, useStartDrives, useTownDrives } from "@/lib/useDriveRoute";
 import { clearAllStops } from "@/lib/tripStops";
+import { smoothScroll } from "@/lib/motion";
+import { usePresence } from "@/lib/usePresence";
 import { useUserLocation } from "@/lib/userLocation";
-import { FilterChips, KidsRow } from "@/components/FilterChips";
+import { Reveal } from "@/components/Reveal";
 import { MapExpandButton } from "@/components/MapExpandButton";
 import { SeasonScene } from "@/components/SeasonScene";
 import { PullSky, SunPull } from "@/components/SunPull";
 import { UiIcon } from "@/components/UiIcon";
-import { SavedTripsLink } from "@/components/SavedTripsLink";
 import { AppBar } from "@/components/AppBar";
 import { SiteFooter } from "@/components/SiteFooter";
-import { LangLink, LangSwitch, useLang, useT } from "@/lib/i18n";
-import { decimal } from "@/lib/lang";
+import { LangLink, useLang, useT } from "@/lib/i18n";
+import { track, trackListEmpty } from "@/lib/analytics";
+import { townFrom } from "@/lib/townNames";
+import { startTown } from "@/lib/links";
+import { genitiveFrom } from "@/lib/slovakCase";
+import { suggestTowns } from "@/lib/townSuggest";
+import { decimal, regionIn } from "@/lib/lang";
 import { StartChip } from "@/components/StartChip";
+import { NextPlanStrip } from "@/components/NextPlanStrip";
+import { AllTripsLink, KnownTripsStrip } from "@/components/KnownTripsStrip";
+import { useVisitedTrips } from "@/lib/visits";
 import { TownButton } from "@/components/TownButton";
-import { TripCard } from "@/components/TripCard";
+import { CardVisitMark, TripCard } from "@/components/TripCard";
 import type { TripCardItem } from "@/components/TripCard";
 import { BrowseMap } from "@/components/BrowseMap";
 import type { BrowseArea, BrowseTrip, MapFocus, MapView } from "@/components/BrowseMap";
 import "@/lib/legacyStorage";
+import { dockMoved, pop, useDockFlip, useStuckPop } from "@/lib/dockFlip";
 
-/** The home headline, one at random per visit (the server and first paint keep the first one). */
-const HEADLINES = ["Kam na výlet?", "Kam vyrazíme?", "Kam do hôr?", "Kam ťa to ťahá?", "Vyrazme von!", "Hory čakajú."];
-let headline: string | null = null;
-const pickHeadline = () => (headline ??= HEADLINES[Math.floor(Math.random() * HEADLINES.length)]);
-const noChange = () => () => {};
-function useHeadline(): string {
-  return useSyncExternalStore(noChange, pickHeadline, () => HEADLINES[0]);
-}
+/** The home headline: always the same line (Peter, 21 Nov 2026, C204), matching the page title's "Kam na výlet". */
+const HEADLINE = "Kam na výlet?";
 
 interface Props {
   /** The best known trips, rendered with the page; every trip loads after it. */
@@ -59,6 +65,8 @@ interface Props {
 
 /** Cards shown at first, and added by each "Ukázať ďalšie". */
 const PAGE = 30;
+/** Fewer matching trips than this: the search also forgives typos. */
+const FUZZY_BELOW = 6;
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
@@ -244,9 +252,14 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   const trails = useAllTrails(initial);
   // Back on the list: stops added on a trip page don't follow into the next one.
   useEffect(() => clearAllStops(), []);
-  const { date, today, withKids, easier, travel, update } = useTripSettings();
+  const { date, today, travel, update } = useTripSettings();
+  // No kids switch on the home page any more (Peter, 28 Nov, C155): the list keeps adult times and every trip;
+  // "Idete s deťmi?" lives on the trip page, where it changes that trip's plan.
+  const withKids: boolean = false;
+  const easier: boolean = false;
+  // After a saved plan was open, the list shows its own day again, not the plan's (Peter, 26 Nov 2026).
+  useOwnDay();
   const t = useT();
-  const title = useHeadline();
   const lang = useLang();
   // Several kinds at once (testers): empty = every kind.
   const [goalFilter, setGoalFilter] = useState<DestinationKind[]>([]);
@@ -258,7 +271,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   const [placeIndex, setPlaceIndex] = useState<PlaceSearch | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const transit = travel === "transit";
-  const { start, ready: startReady } = useUserLocation();
+  const { start, ready: startReady, picking, setManualStart } = useUserLocation();
   const [selected, setSelected] = useState<string | null>(null);
   // The picked trip's other routes to the same place, from its own file.
   const [otherRoutes, setOtherRoutes] = useState<{ slug: string; lines: number[][][] } | null>(null);
@@ -304,11 +317,17 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   useEffect(() => {
     if (!fullMap) return;
     document.body.style.overflow = "hidden";
+    // Escape closes the full-screen map like the trip page's (C98); while a start is being picked, that has its own way out.
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !picking && setFullMap(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
-  }, [fullMap]);
-  const showMapCard = useCallback(() => mapCardRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), []);
+  }, [fullMap, picking]);
+  // Full screen, Tab stays in the map and closing gives the focus back to its button.
+  useModalFocus(mapCardRef, fullMap);
+  const showMapCard = useCallback(() => mapCardRef.current?.scrollIntoView({ block: "nearest", behavior: smoothScroll() }), []);
   // Back on the home page the map opens where it was left (kept for this visit, not stored).
   const [mapView, setMapView] = useState<MapView | null>(() => lastView);
   const [focus, setFocus] = useState<MapFocus | null>(null);
@@ -316,7 +335,23 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   const columnRef = useRef<HTMLDivElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
   const pickedRef = useRef<HTMLDivElement>(null);
+  // The stuck search row and picked card move with the top bar and start reminder as one piece.
+  const searchRowRef = useRef<HTMLDivElement>(null);
+  useDockFlip(pickedRef);
+  useDockFlip(searchRowRef);
+  useStuckPop(searchRowRef);
   const isDesktop = useIsDesktop();
+  // Picking the start on a phone: the map goes full screen so the pin in its middle is easy to place,
+  // and closes again when the start is set or picking is cancelled (Peter, 2026-10-29).
+  const [pickOpened, setPickOpened] = useState(false);
+  if (picking && !isDesktop && !fullMap && !pickOpened) {
+    setPickOpened(true);
+    setFullMap(true);
+  }
+  if (!picking && pickOpened) {
+    setPickOpened(false);
+    setFullMap(false);
+  }
   const focusKey = useRef(0);
   const moveMap = useCallback((f: Omit<Extract<MapFocus, { kind: "box" }>, "key"> | Omit<Extract<MapFocus, { kind: "point" }>, "key">) => {
     focusKey.current += 1;
@@ -364,7 +399,11 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
       const short = detail.trail.shorter?.[byBus ? "bus" : "car"];
       const shortMin = short ? hikeMinutes(short.min, withKids) : null;
       const fitsTime = (m: number | null) => m !== null && TIME_FILTERS.some((f) => timeFilter.includes(f.key) && m >= f.min && m <= f.max);
-      if (timeFilter.length > 0 && !fitsTime(hikeMin) && !fitsTime(shortMin)) return [];
+      // A clearly longer route counts the same way: "nad 6 h" finds a place whose main route is a short one, and the
+      // card names that route's walk. Only when the place is on the list through it (Peter, 2026-11-24).
+      const longMin =
+        timeFilter.length > 0 ? longerFit(detail.trail.longer?.[byBus ? "bus" : "car"], fitsTime(hikeMin) || fitsTime(shortMin), (m) => hikeMinutes(m, withKids), fitsTime) : null;
+      if (timeFilter.length > 0 && !fitsTime(hikeMin) && !fitsTime(shortMin) && longMin === null) return [];
       if (farFilter !== null && start && driveMin !== null && driveMin > farFilter) return [];
       const th = primaryTrailhead(detail);
       const sun = sunLocation(detail);
@@ -373,6 +412,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
           detail,
           hikeMin,
           shortMin,
+          longMin,
           easierRoute: viaEasier ? detail.trail.easier!.difficulty : null,
           walkM: walk?.m ?? detail.trail.distance_m,
           ascentM: walk?.ascentM ?? detail.trail.ascent_m,
@@ -400,7 +440,8 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     // the list, washed out, after the ones that fit; so a search for Rysy in winter still finds it.
     const late = open.filter((i) => !fitsDay(i));
     const noneFit = fitting.length === 0 && open.length > 0;
-    return { listedAll: [...fitting, ...late, ...all.filter(out)], noneFit };
+    // Places on the list only through a longer route come after every real match, late ones included.
+    return { listedAll: [...realMatchesFirst([...fitting, ...late]), ...all.filter(out)], noneFit };
   }, [trails, destinations, drives, startDrives, driveStatus, withKids, easier, goalFilter, diffFilter, timeFilter, farFilter, date, today, start, transit]);
 
   const bySlug = useMemo(() => new Map(listedAll.map((i) => [i.detail.trail.slug, i])), [listedAll]);
@@ -434,10 +475,27 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     },
     [words, nameKeys]
   );
+  // Only when that finds few trips: trips whose name is a typo or two away ("chopk" finds Chopok),
+  // with how many slips, so they can sit below the exact ones.
+  const fuzzyTrips = useMemo(() => {
+    const out = new Map<TrailDetail, number>();
+    if (words.length === 0) return out;
+    let exact = 0;
+    // count name matches only: places found by a typo ("stebsk" ~ the place Štrbské pleso) bring in many
+    // trips and would otherwise switch this off, leaving the trip named Štrbské pleso below them
+    for (const d of trails) if (nameMatches(d)) exact++;
+    if (exact >= FUZZY_BELOW) return out;
+    for (const d of trails) {
+      if (nameMatches(d)) continue;
+      const slips = fuzzyScore(words, nameKeys.get(d) ?? plain(`${d.trail.name} ${d.trail.region_name ?? ""}`));
+      if (slips !== null) out.set(d, slips);
+    }
+    return out;
+  }, [words, trails, nameKeys, nameMatches]);
   // A trip matches by its name, or by a place it starts, passes or ends at (and the places right by it).
   const matches = useCallback(
-    (d: TrailDetail) => nameMatches(d) || Boolean(placeResults?.slugs.has(d.trail.slug)),
-    [nameMatches, placeResults]
+    (d: TrailDetail) => nameMatches(d) || Boolean(placeResults?.slugs.has(d.trail.slug)) || fuzzyTrips.has(d),
+    [nameMatches, placeResults, fuzzyTrips]
   );
   const scoped = useMemo(() => {
     // A trip named like the search comes first, even when it is closed or too long that day.
@@ -464,15 +522,17 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
       return at ? haversineM({ lat, lon }, at) / 1000 - KM_PER_RANK * (i.detail.trail.rank ?? 0) : Infinity;
     };
     // Best first; trips the day is too short for stay after the ones that fit, as on the rest of the list.
-    const ranked = listedAll.map((i) => ({ i, s: score(i), late: !fitsDay(i) }));
-    ranked.sort((a, b) => Number(a.late) - Number(b.late) || a.s - b.s);
+    const ranked = listedAll.map((i) => ({ i, s: score(i), late: !fitsDay(i), via: i.longMin != null }));
+    ranked.sort((a, b) => Number(a.via) - Number(b.via) || Number(a.late) - Number(b.late) || a.s - b.s);
     return ranked.filter((r) => r.s < Infinity).map((r) => r.i);
   }, [listedAll, words, matches, nameMatches, mapView, start]);
 
   // Cards come in pages; a new filter or another part of the map starts again from the first page.
   const filterKey = [goalFilter.join(), diffFilter.join(), timeFilter.join(), farFilter, withKids, easier, date, travel, query].join("|");
-  const [paging, setPaging] = useState({ key: filterKey, n: PAGE });
+  // `from`: where the last "Ukázať ďalšie" started, so the cards it added slide in (and only those).
+  const [paging, setPaging] = useState<{ key: string; n: number; from?: number }>({ key: filterKey, n: PAGE });
   const limit = paging.key === filterKey ? paging.n : PAGE;
+  const addedFrom = paging.key === filterKey ? paging.from : undefined;
   const visible = useMemo(() => {
     const page = scoped.slice(0, limit);
     // A trip picked on the map is always in the list, first if it would not be shown.
@@ -483,7 +543,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   const season = seasonOf(date ? new Date(`${date}T12:00`) : new Date());
   const dayWord = date && today ? dayInSentence(date, new Date(), lang) : null;
 
-  // The map: every trip that passes the filters; the ones the day is too short for washed out.
+  // The map: every trip that passes the filters; the ones the day is too short for washed out; a check on the
+  // square of a place the visitor has been to (Peter, 25 Nov 2026, C213).
+  const visitedTrips = useVisitedTrips();
   const mapTrips = useMemo<BrowseTrip[]>(
     () =>
       listedAll.flatMap((item) => {
@@ -492,13 +554,13 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         const th = primaryTrailhead(detail);
         if (!at) return [];
         const dim = !fitsDay(item);
-        return [{ slug: detail.trail.slug, goal: detail.trail.goal ?? "ine", rank: detail.trail.rank ?? 0, location: at, start: th?.location ?? at, dim }];
+        return [{ slug: detail.trail.slug, name: detail.trail.name, goal: detail.trail.goal ?? "ine", rank: detail.trail.rank ?? 0, location: at, start: th?.location ?? at, dim, closed: item.closed, visited: visitedTrips.has(detail.trail.slug) }];
       }),
-    [listedAll]
+    [listedAll, visitedTrips]
   );
   const outlines = useAreaOutlines();
   // Until the outlines arrive (or if they can't), the dots come from the trips themselves.
-  const areas = useMemo(() => (outlines ? areasFrom(outlines) : areasOf(trails)), [outlines, trails]);
+  const areas = useMemo(() => (outlines ? areasFrom(outlines) : areasOf(trails)).map((a) => ({ ...a, name: regionIn(lang, a.name) })), [outlines, trails, lang]);
 
   const registerItem = useCallback((slug: string, el: HTMLElement | null) => {
     if (el) itemRefs.current.set(slug, el);
@@ -520,7 +582,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
       }
       if (isDesktop) {
         setPreview(null);
-        requestAnimationFrame(() => pickedRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+        requestAnimationFrame(() => revealPicked(pickedRef));
       } else {
         setPreview({ kind: "trip", slug, also, ...at, peek: false });
       }
@@ -545,18 +607,64 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     if (words.length === 0) return null;
     const has = (s: string) => words.every((w) => plain(s).includes(w));
     const first = (s: string) => plain(s).startsWith(words[0]) || plain(s).includes(` ${words[0]}`);
-    const ranges = areas.filter((a) => has(a.name)).slice(0, 3);
+    // No range named like the search: forgive a typo ("tarty" finds the Tatry), fewest slips first.
+    let ranges = areas.filter((a) => has(a.name));
+    if (ranges.length === 0)
+      ranges = areas
+        .map((a) => ({ a, d: fuzzyScore(words, plain(a.name)) }))
+        .filter((x): x is { a: (typeof areas)[number]; d: number } => x.d !== null)
+        .sort((x, y) => x.d - y.d)
+        .map((x) => x.a);
+    ranges = ranges.slice(0, 3);
     // trip names first, then trips at the typed place, then trips at the places next to it
     const atPlace = new Set(placeResults?.hits.flatMap((h) => h.place.trips));
+    // A name off by a typo counts as named too (just below an exact one), so "stebsk" puts the trip
+    // Štrbské pleso above trips that only pass the place Štrbské pleso.
+    const firstFuzzy = (s: string) => fuzzyScore(words.slice(0, 1), plain(s).split(/[\s\-–,.()/]+/)[0] ?? "") !== null;
     const named = (d: TrailDetail) =>
-      Number(nameMatches(d)) * 4 + Number(first(d.trail.name)) * 2 + Number(atPlace.has(d.trail.slug));
+      (nameMatches(d) ? 4 : fuzzyTrips.has(d) ? 3 : 0) +
+      Number(first(d.trail.name) || (fuzzyTrips.has(d) && firstFuzzy(d.trail.name))) * 2 +
+      Number(atPlace.has(d.trail.slug));
     const trips = listedAll
       .filter((i) => matches(i.detail))
-      .sort((a, b) => named(b.detail) - named(a.detail) || (b.detail.trail.rank ?? 0) - (a.detail.trail.rank ?? 0))
+      .sort(
+        (a, b) =>
+          named(b.detail) - named(a.detail) ||
+          (fuzzyTrips.get(a.detail) ?? 0) - (fuzzyTrips.get(b.detail) ?? 0) ||
+          (b.detail.trail.rank ?? 0) - (a.detail.trail.rank ?? 0)
+      )
       .slice(0, 6);
     const places = towns.filter((t) => has(t.name)).slice(0, 3);
     return { ranges, trips, places };
-  }, [words, areas, listedAll, matches, nameMatches, towns, placeResults]);
+  }, [words, areas, listedAll, matches, nameMatches, fuzzyTrips, towns, placeResults]);
+
+  // A known town typed into the search offers "Vyrážam z …": a start, not only a move of the map.
+  const townMatch = useMemo(() => (plain(query).trim().length >= 3 ? (suggestTowns(query, towns, 1)[0] ?? null) : null), [query, towns]);
+  // The results fade out for 120 ms when the box closes, so they keep what they showed (Peter, 17 Nov).
+  const searchOpenNow = searchOpen && !!results;
+  const searchPresence = usePresence(searchOpenNow, 120);
+  const [lastSearch, setLastSearch] = useState({ results, townMatch });
+  if (searchOpenNow && (lastSearch.results !== results || lastSearch.townMatch !== townMatch)) setLastSearch({ results, townMatch });
+  const sr = searchOpenNow ? results : lastSearch.results;
+  const tm = searchOpenNow ? townMatch : lastSearch.townMatch;
+  const townTracked = useRef(false);
+  useEffect(() => {
+    if (!townMatch) {
+      townTracked.current = false;
+      return;
+    }
+    if (townTracked.current) return;
+    townTracked.current = true;
+    track("trip_search_town");
+  }, [townMatch]);
+  // One "trip_search" per typed text, whether it came from Enter or from tapping a result.
+  const searchedFor = useRef("");
+  const noteSearch = (hit: boolean) => {
+    const q = plain(query).trim();
+    if (!q || q === searchedFor.current) return;
+    searchedFor.current = q;
+    track("trip_search", { result: hit ? "hit" : "miss" });
+  };
 
   const closeMenus = useCallback(() => {
     setSearchOpen(false);
@@ -571,6 +679,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   }, [closeMenus]);
 
   const showOnMap = (focusTo: Parameters<typeof moveMap>[0]) => {
+    noteSearch(true);
     setQuery("");
     closeMenus();
     setPreview(null);
@@ -579,29 +688,49 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   };
 
   const filterCount = goalFilter.length + diffFilter.length + timeFilter.length + (farFilter !== null && start ? 1 : 0);
+  // C83: the list came back empty. Only fixed choices go out (why + how many filters), never typed text or places.
+  useEffect(() => {
+    if (visible.length === 0) trackListEmpty({ why: listedAll.length === 0 ? "filters" : "map", filters: filterCount });
+  }, [visible.length, listedAll.length, filterCount]);
 
   const zoomedIn = !!mapView && mapView.zoom >= mapView.areaZoom - 1;
+  // Peter, 2026-11-11: a short title saying what the list is, and the order as a small line under it
+  // ("Výlety na zajtra" / "najbližšie od Žiliny"), instead of one long "Stihnete zajtra, na mape najbližšie k vášmu štartu".
+  // "v sobotu" -> "na sobotu", "on Saturday" -> "for Saturday".
+  const dayNoun = dayWord ? dayWord.replace(lang === "en" ? /^on\s+/ : /^vo?\s+/, "") : null;
+  const startName = start?.source === "manual" ? startTown(start) : null;
+  // Only a form we're sure of ("od Žiliny"); otherwise the plain "k vášmu štartu".
+  const startGen = startName ? genitiveFrom(startName) : null;
+  const fromName = lang === "en" ? startName : startGen?.text;
   const heading = words.length > 0
     ? t("Výsledky pre „{q}“", { q: query.trim() })
-    : zoomedIn
-      ? start
-        ? dayWord && !noneFit
-          ? t("Stihnete {day}, na mape najbližšie k vášmu štartu", { day: dayWord })
-          : t("Na mape, najbližšie k vášmu štartu")
-        : dayWord && !noneFit
-          ? t("Stihnete {day}, najbližšie k stredu mapy", { day: dayWord })
-          : t("Najbližšie k stredu mapy")
-      : dayWord && !noneFit
-        ? t(start ? "Stihnete {day}, najbližšie prvé" : "Stihnete {day}", { day: dayWord })
-        : start
-          ? t("Najbližšie výlety")
+    : dayNoun && !noneFit
+      ? t("Výlety na {day}", { day: dayNoun })
+      : start
+        ? t("Najbližšie výlety")
+        : zoomedIn
+          ? t("Výlety v tejto časti mapy")
           : t("Tisíce výletov po celom Slovensku");
+  const headingSort = words.length > 0
+    ? null
+    : start
+      ? start.source !== "manual"
+        ? t("najbližšie k vám")
+        : startGen?.confident
+          ? t("najbližšie od {from}", { from: fromName ?? "" })
+          : t("najbližšie k vášmu štartu")
+      : zoomedIn && dayNoun && !noneFit
+        ? t("v tejto časti mapy")
+        : null;
 
   const pickedItem = isDesktop && selected ? bySlug.get(selected) : undefined;
+  // The list under it: the picked card is shown on its own above.
+  const listed = pickedItem ? visible.filter((i) => i !== pickedItem) : visible;
 
   const cardList = (items: TripCardItem[]) =>
-    items.map((item) => (
+    items.map((item, i) => (
       <TripCard
+        enter={addedFrom !== undefined && i >= addedFrom ? i - addedFrom : undefined}
         key={item.detail.trail.id}
         item={item}
         dayWord={dayWord}
@@ -613,26 +742,33 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     ));
 
   const previewTrip = preview?.kind === "trip" ? bySlug.get(preview.slug) : undefined;
-  const sheet = preview && !isDesktop && (preview.kind === "trail" || previewTrip) && (
-    <div role="dialog" aria-label={t("Náhľad výletu")} className="absolute inset-x-0 bottom-0 z-10 flex max-h-[70%] flex-col gap-3 overflow-y-auto rounded-t-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
+  // The phone sheet slides up and down; it keeps what it showed while it slides away (Peter, 17 Nov).
+  const [lastPreview, setLastPreview] = useState(preview);
+  if (preview && preview !== lastPreview) setLastPreview(preview);
+  const sp = preview ?? lastPreview;
+  const spTrip = sp?.kind === "trip" ? bySlug.get(sp.slug) : undefined;
+  const sheetOpen = !!(preview && !isDesktop && (preview.kind === "trail" || previewTrip));
+  const sheetPresence = usePresence(sheetOpen, 220);
+  const sheet = sheetPresence.mounted && sp && (sp.kind === "trail" || spTrip) && (
+    <div role="dialog" data-state={sheetPresence.state} aria-label={t("Náhľad výletu")} className="pres pres-sheet absolute inset-x-0 bottom-0 z-10 flex max-h-[70%] flex-col gap-3 overflow-y-auto rounded-t-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
       <div className="flex items-center justify-between gap-3">
         <span className="mx-auto -mt-1 h-1 w-10 rounded-full bg-[var(--border)]" aria-hidden />
       </div>
-      {previewTrip ? (
+      {spTrip ? (
         <>
-          <MiniCard item={previewTrip} />
+          <MiniCard item={spTrip} />
           <LangLink
-            href={`/trasa/${previewTrip.detail.trail.slug}`}
+            href={`/trasa/${spTrip.detail.trail.slug}`}
             className="rounded-full bg-[var(--accent)] px-4 py-3 text-center text-[15px] font-bold text-[var(--accent-contrast)]"
           >
             {t("Vybrať tento výlet")}
           </LangLink>
-          {preview.kind === "trip" && preview.also.length > 0 && (
-            <OtherTrips title={t("Týmto miestom vedú aj")} items={preview.also.flatMap((s) => (bySlug.get(s) ? [{ item: bySlug.get(s)!, note: null }] : []))} onPick={goToTrip} />
+          {sp.kind === "trip" && sp.also.length > 0 && (
+            <OtherTrips title={t("Týmto miestom vedú aj")} items={sp.also.flatMap((s) => (bySlug.get(s) ? [{ item: bySlug.get(s)!, note: null }] : []))} onPick={goToTrip} />
           )}
         </>
       ) : (
-        preview.kind === "trail" && (
+        sp.kind === "trail" && (
           <>
             <div className="flex items-center gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--segment-bg)] text-[var(--muted)]" aria-hidden>
@@ -644,8 +780,8 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
               </div>
             </div>
             <OtherTrips
-              title={preview.nearby.length ? t("Výlety v okolí") : t("V okolí zatiaľ nemáme výlet.")}
-              items={preview.nearby.flatMap((n) => (bySlug.get(n.slug) ? [{ item: bySlug.get(n.slug)!, note: t("{km} km odtiaľto", { km: decimal(lang, n.km) }) }] : []))}
+              title={sp.nearby.length ? t("Výlety v okolí") : t("V okolí zatiaľ nemáme výlet.")}
+              items={sp.nearby.flatMap((n) => (bySlug.get(n.slug) ? [{ item: bySlug.get(n.slug)!, note: t("{km} km odtiaľto", { km: decimal(lang, n.km) }) }] : []))}
               onPick={goToTrip}
             />
           </>
@@ -692,6 +828,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
 
   const map = (
     <div className="relative h-full w-full" onPointerDownCapture={dropMapHint} onWheelCapture={dropMapHint}>
+      <p className="sr-only">{t("Mapa ukazuje tie isté výlety ako zoznam výletov.")}</p>
       <BrowseMap
         trips={mapTrips}
         areas={areas}
@@ -717,6 +854,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
           setPreview({ kind: "trail", ...t });
         }}
         bottomInset={isDesktop ? 0 : SHEET_INSET}
+        waitForUse={!isDesktop}
         ariaLabel={t("Mapa všetkých výletov")}
       />
       <div
@@ -730,8 +868,17 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         <span className="flex items-center gap-1.5">
           <i className="block h-[3px] w-5 rounded-full bg-[#8a8f7a] opacity-60" /> {t("chodník bez výletu")}
         </span>
+        {/* Only for a visitor who has ticked a place that is on the map now. */}
+        {mapTrips.some((x) => x.visited) && (
+          <span className="flex items-center gap-1.5" data-visited-legend>
+            <span className="grid h-3.5 w-3.5 place-items-center rounded-full border border-[#14233b] bg-white text-[#14233b]">
+              <UiIcon name="check" size={9} />
+            </span>
+            {t("boli ste tu")}
+          </span>
+        )}
       </div>
-      {mapHint && (
+      {mapHint && !picking && (
         <div className="pointer-events-none absolute bottom-4 left-1/2 z-[5] -translate-x-1/2 rounded-full bg-[#14233b]/90 px-4 py-2 text-[13px] font-semibold whitespace-nowrap text-white shadow-[var(--shadow-float)]" role="note">
           {isDesktop ? t("Kliknite na oblasť alebo trasu na mape") : t("Ťuknite na oblasť alebo trasu na mape")}
         </div>
@@ -743,11 +890,13 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
 
   const tools = (
     <div ref={toolsRef} className="relative flex flex-col gap-2">
-      <div className="flex gap-2">
+      {/* 16 px text: iPhone Safari zooms the whole page into any field with smaller text. On phones under
+          420 px the Filtre button is icon-only and the padding tighter, so the placeholder still fits at 360 px. */}
+      <div className="flex gap-1.5 min-[420px]:gap-2">
         <label className="relative flex-1">
-          <span className="sr-only">{t("Hľadať výlet, pohorie alebo obec")}</span>
-          <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[var(--muted)]">
-            <UiIcon name="search" size={18} />
+          <span className="sr-only">{t("Hľadať výlet alebo pohorie")}</span>
+          <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--muted)] min-[420px]:left-3.5">
+            <UiIcon name="search" size={16} />
           </span>
           <input
             type="search"
@@ -761,6 +910,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
             onKeyDown={(e) => {
               if (e.key === "Escape") setSearchOpen(false);
               if (e.key === "Enter" && results) {
+                noteSearch(results.ranges.length + results.trips.length + results.places.length > 0);
                 const r = results.ranges[0];
                 const t = results.trips[0];
                 if (t) {
@@ -771,9 +921,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
                 (e.target as HTMLInputElement).blur();
               }
             }}
-            placeholder={t("Hľadať výlet, pohorie alebo obec")}
+            placeholder={t("Hľadať výlet alebo pohorie")}
             autoComplete="off"
-            className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--card-bg)] pr-3 pl-10 text-[15px] shadow-[var(--shadow-float)] lg:shadow-none"
+            className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--card-bg)] pr-2 pl-8 text-base shadow-[var(--shadow-float)] outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] min-[420px]:pr-3 min-[420px]:pl-10 lg:shadow-none"
           />
         </label>
         <button
@@ -783,48 +933,68 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
             setFiltersOpen((v) => !v);
             setSearchOpen(false);
           }}
-          className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold shadow-[var(--shadow-float)] lg:shadow-none ${
+          className={`inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-semibold min-[420px]:px-4 shadow-[var(--shadow-float)] lg:shadow-none ${
             filterCount ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-[var(--border)] bg-[var(--card-bg)]"
           }`}
         >
           <UiIcon name="filter" size={16} />
-          {filterCount ? `${t("Filtre")} · ${filterCount}` : t("Filtre")}
+          {/* Under 420 px the word gives its room to the search placeholder; it is still read out. */}
+          <span className="max-[419px]:sr-only">{filterCount ? `${t("Filtre")} · ${filterCount}` : t("Filtre")}</span>
+          {filterCount ? (
+            <span aria-hidden="true" className="min-[420px]:hidden">
+              {filterCount}
+            </span>
+          ) : null}
         </button>
       </div>
 
 
-      {searchOpen && results && (
-        <div role="listbox" aria-label={t("Výsledky hľadania")} className="absolute top-12 right-0 left-0 z-30 max-h-[60vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-2 shadow-[var(--shadow-float)]">
-          {results.ranges.length > 0 && <MenuTitle>{t("Pohoria")}</MenuTitle>}
-          {results.ranges.map((a) => (
+      {searchPresence.mounted && sr && (
+        <div role="listbox" data-state={searchPresence.state} aria-label={t("Výsledky hľadania")} className="pres pres-fade absolute top-12 right-0 left-0 z-30 max-h-[60vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-2 shadow-[var(--shadow-float)]">
+          {tm && (
+            <MenuRow
+              onClick={() => {
+                setManualStart({ lat: tm.location.lat, lon: tm.location.lon, label: tm.name }, "suggestion");
+                noteSearch(true);
+                setQuery("");
+                closeMenus();
+              }}
+              icon={<UiIcon name="pin" size={16} />}
+              title={t("Vyrážam {from}", { from: townFrom(lang, tm.id, tm.name) })}
+              note={t("Nastaviť ako štart a zoradiť výlety podľa cesty")}
+            />
+          )}
+          {sr.ranges.length > 0 && <MenuTitle>{t("Pohoria")}</MenuTitle>}
+          {sr.ranges.map((a) => (
             <MenuRow key={a.name} onClick={() => showOnMap({ kind: "box", bbox: a.bbox, maxZoom: 11 })} icon={<UiIcon name="up" size={16} />} title={a.name} note={t("Ukázať výlety v pohorí na mape")} />
           ))}
-          {results.trips.length > 0 && <MenuTitle>{t("Výlety")}</MenuTitle>}
-          {results.trips.map(({ detail, hikeMin }) => (
+          {sr.trips.length > 0 && <MenuTitle>{t("Výlety")}</MenuTitle>}
+          {sr.trips.map(({ detail, hikeMin }) => (
             <MenuRow
               key={detail.trail.slug}
               onClick={() => {
+                noteSearch(true);
                 setQuery("");
                 closeMenus();
                 goToTrip(detail.trail.slug);
               }}
               icon={<GoalTile goal={detail.trail.goal ?? "ine"} size={28} />}
               title={detail.trail.name}
-              note={`${t(GOAL_LABEL[detail.trail.goal ?? "ine"])} · ${detail.trail.region_name ?? ""} · ${formatDurationShort(hikeMin)}`}
+              note={`${t(GOAL_LABEL[detail.trail.goal ?? "ine"])} · ${detail.trail.region_name ? regionIn(lang, detail.trail.region_name) : ""} · ${formatDurationShort(hikeMin)}`}
             />
           ))}
-          {results.places.length > 0 && <MenuTitle>{t("Obce a mestá")}</MenuTitle>}
-          {results.places.map((town) => (
+          {sr.places.length > 0 && <MenuTitle>{t("Obce a mestá")}</MenuTitle>}
+          {sr.places.map((town) => (
             <MenuRow key={town.id} onClick={() => showOnMap({ kind: "point", location: town.location, zoom: 10.5 })} icon={<UiIcon name="pin" size={16} />} title={town.name} note={t("Ukázať výlety okolo na mape")} />
           ))}
-          {results.ranges.length + results.trips.length + results.places.length === 0 && (
+          {sr.ranges.length + sr.trips.length + sr.places.length === 0 && !tm && (
             <p className="p-2 text-sm text-[var(--muted)]">{t("Nič sa nenašlo. Skúste názov vrchu, chaty, pohoria alebo obce.")}</p>
           )}
         </div>
       )}
 
-      {filtersOpen && (
-        <div className="absolute top-12 right-0 left-0 z-30 max-h-[70vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-2 shadow-[var(--shadow-float)]">
+      <Reveal open={filtersOpen} className="absolute top-12 right-0 left-0 z-30">
+        <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-2 shadow-[var(--shadow-float)]">
           <MenuTitle>{t("Cieľ")}</MenuTitle>
           <div className="grid grid-cols-2">
             {[null, ...GOAL_FILTERS].map((g) => (
@@ -899,13 +1069,13 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
             </button>
           </div>
         </div>
-      )}
+      </Reveal>
     </div>
   );
 
   const focusStart = () => {
     const box = document.querySelector<HTMLElement>("[data-start-chip]");
-    box?.scrollIntoView({ behavior: "smooth", block: "center" });
+    box?.scrollIntoView({ behavior: smoothScroll(), block: "center" });
     box?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
   };
 
@@ -914,16 +1084,20 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   };
 
   const list = (
-    <section className="flex flex-col gap-3">
+    <section id="vylety" tabIndex={-1} className="flex flex-col gap-3 outline-none">
       {/* Only the heading is read out when the list changes, not every card in it. */}
       <div className="flex flex-col" aria-live="polite">
         <h2 className="text-base font-bold">{heading}</h2>
+        {headingSort && <p className="text-sm text-[var(--muted)]">{headingSort}</p>}
       </div>
 
       {/* No start: the drive (and bus) to each trip can't be worked out yet, so say so before the list (Peter, 2026-10-26). */}
       {startReady && !start && words.length === 0 && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[var(--radius-card)] bg-[var(--warn-bg)] p-3 text-sm text-[var(--warn)]">
-          <p className="font-semibold">{t("Nevieme, odkiaľ vyrážate, preto zatiaľ neukazujeme čas cesty autom ani autobusom.")}</p>
+          <p className="flex items-start gap-1.5 font-semibold">
+            <UiIcon name="warn" size={16} className="mt-0.5" />
+            <span>{t("Nevieme, odkiaľ vyrážate, preto zatiaľ neukazujeme čas cesty autom ani autobusom.")}</span>
+          </p>
           <button type="button" onClick={focusStart} className="font-semibold underline">
             {t("Zadať štart")}
           </button>
@@ -932,10 +1106,13 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
 
       {noneFit && dayWord && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[var(--radius-card)] bg-[var(--warn-bg)] p-3 text-sm text-[var(--warn)]">
-          <p className="font-semibold">
-            {date === today
-              ? t("Dnes už za svetla nestihnete žiadny výlet. Ukazujeme všetky.")
-              : t("{Day} za svetla nestihnete žiadny výlet. Ukazujeme všetky.", { Day: dayWord.charAt(0).toUpperCase() + dayWord.slice(1) })}
+          <p className="flex items-start gap-1.5 font-semibold">
+            <UiIcon name="warn" size={16} className="mt-0.5" />
+            <span>
+              {date === today
+                ? t("Dnes už za svetla nestihnete žiadny výlet. Ukazujeme všetky.")
+                : t("{Day} za svetla nestihnete žiadny výlet. Ukazujeme všetky.", { Day: dayWord.charAt(0).toUpperCase() + dayWord.slice(1) })}
+            </span>
           </p>
           {date === today && (
             <button type="button" onClick={showTomorrow} className="font-semibold underline">
@@ -956,11 +1133,6 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
                 {t("Zrušiť filtre")}
               </button>
             )}
-            {easier && (
-              <button type="button" onClick={() => update({ easier: false })} className="font-semibold text-[var(--accent)] underline">
-                {t("Ukázať aj náročnejšie trasy")}
-              </button>
-            )}
             {date === today && (
               <button type="button" onClick={showTomorrow} className="font-semibold text-[var(--accent)] underline">
                 {t("Pozrieť zajtra")}
@@ -972,7 +1144,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
 
       {pickedItem && (
         // Picked on the map: a bigger card that stays on top while the list scrolls under it.
-        <div ref={pickedRef} className="sticky top-0 z-10 -mx-1 bg-[var(--background)] px-1 pt-1 pb-2">
+        <div ref={pickedRef} className="sticky top-[calc(var(--topbar,0px)+var(--startbar,0px))] z-10 -mx-1 bg-[var(--background)] px-1 pt-1 pb-2">
           <TripCard
             item={pickedItem}
             dayWord={dayWord}
@@ -985,13 +1157,13 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         </div>
       )}
 
-      {cardList(pickedItem ? visible.filter((i) => i !== pickedItem) : visible)}
+      {cardList(listed)}
 
       {scoped.length > limit && (
         <button
           type="button"
-          onClick={() => setPaging({ key: filterKey, n: limit + PAGE })}
-          className="w-fit self-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2 text-sm font-semibold text-[var(--accent)]"
+          onClick={() => setPaging({ key: filterKey, n: limit + PAGE, from: listed.length })}
+          className="w-fit self-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2 text-sm font-semibold text-[var(--accent)] transition-transform duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           {t("Ukázať ďalšie")}
         </button>
@@ -1002,42 +1174,66 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
 
   return (
     <main className="flex flex-1 flex-col lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
-      <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pt-4 pb-6 md:max-w-[760px] lg:mx-0 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-y-auto lg:overscroll-contain">
+      <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pt-4 pb-6 md:max-w-[760px] lg:mx-0 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-contain">
         <PullSky season={season} />
+        {/* The same flakes again behind the page (pale, as white vanishes on it), falling on past the header behind the
+            start card and trips until they slip behind the map (Peter 1 Dec 2026). The header's own copy covers it up there.
+            The last stretch fades, for a computer (no map in this column) or a list that pushes the map lower. */}
+        {season === "zima" && (
+          <div
+            aria-hidden="true"
+            className="snow-below pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden"
+            style={{ height: SNOW_H, maskImage: "linear-gradient(#000 80%, transparent)", WebkitMaskImage: "linear-gradient(#000 80%, transparent)" }}
+          >
+            <HeaderSnow />
+          </div>
+        )}
+        <SkyEdge colour={LAND[season].sky1} />
         <header className="relative -mx-4 -mt-4 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
-          <SeasonScene season={season} width={440} height={250} seed={11} sunX={HEADER_SUN_X} sunY={0.17} drop={0.2} noSun className="absolute inset-0 h-full w-full" />
-          <SunPull season={season} width={440} height={250} sunX={HEADER_SUN_X} sunY={0.17} moveRef={columnRef} />
+          {/* C257 (Peter 1 Dec 2026): the start card covered most of the scene. Phone: 40 px taller, mountains raised
+              (his pick C), then tips lowered under the subtitle (paler snow was tried: it blended into the mountains). Computer: 85 px taller, mountains where they were (his pick A). Trees on the far hills
+              in both, above the card. Same viewBox and sun, so SunPull fits both. */}
+          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.15} onHills details={44} noSnow noSun className="absolute inset-0 h-full w-full lg:hidden" />
+          <SeasonScene season={season} width={440} height={300} seed={11} sunX={HEADER_SUN_X} sunY={0.22} drop={0.2} onHills details={44} noSnow noSun className="absolute inset-0 hidden h-full w-full lg:block" />
+          {season === "zima" && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+              <HeaderSnow />
+            </div>
+          )}
+          {/* Computer: the taller header (C257) had brought the sun down behind "Kam na výlet?"; it sits in the clear sky on the right there (Peter 1 Dec 2026). */}
+          <SunPull season={season} width={440} height={300} sunX={HEADER_SUN_X} sunY={0.22} sunXLg={0.8} sunYLg={0.2} moveRef={columnRef} />
           <nav aria-label={t("Hlavná navigácia")} className="relative flex items-center justify-between gap-3 px-4 pt-4">
             <LangLink href="/" aria-label="Túruj" className="block">
               {/* Name only: the seasonal mark blends into the header scene. The hero sky is light in both themes, so dark ink always. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/turuj-wordmark.svg" alt="Túruj" width={61} height={26} className="h-[26px] w-auto" />
             </LangLink>
-            <span className="flex items-center gap-2">
-              <LangSwitch className="bg-white/70 text-[#14233b]" />
-              <SavedTripsLink />
-            </span>
           </nav>
-          <div className="relative flex flex-col gap-2 px-4 pt-6 pb-16 text-[#14233b]">
-            <h1 className="text-[2.15rem] leading-none font-extrabold tracking-tight">{t(title)}</h1>
-            <p className="max-w-[30ch] text-[15px] font-medium">{t("Výlety, z ktorých budete späť za svetla.")}</p>
+          <div className="relative flex flex-col gap-2 px-4 pt-6 pb-[104px] text-[#14233b] lg:pb-[148px]">
+            <h1 className="text-[2.15rem] leading-none font-extrabold tracking-tight">{t(HEADLINE)}</h1>
+            {/* A slight shadow lifts the subtitle off the snowy peaks behind it; the big headline stays without (Peter 1 Dec 2026). */}
+            <p className="max-w-[30ch] text-[15px] font-medium [text-shadow:0_1px_2px_rgba(20,35,59,.18),0_2px_10px_rgba(20,35,59,.22)]">{t("Výlety, z ktorých budete späť za svetla.")}</p>
           </div>
         </header>
 
-        <div className="relative z-[1] -mx-1 -mt-14">
+        <div className="relative z-[1] -mx-1 -mt-14 flex flex-col gap-3">
+          <NextPlanStrip />
           <StartChip />
         </div>
 
-        <div className="-mx-1 flex flex-col gap-3 rounded-[18px] bg-[var(--card-bg)] p-3 shadow-[var(--shadow-float)]">
-          <FilterChips />
-          <KidsRow forList />
-        </div>
+        {/* Known trips on the first phone screen, above the search (C155). Hidden while searching. */}
+        {words.length === 0 && (
+          <KnownTripsStrip items={listedAll} month={Number((date ?? isoDate(new Date())).slice(5, 7))} hasStart={!!start} transit={transit} />
+        )}
 
         <TownButton start={start} knownTowns={knownTowns} />
 
+        {words.length === 0 && <AllTripsLink />}
+
+        {startReady && !start && <StartReminder />}
+
         {/* Search, filters and Mapa / Zoznam stay on top while the map fills the screen. */}
-        <div className="sticky top-0 z-20 -mx-4 bg-[var(--background)] px-4 py-2 lg:static lg:mx-0 lg:bg-transparent lg:p-0">
-          {startReady && !start && <StartReminder />}
+        <div ref={searchRowRef} className="sticky top-[calc(var(--topbar,0px)+var(--startbar,0px))] z-20 -mx-4 px-4 py-2 lg:static lg:mx-0 lg:p-0">
           {tools}
         </div>
 
@@ -1045,14 +1241,16 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
           // A card with gutters: a thumb beside it still scrolls the page past the map.
           <div
             ref={mapCardRef}
+            {...(fullMap ? { role: "dialog", "aria-modal": true, "aria-label": t("Celá mapa") } : {})}
             className={
               fullMap
-                ? "fixed inset-0 z-50 bg-[var(--background)] pt-[env(safe-area-inset-top)]"
+                ? "fixed inset-0 z-50 bg-[var(--background)] pt-[env(safe-area-inset-top)] outline-none"
                 : "relative h-[58vh] max-h-[560px] min-h-[340px] md:max-h-[720px] overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)]"
             }
           >
             {map}
-            <MapExpandButton full={fullMap} onClick={() => setFullMap((v) => !v)} />
+            {/* Icon only, like the step maps: the labelled button was too big over the home map (Peter, 15 Nov, C169). */}
+            <MapExpandButton full={fullMap} onClick={() => setFullMap((v) => !v)} small />
           </div>
         )}
 
@@ -1098,16 +1296,25 @@ function MenuRow({ icon, title, note, onClick }: { icon: React.ReactNode; title:
 /** The trip in a preview: name, what and where, how long. */
 function MiniCard({ item }: { item: TripCardItem }) {
   const t = useT();
+  const lang = useLang();
   const { trail } = item.detail;
   const goal = trail.goal ?? "ine";
+  // The visited mark here too (Peter, 26 Nov 2026): the card that pops up over the map is the same place as its list card.
+  const visited = useVisitedTrips().has(trail.slug);
   return (
     <div className="flex items-start gap-3 pr-8">
-      <GoalTile goal={goal} size={44} />
+      <span className="relative shrink-0">
+        <GoalTile goal={goal} size={44} />
+        {visited && <CardVisitMark className="absolute -top-1.5 -left-1.5 grid ring-1 ring-[#14233b]/15" />}
+      </span>
       <div className="min-w-0">
-        <h3 className="text-lg leading-tight font-bold">{trail.name}</h3>
+        <h3 className="text-lg leading-tight font-bold">
+          {trail.name}
+          {visited && <span className="sr-only"> ({t("boli ste tu")})</span>}
+        </h3>
         <p className="text-[13px] text-[var(--muted)]">
           {t(GOAL_LABEL[goal])}
-          {trail.region_name ? ` · ${trail.region_name}` : ""}
+          {trail.region_name ? ` · ${regionIn(lang, trail.region_name)}` : ""}
         </p>
         <p className="font-data mt-1 flex flex-wrap gap-x-3 text-sm font-semibold">
           {item.carMin !== null && (
@@ -1181,6 +1388,7 @@ function PopularityKey() {
 function StartReminder() {
   const t = useT();
   const [away, setAway] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const card = document.querySelector("[data-start-chip]");
     if (!card) return;
@@ -1188,25 +1396,156 @@ function StartReminder() {
     io.observe(card);
     return () => io.disconnect();
   }, []);
-  if (!away) return null;
+  // Phone: once the start card scrolls away, the reminder sits straight at the top of the screen
+  // (under the top bar) instead of popping up above the trip search (Peter, 2026-11-02). Things
+  // stuck to the top (the search row, a picked trip) move down under it by --startbar.
+  useLayoutEffect(() => {
+    const root = document.documentElement.style;
+    const el = barRef.current;
+    if (!away || !el) {
+      root.setProperty("--startbar", "0px");
+      dockMoved();
+      return;
+    }
+    const phone = window.matchMedia("(max-width: 1023.98px)");
+    const apply = () => {
+      root.setProperty("--startbar", phone.matches ? `${el.offsetHeight}px` : "0px");
+      dockMoved();
+    };
+    apply();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(apply);
+    ro?.observe(el);
+    phone.addEventListener("change", apply);
+    return () => {
+      ro?.disconnect();
+      phone.removeEventListener("change", apply);
+      root.setProperty("--startbar", "0px");
+      dockMoved();
+    };
+  }, [away]);
+  // Appearing, the card pops a little as it slides down.
+  useEffect(() => {
+    if (away) pop(barRef.current?.firstElementChild);
+  }, [away]);
+  // Always there (off screen above) so it slides in and moves with the top bar by transform
+  // instead of popping up and jumping (Peter, 2026-11-03: "laggy/glitchy").
   return (
-    <div className="mb-2 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 shadow-[var(--shadow-float)] lg:hidden">
-      <span className="min-w-0 flex-1 leading-tight">
-        <span className="block text-[11.5px] text-[var(--muted)]">{t("Vyrážate z")}</span>
-        <strong className="block truncate text-sm text-[var(--accent)]">{t("nevybraté")}</strong>
-      </span>
-      <button
-        type="button"
-        onClick={() => {
-          const card = document.querySelector("[data-start-chip]");
-          card?.scrollIntoView({ block: "start", behavior: "smooth" });
-          // Ready to type once it is back in view.
-          setTimeout(() => (document.querySelector("[data-start-search]") as HTMLInputElement | null)?.focus({ preventScroll: true }), 450);
-        }}
-        className="h-9 shrink-0 rounded-lg bg-[var(--accent)] px-3.5 text-sm font-bold text-[var(--accent-contrast)]"
-      >
-        {t("Vybrať štart")}
-      </button>
+    <div
+      ref={barRef}
+      aria-hidden={!away}
+      inert={!away}
+      style={{ transform: away ? "translateY(var(--topbar, 0px))" : "translateY(-110%)", opacity: away ? 1 : 0, transitionTimingFunction: "var(--dock-ease, ease)" }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-30 px-3 pt-2 pb-1 transition-[transform,opacity] duration-[280ms] will-change-transform motion-reduce:transition-none lg:hidden"
+    >
+      <div className="pointer-events-auto mx-auto flex max-w-[640px] items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 shadow-[var(--shadow-float)] md:max-w-[760px]">
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="block text-[11.5px] text-[var(--muted)]">{t("Vyrážate z")}</span>
+          <strong className="block truncate text-sm text-[var(--accent)]">{t("nevybraté")}</strong>
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            const card = document.querySelector("[data-start-chip]");
+            card?.scrollIntoView({ block: "start", behavior: smoothScroll() });
+            // Ready to type once it is back in view.
+            setTimeout(() => (document.querySelector("[data-start-search]") as HTMLInputElement | null)?.focus({ preventScroll: true }), 450);
+          }}
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 text-sm font-bold text-[var(--accent-contrast)]"
+        >
+          <UiIcon name="pin" size={15} />
+          {t("Vybrať štart")}
+        </button>
+      </div>
     </div>
   );
+}
+
+/**
+ * Phones (globals.css .sky-edge; the home-screen app and Safari alike): iOS paints the strip behind the clock
+ * itself, in a colour it takes from what touches the top of the page, and fades it into the
+ * page. With nothing there it took the grey page colour and laid a haze over the sky (Peter,
+ * 2026-11-04; the page starts below the clock there, safe-area-inset-top is 0). A thin fixed
+ * band in the sky's own top colour gives it the right colour; gone once you scroll.
+ */
+/** Snow height in page pixels: down to about the phone map's top edge. */
+const SNOW_H = 880;
+
+/**
+ * Falling snow over the home header and, a second copy, behind the page below it (drawn in page pixels so both
+ * line up). Every flake falls the whole way, from above the picture to behind the map, so none vanishes mid-air
+ * (Peter 1 Dec 2026). Staggered starts spread them out.
+ */
+function HeaderSnow() {
+  const r = seeded(13);
+  let flakes = "";
+  for (let i = 0; i < 70; i++) {
+    const x = (r() * 440).toFixed(1);
+    const rad = (0.9 + r() * 1.3).toFixed(1);
+    const dur = SNOW_H / (14 + r() * 10);
+    flakes += `<circle class="mt-flake" cx="${x}" cy="-8" r="${rad}" fill="#fff" opacity=".9"><animate attributeName="cy" from="-8" to="${SNOW_H + 8}" dur="${dur.toFixed(1)}s" begin="-${(r() * dur).toFixed(1)}s" repeatCount="indefinite"/></circle>`;
+  }
+  return (
+    <svg
+      viewBox={`0 0 440 ${SNOW_H}`}
+      preserveAspectRatio="xMidYMin slice"
+      className="absolute inset-x-0 top-0 w-full"
+      style={{ height: SNOW_H }}
+      // Generated from constants, no user data.
+      dangerouslySetInnerHTML={{ __html: flakes }}
+    />
+  );
+}
+
+function SkyEdge({ colour }: { colour: string }) {
+  const [top, setTop] = useState(true);
+  useEffect(() => {
+    // Same "top" as the phone top bar (8 px), so the band is back the moment the bar turns see-through.
+    const on = () => setTop(window.scrollY <= 8);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  // Scrolled away it turns the page colour instead of hiding: iOS keeps the last colour it read
+  // while scrolling, and with nothing at the top the strip stayed sky blue over the rest of the
+  // page (Peter, 2026-11-05). iOS reads it during the scroll, so the change reaches the strip.
+  const c = top ? colour : "var(--background)";
+  // At the top it lies over the (see-through) phone top bar, so iOS finds the sky there and not the
+  // bar; scrolled, under it, so the white bar coming in on the way up shows (Peter, 2026-11-05).
+  return <div aria-hidden="true" className="sky-edge" style={{ background: `linear-gradient(${c}, ${c} 25%, transparent)`, zIndex: top ? 41 : undefined }} />;
+}
+
+/**
+ * Brings the picked card (and its "Otvoriť výlet") into view, then looks again a few times over 1.5 s and scrolls
+ * the rest of the way if it isn't all on the screen: the card gets its last lines (drive time, stops) after the
+ * first scroll, and after scrolling the list down and back up a pick could leave the button below the edge
+ * (Peter, 18 Nov). The visitor's own wheel, finger or key ends it.
+ */
+function revealPicked(ref: { current: HTMLElement | null }) {
+  ref.current?.scrollIntoView({ block: "nearest", behavior: smoothScroll() });
+  let quit = false;
+  const evs = ["wheel", "touchstart", "keydown", "mousedown"];
+  const stop = () => {
+    quit = true;
+    for (const ev of evs) window.removeEventListener(ev, stop);
+  };
+  for (const ev of evs) window.addEventListener(ev, stop, { passive: true });
+  const check = (left: number) => {
+    const el = ref.current;
+    if (quit || !el) return stop();
+    let box: HTMLElement | null = el.parentElement;
+    while (box && box !== document.body && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement;
+    const scroller = box && box !== document.body ? box : null;
+    const r = el.getBoundingClientRect();
+    const edge = Math.min(window.innerHeight, scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight);
+    const top = scroller ? scroller.getBoundingClientRect().top : 0;
+    // Short of the edge: scroll by what is missing, but never so far that the card's top leaves the screen.
+    const by = Math.min(r.bottom - edge, r.top - top);
+    if (by > 1) {
+      if (scroller) scroller.scrollBy({ top: by, behavior: "instant" });
+      else window.scrollBy({ top: by, behavior: "instant" });
+    }
+    if (left > 0) setTimeout(() => check(left - 1), 250);
+    else stop();
+  };
+  setTimeout(() => check(4), 500);
 }

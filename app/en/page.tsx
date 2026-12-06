@@ -1,7 +1,10 @@
 import { getAllTrails } from "@/lib/tripFiles";
+import { closedLast } from "@/lib/homeOrder";
 import { getKnownTownIds } from "@/lib/townTrips";
+import { Here } from "@/components/CameFrom";
 import { HomeExplorer } from "@/components/HomeExplorer";
 import { JsonLd } from "@/components/JsonLd";
+import { webApplicationLd } from "@/lib/appScreens";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
@@ -25,7 +28,8 @@ const HOME_FIRST = 30;
 export default async function EnglishHome() {
   // The best known trips are in the page itself; the browser then loads every trip.
   const [all, knownTowns] = await Promise.all([getAllTrails(), getKnownTownIds()]);
-  const trails = all.slice(0, HOME_FIRST);
+  // Trips closed today sink below the open ones (Rysy and Kriváň in winter), as in the browser list.
+  const trails = closedLast(all).slice(0, HOME_FIRST);
 
   return (
     <>
@@ -49,10 +53,12 @@ export default async function EnglishHome() {
               url: absoluteUrl("/"),
               logo: absoluteUrl("/icons/icon-512.png"),
             },
+            webApplicationLd("en", "/"),
           ],
         }}
       />
       <HomeExplorer trails={trails} knownTowns={knownTowns} />
+      <Here label="Všetky výlety" translate />
     </>
   );
 }

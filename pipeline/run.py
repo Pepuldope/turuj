@@ -12,12 +12,13 @@ import time
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 import yaml
 
 from . import drive as drive_mod
 from . import areas, border, maplines
 from . import osm as osm_mod
-from . import publish
+from . import publish, redirects
 from . import walks
 from .dem import Dem
 from .graph import Graph
@@ -62,6 +63,31 @@ def sitelinks(qids):
     return out
 
 
+def replay_closures(cm, closures, trips_dir=Path("public/data/trips")):
+    """Walk last week's trips through today's closure rules and print each trip whose rules would
+    change, so a rule edit shows its effect in the pull-request check. Only rules decided by stretches,
+    probes and goals: the trip files don't keep the route refs or way tags a walk used."""
+    from .geo import resample
+    from .rules import STEP_M
+
+    geo_only = {r["id"] for r in closures if not (r.get("selector") or {}).get("route_refs")
+                and not (r.get("selector") or {}).get("way_tags")}
+    changed = 0
+    for f in sorted(trips_dir.glob("*.json")):
+        t = json.loads(f.read_text())
+        if not isinstance(t, dict) or not t.get("path") or "closure_rule_ids" not in t:
+            continue
+        lon, lat = (np.array([p[i] for p in t["path"]], float) for i in (0, 1))
+        rl, ro, _ = resample(lat, lon, STEP_M)
+        d = t["destination"]
+        now = set(cm.match(rl, ro, set(), set(), (d["location"]["lat"], d["location"]["lon"]), d.get("name"))) & geo_only
+        was = set(t["closure_rule_ids"]) & geo_only
+        if now != was:
+            changed += 1
+            print(f"WOULD CHANGE {t['slug']}: {sorted(was)} -> {sorted(now)}")
+    print(f"{changed} trips would change their closure rules")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--pbf", required=True)
@@ -84,11 +110,15 @@ def main(argv=None):
     overrides = yaml.safe_load((root / "pipeline" / "overrides.yaml").read_text()) or {}
     slugs_file = root / "pipeline" / "slugs.json"
     slugs = json.loads(slugs_file.read_text()) if slugs_file.exists() else {}
+    slugs_before = dict(slugs)
+    redirects.apply_renames(slugs, cfg.get("slug_renames") or {})
+    published = redirects.previous(root)
+    published_where = redirects.previous_places(root)
     probe_names = {n for r in closures + fees for n in (r.get("selector") or {}).get("probes", [])}
     boxes = [b for r in cfg["regions"] for b in r["bboxes"]]
 
     log("reading OSM")
-    osm = osm_mod.load(a.pbf, boxes, probe_names, name_keys=section_keys(closures + fees))
+    osm = osm_mod.load(a.pbf, boxes, probe_names, name_keys=section_keys(closures + fees), include=cfg.get("include") or [])
     log(f"routes {len(osm.routes)}, ways {len(osm.ways)}, guideposts {len(osm.guideposts)}, parking {len(osm.parking)}, "
         f"stops {len(osm.stops)}, destinations {len(osm.destinations)}, towns {len(osm.towns)}, border {'yes' if osm.border is not None else 'no'}")
     if osm.border is None and (last := border.read(root)) is not None:
@@ -115,8 +145,14 @@ def main(argv=None):
         for rid, secs in {**cm.sections, **fm.sections}.items():
             for label, m in secs:
                 print(f"{rid}: {label} ({m / 1000:.1f} km)")
+        for rid, secs in cm.ends.items():
+            for label, found in secs:
+                for k, f in zip(("from", "to"), found):
+                    if len(f["near"]) > 1:
+                        print(f"  {rid}: {label}: {k} took {f['took']}; near the route: {'; '.join(f['near'][:6])}")
         for rid, what in unresolved.items():
             print(f"NOT FOUND {rid}: " + "; ".join(what))
+        replay_closures(cm, closures)
         return 1 if unresolved else 0
     car_ok = drive_mod.CarCheck(a.osrm, cfg["trips"]["parking_road_max_m"]) if a.osrm else None
     tb = TripBuilder(cfg, osm, graph, dem, cm, fm, slugs, links, log, car_ok)
@@ -161,8 +197,16 @@ def main(argv=None):
 
     if a.osrm_foot:
         walks.add(a.osrm_foot, trips, log)
+        walks.cap(trips, tb.max_minutes, tb.report)
+        log(f"walk cap: {len(tb.report['walk_cap'])} changes")
 
     publish.write(root, trips, dem, drive, slugs, tb.report, a.osm_timestamp)
+    # Slugs this build changed (a key's slug differs from last week's), and the old addresses that still lead somewhere.
+    renames = {v: slugs[k] for k, v in slugs_before.items() if k in slugs and slugs[k] != v}
+    live_mains = {t["slug"]: p for t in trips if not t.get("variant_of") and (p := redirects.where(t))}
+    table = redirects.update(redirects.load(root), published, {t["slug"] for t in trips}, renames, published_where, live_mains, redirects.parents_from_slugs(slugs))
+    redirects.write(root, table)
+    log(f"slug redirects: {len(table)}")
     log("map lines: %d trips in %d cells" % maplines.write(root))
     if osm.border is not None:
         log("map border: %d points" % border.write(root, osm.border))

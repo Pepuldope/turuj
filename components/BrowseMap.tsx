@@ -4,15 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import type { ExpressionSpecification, GeoJSONSource, LineLayerSpecification, Map as MlMap, MapMouseEvent, Marker } from "maplibre-gl";
 import type { LatLng } from "@/lib/types";
 import type { DestinationKind } from "@/lib/tripSchema";
-import { MAP_STYLE_URL, mapPixelRatio } from "@/lib/mapLayers";
+import { MAP_STYLE_URL, mapIconScale, mapPixelRatio } from "@/lib/mapLayers";
+import { keepMapSharp } from "@/lib/mapSharp";
 import { keepInSlovakia } from "@/lib/slovakia";
 import { GOAL_COLOUR, POPULARITY_DASH, POPULARITY_RAMP, POPULARITY_TOP_OUTLINE, QUIET_THREAD, desaturate } from "@/lib/palette";
-import { lineFeeder } from "@/lib/mapFeed";
+import { lineFeeder, OVERVIEW_POINTS_PER_STEP } from "@/lib/mapFeed";
 import { fetchLines } from "@/lib/packedLines";
 import { attachTrailNetwork, cellsInView, LINE_TILE_MAX } from "@/lib/trailNetwork";
 import { useUserLocation } from "@/lib/userLocation";
 import { FALLBACK_STYLE, SLOVAKIA, hideBasePois } from "@/components/TrailMap";
+import { PickPin } from "@/components/PickStartMap";
 import { pageLang, tr } from "@/lib/lang";
+import { mapLocale } from "@/lib/mapLocale";
+import { foldAttribution } from "@/lib/mapAttribution";
+import { reducedMotion } from "@/lib/motion";
+
+/** Camera moves jump instead of gliding when the visitor asked for less motion (Peter, 17 Nov). */
+const still = () => (reducedMotion() ? { duration: 0 } : {});
 
 type MapLibre = typeof import("maplibre-gl");
 type Box = [number, number, number, number];
@@ -20,6 +28,8 @@ type Box = [number, number, number, number];
 /** A trip as the home map needs it. */
 export interface BrowseTrip {
   slug: string;
+  /** Shown under the square on a touch screen once zoomed in. */
+  name: string;
   goal: DestinationKind;
   rank: number;
   /** The goal (peak, waterfall...): where its square sits. */
@@ -27,6 +37,10 @@ export interface BrowseTrip {
   start: LatLng;
   /** Not doable on the picked day: drawn in faint grey, under the others. */
   dim?: boolean;
+  /** A yearly closure is in force on the picked day: washed out like `dim`, dashed, with a lock on its square. */
+  closed?: boolean;
+  /** The visitor has been here: a small check on the square's corner. */
+  visited?: boolean;
 }
 
 /** A mountain area: one dot while zoomed out. */
@@ -75,7 +89,56 @@ interface Props {
   onTrailTap: (tap: { nearby: { slug: string; km: number }[]; x: number; y: number }) => void;
   /** Phones keep the bottom of the map free for the preview. */
   bottomInset: number;
+  /** Phones: start the map after the page has loaded and gone idle, or on the first scroll or touch (see whenUsed). */
+  waitForUse?: boolean;
   ariaLabel: string;
+}
+
+// Whether the map may start: the visitor scrolled, touched or typed, or the page
+// finished loading and sat idle (kept across pages).
+let used = false;
+const USE_EVENTS = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
+/** After the page's load event: this long, then the first idle moment. */
+const IDLE_START_MS = 5000;
+
+/**
+ * Calls `go` once the visitor does anything on the page, or once the page has
+ * loaded and gone quiet. On phones the map (MapLibre drawing thousands of
+ * lines) kept the page busy for seconds right after it opened, even though it
+ * sits below the first screen; this way the page, its list and pictures come
+ * first, and the map follows on its own (or sooner, with the first scroll).
+ * No picture in its place meanwhile: an empty card that turns into a map shows
+ * clearly when it can be used (Peter, 2026-11-03).
+ */
+function whenUsed(go: () => void): () => void {
+  if (used) {
+    go();
+    return () => {};
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let idle: number | undefined;
+  const off = () => {
+    USE_EVENTS.forEach((e) => window.removeEventListener(e, start, true));
+    window.removeEventListener("load", afterLoad);
+    clearTimeout(timer);
+    if (idle !== undefined) window.cancelIdleCallback?.(idle);
+  };
+  function start() {
+    if (used) return;
+    used = true;
+    off();
+    go();
+  }
+  function afterLoad() {
+    timer = setTimeout(() => {
+      if (window.requestIdleCallback) idle = window.requestIdleCallback(start, { timeout: 2000 });
+      else start();
+    }, IDLE_START_MS);
+  }
+  USE_EVENTS.forEach((e) => window.addEventListener(e, start, { capture: true, passive: true }));
+  if (document.readyState === "complete") afterLoad();
+  else window.addEventListener("load", afterLoad, { once: true });
+  return off;
 }
 
 const MAP_DATA = "/data/map";
@@ -96,12 +159,20 @@ export function areaShift(width: number): number {
 /** Squares by popularity: the best known show from SQUARE_MIN, every trip by SQUARE_MAX. */
 const SQUARE_MIN = AREA_ZOOM;
 const SQUARE_MAX = 12;
+/** From this zoom a touch screen shows the trips' names under their squares. */
+const NAME_ZOOM = 11;
 /** Pixels between squares at the zoom where they first show. */
 const SPACING = 54;
 /** How far past the area zoom a new start zooms in: its surroundings, about an hour's drive across. */
 const START_ZOOM_IN = 0.6;
 /** Up to this many trips (a filter on), every one gets a square even zoomed out, a little bigger. */
 const FEW_TRIPS = 300;
+// How many zoom levels before the first squares show the map gets all of them (time to hand them over mid-zoom).
+const SQUARE_EARLY = 1;
+// Likewise for the overview's gap copy under the detailed lines (trip-lines-gap).
+const GAP_EARLY = 1;
+/** The overview and detailed trip lines overlap this many zoom levels each side of the area zoom, cross-fading. */
+const LINE_HANDOVER = 0.5;
 const SUN = "#ffb81c";
 const AREA_LINE = "#1769d1";
 const NIGHT = "#14233b";
@@ -133,10 +204,17 @@ function roundSquare(g: CanvasRenderingContext2D, x: number, y: number, size: nu
   g.closePath();
 }
 
-/** The site's square trail mark (16 px, white edge, soft shadow), drawn for the map at 2x. */
-function squareImage(fill: string, edge: string, size: number): ImageData {
-  const r = 2;
-  const pad = 3 * r;
+/** The visited check on a square's corner: this many px across, its middle on the square's top right corner. */
+const VISITED_BADGE = 11;
+
+/**
+ * The site's square trail mark (16 px, white edge, soft shadow), drawn at the map's picture scale (mapIconScale). `visited` adds the
+ * visited mark on the top right corner: a white circle with an ink check (never green). The picture grows on
+ * every side by the same amount, so the square stays in its middle, on the place itself.
+ */
+function squareImage(fill: string, edge: string, size: number, lock = false, visited = false): ImageData {
+  const r = mapIconScale();
+  const pad = (visited ? 3 + Math.ceil(VISITED_BADGE / 2) : 3) * r;
   const s = size * r;
   const c = document.createElement("canvas");
   c.width = c.height = s + 2 * pad;
@@ -153,6 +231,39 @@ function squareImage(fill: string, edge: string, size: number): ImageData {
   g.beginPath();
   roundSquare(g, pad + 2 * r, pad + 2 * r, s - 4 * r, 1.5 * r);
   g.fill();
+  if (lock) {
+    // A small padlock in the middle, for trips closed on the picked day.
+    const mid = c.width / 2;
+    g.strokeStyle = g.fillStyle = "#ffffff";
+    g.lineWidth = 1.6 * r;
+    g.beginPath();
+    g.arc(mid, mid - 1.5 * r, 2.6 * r, Math.PI, 0);
+    g.stroke();
+    g.fillRect(mid - 4 * r, mid - 1 * r, 8 * r, 6 * r);
+  }
+  if (visited) {
+    const x = pad + s - 1 * r;
+    const y = pad + 1 * r;
+    const br = (VISITED_BADGE / 2) * r;
+    g.shadowColor = "rgba(0,0,0,0.4)";
+    g.shadowBlur = 2 * r;
+    g.shadowOffsetY = 0.5 * r;
+    g.fillStyle = "#ffffff";
+    g.beginPath();
+    g.arc(x, y, br, 0, 2 * Math.PI);
+    g.fill();
+    g.shadowColor = "transparent";
+    g.strokeStyle = NIGHT;
+    g.lineWidth = 0.75 * r;
+    g.stroke();
+    g.lineWidth = 1.6 * r;
+    g.lineCap = g.lineJoin = "round";
+    g.beginPath();
+    g.moveTo(x - 2.4 * r, y + 0.1 * r);
+    g.lineTo(x - 0.7 * r, y + 1.8 * r);
+    g.lineTo(x + 2.5 * r, y - 1.7 * r);
+    g.stroke();
+  }
   return g.getImageData(0, 0, c.width, c.height);
 }
 
@@ -226,20 +337,26 @@ const line = (coords: number[][] | undefined): GeoJSON.FeatureCollection =>
  * square marks, the best known first. Lines load per area, for the view only.
  */
 /**
- * Hides area names that would overlap a bigger area's dot or name. Areas come
- * biggest first and sit higher, so a big area is never hidden behind a small one.
+ * Stacks the area names: all of them show, the biggest areas (first in the list) on top where they
+ * overlap. (The name `declutter` is kept from when it hid names that didn't fit.)
  */
-function declutter(els: HTMLElement[]) {
-  const taken: DOMRect[] = [];
-  const hits = (r: DOMRect) => taken.some((t) => r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top);
+function declutter(all: HTMLElement[]) {
+  // Dots that are switched off (zoomed in past the areas) take no space and have no name to place.
+  const els = all.filter((el) => el.style.display !== "none");
+  // Peter, 2026-11-11: every name always shows, under its dot, and close names simply overlap. Hiding and
+  // moving names to make room misjudged on iPhones (a name missing while zoomed onto its own region).
+  // The larger regions (earlier in the list) sit on top where names overlap.
   els.forEach((el, i) => {
     el.style.zIndex = String(els.length - i);
-    const label = el.lastElementChild as HTMLElement;
-    label.style.visibility = "";
-    taken.push((el.firstElementChild as HTMLElement).getBoundingClientRect());
-    const r = label.getBoundingClientRect();
-    if (hits(r)) label.style.visibility = "hidden";
-    else taken.push(r);
+    el.dataset.side = "";
+    (el.lastElementChild as HTMLElement).style.visibility = "";
+  });
+  // An even whole width: the marker centres itself by moving half its width left, and half of a name's
+  // width (say 83.2 px) left the dot and name between screen pixels, soft on phones (Peter, 30 Nov 2026).
+  for (const el of els) el.style.width = "";
+  const widths = els.map((el) => el.getBoundingClientRect().width);
+  els.forEach((el, i) => {
+    if (widths[i] > 0) el.style.width = `${Math.ceil(widths[i] / 2 - 0.01) * 2}px`;
   });
 }
 
@@ -257,6 +374,7 @@ export function BrowseMap({
   onHover,
   onTrailTap,
   bottomInset,
+  waitForUse = false,
   ariaLabel,
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -268,19 +386,37 @@ export function BrowseMap({
   const tripsRef = useRef(trips);
   const areasRef = useRef(areas);
   const areaEls = useRef<HTMLElement[]>([]);
+  // Places the names again once the view has settled (set by the map's setup, called when the dots are rebuilt).
+  const declutterRef = useRef<() => void>(() => {});
+  // Whether the hover outline and the picked trip are drawn now: an empty one needs no redraw.
+  const hoverShown = useRef(false);
+  const selShown = useRef(false);
+  const altShown = useRef(false);
   const fewRef = useRef(false);
+  // Squares: every trip's square, but the map only gets them all once you zoom near the level where they show.
+  // Handing ~6,000 points to the map costs a second of a phone's main thread, for squares nobody sees yet.
+  const squares = useRef<{ all: GeoJSON.Feature[]; full: boolean; sel: string | null }>({ all: [], full: false, sel: null });
+  function pushSquares(map: MlMap, shift: number) {
+    const sq = squares.current;
+    // Far out only the big "few" squares and the chosen one can show.
+    sq.full = map.getZoom() >= SQUARE_MIN - shift - SQUARE_EARLY;
+    const features = sq.full ? sq.all : sq.all.filter((f) => f.properties?.f || (sq.sel && f.properties?.s === sq.sel));
+    (map.getSource("squares") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features });
+  }
   const userMarkers = useRef<Marker[]>([]);
   // The start the map last moved to; undefined until the first one is seen.
   const startKey = useRef<string | null | undefined>(undefined);
   const { fix, start, picking, setPicking, pickPoint } = useUserLocation();
   const pickingRef = useRef(picking);
+  // Picking with a mouse: where the click put the pin, waiting for "Tu začínam".
+  const [pickAt, setPickAt] = useState<{ lat: number; lon: number } | null>(null);
   const initialRef = useRef(initialView);
+  const waitRef = useRef(waitForUse);
   const insetRef = useRef(bottomInset);
   const zoomToAreaRef = useRef<(a: BrowseArea) => void>(() => {});
-  const startPickRef = useRef(pickPoint);
-  useEffect(() => {
-    startPickRef.current = pickPoint;
-  }, [pickPoint]);
+  // The "change the start?" card by the start pin: open, and where the pin is on screen.
+  const [startMenu, setStartMenu] = useState(false);
+  const [startXY, setStartXY] = useState<{ x: number; y: number } | null>(null);
   const hoverAreaRef = useRef<(id: string | null) => void>(() => {});
 
   useEffect(() => {
@@ -312,6 +448,7 @@ export function BrowseMap({
         style: MAP_STYLE_URL,
         ...(start ? { center: start.center, zoom: start.zoom } : { bounds: SLOVAKIA }),
         attributionControl: { compact: true },
+        locale: mapLocale(pageLang()),
         dragRotate: false,
         pitchWithRotate: false,
         // Flat only: a two-finger drag on phones tilted the map into 3D by accident (Peter, 2026-10-24).
@@ -321,8 +458,11 @@ export function BrowseMap({
         minZoom: 5,
         pixelRatio: mapPixelRatio(),
       });
+      keepMapSharp(map);
       map.touchZoomRotate.disableRotation();
       map.addControl(new ml.NavigationControl({ showCompass: false }), "bottom-right");
+      // The credits start folded as the "i", as on the trip maps (Peter, 15 Nov, C169).
+      foldAttribution(containerRef.current, map);
 
       let styleFailed = false;
       map.on("error", (e) => {
@@ -375,20 +515,29 @@ export function BrowseMap({
             15, ["+", c + extra, ["*", 0.8, ["get", "p"]], ["case", ["==", ["get", "p"], 0], 0.4, 0]],
           ] as unknown as ExpressionSpecification;
         const layout: LineLayerSpecification["layout"] = { "line-cap": "round", "line-join": "round", "line-sort-key": ["get", "r"] };
+        // The overview and the detailed lines overlap by LINE_HANDOVER each side of areaZoom and
+        // cross-fade there: a hard switch showed nothing for a moment while the map cut the new
+        // source's first tiles, so the lines blinked when zooming in (Peter, 2026-11-04).
+        const fade = (op: ExpressionSpecification | number, src: string) =>
+          (src === "trip-lines"
+            ? ["interpolate", ["linear"], ["zoom"], areaZoom, op, areaZoom + LINE_HANDOVER, 0]
+            : ["interpolate", ["linear"], ["zoom"], areaZoom - LINE_HANDOVER, 0, areaZoom, op]) as unknown as ExpressionSpecification;
         for (const [src, range, tileMax] of [
-          ["trip-lines", { maxzoom: areaZoom }, Math.ceil(areaZoom)],
+          ["trip-lines", { maxzoom: areaZoom + LINE_HANDOVER }, Math.ceil(areaZoom + LINE_HANDOVER)],
           // A copy of the overview under the detailed lines, holding each trip only until its
           // detailed line is drawn, so zooming into an area for the first time never shows an
           // empty map for a moment. The overview itself stays whole for zooming back out.
-          ["trip-lines-gap", { minzoom: areaZoom }, Math.ceil(areaZoom)],
-          ["trip-lines-d", { minzoom: areaZoom }, LINE_TILE_MAX],
+          ["trip-lines-gap", { minzoom: areaZoom - LINE_HANDOVER }, Math.ceil(areaZoom)],
+          ["trip-lines-d", { minzoom: areaZoom - LINE_HANDOVER }, LINE_TILE_MAX],
         ] as [string, { maxzoom?: number; minzoom?: number }, number][]) {
           m.addSource(src, { type: "geojson", data: EMPTY, maxzoom: tileMax });
           // The best known trips get a thin white edge, like on the trail network before.
-          m.addLayer({ id: `${src}-top`, type: "line", source: src, ...range, filter: ["==", ["get", "p"], 4], layout, paint: { "line-color": POPULARITY_TOP_OUTLINE, "line-width": width(0.6, 1.4, 2.5, 1), "line-opacity": 0.9 } });
+          m.addLayer({ id: `${src}-top`, type: "line", source: src, ...range, filter: ["==", ["get", "p"], 4], layout, paint: { "line-color": POPULARITY_TOP_OUTLINE, "line-width": width(0.6, 1.4, 2.5, 1), "line-opacity": fade(0.9, src) } });
           // A thin dark thread under the two quietest (yellow) levels: on a white or pale road the yellow alone washes out.
-          m.addLayer({ id: `${src}-thread`, type: "line", source: src, ...range, filter: ["<=", ["get", "p"], 1], layout, paint: { "line-color": QUIET_THREAD, "line-width": width(0.6, 1.4, 2.5, 1.2), "line-opacity": 0.4 } });
-          m.addLayer({ id: `${src}-line`, type: "line", source: src, ...range, layout, paint: { "line-color": RAMP, "line-width": width(0.6, 1.4, 2.5), "line-opacity": ["case", ["==", ["get", "p"], 0], 1, 0.95], "line-dasharray": ["step", ["zoom"], ["literal", [1, 0]], QUIET_DASH_ZOOM, POPULARITY_DASH] as unknown as ExpressionSpecification } });
+          m.addLayer({ id: `${src}-thread`, type: "line", source: src, ...range, filter: ["<=", ["get", "p"], 1], layout, paint: { "line-color": QUIET_THREAD, "line-width": width(0.6, 1.4, 2.5, 1.2), "line-opacity": fade(0.4, src) } });
+          // Closed on the picked day: the same washed-out line, dashed, under the others (the solid one is made invisible, but stays for taps).
+          m.addLayer({ id: `${src}-closed`, type: "line", source: src, ...range, filter: ["==", ["get", "s"], ""], layout, paint: { "line-color": DIM_RAMP, "line-width": width(0.6, 1.4, 2.5), "line-opacity": fade(0.7, src), "line-dasharray": [2, 2] } });
+          m.addLayer({ id: `${src}-line`, type: "line", source: src, ...range, layout, paint: { "line-color": RAMP, "line-width": width(0.6, 1.4, 2.5), "line-opacity": fade(["case", ["==", ["get", "p"], 0], 1, 0.95], src), "line-dasharray": ["step", ["zoom"], ["literal", [1, 0]], QUIET_DASH_ZOOM, POPULARITY_DASH] as unknown as ExpressionSpecification } });
           // Wide and invisible, so a thin line is easy to hit.
           m.addLayer({ id: `${src}-hit`, type: "line", source: src, ...range, paint: { "line-color": "#000", "line-width": 18, "line-opacity": 0 } });
         }
@@ -405,9 +554,18 @@ export function BrowseMap({
         m.addLayer({ id: "sel-start", type: "circle", source: "sel-start", paint: { "circle-color": "#ffffff", "circle-radius": 6, "circle-stroke-color": NIGHT, "circle-stroke-width": 3 } });
 
         // Squares: one layer per level, each fading in as its zoom is reached.
-        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-${kind}`, squareImage(colour, "#ffffff", 16), { pixelRatio: 2 });
-        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-dim-${kind}`, squareImage(desaturate(colour), "#ffffff", 16), { pixelRatio: 2 });
-        m.addImage("sq-active", squareImage(SUN, NIGHT, 22), { pixelRatio: 2 });
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-${kind}`, squareImage(colour, "#ffffff", 16), { pixelRatio: mapIconScale() });
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-dim-${kind}`, squareImage(desaturate(colour), "#ffffff", 16), { pixelRatio: mapIconScale() });
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-lock-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, true), { pixelRatio: mapIconScale() });
+        m.addImage("sq-active", squareImage(SUN, NIGHT, 22), { pixelRatio: mapIconScale() });
+        // The same squares with the visited check on the corner ("v-" before the kind).
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) {
+          m.addImage(`sq-v-${kind}`, squareImage(colour, "#ffffff", 16, false, true), { pixelRatio: mapIconScale() });
+          m.addImage(`sq-dim-v-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, false, true), { pixelRatio: mapIconScale() });
+          m.addImage(`sq-lock-v-${kind}`, squareImage(desaturate(colour), "#ffffff", 16, true, true), { pixelRatio: mapIconScale() });
+          m.addImage(`sq-big-v-${kind}`, squareImage(colour, "#ffffff", 20, false, true), { pixelRatio: mapIconScale() });
+        }
+        const seen = ["case", ["get", "v"], "v-", ""];
         m.addSource("squares", { type: "geojson", data: EMPTY });
         for (let z = SQUARE_MIN; z <= SQUARE_MAX; z++) {
           const fade = ["interpolate", ["linear"], ["zoom"], z - shift - 0.01, 0, z - shift + 0.15, 1] as unknown as ExpressionSpecification;
@@ -417,19 +575,50 @@ export function BrowseMap({
             source: "squares",
             minzoom: z - shift - 0.01,
             filter: ["==", ["get", "z"], z],
-            layout: { "icon-image": ["concat", ["case", ["get", "d"], "sq-dim-", "sq-"], ["get", "g"]], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 0, ["get", "r"]] },
+            layout: { "icon-image": ["concat", ["case", ["get", "c"], "sq-lock-", ["get", "d"], "sq-dim-", "sq-"], seen, ["get", "g"]] as unknown as ExpressionSpecification, "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 0, ["get", "r"]] },
             paint: { "icon-opacity": fade },
           });
         }
+        // The trips' names next to their squares once zoomed in, on touch screens only: a phone can't hover, so
+        // finding the trip meant tapping every square (Peter's testers, 29 Nov 2026). With a mouse the hover card names it.
+        // Names that would overlap leave out the less known one (sorted by rank); squares stay whatever happens.
+        if (!window.matchMedia("(pointer: fine)").matches) {
+          for (let z = SQUARE_MIN; z <= SQUARE_MAX; z++) {
+            const from = Math.max(z - shift, NAME_ZOOM);
+            m.addLayer({
+              id: `sq-name-${z}`,
+              type: "symbol",
+              source: "squares",
+              minzoom: from,
+              filter: ["all", ["==", ["get", "z"], z], ["!", ["get", "d"]]] as unknown as ExpressionSpecification,
+              layout: {
+                "text-field": ["get", "n"] as unknown as ExpressionSpecification,
+                "text-font": ["Noto Sans Bold"],
+                "text-size": 12,
+                "text-anchor": "top",
+                "text-offset": [0, 0.75],
+                "text-max-width": 9,
+                "symbol-sort-key": ["-", 0, ["get", "r"]] as unknown as ExpressionSpecification,
+              },
+              paint: {
+                "text-color": NIGHT,
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.6,
+                // Full strength from the first zoom they show at: they used to fade in over 0.3 of a zoom level,
+                // and a name left half see-through there read as blurry on phones (Peter, 30 Nov 2026).
+              },
+            });
+          }
+        }
         // A filtered handful: every square from the overview on, until the levels take over.
-        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-big-${kind}`, squareImage(colour, "#ffffff", 20), { pixelRatio: 2 });
+        for (const [kind, colour] of Object.entries(GOAL_COLOUR)) m.addImage(`sq-big-${kind}`, squareImage(colour, "#ffffff", 20), { pixelRatio: mapIconScale() });
         m.addLayer({
           id: "sq-few",
           type: "symbol",
           source: "squares",
           maxzoom: SQUARE_MIN - shift,
           filter: ["==", ["get", "f"], true],
-          layout: { "icon-image": ["concat", "sq-big-", ["get", "g"]], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 0, ["get", "r"]] },
+          layout: { "icon-image": ["concat", "sq-big-", seen, ["get", "g"]] as unknown as ExpressionSpecification, "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 0, ["get", "r"]] },
         });
         m.addLayer({
           id: "sq-active",
@@ -445,7 +634,24 @@ export function BrowseMap({
           loadLines(m);
           handlers.current.onView(viewOf(m, shift));
         });
-        m.on("zoom", () => showAreas(m.getZoom()));
+        let lastZoomLoad = 0;
+        // Mid-pinch and mid-drag too, so the detailed lines are there when the overview hands over
+        // or a new area slides in (no blink; Peter 2026-11-05: worst on PC, bigger screen, faster wheel).
+        m.on("move", () => {
+          const now = performance.now();
+          if (now - lastZoomLoad > 250) {
+            lastZoomLoad = now;
+            void loadLines(m);
+          }
+        });
+        // The names depend on the view: place them again whenever it has settled (a pan moves names towards the edge too).
+        m.on("moveend", () => showAreas(m.getZoom()));
+        m.on("resize", () => showAreas(m.getZoom()));
+        m.on("zoom", () => {
+          showAreas(m.getZoom());
+          void feedGap(m);
+          if (!squares.current.full && m.getZoom() >= SQUARE_MIN - shift - SQUARE_EARLY) pushSquares(m, shift);
+        });
         showAreas(m.getZoom());
         handlers.current.onView(viewOf(m, shift));
         setCtx({ ml, map: m, shift });
@@ -465,11 +671,25 @@ export function BrowseMap({
     // overview line is not yet taken away (that waits until the detailed one is drawn).
     const overviewId = new Map<unknown, string | number>();
     const covered: unknown[] = [];
+    // The gap copy shows only from the area zoom on, so the map gets it only when you zoom
+    // towards it: one copy of the ~26,000 overview points fewer to hand over as the map opens.
+    let gapFeatures: GeoJSON.Feature[] | null = null;
+    let gapFed = false;
+    const dropped: (string | number)[] = [];
+    const gapSource = () => map?.getSource("trip-lines-gap") as GeoJSONSource | undefined;
     const dropCovered = () => {
       const m = map;
       if (!m || !covered.length) return;
       const ids = covered.splice(0).map((s) => overviewId.get(s)).filter((id) => id !== undefined);
-      if (ids.length) (m.getSource("trip-lines-gap") as GeoJSONSource | undefined)?.updateData({ remove: ids }, true);
+      if (!gapFed) dropped.push(...ids);
+      else if (ids.length) gapSource()?.updateData({ remove: ids }, true);
+    };
+    const feedGap = async (m: MlMap) => {
+      if (gapFed || !gapFeatures || m.getZoom() < areaZoom - GAP_EARLY) return;
+      gapFed = true;
+      // The same features in the same order as the overview, so each trip gets the same id.
+      await lineFeeder(gapSource, OVERVIEW_POINTS_PER_STEP)(gapFeatures);
+      if (dropped.length && !cancelled) gapSource()?.updateData({ remove: dropped.splice(0) }, true);
     };
     const getJson = async <T,>(url: string): Promise<T | null> => {
       try {
@@ -500,10 +720,10 @@ export function BrowseMap({
         }
         const overview = await fetchLines(`${MAP_DATA}/overview.json?v=${got.generated_at}`);
         if (overview && !cancelled) {
-          lineFeeder(() => m.getSource("trip-lines") as GeoJSONSource | undefined)(overview.features);
-          // The same features in the same order, so both sources give each trip the same id.
-          lineFeeder(() => m.getSource("trip-lines-gap") as GeoJSONSource | undefined)(overview.features);
+          lineFeeder(() => m.getSource("trip-lines") as GeoJSONSource | undefined, OVERVIEW_POINTS_PER_STEP)(overview.features);
           for (const f of overview.features) if (f.id !== undefined) overviewId.set(f.properties?.s, f.id);
+          gapFeatures = overview.features;
+          void feedGap(m);
           remember(overview.features, false);
         }
         return got;
@@ -513,7 +733,7 @@ export function BrowseMap({
         meta = await loadOverview(m);
         if (!meta || cancelled) return;
       }
-      if (m.getZoom() < areaZoom - 0.5) return;
+      if (m.getZoom() < areaZoom - 1) return;
       const b = m.getBounds();
       const w = b.getEast() - b.getWest();
       const h = b.getNorth() - b.getSouth();
@@ -603,8 +823,14 @@ export function BrowseMap({
         handlers.current.onHover(null);
       });
       m.on("click", (e) => {
-        // "Vybrať bod na mape": this tap is the start, not a trip.
-        if (pickingRef.current) return startPickRef.current(e.lngLat.lat, e.lngLat.lng);
+        // A tap on the start house opens its own card (below), never a trip under it.
+        if ((e.originalEvent.target as Element | null)?.closest?.("[data-start-pin]")) return;
+        // "Vybrať bod na mape". With a mouse the click puts the pin there; on a touch screen the pin
+        // stays in the middle and a tap brings that spot under it.
+        if (pickingRef.current) {
+          if (fine) return setPickAt({ lat: e.lngLat.lat, lon: e.lngLat.lng });
+          return void m.easeTo({ center: e.lngLat, duration: reducedMotion() ? 0 : 400 });
+        }
         const r = fine ? 6 : 14;
         // Zoomed out: a tap on any line zooms in there, so nothing is a dead end.
         if (m.getZoom() < areaZoom) {
@@ -620,7 +846,7 @@ export function BrowseMap({
           const any = m.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], {
             layers: ["trip-lines-line", "network-line"].filter((id) => m.getLayer(id)),
           }).length;
-          if (any) m.easeTo({ center: e.lngLat, zoom: areaZoom + 1.5 });
+          if (any) m.easeTo({ center: e.lngLat, zoom: areaZoom + 1.5, ...still() });
           return;
         }
         const found = under(m, e, r);
@@ -639,19 +865,22 @@ export function BrowseMap({
     function zoomToArea(m: MlMap, a: BrowseArea) {
       const cam = m.cameraForBounds([[a.bbox[0], a.bbox[1]], [a.bbox[2], a.bbox[3]]], { padding: 24 });
       // The whole area in view; trips show from the area zoom on, so never stop short of it.
-      m.easeTo({ center: cam?.center ?? [a.location.lon, a.location.lat], zoom: Math.max(cam?.zoom ?? 0, areaZoom + 0.05) });
+      m.easeTo({ center: cam?.center ?? [a.location.lon, a.location.lat], zoom: Math.max(cam?.zoom ?? 0, areaZoom + 0.05), ...still() });
     }
     zoomToAreaRef.current = (a) => map && zoomToArea(map, a);
     hoverAreaRef.current = (id) => map && setHoverArea(map, id);
 
     // ---- areas: HTML dots made once, shown or hidden by zoom (never rebuilt, so they don't blink)
     let declutterSoon: ReturnType<typeof setTimeout> | undefined;
+    declutterRef.current = () => showAreas(map?.getZoom() ?? 99);
     function showAreas(z: number) {
       for (const el of areaEls.current) el.style.display = z < areaZoom && !fewRef.current ? "" : "none";
       // Measuring the names makes the browser lay out the page, too slow for
       // every frame of a pinch: a few times a second is enough, and the last
       // check always comes after the zoom stops.
-      if (z >= areaZoom || declutterSoon) return;
+      // Only once the zoom has stopped (Peter, 2026-11-11: names hopped from side to side mid-pinch).
+      clearTimeout(declutterSoon);
+      if (z >= areaZoom) return;
       declutterSoon = setTimeout(() => {
         declutterSoon = undefined;
         declutter(areaEls.current);
@@ -663,9 +892,12 @@ export function BrowseMap({
     // comes near the screen (300 px): ready by the time it is scrolled to,
     // and nothing downloaded for visitors who never get there.
     let near: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver === "undefined" || !containerRef.current) {
-      init();
-    } else {
+    function watchNear() {
+      if (cancelled) return;
+      if (typeof IntersectionObserver === "undefined" || !containerRef.current) {
+        init();
+        return;
+      }
       near = new IntersectionObserver(
         (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
@@ -677,8 +909,11 @@ export function BrowseMap({
       );
       near.observe(containerRef.current);
     }
+    // Coming back to the home page (a saved view) or a desktop: no waiting.
+    const stopWaiting = waitRef.current && !initialRef.current ? whenUsed(watchNear) : (watchNear(), () => {});
     return () => {
       cancelled = true;
+      stopWaiting();
       clearTimeout(declutterSoon);
       near?.disconnect();
       observer?.disconnect();
@@ -694,6 +929,8 @@ export function BrowseMap({
   useEffect(() => {
     if (!ctx) return;
     const { ml, map } = ctx;
+    // The dot's centre sits on the spot: half its height up (30 px dots; 18 px on phones, see globals.css).
+    const half = window.matchMedia("(max-width: 767px)").matches ? 9 : 15;
     const markers = areas.map((a) => {
       const el = document.createElement("button");
       el.type = "button";
@@ -710,10 +947,11 @@ export function BrowseMap({
         el.addEventListener("mouseenter", () => hoverAreaRef.current(a.id!));
         el.addEventListener("mouseleave", () => hoverAreaRef.current(null));
       }
-      return new ml.Marker({ element: el, anchor: "top", offset: [0, -15] }).setLngLat([a.location.lon, a.location.lat]).addTo(map);
+      return new ml.Marker({ element: el, anchor: "top", offset: [0, -half] }).setLngLat([a.location.lon, a.location.lat]).addTo(map);
     });
     areaEls.current = markers.map((m) => m.getElement());
-    requestAnimationFrame(() => declutter(areaEls.current));
+    // Rebuilt dots (the area outlines arrived): the same settled placement as after a zoom, not a one-off in the next frame.
+    declutterRef.current();
     return () => {
       markers.forEach((m) => m.remove());
       areaEls.current = [];
@@ -733,13 +971,15 @@ export function BrowseMap({
     const slugs = trips.map((t) => t.slug);
     const only = ["in", ["get", "s"], ["literal", slugs]] as unknown as ExpressionSpecification;
     const dim = ["in", ["get", "s"], ["literal", trips.filter((t) => t.dim).map((t) => t.slug)]] as unknown as ExpressionSpecification;
+    const shut = ["in", ["get", "s"], ["literal", trips.filter((t) => t.closed).map((t) => t.slug)]] as unknown as ExpressionSpecification;
     for (const src of ["trip-lines", "trip-lines-gap", "trip-lines-d"]) {
+      map.setFilter(`${src}-closed`, ["all", only, shut] as unknown as ExpressionSpecification);
       map.setFilter(`${src}-line`, only);
       map.setFilter(`${src}-hit`, only);
       map.setFilter(`${src}-top`, ["all", ["==", ["get", "p"], 4], only, ["!", dim]] as unknown as ExpressionSpecification);
       map.setFilter(`${src}-thread`, ["all", ["<=", ["get", "p"], 1], only, ["!", dim]] as unknown as ExpressionSpecification);
       map.setPaintProperty(`${src}-line`, "line-color", ["case", dim, DIM_RAMP, RAMP]);
-      map.setPaintProperty(`${src}-line`, "line-opacity", ["case", dim, 0.8, ["==", ["get", "p"], 0], 1, 0.95]);
+      map.setPaintProperty(`${src}-line`, "line-opacity", ["case", shut, 0, dim, 0.8, ["==", ["get", "p"], 0], 1, 0.95]);
       // Washed-out lines go under the coloured ones.
       map.setLayoutProperty(`${src}-line`, "line-sort-key", ["case", dim, -1, ["get", "r"]]);
     }
@@ -748,14 +988,13 @@ export function BrowseMap({
     fewRef.current = few;
     // With every square showing, the area dots would only cover them.
     showDots(areaEls.current, !few && map.getZoom() < AREA_ZOOM - ctx.shift);
-    (map.getSource("squares") as GeoJSONSource | undefined)?.setData({
-      type: "FeatureCollection",
-      features: trips.map((t) => ({
-        type: "Feature",
-        properties: { s: t.slug, g: t.goal, r: t.rank, z: level.get(t.slug), d: !!t.dim, f: few && !t.dim },
-        geometry: { type: "Point", coordinates: [t.location.lon, t.location.lat] },
-      })),
-    });
+    squares.current.all = trips.map((t) => ({
+      type: "Feature",
+      properties: { s: t.slug, n: t.name, g: t.goal, r: t.rank, z: level.get(t.slug), d: !!t.dim, c: !!t.closed, f: few && !t.dim, v: !!t.visited },
+      geometry: { type: "Point", coordinates: [t.location.lon, t.location.lat] },
+    }));
+    squares.current.full = false;
+    pushSquares(map, ctx.shift);
   }, [ctx, trips]);
 
   // The chosen trip: dark line, start dot, yellow square.
@@ -763,16 +1002,23 @@ export function BrowseMap({
     if (!ctx) return;
     const { map } = ctx;
     const t = selected ? trips.find((x) => x.slug === selected) : undefined;
+    // Nothing picked, before or now: no redraw for every change of the list or batch of lines.
+    if (!selected && !selShown.current) return;
+    selShown.current = !!selected;
     (map.getSource("sel") as GeoJSONSource | undefined)?.setData(line(selected ? lines.current.get(selected)?.coords : undefined));
     (map.getSource("sel-start") as GeoJSONSource | undefined)?.setData(
       t ? { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [t.start.lon, t.start.lat] } } : EMPTY
     );
     map.setFilter("sq-active", ["==", ["get", "s"], selected ?? ""]);
+    squares.current.sel = selected;
+    if (!squares.current.full) pushSquares(map, ctx.shift);
   }, [ctx, selected, trips, linesVersion]);
 
   // The picked trip's other routes.
   useEffect(() => {
     if (!ctx) return;
+    if (!alternatives.length && !altShown.current) return;
+    altShown.current = alternatives.length > 0;
     (ctx.map.getSource("alt") as GeoJSONSource | undefined)?.setData({
       type: "FeatureCollection",
       features: alternatives.map((coordinates) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates } })),
@@ -783,6 +1029,9 @@ export function BrowseMap({
   useEffect(() => {
     if (!ctx) return;
     const coords = highlighted && highlighted !== selected ? lines.current.get(highlighted)?.coords : undefined;
+    // Every batch of lines bumps linesVersion: an empty outline stays empty without a redraw.
+    if (!coords && !hoverShown.current) return;
+    hoverShown.current = !!coords;
     (ctx.map.getSource("hover") as GeoJSONSource | undefined)?.setData(line(coords));
   }, [ctx, highlighted, selected, linesVersion]);
 
@@ -793,9 +1042,9 @@ export function BrowseMap({
     const pad = { top: 40, left: 40, right: 40, bottom: 40 + insetRef.current };
     if (focus.kind === "box") {
       const [w, s, e, n] = focus.bbox;
-      map.fitBounds([[w, s], [e, n]], { padding: pad, maxZoom: focus.maxZoom ?? 13 });
+      map.fitBounds([[w, s], [e, n]], { padding: pad, maxZoom: focus.maxZoom ?? 13, ...still() });
     } else {
-      map.easeTo({ center: [focus.location.lon, focus.location.lat], zoom: focus.zoom });
+      map.easeTo({ center: [focus.location.lon, focus.location.lat], zoom: focus.zoom, ...still() });
     }
     // Only a new request (key) moves the map.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -814,6 +1063,24 @@ export function BrowseMap({
       el.title = title;
       return el;
     };
+    // The start's pin as a button: a tap (or Enter) opens "Chcete zmeniť, odkiaľ vyrážate?".
+    const startButton = (dot: HTMLElement, label: string) => {
+      dot.dataset.startPin = "";
+      dot.style.pointerEvents = "auto";
+      dot.style.cursor = "pointer";
+      dot.setAttribute("role", "button");
+      dot.tabIndex = 0;
+      dot.setAttribute("aria-label", tr(pageLang(), "Štart: {name}. Zmeniť?", { name: label }));
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setStartMenu((open) => !open);
+      });
+      dot.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        setStartMenu(true);
+      });
+    };
     if (start?.source === "manual") {
       const el = document.createElement("div");
       el.className = "mt-start";
@@ -824,29 +1091,79 @@ export function BrowseMap({
       name.textContent = start.label;
       el.append(dot, name);
       // Anchored on the house, with the name hanging below it.
-      // The house can be dragged: a start anywhere, fine-tuned by hand.
-      dot.style.pointerEvents = "auto";
-      dot.style.cursor = "grab";
-      const marker = new ml.Marker({ element: el, anchor: "top", offset: [0, -18], draggable: true }).setLngLat([start.lon, start.lat]).addTo(map);
-      marker.on("dragend", () => {
-        const at = marker.getLngLat();
-        startPickRef.current(at.lat, at.lng);
-      });
-      userMarkers.current.push(marker);
+      // Peter, 2026-11-11: the house no longer drags (too easy to move by accident while panning).
+      // A tap opens a small card by it asking whether to change the start.
+      startButton(dot, start.label);
+      userMarkers.current.push(new ml.Marker({ element: el, anchor: "top", offset: [0, -18] }).setLngLat([start.lon, start.lat]).addTo(map));
     }
     // A new start (or the first one with no remembered view): show its surroundings, where the nearest trips are.
     const key = start ? `${start.lat.toFixed(4)},${start.lon.toFixed(4)}` : null;
     if (key && key !== startKey.current && (startKey.current !== undefined || !initialRef.current)) {
-      map.easeTo({ center: [start!.lon, start!.lat], zoom: AREA_ZOOM - ctx.shift + START_ZOOM_IN, duration: startKey.current === undefined ? 0 : 900 });
+      map.easeTo({ center: [start!.lon, start!.lat], zoom: AREA_ZOOM - ctx.shift + START_ZOOM_IN, duration: startKey.current === undefined || reducedMotion() ? 0 : 900 });
     }
     startKey.current = key;
-    if (fix) userMarkers.current.push(new ml.Marker({ element: pin("mt-pin-me", "", tr(pageLang(), "Vaša poloha")) }).setLngLat([fix.lon, fix.lat]).addTo(map));
+    if (fix) {
+      const me = pin("mt-pin-me", "", tr(pageLang(), "Vaša poloha"));
+      // Starting from where you are (no typed start): the blue dot is the start, so it opens the same card.
+      if (start?.source === "gps") startButton(me, tr(pageLang(), "Vaša poloha"));
+      userMarkers.current.push(new ml.Marker({ element: me }).setLngLat([fix.lon, fix.lat]).addTo(map));
+    }
   }, [ctx, fix, start]);
 
-  // Picking a start: a crosshair over the map, Escape cancels.
+  // Picking a start (Peter, 2026-10-29). Touch screens, as in Google Maps: a pin fixed in the middle
+  // of the map, the map moves under it, "Tu začínam" takes the spot. With a mouse: a click puts the
+  // pin down, and the button to confirm opens right by the pin, where the eye already is.
+  const [finePointer, setFinePointer] = useState(false);
+  const [pickXY, setPickXY] = useState<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFinePointer(window.matchMedia("(pointer: fine)").matches);
+  }, []);
+  if (!picking && pickAt) setPickAt(null);
+  useEffect(() => {
+    if (!ctx || !pickAt) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPickXY(null);
+      return;
+    }
+    const place = () => {
+      const p = ctx.map.project([pickAt.lon, pickAt.lat]);
+      setPickXY({ x: p.x, y: p.y });
+    };
+    place();
+    ctx.map.on("move", place);
+    return () => void ctx.map.off("move", place);
+  }, [ctx, pickAt]);
+  // The card by the start pin follows the pin while the map moves; a tap elsewhere, Escape, or a new
+  // start closes it.
+  const startAt = start?.source === "manual" || (start?.source === "gps" && fix) ? start : null;
+  if ((!startAt || picking) && startMenu) setStartMenu(false);
+  useEffect(() => {
+    if (!ctx || !startMenu || !startAt) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStartXY(null);
+      return;
+    }
+    const place = () => {
+      const p = ctx.map.project([startAt.lon, startAt.lat]);
+      setStartXY({ x: p.x, y: p.y });
+    };
+    place();
+    const close = (e: MapMouseEvent) => {
+      if (!(e.originalEvent.target as Element | null)?.closest?.("[data-start-pin]")) setStartMenu(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setStartMenu(false);
+    ctx.map.on("move", place);
+    ctx.map.on("click", close);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      ctx.map.off("move", place);
+      ctx.map.off("click", close);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [ctx, startMenu, startAt?.lat, startAt?.lon]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!ctx) return;
-    ctx.map.getCanvas().style.cursor = picking ? "crosshair" : "";
     if (!picking) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPicking(false);
     window.addEventListener("keydown", onKey);
@@ -857,14 +1174,104 @@ export function BrowseMap({
   return (
     <div className="relative h-full w-full" data-browse-map="">
       <div ref={containerRef} className="isolate h-full w-full" role="region" aria-label={ariaLabel} />
-      {picking && (
-        <div role="status" className="absolute bottom-3 left-3 right-14 z-[30] flex max-w-sm items-center gap-3 rounded-xl bg-[var(--accent)] px-3.5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] shadow-[var(--shadow-float)]">
-          <span className="min-w-0 flex-1">{tr(pageLang(), "Ťuknite na mapu, kde začínate.")}</span>
-          <button type="button" onClick={() => setPicking(false)} className="shrink-0 rounded-lg bg-white/20 px-2.5 py-1 font-bold">
-            {tr(pageLang(), "Zrušiť")}
-          </button>
+      {startMenu && startXY && startAt && (
+        // Above the house (its name hangs below it); under it when the house is near the top.
+        <div
+          role="dialog"
+          aria-label={tr(pageLang(), "Zmeniť štart")}
+          className={`mt-pick-card absolute z-[31] flex -translate-x-1/2 flex-col gap-2 rounded-xl bg-[var(--card-bg)] p-3 text-sm shadow-[var(--shadow-float)] ${startXY.y < 150 ? "translate-y-12" : "-translate-y-[calc(100%+30px)]"}`}
+          style={{ left: startXY.x, top: startXY.y }}
+        >
+          <span className="max-w-[240px] font-semibold">{tr(pageLang(), "Chcete zmeniť, odkiaľ vyrážate?")}</span>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => setStartMenu(false)} className="h-9 rounded-[10px] border border-[var(--border)] px-3.5 font-bold whitespace-nowrap">
+              {tr(pageLang(), "Nie")}
+            </button>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => {
+                setStartMenu(false);
+                // On a touch screen the pick pin sits in the middle: start it from the current start.
+                if (!finePointer) ctx?.map.easeTo({ center: [startAt.lon, startAt.lat], duration: reducedMotion() ? 0 : 400 });
+                setPicking(true);
+              }}
+              className="h-9 flex-1 rounded-[10px] bg-[var(--accent)] px-3.5 font-bold whitespace-nowrap text-[var(--accent-contrast)]"
+            >
+              {tr(pageLang(), "Zmeniť štart")}
+            </button>
+          </div>
         </div>
+      )}
+      {picking && !finePointer && (
+        <>
+          {/* The pin's tip is the middle of the map. */}
+          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-[30] -translate-x-1/2 -translate-y-full">
+            <PickPin />
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-[29] h-1.5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/30" />
+          <div
+            role="status"
+            className="absolute bottom-[calc(12px+env(safe-area-inset-bottom))] left-3 right-14 z-[30] flex max-w-md flex-col gap-2.5 rounded-xl bg-[var(--card-bg)] p-3 text-sm shadow-[var(--shadow-float)]"
+          >
+            <span className="font-semibold">{tr(pageLang(), "Posuňte mapu tak, aby špendlík ukazoval, kde začínate.")}</span>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => setPicking(false)} className="h-10 rounded-[10px] border border-[var(--border)] px-4 font-bold">
+                {tr(pageLang(), "Zrušiť")}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const c = ctx?.map.getCenter();
+                  if (c) pickPoint(c.lat, c.lng);
+                }}
+                className="h-10 flex-1 rounded-[10px] bg-[var(--accent)] px-4 font-bold text-[var(--accent-contrast)]"
+              >
+                {tr(pageLang(), "Tu začínam")}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+      {picking && finePointer && (
+        <>
+          {pickAt && pickXY && (
+            <>
+              <div aria-hidden="true" className="pointer-events-none absolute z-[30] -translate-x-1/2 -translate-y-full" style={{ left: pickXY.x, top: pickXY.y }}>
+                <PickPin />
+              </div>
+              {/* Right by the pin, so the confirm can't be missed; under it when the pin is near the top. */}
+              <div
+                className={`mt-pick-card absolute z-[31] flex -translate-x-1/2 items-center gap-2 rounded-xl bg-[var(--card-bg)] p-2 pl-3 text-sm shadow-[var(--shadow-float)] ${pickXY.y < 120 ? "translate-y-3" : "-translate-y-[calc(100%+52px)]"}`}
+                style={{ left: pickXY.x, top: pickXY.y }}
+              >
+                <span className="font-semibold whitespace-nowrap">{tr(pageLang(), "Začínate tu?")}</span>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => pickPoint(pickAt.lat, pickAt.lon)}
+                  className="h-9 rounded-[10px] bg-[var(--accent)] px-3.5 font-bold whitespace-nowrap text-[var(--accent-contrast)]"
+                >
+                  {tr(pageLang(), "Tu začínam")}
+                </button>
+              </div>
+            </>
+          )}
+          <div
+            role="status"
+            className="absolute bottom-3 left-3 right-14 z-[30] flex max-w-md items-center gap-3 rounded-xl bg-[var(--accent)] px-3.5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] shadow-[var(--shadow-float)]"
+          >
+            <span className="min-w-0 flex-1">
+              {pickAt ? tr(pageLang(), "Potvrďte pri špendlíku, alebo kliknite inam.") : tr(pageLang(), "Kliknite na mapu, kde začínate.")}
+            </span>
+            <button type="button" onClick={() => setPicking(false)} className="shrink-0 rounded-lg bg-white/20 px-2.5 py-1 font-bold">
+              {tr(pageLang(), "Zrušiť")}
+            </button>
+          </div>
+        </>
       )}
     </div>
   );
 }
+
+/** The pin for picking a start; its tip is the bottom middle. */

@@ -2,6 +2,7 @@
 
 import re
 
+from pipeline import photos
 from pipeline.photos import GENERIC, credit, names_place, plain
 
 
@@ -28,6 +29,9 @@ def test_credit_lines_name_the_author():
     assert credit({"Artist": {"value": "I would appreciate being notified if you use my work outside Wikimedia. More of"}}) == ""
     assert credit({"Artist": {"value": '<a href="//commons.wikimedia.org/wiki/User:X">Jerzy Opioła</a>'}}) == "Jerzy Opioła"
     assert credit({"Attribution": {"value": "Photo: Jane Doe"}, "Artist": {"value": "jdoe"}}) == "Photo: Jane Doe"
+    # Commons' filler for files without an author field (Dobrá Voda castle photo).
+    filler = "No machine-readable author provided. Rado Bahna~commonswiki assumed (based on copyright claims)."
+    assert credit({"Artist": {"value": filler}}) == "Rado Bahna"
     long = credit({"Artist": {"value": "word " * 40}})
     assert len(long) <= 101 and long.endswith("…") and not long[:-1].endswith(" ")
 
@@ -42,3 +46,44 @@ def test_mapillary_drops_sequences_shot_from_a_vehicle():
     car = [shot("car", 1_600_000_000_000, 17.0), shot("car", 1_600_000_002_000, 17.0005)]
     walk = [shot("walk", 1_600_000_000_000, 17.0), shot("walk", 1_600_000_005_000, 17.00005)]
     assert from_a_vehicle(car + walk) == {"car"}
+
+
+def test_slovak_and_latin_animal_names_are_off_topic():
+    # Peter 15 Nov 2026: a nuthatch was Šarišský hrad's photo.
+    assert photos.OFF_TOPIC.search("Brhlík lesný Sitta europaea na smrekovci v NPR Šarišský hradný vrch, 689.jpg")
+    assert photos.OFF_TOPIC.search("Vtáky na Sitne.jpg")
+    # Places named after animals stay.
+    for title in ["Sokolie-masiv.jpg", "Vlkolínec 06.jpg", "Medvedia hora.jpg", "Sovia skala.jpg", "Šarišský hrad 21 Slovakia.jpg"]:
+        assert not photos.OFF_TOPIC.search(title), title
+
+
+def test_place_matched_photos_skip_wells_sketches_maps_and_crowds():
+    # 15 Nov 2026 sweep: these were photos of peaks, caves and huts.
+    for title in ["Prameň v k.ú. Omšenie, wgs84 48.91332N 18.2131E.jpg", "Mojtínska jaskyňa náčrt.png", "Relief Map of Slovakia 2.png",
+                  "Sledging today in Jahodná resort, Kosice, Slovakia (25248285968).jpg", "20260815 02 Dechtice-Svätodušnica pouť.jpg",
+                  "Uhrovec, Jankov vŕšok, hotel Partizán.jpg"]:
+        assert photos.NOT_OUTDOORS.search(title), title
+    assert not photos.NOT_OUTDOORS.search("Šariš Castle Keep 2024.jpg")
+
+
+def test_automatic_matches_wait_until_checked():
+    # Peter, 2026-11-21: Revín's blocked street photo was replaced by the next street photo by itself.
+    info = {
+        "Bellova 09.jpg": {"url": "u1", "page": "https://commons.wikimedia.org/wiki/File:Bellova_09.jpg", "cats": ""},
+        "Revín vrchol.jpg": {"url": "u2", "page": "https://commons.wikimedia.org/wiki/File:Rev%C3%ADn_vrchol.jpg", "cats": ""},
+    }
+    cands = [("Bellova_09.jpg", "area"), ("Revín vrchol.jpg", "near")]
+    photo, held = photos.choose(cands, info, checked=set())
+    assert photo is None and held == [("Bellova 09.jpg", "area"), ("Revín vrchol.jpg", "near")]
+    photo, held = photos.choose(cands, info, checked={"Revín vrchol.jpg"})
+    assert photo["url"] == "u2" and photo["via"] == "near" and held == [("Bellova 09.jpg", "area")]
+    # A photo someone chose (Wikidata, Wikipedia, a hand pick) needs no look.
+    photo, held = photos.choose([("Bellova 09.jpg", "wikidata")], info, checked=set())
+    assert photo["via"] == "wikidata" and held == []
+    assert photos.file_of(info["Revín vrchol.jpg"]) == "Revín vrchol.jpg"
+
+
+def test_masts_statues_and_memorials_are_not_a_view():
+    for title in ("Vidlica vysielač - panoramio.jpg", "Socha, kopec Ryboňov.jpg", "Pamätník padlým.jpg"):
+        assert photos.NOT_A_VIEW.search(title), title
+    assert not photos.NOT_A_VIEW.search("Sochová dolina.jpg")

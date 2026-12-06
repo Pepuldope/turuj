@@ -2,8 +2,8 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Skotňa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Skotňa</name><desc>skotna</desc><trkseg>
-    <trkpt lat="49.121127" lon="18.646790"><ele>431</ele></trkpt>
-    <trkpt lat="49.121091" lon="18.646854"><ele>431</ele></trkpt>
+    <trkpt lat="49.121125" lon="18.646774"><ele>431</ele></trkpt>
+    <trkpt lat="49.121088" lon="18.646850"><ele>431</ele></trkpt>
     <trkpt lat="49.120654" lon="18.646293"><ele>433</ele></trkpt>
     <trkpt lat="49.119648" lon="18.644823"><ele>435</ele></trkpt>
     <trkpt lat="49.119393" lon="18.644405"><ele>435</ele></trkpt>
@@ -62,7 +62,7 @@
     <trkpt lat="49.093274" lon="18.631332"><ele>450</ele></trkpt>
     <trkpt lat="49.092990" lon="18.631152"><ele>450</ele></trkpt>
     <trkpt lat="49.091972" lon="18.630389"><ele>450</ele></trkpt>
-    <trkpt lat="49.091516" lon="18.631045"><ele>451</ele></trkpt>
+    <trkpt lat="49.091516" lon="18.631056"><ele>451</ele></trkpt>
     <trkpt lat="49.091309" lon="18.631176"><ele>451</ele></trkpt>
     <trkpt lat="49.091259" lon="18.631604"><ele>450</ele></trkpt>
     <trkpt lat="49.091110" lon="18.632024"><ele>451</ele></trkpt>
@@ -142,7 +142,7 @@
     <trkpt lat="49.091110" lon="18.632024"><ele>451</ele></trkpt>
     <trkpt lat="49.091259" lon="18.631604"><ele>450</ele></trkpt>
     <trkpt lat="49.091309" lon="18.631176"><ele>451</ele></trkpt>
-    <trkpt lat="49.091516" lon="18.631045"><ele>451</ele></trkpt>
+    <trkpt lat="49.091516" lon="18.631056"><ele>451</ele></trkpt>
     <trkpt lat="49.091972" lon="18.630389"><ele>450</ele></trkpt>
     <trkpt lat="49.092990" lon="18.631152"><ele>450</ele></trkpt>
     <trkpt lat="49.093274" lon="18.631332"><ele>450</ele></trkpt>
@@ -201,8 +201,8 @@
     <trkpt lat="49.119393" lon="18.644405"><ele>435</ele></trkpt>
     <trkpt lat="49.119648" lon="18.644823"><ele>435</ele></trkpt>
     <trkpt lat="49.120654" lon="18.646293"><ele>433</ele></trkpt>
-    <trkpt lat="49.121091" lon="18.646854"><ele>431</ele></trkpt>
-    <trkpt lat="49.121127" lon="18.646790"><ele>431</ele></trkpt>
+    <trkpt lat="49.121088" lon="18.646850"><ele>431</ele></trkpt>
+    <trkpt lat="49.121125" lon="18.646774"><ele>431</ele></trkpt>
   </trkseg></trk>
   <trk><name>Skotňa</name><desc>skotna-mala-cierna-kostol</desc><trkseg>
     <trkpt lat="49.102623" lon="18.596889"><ele>524</ele></trkpt>

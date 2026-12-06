@@ -1,3 +1,5 @@
+import { seasonOf } from "@/lib/season";
+
 // Site-wide settings in one place. None of these are secrets (the repo is
 // public and every value ends up in the page anyway), so they live in code.
 // To change one, edit this file; each can also be overridden by an env var.
@@ -18,10 +20,12 @@ export const SITE_NAME = "Túruj";
  */
 export const EN_TRIPS_AHEAD = 1500;
 
-export const SITE_TITLE = "Kam dnes na výlet do hôr – plánovač jednodňových túr";
+// Planning ahead, not only for today (Peter 2026-10-29): "5 minút" is the pitch. Same words as the
+// home h1 ("Kam na výlet?") so search engines read one topic.
+export const SITE_TITLE = "Kam na výlet do hôr – jednodňová túra naplánovaná za 5 minút";
 
 export const SITE_DESCRIPTION =
-  "Jednodňové výlety do hôr a prírody na Slovensku: koľko trvá cesta, kde zaparkovať, kedy najneskôr vyraziť a stihnúť návrat za svetla.";
+  "Výlety do hôr a prírody na Slovensku na jeden deň: koľko trvá cesta, kde zaparkovať, autobus či vlak a kedy najneskôr vyraziť, aby ste stihli návrat za svetla.";
 
 /**
  * Umami Cloud website ID (Umami → Settings → Websites → Edit → Website ID).
@@ -47,15 +51,23 @@ export const COUNTED_HOSTS = [
 /** Public contact (Cloudflare Email Routing forwards it to Peter). */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@turuj.sk";
 
-/** Peter's own address, shown on O nás next to the site address. */
-export const OWNER_EMAIL = "nemcok.peter123@gmail.com";
+/** Social profiles shown in the footer. Instagram is hidden while the address is empty. */
+export const FACEBOOK_URL = "https://facebook.com/turuj.sk";
+export const INSTAGRAM_URL = "https://instagram.com/turuj.sk";
 
-/** Link-preview image (1200x630) from the brand guide. */
+
+/**
+ * Link-preview image (1200x630): "Kam na výlet?" beside a sample trip card, over the site's hills in the season of the
+ * day the page is built (Peter, 18 Nov: the old one looked like a sea). Static pages are rebuilt at least every Monday
+ * by the data run, so the picture follows the season within a week. Files in public/og/{season}.png and -en.png;
+ * public/og-image.png stays for old links.
+ */
+const OG_SEASON = seasonOf(new Date());
 export const OG_IMAGE = {
-  url: "/og-image.png",
+  url: `/og/${OG_SEASON}.png`,
   width: 1200,
   height: 630,
-  alt: "Túruj – kam dnes na výlet, aby ste boli späť za svetla",
+  alt: "Túruj – kam na výlet, kde zaparkovať a kedy najneskôr vyraziť, aby ste boli späť za svetla",
 };
 
 /**
@@ -63,6 +75,9 @@ export const OG_IMAGE = {
  * search engines in and shows the gift card on turuj.sk. Off until Peter has asked the teacher (11 Nov).
  */
 export const SUPPORT_ON = process.env.NEXT_PUBLIC_SUPPORT_ON === "1";
+
+/** The same picture with the English text for the /en pages. */
+export const OG_IMAGE_EN = { ...OG_IMAGE, url: `/og/${OG_SEASON}-en.png`, alt: "Túruj – where to go for a day trip, where to park and when to leave to be back before dark" };
 
 export const REPO_URL = "https://github.com/Pepuldope/turuj";
 

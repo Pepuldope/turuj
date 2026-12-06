@@ -14,12 +14,14 @@
   --accent-soft: #e3effc;     /* secondary buttons, tinted chips */
   --warn: #9a4a06;            /* jantár, 5.6:1 on --warn-bg */
   --warn-bg: #fff0d2;
+  --temp-cold-ink: #1d5fae;   /* "Najteplejšie okolo" line */
   --ok-bg: #e1f4e7;
   --card-bg: #ffffff;
   --border: #dde7f1;
   --segment-bg: #edf3f9;      /* track behind segmented buttons */
   --sky-night: #14233b;
   --sky-twilight: #f7c9b5;
+  --night-ink: #d6e4f7;       /* text and moons on --sky-night, 12:1 (17:1 in dark mode, where the night is darker still) */
   --sky-day: #fbe3a8;
   --drive: #55627a;           /* road legs in the sun arc */
   --ground: #f2f6ef;          /* ground under the sun arc */
@@ -31,6 +33,7 @@
   --time: #a35200;            /* departure times as text, 5.6:1 on --sun-soft */
   --ok: #17663a;              /* "stihnete", 6.2:1 on --ok-bg */
   --neutral-bg: #eceef1;      /* "nestihnete" pill */
+  --night-bg: #aebbcc;        /* hours of darkness on the weather timeline */
   --off-bg: #d5dde7;          /* a choice that is not possible here (car with no car park) */
   --off-fg: #4d596a;          /* 5.2:1 on --off-bg */
   --danger: #b3261e;          /* closures, 5.6:1 on --danger-bg */
@@ -62,6 +65,7 @@
     --accent-soft: #1b2c47;
     --warn: #ffb53d;
     --warn-bg: #3a2a10;
+    --temp-cold-ink: #8cc2ff;
     --ok-bg: #143322;
     --card-bg: #172233;
     --border: #283750;
@@ -79,6 +83,7 @@
     --time: #ffc23d;          /* 10:1 on --sun-soft */
     --ok: #5cc283;
     --neutral-bg: #253041;
+    --night-bg: #0b1322;
     --off-bg: #0b1322;
     --off-fg: #8794a8;
     --danger: #ff8a80;
@@ -205,7 +210,8 @@ h2,
    (set inline). No marking from here: a plain white sign with a dashed edge. */
 .mt-pin-mark {
   width: 20px;
-  height: 15px;
+  /* Even, like every pin: MapLibre centres a pin by half its size, and half of 15 put it between two rows of pixels. */
+  height: 16px;
   border-radius: 2px;
   border: 1px solid #5b6577;
   background: #fff;
@@ -251,11 +257,148 @@ h2,
   color: #fff;
 }
 
+/* The day map's time labels: dark ink on a white halo, beside the pin (font-data is set on the element). */
+.mt-pin-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 5px);
+  transform: translateY(-50%);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: 14px;
+  font-weight: 700;
+  /* Whole pixels: the label is centred by half its height, and half of 15.4 px smeared the text on plain screens. */
+  line-height: 16px;
+  color: #17213a;
+  text-shadow: -1.5px 0 #fff, 1.5px 0 #fff, 0 -1.5px #fff, 0 1.5px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff, 1px 1px #fff;
+}
+.mt-pin-label.is-left {
+  left: auto;
+  right: calc(100% + 5px);
+}
+
+/* The day map's walker: the blue round marker of the sun dial, white edge, with the time in a pill above it (the pins' own labels sit beside them). */
+.mt-walker {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 4;
+}
+.mt-walker-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #1769d1;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+.mt-walker.is-side .mt-walker-time {
+  bottom: auto;
+  top: 50%;
+  left: calc(100% + 4px);
+  transform: translateY(-50%);
+}
+.mt-walker.is-below .mt-walker-time {
+  bottom: auto;
+  top: calc(100% + 4px);
+}
+.mt-walker-time {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1.5px solid #1769d1;
+  background: #fff;
+  color: #17213a;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
 /* A place added as a stop: bigger, with a ring in the site blue. */
 .mt-pin-poi.is-active {
   width: 30px;
   height: 30px;
   box-shadow: 0 0 0 3px #fff, 0 0 0 5px #1769d1;
+}
+
+/* The pin whose row in the plan the mouse is on (or the mouse is on the pin itself): the site blue ring on a
+   white gap, above its neighbours. Never a size or position change: MapLibre places the pin with transform, and a
+   pin that moved under the mouse would leave it and flicker. */
+.mt-pin.is-hover {
+  z-index: 3;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--accent);
+}
+
+/* The day map on wide screens is a picture only (PlanStep StepMap, inert): its buttons (full screen, zoom) would do
+   nothing there, so they go. The map credit stays. */
+@media (min-width: 64rem) {
+  .day-map-static button:not(.maplibregl-ctrl-attrib-button),
+  .day-map-static .maplibregl-ctrl-group {
+    display: none;
+  }
+}
+
+/* The day map (under Priebeh dňa, phones and wide screens): the route is what matters, so the pins are small and
+   have no white edge or ring (Peter, 17 Nov, C187: the big icons hid the route). */
+.day-map-static .mt-pin {
+  border: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  font-size: 0.625rem;
+}
+/* The small pins stay easy to tap on a phone (WCAG 2.5.8, C113): an invisible ring makes the target 24 px or more. */
+.day-map-static .mt-pin::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.day-map-static .mt-pin-goal {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+.day-map-static .mt-pin-parking,
+.day-map-static .mt-pin-transit,
+.day-map-static .mt-pin-transit.is-active,
+.day-map-static .mt-pin-poi,
+.day-map-static .mt-pin-poi.is-active {
+  width: 18px;
+  height: 18px;
+}
+.day-map-static .mt-pin-transit,
+.day-map-static .mt-pin-transit.is-active {
+  border: 1.5px solid #1d3a6e;
+}
+.day-map-static .mt-pin svg {
+  width: 12px;
+  height: 12px;
+}
+.day-map-static .mt-pin-start {
+  width: 24px;
+  height: 24px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 28%, transparent), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.day-map-static .mt-pin-label,
+.day-map-static .mt-walker-time {
+  font-size: 12px;
+}
+.day-map-static .mt-pin-label {
+  line-height: 14px;
+}
+.day-map-static .mt-walker {
+  width: 22px;
+  height: 22px;
 }
 
 /* "Pridať zastávku" in a place's popup (the popup stays light in both themes). */
@@ -336,6 +479,74 @@ h2,
   cursor: pointer;
 }
 
+/* Screens with few pixels (a desk monitor at 100 %: one pixel per point, where a laptop or a phone has two or
+   three). A 14 px pictogram gets 14 pixels there and the fork melts into "a half-circle on top of a line" (Peter,
+   24 Nov 2026, C216, on his 27-inch monitor); it needs about 20. So on such screens the pins and their pictograms
+   are a size bigger, and so are the day map's pins and small print (C214). Sharper screens are not touched. */
+@media (max-resolution: 1.49dppx) {
+  .mt-pin-parking {
+    width: 28px;
+    height: 28px;
+    font-size: 0.875rem;
+  }
+  .mt-pin-poi,
+  .mt-pin-transit {
+    width: 30px;
+    height: 30px;
+  }
+  .mt-pin-poi.is-active,
+  .mt-pin-transit.is-active,
+  .mt-pin-goal {
+    width: 34px;
+    height: 34px;
+  }
+  .mt-pin-poi svg,
+  .mt-pin-transit svg {
+    width: 20px;
+    height: 20px;
+  }
+  .mt-pin-goal svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .day-map-static .mt-pin {
+    font-size: 0.75rem;
+  }
+  .day-map-static .mt-pin-goal,
+  .day-map-static .mt-pin-transit,
+  .day-map-static .mt-pin-transit.is-active,
+  .day-map-static .mt-pin-poi,
+  .day-map-static .mt-pin-poi.is-active {
+    width: 26px;
+    height: 26px;
+  }
+  .day-map-static .mt-pin-parking {
+    width: 22px;
+    height: 22px;
+  }
+  .day-map-static .mt-pin svg {
+    width: 20px;
+    height: 20px;
+  }
+  .day-map-static .mt-pin-label,
+  .day-map-static .mt-walker-time {
+    font-size: 14px;
+  }
+  .day-map-static .mt-pin-label {
+    line-height: 16px;
+    /* The white edge in whole pixels: a 1.5 px one is half grey there. */
+    text-shadow: -2px 0 #fff, 2px 0 #fff, 0 -2px #fff, 0 2px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff, 1px 1px #fff;
+  }
+  .day-map-static .mt-walker-time {
+    line-height: 18px;
+  }
+  .day-map-static .mt-walker {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 /* Mountain areas on the zoomed-out home map: tap to zoom in. */
 .mt-area {
   display: flex;
@@ -372,9 +583,122 @@ h2,
   box-shadow: 0 1px 3px rgba(20, 35, 59, 0.2);
 }
 
+/* Where the name sits when below the dot would cover another (BrowseMap declutter): beside or above
+   the dot, centred on it. --dot is the dot's size. No `position` here: MapLibre's marker class makes it
+   absolute (the names' containing block), and overriding that moves every dot off its spot. */
+.mt-area {
+  --dot: 30px;
+}
+.mt-area[data-side="right"] span:last-child,
+.mt-area[data-side="left"] span:last-child,
+.mt-area[data-side="above"] span:last-child,
+.mt-area[data-side="br"] span:last-child,
+.mt-area[data-side="bl"] span:last-child,
+.mt-area[data-side="ar"] span:last-child,
+.mt-area[data-side="al"] span:last-child {
+  position: absolute;
+}
+/* The four corners: the name starts at the dot's corner (below-right, below-left, above-right, above-left). */
+.mt-area[data-side="br"] span:last-child {
+  left: calc(50% + var(--dot) / 2 - 4px);
+  top: calc(var(--dot) - 2px);
+}
+.mt-area[data-side="bl"] span:last-child {
+  right: calc(50% + var(--dot) / 2 - 4px);
+  top: calc(var(--dot) - 2px);
+}
+.mt-area[data-side="ar"] span:last-child {
+  left: calc(50% + var(--dot) / 2 - 4px);
+  bottom: calc(100% - 2px);
+}
+.mt-area[data-side="al"] span:last-child {
+  right: calc(50% + var(--dot) / 2 - 4px);
+  bottom: calc(100% - 2px);
+}
+.mt-area[data-side="right"] span:last-child {
+  left: calc(50% + var(--dot) / 2 + 3px);
+  top: calc(var(--dot) / 2);
+  transform: translateY(-50%);
+}
+.mt-area[data-side="left"] span:last-child {
+  right: calc(50% + var(--dot) / 2 + 3px);
+  top: calc(var(--dot) / 2);
+  transform: translateY(-50%);
+}
+.mt-area[data-side="above"] span:last-child {
+  left: 50%;
+  bottom: calc(100% + 3px);
+  transform: translateX(-50%);
+}
+
+/* Phones (Peter, 2026-11-11): twenty 30 px dots covered Slovakia and hid most names. Smaller dots,
+   tighter names, so most names fit; BrowseMap's area-dot effect anchors the smaller dot to match. */
+@media (max-width: 767px) {
+  .mt-area {
+    --dot: 18px;
+    gap: 2px;
+  }
+  .mt-area span:first-child {
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+    box-shadow: 0 1px 3px rgba(20, 35, 59, 0.3);
+  }
+  .mt-area span:first-child svg {
+    width: 10px;
+    height: 10px;
+  }
+  .mt-area span:last-child {
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+}
+
 .maplibregl-popup-content {
   color: #17213a;
   font-family: var(--font-figtree), system-ui, sans-serif;
+}
+
+/* The routes in the visit window (components/RoutePick.tsx): drawn lines over the real map. Light in both
+   themes, like the maps: the route colours (lib/palette.ts) are tuned for a light map. The paper colour shows
+   until the map has loaded, and stays when there is no signal. */
+.route-sketch {
+  --sketch-paper: #eef3f8;
+  background: var(--sketch-paper);
+}
+.route-sketch-map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: opacity 250ms ease-out;
+}
+/* This map stands still, so a wheel or a finger on it scrolls the window (the big maps keep the scroll to
+   themselves, see .maplibregl-map above). */
+.route-sketch-map .maplibregl-map {
+  overscroll-behavior: auto;
+}
+.route-sketch-name {
+  position: absolute;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.92);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+  color: #14233b;
+  pointer-events: none;
+}
+
+/* Home snow below the header falls on the pale page, where white flakes would vanish (Peter 1 Dec 2026). */
+.snow-below .mt-flake {
+  fill: #b9cbe0;
+}
+@media (prefers-color-scheme: dark) {
+  .snow-below .mt-flake {
+    fill: #dfe8f3;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -395,6 +719,16 @@ h2,
 .trip-card-active .kind-ink,
 .trip-card-active .on-card-ok {
   color: var(--accent-contrast);
+}
+
+/* Accent as text on the trip page's --page-sunk grey: plain --accent is 4.47:1 there, this 5.4:1. Dark mode keeps --accent (8.4:1). */
+.accent-on-sunk {
+  color: color-mix(in oklab, var(--accent) 88%, black);
+}
+@media (prefers-color-scheme: dark) {
+  .accent-on-sunk {
+    color: var(--accent);
+  }
 }
 
 .kind-ink {
@@ -458,3 +792,467 @@ h2,
 }
 .time-slider:focus-visible { outline: none; }
 .time-slider:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
+.time-slider:focus-visible::-moz-range-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* The confirm card by a freshly placed start pin: a short pop, so the eye catches it. */
+.mt-pick-card {
+  animation: mt-pick-pop 260ms ease-out;
+}
+
+@keyframes mt-pick-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-pick-card {
+    animation: none;
+  }
+}
+
+/* The account + menu card sits in the top right corner on a computer (components/TopBar.tsx): map buttons there
+   move down under it. The card ends at 66 px (12 px from the top, 54 px tall); the buttons' own 10 px margin comes on
+   top of this, so they start 8 px under it (Peter, 17 Nov: 52 px left the + under the card). */
+@media (min-width: 1024px) {
+  .maplibregl-ctrl-top-right {
+    margin-top: 64px;
+  }
+}
+
+/* Home page, iPhone home-screen app only: see SkyEdge in components/HomeExplorer.tsx. */
+.sky-edge {
+  display: none;
+}
+/* Phones, in the home-screen app and in the browser alike: Safari also paints the clock strip from the page top. */
+@media (max-width: 1023.98px) {
+  .sky-edge {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 12px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  :root[data-pull] .sky-edge {
+    visibility: hidden;
+  }
+}
+
+/* Trip plan: a step's number turns into a tick when it is left with "Ďalej" (components/PlanStep.tsx). */
+.step-done {
+  animation: step-done-pop 280ms ease-out;
+}
+@keyframes step-done-pop {
+  0% {
+    scale: 0.6;
+  }
+  60% {
+    scale: 1.15;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-done {
+    animation: none;
+  }
+}
+
+/* The start row lights up once when the start was found on its own (lib/startFlash.ts). */
+.start-flash {
+  animation: start-flash 1300ms ease-out;
+}
+@keyframes start-flash {
+  0%,
+  55% {
+    box-shadow: 0 0 0 3px var(--accent);
+    background-color: var(--accent-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-flash {
+    animation: none;
+  }
+}
+
+/* "Zadať štart" in a step points up to the start card: the card pulses three times (components/PlanStartAsk.tsx). */
+.start-call {
+  animation: start-call 600ms ease-in-out 3;
+}
+@keyframes start-call {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 5px var(--accent);
+    transform: scale(1.015);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-call {
+    animation: start-call-still 1800ms linear 1;
+  }
+}
+@keyframes start-call-still {
+  0%,
+  85% {
+    box-shadow: 0 0 0 4px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Small phone maps (components/PhoneTripMap.tsx): no +/- buttons, pinch and scroll still zoom. */
+[data-small-map] .maplibregl-ctrl-top-right {
+  display: none;
+}
+
+/* Where the day map's drive line leaves the map: a small label pinned inside that edge (lib/dayWalker.ts). The map is light in both themes, like the walker's pill. */
+.mt-driveend {
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.mt-driveend-box {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px 1px 3px;
+  border-radius: 999px;
+  border: 1.5px solid #14233b;
+  background: #fff;
+  color: #17213a;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.mt-driveend-box svg {
+  display: block;
+}
+.mt-driveend-arrow {
+  display: inline-flex;
+}
+.mt-driveend[data-edge="left"] .mt-driveend-box {
+  left: 0;
+  transform: translateY(-50%);
+}
+.mt-driveend[data-edge="right"] .mt-driveend-box {
+  right: 0;
+  transform: translateY(-50%);
+}
+.mt-driveend[data-edge="top"] .mt-driveend-box {
+  top: 0;
+  transform: translateX(-50%);
+}
+.mt-driveend[data-edge="bottom"] .mt-driveend-box {
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.mt-driveend[data-edge="start"] .mt-driveend-box {
+  transform: translate(-50%, -50%);
+}
+
+/*
+ * Reveal (components/Reveal.tsx) and the plan steps (components/PlanStep.tsx), Peter, 17 Nov: things that open
+ * roll out. The height glides (grid rows 0fr to 1fr), the content follows a beat later, and closing is quicker
+ * than opening. Keep the numbers in step with REVEAL_OPEN_MS / REVEAL_CLOSE_MS and the step's FOLD_MS / UNFOLD_MS.
+ */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms cubic-bezier(0.4, 0, 0.7, 1);
+}
+.reveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+.reveal-clip {
+  min-height: 0;
+  /* Never wider than the row it sits in: without this, content that cannot shrink widened the whole page as soon as
+     the row settled and stopped clipping (C217). */
+  min-width: 0;
+  overflow: hidden;
+}
+.reveal[data-settled="true"] > .reveal-clip {
+  overflow: visible;
+}
+/* Closed (or closing): the content goes first, fast, then is hidden for good once the height is gone. */
+.reveal-body {
+  opacity: 0;
+  translate: 0 -6px;
+  visibility: hidden;
+  transition:
+    opacity 120ms ease-in,
+    translate 120ms ease-in,
+    visibility 0s linear 220ms;
+}
+/* Open: the content comes in a little after the height starts moving. */
+.reveal[data-open="true"] > .reveal-clip > .reveal-body {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  transition:
+    opacity 240ms ease-out 100ms,
+    translate 300ms cubic-bezier(0.2, 0, 0, 1) 60ms,
+    visibility 0s;
+}
+.reveal[data-still="true"],
+.reveal[data-still="true"] .reveal-body {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal[data-open="true"],
+  .reveal .reveal-body,
+  .reveal[data-open="true"] > .reveal-clip > .reveal-body {
+    transition: none;
+    translate: none;
+  }
+  /* Nothing moves, but what the visitor opens fades in, so it doesn't pop (Peter, 17 Nov; Apple's own advice). */
+  .reveal[data-fade="true"][data-open="true"] > .reveal-clip > .reveal-body {
+    animation: reveal-fade 150ms ease-out;
+  }
+}
+/* From a quarter, not from nothing: the first frames of a big step can come late, and a blank one read as a blink. */
+@keyframes reveal-fade {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Native <details> sections open and close smoothly where the browser can animate to "auto" height
+ * (Chrome and Safari: ::details-content with interpolate-size). Elsewhere they open as before.
+ */
+@supports selector(::details-content) {
+  .details-roll {
+    interpolate-size: allow-keywords;
+  }
+  .details-roll::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 220ms cubic-bezier(0.4, 0, 0.7, 1),
+      opacity 120ms ease-in,
+      content-visibility 220ms allow-discrete;
+  }
+  .details-roll[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition:
+      block-size 320ms cubic-bezier(0.2, 0, 0, 1),
+      opacity 240ms ease-out 100ms,
+      content-visibility 320ms allow-discrete;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .details-roll::details-content,
+    .details-roll[open]::details-content {
+      transition: none;
+    }
+    .details-roll[open]::details-content {
+      animation: reveal-fade 150ms ease-out;
+    }
+  }
+}
+
+/*
+ * Things that appear and disappear without rolling: menus, sheets, backdrops, dialogs (Peter, 17 Nov). They come
+ * with lib/usePresence.ts, which keeps them in the page while they leave and sets data-state. Opening is a CSS
+ * animation (so it needs no extra frame to start from), closing is a transition to the closed look. A sheet
+ * slides its own height, a dropdown moves 8 px, a dialog scales from 0.97. Reduced motion: nothing moves, what
+ * appears fades in over 150 ms from a quarter (never a blank frame), and what closes just goes.
+ */
+.pres[data-state="closed"] {
+  pointer-events: none;
+}
+.pres-drop[data-state="closed"] {
+  opacity: 0;
+  translate: 0 -8px;
+  transition:
+    opacity 120ms ease-in,
+    translate 120ms ease-in;
+}
+.pres-drop[data-state="open"] {
+  animation: pres-drop-in 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes pres-drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+.pres-fade[data-state="closed"] {
+  opacity: 0;
+  transition: opacity 120ms ease-in;
+}
+.pres-fade[data-state="open"] {
+  animation: pres-fade-in 120ms ease-out;
+}
+@keyframes pres-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.pres-backdrop[data-state="closed"] {
+  opacity: 0;
+  transition: opacity 220ms ease-in;
+}
+.pres-backdrop[data-state="open"] {
+  animation: pres-fade-in 240ms ease-out;
+}
+.pres-sheet[data-state="closed"] {
+  translate: 0 100%;
+  transition: translate 220ms cubic-bezier(0.4, 0, 0.7, 1);
+}
+.pres-sheet[data-state="open"] {
+  animation: pres-sheet-in 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes pres-sheet-in {
+  from {
+    translate: 0 100%;
+  }
+}
+/* A bar that floats above the bottom edge (the app bar): it has to leave by its own height plus its gap. */
+.pres-bar[data-state="closed"] {
+  translate: 0 calc(100% + 40px);
+  transition: translate 220ms cubic-bezier(0.4, 0, 0.7, 1);
+}
+.pres-bar[data-state="open"] {
+  animation: pres-bar-in 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes pres-bar-in {
+  from {
+    translate: 0 calc(100% + 40px);
+  }
+}
+.pres-pop[data-state="closed"] {
+  opacity: 0;
+  scale: 0.97;
+  transition:
+    opacity 120ms ease-in,
+    scale 120ms ease-in;
+}
+.pres-pop[data-state="open"] {
+  animation: pres-pop-in 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes pres-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pres[data-state="closed"] {
+    translate: none;
+    scale: none;
+    transition: none;
+  }
+  .pres[data-state="open"] {
+    animation: reveal-fade 150ms ease-out;
+  }
+}
+
+/* A photo that has just loaded fades in (components/TripCard.tsx, Peter, 17 Nov); reduced motion keeps only a short fade. */
+.img-fade-in {
+  animation: pres-fade-in 220ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .img-fade-in {
+    animation: reveal-fade 150ms ease-out;
+  }
+}
+
+/*
+ * A list whose rows roll out and in (the saved trips, Peter, 17 Nov): the gap between rows is each row's own top
+ * margin, and it grows and shrinks in step with the row's height. A plain flex gap stays until the row is unmounted,
+ * and then the rest of the list jumps by the gap. Set --roll-gap on the row; the first row has none, and neither
+ * has the row after a first row that is closing.
+ */
+.roll-gap {
+  margin-top: var(--roll-gap, 12px);
+  transition:
+    grid-template-rows 220ms cubic-bezier(0.4, 0, 0.7, 1),
+    margin-top 220ms cubic-bezier(0.4, 0, 0.7, 1);
+}
+.roll-gap[data-open="true"] {
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0, 0, 1),
+    margin-top 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+.roll-gap:first-child,
+.roll-gap[data-open="false"],
+.roll-gap[data-open="false"]:first-child + .roll-gap {
+  margin-top: 0;
+}
+.roll-gap[data-still="true"] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-gap,
+  .roll-gap[data-open="true"] {
+    transition: none;
+  }
+}
+
+/*
+ * The same for a row inside a flex column that has its own `gap` (Peter, 17 Nov): while the row is closed or closing
+ * its top margin cancels the gap above it, in step with the height, so nothing jumps when it is finally removed.
+ * Set --roll-gap to the column's gap.
+ */
+.roll-flex-gap {
+  transition:
+    grid-template-rows 220ms cubic-bezier(0.4, 0, 0.7, 1),
+    margin-top 220ms cubic-bezier(0.4, 0, 0.7, 1);
+}
+.roll-flex-gap[data-open="true"] {
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0, 0, 1),
+    margin-top 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+.roll-flex-gap[data-open="false"] {
+  margin-top: calc(-1 * var(--roll-gap, 12px));
+}
+.roll-flex-gap[data-still="true"] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-flex-gap,
+  .roll-flex-gap[data-open="true"] {
+    transition: none;
+  }
+}
+
+/* Home list: the cards "Ukázať ďalšie" adds slide in, one shortly after another (Peter, 20 Nov). `--in` is the card's
+   place among the new ones, capped in components/TripCard.tsx so the last of them doesn't wait long. */
+.card-in {
+  animation: card-in 340ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(var(--in, 0) * 45ms);
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+/* Reduced motion: nothing moves, the cards only fade in, from a quarter (no blank frame; see reveal-fade). */
+@media (prefers-reduced-motion: reduce) {
+  .card-in {
+    animation: reveal-fade 150ms ease-out;
+  }
+}

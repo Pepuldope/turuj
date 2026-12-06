@@ -3,22 +3,20 @@
   <metadata><name>Katova skala</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Katova skala</name><desc>katova-skala</desc><trkseg>
     <trkpt lat="49.053121" lon="19.023520"><ele>505</ele></trkpt>
-    <trkpt lat="49.052903" lon="19.023716"><ele>504</ele></trkpt>
-    <trkpt lat="49.052673" lon="19.023992"><ele>505</ele></trkpt>
-    <trkpt lat="49.052200" lon="19.024642"><ele>506</ele></trkpt>
-    <trkpt lat="49.052063" lon="19.024922"><ele>508</ele></trkpt>
+    <trkpt lat="49.052843" lon="19.023780"><ele>504</ele></trkpt>
+    <trkpt lat="49.052418" lon="19.024333"><ele>506</ele></trkpt>
+    <trkpt lat="49.052160" lon="19.024706"><ele>507</ele></trkpt>
+    <trkpt lat="49.052036" lon="19.025007"><ele>507</ele></trkpt>
     <trkpt lat="49.050797" lon="19.030125"><ele>514</ele></trkpt>
-    <trkpt lat="49.050749" lon="19.030435"><ele>515</ele></trkpt>
-    <trkpt lat="49.050742" lon="19.030762"><ele>516</ele></trkpt>
-    <trkpt lat="49.050772" lon="19.030909"><ele>517</ele></trkpt>
+    <trkpt lat="49.050737" lon="19.030638"><ele>516</ele></trkpt>
+    <trkpt lat="49.050766" lon="19.030914"><ele>517</ele></trkpt>
     <trkpt lat="49.051129" lon="19.031057"><ele>524</ele></trkpt>
     <trkpt lat="49.051221" lon="19.031242"><ele>527</ele></trkpt>
     <trkpt lat="49.051454" lon="19.031493"><ele>533</ele></trkpt>
-    <trkpt lat="49.051805" lon="19.031602"><ele>541</ele></trkpt>
-    <trkpt lat="49.052197" lon="19.031856"><ele>551</ele></trkpt>
-    <trkpt lat="49.052326" lon="19.032011"><ele>557</ele></trkpt>
-    <trkpt lat="49.052610" lon="19.032474"><ele>565</ele></trkpt>
-    <trkpt lat="49.052647" lon="19.032717"><ele>570</ele></trkpt>
+    <trkpt lat="49.051949" lon="19.031675"><ele>544</ele></trkpt>
+    <trkpt lat="49.052262" lon="19.031919"><ele>553</ele></trkpt>
+    <trkpt lat="49.052632" lon="19.032533"><ele>567</ele></trkpt>
+    <trkpt lat="49.052644" lon="19.032919"><ele>574</ele></trkpt>
     <trkpt lat="49.052610" lon="19.033560"><ele>592</ele></trkpt>
     <trkpt lat="49.052636" lon="19.033755"><ele>600</ele></trkpt>
     <trkpt lat="49.052769" lon="19.034114"><ele>617</ele></trkpt>
@@ -90,22 +88,20 @@
     <trkpt lat="49.052769" lon="19.034114"><ele>617</ele></trkpt>
     <trkpt lat="49.052636" lon="19.033755"><ele>600</ele></trkpt>
     <trkpt lat="49.052610" lon="19.033560"><ele>592</ele></trkpt>
-    <trkpt lat="49.052647" lon="19.032717"><ele>570</ele></trkpt>
-    <trkpt lat="49.052610" lon="19.032474"><ele>565</ele></trkpt>
-    <trkpt lat="49.052326" lon="19.032011"><ele>557</ele></trkpt>
-    <trkpt lat="49.052197" lon="19.031856"><ele>551</ele></trkpt>
-    <trkpt lat="49.051805" lon="19.031602"><ele>541</ele></trkpt>
+    <trkpt lat="49.052644" lon="19.032919"><ele>574</ele></trkpt>
+    <trkpt lat="49.052632" lon="19.032533"><ele>567</ele></trkpt>
+    <trkpt lat="49.052262" lon="19.031919"><ele>553</ele></trkpt>
+    <trkpt lat="49.051949" lon="19.031675"><ele>544</ele></trkpt>
     <trkpt lat="49.051454" lon="19.031493"><ele>533</ele></trkpt>
     <trkpt lat="49.051221" lon="19.031242"><ele>527</ele></trkpt>
     <trkpt lat="49.051129" lon="19.031057"><ele>524</ele></trkpt>
-    <trkpt lat="49.050772" lon="19.030909"><ele>517</ele></trkpt>
-    <trkpt lat="49.050742" lon="19.030762"><ele>516</ele></trkpt>
-    <trkpt lat="49.050749" lon="19.030435"><ele>515</ele></trkpt>
+    <trkpt lat="49.050766" lon="19.030914"><ele>517</ele></trkpt>
+    <trkpt lat="49.050737" lon="19.030638"><ele>516</ele></trkpt>
     <trkpt lat="49.050797" lon="19.030125"><ele>514</ele></trkpt>
-    <trkpt lat="49.052063" lon="19.024922"><ele>508</ele></trkpt>
-    <trkpt lat="49.052200" lon="19.024642"><ele>506</ele></trkpt>
-    <trkpt lat="49.052673" lon="19.023992"><ele>505</ele></trkpt>
-    <trkpt lat="49.052903" lon="19.023716"><ele>504</ele></trkpt>
+    <trkpt lat="49.052036" lon="19.025007"><ele>507</ele></trkpt>
+    <trkpt lat="49.052160" lon="19.024706"><ele>507</ele></trkpt>
+    <trkpt lat="49.052418" lon="19.024333"><ele>506</ele></trkpt>
+    <trkpt lat="49.052843" lon="19.023780"><ele>504</ele></trkpt>
     <trkpt lat="49.053121" lon="19.023520"><ele>505</ele></trkpt>
   </trkseg></trk>
   <trk><name>Katova skala</name><desc>katova-skala-podhradie</desc><trkseg>

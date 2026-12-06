@@ -1,5 +1,7 @@
 "use client";
 
+import { useModalFocus } from "@/lib/dialogFocus";
+import { UiIcon } from "@/components/UiIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TrailMap } from "@/components/TrailMapClient";
 import { TrailReminders, endReminders } from "@/components/TrailReminders";
@@ -13,7 +15,7 @@ import { markSigns } from "@/lib/markSigns";
 import { NETWORK_ON } from "@/lib/trailNetwork";
 import { buildWalk, locate, timing, turnBack } from "@/lib/onTrail";
 import type { OnTrail } from "@/lib/onTrail";
-import { useSavedTrips } from "@/lib/savedTrips";
+import { useSavedTrips, planKey } from "@/lib/savedTrips";
 import type { SavedTrail, SavedTrip } from "@/lib/savedTrips";
 import { getSunTimes } from "@/lib/sun";
 import type { MarkColour, TripDetail } from "@/lib/tripSchema";
@@ -95,6 +97,8 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
   const t = useT();
   const lang = useLang();
   const { patch } = useSavedTrips();
+  const dlg = useRef<HTMLDivElement>(null);
+  useModalFocus(dlg);
   const [trail, setTrail] = useState<SavedTrail | null>(trip.trail ?? null);
   const [status, setStatus] = useState<Status>(trip.trail ? "locating" : "loading");
   const [fix, setFix] = useState<(LatLng & { accuracy: number }) | null>(null);
@@ -109,7 +113,7 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
       if (gone) return;
       if (!got) return setStatus("nodata");
       setTrail(got);
-      patch(trip.slug, { trail: got });
+      patch(planKey(trip), { trail: got });
       setStatus("locating");
     });
     return () => {
@@ -271,7 +275,7 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
         </div>
 
         {pos.offRoute ? (
-          <p className="font-semibold text-[var(--warn)]">{t("Ste asi {m} od trasy.", { m: formatWalk(Math.round(pos.offM / 10) * 10, lang) })}</p>
+          <p className="flex items-start gap-1.5 font-semibold text-[var(--warn)]"><UiIcon name="warn" size={16} className="mt-0.5" /><span>{t("Ste asi {m} od trasy.", { m: formatWalk(Math.round(pos.offM / 10) * 10, lang) })}</span></p>
         ) : (
           <ul className="flex flex-col gap-1.5 text-base">
             <li className="flex items-center gap-2.5">
@@ -298,12 +302,13 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
           <p className="tabular-nums">{t("Pri cieli buďte najneskôr o {at}, aby ste boli späť za svetla.", { at: clockShort(time.latestAtGoal) })}</p>
         )}
         {tooLate && time.backIfTurned && (
-          <p className="font-semibold text-[var(--warn)]">
-            {t("K cieľu a späť za svetla to už nestihnete. Ak sa otočíte teraz, budete späť okolo {at}.", { at: clockShort(time.backIfTurned) })}
+          <p className="flex items-start gap-1.5 font-semibold text-[var(--warn)]">
+            <UiIcon name="warn" size={16} className="mt-0.5" />
+            <span>{t("K cieľu a späť za svetla to už nestihnete. Ak sa otočíte teraz, budete späť okolo {at}.", { at: clockShort(time.backIfTurned) })}</span>
           </p>
         )}
         {!time.atGoal && time.late && sunset && (
-          <p className="font-semibold text-[var(--warn)]">{t("Týmto tempom budete späť až po západe slnka ({at}).", { at: clockShort(sunset) })}</p>
+          <p className="flex items-start gap-1.5 font-semibold text-[var(--warn)]"><UiIcon name="warn" size={16} className="mt-0.5" /><span>{t("Týmto tempom budete späť až po západe slnka ({at}).", { at: clockShort(sunset) })}</span></p>
         )}
         {fix.accuracy > ROUGH_M && <p className="text-[var(--muted)]">{t("Poloha je zatiaľ nepresná (±{m}).", { m: formatWalk(Math.round(fix.accuracy / 10) * 10, lang) })}</p>}
         {!walk.loop && !pos.pastGoal && (
@@ -317,7 +322,7 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[var(--background)] pt-[env(safe-area-inset-top)]" role="dialog" aria-modal="true" aria-label={trip.name}>
+    <div ref={dlg} className="fixed inset-0 z-50 flex flex-col bg-[var(--background)] pt-[env(safe-area-inset-top)] outline-none" role="dialog" aria-modal="true" aria-label={trip.name}>
       <header className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-2.5">
         <button type="button" onClick={onClose} className="shrink-0 text-sm font-semibold text-[var(--accent)]">
           ← {t("Moje výlety")}

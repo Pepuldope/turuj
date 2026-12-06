@@ -80,7 +80,7 @@ export function RouteCompare({ slug, destination, goal, routes, walks, children 
 
   return (
     <>
-      <div className="flex w-full flex-col gap-4 lg:w-[460px] lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain">
+      <div className="flex w-full flex-col gap-4 lg:w-[460px] lg:shrink-0 lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-contain">
         <div className="px-4 pt-4">{children}</div>
         <div className="h-[42vh] border-y border-[var(--border)] lg:hidden">
           <TrailMap tracks={tracks} markers={markers} bounds={bounds} onSelectTrail={(s) => setSel(routes.findIndex((r) => r.slug === s))} onHoverTrail={onHoverTrail} ariaLabel={t("Cesty k cieľu {name} na mape", { name: destination })} />
@@ -92,8 +92,9 @@ export function RouteCompare({ slug, destination, goal, routes, walks, children 
                   (a link inside a role=button card had its Enter swallowed by the card). */}
               <div
                 onClick={() => setSel(i)}
-                onMouseEnter={() => setHover(i)}
-                onMouseLeave={() => setHover(null)}
+                // Mouse only: on iPhone a hover change on the first tap swallowed the tap (C173).
+                onPointerEnter={(e) => e.pointerType === "mouse" && setHover(i)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
                 className={`flex cursor-pointer flex-col gap-2 rounded-[var(--radius-card)] border bg-[var(--card-bg)] px-3.5 py-3 ${
                   i === sel
                     ? "border-[var(--accent)] shadow-[0_0_0_1px_var(--accent)]"

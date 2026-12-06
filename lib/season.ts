@@ -52,9 +52,15 @@ interface SceneOptions {
   id: string;
   /** Leave the sun out when it is drawn separately (the home header's pull-to-refresh sun). */
   noSun?: boolean;
+  /** Trees stand on the far hills' top edge instead of the front meadow, so the home header's start card
+   *  doesn't hide them (Peter 1 Dec 2026: show the trees; their foot must touch the ground). */
+  onHills?: boolean;
+  /** How many trees / flowers to scatter (default 18; winter and summer draw every second one). */
+  details?: number;
 }
 
 const r1 = (n: number) => n.toFixed(1);
+
 
 /** The SVG body of a seasonal landscape (sky, sun, ranges, hills, details), w x h. */
 export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions): string {
@@ -73,11 +79,33 @@ export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions):
     }
     return `${d} L${x1} ${h} L${x0} ${h}Z`;
   };
-  const cap = (x0: number, x1: number, top: number, base: number) => {
-    const cx = (x0 + x1) / 2;
-    const sp = (x1 - x0) * 0.13;
-    const at = (f: number) => r1(top + (base - top) * f);
-    return `<path d="M${r1(cx - sp)} ${at(0.24)} L${r1(cx)} ${r1(top - 2)} L${r1(cx + sp)} ${at(0.24)} L${r1(cx + sp * 0.4)} ${at(0.18)} L${r1(cx - sp * 0.2)} ${at(0.27)}Z" fill="#fff" opacity="${season === "zima" ? 1 : 0.8}"/>`;
+  const cap = (x0: number, x1: number, top: number, base: number, jag: number) => {
+    // Snow follows the mountain's own outline (the same points as peak()), down to a snow line
+    // under the summit, with a ragged lower edge, so it sits ON the top instead of inside it.
+    const pts: [number, number][] = [];
+    for (let i = 0; i <= 9; i++) {
+      const k = Math.sin((Math.PI * i) / 9);
+      pts.push([x0 + ((x1 - x0) * i) / 9, base - (base - top) * k - (i % 2 ? jag : 0) * k]);
+    }
+    // Low, wide ranges get a shallower cap, so the snow stays on the summit instead of a long band.
+    const depth = (base - top) * Math.min(0.3, (0.6 * (base - top)) / (x1 - x0));
+    const snow = top + depth;
+    const s = pts.findIndex((p) => p[1] < snow), e = pts.length - 1 - [...pts].reverse().findIndex((p) => p[1] < snow);
+    const cross = (a: [number, number], b: [number, number]) => a[0] + ((b[0] - a[0]) * (snow - a[1])) / (b[1] - a[1]);
+    const xl = cross(pts[s - 1], pts[s]), xr = cross(pts[e + 1], pts[e]);
+    let d = `M${r1(xl)} ${r1(snow)}`;
+    for (let i = s; i <= e; i++) d += ` L${r1(pts[i][0])} ${r1(pts[i][1])}`;
+    d += ` L${r1(xr)} ${r1(snow)}`;
+    // Snow in gullies (Peter 30 Nov, option C4): steep close-up peaks get two tongues and one notch,
+    // medium ones three tongues and one notch, low wide ranges (site headers) more small notches.
+    const slope = (base - top) / (x1 - x0);
+    const edge = slope > 0.6
+      ? [[0.2, 0.05], [0.23, 0.7], [0.32, 0.06], [0.5, 0.1], [0.55, 0], [0.6, 0.08], [0.66, 0.55], [0.76, 0.05]]
+      : slope > 0.3
+      ? [[0.15, 0.06], [0.17, 0.45], [0.25, 0.05], [0.37, 0.1], [0.4, 0.85], [0.5, 0.08], [0.6, 0.12], [0.64, 0], [0.69, 0.08], [0.71, 0.55], [0.8, 0.05]]
+      : [[0.1, 0.1], [0.13, -0.05], [0.15, 0.06], [0.17, 0.45], [0.25, 0.05], [0.3, 0.12], [0.33, -0.04], [0.37, 0.1], [0.4, 0.85], [0.5, 0.08], [0.55, 0.14], [0.6, 0.12], [0.64, 0], [0.69, 0.08], [0.71, 0.55], [0.8, 0.05], [0.85, 0.12], [0.88, -0.03]];
+    for (const [f, t] of edge) d += ` L${r1(xr + (xl - xr) * f)} ${r1(snow + depth * t)}`;
+    return `<path d="${d}Z" fill="#fff" />`;
   };
 
   let out = `<defs><linearGradient id="${o.id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky1}"/><stop offset="1" stop-color="${L.sky2}"/></linearGradient></defs>`;
@@ -93,15 +121,37 @@ export function sceneSvg(season: Season, w: number, h: number, o: SceneOptions):
   const f1: [number, number, number, number] = [-20, w * 0.62, h * (0.38 + D), h * (0.66 + D * 0.6)];
   const f2: [number, number, number, number] = [w * 0.38, w + 30, h * (0.44 + D), h * (0.68 + D * 0.6)];
   out += `<path d="${peak(...f1, 6)}" fill="${L.far}"/><path d="${peak(...f2, 7)}" fill="${L.far}"/>`;
-  if (season === "zima" || season === "jar") out += cap(...f1) + cap(...f2);
+  if (season === "zima" || season === "jar") out += cap(...f1, 6) + cap(...f2, 7);
 
   let back = `M0 ${r1(h * (0.74 + D * 0.5))}`;
-  for (let x = 0; x <= w; x += w / 8) back += ` Q${r1(x + w / 16)} ${r1(h * (0.62 + D * 0.6 + r() * 0.08))} ${r1(x + w / 8)} ${r1(h * (0.72 + D * 0.5 + r() * 0.05))}`;
+  // Each curve piece (start x, start y, control y, end y), to find the hills' top edge for trees.
+  const ridge: [number, number, number, number][] = [];
+  let y0 = h * (0.74 + D * 0.5);
+  for (let x = 0; x <= w; x += w / 8) {
+    const cy = h * (0.62 + D * 0.6 + r() * 0.08);
+    const ey = h * (0.72 + D * 0.5 + r() * 0.05);
+    ridge.push([x, y0, cy, ey]);
+    back += ` Q${r1(x + w / 16)} ${r1(cy)} ${r1(x + w / 8)} ${r1(ey)}`;
+    y0 = ey;
+  }
+  // The control point sits halfway along, so x moves evenly with t.
+  const ridgeY = (x: number) => {
+    const [x0, ya, cy, yb] = ridge[Math.min(ridge.length - 1, Math.floor(x / (w / 8)))];
+    const t = (x - x0) / (w / 8);
+    return (1 - t) * (1 - t) * ya + 2 * t * (1 - t) * cy + t * t * yb;
+  };
   out += `<path d="${back} L${w} ${h} L0 ${h}Z" fill="${L.back}"/>`;
   let front = `M0 ${r1(h * 0.86)}`;
   for (let x = 0; x <= w; x += w / 5) front += ` Q${r1(x + w / 10)} ${r1(h * (0.78 + r() * 0.06))} ${r1(x + w / 5)} ${r1(h * (0.84 + r() * 0.04))}`;
   out += `<path d="${front} L${w} ${h} L0 ${h}Z" fill="${L.front}"/>`;
-  out += seasonDetails(season, r, () => [r() * w, h * (0.8 + r() * 0.17)], 18);
+  const at = o.onHills
+    ? () => {
+        // Foot on the hill's edge or a little down its slope, never in the sky.
+        const x = r() * w;
+        return [x, ridgeY(x) + 1.5 + r() * h * 0.025] as [number, number];
+      }
+    : () => [r() * w, h * (0.8 + r() * 0.17)] as [number, number];
+  out += seasonDetails(season, r, at, o.details ?? 18);
   return out;
 }
 
@@ -121,13 +171,14 @@ export function seasonDetails(season: Season, r: () => number, at: (i: number) =
 }
 
 /** Falling snow (winter only); hidden for people who prefer less motion. */
-export function snowSvg(w: number, h: number, seed: number, n = 24): string {
+/** `travel`: how far each flake falls (default half the height); the tall home layer keeps the header's pace. */
+export function snowSvg(w: number, h: number, seed: number, n = 24, travel = h * 0.5): string {
   const r = seeded(seed);
   let out = "";
   for (let i = 0; i < n; i++) {
     const x = r() * w;
     const y = r() * h;
-    out += `<circle class="mt-flake" cx="${r1(x)}" cy="${r1(y)}" r="${r1(0.9 + r() * 1.3)}" fill="#fff" opacity=".9"><animate attributeName="cy" from="${r1(y - h * 0.25)}" to="${r1(y + h * 0.25)}" dur="${r1(5 + r() * 5)}s" repeatCount="indefinite"/></circle>`;
+    out += `<circle class="mt-flake" cx="${r1(x)}" cy="${r1(y)}" r="${r1(0.9 + r() * 1.3)}" fill="#fff" opacity=".9"><animate attributeName="cy" from="${r1(y - travel / 2)}" to="${r1(y + travel / 2)}" dur="${r1(5 + r() * 5)}s" repeatCount="indefinite"/></circle>`;
   }
   return out;
 }

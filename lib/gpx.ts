@@ -6,26 +6,56 @@ import type { LatLng } from "@/lib/types";
  * first (the main route) is used.
  */
 export function parseGpxTrack(gpxText: string, track?: string): LatLng[] {
-  const doc = new DOMParser().parseFromString(gpxText, "application/xml");
-  const tracks = Array.from(doc.getElementsByTagName("trk"));
-  const trk =
-    (track && tracks.find((t) => t.getElementsByTagName("desc")[0]?.textContent === track)) || tracks[0] || doc;
-  const points = Array.from(trk.getElementsByTagName("trkpt"));
-  return points
-    .map((pt) => {
-      const lat = parseFloat(pt.getAttribute("lat") ?? "");
-      const lon = parseFloat(pt.getAttribute("lon") ?? "");
-      return { lat, lon };
-    })
+  const all = tracksOf(gpxText);
+  return (track && all.bySlug.get(track)) || all.first;
+}
+
+function pointsOf(trk: Element | Document): LatLng[] {
+  return Array.from(trk.getElementsByTagName("trkpt"))
+    .map((pt) => ({ lat: parseFloat(pt.getAttribute("lat") ?? ""), lon: parseFloat(pt.getAttribute("lon") ?? "") }))
     .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon));
+}
+
+interface FileTracks {
+  /** Each track by the slug in its <desc>. */
+  bySlug: Map<string, LatLng[]>;
+  /** The first track (the main route), or all points of a file with no track. */
+  first: LatLng[];
+}
+
+// A place's file holds every route and is asked for once per route (the picked one, then each of the
+// others): parsing it again for each cost ~70 ms on a route switch, so the last file is parsed once.
+let lastText: string | null = null;
+let lastTracks: FileTracks | null = null;
+
+function tracksOf(gpxText: string): FileTracks {
+  if (lastText === gpxText && lastTracks) return lastTracks;
+  const doc = new DOMParser().parseFromString(gpxText, "application/xml");
+  const trks = Array.from(doc.getElementsByTagName("trk"));
+  const bySlug = new Map<string, LatLng[]>();
+  for (const t of trks) {
+    const slug = t.getElementsByTagName("desc")[0]?.textContent;
+    if (slug && !bySlug.has(slug)) bySlug.set(slug, pointsOf(t));
+  }
+  lastTracks = { bySlug, first: pointsOf(trks[0] ?? doc) };
+  lastText = gpxText;
+  return lastTracks;
+}
+
+/** A named point added to a downloaded route: where the walk from the car park or the stop starts, and where it meets the trail. */
+export interface GpxPoint {
+  lat: number;
+  lon: number;
+  name: string;
 }
 
 /**
  * The place's GPX cut down to one route: the track whose <desc> is `track`, else the first (the
  * main route). Null when the file can't be read. Every track in the file carries the place's name,
  * so `name` (the route as the page calls it) replaces it, and a maps app or watch shows which one it is.
+ * `points` become waypoints (C109, Peter 2026-11-24: the track stays the trail, the car park and the join are marked).
  */
-export function routeGpx(gpxText: string, track?: string, name?: string): string | null {
+export function routeGpx(gpxText: string, track?: string, name?: string, points: readonly GpxPoint[] = []): string | null {
   const doc = new DOMParser().parseFromString(gpxText, "application/xml");
   if (doc.getElementsByTagName("parsererror").length) return null;
   const tracks = Array.from(doc.getElementsByTagName("trk"));
@@ -38,14 +68,23 @@ export function routeGpx(gpxText: string, track?: string, name?: string): string
     if (trkName) trkName.textContent = name;
     if (meta) meta.textContent = name;
   }
+  // Waypoints go before the tracks (GPX 1.1 order: metadata, wpt, rte, trk), in the file's own namespace.
+  const ns = doc.documentElement.namespaceURI;
+  for (const p of points) {
+    const wpt = doc.createElementNS(ns, "wpt");
+    wpt.setAttribute("lat", p.lat.toFixed(6));
+    wpt.setAttribute("lon", p.lon.toFixed(6));
+    const label = doc.createElementNS(ns, "name");
+    label.textContent = p.name;
+    wpt.appendChild(label);
+    keep.parentNode?.insertBefore(wpt, keep);
+  }
   return new XMLSerializer().serializeToString(doc);
 }
 
 /** One route's track, or [] when the file has no track for it (never another route's). */
 export function parseGpxTrackExact(gpxText: string, track: string): LatLng[] {
-  const doc = new DOMParser().parseFromString(gpxText, "application/xml");
-  const trk = Array.from(doc.getElementsByTagName("trk")).find((t) => t.getElementsByTagName("desc")[0]?.textContent === track);
-  return trk ? parseGpxTrack(new XMLSerializer().serializeToString(trk)) : [];
+  return tracksOf(gpxText).bySlug.get(track) ?? [];
 }
 
 const fileCache = new Map<string, Promise<string>>();

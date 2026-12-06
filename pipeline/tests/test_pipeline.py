@@ -79,8 +79,10 @@ def osm_xml(two_routes=False):
                      + '<nd ref="27"/><tag k="highway" v="path"/></way>'))
         ways.append(('<way id="3001" version="1">' + "".join(f'<nd ref="{700 + k}"/>' for k in range(10))
                      + '<nd ref="27"/><tag k="highway" v="path"/></way>'))
+        # the marked trail stops 200 m below the castle; a plain path goes on up to the gate
         ways.append(('<way id="3003" version="1">' + "".join(f'<nd ref="{900 + k}"/>' for k in range(12))
-                     + '<nd ref="31"/><tag k="highway" v="path"/></way>'))
+                     + '<tag k="highway" v="path"/></way>'))
+        ways.append('<way id="3005" version="1"><nd ref="911"/><nd ref="31"/><tag k="highway" v="path"/><tag k="access" v="customers"/></way>')
         ways.append('<way id="3004" version="1"><nd ref="34"/><nd ref="35"/><nd ref="31"/><tag k="highway" v="footway"/></way>')
         ways.append(('<way id="3002" version="1"><nd ref="700"/>' + "".join(f'<nd ref="{800 + k}"/>' for k in range(5))
                      + '<nd ref="27"/><tag k="highway" v="path"/></way>'))
@@ -183,13 +185,23 @@ def test_end_to_end(tmp_path):
     assert main["gpx_url"] == f"/gpx/{main['slug']}.gpx" and other["gpx_url"] == f"/gpx/{main['slug']}.gpx#{other['slug']}"
     gpx = (tmp_path / "public" / "gpx" / f"{main['slug']}.gpx").read_text()
     assert gpx.count("<trk>") == 3 and gpx.index(f"<desc>{main['slug']}</desc>") < gpx.index(f"<desc>{other['slug']}</desc>")
-    # the castle: the hike from the village is the main route, the car park by the walls a short option
+    # the castle: the car park by the walls is the main route (a castle people drive to), the hike from the village another
     castle = [t for t in index["trips"] + variants if t["destination"]["name"] == "Hrad Skúška"]
     c_main = next(t for t in castle if not t.get("variant_of"))
-    short = next(t for t in castle if t.get("route_label") == "Krátko od auta")
-    assert c_main["start"]["name"] == "Podhradie" and c_main["duration_min"] >= 60
-    assert short["slug"] == f"{c_main['slug']}-od-auta" and short["duration_min"] <= 45
-    assert short["parking"]["name"] == "Parkovisko pod hradom"
+    hike = next(t for t in castle if t.get("variant_of"))
+    assert c_main["start"]["name"] == "Parkovisko pod hradom" and c_main["duration_min"] <= 45
+    assert c_main["parking"]["name"] == "Parkovisko pod hradom"
+    assert hike["start"]["name"] == "Podhradie" and hike["duration_min"] >= 60 and hike["variant_of"] == c_main["slug"]
+    assert not any(t.get("route_label") == "Krátko od auta" for t in castle)
+    # every route walks on to the castle, not only to where the marked trail stops (Trenčiansky hrad, 6 Dec 2026)
+    for t in castle:
+        d = json.loads((tmp_path / "public" / "data" / "trips" / f"{t['slug']}.json").read_text())
+        lon, lat = d["path"][d["turnaround_index"]][:2]
+        assert abs(lat - 49.29921) < 0.0002 and abs(lon - 19.29921) < 0.0002, (t["slug"], lat, lon)
+    assert hike["marked_share"] == 1.0  # the last steps to the gate don't count against the marking
+    # ... and they cross the castle grounds, for paying visitors only: the trip says there is an entry fee
+    assert [(f["kind"], f["amount_eur"], f["source_url"]) for f in hike["fees"]] == [
+        ("vstupne", None, "https://www.openstreetmap.org/way/3005")]
     # each route's file lists all of them, main first, with its way up, so the trip page reads only that file
     for t in (main, other, alt):
         routes = json.loads((tmp_path / "public" / "data" / "trips" / f"{t['slug']}.json").read_text())["routes"]
@@ -285,6 +297,29 @@ def test_closure_section(tmp_path):
     # 300 m on the stretch is a shared start, not the closed walk; a goal in the middle of it is
     assert m.match(lats[:15], lons[:15], set(), set()) == []
     assert m.match(lats[:15], lons[:15], set(), set(), (48.186, 17.0875)) == ["usek"]
+
+
+def test_closure_goal_exception(tmp_path):
+    """TANAP keeps the yellow to Baranec open as far as Plačlivé, a summit on the closed ridge: a trip
+    to that goal coming up the open way stays open; the same goal from elsewhere, or another goal, closes."""
+    from pipeline import osm as osm_mod
+    from pipeline.graph import Graph
+    from pipeline.rules import section_keys
+
+    sec = dict(ref="0801", **{"from": "Dolná studnička", "to": "Testovací vrch"})
+    rules = [dict(id="usek", selector=dict(sections=[sec], goal_exceptions=[
+        dict(goal="Vyhliadka", via=dict(ref="0801", **{"from": "Dolná studnička", "to": "Vyhliadka"}))]))]
+    f = tmp_path / "t.osm"
+    f.write_text(osm_xml())
+    osm = osm_mod.load(str(f), [[17.0, 48.1, 17.2, 48.3]], name_keys=section_keys(rules))
+    m = RuleMatcher(rules, osm.probes, Graph(osm), osm.named, osm.guideposts)
+    assert not m.unresolved
+    lats, lons = np.linspace(48.190, 48.182, 60), np.linspace(17.082, 17.093, 60)
+    goal = (48.186, 17.0875)
+    assert m.match(lats[:15], lons[:15], set(), set(), goal, "Vyhliadka") == []
+    assert m.match(lats[:15], lons[:15], set(), set(), goal, "Iný vrch") == ["usek"]
+    # walking the closed stretch itself still closes, exception or not
+    assert m.match(lats, lons, set(), set(), goal, "Vyhliadka") == ["usek"]
 
 
 def test_elevation_tags_that_are_not_numbers():

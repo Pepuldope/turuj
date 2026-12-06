@@ -4,7 +4,35 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Icons, brand pictures and the link-preview image change only with a redesign: a week.
+# Their names carry no hash, so not a year (a new icon shows within a week at worst).
+# Trip data (/data/*) stays re-checked on every visit: the code reads it in step with each deploy.
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/brand/*
+  Cache-Control: public, max-age=604800
+
+/og-image.png
+  Cache-Control: public, max-age=604800
+
+/og-image-en.png
+  Cache-Control: public, max-age=604800
+
+# Place photos (C196): a file name is tied to one Commons photo, so a week.
+/photos/c/*
+  Cache-Control: public, max-age=604800
+
+# Phone screenshots of the app (named per language and screen, no hash): a week.
+/screens/*
+  Cache-Control: public, max-age=604800
+
+# GPX files change with the weekly trip refresh: a day.
+/gpx/*
+  Cache-Control: public, max-age=86400
+
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

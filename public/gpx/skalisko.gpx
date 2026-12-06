@@ -3,7 +3,7 @@
   <metadata><name>Skalisko</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Skalisko</name><desc>skalisko</desc><trkseg>
     <trkpt lat="48.786158" lon="20.597979"><ele>632</ele></trkpt>
-    <trkpt lat="48.786097" lon="20.597897"><ele>633</ele></trkpt>
+    <trkpt lat="48.786099" lon="20.597900"><ele>633</ele></trkpt>
     <trkpt lat="48.786043" lon="20.597659"><ele>633</ele></trkpt>
     <trkpt lat="48.785892" lon="20.596739"><ele>636</ele></trkpt>
     <trkpt lat="48.785892" lon="20.596513"><ele>638</ele></trkpt>
@@ -127,9 +127,16 @@
     <trkpt lat="48.744581" lon="20.573822"><ele>1266</ele></trkpt>
     <trkpt lat="48.744563" lon="20.574065"><ele>1270</ele></trkpt>
     <trkpt lat="48.744490" lon="20.574250"><ele>1272</ele></trkpt>
-    <trkpt lat="48.744511" lon="20.574865"><ele>1280</ele></trkpt>
-    <trkpt lat="48.744564" lon="20.575110"><ele>1283</ele></trkpt>
-    <trkpt lat="48.744511" lon="20.574865"><ele>1280</ele></trkpt>
+    <trkpt lat="48.744526" lon="20.574928"><ele>1281</ele></trkpt>
+    <trkpt lat="48.744348" lon="20.575124"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744375" lon="20.575292"><ele>1285</ele></trkpt>
+    <trkpt lat="48.744310" lon="20.575184"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744291" lon="20.575201"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744293" lon="20.575231"><ele>1284</ele></trkpt>
+    <trkpt lat="48.744310" lon="20.575184"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744375" lon="20.575292"><ele>1285</ele></trkpt>
+    <trkpt lat="48.744348" lon="20.575124"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744526" lon="20.574928"><ele>1281</ele></trkpt>
     <trkpt lat="48.744490" lon="20.574250"><ele>1272</ele></trkpt>
     <trkpt lat="48.744563" lon="20.574065"><ele>1270</ele></trkpt>
     <trkpt lat="48.744581" lon="20.573822"><ele>1266</ele></trkpt>
@@ -254,7 +261,7 @@
     <trkpt lat="48.785892" lon="20.596513"><ele>638</ele></trkpt>
     <trkpt lat="48.785892" lon="20.596739"><ele>636</ele></trkpt>
     <trkpt lat="48.786043" lon="20.597659"><ele>633</ele></trkpt>
-    <trkpt lat="48.786097" lon="20.597897"><ele>633</ele></trkpt>
+    <trkpt lat="48.786099" lon="20.597900"><ele>633</ele></trkpt>
     <trkpt lat="48.786158" lon="20.597979"><ele>632</ele></trkpt>
   </trkseg></trk>
   <trk><name>Skalisko</name><desc>skalisko-cucma-zavod</desc><trkseg>
@@ -391,9 +398,15 @@
     <trkpt lat="48.744022" lon="20.574528"><ele>1266</ele></trkpt>
     <trkpt lat="48.744259" lon="20.574563"><ele>1272</ele></trkpt>
     <trkpt lat="48.744439" lon="20.574759"><ele>1279</ele></trkpt>
-    <trkpt lat="48.744511" lon="20.574865"><ele>1280</ele></trkpt>
-    <trkpt lat="48.744564" lon="20.575110"><ele>1283</ele></trkpt>
-    <trkpt lat="48.744511" lon="20.574865"><ele>1280</ele></trkpt>
+    <trkpt lat="48.744526" lon="20.574928"><ele>1281</ele></trkpt>
+    <trkpt lat="48.744348" lon="20.575124"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744375" lon="20.575292"><ele>1285</ele></trkpt>
+    <trkpt lat="48.744310" lon="20.575184"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744293" lon="20.575231"><ele>1284</ele></trkpt>
+    <trkpt lat="48.744310" lon="20.575184"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744375" lon="20.575292"><ele>1285</ele></trkpt>
+    <trkpt lat="48.744348" lon="20.575124"><ele>1283</ele></trkpt>
+    <trkpt lat="48.744526" lon="20.574928"><ele>1281</ele></trkpt>
     <trkpt lat="48.744439" lon="20.574759"><ele>1279</ele></trkpt>
     <trkpt lat="48.744259" lon="20.574563"><ele>1272</ele></trkpt>
     <trkpt lat="48.744022" lon="20.574528"><ele>1266</ele></trkpt>

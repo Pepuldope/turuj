@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { InfoPage } from "@/components/InfoPage";
-import { CONTACT_EMAIL, OWNER_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <InfoPage title="O nás" intro="Túruj vám povie, kam dnes na výlet, aby ste stihli cestu, túru aj návrat za svetla.">
+    <InfoPage title="O nás" intro="Túruj vám povie, kam na výlet, aby ste stihli cestu, túru aj návrat za svetla.">
       <p>
         Robia ho Peter Nemčok (trasy, výpočty, web) a Radoslav Nemec (testovanie, propagácia). Začali sme ako maturitný
         projekt v roku 2026 a chceme, aby vydržal. Túruj je zadarmo a poradie výletov si nikto nemôže kúpiť.
@@ -31,8 +31,7 @@ export default function AboutPage() {
 
       <h2>Kontakt</h2>
       <p>
-        Napíšte nám na <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> alebo priamo Petrovi na{" "}
-        <a href={`mailto:${OWNER_EMAIL}`}>{OWNER_EMAIL}</a>.
+        Napíšte nám na <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
       <p>
         Našli ste chybu v trase alebo parkovisku? <Link href="/nahlasit-chybu">Nahláste chybu</Link>. Nápad

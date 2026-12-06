@@ -1,5 +1,5 @@
 // Every marked hiking trail in Slovakia as a map layer (data: pipeline/network.py,
-// public/data/trails). The country view draws a light overview file; zoomed in,
+// public/data/trails). The country view draws ready-cut tiles of the light overview; zoomed in,
 // the detailed file of each grid cell on screen is fetched once and added.
 import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
 import { lineFeeder } from "@/lib/mapFeed";
@@ -25,6 +25,16 @@ const BASE = "/data/trails";
 export const LINE_TILE_MAX = 14;
 /** From this zoom on, the detailed cells replace the overview. */
 export const DETAIL_ZOOM = 11;
+/** Detailed cells are fetched from this many zoom levels before they show. */
+const DETAIL_EARLY = 1;
+/** Overview and detail overlap this many zoom levels each side of DETAIL_ZOOM, cross-fading. */
+const HANDOVER = 0.5;
+/** Past the hand-over the overview stays this faint under the detailed cells, as a stand-in. */
+const UNDER = 0.4;
+/** The overview tiles' zooms and box: keep in step with scripts/line-tiles.mjs. */
+const NETWORK_TILE_MIN = 4;
+const NETWORK_TILE_MAX = 10;
+const NETWORK_BOUNDS: [number, number, number, number] = [16.8, 47.7, 22.6, 49.65];
 
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
@@ -72,7 +82,16 @@ export function attachTrailNetwork(
   let stopped = false;
   // Lines are cut into tiles only down to the zoom they are shown at (the detail
   // to 14, enlarged beyond): less work for the phone at each zoom step.
-  map.addSource("network", { type: "geojson", data: EMPTY, maxzoom: DETAIL_ZOOM });
+  // The country view comes as ready-cut tiles (scripts/line-tiles.mjs) that the map's worker
+  // fetches and reads itself: handed over as GeoJSON, its ~90,000 points froze a phone for
+  // about half a second as the map appeared (Peter, 2026-11-03).
+  map.addSource("network", {
+    type: "vector",
+    tiles: [`${window.location.origin}${BASE}/t/{z}/{x}/{y}.pbf`],
+    minzoom: NETWORK_TILE_MIN,
+    maxzoom: NETWORK_TILE_MAX,
+    bounds: NETWORK_BOUNDS,
+  });
   map.addSource("network-detail", { type: "geojson", data: EMPTY, maxzoom: LINE_TILE_MAX });
 
   const top = ramp.length - 1;
@@ -93,19 +112,31 @@ export function attachTrailNetwork(
       ["+", z15 + extra, ["*", 0.8, ["get", "p"]]],
     ] as unknown as number;
   const width = widthAt(0.6, 1.4, 2.5);
-  const opacity = full ? 0.9 : 0.45;
+  const baseOpacity = full ? 0.9 : 0.45;
   const layout = { "line-cap": "round", "line-join": "round" } as const;
 
-  for (const [prefix, source, minzoom, maxzoom] of [
-    ["network", "network", 0, DETAIL_ZOOM],
-    ["network-detail", "network-detail", DETAIL_ZOOM, 24],
+  // The overview and the detailed cells overlap by HANDOVER on each side of DETAIL_ZOOM and
+  // cross-fade there: a hard switch showed nothing for a moment while the map cut the detailed
+  // source's first tiles at the new zoom, so the trails blinked when zooming in (Peter, 2026-11-04).
+  const fade = (op: number, out: boolean) =>
+    (out
+      ? ["interpolate", ["linear"], ["zoom"], DETAIL_ZOOM, op, DETAIL_ZOOM + HANDOVER, op * UNDER]
+      : ["interpolate", ["linear"], ["zoom"], DETAIL_ZOOM - HANDOVER, 0, DETAIL_ZOOM, op]) as unknown as number;
+  for (const [prefix, source, minzoom, maxzoom, tiled, out] of [
+    // The overview stays on, faint, under the detailed cells at every zoom: wherever a cell is not
+    // drawn yet (a new area, a fast zoom on a big screen) the simple trails show instead of nothing
+    // (Peter, 2026-11-05: blinking on PC). Under a drawn cell the detailed line covers it.
+    ["network", "network", 0, 24, { "source-layer": "network" }, true],
+    ["network-detail", "network-detail", DETAIL_ZOOM - HANDOVER, 24, {}, false],
   ] as const) {
+    const opacity = fade(baseOpacity, out);
     if (full) {
       // A hairline halo under the busiest trails, so the reddest read as "the main ones".
       map.addLayer({
         id: `${prefix}-top-outline`,
         type: "line",
         source,
+        ...tiled,
         minzoom,
         maxzoom,
         filter: ["==", ["get", "p"], top],
@@ -117,6 +148,7 @@ export function attachTrailNetwork(
         id: `${prefix}-quiet`,
         type: "line",
         source,
+        ...tiled,
         minzoom,
         maxzoom,
         filter: ["<=", ["get", "p"], 1],
@@ -128,6 +160,7 @@ export function attachTrailNetwork(
       id: `${prefix}-line`,
       type: "line",
       source,
+      ...tiled,
       minzoom,
       maxzoom,
       ...(full ? { filter: [">", ["get", "p"], 1] as unknown as boolean } : {}),
@@ -143,9 +176,12 @@ export function attachTrailNetwork(
   const addCell = lineFeeder(() => map.getSource("network-detail") as GeoJSONSource | undefined);
 
   async function loadVisibleCells() {
-    if (stopped || !meta || map.getZoom() < DETAIL_ZOOM - 0.5) return;
+    if (stopped || !meta || map.getZoom() < DETAIL_ZOOM - DETAIL_EARLY) return;
     const b = map.getBounds();
-    const want = cellsInView(meta.grid, new Set(meta.cells), [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]);
+    // One cell more on every side, so panning into a new area finds its trails already there
+    // instead of blank for a moment (Peter, 2026-11-05: blinking on PC). Cells are ~25 kB.
+    const { dx, dy } = meta.grid;
+    const want = cellsInView(meta.grid, new Set(meta.cells), [b.getWest() - dx, b.getSouth() - dy, b.getEast() + dx, b.getNorth() + dy]);
     const todo = want.filter((k) => !loaded.has(k) && !pending.has(k));
     await Promise.all(
       todo.map(async (k) => {
@@ -161,17 +197,26 @@ export function attachTrailNetwork(
 
   const onMove = () => void loadVisibleCells();
   map.on("moveend", onMove);
+  // While a pinch or a drag is still going (no "moveend" yet), fetch the detailed cells on the way,
+  // so the overview doesn't hand over to empty space at DETAIL_ZOOM: the trails blinked (Peter, 2026-11-03).
+  let lastZoomLoad = 0;
+  const onZoom = () => {
+    const now = performance.now();
+    if (now - lastZoomLoad < 250) return;
+    lastZoomLoad = now;
+    void loadVisibleCells();
+  };
+  map.on("move", onZoom);
 
   (async () => {
     meta = await getJson<TrailNetworkMeta>(`${BASE}/meta.json`);
     if (!meta || stopped) return;
-    const overview = await fetchLines(`${BASE}/overview.json?v=${meta.generated_at}`);
-    if (overview && !stopped) lineFeeder(() => map.getSource("network") as GeoJSONSource | undefined)(overview.features);
     loadVisibleCells();
   })();
 
   return () => {
     stopped = true;
     map.off("moveend", onMove);
+    map.off("move", onZoom);
   };
 }
