@@ -1,5 +1,5 @@
 // "Podporte nás" (/podporte-nas): gifts by bank transfer, filled in by a PAY by square QR code
-// (the Slovak banks' QR standard) or a payme.sk link. No payment provider, so no fees and no card data.
+// (the Slovak banks' QR standard) or a payme.sk link, plus Buy Me a Coffee for cards (Peter, 2026-12-06).
 // Peter, 2026-10-29: money stays OFF until he has asked the school teacher on 11 Nov whose account
 // receives it. Until then the page is unlinked, kept out of search, and shows the gift card only on
 // previews and local builds, with a sample account.
@@ -12,6 +12,10 @@ export { SUPPORT_ON } from "@/lib/site";
 /** The receiving account and its holder's name, set when money goes on. */
 export const SUPPORT_IBAN = (process.env.NEXT_PUBLIC_SUPPORT_IBAN ?? "").replace(/\s+/g, "").toUpperCase();
 export const SUPPORT_NAME = process.env.NEXT_PUBLIC_SUPPORT_NAME ?? "";
+
+/** Peter's Buy Me a Coffee page (https://buymeacoffee.com/<name>) for cards, Apple Pay and Google Pay; empty = no button on turuj.sk. */
+export const SUPPORT_BMC = process.env.NEXT_PUBLIC_SUPPORT_BMC ?? "";
+export const SAMPLE_BMC = "https://buymeacoffee.com";
 
 /** The library's documentation example, shown on previews with a "do not send" banner. */
 export const SAMPLE_IBAN = "SK9611000000002918599669";

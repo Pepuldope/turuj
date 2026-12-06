@@ -16,8 +16,10 @@ import {
   payBySquare,
   paymeLink,
   qrModules,
+  SAMPLE_BMC,
   SAMPLE_IBAN,
   SAMPLE_NAME,
+  SUPPORT_BMC,
   SUPPORT_GOAL_EUR,
   SUPPORT_IBAN,
   SUPPORT_NAME,
@@ -236,11 +238,11 @@ function Rewards() {
 /** Real account on turuj.sk once switched on; the sample one on previews; nothing on turuj.sk while off. */
 const noChange = () => () => {};
 
-function useAccount(): { iban: string; name: string; sample: boolean } | null {
+function useAccount(): { iban: string; name: string; bmc: string; sample: boolean } | null {
   // The server render assumes turuj.sk, so nothing about money is in the built page while it is off.
   const live = useSyncExternalStore(noChange, () => LIVE_HOSTS.includes(window.location.host), () => true);
-  if (SUPPORT_ON && SUPPORT_IBAN) return { iban: SUPPORT_IBAN, name: SUPPORT_NAME, sample: false };
-  return live ? null : { iban: SAMPLE_IBAN, name: SAMPLE_NAME, sample: true };
+  if (SUPPORT_ON && SUPPORT_IBAN) return { iban: SUPPORT_IBAN, name: SUPPORT_NAME, bmc: SUPPORT_BMC, sample: false };
+  return live ? null : { iban: SAMPLE_IBAN, name: SAMPLE_NAME, bmc: SUPPORT_BMC || SAMPLE_BMC, sample: true };
 }
 
 /** Touch screens get the bank-app button first, computers the QR download; both see the same QR and details. */
@@ -306,7 +308,7 @@ function GiftCard() {
         </p>
       )}
       <h2 className="font-display text-2xl leading-tight font-extrabold">{t("Pošlite dar")}</h2>
-      <p className="-mt-2 text-sm text-[var(--muted)]">{t("Je to dobrovoľný dar, za ktorý nič nekupujete. Koľko pošlete, je len na vás. Posielate ho bežným prevodom zo svojej banky, bez poplatkov.")}</p>
+      <p className="-mt-2 text-sm text-[var(--muted)]">{t("Je to dobrovoľný dar, za ktorý nič nekupujete. Koľko pošlete, je len na vás. Najviac nám pomôže bežný prevod z vašej banky, ten je bez poplatkov.")}</p>
 
       <div role="group" aria-label={t("Ako často")} className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--segment-bg)] p-1">
         <button type="button" aria-pressed={!monthly} onClick={() => setMonthly(false)} className={seg(!monthly)}>
@@ -393,6 +395,18 @@ function GiftCard() {
         <CopyRow label={t("Správa")} value={SUPPORT_NOTE} />
       </div>
       <p className="text-[13px] text-[var(--muted)]">{t("QR kód funguje vo všetkých slovenských bankách.")}</p>
+
+      {account.bmc && (
+        <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-4">
+          <b>{t("Radšej kartou?")}</b>
+          <p className="-mt-1 text-sm text-[var(--muted)]">
+            {t("Cez Buy Me a Coffee pošlete dar kartou, cez Apple Pay alebo Google Pay. Služba si z daru vezme malý poplatok, prevod cez banku je bez poplatku.")}
+          </p>
+          <a href={account.bmc} target="_blank" rel="noopener" onClick={() => track("support_pay", { how: "bmc" })} className={BTN_LINE}>
+            {t("Poslať dar cez Buy Me a Coffee")}
+          </a>
+        </div>
+      )}
     </section>
   );
 }
@@ -596,7 +610,7 @@ function Faq() {
     ["Komu posielam peniaze?", SUPPORT_NAME ? "Na účet, ktorý vidíte pri platbe. Všetko ide na Túruj." : "Doplníme, keď začneme prijímať dary."],
     ["Je to bezpečné?", "Áno. QR kód len vyplní platbu v appke vašej banky. Skontrolujete ju a potvrdíte sami, ako každú inú."],
     ["Je to dar?", "Áno. Posielate dobrovoľný dar a nič zaň nekupujete. Túruj je rovnaký pre všetkých."],
-    ["Dá sa poslať dar kartou?", "Nie, len bankovým prevodom. Tak z daru nič nezoberie poplatok."],
+    ["Dá sa poslať dar kartou?", "Áno, cez Buy Me a Coffee. Služba si z daru vezme malý poplatok, preto nám najviac pomôže prevod cez banku."],
     ["Bude Túruj niekedy platený?", "Výlety, plány, parkovanie, uzávery a zdieľanie ostanú zadarmo navždy. Neskôr pribudne Túruj+ s funkciami navyše pre tých, čo chodia von často."],
   ];
   return (
