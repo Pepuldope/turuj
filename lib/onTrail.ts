@@ -1,6 +1,7 @@
 // "Kde som?" on a trip (C10, Peter 2026-10-29): where a location fix lies on the planned walk.
 // A web app gets no GPS while the phone is locked, so this works from one fix at a time:
 // each time the visitor looks, we place them on the route and say what comes next.
+import { SAFE_MARGIN_MIN } from "@/lib/dayPlan";
 import { cleanRuns } from "@/lib/markSigns";
 import { stepHours } from "@/lib/tripProfile";
 import type { MarkColour, TripDetail } from "@/lib/tripSchema";
@@ -184,8 +185,12 @@ export interface Timing {
 export function timing(pos: OnTrail, walkMin: number, now: Date, sunset: Date | null): Timing {
   const leftMin = Math.max(0, Math.round(walkMin * (1 - pos.doneShare)));
   const finish = new Date(now.getTime() + leftMin * 60000);
+  // The same SAFE_MARGIN_MIN as the plan page (outside review A6, 6 Dec 2026: without it the hiker
+  // reached the end of the trail at the minute of sunset), the way back rounded up, the time rounded down to 5 min.
   const latestAtGoal =
-    sunset && !pos.pastGoal ? new Date(sunset.getTime() - Math.round(walkMin * pos.goalToEndShare) * 60000) : null;
+    sunset && !pos.pastGoal
+      ? new Date(Math.floor((sunset.getTime() - (SAFE_MARGIN_MIN + Math.ceil(walkMin * pos.goalToEndShare)) * 60000) / 300000) * 300000)
+      : null;
   const inMin = (share: number) => new Date(now.getTime() + Math.round(walkMin * share) * 60000);
   const out = !pos.pastGoal && pos.turnShare !== null;
   return {

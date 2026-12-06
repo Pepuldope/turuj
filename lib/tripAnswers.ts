@@ -10,7 +10,7 @@ import { formatDuration, formatWalk, stopLabel } from "@/lib/format";
 import { decimal, routeNameIn, tr } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 import { directionTo } from "@/lib/slovakCase";
-import { clock } from "@/lib/zoned";
+import { clock, wallClock, zonedDate } from "@/lib/zoned";
 import type { Closure, LatLng, ParkingLot, TransitStop } from "@/lib/types";
 import type { DestinationKind, RouteBrief } from "@/lib/tripSchema";
 import type { RouteWalk, WalkFacts } from "@/lib/walkFacts";
@@ -215,8 +215,9 @@ function datedDays(c: Closure, asOf?: string): Set<number> {
 }
 
 /**
- * Per month, the latest start so the walk ends SAFE_MARGIN_MIN (lib/dayPlan.ts) before sunset: the
- * 15th of the month, the sun where the trip is, Slovak clock time, rounded down to 5 minutes. EVERY day
+ * Per month, the latest start so the walk ends SAFE_MARGIN_MIN (lib/dayPlan.ts) before sunset on EVERY
+ * day of the month: the earliest of the days' latest starts (outside review A7, 6 Dec 2026: the 15th
+ * alone let a 31 Oct walk end after dark), the sun where the trip is, Slovak clock time, rounded down to 5 minutes. EVERY day
  * of the month is checked against the yearly closures and the dated ones (active or coming within a year
  * of `asOf`, by month and day). A fully closed month has no time and a closedBy; a partly closed month has
  * no time either, only the closed span in `partial`.
@@ -230,6 +231,16 @@ export function monthTable(at: LatLng, walkMin: number, closures: Closure[] = []
     const date = `${TABLE_YEAR}-${mm}-15`;
     const plan = planDay({ date, start: "06:00", driveMin: null, hikeMin: walkMin, location: at });
     if (!plan) continue;
+    // The worst day of the month sets the time: the one whose latest start is earliest on the clock.
+    let worst = plan;
+    const minuteOf = (d: Date) => {
+      const w = wallClock(d);
+      return w.h * 60 + w.mi;
+    };
+    for (let day = 1; day <= DAYS_IN_MONTH[month - 1]; day++) {
+      const p = planDay({ date: `${TABLE_YEAR}-${mm}-${String(day).padStart(2, "0")}`, start: "06:00", driveMin: null, hikeMin: walkMin, location: at });
+      if (p && minuteOf(p.latestStart) < minuteOf(worst.latestStart)) worst = p;
+    }
     const closedDays: number[] = [];
     const who = new Set<string>();
     for (let day = 1; day <= DAYS_IN_MONTH[month - 1]; day++) {
@@ -249,7 +260,9 @@ export function monthTable(at: LatLng, walkMin: number, closures: Closure[] = []
       runs.push(i === j ? `${closedDays[i]}. ${month}.` : `${closedDays[i]}. ${month}.–${closedDays[j]}. ${month}.`);
       i = j + 1;
     }
-    const latest = new Date(Math.floor(plan.latestStart.getTime() / FIVE_MIN) * FIVE_MIN);
+    // The worst day's clock time, put on the 15th like the row's sunset, so the two stay comparable.
+    const w = wallClock(worst.latestStart);
+    const latest = new Date(Math.floor(zonedDate(TABLE_YEAR, month, 15, w.h, w.mi).getTime() / FIVE_MIN) * FIVE_MIN);
     rows.push({
       month,
       sunset: plan.sunset,
@@ -331,7 +344,7 @@ export function hasDatedClosure(closures: Closure[]): boolean {
 
 /** The one-line assumption under the table. */
 export function departureNote(lang: Lang, walkMin: number, bufferMin: number): string {
-  return tr(lang, "Počítame s chôdzou {t} bez prestávok a rezervou {buffer} min pred západom slnka; 15. deň v mesiaci, slovenský čas.", { t: formatDuration(walkMin), buffer: bufferMin });
+  return tr(lang, "Počítame s chôdzou {t} bez prestávok a rezervou {buffer} min pred západom slnka v najkratší deň mesiaca, slovenský čas.", { t: formatDuration(walkMin), buffer: bufferMin });
 }
 
 /** Months (November to March) whose row shows a time, i.e. is not closed: the walking times are summer values there. */

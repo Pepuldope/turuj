@@ -206,10 +206,16 @@ describe("the option cards", () => {
     expect(cards[0].known).toBe(false);
     expect(cards[0].skies).toEqual([]);
   });
-  it("offers the way out of rain as a tap: the drier time the same day", () => {
+  it("never offers a drier time that ends after sunset as the one-tap fix (review A20)", () => {
     const cards = kedyCards(input());
-    expect(dryFix(cards)).toEqual({ kind: "time", start: "09:05", way: "dry" });
+    expect(cards[1].afterSunset).toBe(true);
+    expect(dryFix(cards)).toBeNull();
     expect(dryFix([cards[0]])).toBeNull();
+  });
+  it("offers the way out of rain as a tap when the drier time stays in daylight", () => {
+    const cards = kedyCards(input());
+    const light = { ...cards[1], afterSunset: false };
+    expect(dryFix([cards[0], light])).toEqual({ kind: "time", start: "09:05", way: "dry" });
   });
 });
 

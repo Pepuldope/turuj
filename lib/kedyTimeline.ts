@@ -525,7 +525,9 @@ export interface KedyWarning {
 
 /** The first card that is a dry fix for a wet walk: a drier time, or else a drier day. */
 export function dryFix(cards: KedyCard[]): WarnFix | null {
-  const dry = (c: KedyCard) => !c.selected && c.known && !c.wet && !c.storm;
+  // Never a one-tap way into the dark (outside review A20, 6 Dec 2026): a drier time that ends after
+  // sunset stays on the list with its consequence, but is not offered as the fix.
+  const dry = (c: KedyCard) => !c.selected && c.known && !c.wet && !c.storm && !c.afterSunset;
   const time = cards.find((c) => dry(c) && c.sameDay && c.suggested);
   if (time) return { kind: "time", start: time.start, way: "dry" };
   const day = cards.find((c) => dry(c) && !c.sameDay && c.suggested);
