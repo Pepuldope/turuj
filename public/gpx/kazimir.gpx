@@ -3,19 +3,21 @@
   <metadata><name>Hrad Kazimír</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Kazimír</name><desc>kazimir</desc><trkseg>
     <trkpt lat="48.525615" lon="21.583224"><ele>150</ele></trkpt>
-    <trkpt lat="48.525747" lon="21.583242"><ele>150</ele></trkpt>
-    <trkpt lat="48.526288" lon="21.584496"><ele>152</ele></trkpt>
-    <trkpt lat="48.526354" lon="21.584449"><ele>151</ele></trkpt>
-    <trkpt lat="48.526384" lon="21.584550"><ele>151</ele></trkpt>
-    <trkpt lat="48.526619" lon="21.584375"><ele>151</ele></trkpt>
-    <trkpt lat="48.526158" lon="21.583133"><ele>149</ele></trkpt>
-    <trkpt lat="48.526132" lon="21.582916"><ele>148</ele></trkpt>
-    <trkpt lat="48.526158" lon="21.583133"><ele>149</ele></trkpt>
-    <trkpt lat="48.526619" lon="21.584375"><ele>151</ele></trkpt>
-    <trkpt lat="48.526384" lon="21.584550"><ele>151</ele></trkpt>
-    <trkpt lat="48.526354" lon="21.584449"><ele>151</ele></trkpt>
-    <trkpt lat="48.526288" lon="21.584496"><ele>152</ele></trkpt>
-    <trkpt lat="48.525747" lon="21.583242"><ele>150</ele></trkpt>
+    <trkpt lat="48.525720" lon="21.583257"><ele>150</ele></trkpt>
+    <trkpt lat="48.525723" lon="21.583215"><ele>150</ele></trkpt>
+    <trkpt lat="48.525666" lon="21.583200"><ele>150</ele></trkpt>
+    <trkpt lat="48.525458" lon="21.582736"><ele>153</ele></trkpt>
+    <trkpt lat="48.525396" lon="21.582664"><ele>155</ele></trkpt>
+    <trkpt lat="48.525141" lon="21.582527"><ele>155</ele></trkpt>
+    <trkpt lat="48.525075" lon="21.582595"><ele>154</ele></trkpt>
+    <trkpt lat="48.525067" lon="21.582677"><ele>155</ele></trkpt>
+    <trkpt lat="48.525075" lon="21.582595"><ele>154</ele></trkpt>
+    <trkpt lat="48.525141" lon="21.582527"><ele>155</ele></trkpt>
+    <trkpt lat="48.525396" lon="21.582664"><ele>155</ele></trkpt>
+    <trkpt lat="48.525458" lon="21.582736"><ele>153</ele></trkpt>
+    <trkpt lat="48.525666" lon="21.583200"><ele>150</ele></trkpt>
+    <trkpt lat="48.525723" lon="21.583215"><ele>150</ele></trkpt>
+    <trkpt lat="48.525720" lon="21.583257"><ele>150</ele></trkpt>
     <trkpt lat="48.525615" lon="21.583224"><ele>150</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Kazimír</name><desc>kazimir-pod-izrou</desc><trkseg>
@@ -126,6 +128,30 @@
     <trkpt lat="48.526709" lon="21.582387"><ele>147</ele></trkpt>
     <trkpt lat="48.526253" lon="21.582725"><ele>147</ele></trkpt>
     <trkpt lat="48.526180" lon="21.582800"><ele>147</ele></trkpt>
+    <trkpt lat="48.526132" lon="21.582916"><ele>148</ele></trkpt>
+    <trkpt lat="48.526158" lon="21.583133"><ele>149</ele></trkpt>
+    <trkpt lat="48.526619" lon="21.584375"><ele>151</ele></trkpt>
+    <trkpt lat="48.526384" lon="21.584550"><ele>151</ele></trkpt>
+    <trkpt lat="48.526354" lon="21.584449"><ele>151</ele></trkpt>
+    <trkpt lat="48.526288" lon="21.584496"><ele>152</ele></trkpt>
+    <trkpt lat="48.525747" lon="21.583242"><ele>150</ele></trkpt>
+    <trkpt lat="48.525666" lon="21.583200"><ele>150</ele></trkpt>
+    <trkpt lat="48.525458" lon="21.582736"><ele>153</ele></trkpt>
+    <trkpt lat="48.525396" lon="21.582664"><ele>155</ele></trkpt>
+    <trkpt lat="48.525141" lon="21.582527"><ele>155</ele></trkpt>
+    <trkpt lat="48.525075" lon="21.582595"><ele>154</ele></trkpt>
+    <trkpt lat="48.525067" lon="21.582677"><ele>155</ele></trkpt>
+    <trkpt lat="48.525075" lon="21.582595"><ele>154</ele></trkpt>
+    <trkpt lat="48.525141" lon="21.582527"><ele>155</ele></trkpt>
+    <trkpt lat="48.525396" lon="21.582664"><ele>155</ele></trkpt>
+    <trkpt lat="48.525458" lon="21.582736"><ele>153</ele></trkpt>
+    <trkpt lat="48.525666" lon="21.583200"><ele>150</ele></trkpt>
+    <trkpt lat="48.525747" lon="21.583242"><ele>150</ele></trkpt>
+    <trkpt lat="48.526288" lon="21.584496"><ele>152</ele></trkpt>
+    <trkpt lat="48.526354" lon="21.584449"><ele>151</ele></trkpt>
+    <trkpt lat="48.526384" lon="21.584550"><ele>151</ele></trkpt>
+    <trkpt lat="48.526619" lon="21.584375"><ele>151</ele></trkpt>
+    <trkpt lat="48.526158" lon="21.583133"><ele>149</ele></trkpt>
     <trkpt lat="48.526132" lon="21.582916"><ele>148</ele></trkpt>
     <trkpt lat="48.526180" lon="21.582800"><ele>147</ele></trkpt>
     <trkpt lat="48.526253" lon="21.582725"><ele>147</ele></trkpt>
