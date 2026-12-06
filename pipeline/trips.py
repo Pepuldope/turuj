@@ -65,6 +65,18 @@ VIEW_KINDS = {"vyhliadka", "hrad"}
 DETOUR_SNAP_M = 300  # a side-trip sight this far from any way still counts, walked cross-country
 OFF_PATH = 1.5  # cross-country metres count this much more than a path
 VERY_FAMOUS = 12  # every Tatra peak has a few (Polish, German); this many is a household name
+# The marked trail often stops short of the goal: the castle gate is up a plain path, the summit a few
+# steps off the ridge trail (Trenčiansky hrad's main route ended 135 m below the castle, Peter 6 Dec 2026).
+# Each route then walks on, over any path or road, to the way nearest the goal (TripBuilder.to_goal).
+GOAL_REACHED_M = 30  # this close to the mapped goal is there
+GOAL_GAIN_M = 20  # the last steps must bring you at least this much closer
+GOAL_TAIL_MAX_M = 700  # and be at most this long ...
+GOAL_TAIL_FACTOR = 3.0  # ... and at most this many times the straight-line gap (no long way round to the far side)
+# A castle sits on its hill behind walls: the way in zigzags up through the gates (Trenčiansky hrad: 135 m
+# in a straight line, 517 m on foot from where the marked trail stops), so it may always take this much.
+GOAL_TAIL_CASTLE_M = 600
+GOAL_TAIL_SKIP = {"pleso"}
+PAID_TAGS = {"access=customers", "fee=yes"}  # a way only for paying visitors  # a lake is reached at its shore; its mapped point is the middle of the water
 SHORT_MAIN_KINDS = {"hrad", "jaskyna"}  # a show cave or castle: people drive to it, so the car-park visit can be the main route
 # A car park whose OSM name says nothing ("Parkovisko", "TANAP parking", "P") names no start: it is treated as unnamed.
 GENERIC_PARKING = re.compile(
@@ -154,6 +166,7 @@ class TripBuilder:
         # Hand-picked trips keep their own slugs; no generated trip may take one.
         self.used_slugs = {p["slug"] for p in cfg.get("pinned", [])}
         self.report = dict(rejected={}, regression=[], regions={}, watch={})
+        self._tails = {}  # (trail end, goal node) -> the last steps to the goal (to_goal)
         # Well-known places (config `watch`): the report says what became of each one.
         self.watch = {names.fold(n): n for n in cfg.get("watch", [])}
         self.report["watch_names"] = list(cfg.get("watch", []))
@@ -1088,8 +1101,45 @@ class TripBuilder:
         return main
 
     # ------------------------------------------------------- trip record --
+    def to_goal(self, path, dest):
+        """The route on to the goal from where the marked trail leaves off (see GOAL_REACHED_M).
+        Returns (path, number of nodes added)."""
+        g = self.g
+        if dest.get("kind") in GOAL_TAIL_SKIP or len(path) < 1:
+            return path, 0
+        end = path[-1]
+        gap = float(haversine(g.lat[end], g.lon[end], dest["lat"], dest["lon"]))
+        if gap <= GOAL_REACHED_M:
+            return path, 0
+        node = g.snap(dest["lat"], dest["lon"], gap - GOAL_GAIN_M)
+        if node is None or node == end:
+            return path, 0
+        cap = min(GOAL_TAIL_MAX_M, max(GOAL_TAIL_FACTOR * gap, GOAL_TAIL_CASTLE_M if dest.get("kind") == "hrad" else 0))
+        key = (end, node)
+        if key not in self._tails:
+            dist, pred = g.costs_from(end, cap * 1.6)  # graph cost: a road counts 1.6 times its length
+            tail = g.walk_from_source(pred, end, node) if np.isfinite(dist[node]) else None
+            if tail is not None and (len(tail) < 2 or float(g.edge_len[g.edges(tail)].sum()) > cap):
+                tail = None
+            self._tails[key] = tail
+        tail = self._tails[key]
+        if tail is None:
+            return path, 0
+        path = list(path)
+        tail = list(tail)
+        # The shortest way on may first go back down the way you came: then the route turns off lower down.
+        while len(path) > 1 and len(tail) > 1 and tail[1] == path[-2]:
+            path.pop()
+            tail.pop(0)
+        if len(tail) < 2:
+            return path, 0
+        self.report["to_goal"] = self.report.get("to_goal", 0) + 1
+        return path + tail[1:], len(tail) - 1
+
     def make_trip(self, st, dest, out_path, region, curated, slug=None, name=None, description=None):
         g = self.g
+        trail_path = out_path
+        out_path, tail_n = self.to_goal(out_path, dest)
         back_path = None
         if g.has_oneway(out_path):
             dist, pred = g.costs_from(out_path[-1], ROUTE_LIMIT * 2)
@@ -1108,6 +1158,9 @@ class TripBuilder:
         e_colour = self.marked_lines.fill(lat, lon, [self._colour(w) for w in e_way])
         total = float(e_len.sum())
         marked_len = float(sum(L for L, w in zip(e_len, e_way) if w.routes))
+        # The last steps to the goal (to_goal) are off the marked trail by nature: they don't count
+        # against the marked share, so a route isn't dropped for walking up to the castle gate.
+        tail_len = float(e_len[len(out_path) - 1 - tail_n: len(out_path) - 1].sum()) if tail_n else 0.0
         out_len = float(e_len[:turn].sum())
         walk_len = total if back_path else 2 * out_len
         if walk_len <= 0:
@@ -1156,6 +1209,15 @@ class TripBuilder:
         closure_ids = self.closures.match(rl, ro, refs, tags, (dest["lat"], dest["lon"]), dest.get("name"))
         fee_rule_ids = self.fees.match(rl, ro, refs, tags)
         fees = self._fees(dest, fee_rule_ids)
+        # The last steps to the goal cross ground for paying visitors (a castle's courtyards behind the ticket
+        # office, Trenčiansky hrad): say there is an entry fee, even when the goal itself has no fee tag
+        # (Peter 6 Dec 2026). The amount comes only from a tag or a fee rule, never guessed.
+        if tail_n and not any(f["kind"] == "vstupne" for f in fees):
+            first = len(out_path) - 1 - tail_n
+            paid = next((w for w in e_way[first: len(out_path) - 1] if PAID_TAGS & w.tags), None)
+            if paid is not None:
+                fees.append(dict(kind="vstupne", text="Vstupné", amount_eur=None, source="osm",
+                                 source_url=f"https://www.openstreetmap.org/way/{paid.id}", rule_id=None))
 
         # path for the JSON: simplified, with elevation and colour runs
         xy = self.proj.xy(lat, lon)
@@ -1210,7 +1272,7 @@ class TripBuilder:
             difficulty=difficulty,
             family_friendly=family,
             marking=marking,
-            marked_share=round(marked_len / total, 2) if total else 0.0,
+            marked_share=round(min(1.0, marked_len / (total - tail_len)), 2) if total - tail_len > 0 else 0.0,
             fees=fees,
             closure_rule_ids=closure_ids,
             rank=0,
@@ -1226,7 +1288,7 @@ class TripBuilder:
             pois=pois,
             _gpx=(lat, lon, ele if have_dem else None, rt, turn, bool(back_path)),
             _st=st,
-            _path=out_path,
+            _path=trail_path,
             _full=full,
         )
         return trip
