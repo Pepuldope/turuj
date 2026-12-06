@@ -58,7 +58,8 @@ describe("onTrail", () => {
     const t = timing(pos, 120, now, sunset);
     expect(t.leftMin).toBe(90);
     expect(t.finish.toISOString()).toBe("2026-10-29T13:30:00.000Z");
-    expect(t.latestAtGoal?.toISOString()).toBe("2026-10-29T14:40:00.000Z");
+    // 30 min before sunset, minus the hour from the goal to the end (review A6).
+    expect(t.latestAtGoal?.toISOString()).toBe("2026-10-29T14:10:00.000Z");
     expect(t.late).toBe(false);
     expect(t.atGoal?.toISOString()).toBe("2026-10-29T12:30:00.000Z");
     expect(t.backIfTurned?.toISOString()).toBe("2026-10-29T12:30:00.000Z");

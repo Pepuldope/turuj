@@ -1208,7 +1208,7 @@ export const EN: Record<string, string> = {
   "Niektoré uzávery platia len v určitých dňoch; tabuľka ich pripisuje mesiacom len podľa dňa v roku, presné dátumy sú v časti Uzávery a poplatky.": "Some closures apply only on certain dates; the table assigns them to months by day of the year only, exact dates are in Closures and fees.",
   "Kedy vyraziť, závisí od západu slnka v daný mesiac.": "When to set off depends on the sunset in each month.",
   "V {m1} treba vyraziť {a}, v {m2} {b}.": "In {m1} set off {a}, in {m2} {b}.",
-  "Počítame s chôdzou {t} bez prestávok a rezervou {buffer} min pred západom slnka; 15. deň v mesiaci, slovenský čas.": "Assumes {t} of walking without breaks and a {buffer} min buffer before sunset; the 15th of each month, Slovak time.",
+  "Počítame s chôdzou {t} bez prestávok a rezervou {buffer} min pred západom slnka v najkratší deň mesiaca, slovenský čas.": "Assumes {t} of walking without breaks and a {buffer} min buffer before sunset on the shortest day of the month, Slovak time.",
   "Ďalšie výlety v okolí": "More trips nearby",
   "Ďalšie výlety do hodiny autom": "More trips within an hour by car",
   "Zobraziť zoznam": "Show the list",

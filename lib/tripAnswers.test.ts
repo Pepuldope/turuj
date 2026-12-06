@@ -21,6 +21,7 @@ import { winterTimedMonths } from "@/lib/tripAnswers";
 import type { MonthRow, StartLine } from "@/lib/tripAnswers";
 import type { Closure } from "@/lib/types";
 import { clock } from "@/lib/zoned";
+import { planDay } from "@/lib/dayPlan";
 
 // Poprad-Tatry area, where most trips with long days are.
 const TATRY = { lat: 49.15, lon: 20.08 };
@@ -38,10 +39,22 @@ describe("month table", () => {
     const dec = rows[11];
     expect(june.latest && dec.latest).toBeTruthy();
     expect(clock(june.latest!) > clock(dec.latest!)).toBe(true);
-    // sunset - 4 h walk - 30 min buffer, rounded down to 5 min.
+    // sunset on the 15th - 4 h walk - 30 min buffer, rounded down to 5 min, from the month's earliest
+    // sunset (1 June), a few minutes before the 15th's.
     const gap = (june.sunset.getTime() - june.latest!.getTime()) / 60000;
     expect(gap).toBeGreaterThanOrEqual(270);
-    expect(gap).toBeLessThan(275);
+    expect(gap).toBeLessThan(290);
+  });
+
+  it("holds on the worst day of the month, not only on the 15th (review A7)", () => {
+    // October: days shorten and the clocks go back, so 31 Oct is the worst day.
+    const walk = 5 * 60;
+    const oct = monthTable(TATRY, walk)[9];
+    const latest = clock(oct.latest!);
+    for (const day of [1, 15, 31]) {
+      const p = planDay({ date: `2027-10-${String(day).padStart(2, "0")}`, start: latest, driveMin: null, hikeMin: walk, location: TATRY })!;
+      expect(p.hikeEnd.getTime() + 30 * 60000).toBeLessThanOrEqual(p.sunset.getTime());
+    }
   });
 
   it("says a walk longer than the winter day cannot be done in daylight", () => {
