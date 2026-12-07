@@ -1,15 +1,15 @@
 # Trip pipeline report
 
-Run: 2026-12-07T13:47:10+00:00 · OSM data: 2026-12-06T21:21:20Z
+Run: 2026-12-07T16:23:14+00:00 · OSM data: 2026-12-06T21:21:20Z
 
-**6422 trips**
+**6423 trips**
 
 | Region | Trips | Family | Candidates |
 |---|---|---|---|
 | tatry | 448 | 68 | 352 |
 | slovensky-raj | 155 | 34 | 71 |
 | mala-fatra | 220 | 31 | 94 |
-| male-karpaty | 553 | 224 | 204 |
+| male-karpaty | 554 | 225 | 204 |
 | velka-fatra | 484 | 118 | 216 |
 | nizke-tatry | 322 | 42 | 150 |
 | chocske-vrchy-orava | 175 | 38 | 92 |
@@ -47,7 +47,7 @@ Flag ⚠ when off by more than 15 %.
 
 ## Places with more than one route
 
-1909 of 2154 places have other routes; 4296 other routes in all, 1096 of them another way from a start the place already has.
+1909 of 2154 places have other routes; 4297 other routes in all, 1096 of them another way from a start the place already has.
 
 | Place | Main route (start, time) | Other routes |
 |---|---|---|
@@ -1277,8 +1277,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Buková, rázcestie | Buková | node/33101054 |
 | Cigeľka, rázcestie | Cigeľka,,osada | node/1493609325 |
 | Krajné, rázcestie | Dobrá Mera | node/672812261 |
-| Odbočka k Dobrovodskému hradu | Dobrá Voda, okolie | node/269311174 |
 | Mariáš, rázc. pod hradom | Dobrá Voda, okolie | node/303826857 |
+| Odbočka k Dobrovodskému hradu | Dobrá Voda, okolie | node/269311174 |
 | Domaša, odbočka k hrádzi | Domaša,,priehrada | node/12070301067 |
 | Rázc. Gola | Drienica, okolie | node/11052516888 |
 | Odbočka do Nemečiek | Duchonka | node/282779143 |
@@ -1289,8 +1289,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Hlboké nad Váhom, rázcestie | Hlboké n.Váhom,,kríž | node/850544784 |
 | Hliník nad Hronom, rázcestie | Hliník nad Hronom | node/1831377205 |
 | Majdan, odb. staré kúpalisko | Horné Orešany, Pálffyho nám. | node/274722600 |
-| Vrchdetva, rázc. | Horský hotel Poľana | node/293567036 |
 | Pod hotelom, rázc. | Horský hotel Poľana | node/293204074 |
+| Vrchdetva, rázc. | Horský hotel Poľana | node/293567036 |
 | Za Kalváriou, rázc. | Hrabovo | node/8075807270 |
 | Hradište pod Vrátnom, rázc. | Hradište pod Vrátnom | node/303820707 |
 | Rázcestie nad Hutami | Huty, Javorinský potok | node/9046046008 |
@@ -1358,8 +1358,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Rázcestie Šindľovec | Zverovka | node/1888793050 |
 | Odbočka na Hradisko | Záturčie, okolie | node/312934226 |
 | Štefanov, rázc. | Štefanov nad Oravou | node/7913906566 |
-| Rázcestie pred Heliosom | Štrbské Pleso | node/281108101 |
 | Odbočka pri Heliose | Štrbské Pleso | node/306246045 |
+| Rázcestie pred Heliosom | Štrbské Pleso | node/281108101 |
 | Odbočka na Baranec a Plačlivé | Žiar, okolie | node/496004526 |
 
 ## Rejected candidates
@@ -4261,10 +4261,11 @@ Stretches of malafatra-jarna-uzavera:
 | kuchyna | male-karpaty | Vývrat | 2.6 | 121 | 1:00 | lahka |  |
 | kuchyna-pansky-dom | male-karpaty | Panský dom | 18.5 | 611 | 6:15 | tazka |  |
 | kuchyna-pilanske | male-karpaty | Pilanské | 17.5 | 758 | 6:30 | tazka |  |
-| bratislavsky-hrad | male-karpaty | Garáž Hrad | 0.7 | 5 | 0:15 | lahka | osm fee |
+| bratislavsky-hrad | male-karpaty | Most SNP | 2.9 | 78 | 1:00 | lahka | osm fee |
 | bratislavsky-hrad-mlynska-dolina | male-karpaty | Mlynská dolina | 5.1 | 135 | 1:45 | lahka | osm fee |
-| bratislavsky-hrad-most-snp | male-karpaty | Most SNP | 2.9 | 78 | 1:00 | lahka | osm fee |
 | bratislavsky-hrad-most-snp-ina-cesta | male-karpaty | Most SNP | 4.8 | 101 | 1:30 | lahka | osm fee |
+| bratislavsky-hrad-od-auta | male-karpaty | Garáž Hrad | 0.7 | 5 | 0:15 | lahka | osm fee |
+| bratislavsky-hrad-pod-pristavnym-mostom | male-karpaty | Pod Prístavným mostom | 8.8 | 84 | 2:30 | lahka | osm fee |
 | kukla | male-karpaty | Tri kopce | 3.0 | 120 | 1:15 | lahka |  |
 | kukla-dubova | male-karpaty | Dubová | 7.6 | 346 | 3:00 | lahka |  |
 | kukla-dubova-ina-cesta | male-karpaty | Dubová | 9.5 | 335 | 3:30 | stredna |  |
