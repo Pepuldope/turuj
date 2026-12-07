@@ -28,6 +28,17 @@
     }
    ]
   },
+  "node/2017411459": {
+   "name": "Zbojnícka bašta",
+   "kind": "vyhliadka",
+   "files": [
+    {
+     "file": "Zbojnícka bašta a základná škola - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Zbojn%C3%ADcka_ba%C5%A1ta_a_z%C3%A1kladn%C3%A1_%C5%A1kola_-_panoramio.jpg/500px-Zbojn%C3%ADcka_ba%C5%A1ta_a_z%C3%A1kladn%C3%A1_%C5%A1kola_-_panoramio.jpg"
+    }
+   ]
+  },
   "node/2461743627": {
    "name": "Diel",
    "kind": "vrchol",
