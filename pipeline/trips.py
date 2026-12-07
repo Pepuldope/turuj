@@ -655,9 +655,11 @@ class TripBuilder:
             return self._reject(why)
         main = self._pick_main(routes, self.main_start.get(dest["osm"]))
         hike = main
-        if c.kind in SHORT_MAIN_KINDS:
+        if c.kind in SHORT_MAIN_KINDS and main["start"]["osm"] != self.main_start.get(dest["osm"]):
             # A castle or show cave people drive to: the visit from the car park by it is the main route,
             # the hike stays as another route (Gombasecká jaskyňa came with a 9 km walk from the next village).
+            # Not where config `main_start:` names the main route's start and that route exists (Bratislavský
+            # hrad from Most SNP, Peter 1 Dec 2026): the car-park visit then stays one of the other routes.
             short = self.short_visit(main, routes, c.node, dest, c.region)
             if short:
                 short["_known"] = main["_known"]
