@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-11-30T16:20:06+00:00",
- "osm_data_at": "2026-11-29T21:21:19Z",
+ "generated_at": "2026-12-07T16:53:38+00:00",
+ "osm_data_at": "2026-12-06T21:21:20Z",
  "attribution": "© OpenStreetMap contributors (ODbL); popularity from Wikipedia page views (Wikimedia, CC0)",
  "grid": {
   "lon0": 16.75,
@@ -81,7 +81,7 @@
  ],
  "levels": 5,
  "km": 19928,
- "pieces": 72839,
+ "pieces": 72850,
  "level_km": [
   7971,
   4982,
@@ -90,136 +90,136 @@
   1196
  ],
  "cuts": [
-  432,
-  1328,
-  3250,
-  10595
+  389,
+  1232,
+  3079,
+  10027
  ],
  "top_goals": [
   {
    "name": "Rysy",
    "kind": "vrchol",
-   "views": 202591
+   "views": 197388
   },
   {
    "name": "Rysy",
    "kind": "vrchol",
-   "views": 202591
-  },
-  {
-   "name": "Gerlachovský štít",
-   "kind": "vrchol",
-   "views": 172138
+   "views": 197388
   },
   {
    "name": "Babia hora",
    "kind": "vrchol",
-   "views": 171307
+   "views": 169904
+  },
+  {
+   "name": "Gerlachovský štít",
+   "kind": "vrchol",
+   "views": 168830
   },
   {
    "name": "Oravský hrad",
    "kind": "hrad",
-   "views": 140817
+   "views": 139677
   },
   {
    "name": "Spišský hrad",
    "kind": "hrad",
-   "views": 131853
+   "views": 128463
   },
   {
    "name": "Čachtický hrad",
    "kind": "hrad",
-   "views": 101616
+   "views": 101672
   },
   {
    "name": "Kasprov vrch",
    "kind": "vrchol",
-   "views": 75403
+   "views": 74107
   },
   {
    "name": "Lomnický štít",
    "kind": "vrchol",
-   "views": 67215
+   "views": 65148
   },
   {
    "name": "Karpatsko-duklianska operácia",
    "kind": "vyhliadka",
-   "views": 64857
+   "views": 63196
   },
   {
    "name": "Kriváň",
    "kind": "vrchol",
-   "views": 63804
+   "views": 62596
   },
   {
    "name": "Bojnický zámok",
    "kind": "vyhliadka",
-   "views": 59678
+   "views": 56897
   },
   {
    "name": "Štrbské pleso",
    "kind": "pleso",
-   "views": 54643
-  },
-  {
-   "name": "Sútok Bieleho a Čierneho Váhu",
-   "kind": "vyhliadka",
-   "views": 49515
+   "views": 54363
   },
   {
    "name": "Devín",
    "kind": "hrad",
-   "views": 49251
+   "views": 47856
   },
   {
-   "name": "Dóm svätej Alžbety",
+   "name": "Sútok Bieleho a Čierneho Váhu",
    "kind": "vyhliadka",
-   "views": 48186
+   "views": 47587
   },
   {
    "name": "Dolina Pięciu Stawów Polskich",
    "kind": "roklina",
-   "views": 46397
+   "views": 44803
+  },
+  {
+   "name": "Dóm svätej Alžbety",
+   "kind": "vyhliadka",
+   "views": 43801
   },
   {
    "name": "Svinica",
    "kind": "vrchol",
-   "views": 42784
+   "views": 42217
   },
   {
    "name": "Zelené pleso",
    "kind": "pleso",
-   "views": 41789
+   "views": 41030
   },
   {
    "name": "Chopok",
    "kind": "vrchol",
-   "views": 35198
+   "views": 34370
   },
   {
    "name": "Trenčiansky hrad",
    "kind": "hrad",
-   "views": 32624
+   "views": 31977
   },
   {
    "name": "Pilsko",
    "kind": "vrchol",
-   "views": 28319
+   "views": 27888
   },
   {
    "name": "Kráľova hoľa",
    "kind": "vrchol",
-   "views": 28008
+   "views": 27478
   },
   {
    "name": "Sokolica",
    "kind": "vrchol",
-   "views": 25813
+   "views": 24608
   },
   {
    "name": "Popradské pleso",
    "kind": "pleso",
-   "views": 24080
+   "views": 23324
   }
  ]
 }
