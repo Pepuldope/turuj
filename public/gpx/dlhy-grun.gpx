@@ -3,13 +3,12 @@
   <metadata><name>Dlhý grúň</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Dlhý grúň</name><desc>dlhy-grun</desc><trkseg>
     <trkpt lat="48.732886" lon="19.703050"><ele>569</ele></trkpt>
-    <trkpt lat="48.732720" lon="19.702268"><ele>569</ele></trkpt>
-    <trkpt lat="48.732687" lon="19.701970"><ele>569</ele></trkpt>
+    <trkpt lat="48.732698" lon="19.702106"><ele>569</ele></trkpt>
     <trkpt lat="48.732670" lon="19.700791"><ele>569</ele></trkpt>
-    <trkpt lat="48.732487" lon="19.699986"><ele>567</ele></trkpt>
-    <trkpt lat="48.732244" lon="19.699258"><ele>567</ele></trkpt>
-    <trkpt lat="48.732195" lon="19.698968"><ele>567</ele></trkpt>
-    <trkpt lat="48.732254" lon="19.698154"><ele>567</ele></trkpt>
+    <trkpt lat="48.732501" lon="19.700026"><ele>567</ele></trkpt>
+    <trkpt lat="48.732248" lon="19.699256"><ele>567</ele></trkpt>
+    <trkpt lat="48.732192" lon="19.698945"><ele>567</ele></trkpt>
+    <trkpt lat="48.732252" lon="19.698153"><ele>567</ele></trkpt>
     <trkpt lat="48.731852" lon="19.698333"><ele>568</ele></trkpt>
     <trkpt lat="48.731019" lon="19.698536"><ele>569</ele></trkpt>
     <trkpt lat="48.730807" lon="19.698646"><ele>568</ele></trkpt>
@@ -277,13 +276,12 @@
     <trkpt lat="48.730807" lon="19.698646"><ele>568</ele></trkpt>
     <trkpt lat="48.731019" lon="19.698536"><ele>569</ele></trkpt>
     <trkpt lat="48.731852" lon="19.698333"><ele>568</ele></trkpt>
-    <trkpt lat="48.732254" lon="19.698154"><ele>567</ele></trkpt>
-    <trkpt lat="48.732195" lon="19.698968"><ele>567</ele></trkpt>
-    <trkpt lat="48.732244" lon="19.699258"><ele>567</ele></trkpt>
-    <trkpt lat="48.732487" lon="19.699986"><ele>567</ele></trkpt>
+    <trkpt lat="48.732252" lon="19.698153"><ele>567</ele></trkpt>
+    <trkpt lat="48.732192" lon="19.698945"><ele>567</ele></trkpt>
+    <trkpt lat="48.732248" lon="19.699256"><ele>567</ele></trkpt>
+    <trkpt lat="48.732501" lon="19.700026"><ele>567</ele></trkpt>
     <trkpt lat="48.732670" lon="19.700791"><ele>569</ele></trkpt>
-    <trkpt lat="48.732687" lon="19.701970"><ele>569</ele></trkpt>
-    <trkpt lat="48.732720" lon="19.702268"><ele>569</ele></trkpt>
+    <trkpt lat="48.732698" lon="19.702106"><ele>569</ele></trkpt>
     <trkpt lat="48.732886" lon="19.703050"><ele>569</ele></trkpt>
   </trkseg></trk>
   <trk><name>Dlhý grúň</name><desc>dlhy-grun-cierny-balog-zavodie</desc><trkseg>
