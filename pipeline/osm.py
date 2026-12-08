@@ -75,6 +75,7 @@ class OsmData:
     named: list = field(default_factory=list)  # (name, plain name, lat, lon) whose plain name holds a name_keys entry
     border: object = None  # shapely geometry of the country, or None
     data_at: str | None = None
+    parking_dropped: list = field(default_factory=list)  # car parks reached only over closed roads (report)
 
 
 def kst_colour(tags):
@@ -208,12 +209,90 @@ def _area_m2(lats, lons):
     return float(abs(np.dot(x[:-1], y[1:]) - np.dot(x[1:], y[:-1])) / 2)
 
 
+# Who may drive a car somewhere, by the most specific of these keys that is set (OSM access hierarchy).
+CAR_ACCESS_KEYS = ("motorcar", "motor_vehicle", "vehicle", "access")
+# Values that keep an ordinary visitor's car out: officials, residents, delivery vans, permit holders, a
+# shop's or office's own customers (Bratislavský hrad, Peter 8 Dec 2026: the two car parks nearest the
+# castle are for officials only, reached over roads tagged vehicle=private).
+CAR_CLOSED = {"private", "no", "customers", "permit", "delivery", "official", "military", "agricultural",
+              "forestry", "emergency", "employees", "staff", "residents", "permissive_residents"}
+# Roads a car drives on. Footways, pedestrian zones, steps and forest tracks are left out on purpose.
+CAR_ROADS = {"motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential",
+             "living_street", "service", "motorway_link", "trunk_link", "primary_link", "secondary_link",
+             "tertiary_link", "road"}
+# A car park whose nearest car road is closed to the public, and with no public road within this much
+# further, is one you can't legally drive to (the castle grounds behind a vehicle=private gate).
+CLOSED_ROAD_NEAR_M = 40
+OPEN_ROAD_SLACK_M = 20
+
+
+def car_access(t):
+    """The car access value that applies to these tags (most specific key first), or None."""
+    for k in CAR_ACCESS_KEYS:
+        if t.get(k):
+            return t[k]
+    return None
+
+
+def car_closed(t):
+    return car_access(t) in CAR_CLOSED
+
+
 def parking_ok(t):
     return (
         t.get("amenity") == "parking"
-        and t.get("access") not in ("private", "no", "customers", "permit")
+        and not car_closed(t)
         and t.get("parking") not in ("garage_boxes", "carports")
     )
+
+
+def says_public(t):
+    """A car park that says itself it is for the public (access=yes, a fee, an operator): kept whatever
+    road it sits beside, since the roads' own tags are often less exact than the car park's."""
+    return car_access(t) in ("yes", "public", "destination", "permissive") or t.get("fee") == "yes" or bool(t.get("operator"))
+
+
+def _densify(lats, lons, step_m=20.0):
+    """Points every step_m along a line, so a long straight road is not one far-away pair of vertices."""
+    out_lat, out_lon = [float(lats[0])], [float(lons[0])]
+    k = np.cos(np.radians(float(lats.mean())))
+    for i in range(1, len(lats)):
+        dx = (lons[i] - lons[i - 1]) * 111320.0 * k
+        dy = (lats[i] - lats[i - 1]) * 110540.0
+        n = max(1, int(np.hypot(dx, dy) // step_m))
+        for j in range(1, n + 1):
+            out_lat.append(float(lats[i - 1] + (lats[i] - lats[i - 1]) * j / n))
+            out_lon.append(float(lons[i - 1] + (lons[i] - lons[i - 1]) * j / n))
+    return out_lat, out_lon
+
+
+def drop_behind_closed_roads(parking, roads_open, roads_closed):
+    """The car parks you can legally drive to: those whose nearest car road is open, or that have an open
+    road almost as near. `roads_*` are (lats, lons) point lists along car roads. Returns (kept, dropped)."""
+    from scipy.spatial import cKDTree
+
+    if not parking or not roads_closed[0]:
+        return parking, []
+
+    def xy(lats, lons):
+        lats, lons = np.asarray(lats), np.asarray(lons)
+        return np.column_stack([lons * 111320.0 * np.cos(np.radians(48.7)), lats * 110540.0])
+
+    closed = cKDTree(xy(*roads_closed))
+    opened = cKDTree(xy(*roads_open)) if roads_open[0] else None
+    kept, dropped = [], []
+    for f in parking:
+        if says_public(f.tags):
+            kept.append(f)
+            continue
+        p = xy([f.lat], [f.lon])[0]
+        dc, _ = closed.query(p)
+        do = opened.query(p)[0] if opened is not None else float("inf")
+        if dc <= CLOSED_ROAD_NEAR_M and do > dc + OPEN_ROAD_SLACK_M:
+            dropped.append(f)
+        else:
+            kept.append(f)
+    return kept, dropped
 
 
 class _Boxes:
@@ -310,12 +389,24 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
         .with_locations()
         .with_filter(osmium.filter.EmptyTagFilter())
     )
+    roads_open, roads_closed = ([], []), ([], [])
     for o in fp:
         if o.is_node():
             add_feature(o, o.location.lat, o.location.lon, f"node/{o.id}")
             continue
         t = o.tags
         hw = t.get("highway")
+        if hw in CAR_ROADS and t.get("area") != "yes":
+            try:
+                rl = np.array([n.lat for n in o.nodes])
+                rn = np.array([n.lon for n in o.nodes])
+            except osmium.InvalidLocationError:
+                rl = np.array([])
+            if len(rl) >= 2 and feature_box.overlaps(rl.min(), rn.min(), rl.max(), rn.max()):
+                dl, dn = _densify(rl, rn)
+                into = roads_closed if car_closed(t) else roads_open
+                into[0].extend(dl)
+                into[1].extend(dn)
         walk = hw in WALK_HIGHWAYS
         feature = hw is None and ("name" in t or t.get("amenity") == "parking")
         marked = o.id in way_routes
@@ -359,6 +450,8 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
                 seg = _line_m(lats, lons)
                 extra = {"_len_m": seg, "_ends": ((float(lats[0]), float(lons[0])), (float(lats[-1]), float(lons[-1])))}
             add_feature(o, float(lats.mean()), float(lons.mean()), f"way/{o.id}", extra)
+
+    data.parking, data.parking_dropped = drop_behind_closed_roads(data.parking, roads_open, roads_closed)
 
     # pass 3: where the relation goals are (the centre of their member ways, or their label node)
     if rel_goals:
