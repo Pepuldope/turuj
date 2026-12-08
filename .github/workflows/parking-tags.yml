@@ -1,0 +1,20 @@
+name: Parking tags (temporary)
+# One-off: prints the OSM tags of the car parks and access roads around Bratislavský hrad
+# (Peter 8 Dec: the two nearest are for officials only). Remove after use.
+on:
+  push:
+    branches: ["claude/parking-tags-*"]
+    paths: [".github/workflows/parking-tags.yml"]
+jobs:
+  tags:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          Q='[out:json][timeout:60];(way(621811985);node(4318754251);node(12123248118);way(631327291);way(120222506);way(120222512);node(8151848234);way(636674806);nwr(around:350,48.1424,17.1002)["amenity"="parking"];way(around:350,48.1424,17.1002)["highway"];);out tags center;'
+          curl -s --data-urlencode "data=$Q" https://overpass-api.de/api/interpreter -A "turuj-pipeline-check" | python3 -c "
+          import json,sys
+          for e in json.load(sys.stdin)['elements']:
+              t=e.get('tags',{})
+              if t.get('amenity')=='parking' or any(k in t for k in ('access','motor_vehicle','motorcar','vehicle')):
+                  print('ROW',e['type']+'/'+str(e['id']),json.dumps(t,ensure_ascii=False))
+          "
