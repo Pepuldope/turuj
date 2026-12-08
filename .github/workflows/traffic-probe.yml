@@ -1,0 +1,25 @@
+name: Traffic probe (temporary)
+# One-off read-only check of the live site after the 7 Dec deploys (Peter 8 Dec: visitors dropped to ~0). Remove after use.
+on:
+  push:
+    branches: ["claude/traffic-probe-*"]
+    paths: [".github/workflows/traffic-probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "== stats"; curl -sS https://turuj.sk/api/statistiky | python3 -c "import json,sys;d=json.load(sys.stdin);print(json.dumps(d.get('days'))[:3000]);print(json.dumps(d.get('months'))[:1500])"
+          echo "== robots"; curl -sS https://turuj.sk/robots.txt | head -40
+          echo "== sitemap"; curl -sS -o sm.xml -w "%{http_code} %{size_download}\n" https://turuj.sk/sitemap.xml; head -c 1500 sm.xml; echo
+          for s in trasa sitemap/trasy; do :; done
+          G="Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          C="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36"
+          for u in / /trasa/plesnivec /trasa/urpin /trasa/holis-nimnica-kupele-ina-cesta /trasa/oravsky-hrad /trasa/velka-homola /trasa/bratislavsky-hrad /vylety /vylety-z/bratislava /uzavery/tanap /en/trasa/krivan; do
+            for ua in "$G" "$C"; do
+              code=$(curl -sS -o p.html -D h.txt -w '%{http_code} %{size_download} %{time_total}' -A "$ua" "https://turuj.sk$u")
+              echo "ROW $u [${ua:0:20}] $code | $(grep -oiE '<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>|<title>[^<]{0,80}' p.html | tr '\n' ' ') | umami:$(grep -c 'umami' p.html) | $(grep -iE '^(x-robots-tag|cf-mitigated|location|x-turuj-fast|cf-cache-status)' h.txt | tr -d '\r' | tr '\n' ' ')"
+            done
+          done
+          echo "== umami script"; curl -sS -o /dev/null -w "%{http_code}\n" https://cloud.umami.is/script.js
+          echo "== csp"; curl -sS -D - -o /dev/null https://turuj.sk/trasa/urpin | grep -i content-security | cut -c1-600
