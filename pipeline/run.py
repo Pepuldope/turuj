@@ -121,6 +121,8 @@ def main(argv=None):
     osm = osm_mod.load(a.pbf, boxes, probe_names, name_keys=section_keys(closures + fees), include=cfg.get("include") or [])
     log(f"routes {len(osm.routes)}, ways {len(osm.ways)}, guideposts {len(osm.guideposts)}, parking {len(osm.parking)}, "
         f"stops {len(osm.stops)}, destinations {len(osm.destinations)}, towns {len(osm.towns)}, border {'yes' if osm.border is not None else 'no'}")
+    log(f"parking behind roads closed to the public, dropped: {len(osm.parking_dropped)} "
+        f"({', '.join(f.osm for f in osm.parking_dropped[:20])}{' …' if len(osm.parking_dropped) > 20 else ''})")
     if osm.border is None and (last := border.read(root)) is not None:
         # The border relation didn't come through (a broken download, an edit mid-way): without it,
         # trips abroad and foreign towns would slip in, so keep last week's outline.
