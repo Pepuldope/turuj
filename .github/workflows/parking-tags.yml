@@ -1,0 +1,21 @@
+name: Parking tags (temporary)
+# One-off spot check of car parks the new closed-road rule drops (PR #334). Remove after use.
+on:
+  push:
+    branches: ["claude/parking-tags-*"]
+    paths: [".github/workflows/parking-tags.yml"]
+jobs:
+  tags:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for id in 419039025 724246443 724255780 1216183099 1347977390 1536648039 1777505680 1973742756 2270966041 3423634229 3651074591 3699230184 5003808403 5057268804 5187059422; do
+            Q="[out:json][timeout:60];node($id)->.p;(.p;way(around.p:45)[highway];);out tags center;"
+            curl -s --data-urlencode "data=$Q" https://overpass-api.de/api/interpreter -A "turuj-pipeline-check" | python3 -c "
+          import json,sys
+          for e in json.load(sys.stdin)['elements']:
+              t=e.get('tags',{}); keep={k:v for k,v in t.items() if k in ('amenity','parking','access','vehicle','motor_vehicle','motorcar','highway','name','fee','service')}
+              print('ROW $id', e['type']+'/'+str(e['id']), json.dumps(keep,ensure_ascii=False))
+          "
+            sleep 2
+          done
