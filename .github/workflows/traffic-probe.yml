@@ -8,18 +8,23 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          echo "== stats"; curl -sS https://turuj.sk/api/statistiky | python3 -c "import json,sys;d=json.load(sys.stdin);print(json.dumps(d.get('days'))[:3000]);print(json.dumps(d.get('months'))[:1500])"
-          echo "== robots"; curl -sS https://turuj.sk/robots.txt | head -40
-          echo "== sitemap"; curl -sS -o sm.xml -w "%{http_code} %{size_download}\n" https://turuj.sk/sitemap.xml; head -c 1500 sm.xml; echo
-          for s in trasa sitemap/trasy; do :; done
-          G="Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
-          C="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36"
-          for u in / /trasa/plesnivec /trasa/urpin /trasa/holis-nimnica-kupele-ina-cesta /trasa/oravsky-hrad /trasa/velka-homola /trasa/bratislavsky-hrad /vylety /vylety-z/bratislava /uzavery/tanap /en/trasa/krivan; do
-            for ua in "$G" "$C"; do
-              code=$(curl -sS -o p.html -D h.txt -w '%{http_code} %{size_download} %{time_total}' -A "$ua" "https://turuj.sk$u")
-              echo "ROW $u [${ua:0:20}] $code | $(grep -oiE '<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>|<title>[^<]{0,80}' p.html | tr '\n' ' ') | umami:$(grep -c 'umami' p.html) | $(grep -iE '^(x-robots-tag|cf-mitigated|location|x-turuj-fast|cf-cache-status)' h.txt | tr -d '\r' | tr '\n' ' ')"
-            done
-          done
-          echo "== umami script"; curl -sS -o /dev/null -w "%{http_code}\n" https://cloud.umami.is/script.js
-          echo "== csp"; curl -sS -D - -o /dev/null https://turuj.sk/trasa/urpin | grep -i content-security | cut -c1-600
+          npm i --no-save playwright@1.57.0 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
+          cat > t.mjs <<'J'
+          import { chromium } from "playwright";
+          const b = await chromium.launch();
+          for (const u of ["https://turuj.sk/trasa/urpin", "https://turuj.sk/"]) {
+            const p = await b.newPage();
+            const seen = [];
+            p.on("request", (r) => { if (/umami|\/api\/(visit|event)/.test(r.url())) seen.push(r.method() + " " + r.url().slice(0, 90)); });
+            p.on("response", (r) => { if (/umami|\/api\/(visit|event)/.test(r.url())) seen.push("  <- " + r.status() + " " + r.url().slice(0, 60)); });
+            p.on("console", (m) => { if (m.type() === "error") seen.push("console error: " + m.text().slice(0, 160)); });
+            await p.goto(u, { waitUntil: "networkidle" });
+            await p.waitForTimeout(4000);
+            console.log("PAGE", u); for (const s of seen) console.log("ROW", s);
+          }
+          await b.close();
+          J
+          node t.mjs
