@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          npm i --no-save playwright@1.57.0 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
+          npm i --no-save playwright 2>&1 | tail -2 && npx playwright install --with-deps chromium 2>&1 | tail -2
           cat > t.mjs <<'J'
           import { chromium } from "playwright";
           const b = await chromium.launch();
