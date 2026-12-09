@@ -96,9 +96,10 @@ regions:
 trips:
   # a trailhead is a KST guidepost with public parking or a stop nearby
   parking_max_m: 800
-  # a start's first car park: the one most surely public (fee tag, access, operator, size, name, bus stop),
-  # if it is at most this much further than the nearest (bare car parks by hotels are often guests' only)
-  public_parking_slack_m: 300
+  # a start's first car park: the nearest, unless one clearly more public (score lead >= public_parking_lead:
+  # fee tag, access, operator, size, name, bus stop, trailhead) is at most this much further
+  public_parking_slack_m: 200
+  public_parking_lead: 2
   # a small bare car park (no fee tag, no name, not public, <20 cars) this close to a restaurant or café is
   # likely the place's own: ranked below a public one, never hidden (Peter 9 Dec 2026)
   guest_parking_near_m: 60

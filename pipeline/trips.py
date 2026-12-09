@@ -927,8 +927,16 @@ class TripBuilder:
         key = lambda df: (-self._public_score(df[1]), df[0])
         if slack_m is None:
             return sorted(parks, key=key)
-        near = parks[0][0] + slack_m
-        return sorted([p for p in parks if p[0] <= near], key=key) + [p for p in parks if p[0] > near]
+        # At a start: the nearest car park stays first unless one clearly more public (lead of public_parking_lead)
+        # is at most slack_m further; the rest keep their order by distance. The first full run moved 1,394 trips'
+        # car park, some from 17 m to 261 m away for a small lead: too eager.
+        base = self._public_score(parks[0][1])
+        lead = self.t.get("public_parking_lead", 2)
+        better = [p for p in parks[1:] if p[0] <= parks[0][0] + slack_m and self._public_score(p[1]) >= base + lead]
+        if not better:
+            return parks
+        first = min(better, key=key)
+        return [first] + [p for p in parks if p is not first]
 
     def _guests_only(self, f):
         """A small bare car park right by a restaurant or café: the place's own, for its guests (Peter 9 Dec
@@ -1232,6 +1240,8 @@ class TripBuilder:
         tag = "alt" if "_alt_of" in r else "short" if r.get("_short") else "loop" if r.get("_loop") else ""
         key = f"v|{main['destination']['osm'] or main['destination']['name']}|{r['start']['osm'] or r['start']['name']}"
         key += f"|{tag}" if tag else ""
+        if tag == "loop":  # one per place: the address stays when the car park it starts from changes
+            key = f"v|{main['destination']['osm'] or main['destination']['name']}|loop"
         s = self.slugs.get(key)
         if not s or s in self.used_slugs:
             base = (f"{main['slug']}-od-auta" if tag == "short" else f"{main['slug']}-prechadzka" if tag == "loop"
