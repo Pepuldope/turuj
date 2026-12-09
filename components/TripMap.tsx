@@ -441,7 +441,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
             },
           ]
         : []),
-      ...pois.filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
+      // Not on the route step's map: the stops' pins covered the routes you pick from (Peter, 9 Dec 2026, phone).
+      ...(routesMap ? [] : pois).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
         id: `poi-${p.id}`,
         kind: "poi" as const,
         location: p.location,
@@ -474,7 +475,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
     ],
-    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, trailStart, stops, stopChoice, chooseStop, homeStop, pois, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang]
+    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, trailStart, stops, stopChoice, chooseStop, homeStop, pois, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap]
   );
 
   // Where the ride ends: the chosen parking or stop (the start itself when walking from it).
