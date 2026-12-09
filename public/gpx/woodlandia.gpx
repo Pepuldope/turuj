@@ -294,6 +294,81 @@
     <trkpt lat="49.139497" lon="19.464152"><ele>611</ele></trkpt>
     <trkpt lat="49.139444" lon="19.464182"><ele>611</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Woodlandia</name><desc>woodlandia-prechadzka</desc><trkseg>
+    <trkpt lat="49.139444" lon="19.464182"><ele>611</ele></trkpt>
+    <trkpt lat="49.139497" lon="19.464152"><ele>611</ele></trkpt>
+    <trkpt lat="49.139806" lon="19.464451"><ele>612</ele></trkpt>
+    <trkpt lat="49.140022" lon="19.463829"><ele>612</ele></trkpt>
+    <trkpt lat="49.140497" lon="19.460714"><ele>617</ele></trkpt>
+    <trkpt lat="49.140617" lon="19.458870"><ele>621</ele></trkpt>
+    <trkpt lat="49.140950" lon="19.457645"><ele>623</ele></trkpt>
+    <trkpt lat="49.141016" lon="19.456450"><ele>626</ele></trkpt>
+    <trkpt lat="49.141326" lon="19.454620"><ele>628</ele></trkpt>
+    <trkpt lat="49.141303" lon="19.454136"><ele>628</ele></trkpt>
+    <trkpt lat="49.141194" lon="19.453877"><ele>629</ele></trkpt>
+    <trkpt lat="49.141002" lon="19.453569"><ele>628</ele></trkpt>
+    <trkpt lat="49.140780" lon="19.453057"><ele>626</ele></trkpt>
+    <trkpt lat="49.140755" lon="19.452657"><ele>627</ele></trkpt>
+    <trkpt lat="49.140824" lon="19.452383"><ele>627</ele></trkpt>
+    <trkpt lat="49.141106" lon="19.451718"><ele>629</ele></trkpt>
+    <trkpt lat="49.141411" lon="19.450374"><ele>637</ele></trkpt>
+    <trkpt lat="49.141555" lon="19.449534"><ele>638</ele></trkpt>
+    <trkpt lat="49.141969" lon="19.448196"><ele>639</ele></trkpt>
+    <trkpt lat="49.142627" lon="19.446731"><ele>639</ele></trkpt>
+    <trkpt lat="49.142818" lon="19.446380"><ele>639</ele></trkpt>
+    <trkpt lat="49.143176" lon="19.445845"><ele>640</ele></trkpt>
+    <trkpt lat="49.143135" lon="19.445731"><ele>641</ele></trkpt>
+    <trkpt lat="49.143026" lon="19.445589"><ele>642</ele></trkpt>
+    <trkpt lat="49.142690" lon="19.444646"><ele>651</ele></trkpt>
+    <trkpt lat="49.142715" lon="19.443992"><ele>658</ele></trkpt>
+    <trkpt lat="49.142690" lon="19.444646"><ele>651</ele></trkpt>
+    <trkpt lat="49.142754" lon="19.444825"><ele>647</ele></trkpt>
+    <trkpt lat="49.142747" lon="19.445180"><ele>643</ele></trkpt>
+    <trkpt lat="49.142831" lon="19.445567"><ele>641</ele></trkpt>
+    <trkpt lat="49.142901" lon="19.445704"><ele>641</ele></trkpt>
+    <trkpt lat="49.142982" lon="19.445782"><ele>641</ele></trkpt>
+    <trkpt lat="49.143176" lon="19.445845"><ele>640</ele></trkpt>
+    <trkpt lat="49.143525" lon="19.445418"><ele>642</ele></trkpt>
+    <trkpt lat="49.143516" lon="19.445750"><ele>643</ele></trkpt>
+    <trkpt lat="49.143433" lon="19.445949"><ele>642</ele></trkpt>
+    <trkpt lat="49.143555" lon="19.446343"><ele>648</ele></trkpt>
+    <trkpt lat="49.143560" lon="19.446768"><ele>647</ele></trkpt>
+    <trkpt lat="49.143617" lon="19.447272"><ele>649</ele></trkpt>
+    <trkpt lat="49.143695" lon="19.447449"><ele>652</ele></trkpt>
+    <trkpt lat="49.143959" lon="19.447807"><ele>659</ele></trkpt>
+    <trkpt lat="49.143901" lon="19.447996"><ele>654</ele></trkpt>
+    <trkpt lat="49.143930" lon="19.448083"><ele>655</ele></trkpt>
+    <trkpt lat="49.143870" lon="19.449000"><ele>651</ele></trkpt>
+    <trkpt lat="49.143817" lon="19.449177"><ele>650</ele></trkpt>
+    <trkpt lat="49.143454" lon="19.449880"><ele>645</ele></trkpt>
+    <trkpt lat="49.143021" lon="19.450518"><ele>641</ele></trkpt>
+    <trkpt lat="49.142661" lon="19.451331"><ele>635</ele></trkpt>
+    <trkpt lat="49.142293" lon="19.452023"><ele>631</ele></trkpt>
+    <trkpt lat="49.141800" lon="19.453141"><ele>629</ele></trkpt>
+    <trkpt lat="49.141494" lon="19.453439"><ele>627</ele></trkpt>
+    <trkpt lat="49.141365" lon="19.453644"><ele>626</ele></trkpt>
+    <trkpt lat="49.141299" lon="19.453890"><ele>628</ele></trkpt>
+    <trkpt lat="49.141453" lon="19.453979"><ele>627</ele></trkpt>
+    <trkpt lat="49.141551" lon="19.454115"><ele>629</ele></trkpt>
+    <trkpt lat="49.141578" lon="19.454615"><ele>630</ele></trkpt>
+    <trkpt lat="49.141374" lon="19.455787"><ele>631</ele></trkpt>
+    <trkpt lat="49.141128" lon="19.457735"><ele>625</ele></trkpt>
+    <trkpt lat="49.141008" lon="19.457927"><ele>623</ele></trkpt>
+    <trkpt lat="49.140921" lon="19.458156"><ele>621</ele></trkpt>
+    <trkpt lat="49.140738" lon="19.459023"><ele>620</ele></trkpt>
+    <trkpt lat="49.140697" lon="19.460425"><ele>616</ele></trkpt>
+    <trkpt lat="49.140465" lon="19.461897"><ele>614</ele></trkpt>
+    <trkpt lat="49.140255" lon="19.463736"><ele>611</ele></trkpt>
+    <trkpt lat="49.140214" lon="19.463953"><ele>611</ele></trkpt>
+    <trkpt lat="49.140124" lon="19.464015"><ele>611</ele></trkpt>
+    <trkpt lat="49.140022" lon="19.463829"><ele>612</ele></trkpt>
+    <trkpt lat="49.139806" lon="19.464451"><ele>612</ele></trkpt>
+    <trkpt lat="49.139671" lon="19.464341"><ele>612</ele></trkpt>
+    <trkpt lat="49.139647" lon="19.464203"><ele>612</ele></trkpt>
+    <trkpt lat="49.139521" lon="19.464199"><ele>611</ele></trkpt>
+    <trkpt lat="49.139497" lon="19.464152"><ele>611</ele></trkpt>
+    <trkpt lat="49.139444" lon="19.464182"><ele>611</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Woodlandia</name><desc>woodlandia-vlasky-kostol</desc><trkseg>
     <trkpt lat="49.098077" lon="19.469915"><ele>522</ele></trkpt>
     <trkpt lat="49.098127" lon="19.470112"><ele>523</ele></trkpt>

@@ -129,18 +129,19 @@
     <trkpt lat="49.404772" lon="18.787348"><ele>532</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chotárny kopec</name><desc>chotarny-kopec-k-rieke-kysuca</desc><trkseg>
-    <trkpt lat="49.418821" lon="18.836672"><ele>401</ele></trkpt>
-    <trkpt lat="49.419034" lon="18.834430"><ele>399</ele></trkpt>
+    <trkpt lat="49.418828" lon="18.836623"><ele>401</ele></trkpt>
+    <trkpt lat="49.419012" lon="18.834529"><ele>399</ele></trkpt>
+    <trkpt lat="49.419045" lon="18.834410"><ele>399</ele></trkpt>
     <trkpt lat="49.419202" lon="18.834131"><ele>398</ele></trkpt>
     <trkpt lat="49.419238" lon="18.833977"><ele>398</ele></trkpt>
     <trkpt lat="49.419042" lon="18.833507"><ele>397</ele></trkpt>
     <trkpt lat="49.418862" lon="18.833219"><ele>396</ele></trkpt>
     <trkpt lat="49.418560" lon="18.832975"><ele>397</ele></trkpt>
     <trkpt lat="49.418259" lon="18.832864"><ele>397</ele></trkpt>
+    <trkpt lat="49.417513" lon="18.832729"><ele>396</ele></trkpt>
     <trkpt lat="49.417253" lon="18.832722"><ele>395</ele></trkpt>
     <trkpt lat="49.416653" lon="18.832959"><ele>397</ele></trkpt>
     <trkpt lat="49.415738" lon="18.833626"><ele>396</ele></trkpt>
-    <trkpt lat="49.415555" lon="18.832908"><ele>395</ele></trkpt>
     <trkpt lat="49.415477" lon="18.832478"><ele>399</ele></trkpt>
     <trkpt lat="49.415366" lon="18.832184"><ele>403</ele></trkpt>
     <trkpt lat="49.415348" lon="18.831848"><ele>416</ele></trkpt>
@@ -396,18 +397,19 @@
     <trkpt lat="49.415348" lon="18.831848"><ele>416</ele></trkpt>
     <trkpt lat="49.415366" lon="18.832184"><ele>403</ele></trkpt>
     <trkpt lat="49.415477" lon="18.832478"><ele>399</ele></trkpt>
-    <trkpt lat="49.415555" lon="18.832908"><ele>395</ele></trkpt>
     <trkpt lat="49.415738" lon="18.833626"><ele>396</ele></trkpt>
     <trkpt lat="49.416653" lon="18.832959"><ele>397</ele></trkpt>
     <trkpt lat="49.417253" lon="18.832722"><ele>395</ele></trkpt>
+    <trkpt lat="49.417513" lon="18.832729"><ele>396</ele></trkpt>
     <trkpt lat="49.418259" lon="18.832864"><ele>397</ele></trkpt>
     <trkpt lat="49.418560" lon="18.832975"><ele>397</ele></trkpt>
     <trkpt lat="49.418862" lon="18.833219"><ele>396</ele></trkpt>
     <trkpt lat="49.419042" lon="18.833507"><ele>397</ele></trkpt>
     <trkpt lat="49.419238" lon="18.833977"><ele>398</ele></trkpt>
     <trkpt lat="49.419202" lon="18.834131"><ele>398</ele></trkpt>
-    <trkpt lat="49.419034" lon="18.834430"><ele>399</ele></trkpt>
-    <trkpt lat="49.418821" lon="18.836672"><ele>401</ele></trkpt>
+    <trkpt lat="49.419045" lon="18.834410"><ele>399</ele></trkpt>
+    <trkpt lat="49.419012" lon="18.834529"><ele>399</ele></trkpt>
+    <trkpt lat="49.418828" lon="18.836623"><ele>401</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chotárny kopec</name><desc>chotarny-kopec-zeleznicna-stanica</desc><trkseg>
     <trkpt lat="49.381359" lon="18.835414"><ele>383</ele></trkpt>

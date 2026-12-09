@@ -252,23 +252,6 @@
     <trkpt lat="49.123275" lon="20.185356"><ele>995</ele></trkpt>
     <trkpt lat="49.123259" lon="20.185244"><ele>995</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Velické pleso</name><desc>velicke-pleso-od-auta</desc><trkseg>
-    <trkpt lat="49.156003" lon="20.156723"><ele>1671</ele></trkpt>
-    <trkpt lat="49.156066" lon="20.156769"><ele>1670</ele></trkpt>
-    <trkpt lat="49.156008" lon="20.156891"><ele>1668</ele></trkpt>
-    <trkpt lat="49.156077" lon="20.157192"><ele>1668</ele></trkpt>
-    <trkpt lat="49.156524" lon="20.156975"><ele>1669</ele></trkpt>
-    <trkpt lat="49.156831" lon="20.156763"><ele>1670</ele></trkpt>
-    <trkpt lat="49.157065" lon="20.156727"><ele>1670</ele></trkpt>
-    <trkpt lat="49.157724" lon="20.156446"><ele>1669</ele></trkpt>
-    <trkpt lat="49.157065" lon="20.156727"><ele>1670</ele></trkpt>
-    <trkpt lat="49.156831" lon="20.156763"><ele>1670</ele></trkpt>
-    <trkpt lat="49.156524" lon="20.156975"><ele>1669</ele></trkpt>
-    <trkpt lat="49.156077" lon="20.157192"><ele>1668</ele></trkpt>
-    <trkpt lat="49.156008" lon="20.156891"><ele>1668</ele></trkpt>
-    <trkpt lat="49.156066" lon="20.156769"><ele>1670</ele></trkpt>
-    <trkpt lat="49.156003" lon="20.156723"><ele>1671</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Velické pleso</name><desc>velicke-pleso-tatranska-polianka-ina-cesta</desc><trkseg>
     <trkpt lat="49.123259" lon="20.185244"><ele>995</ele></trkpt>
     <trkpt lat="49.123165" lon="20.185077"><ele>995</ele></trkpt>

@@ -429,4 +429,54 @@
     <trkpt lat="48.611792" lon="19.774331"><ele>453</ele></trkpt>
     <trkpt lat="48.611874" lon="19.774640"><ele>452</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Chata Erika</name><desc>chata-erika-prechadzka</desc><trkseg>
+    <trkpt lat="48.592853" lon="19.734205"><ele>752</ele></trkpt>
+    <trkpt lat="48.592983" lon="19.734826"><ele>751</ele></trkpt>
+    <trkpt lat="48.593144" lon="19.735152"><ele>750</ele></trkpt>
+    <trkpt lat="48.593524" lon="19.735382"><ele>747</ele></trkpt>
+    <trkpt lat="48.593953" lon="19.736027"><ele>748</ele></trkpt>
+    <trkpt lat="48.594744" lon="19.736684"><ele>750</ele></trkpt>
+    <trkpt lat="48.594357" lon="19.736383"><ele>748</ele></trkpt>
+    <trkpt lat="48.594790" lon="19.736335"><ele>749</ele></trkpt>
+    <trkpt lat="48.595264" lon="19.736174"><ele>745</ele></trkpt>
+    <trkpt lat="48.595535" lon="19.736016"><ele>743</ele></trkpt>
+    <trkpt lat="48.595824" lon="19.736041"><ele>744</ele></trkpt>
+    <trkpt lat="48.596029" lon="19.735946"><ele>741</ele></trkpt>
+    <trkpt lat="48.596162" lon="19.735949"><ele>740</ele></trkpt>
+    <trkpt lat="48.596352" lon="19.736051"><ele>738</ele></trkpt>
+    <trkpt lat="48.596404" lon="19.735995"><ele>737</ele></trkpt>
+    <trkpt lat="48.596392" lon="19.735805"><ele>734</ele></trkpt>
+    <trkpt lat="48.596140" lon="19.735398"><ele>732</ele></trkpt>
+    <trkpt lat="48.595934" lon="19.735300"><ele>732</ele></trkpt>
+    <trkpt lat="48.595691" lon="19.735255"><ele>732</ele></trkpt>
+    <trkpt lat="48.595507" lon="19.735144"><ele>730</ele></trkpt>
+    <trkpt lat="48.595325" lon="19.734925"><ele>725</ele></trkpt>
+    <trkpt lat="48.595058" lon="19.734478"><ele>721</ele></trkpt>
+    <trkpt lat="48.594902" lon="19.733981"><ele>717</ele></trkpt>
+    <trkpt lat="48.594847" lon="19.733205"><ele>708</ele></trkpt>
+    <trkpt lat="48.594905" lon="19.732948"><ele>704</ele></trkpt>
+    <trkpt lat="48.594978" lon="19.732807"><ele>701</ele></trkpt>
+    <trkpt lat="48.595026" lon="19.732807"><ele>700</ele></trkpt>
+    <trkpt lat="48.595300" lon="19.733029"><ele>695</ele></trkpt>
+    <trkpt lat="48.595345" lon="19.733004"><ele>694</ele></trkpt>
+    <trkpt lat="48.595172" lon="19.732391"><ele>694</ele></trkpt>
+    <trkpt lat="48.595134" lon="19.732130"><ele>693</ele></trkpt>
+    <trkpt lat="48.595398" lon="19.732550"><ele>690</ele></trkpt>
+    <trkpt lat="48.595591" lon="19.732790"><ele>687</ele></trkpt>
+    <trkpt lat="48.595398" lon="19.732550"><ele>690</ele></trkpt>
+    <trkpt lat="48.595134" lon="19.732130"><ele>693</ele></trkpt>
+    <trkpt lat="48.594194" lon="19.729641"><ele>712</ele></trkpt>
+    <trkpt lat="48.594060" lon="19.729359"><ele>716</ele></trkpt>
+    <trkpt lat="48.593934" lon="19.729232"><ele>720</ele></trkpt>
+    <trkpt lat="48.593844" lon="19.729290"><ele>722</ele></trkpt>
+    <trkpt lat="48.593827" lon="19.729405"><ele>723</ele></trkpt>
+    <trkpt lat="48.593800" lon="19.730097"><ele>727</ele></trkpt>
+    <trkpt lat="48.593654" lon="19.731275"><ele>736</ele></trkpt>
+    <trkpt lat="48.593615" lon="19.732924"><ele>744</ele></trkpt>
+    <trkpt lat="48.593475" lon="19.733826"><ele>744</ele></trkpt>
+    <trkpt lat="48.593381" lon="19.734091"><ele>745</ele></trkpt>
+    <trkpt lat="48.593224" lon="19.734291"><ele>748</ele></trkpt>
+    <trkpt lat="48.592983" lon="19.734297"><ele>751</ele></trkpt>
+    <trkpt lat="48.592853" lon="19.734205"><ele>752</ele></trkpt>
+  </trkseg></trk>
 </gpx>

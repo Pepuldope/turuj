@@ -720,4 +720,57 @@
     <trkpt lat="48.451623" lon="18.930401"><ele>559</ele></trkpt>
     <trkpt lat="48.451670" lon="18.929234"><ele>565</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Vŕšok (Banský Studenec)</name><desc>vrsok-bansky-studenec-zapad-prechadzka</desc><trkseg>
+    <trkpt lat="48.444902" lon="18.977790"><ele>591</ele></trkpt>
+    <trkpt lat="48.444929" lon="18.977588"><ele>591</ele></trkpt>
+    <trkpt lat="48.444496" lon="18.977359"><ele>593</ele></trkpt>
+    <trkpt lat="48.444311" lon="18.977995"><ele>597</ele></trkpt>
+    <trkpt lat="48.444133" lon="18.978419"><ele>598</ele></trkpt>
+    <trkpt lat="48.443498" lon="18.978867"><ele>605</ele></trkpt>
+    <trkpt lat="48.443231" lon="18.978932"><ele>610</ele></trkpt>
+    <trkpt lat="48.442844" lon="18.979100"><ele>613</ele></trkpt>
+    <trkpt lat="48.442758" lon="18.979059"><ele>614</ele></trkpt>
+    <trkpt lat="48.442651" lon="18.978905"><ele>616</ele></trkpt>
+    <trkpt lat="48.442438" lon="18.978334"><ele>623</ele></trkpt>
+    <trkpt lat="48.442303" lon="18.978161"><ele>625</ele></trkpt>
+    <trkpt lat="48.441696" lon="18.977791"><ele>626</ele></trkpt>
+    <trkpt lat="48.441475" lon="18.977531"><ele>634</ele></trkpt>
+    <trkpt lat="48.441117" lon="18.977282"><ele>639</ele></trkpt>
+    <trkpt lat="48.440568" lon="18.977026"><ele>645</ele></trkpt>
+    <trkpt lat="48.440275" lon="18.976982"><ele>643</ele></trkpt>
+    <trkpt lat="48.440045" lon="18.976755"><ele>644</ele></trkpt>
+    <trkpt lat="48.440011" lon="18.976363"><ele>645</ele></trkpt>
+    <trkpt lat="48.439798" lon="18.975664"><ele>653</ele></trkpt>
+    <trkpt lat="48.439831" lon="18.975444"><ele>654</ele></trkpt>
+    <trkpt lat="48.439961" lon="18.975118"><ele>655</ele></trkpt>
+    <trkpt lat="48.440006" lon="18.974863"><ele>655</ele></trkpt>
+    <trkpt lat="48.440100" lon="18.974840"><ele>655</ele></trkpt>
+    <trkpt lat="48.440191" lon="18.974754"><ele>654</ele></trkpt>
+    <trkpt lat="48.440747" lon="18.973934"><ele>646</ele></trkpt>
+    <trkpt lat="48.441494" lon="18.973003"><ele>633</ele></trkpt>
+    <trkpt lat="48.441721" lon="18.972654"><ele>630</ele></trkpt>
+    <trkpt lat="48.441763" lon="18.972500"><ele>629</ele></trkpt>
+    <trkpt lat="48.441796" lon="18.972086"><ele>628</ele></trkpt>
+    <trkpt lat="48.442088" lon="18.971667"><ele>622</ele></trkpt>
+    <trkpt lat="48.442518" lon="18.970700"><ele>616</ele></trkpt>
+    <trkpt lat="48.442548" lon="18.970332"><ele>616</ele></trkpt>
+    <trkpt lat="48.442484" lon="18.969613"><ele>618</ele></trkpt>
+    <trkpt lat="48.442954" lon="18.970230"><ele>614</ele></trkpt>
+    <trkpt lat="48.443812" lon="18.970917"><ele>605</ele></trkpt>
+    <trkpt lat="48.444206" lon="18.971549"><ele>596</ele></trkpt>
+    <trkpt lat="48.444564" lon="18.971948"><ele>590</ele></trkpt>
+    <trkpt lat="48.444611" lon="18.972241"><ele>587</ele></trkpt>
+    <trkpt lat="48.444693" lon="18.972411"><ele>586</ele></trkpt>
+    <trkpt lat="48.444992" lon="18.972605"><ele>582</ele></trkpt>
+    <trkpt lat="48.445209" lon="18.972866"><ele>580</ele></trkpt>
+    <trkpt lat="48.445553" lon="18.973022"><ele>576</ele></trkpt>
+    <trkpt lat="48.445507" lon="18.973271"><ele>577</ele></trkpt>
+    <trkpt lat="48.445461" lon="18.974167"><ele>579</ele></trkpt>
+    <trkpt lat="48.445212" lon="18.974757"><ele>582</ele></trkpt>
+    <trkpt lat="48.444983" lon="18.975462"><ele>586</ele></trkpt>
+    <trkpt lat="48.444665" lon="18.976812"><ele>590</ele></trkpt>
+    <trkpt lat="48.444496" lon="18.977359"><ele>593</ele></trkpt>
+    <trkpt lat="48.444929" lon="18.977588"><ele>591</ele></trkpt>
+    <trkpt lat="48.444902" lon="18.977790"><ele>591</ele></trkpt>
+  </trkseg></trk>
 </gpx>

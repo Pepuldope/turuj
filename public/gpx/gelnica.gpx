@@ -351,6 +351,73 @@
     <trkpt lat="48.829415" lon="20.868823"><ele>407</ele></trkpt>
     <trkpt lat="48.829346" lon="20.868969"><ele>407</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Hrad Gelnica</name><desc>gelnica-prechadzka</desc><trkseg>
+    <trkpt lat="48.850220" lon="20.932810"><ele>368</ele></trkpt>
+    <trkpt lat="48.850171" lon="20.932989"><ele>367</ele></trkpt>
+    <trkpt lat="48.849688" lon="20.932491"><ele>366</ele></trkpt>
+    <trkpt lat="48.849596" lon="20.932462"><ele>366</ele></trkpt>
+    <trkpt lat="48.849578" lon="20.932515"><ele>365</ele></trkpt>
+    <trkpt lat="48.849170" lon="20.932310"><ele>361</ele></trkpt>
+    <trkpt lat="48.848918" lon="20.932289"><ele>358</ele></trkpt>
+    <trkpt lat="48.849068" lon="20.931986"><ele>361</ele></trkpt>
+    <trkpt lat="48.849316" lon="20.930629"><ele>368</ele></trkpt>
+    <trkpt lat="48.849437" lon="20.930277"><ele>368</ele></trkpt>
+    <trkpt lat="48.849903" lon="20.929545"><ele>367</ele></trkpt>
+    <trkpt lat="48.850048" lon="20.929394"><ele>365</ele></trkpt>
+    <trkpt lat="48.851224" lon="20.928811"><ele>368</ele></trkpt>
+    <trkpt lat="48.851949" lon="20.928096"><ele>371</ele></trkpt>
+    <trkpt lat="48.853311" lon="20.925547"><ele>382</ele></trkpt>
+    <trkpt lat="48.853669" lon="20.925037"><ele>382</ele></trkpt>
+    <trkpt lat="48.853893" lon="20.924600"><ele>383</ele></trkpt>
+    <trkpt lat="48.853982" lon="20.924280"><ele>386</ele></trkpt>
+    <trkpt lat="48.854547" lon="20.921159"><ele>398</ele></trkpt>
+    <trkpt lat="48.854571" lon="20.920834"><ele>397</ele></trkpt>
+    <trkpt lat="48.854559" lon="20.919967"><ele>403</ele></trkpt>
+    <trkpt lat="48.854733" lon="20.919325"><ele>402</ele></trkpt>
+    <trkpt lat="48.854720" lon="20.918086"><ele>404</ele></trkpt>
+    <trkpt lat="48.854820" lon="20.916746"><ele>410</ele></trkpt>
+    <trkpt lat="48.854835" lon="20.914981"><ele>418</ele></trkpt>
+    <trkpt lat="48.854655" lon="20.914759"><ele>423</ele></trkpt>
+    <trkpt lat="48.854590" lon="20.914607"><ele>427</ele></trkpt>
+    <trkpt lat="48.854519" lon="20.914755"><ele>424</ele></trkpt>
+    <trkpt lat="48.854579" lon="20.915405"><ele>425</ele></trkpt>
+    <trkpt lat="48.854565" lon="20.915678"><ele>426</ele></trkpt>
+    <trkpt lat="48.854441" lon="20.916027"><ele>429</ele></trkpt>
+    <trkpt lat="48.853977" lon="20.916743"><ele>440</ele></trkpt>
+    <trkpt lat="48.853866" lon="20.917113"><ele>440</ele></trkpt>
+    <trkpt lat="48.853765" lon="20.917593"><ele>440</ele></trkpt>
+    <trkpt lat="48.853479" lon="20.919777"><ele>436</ele></trkpt>
+    <trkpt lat="48.853269" lon="20.920796"><ele>433</ele></trkpt>
+    <trkpt lat="48.853580" lon="20.920367"><ele>428</ele></trkpt>
+    <trkpt lat="48.854133" lon="20.919778"><ele>412</ele></trkpt>
+    <trkpt lat="48.854178" lon="20.919697"><ele>411</ele></trkpt>
+    <trkpt lat="48.854365" lon="20.918947"><ele>406</ele></trkpt>
+    <trkpt lat="48.854455" lon="20.918771"><ele>403</ele></trkpt>
+    <trkpt lat="48.854582" lon="20.918748"><ele>403</ele></trkpt>
+    <trkpt lat="48.854743" lon="20.918836"><ele>403</ele></trkpt>
+    <trkpt lat="48.854733" lon="20.919325"><ele>402</ele></trkpt>
+    <trkpt lat="48.854788" lon="20.919390"><ele>404</ele></trkpt>
+    <trkpt lat="48.854875" lon="20.919618"><ele>409</ele></trkpt>
+    <trkpt lat="48.854884" lon="20.920126"><ele>411</ele></trkpt>
+    <trkpt lat="48.854619" lon="20.922125"><ele>401</ele></trkpt>
+    <trkpt lat="48.854414" lon="20.924284"><ele>402</ele></trkpt>
+    <trkpt lat="48.854325" lon="20.924762"><ele>401</ele></trkpt>
+    <trkpt lat="48.854128" lon="20.925442"><ele>403</ele></trkpt>
+    <trkpt lat="48.853885" lon="20.925976"><ele>401</ele></trkpt>
+    <trkpt lat="48.853526" lon="20.926970"><ele>402</ele></trkpt>
+    <trkpt lat="48.853382" lon="20.927461"><ele>404</ele></trkpt>
+    <trkpt lat="48.853133" lon="20.927689"><ele>402</ele></trkpt>
+    <trkpt lat="48.852975" lon="20.928100"><ele>403</ele></trkpt>
+    <trkpt lat="48.852243" lon="20.929389"><ele>406</ele></trkpt>
+    <trkpt lat="48.852150" lon="20.929519"><ele>404</ele></trkpt>
+    <trkpt lat="48.851872" lon="20.929767"><ele>403</ele></trkpt>
+    <trkpt lat="48.851756" lon="20.930034"><ele>402</ele></trkpt>
+    <trkpt lat="48.851645" lon="20.930462"><ele>400</ele></trkpt>
+    <trkpt lat="48.851587" lon="20.931796"><ele>385</ele></trkpt>
+    <trkpt lat="48.851189" lon="20.932529"><ele>377</ele></trkpt>
+    <trkpt lat="48.850963" lon="20.933125"><ele>371</ele></trkpt>
+    <trkpt lat="48.850220" lon="20.932810"><ele>368</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Hrad Gelnica</name><desc>gelnica-turzov</desc><trkseg>
     <trkpt lat="48.861095" lon="20.905194"><ele>483</ele></trkpt>
     <trkpt lat="48.861060" lon="20.905072"><ele>485</ele></trkpt>

@@ -127,4 +127,54 @@
     <trkpt lat="49.510016" lon="19.466759"><ele>705</ele></trkpt>
     <trkpt lat="49.508085" lon="19.463077"><ele>684</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Rozhľadňa Trchovnica</name><desc>rozhladna-trchovnica-prechadzka</desc><trkseg>
+    <trkpt lat="49.508085" lon="19.463077"><ele>684</ele></trkpt>
+    <trkpt lat="49.510016" lon="19.466759"><ele>705</ele></trkpt>
+    <trkpt lat="49.510866" lon="19.468136"><ele>717</ele></trkpt>
+    <trkpt lat="49.512060" lon="19.469817"><ele>732</ele></trkpt>
+    <trkpt lat="49.512261" lon="19.469965"><ele>733</ele></trkpt>
+    <trkpt lat="49.512319" lon="19.470336"><ele>732</ele></trkpt>
+    <trkpt lat="49.512290" lon="19.470733"><ele>731</ele></trkpt>
+    <trkpt lat="49.512162" lon="19.471443"><ele>728</ele></trkpt>
+    <trkpt lat="49.512110" lon="19.471578"><ele>727</ele></trkpt>
+    <trkpt lat="49.511985" lon="19.471692"><ele>726</ele></trkpt>
+    <trkpt lat="49.511692" lon="19.471842"><ele>726</ele></trkpt>
+    <trkpt lat="49.511173" lon="19.471971"><ele>725</ele></trkpt>
+    <trkpt lat="49.510933" lon="19.472105"><ele>724</ele></trkpt>
+    <trkpt lat="49.510161" lon="19.472615"><ele>720</ele></trkpt>
+    <trkpt lat="49.509092" lon="19.473443"><ele>715</ele></trkpt>
+    <trkpt lat="49.508740" lon="19.473620"><ele>714</ele></trkpt>
+    <trkpt lat="49.507496" lon="19.474483"><ele>711</ele></trkpt>
+    <trkpt lat="49.507069" lon="19.474715"><ele>710</ele></trkpt>
+    <trkpt lat="49.506803" lon="19.474984"><ele>710</ele></trkpt>
+    <trkpt lat="49.505881" lon="19.475476"><ele>709</ele></trkpt>
+    <trkpt lat="49.505435" lon="19.475632"><ele>710</ele></trkpt>
+    <trkpt lat="49.504848" lon="19.475461"><ele>710</ele></trkpt>
+    <trkpt lat="49.504168" lon="19.475354"><ele>709</ele></trkpt>
+    <trkpt lat="49.503584" lon="19.475209"><ele>707</ele></trkpt>
+    <trkpt lat="49.502548" lon="19.475292"><ele>704</ele></trkpt>
+    <trkpt lat="49.501792" lon="19.475424"><ele>700</ele></trkpt>
+    <trkpt lat="49.500891" lon="19.475365"><ele>696</ele></trkpt>
+    <trkpt lat="49.500707" lon="19.475392"><ele>695</ele></trkpt>
+    <trkpt lat="49.500560" lon="19.475255"><ele>694</ele></trkpt>
+    <trkpt lat="49.498221" lon="19.471026"><ele>681</ele></trkpt>
+    <trkpt lat="49.498409" lon="19.470846"><ele>681</ele></trkpt>
+    <trkpt lat="49.498533" lon="19.470571"><ele>681</ele></trkpt>
+    <trkpt lat="49.498764" lon="19.470223"><ele>682</ele></trkpt>
+    <trkpt lat="49.499449" lon="19.469417"><ele>679</ele></trkpt>
+    <trkpt lat="49.499818" lon="19.469061"><ele>675</ele></trkpt>
+    <trkpt lat="49.500227" lon="19.468899"><ele>675</ele></trkpt>
+    <trkpt lat="49.500530" lon="19.468700"><ele>677</ele></trkpt>
+    <trkpt lat="49.501743" lon="19.467696"><ele>683</ele></trkpt>
+    <trkpt lat="49.502398" lon="19.467277"><ele>683</ele></trkpt>
+    <trkpt lat="49.502579" lon="19.467095"><ele>683</ele></trkpt>
+    <trkpt lat="49.502810" lon="19.467664"><ele>684</ele></trkpt>
+    <trkpt lat="49.504404" lon="19.466228"><ele>673</ele></trkpt>
+    <trkpt lat="49.504694" lon="19.465899"><ele>675</ele></trkpt>
+    <trkpt lat="49.505171" lon="19.465490"><ele>678</ele></trkpt>
+    <trkpt lat="49.507999" lon="19.463738"><ele>684</ele></trkpt>
+    <trkpt lat="49.508079" lon="19.463654"><ele>685</ele></trkpt>
+    <trkpt lat="49.508221" lon="19.463351"><ele>686</ele></trkpt>
+    <trkpt lat="49.508085" lon="19.463077"><ele>684</ele></trkpt>
+  </trkseg></trk>
 </gpx>
