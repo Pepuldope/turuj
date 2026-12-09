@@ -1269,8 +1269,9 @@ class TripBuilder:
         out_path, tail_n = self.to_goal(out_path, dest)
         if back_path is not None and out_path[-1] != back_path[0]:
             # to_goal walked on past where the way back starts: come back over those last steps first.
-            tail = out_path[len(trail_path) - 1:]
-            back_path = (tail[::-1] + list(back_path[1:])) if tail[0] == back_path[0] else None
+            # to_goal may also cut the walk short or end elsewhere: then there is no loop from here.
+            i = out_path.index(back_path[0]) if back_path[0] in out_path else None
+            back_path = (out_path[i:][::-1] + list(back_path[1:])) if i is not None else None
             if back_path is None:
                 return self._reject("loop does not meet the way up")
         if back_path is None and g.has_oneway(out_path):
