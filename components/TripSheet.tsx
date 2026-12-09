@@ -171,8 +171,10 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
   const trailNumbers = { distance_m: trail.distance_m, ascent_m: trail.ascent_m, duration_min: trail.duration_min };
   // Other routes to the same place: listed under the facts, drawn faint on the map. They come
   // with the trip's own file (the database row doesn't carry them), never from the whole index.
-  const baseRoutes =
-    trip.routes ?? (trip.variant_of || trip.route_count ? ((await getTrip(trail.slug))?.routes ?? []) : []);
+  // The trips of other places that pass the goal ("also_here") come the same way.
+  const ownFile = trip.routes || !(trip.variant_of || trip.route_count) ? trip : ((await getTrip(trail.slug)) ?? trip);
+  const baseRoutes = ownFile.routes ?? [];
+  const alsoHere = ownFile.also_here ?? trip.also_here;
   // Loops (up one route, down another from the same start) are routes of their own in the list
   // and on the comparison map (lib/loopRoute.ts, Peter 2026-10-24).
   const routes = baseRoutes.length > 1 ? await withLoopRoutes(baseRoutes) : baseRoutes;
@@ -375,7 +377,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             hasPlaces={detail.pois.length > 0}
             routeCount={routes.length}
             // Kadiaľ pôjdete is the first step since 2026-11-12 (TripPlanner numbers the others from it).
-            routesStep={routes.length > 1 ? <RoutesStep key="routes-step" n={1} slug={current} routes={routes} walks={walks} alsoHere={trip.also_here} map={<StepMap key="routes" {...mapProps} focus="routes" />} /> : null}
+            routesStep={routes.length > 1 ? <RoutesStep key="routes-step" n={1} slug={current} routes={routes} walks={walks} alsoHere={alsoHere} map={<StepMap key="routes" {...mapProps} focus="routes" />} /> : null}
             accessMap={<StepMap key="access" {...mapProps} focus="access" />}
             placesMap={detail.pois.length > 0 ? <StepMap key="places" {...mapProps} focus="places" /> : null}
             dayMap={<StepMap key="day" {...mapProps} focus="day" always joined />}

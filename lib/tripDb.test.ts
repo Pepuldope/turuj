@@ -42,9 +42,10 @@ describe("trips from the database", () => {
     for (const t of await getAllTrips()) {
       const live = await getTripLive(t.slug);
       expect(live.source).toBe("databaza");
-      // The list of a place's routes stays in the files; the page reads it from there.
+      // The list of a place's routes, and the other places' trips that pass it, stay in the files; the page reads them from there.
       const file = (await getTrip(t.slug))!;
       delete file.routes;
+      delete file.also_here;
       expect(live.trip).toEqual(file);
     }
   }, 60_000);
