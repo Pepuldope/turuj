@@ -303,6 +303,79 @@
     <trkpt lat="48.514522" lon="17.430448"><ele>287</ele></trkpt>
     <trkpt lat="48.514634" lon="17.430347"><ele>291</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Molpír</name><desc>molpir-smolenicky-zamok-ina-cesta</desc><trkseg>
+    <trkpt lat="48.514634" lon="17.430347"><ele>291</ele></trkpt>
+    <trkpt lat="48.514522" lon="17.430448"><ele>287</ele></trkpt>
+    <trkpt lat="48.514603" lon="17.429915"><ele>297</ele></trkpt>
+    <trkpt lat="48.514620" lon="17.429519"><ele>303</ele></trkpt>
+    <trkpt lat="48.514593" lon="17.428278"><ele>312</ele></trkpt>
+    <trkpt lat="48.514530" lon="17.427720"><ele>309</ele></trkpt>
+    <trkpt lat="48.514562" lon="17.427107"><ele>316</ele></trkpt>
+    <trkpt lat="48.514549" lon="17.426402"><ele>318</ele></trkpt>
+    <trkpt lat="48.514337" lon="17.424995"><ele>313</ele></trkpt>
+    <trkpt lat="48.514287" lon="17.423080"><ele>318</ele></trkpt>
+    <trkpt lat="48.514240" lon="17.422526"><ele>319</ele></trkpt>
+    <trkpt lat="48.514114" lon="17.421904"><ele>325</ele></trkpt>
+    <trkpt lat="48.514127" lon="17.421298"><ele>336</ele></trkpt>
+    <trkpt lat="48.514098" lon="17.421167"><ele>337</ele></trkpt>
+    <trkpt lat="48.513960" lon="17.420859"><ele>338</ele></trkpt>
+    <trkpt lat="48.513204" lon="17.420104"><ele>337</ele></trkpt>
+    <trkpt lat="48.513056" lon="17.419845"><ele>341</ele></trkpt>
+    <trkpt lat="48.512975" lon="17.419435"><ele>344</ele></trkpt>
+    <trkpt lat="48.512984" lon="17.418778"><ele>353</ele></trkpt>
+    <trkpt lat="48.512485" lon="17.419493"><ele>357</ele></trkpt>
+    <trkpt lat="48.512324" lon="17.420004"><ele>353</ele></trkpt>
+    <trkpt lat="48.512186" lon="17.420018"><ele>349</ele></trkpt>
+    <trkpt lat="48.512003" lon="17.420160"><ele>345</ele></trkpt>
+    <trkpt lat="48.511907" lon="17.420295"><ele>345</ele></trkpt>
+    <trkpt lat="48.511847" lon="17.420260"><ele>343</ele></trkpt>
+    <trkpt lat="48.511844" lon="17.420408"><ele>348</ele></trkpt>
+    <trkpt lat="48.511542" lon="17.421026"><ele>357</ele></trkpt>
+    <trkpt lat="48.511515" lon="17.421135"><ele>357</ele></trkpt>
+    <trkpt lat="48.511429" lon="17.421218"><ele>355</ele></trkpt>
+    <trkpt lat="48.511268" lon="17.421949"><ele>358</ele></trkpt>
+    <trkpt lat="48.511260" lon="17.422266"><ele>363</ele></trkpt>
+    <trkpt lat="48.511197" lon="17.422450"><ele>363</ele></trkpt>
+    <trkpt lat="48.511187" lon="17.422651"><ele>365</ele></trkpt>
+    <trkpt lat="48.511111" lon="17.422773"><ele>364</ele></trkpt>
+    <trkpt lat="48.510866" lon="17.423585"><ele>364</ele></trkpt>
+    <trkpt lat="48.510735" lon="17.423902"><ele>362</ele></trkpt>
+    <trkpt lat="48.510866" lon="17.423585"><ele>364</ele></trkpt>
+    <trkpt lat="48.511111" lon="17.422773"><ele>364</ele></trkpt>
+    <trkpt lat="48.511187" lon="17.422651"><ele>365</ele></trkpt>
+    <trkpt lat="48.511197" lon="17.422450"><ele>363</ele></trkpt>
+    <trkpt lat="48.511260" lon="17.422266"><ele>363</ele></trkpt>
+    <trkpt lat="48.511268" lon="17.421949"><ele>358</ele></trkpt>
+    <trkpt lat="48.511429" lon="17.421218"><ele>355</ele></trkpt>
+    <trkpt lat="48.511515" lon="17.421135"><ele>357</ele></trkpt>
+    <trkpt lat="48.511542" lon="17.421026"><ele>357</ele></trkpt>
+    <trkpt lat="48.511844" lon="17.420408"><ele>348</ele></trkpt>
+    <trkpt lat="48.511847" lon="17.420260"><ele>343</ele></trkpt>
+    <trkpt lat="48.511907" lon="17.420295"><ele>345</ele></trkpt>
+    <trkpt lat="48.512003" lon="17.420160"><ele>345</ele></trkpt>
+    <trkpt lat="48.512186" lon="17.420018"><ele>349</ele></trkpt>
+    <trkpt lat="48.512324" lon="17.420004"><ele>353</ele></trkpt>
+    <trkpt lat="48.512485" lon="17.419493"><ele>357</ele></trkpt>
+    <trkpt lat="48.512984" lon="17.418778"><ele>353</ele></trkpt>
+    <trkpt lat="48.512975" lon="17.419435"><ele>344</ele></trkpt>
+    <trkpt lat="48.513056" lon="17.419845"><ele>341</ele></trkpt>
+    <trkpt lat="48.513204" lon="17.420104"><ele>337</ele></trkpt>
+    <trkpt lat="48.513960" lon="17.420859"><ele>338</ele></trkpt>
+    <trkpt lat="48.514098" lon="17.421167"><ele>337</ele></trkpt>
+    <trkpt lat="48.514127" lon="17.421298"><ele>336</ele></trkpt>
+    <trkpt lat="48.514114" lon="17.421904"><ele>325</ele></trkpt>
+    <trkpt lat="48.514240" lon="17.422526"><ele>319</ele></trkpt>
+    <trkpt lat="48.514287" lon="17.423080"><ele>318</ele></trkpt>
+    <trkpt lat="48.514337" lon="17.424995"><ele>313</ele></trkpt>
+    <trkpt lat="48.514549" lon="17.426402"><ele>318</ele></trkpt>
+    <trkpt lat="48.514562" lon="17.427107"><ele>316</ele></trkpt>
+    <trkpt lat="48.514530" lon="17.427720"><ele>309</ele></trkpt>
+    <trkpt lat="48.514593" lon="17.428278"><ele>312</ele></trkpt>
+    <trkpt lat="48.514620" lon="17.429519"><ele>303</ele></trkpt>
+    <trkpt lat="48.514603" lon="17.429915"><ele>297</ele></trkpt>
+    <trkpt lat="48.514522" lon="17.430448"><ele>287</ele></trkpt>
+    <trkpt lat="48.514634" lon="17.430347"><ele>291</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Molpír</name><desc>molpir-vodna-nadrz-bukova</desc><trkseg>
     <trkpt lat="48.533485" lon="17.356843"><ele>287</ele></trkpt>
     <trkpt lat="48.533484" lon="17.356875"><ele>288</ele></trkpt>
