@@ -44,6 +44,7 @@ def hill_xml():
     node(7, 48.4994, 19.5020, highway="bus_stop", name="Kopec, veža")
     # a bare car park nearer the summit, by the hotel: unnamed, no tags, so likely guests' and staff's only
     node(8, 48.49975, 19.50135, amenity="parking")
+    node(9, 48.49978, 19.50140, amenity="restaurant", name="Reštaurácia na kopci")
     # a marked ring path, 500 m round, through the summit
     ring = []
     cy, ry, rx = PEAK[0] + 0.0045, 0.0045, 0.0045 / math.cos(math.radians(PEAK[0]))
@@ -77,7 +78,11 @@ def test_a_peak_with_a_car_park_at_the_top_gets_a_loop_walk(tmp_path, monkeypatc
     # the hike from the valley stays the main route; the walk round the top is one of the others
     assert main["start"]["name"] == "Údolie" and main["duration_min"] >= 60
     assert loop["variant_of"] == main["slug"] and loop["slug"] == f"{main['slug']}-prechadzka"
-    # from the public car park by the bus stop, not the nearer bare one by the hotel (Kamzík, Peter 9 Dec 2026)
+    # from the public car park by the bus stop, not the nearer bare one by the restaurant (Kamzík, Peter 9 Dec 2026),
+    # which no route offers at all: it is the restaurant's, for its guests
+    for t in hill:
+        full = json.loads((tmp_path / "public" / "data" / "trips" / f"{t['slug']}.json").read_text())
+        assert "node/8" not in {(p or {}).get("osm") for p in [full.get("parking")] + (full.get("parking_alternatives") or [])}, t["slug"]
     assert loop["route"] == "okruh" and loop["start"]["name"] == "Parkovisko pri veži"
     assert loop["parking"]["name"] == "Parkovisko pri veži"
     assert 2500 < loop["distance_m"] < 4500 and 30 <= loop["duration_min"] <= 120

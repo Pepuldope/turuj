@@ -165,6 +165,7 @@ def main(argv=None):
     if car_ok:
         log(f"parkings checked for car access: {car_ok.checked}, unreachable: {car_ok.rejected}")
     tb.report["unresolved"] = unresolved
+    log(f"guests' car parks by restaurants, never offered: {len(tb.report.get('guest_parking', []))}")
     tb.report["rule_sections"] = cm.sections
     log(f"{len(trips)} trips")
     # A rule that finds no place or covers no trip is a rule that silently stopped working

@@ -291,6 +291,7 @@ class TripBuilder:
         st.parking = self._near(self.parking_tree, self.osm.parking, lat, lon, self.t["parking_max_m"])
         if self.car_ok:
             st.parking = [(d, f) for d, f in st.parking if self.car_ok(f)]
+        st.parking = self._rank_parks(st.parking, self.t.get("public_parking_slack_m", 300))
         stops = self._near(self.stop_tree, self.osm.stops, lat, lon, self.t["train_max_m"])
         st.stops = [
             (d, f) for d, f in stops
@@ -872,7 +873,7 @@ class TripBuilder:
         parks = self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], t.get("loop_park_max_m", 1000))
         # The car park everyone uses first, not simply the nearest: at Kamzík the small ones by the TV tower
         # serve the hotel and the restaurant, the public one is a little lower by the bus stop (Peter 9 Dec 2026).
-        parks = sorted(parks, key=lambda df: (-self._public_score(df[1]), df[0]))
+        parks = self._rank_parks(parks, None)
         for d, f in parks:
             if tried >= t.get("loop_parks_tried", 2):
                 break
@@ -915,6 +916,36 @@ class TripBuilder:
             trip["_edges"] = self._edge_set(full)
             return trip
         return None
+
+    def _rank_parks(self, parks, slack_m):
+        """Car parks (distance, feature), the ones most surely public first (Peter 9 Dec 2026: "make sure this
+        gets out globally"). With slack_m, a more public one wins only within slack_m more walking than the
+        nearest; the others follow by distance. Without, every one is ranked by publicness, then distance."""
+        parks = [p for p in parks if not self._guests_only(p[1])]
+        if not parks:
+            return parks
+        key = lambda df: (-self._public_score(df[1]), df[0])
+        if slack_m is None:
+            return sorted(parks, key=key)
+        near = parks[0][0] + slack_m
+        return sorted([p for p in parks if p[0] <= near], key=key) + [p for p in parks if p[0] > near]
+
+    def _guests_only(self, f):
+        """A small bare car park right by a restaurant or café: the place's own, for its guests (Peter 9 Dec
+        2026: "we don't want to point people towards parking at restaurants and private parking"). Bare =
+        no fee tag, nothing saying it is public, no name, room for fewer than 20 cars. Never offered."""
+        tg = f.tags
+        if tg.get("fee") in ("yes", "no") or osm_mod.says_public(tg) or _cars(f) >= 20:
+            return False
+        if f.name and not is_generic_parking(f.name):
+            return False
+        cache = self.__dict__.setdefault("_guest_cache", {})
+        if f.osm not in cache:
+            near = self._near_pois(f.lat, f.lon, self.t.get("guest_parking_near_m", 60))
+            cache[f.osm] = any(k == "obcerstvenie" for _, k in near)
+            if cache[f.osm]:
+                self.report.setdefault("guest_parking", []).append(f.osm)
+        return cache[f.osm]
 
     def _public_score(self, f):
         """How surely a car park is for anyone who drives up, from its OSM tags and what is round it:
@@ -1005,7 +1036,7 @@ class TripBuilder:
         if any(r["duration_min"] <= self.t.get("short_max_min", 45) for r in routes):
             return None  # a short route is there already
         g, max_m = self.g, self.t.get("short_walk_max_m", 800)
-        for d, f in self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], max_m):
+        for d, f in self._rank_parks(self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], max_m), None):
             if self.car_ok and not self.car_ok(f):
                 continue
             node = g.snap(f.lat, f.lon, 150)
