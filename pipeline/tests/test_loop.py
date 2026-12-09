@@ -79,10 +79,10 @@ def test_a_peak_with_a_car_park_at_the_top_gets_a_loop_walk(tmp_path, monkeypatc
     assert main["start"]["name"] == "Údolie" and main["duration_min"] >= 60
     assert loop["variant_of"] == main["slug"] and loop["slug"] == f"{main['slug']}-prechadzka"
     # from the public car park by the bus stop, not the nearer bare one by the restaurant (Kamzík, Peter 9 Dec 2026),
-    # which no route offers at all: it is the restaurant's, for its guests
-    for t in hill:
-        full = json.loads((tmp_path / "public" / "data" / "trips" / f"{t['slug']}.json").read_text())
-        assert "node/8" not in {(p or {}).get("osm") for p in [full.get("parking")] + (full.get("parking_alternatives") or [])}, t["slug"]
+    # which is likely the restaurant's, for its guests
+    # it is still listed as another car park (some by a buffet are fine to use, Peter 9 Dec 2026), just not first
+    full = json.loads((tmp_path / "public" / "data" / "trips" / f"{loop['slug']}.json").read_text())
+    assert "node/8" in {p["osm"] for p in full["parking_alternatives"]}
     assert loop["route"] == "okruh" and loop["start"]["name"] == "Parkovisko pri veži"
     assert loop["parking"]["name"] == "Parkovisko pri veži"
     assert 2500 < loop["distance_m"] < 4500 and 30 <= loop["duration_min"] <= 120

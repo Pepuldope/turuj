@@ -921,7 +921,6 @@ class TripBuilder:
         """Car parks (distance, feature), the ones most surely public first (Peter 9 Dec 2026: "make sure this
         gets out globally"). With slack_m, a more public one wins only within slack_m more walking than the
         nearest; the others follow by distance. Without, every one is ranked by publicness, then distance."""
-        parks = [p for p in parks if not self._guests_only(p[1])]
         if not parks:
             return parks
         key = lambda df: (-self._public_score(df[1]), df[0])
@@ -933,7 +932,8 @@ class TripBuilder:
     def _guests_only(self, f):
         """A small bare car park right by a restaurant or café: the place's own, for its guests (Peter 9 Dec
         2026: "we don't want to point people towards parking at restaurants and private parking"). Bare =
-        no fee tag, nothing saying it is public, no name, room for fewer than 20 cars. Never offered."""
+        no fee tag, nothing saying it is public, no name, room for fewer than 20 cars. Only ranked lower, never
+        hidden: many such car parks by a buffet are fine to use (Peter, same day), and OSM can't tell which."""
         tg = f.tags
         if tg.get("fee") in ("yes", "no") or osm_mod.says_public(tg) or _cars(f) >= 20:
             return False
@@ -964,6 +964,8 @@ class TripBuilder:
             s += 2
         if not tg.get("_area_m2") and not tg.get("capacity"):
             s -= 1
+        if self._guests_only(f):
+            s -= 2
         return s
 
     def _loop_back(self, up, goal, car):

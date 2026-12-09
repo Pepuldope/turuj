@@ -100,7 +100,7 @@ trips:
   # if it is at most this much further than the nearest (bare car parks by hotels are often guests' only)
   public_parking_slack_m: 300
   # a small bare car park (no fee tag, no name, not public, <20 cars) this close to a restaurant or café is
-  # the place's own, for its guests: never offered (Peter 9 Dec 2026)
+  # likely the place's own: ranked below a public one, never hidden (Peter 9 Dec 2026)
   guest_parking_near_m: 60
   bus_stop_max_m: 1000
   train_max_m: 2000
