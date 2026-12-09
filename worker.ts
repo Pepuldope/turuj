@@ -211,6 +211,12 @@ const worker = {
     // A trip's own file comes from D1 (lib/tripJson.ts), not from a static file: the deploy is
     // under Cloudflare's 20,000-file limit only without them. Nothing in D1: the assets answer (or 404).
     if ((req.method === "GET" || req.method === "HEAD") && new URL(req.url).pathname.startsWith("/data/trips/")) {
+      // A branch preview (*.workers.dev) keeps the trips its data changed as static files (preview.yml):
+      // those win over the live database's older copy. The live site has none, so it goes straight to D1.
+      if (new URL(req.url).hostname.endsWith(".workers.dev")) {
+        const own = await env.ASSETS.fetch(req);
+        if (own.ok) return own;
+      }
       try {
         const res = await tripJson(req, env.VISITS_DB, ctx);
         if (res) return res;

@@ -11,9 +11,11 @@
 //   node scripts/prune-trip-assets.mjs                # asks D1
 //   node scripts/prune-trip-assets.mjs --db-count N   # N rows known (tests, by hand)
 //   node scripts/prune-trip-assets.mjs --dir <path>   # other assets folder
+//   node scripts/prune-trip-assets.mjs --keep <file>  # branch previews: keep these slugs (one per line), the
+//                                                     # trips the branch's data changed, which D1 doesn't have yet
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -48,7 +50,9 @@ function main(argv) {
     console.error(`No ${dir}: nothing to prune.`);
     return 0;
   }
-  const files = readdirSync(dir).filter(isTripFile);
+  const keepFile = arg("--keep");
+  const keep = new Set(keepFile && existsSync(keepFile) ? readFileSync(keepFile, "utf8").split(/\s+/).filter(Boolean) : []);
+  const files = readdirSync(dir).filter((f) => isTripFile(f) && !keep.has(f.slice(0, -5)));
   let rows;
   try {
     rows = arg("--db-count") !== undefined ? Number(arg("--db-count")) : rowsInDatabase();
@@ -61,7 +65,7 @@ function main(argv) {
     return 1;
   }
   for (const f of files) rmSync(join(dir, f));
-  console.log(`Pruned ${files.length} trip files from ${dir}; D1 holds ${rows} (they are served by the Worker).`);
+  console.log(`Pruned ${files.length} trip files from ${dir}; D1 holds ${rows} (they are served by the Worker).` + (keep.size ? ` Kept ${keep.size} the branch changed.` : ""));
   return 0;
 }
 

@@ -74,7 +74,11 @@ jobs:
       # files stay (the budget check below then fails the deploy if there are too many). To undo: delete this step.
       - if: env.CF_READY == 'true'
         # Reads D1 with the Trip database workflow's token (D1 access); the deploy token may not have it.
-        run: node scripts/prune-trip-assets.mjs || echo "::warning::Trip files NOT pruned from the assets (D1 not confirmed to hold them); see the log above."
+        # The trips this branch's data changed stay as files (the live database has the old ones): the preview shows them.
+        run: |
+          git fetch -q --depth=1 origin main && git diff --name-only FETCH_HEAD HEAD -- public/data/trips | sed -n 's#^public/data/trips/\(.*\)\.json$#\1#p' > "$RUNNER_TEMP/keep.txt" || true
+          echo "Trips changed on this branch: $(wc -l < "$RUNNER_TEMP/keep.txt")"
+          node scripts/prune-trip-assets.mjs --keep "$RUNNER_TEMP/keep.txt" || echo "::warning::Trip files NOT pruned from the assets (D1 not confirmed to hold them); see the log above."
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
