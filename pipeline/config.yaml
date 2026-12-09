@@ -159,8 +159,10 @@ trips:
   loop_max_shared: 0.3
   loop_via_min: 0.2
   loop_via_max: 0.55
-  loop_directions: 6
+  loop_directions: 8
   loop_stroll_share: 0.75
+  # the loop stays up top: never more than this below the lower of the car park and the goal
+  loop_drop_max_m: 40
   # two routes are the same route when they share more than this part of the shorter one
   route_overlap_max: 0.5
   # trailheads tried per destination, nearest first

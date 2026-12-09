@@ -12,7 +12,7 @@ PEAK = (48.500, 19.500)
 
 
 class SlopeDem:
-    """A hill: 600 m at the summit, 10 m lower every 100 m away from it."""
+    """A hill with a broad top: 600 m up to 1.1 km from the summit (the forest park), then 10 m lower every 100 m."""
     available = True
 
     def __init__(self, *_):
@@ -22,7 +22,7 @@ class SlopeDem:
         lats, lons = np.asarray(lats, float), np.asarray(lons, float)
         dy = (lats - PEAK[0]) * 111_000
         dx = (lons - PEAK[1]) * 111_000 * math.cos(math.radians(PEAK[0]))
-        return 600 - 0.1 * np.hypot(dx, dy)
+        return 600 - 0.1 * np.maximum(0, np.hypot(dx, dy) - 1100)
 
 
 def hill_xml():
@@ -63,6 +63,23 @@ def hill_xml():
                 '<tag k="type" v="route"/><tag k="route" v="hiking"/><tag k="osmc:symbol" v="blue:white:blue_bar"/></relation>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<osm version="0.6" generator="test">\n'
             + "\n".join(nodes + ways + rels) + "\n</osm>\n")
+
+
+def test_no_loop_that_goes_down_the_hill(tmp_path, monkeypatch):
+    # Peter 9 Dec 2026 (Kamzík): a walk round the top, not down the hill and back up. On a steep hill whose
+    # only paths round the top drop 50 m below the car park, there is no loop.
+    class Steep(SlopeDem):
+        def sample(self, lats, lons):
+            lats, lons = np.asarray(lats, float), np.asarray(lons, float)
+            dy = (lats - PEAK[0]) * 111_000
+            dx = (lons - PEAK[1]) * 111_000 * math.cos(math.radians(PEAK[0]))
+            return 600 - 0.1 * np.hypot(dx, dy)
+    osm = make_root(tmp_path)
+    osm.write_text(hill_xml())
+    monkeypatch.setattr(run, "Dem", Steep)
+    assert run.main(["--pbf", str(osm), "--root", str(tmp_path), "--dem", str(tmp_path)]) == 0
+    variants = json.loads((tmp_path / "data" / "trip-variants.json").read_text())["trips"]
+    assert not any(t.get("route_label") == "Prechádzka hore" for t in variants)
 
 
 def test_a_peak_with_a_car_park_at_the_top_gets_a_loop_walk(tmp_path, monkeypatch):

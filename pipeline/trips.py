@@ -891,7 +891,7 @@ class TripBuilder:
             if up is None or len(up) < 2 or float(g.edge_len[g.edges(up)].sum()) > reach:
                 continue
             tried += 1
-            back = self._loop_back(up, target, node)
+            back = self._loop_back(up, target, node, min(goal_ele, pe) - t.get("loop_drop_max_m", 40))
             if back is None:
                 continue
             name = f.name
@@ -985,10 +985,12 @@ class TripBuilder:
             s -= 2
         return s
 
-    def _loop_back(self, up, goal, car):
+    def _loop_back(self, up, goal, car, floor):
         """The way from the goal back to the car that makes the best loop: on to a point some way off
         (one per direction tried), then back to the car, each leg kept off the ways already walked.
-        None when every way back mostly retraces the way up."""
+        The whole loop stays up top, never below `floor` (metres above sea level): a walk round the top,
+        not down the hill and back up (Peter 9 Dec 2026, Kamzík: the paths through the forest north-east of
+        the summit, not down to the south-west). None when no such loop is there."""
         g, t = self.g, self.t
         target_m = t.get("loop_target_m", 3500)
         pen = t.get("loop_penalty", 8.0)
@@ -998,10 +1000,12 @@ class TripBuilder:
         g.G.data[pos] = old * pen
         try:
             dg, pg = g.costs_from(goal, 2 * pen * target_m)
-            marked = g.marked_nodes
-            far = dg[marked]
             lo, hi = t.get("loop_via_min", 0.2) * target_m, t.get("loop_via_max", 0.55) * target_m
-            cand = marked[np.isfinite(far) & (far >= lo) & (far <= hi)]
+            # Any path, marked or not: the forest paths round a summit are mostly unmarked.
+            cand = np.nonzero(np.isfinite(dg) & (dg >= lo) & (dg <= hi))[0]
+            if len(cand):
+                ele = self.dem.sample(g.lat[cand], g.lon[cand])
+                cand = cand[np.isfinite(ele) & (ele >= floor)]
             if not len(cand):
                 return None
             # One point per direction, the one whose distance is nearest the middle of the band.
@@ -1029,6 +1033,9 @@ class TripBuilder:
                 if leg2 is None:
                     continue
                 back = leg1 + leg2[1:]
+                be = self.dem.sample(g.lat[back], g.lon[back])
+                if np.nanmin(be) < floor:
+                    continue  # goes down the hill on the way round
                 seen, again, total = dict(up_edges), 0.0, up_len
                 for a, b, L in zip(back[:-1], back[1:], g.edge_len[g.edges(back)]):
                     k = (min(a, b), max(a, b))
