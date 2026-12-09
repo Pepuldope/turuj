@@ -188,6 +188,7 @@ class TripBuilder:
 
         self.parking_tree = tree(osm.parking)
         self.stop_tree = tree(osm.stops)
+        self.trailhead_tree = tree(getattr(osm, "trailheads", []))
         self.poi_feats = [f for _, f in osm.pois]
         self.poi_kinds = [k for k, _ in osm.pois]
         self.poi_tree = tree(self.poi_feats)
@@ -962,6 +963,14 @@ class TripBuilder:
             s += 1
         if self._near(self.stop_tree, self.osm.stops, f.lat, f.lon, self.t.get("loop_stop_near_m", 150)):
             s += 2
+        # Mapped as where people start walking, or where several marked trails set off: the hikers' car park.
+        if self._near(self.trailhead_tree, getattr(self.osm, "trailheads", []), f.lat, f.lon, 80):
+            s += 2
+        routes = set()
+        for n in self._nodes_near(f.lat, f.lon, 80):
+            routes |= self.node_routes.get(n, set())
+        if len(routes) >= 2:
+            s += 1
         if not tg.get("_area_m2") and not tg.get("capacity"):
             s -= 1
         if self._guests_only(f):

@@ -65,6 +65,7 @@ class OsmData:
     guideposts: list = field(default_factory=list)
     parking: list = field(default_factory=list)
     stops: list = field(default_factory=list)
+    trailheads: list = field(default_factory=list)  # highway=trailhead: where people start walking (C269)
     destinations: list = field(default_factory=list)  # (kind, Feature)
     pois: list = field(default_factory=list)  # (kind, Feature)
     towns: list = field(default_factory=list)
@@ -365,6 +366,8 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
         if t.get("tourism") == "information" and t.get("information") == "guidepost":
             data.guideposts.append(f)
             return
+        if t.get("highway") == "trailhead":
+            data.trailheads.append(f)
         if parking_ok(t):
             data.parking.append(f)
             return
