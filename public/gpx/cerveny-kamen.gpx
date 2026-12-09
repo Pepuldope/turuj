@@ -197,9 +197,17 @@
     <trkpt lat="48.402801" lon="17.351763"><ele>305</ele></trkpt>
     <trkpt lat="48.402675" lon="17.352180"><ele>298</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Červený Kameň z Častej</name><desc>cerveny-kamen-od-auta-2</desc><trkseg>
-    <trkpt lat="48.394101" lon="17.335047"><ele>341</ele></trkpt>
-    <trkpt lat="48.394067" lon="17.334722"><ele>342</ele></trkpt>
+  <trk><name>Červený Kameň z Častej</name><desc>cerveny-kamen-od-auta-3</desc><trkseg>
+    <trkpt lat="48.394947" lon="17.332120"><ele>342</ele></trkpt>
+    <trkpt lat="48.394776" lon="17.332101"><ele>343</ele></trkpt>
+    <trkpt lat="48.394529" lon="17.333261"><ele>344</ele></trkpt>
+    <trkpt lat="48.394331" lon="17.333188"><ele>343</ele></trkpt>
+    <trkpt lat="48.394219" lon="17.333259"><ele>343</ele></trkpt>
+    <trkpt lat="48.394131" lon="17.333649"><ele>343</ele></trkpt>
+    <trkpt lat="48.393928" lon="17.333852"><ele>342</ele></trkpt>
+    <trkpt lat="48.393917" lon="17.333994"><ele>342</ele></trkpt>
+    <trkpt lat="48.393851" lon="17.334013"><ele>342</ele></trkpt>
+    <trkpt lat="48.393735" lon="17.334532"><ele>345</ele></trkpt>
     <trkpt lat="48.392995" lon="17.334161"><ele>346</ele></trkpt>
     <trkpt lat="48.392844" lon="17.334042"><ele>348</ele></trkpt>
     <trkpt lat="48.392737" lon="17.334017"><ele>349</ele></trkpt>
@@ -213,8 +221,16 @@
     <trkpt lat="48.392737" lon="17.334017"><ele>349</ele></trkpt>
     <trkpt lat="48.392844" lon="17.334042"><ele>348</ele></trkpt>
     <trkpt lat="48.392995" lon="17.334161"><ele>346</ele></trkpt>
-    <trkpt lat="48.394067" lon="17.334722"><ele>342</ele></trkpt>
-    <trkpt lat="48.394101" lon="17.335047"><ele>341</ele></trkpt>
+    <trkpt lat="48.393735" lon="17.334532"><ele>345</ele></trkpt>
+    <trkpt lat="48.393851" lon="17.334013"><ele>342</ele></trkpt>
+    <trkpt lat="48.393917" lon="17.333994"><ele>342</ele></trkpt>
+    <trkpt lat="48.393928" lon="17.333852"><ele>342</ele></trkpt>
+    <trkpt lat="48.394131" lon="17.333649"><ele>343</ele></trkpt>
+    <trkpt lat="48.394219" lon="17.333259"><ele>343</ele></trkpt>
+    <trkpt lat="48.394331" lon="17.333188"><ele>343</ele></trkpt>
+    <trkpt lat="48.394529" lon="17.333261"><ele>344</ele></trkpt>
+    <trkpt lat="48.394776" lon="17.332101"><ele>343</ele></trkpt>
+    <trkpt lat="48.394947" lon="17.332120"><ele>342</ele></trkpt>
   </trkseg></trk>
   <trk><name>Červený Kameň z Častej</name><desc>cerveny-kamen-piesok-chata-uk</desc><trkseg>
     <trkpt lat="48.381725" lon="17.284285"><ele>425</ele></trkpt>

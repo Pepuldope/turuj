@@ -302,9 +302,10 @@
     <trkpt lat="48.749159" lon="21.232212"><ele>240</ele></trkpt>
     <trkpt lat="48.748925" lon="21.232047"><ele>241</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Košický hrad</name><desc>kosicky-hrad-prechadzka</desc><trkseg>
-    <trkpt lat="48.763754" lon="21.226612"><ele>411</ele></trkpt>
-    <trkpt lat="48.763817" lon="21.226638"><ele>412</ele></trkpt>
+  <trk><name>Košický hrad</name><desc>kosicky-hrad-prechadzka-2</desc><trkseg>
+    <trkpt lat="48.763785" lon="21.225637"><ele>401</ele></trkpt>
+    <trkpt lat="48.763612" lon="21.225891"><ele>401</ele></trkpt>
+    <trkpt lat="48.763657" lon="21.225952"><ele>403</ele></trkpt>
     <trkpt lat="48.764011" lon="21.227538"><ele>418</ele></trkpt>
     <trkpt lat="48.764034" lon="21.227937"><ele>422</ele></trkpt>
     <trkpt lat="48.764007" lon="21.229885"><ele>429</ele></trkpt>
@@ -367,7 +368,8 @@
     <trkpt lat="48.756790" lon="21.234996"><ele>372</ele></trkpt>
     <trkpt lat="48.756810" lon="21.234935"><ele>372</ele></trkpt>
     <trkpt lat="48.756912" lon="21.234972"><ele>375</ele></trkpt>
-    <trkpt lat="48.757286" lon="21.234506"><ele>379</ele></trkpt>
+    <trkpt lat="48.757028" lon="21.234862"><ele>377</ele></trkpt>
+    <trkpt lat="48.757137" lon="21.234665"><ele>377</ele></trkpt>
     <trkpt lat="48.757443" lon="21.234272"><ele>380</ele></trkpt>
     <trkpt lat="48.757583" lon="21.233823"><ele>384</ele></trkpt>
     <trkpt lat="48.757554" lon="21.233577"><ele>385</ele></trkpt>
@@ -379,24 +381,18 @@
     <trkpt lat="48.758518" lon="21.231613"><ele>411</ele></trkpt>
     <trkpt lat="48.759091" lon="21.230984"><ele>405</ele></trkpt>
     <trkpt lat="48.759302" lon="21.230600"><ele>399</ele></trkpt>
+    <trkpt lat="48.759766" lon="21.230217"><ele>398</ele></trkpt>
     <trkpt lat="48.759891" lon="21.230132"><ele>401</ele></trkpt>
     <trkpt lat="48.760250" lon="21.230077"><ele>407</ele></trkpt>
-    <trkpt lat="48.760669" lon="21.229758"><ele>403</ele></trkpt>
-    <trkpt lat="48.760692" lon="21.229860"><ele>404</ele></trkpt>
-    <trkpt lat="48.760879" lon="21.230096"><ele>406</ele></trkpt>
-    <trkpt lat="48.761195" lon="21.230371"><ele>410</ele></trkpt>
-    <trkpt lat="48.761705" lon="21.229894"><ele>409</ele></trkpt>
-    <trkpt lat="48.762308" lon="21.229997"><ele>414</ele></trkpt>
-    <trkpt lat="48.762463" lon="21.230089"><ele>416</ele></trkpt>
-    <trkpt lat="48.762659" lon="21.229664"><ele>415</ele></trkpt>
-    <trkpt lat="48.762803" lon="21.229062"><ele>416</ele></trkpt>
-    <trkpt lat="48.762925" lon="21.228798"><ele>415</ele></trkpt>
-    <trkpt lat="48.763111" lon="21.228235"><ele>415</ele></trkpt>
-    <trkpt lat="48.763247" lon="21.227635"><ele>413</ele></trkpt>
-    <trkpt lat="48.763330" lon="21.227398"><ele>411</ele></trkpt>
-    <trkpt lat="48.763403" lon="21.227308"><ele>411</ele></trkpt>
-    <trkpt lat="48.763707" lon="21.226615"><ele>410</ele></trkpt>
-    <trkpt lat="48.763754" lon="21.226612"><ele>411</ele></trkpt>
+    <trkpt lat="48.760532" lon="21.229840"><ele>404</ele></trkpt>
+    <trkpt lat="48.761050" lon="21.229494"><ele>395</ele></trkpt>
+    <trkpt lat="48.761170" lon="21.229268"><ele>389</ele></trkpt>
+    <trkpt lat="48.761479" lon="21.229215"><ele>392</ele></trkpt>
+    <trkpt lat="48.761649" lon="21.229080"><ele>393</ele></trkpt>
+    <trkpt lat="48.762567" lon="21.227579"><ele>396</ele></trkpt>
+    <trkpt lat="48.763514" lon="21.225760"><ele>399</ele></trkpt>
+    <trkpt lat="48.763612" lon="21.225891"><ele>401</ele></trkpt>
+    <trkpt lat="48.763785" lon="21.225637"><ele>401</ele></trkpt>
   </trkseg></trk>
   <trk><name>Košický hrad</name><desc>kosicky-hrad-tahanovce</desc><trkseg>
     <trkpt lat="48.756803" lon="21.252954"><ele>216</ele></trkpt>

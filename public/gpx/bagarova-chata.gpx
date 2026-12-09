@@ -232,14 +232,25 @@
     <trkpt lat="49.106842" lon="18.882768"><ele>690</ele></trkpt>
     <trkpt lat="49.106653" lon="18.883253"><ele>693</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Bagarova chata</name><desc>bagarova-chata-martinske-hole-chaty</desc><trkseg>
-    <trkpt lat="49.094479" lon="18.833898"><ele>1261</ele></trkpt>
-    <trkpt lat="49.094793" lon="18.833701"><ele>1266</ele></trkpt>
-    <trkpt lat="49.094969" lon="18.832836"><ele>1281</ele></trkpt>
-    <trkpt lat="49.095099" lon="18.832414"><ele>1282</ele></trkpt>
-    <trkpt lat="49.095002" lon="18.830983"><ele>1307</ele></trkpt>
-    <trkpt lat="49.094811" lon="18.830091"><ele>1321</ele></trkpt>
-    <trkpt lat="49.094807" lon="18.829894"><ele>1324</ele></trkpt>
+  <trk><name>Bagarova chata</name><desc>bagarova-chata-martinske-hole</desc><trkseg>
+    <trkpt lat="49.093155" lon="18.834890"><ele>1242</ele></trkpt>
+    <trkpt lat="49.093190" lon="18.834550"><ele>1244</ele></trkpt>
+    <trkpt lat="49.093499" lon="18.834179"><ele>1248</ele></trkpt>
+    <trkpt lat="49.093628" lon="18.834110"><ele>1248</ele></trkpt>
+    <trkpt lat="49.093684" lon="18.833923"><ele>1252</ele></trkpt>
+    <trkpt lat="49.093691" lon="18.833679"><ele>1256</ele></trkpt>
+    <trkpt lat="49.093552" lon="18.833443"><ele>1257</ele></trkpt>
+    <trkpt lat="49.093532" lon="18.833339"><ele>1258</ele></trkpt>
+    <trkpt lat="49.093538" lon="18.833073"><ele>1262</ele></trkpt>
+    <trkpt lat="49.093590" lon="18.832724"><ele>1267</ele></trkpt>
+    <trkpt lat="49.093727" lon="18.832421"><ele>1275</ele></trkpt>
+    <trkpt lat="49.093756" lon="18.832201"><ele>1280</ele></trkpt>
+    <trkpt lat="49.093862" lon="18.832049"><ele>1286</ele></trkpt>
+    <trkpt lat="49.093877" lon="18.831660"><ele>1291</ele></trkpt>
+    <trkpt lat="49.093913" lon="18.831495"><ele>1294</ele></trkpt>
+    <trkpt lat="49.094064" lon="18.831123"><ele>1301</ele></trkpt>
+    <trkpt lat="49.094128" lon="18.830786"><ele>1308</ele></trkpt>
+    <trkpt lat="49.094373" lon="18.830090"><ele>1321</ele></trkpt>
     <trkpt lat="49.094684" lon="18.829024"><ele>1338</ele></trkpt>
     <trkpt lat="49.094676" lon="18.828400"><ele>1347</ele></trkpt>
     <trkpt lat="49.094760" lon="18.827353"><ele>1362</ele></trkpt>
@@ -615,13 +626,24 @@
     <trkpt lat="49.094760" lon="18.827353"><ele>1362</ele></trkpt>
     <trkpt lat="49.094676" lon="18.828400"><ele>1347</ele></trkpt>
     <trkpt lat="49.094684" lon="18.829024"><ele>1338</ele></trkpt>
-    <trkpt lat="49.094807" lon="18.829894"><ele>1324</ele></trkpt>
-    <trkpt lat="49.094811" lon="18.830091"><ele>1321</ele></trkpt>
-    <trkpt lat="49.095002" lon="18.830983"><ele>1307</ele></trkpt>
-    <trkpt lat="49.095099" lon="18.832414"><ele>1282</ele></trkpt>
-    <trkpt lat="49.094969" lon="18.832836"><ele>1281</ele></trkpt>
-    <trkpt lat="49.094793" lon="18.833701"><ele>1266</ele></trkpt>
-    <trkpt lat="49.094479" lon="18.833898"><ele>1261</ele></trkpt>
+    <trkpt lat="49.094373" lon="18.830090"><ele>1321</ele></trkpt>
+    <trkpt lat="49.094128" lon="18.830786"><ele>1308</ele></trkpt>
+    <trkpt lat="49.094064" lon="18.831123"><ele>1301</ele></trkpt>
+    <trkpt lat="49.093913" lon="18.831495"><ele>1294</ele></trkpt>
+    <trkpt lat="49.093877" lon="18.831660"><ele>1291</ele></trkpt>
+    <trkpt lat="49.093862" lon="18.832049"><ele>1286</ele></trkpt>
+    <trkpt lat="49.093756" lon="18.832201"><ele>1280</ele></trkpt>
+    <trkpt lat="49.093727" lon="18.832421"><ele>1275</ele></trkpt>
+    <trkpt lat="49.093590" lon="18.832724"><ele>1267</ele></trkpt>
+    <trkpt lat="49.093538" lon="18.833073"><ele>1262</ele></trkpt>
+    <trkpt lat="49.093532" lon="18.833339"><ele>1258</ele></trkpt>
+    <trkpt lat="49.093552" lon="18.833443"><ele>1257</ele></trkpt>
+    <trkpt lat="49.093691" lon="18.833679"><ele>1256</ele></trkpt>
+    <trkpt lat="49.093684" lon="18.833923"><ele>1252</ele></trkpt>
+    <trkpt lat="49.093628" lon="18.834110"><ele>1248</ele></trkpt>
+    <trkpt lat="49.093499" lon="18.834179"><ele>1248</ele></trkpt>
+    <trkpt lat="49.093190" lon="18.834550"><ele>1244</ele></trkpt>
+    <trkpt lat="49.093155" lon="18.834890"><ele>1242</ele></trkpt>
   </trkseg></trk>
   <trk><name>Bagarova chata</name><desc>bagarova-chata-vyhliadkova-veza-spicak</desc><trkseg>
     <trkpt lat="49.172806" lon="18.855686"><ele>614</ele></trkpt>

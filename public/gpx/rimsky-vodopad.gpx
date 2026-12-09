@@ -71,34 +71,21 @@
     <trkpt lat="48.701454" lon="20.505107"><ele>331</ele></trkpt>
     <trkpt lat="48.701398" lon="20.504811"><ele>330</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Rímsky vodopád</name><desc>rimsky-vodopad-od-auta</desc><trkseg>
-    <trkpt lat="48.706260" lon="20.511995"><ele>366</ele></trkpt>
-    <trkpt lat="48.706670" lon="20.511982"><ele>363</ele></trkpt>
-    <trkpt lat="48.707044" lon="20.512039"><ele>363</ele></trkpt>
-    <trkpt lat="48.706474" lon="20.511664"><ele>364</ele></trkpt>
-    <trkpt lat="48.706171" lon="20.511271"><ele>360</ele></trkpt>
-    <trkpt lat="48.706220" lon="20.511091"><ele>360</ele></trkpt>
-    <trkpt lat="48.706225" lon="20.510807"><ele>358</ele></trkpt>
-    <trkpt lat="48.706404" lon="20.510790"><ele>362</ele></trkpt>
-    <trkpt lat="48.706482" lon="20.510745"><ele>361</ele></trkpt>
-    <trkpt lat="48.706528" lon="20.510659"><ele>359</ele></trkpt>
-    <trkpt lat="48.706581" lon="20.510439"><ele>358</ele></trkpt>
-    <trkpt lat="48.706573" lon="20.510343"><ele>357</ele></trkpt>
-    <trkpt lat="48.706433" lon="20.510113"><ele>357</ele></trkpt>
-    <trkpt lat="48.706571" lon="20.509944"><ele>357</ele></trkpt>
-    <trkpt lat="48.706847" lon="20.509930"><ele>358</ele></trkpt>
-    <trkpt lat="48.707201" lon="20.509619"><ele>369</ele></trkpt>
-    <trkpt lat="48.707396" lon="20.509750"><ele>370</ele></trkpt>
-    <trkpt lat="48.707670" lon="20.509825"><ele>374</ele></trkpt>
-    <trkpt lat="48.707940" lon="20.509565"><ele>377</ele></trkpt>
-    <trkpt lat="48.708377" lon="20.509399"><ele>382</ele></trkpt>
-    <trkpt lat="48.708629" lon="20.509350"><ele>387</ele></trkpt>
-    <trkpt lat="48.709508" lon="20.508931"><ele>397</ele></trkpt>
-    <trkpt lat="48.709530" lon="20.508846"><ele>396</ele></trkpt>
-    <trkpt lat="48.709687" lon="20.508801"><ele>394</ele></trkpt>
-    <trkpt lat="48.709985" lon="20.508842"><ele>387</ele></trkpt>
-    <trkpt lat="48.710172" lon="20.508743"><ele>386</ele></trkpt>
-    <trkpt lat="48.710332" lon="20.508978"><ele>393</ele></trkpt>
+  <trk><name>Rímsky vodopád</name><desc>rimsky-vodopad-od-auta-2</desc><trkseg>
+    <trkpt lat="48.705100" lon="20.508001"><ele>345</ele></trkpt>
+    <trkpt lat="48.705535" lon="20.507257"><ele>349</ele></trkpt>
+    <trkpt lat="48.706065" lon="20.507351"><ele>355</ele></trkpt>
+    <trkpt lat="48.706554" lon="20.507501"><ele>360</ele></trkpt>
+    <trkpt lat="48.706789" lon="20.507400"><ele>365</ele></trkpt>
+    <trkpt lat="48.707237" lon="20.506986"><ele>372</ele></trkpt>
+    <trkpt lat="48.707923" lon="20.506704"><ele>378</ele></trkpt>
+    <trkpt lat="48.708075" lon="20.506668"><ele>378</ele></trkpt>
+    <trkpt lat="48.708360" lon="20.506716"><ele>379</ele></trkpt>
+    <trkpt lat="48.708737" lon="20.507099"><ele>377</ele></trkpt>
+    <trkpt lat="48.709650" lon="20.508218"><ele>383</ele></trkpt>
+    <trkpt lat="48.709972" lon="20.508519"><ele>383</ele></trkpt>
+    <trkpt lat="48.710124" lon="20.508559"><ele>383</ele></trkpt>
+    <trkpt lat="48.710201" lon="20.508809"><ele>388</ele></trkpt>
     <trkpt lat="48.710423" lon="20.509043"><ele>395</ele></trkpt>
     <trkpt lat="48.710402" lon="20.509459"><ele>402</ele></trkpt>
     <trkpt lat="48.710342" lon="20.509777"><ele>401</ele></trkpt>
@@ -123,32 +110,19 @@
     <trkpt lat="48.710342" lon="20.509777"><ele>401</ele></trkpt>
     <trkpt lat="48.710402" lon="20.509459"><ele>402</ele></trkpt>
     <trkpt lat="48.710423" lon="20.509043"><ele>395</ele></trkpt>
-    <trkpt lat="48.710332" lon="20.508978"><ele>393</ele></trkpt>
-    <trkpt lat="48.710172" lon="20.508743"><ele>386</ele></trkpt>
-    <trkpt lat="48.709985" lon="20.508842"><ele>387</ele></trkpt>
-    <trkpt lat="48.709746" lon="20.508791"><ele>393</ele></trkpt>
-    <trkpt lat="48.709530" lon="20.508846"><ele>396</ele></trkpt>
-    <trkpt lat="48.709508" lon="20.508931"><ele>397</ele></trkpt>
-    <trkpt lat="48.708629" lon="20.509350"><ele>387</ele></trkpt>
-    <trkpt lat="48.708377" lon="20.509399"><ele>382</ele></trkpt>
-    <trkpt lat="48.707940" lon="20.509565"><ele>377</ele></trkpt>
-    <trkpt lat="48.707670" lon="20.509825"><ele>374</ele></trkpt>
-    <trkpt lat="48.707396" lon="20.509750"><ele>370</ele></trkpt>
-    <trkpt lat="48.707201" lon="20.509619"><ele>369</ele></trkpt>
-    <trkpt lat="48.706847" lon="20.509930"><ele>358</ele></trkpt>
-    <trkpt lat="48.706571" lon="20.509944"><ele>357</ele></trkpt>
-    <trkpt lat="48.706433" lon="20.510113"><ele>357</ele></trkpt>
-    <trkpt lat="48.706573" lon="20.510343"><ele>357</ele></trkpt>
-    <trkpt lat="48.706581" lon="20.510439"><ele>358</ele></trkpt>
-    <trkpt lat="48.706528" lon="20.510659"><ele>359</ele></trkpt>
-    <trkpt lat="48.706482" lon="20.510745"><ele>361</ele></trkpt>
-    <trkpt lat="48.706404" lon="20.510790"><ele>362</ele></trkpt>
-    <trkpt lat="48.706225" lon="20.510807"><ele>358</ele></trkpt>
-    <trkpt lat="48.706220" lon="20.511091"><ele>360</ele></trkpt>
-    <trkpt lat="48.706171" lon="20.511271"><ele>360</ele></trkpt>
-    <trkpt lat="48.706474" lon="20.511664"><ele>364</ele></trkpt>
-    <trkpt lat="48.707044" lon="20.512039"><ele>363</ele></trkpt>
-    <trkpt lat="48.706670" lon="20.511982"><ele>363</ele></trkpt>
-    <trkpt lat="48.706260" lon="20.511995"><ele>366</ele></trkpt>
+    <trkpt lat="48.710201" lon="20.508809"><ele>388</ele></trkpt>
+    <trkpt lat="48.710124" lon="20.508559"><ele>383</ele></trkpt>
+    <trkpt lat="48.709972" lon="20.508519"><ele>383</ele></trkpt>
+    <trkpt lat="48.709650" lon="20.508218"><ele>383</ele></trkpt>
+    <trkpt lat="48.708737" lon="20.507099"><ele>377</ele></trkpt>
+    <trkpt lat="48.708360" lon="20.506716"><ele>379</ele></trkpt>
+    <trkpt lat="48.708075" lon="20.506668"><ele>378</ele></trkpt>
+    <trkpt lat="48.707923" lon="20.506704"><ele>378</ele></trkpt>
+    <trkpt lat="48.707237" lon="20.506986"><ele>372</ele></trkpt>
+    <trkpt lat="48.706789" lon="20.507400"><ele>365</ele></trkpt>
+    <trkpt lat="48.706554" lon="20.507501"><ele>360</ele></trkpt>
+    <trkpt lat="48.706065" lon="20.507351"><ele>355</ele></trkpt>
+    <trkpt lat="48.705535" lon="20.507257"><ele>349</ele></trkpt>
+    <trkpt lat="48.705100" lon="20.508001"><ele>345</ele></trkpt>
   </trkseg></trk>
 </gpx>

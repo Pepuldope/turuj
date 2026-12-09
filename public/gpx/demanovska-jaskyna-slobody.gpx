@@ -2,10 +2,12 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Demänovská jaskyňa Slobody</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Demänovská jaskyňa Slobody</name><desc>demanovska-jaskyna-slobody</desc><trkseg>
-    <trkpt lat="48.998505" lon="19.583134"><ele>826</ele></trkpt>
-    <trkpt lat="48.998432" lon="19.583483"><ele>828</ele></trkpt>
-    <trkpt lat="48.998055" lon="19.583310"><ele>824</ele></trkpt>
-    <trkpt lat="48.997794" lon="19.583344"><ele>829</ele></trkpt>
+    <trkpt lat="48.997366" lon="19.583061"><ele>840</ele></trkpt>
+    <trkpt lat="48.997211" lon="19.583350"><ele>843</ele></trkpt>
+    <trkpt lat="48.997266" lon="19.583696"><ele>844</ele></trkpt>
+    <trkpt lat="48.997332" lon="19.583742"><ele>843</ele></trkpt>
+    <trkpt lat="48.997479" lon="19.583621"><ele>834</ele></trkpt>
+    <trkpt lat="48.997640" lon="19.583592"><ele>831</ele></trkpt>
     <trkpt lat="48.997701" lon="19.583490"><ele>830</ele></trkpt>
     <trkpt lat="48.997798" lon="19.584029"><ele>845</ele></trkpt>
     <trkpt lat="48.997853" lon="19.584103"><ele>849</ele></trkpt>
@@ -43,10 +45,12 @@
     <trkpt lat="48.997853" lon="19.584103"><ele>849</ele></trkpt>
     <trkpt lat="48.997798" lon="19.584029"><ele>845</ele></trkpt>
     <trkpt lat="48.997701" lon="19.583490"><ele>830</ele></trkpt>
-    <trkpt lat="48.997794" lon="19.583344"><ele>829</ele></trkpt>
-    <trkpt lat="48.998055" lon="19.583310"><ele>824</ele></trkpt>
-    <trkpt lat="48.998432" lon="19.583483"><ele>828</ele></trkpt>
-    <trkpt lat="48.998505" lon="19.583134"><ele>826</ele></trkpt>
+    <trkpt lat="48.997640" lon="19.583592"><ele>831</ele></trkpt>
+    <trkpt lat="48.997479" lon="19.583621"><ele>834</ele></trkpt>
+    <trkpt lat="48.997332" lon="19.583742"><ele>843</ele></trkpt>
+    <trkpt lat="48.997266" lon="19.583696"><ele>844</ele></trkpt>
+    <trkpt lat="48.997211" lon="19.583350"><ele>843</ele></trkpt>
+    <trkpt lat="48.997366" lon="19.583061"><ele>840</ele></trkpt>
   </trkseg></trk>
   <trk><name>Demänovská jaskyňa Slobody</name><desc>demanovska-jaskyna-slobody-lucky-chata</desc><trkseg>
     <trkpt lat="48.981258" lon="19.592461"><ele>929</ele></trkpt>

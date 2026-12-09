@@ -2,9 +2,17 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrad Devín</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Devín</name><desc>devin</desc><trkseg>
-    <trkpt lat="48.173985" lon="16.982692"><ele>154</ele></trkpt>
-    <trkpt lat="48.173714" lon="16.982998"><ele>154</ele></trkpt>
-    <trkpt lat="48.173682" lon="16.982901"><ele>154</ele></trkpt>
+    <trkpt lat="48.173364" lon="16.986841"><ele>158</ele></trkpt>
+    <trkpt lat="48.173466" lon="16.986763"><ele>158</ele></trkpt>
+    <trkpt lat="48.173331" lon="16.986473"><ele>157</ele></trkpt>
+    <trkpt lat="48.173191" lon="16.986063"><ele>159</ele></trkpt>
+    <trkpt lat="48.173154" lon="16.985638"><ele>156</ele></trkpt>
+    <trkpt lat="48.172998" lon="16.985057"><ele>154</ele></trkpt>
+    <trkpt lat="48.173187" lon="16.984965"><ele>155</ele></trkpt>
+    <trkpt lat="48.173708" lon="16.984599"><ele>154</ele></trkpt>
+    <trkpt lat="48.173550" lon="16.984125"><ele>155</ele></trkpt>
+    <trkpt lat="48.173733" lon="16.983670"><ele>154</ele></trkpt>
+    <trkpt lat="48.173763" lon="16.983493"><ele>154</ele></trkpt>
     <trkpt lat="48.173658" lon="16.982929"><ele>154</ele></trkpt>
     <trkpt lat="48.173290" lon="16.981824"><ele>162</ele></trkpt>
     <trkpt lat="48.173273" lon="16.981678"><ele>165</ele></trkpt>
@@ -28,16 +36,23 @@
     <trkpt lat="48.174335" lon="16.979437"><ele>155</ele></trkpt>
     <trkpt lat="48.174538" lon="16.979173"><ele>153</ele></trkpt>
     <trkpt lat="48.174699" lon="16.979367"><ele>150</ele></trkpt>
-    <trkpt lat="48.174925" lon="16.979841"><ele>151</ele></trkpt>
+    <trkpt lat="48.174904" lon="16.979758"><ele>151</ele></trkpt>
     <trkpt lat="48.174925" lon="16.979958"><ele>152</ele></trkpt>
-    <trkpt lat="48.174340" lon="16.980647"><ele>155</ele></trkpt>
     <trkpt lat="48.173967" lon="16.981042"><ele>162</ele></trkpt>
     <trkpt lat="48.173273" lon="16.981678"><ele>165</ele></trkpt>
     <trkpt lat="48.173290" lon="16.981824"><ele>162</ele></trkpt>
     <trkpt lat="48.173658" lon="16.982929"><ele>154</ele></trkpt>
-    <trkpt lat="48.173682" lon="16.982901"><ele>154</ele></trkpt>
-    <trkpt lat="48.173714" lon="16.982998"><ele>154</ele></trkpt>
-    <trkpt lat="48.173985" lon="16.982692"><ele>154</ele></trkpt>
+    <trkpt lat="48.173763" lon="16.983493"><ele>154</ele></trkpt>
+    <trkpt lat="48.173733" lon="16.983670"><ele>154</ele></trkpt>
+    <trkpt lat="48.173550" lon="16.984125"><ele>155</ele></trkpt>
+    <trkpt lat="48.173708" lon="16.984599"><ele>154</ele></trkpt>
+    <trkpt lat="48.173187" lon="16.984965"><ele>155</ele></trkpt>
+    <trkpt lat="48.172998" lon="16.985057"><ele>154</ele></trkpt>
+    <trkpt lat="48.173154" lon="16.985638"><ele>156</ele></trkpt>
+    <trkpt lat="48.173191" lon="16.986063"><ele>159</ele></trkpt>
+    <trkpt lat="48.173331" lon="16.986473"><ele>157</ele></trkpt>
+    <trkpt lat="48.173466" lon="16.986763"><ele>158</ele></trkpt>
+    <trkpt lat="48.173364" lon="16.986841"><ele>158</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Devín</name><desc>devin-pod-devinskou-kobylou</desc><trkseg>
     <trkpt lat="48.183595" lon="16.982654"><ele>248</ele></trkpt>

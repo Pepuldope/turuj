@@ -394,26 +394,32 @@
     <trkpt lat="48.174339" lon="17.073840"><ele>195</ele></trkpt>
     <trkpt lat="48.174274" lon="17.073864"><ele>194</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Rozhľadňa Americké námestie</name><desc>rozhladna-americke-namestie-prechadzka</desc><trkseg>
-    <trkpt lat="48.182914" lon="17.094782"><ele>437</ele></trkpt>
-    <trkpt lat="48.183010" lon="17.094466"><ele>439</ele></trkpt>
-    <trkpt lat="48.182997" lon="17.094324"><ele>439</ele></trkpt>
-    <trkpt lat="48.183123" lon="17.094181"><ele>441</ele></trkpt>
-    <trkpt lat="48.183155" lon="17.093876"><ele>443</ele></trkpt>
-    <trkpt lat="48.182816" lon="17.093140"><ele>440</ele></trkpt>
-    <trkpt lat="48.182560" lon="17.091841"><ele>430</ele></trkpt>
-    <trkpt lat="48.182446" lon="17.091736"><ele>428</ele></trkpt>
-    <trkpt lat="48.181773" lon="17.091525"><ele>430</ele></trkpt>
-    <trkpt lat="48.181455" lon="17.091375"><ele>427</ele></trkpt>
-    <trkpt lat="48.181279" lon="17.091195"><ele>419</ele></trkpt>
+  <trk><name>Rozhľadňa Americké námestie</name><desc>rozhladna-americke-namestie-prechadzka-2</desc><trkseg>
+    <trkpt lat="48.181685" lon="17.097564"><ele>400</ele></trkpt>
+    <trkpt lat="48.181742" lon="17.097551"><ele>402</ele></trkpt>
+    <trkpt lat="48.181824" lon="17.096728"><ele>420</ele></trkpt>
+    <trkpt lat="48.181768" lon="17.096073"><ele>422</ele></trkpt>
+    <trkpt lat="48.181700" lon="17.095697"><ele>424</ele></trkpt>
+    <trkpt lat="48.181458" lon="17.095032"><ele>425</ele></trkpt>
+    <trkpt lat="48.181246" lon="17.094606"><ele>430</ele></trkpt>
+    <trkpt lat="48.181037" lon="17.094292"><ele>439</ele></trkpt>
+    <trkpt lat="48.180517" lon="17.093798"><ele>437</ele></trkpt>
+    <trkpt lat="48.180474" lon="17.093659"><ele>435</ele></trkpt>
+    <trkpt lat="48.180495" lon="17.093359"><ele>434</ele></trkpt>
+    <trkpt lat="48.180644" lon="17.092909"><ele>431</ele></trkpt>
+    <trkpt lat="48.180747" lon="17.092418"><ele>434</ele></trkpt>
+    <trkpt lat="48.180877" lon="17.092098"><ele>434</ele></trkpt>
+    <trkpt lat="48.181060" lon="17.091766"><ele>424</ele></trkpt>
+    <trkpt lat="48.181126" lon="17.091504"><ele>416</ele></trkpt>
+    <trkpt lat="48.181132" lon="17.091142"><ele>411</ele></trkpt>
+    <trkpt lat="48.181092" lon="17.090937"><ele>413</ele></trkpt>
     <trkpt lat="48.180827" lon="17.090557"><ele>408</ele></trkpt>
     <trkpt lat="48.180751" lon="17.090342"><ele>408</ele></trkpt>
-    <trkpt lat="48.180720" lon="17.089880"><ele>406</ele></trkpt>
-    <trkpt lat="48.180581" lon="17.089233"><ele>405</ele></trkpt>
+    <trkpt lat="48.180693" lon="17.089712"><ele>404</ele></trkpt>
+    <trkpt lat="48.180532" lon="17.089094"><ele>406</ele></trkpt>
     <trkpt lat="48.180465" lon="17.088992"><ele>406</ele></trkpt>
-    <trkpt lat="48.180276" lon="17.088904"><ele>405</ele></trkpt>
-    <trkpt lat="48.180189" lon="17.088807"><ele>404</ele></trkpt>
-    <trkpt lat="48.180152" lon="17.088674"><ele>402</ele></trkpt>
+    <trkpt lat="48.180233" lon="17.088866"><ele>405</ele></trkpt>
+    <trkpt lat="48.180163" lon="17.088734"><ele>403</ele></trkpt>
     <trkpt lat="48.180151" lon="17.088267"><ele>396</ele></trkpt>
     <trkpt lat="48.179954" lon="17.087696"><ele>382</ele></trkpt>
     <trkpt lat="48.179842" lon="17.087165"><ele>377</ele></trkpt>
@@ -457,6 +463,7 @@
     <trkpt lat="48.177115" lon="17.094392"><ele>380</ele></trkpt>
     <trkpt lat="48.177527" lon="17.095190"><ele>381</ele></trkpt>
     <trkpt lat="48.177733" lon="17.095405"><ele>391</ele></trkpt>
+    <trkpt lat="48.178174" lon="17.095559"><ele>395</ele></trkpt>
     <trkpt lat="48.178517" lon="17.095662"><ele>395</ele></trkpt>
     <trkpt lat="48.179221" lon="17.095705"><ele>400</ele></trkpt>
     <trkpt lat="48.179433" lon="17.095769"><ele>399</ele></trkpt>
@@ -467,12 +474,5 @@
     <trkpt lat="48.180847" lon="17.096847"><ele>407</ele></trkpt>
     <trkpt lat="48.181043" lon="17.096951"><ele>405</ele></trkpt>
     <trkpt lat="48.181685" lon="17.097564"><ele>400</ele></trkpt>
-    <trkpt lat="48.182043" lon="17.097523"><ele>409</ele></trkpt>
-    <trkpt lat="48.182227" lon="17.096838"><ele>427</ele></trkpt>
-    <trkpt lat="48.182304" lon="17.096405"><ele>434</ele></trkpt>
-    <trkpt lat="48.182388" lon="17.095554"><ele>437</ele></trkpt>
-    <trkpt lat="48.182438" lon="17.095371"><ele>435</ele></trkpt>
-    <trkpt lat="48.182344" lon="17.095250"><ele>433</ele></trkpt>
-    <trkpt lat="48.182914" lon="17.094782"><ele>437</ele></trkpt>
   </trkseg></trk>
 </gpx>

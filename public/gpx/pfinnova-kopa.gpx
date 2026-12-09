@@ -2,7 +2,19 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Pfinnova kopa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Pfinnova kopa</name><desc>pfinnova-kopa</desc><trkseg>
-    <trkpt lat="49.141015" lon="20.220360"><ele>1022</ele></trkpt>
+    <trkpt lat="49.139278" lon="20.222155"><ele>996</ele></trkpt>
+    <trkpt lat="49.139238" lon="20.221925"><ele>996</ele></trkpt>
+    <trkpt lat="49.139246" lon="20.221794"><ele>997</ele></trkpt>
+    <trkpt lat="49.139317" lon="20.221523"><ele>999</ele></trkpt>
+    <trkpt lat="49.139483" lon="20.221275"><ele>1002</ele></trkpt>
+    <trkpt lat="49.139749" lon="20.221085"><ele>1004</ele></trkpt>
+    <trkpt lat="49.139763" lon="20.221000"><ele>1004</ele></trkpt>
+    <trkpt lat="49.139889" lon="20.220953"><ele>1005</ele></trkpt>
+    <trkpt lat="49.139871" lon="20.220827"><ele>1005</ele></trkpt>
+    <trkpt lat="49.140159" lon="20.220736"><ele>1011</ele></trkpt>
+    <trkpt lat="49.140398" lon="20.220511"><ele>1015</ele></trkpt>
+    <trkpt lat="49.140720" lon="20.220319"><ele>1017</ele></trkpt>
+    <trkpt lat="49.140962" lon="20.220341"><ele>1021</ele></trkpt>
     <trkpt lat="49.141157" lon="20.220402"><ele>1023</ele></trkpt>
     <trkpt lat="49.141357" lon="20.220557"><ele>1024</ele></trkpt>
     <trkpt lat="49.141453" lon="20.220722"><ele>1026</ele></trkpt>
@@ -690,6 +702,18 @@
     <trkpt lat="49.141453" lon="20.220722"><ele>1026</ele></trkpt>
     <trkpt lat="49.141357" lon="20.220557"><ele>1024</ele></trkpt>
     <trkpt lat="49.141157" lon="20.220402"><ele>1023</ele></trkpt>
-    <trkpt lat="49.141015" lon="20.220360"><ele>1022</ele></trkpt>
+    <trkpt lat="49.140962" lon="20.220341"><ele>1021</ele></trkpt>
+    <trkpt lat="49.140720" lon="20.220319"><ele>1017</ele></trkpt>
+    <trkpt lat="49.140398" lon="20.220511"><ele>1015</ele></trkpt>
+    <trkpt lat="49.140159" lon="20.220736"><ele>1011</ele></trkpt>
+    <trkpt lat="49.139871" lon="20.220827"><ele>1005</ele></trkpt>
+    <trkpt lat="49.139889" lon="20.220953"><ele>1005</ele></trkpt>
+    <trkpt lat="49.139763" lon="20.221000"><ele>1004</ele></trkpt>
+    <trkpt lat="49.139749" lon="20.221085"><ele>1004</ele></trkpt>
+    <trkpt lat="49.139483" lon="20.221275"><ele>1002</ele></trkpt>
+    <trkpt lat="49.139317" lon="20.221523"><ele>999</ele></trkpt>
+    <trkpt lat="49.139246" lon="20.221794"><ele>997</ele></trkpt>
+    <trkpt lat="49.139238" lon="20.221925"><ele>996</ele></trkpt>
+    <trkpt lat="49.139278" lon="20.222155"><ele>996</ele></trkpt>
   </trkseg></trk>
 </gpx>

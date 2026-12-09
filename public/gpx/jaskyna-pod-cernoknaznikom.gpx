@@ -2,7 +2,12 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Jaskyňa pod Černokňažníkom</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Jaskyňa pod Černokňažníkom</name><desc>jaskyna-pod-cernoknaznikom</desc><trkseg>
-    <trkpt lat="49.139909" lon="18.508641"><ele>380</ele></trkpt>
+    <trkpt lat="49.139702" lon="18.510939"><ele>381</ele></trkpt>
+    <trkpt lat="49.139610" lon="18.510863"><ele>385</ele></trkpt>
+    <trkpt lat="49.139399" lon="18.510565"><ele>404</ele></trkpt>
+    <trkpt lat="49.139406" lon="18.509978"><ele>425</ele></trkpt>
+    <trkpt lat="49.139558" lon="18.509466"><ele>411</ele></trkpt>
+    <trkpt lat="49.139887" lon="18.508776"><ele>382</ele></trkpt>
     <trkpt lat="49.139903" lon="18.508423"><ele>379</ele></trkpt>
     <trkpt lat="49.139810" lon="18.508435"><ele>379</ele></trkpt>
     <trkpt lat="49.139743" lon="18.508597"><ele>379</ele></trkpt>
@@ -42,7 +47,12 @@
     <trkpt lat="49.139743" lon="18.508597"><ele>379</ele></trkpt>
     <trkpt lat="49.139810" lon="18.508435"><ele>379</ele></trkpt>
     <trkpt lat="49.139903" lon="18.508423"><ele>379</ele></trkpt>
-    <trkpt lat="49.139909" lon="18.508641"><ele>380</ele></trkpt>
+    <trkpt lat="49.139887" lon="18.508776"><ele>382</ele></trkpt>
+    <trkpt lat="49.139558" lon="18.509466"><ele>411</ele></trkpt>
+    <trkpt lat="49.139406" lon="18.509978"><ele>425</ele></trkpt>
+    <trkpt lat="49.139399" lon="18.510565"><ele>404</ele></trkpt>
+    <trkpt lat="49.139610" lon="18.510863"><ele>385</ele></trkpt>
+    <trkpt lat="49.139702" lon="18.510939"><ele>381</ele></trkpt>
   </trkseg></trk>
   <trk><name>Jaskyňa pod Černokňažníkom</name><desc>jaskyna-pod-cernoknaznikom-maninska-tiesnava-kemp</desc><trkseg>
     <trkpt lat="49.144048" lon="18.497244"><ele>336</ele></trkpt>

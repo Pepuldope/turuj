@@ -2,14 +2,25 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Ľubovniansky hrad</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Ľubovniansky hrad</name><desc>lubovniansky-hrad</desc><trkseg>
-    <trkpt lat="49.314247" lon="20.698593"><ele>631</ele></trkpt>
-    <trkpt lat="49.314327" lon="20.698377"><ele>632</ele></trkpt>
-    <trkpt lat="49.314442" lon="20.698282"><ele>634</ele></trkpt>
+    <trkpt lat="49.316720" lon="20.693372"><ele>599</ele></trkpt>
+    <trkpt lat="49.316653" lon="20.693603"><ele>600</ele></trkpt>
+    <trkpt lat="49.316768" lon="20.693671"><ele>603</ele></trkpt>
+    <trkpt lat="49.316606" lon="20.694468"><ele>608</ele></trkpt>
+    <trkpt lat="49.316645" lon="20.694532"><ele>609</ele></trkpt>
+    <trkpt lat="49.316558" lon="20.694770"><ele>613</ele></trkpt>
+    <trkpt lat="49.316376" lon="20.695018"><ele>616</ele></trkpt>
+    <trkpt lat="49.315891" lon="20.695424"><ele>616</ele></trkpt>
+    <trkpt lat="49.315208" lon="20.696382"><ele>626</ele></trkpt>
+    <trkpt lat="49.315042" lon="20.696718"><ele>631</ele></trkpt>
+    <trkpt lat="49.314866" lon="20.697298"><ele>639</ele></trkpt>
+    <trkpt lat="49.314499" lon="20.698074"><ele>635</ele></trkpt>
+    <trkpt lat="49.314447" lon="20.698255"><ele>634</ele></trkpt>
     <trkpt lat="49.314332" lon="20.698805"><ele>632</ele></trkpt>
     <trkpt lat="49.314477" lon="20.698988"><ele>636</ele></trkpt>
     <trkpt lat="49.314715" lon="20.699087"><ele>647</ele></trkpt>
     <trkpt lat="49.314838" lon="20.698497"><ele>654</ele></trkpt>
-    <trkpt lat="49.314918" lon="20.698456"><ele>656</ele></trkpt>
+    <trkpt lat="49.314892" lon="20.698440"><ele>655</ele></trkpt>
+    <trkpt lat="49.314934" lon="20.698499"><ele>657</ele></trkpt>
     <trkpt lat="49.314977" lon="20.699616"><ele>663</ele></trkpt>
     <trkpt lat="49.314907" lon="20.699935"><ele>659</ele></trkpt>
     <trkpt lat="49.315003" lon="20.700130"><ele>663</ele></trkpt>
@@ -31,14 +42,25 @@
     <trkpt lat="49.315003" lon="20.700130"><ele>663</ele></trkpt>
     <trkpt lat="49.314907" lon="20.699935"><ele>659</ele></trkpt>
     <trkpt lat="49.314977" lon="20.699616"><ele>663</ele></trkpt>
-    <trkpt lat="49.314918" lon="20.698456"><ele>656</ele></trkpt>
+    <trkpt lat="49.314934" lon="20.698499"><ele>657</ele></trkpt>
+    <trkpt lat="49.314892" lon="20.698440"><ele>655</ele></trkpt>
     <trkpt lat="49.314838" lon="20.698497"><ele>654</ele></trkpt>
     <trkpt lat="49.314715" lon="20.699087"><ele>647</ele></trkpt>
     <trkpt lat="49.314477" lon="20.698988"><ele>636</ele></trkpt>
     <trkpt lat="49.314332" lon="20.698805"><ele>632</ele></trkpt>
-    <trkpt lat="49.314442" lon="20.698282"><ele>634</ele></trkpt>
-    <trkpt lat="49.314327" lon="20.698377"><ele>632</ele></trkpt>
-    <trkpt lat="49.314247" lon="20.698593"><ele>631</ele></trkpt>
+    <trkpt lat="49.314447" lon="20.698255"><ele>634</ele></trkpt>
+    <trkpt lat="49.314499" lon="20.698074"><ele>635</ele></trkpt>
+    <trkpt lat="49.314866" lon="20.697298"><ele>639</ele></trkpt>
+    <trkpt lat="49.315042" lon="20.696718"><ele>631</ele></trkpt>
+    <trkpt lat="49.315208" lon="20.696382"><ele>626</ele></trkpt>
+    <trkpt lat="49.315891" lon="20.695424"><ele>616</ele></trkpt>
+    <trkpt lat="49.316376" lon="20.695018"><ele>616</ele></trkpt>
+    <trkpt lat="49.316558" lon="20.694770"><ele>613</ele></trkpt>
+    <trkpt lat="49.316645" lon="20.694532"><ele>609</ele></trkpt>
+    <trkpt lat="49.316606" lon="20.694468"><ele>608</ele></trkpt>
+    <trkpt lat="49.316768" lon="20.693671"><ele>603</ele></trkpt>
+    <trkpt lat="49.316653" lon="20.693603"><ele>600</ele></trkpt>
+    <trkpt lat="49.316720" lon="20.693372"><ele>599</ele></trkpt>
   </trkseg></trk>
   <trk><name>Ľubovniansky hrad</name><desc>lubovniansky-hrad-pasternik</desc><trkseg>
     <trkpt lat="49.315983" lon="20.688932"><ele>557</ele></trkpt>

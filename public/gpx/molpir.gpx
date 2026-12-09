@@ -66,8 +66,10 @@
     <trkpt lat="48.506225" lon="17.430286"><ele>230</ele></trkpt>
     <trkpt lat="48.505987" lon="17.430104"><ele>230</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Molpír</name><desc>molpir-prechadzka</desc><trkseg>
-    <trkpt lat="48.509783" lon="17.431449"><ele>245</ele></trkpt>
+  <trk><name>Molpír</name><desc>molpir-prechadzka-2</desc><trkseg>
+    <trkpt lat="48.509567" lon="17.432320"><ele>242</ele></trkpt>
+    <trkpt lat="48.509676" lon="17.431782"><ele>245</ele></trkpt>
+    <trkpt lat="48.509672" lon="17.431605"><ele>244</ele></trkpt>
     <trkpt lat="48.510001" lon="17.431178"><ele>248</ele></trkpt>
     <trkpt lat="48.510017" lon="17.430918"><ele>250</ele></trkpt>
     <trkpt lat="48.509931" lon="17.430430"><ele>255</ele></trkpt>
@@ -138,12 +140,10 @@
     <trkpt lat="48.507370" lon="17.431105"><ele>230</ele></trkpt>
     <trkpt lat="48.508127" lon="17.431915"><ele>230</ele></trkpt>
     <trkpt lat="48.508390" lon="17.432259"><ele>232</ele></trkpt>
-    <trkpt lat="48.508836" lon="17.431845"><ele>236</ele></trkpt>
+    <trkpt lat="48.508781" lon="17.431875"><ele>235</ele></trkpt>
     <trkpt lat="48.509126" lon="17.431819"><ele>239</ele></trkpt>
-    <trkpt lat="48.509162" lon="17.431875"><ele>239</ele></trkpt>
-    <trkpt lat="48.509676" lon="17.431782"><ele>245</ele></trkpt>
-    <trkpt lat="48.509672" lon="17.431605"><ele>244</ele></trkpt>
-    <trkpt lat="48.509783" lon="17.431449"><ele>245</ele></trkpt>
+    <trkpt lat="48.509305" lon="17.432066"><ele>239</ele></trkpt>
+    <trkpt lat="48.509567" lon="17.432320"><ele>242</ele></trkpt>
   </trkseg></trk>
   <trk><name>Molpír</name><desc>molpir-smolenice-razcestie-na-ina-cesta</desc><trkseg>
     <trkpt lat="48.505987" lon="17.430104"><ele>230</ele></trkpt>

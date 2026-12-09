@@ -535,7 +535,8 @@
     <trkpt lat="49.243814" lon="21.032717"><ele>654</ele></trkpt>
     <trkpt lat="49.243903" lon="21.033690"><ele>651</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Liberšar</name><desc>libersar-prechadzka</desc><trkseg>
+  <trk><name>Liberšar</name><desc>libersar-prechadzka-2</desc><trkseg>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
     <trkpt lat="49.194192" lon="20.960495"><ele>504</ele></trkpt>
     <trkpt lat="49.194093" lon="20.960145"><ele>504</ele></trkpt>
     <trkpt lat="49.194345" lon="20.959995"><ele>505</ele></trkpt>
@@ -609,7 +610,7 @@
     <trkpt lat="49.192400" lon="20.960468"><ele>497</ele></trkpt>
     <trkpt lat="49.193187" lon="20.960602"><ele>502</ele></trkpt>
     <trkpt lat="49.193859" lon="20.960780"><ele>504</ele></trkpt>
-    <trkpt lat="49.194192" lon="20.960495"><ele>504</ele></trkpt>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
   </trkseg></trk>
   <trk><name>Liberšar</name><desc>libersar-puste-pole</desc><trkseg>
     <trkpt lat="49.213967" lon="20.914246"><ele>584</ele></trkpt>

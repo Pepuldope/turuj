@@ -151,15 +151,31 @@
     <trkpt lat="48.664546" lon="20.842608"><ele>605</ele></trkpt>
     <trkpt lat="48.664589" lon="20.842665"><ele>605</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Hájsky vodopád</name><desc>hajsky-vodopad-od-auta</desc><trkseg>
-    <trkpt lat="48.644344" lon="20.847015"><ele>427</ele></trkpt>
-    <trkpt lat="48.643992" lon="20.846944"><ele>426</ele></trkpt>
-    <trkpt lat="48.643733" lon="20.846972"><ele>425</ele></trkpt>
-    <trkpt lat="48.642763" lon="20.847572"><ele>410</ele></trkpt>
+  <trk><name>Hájsky vodopád</name><desc>hajsky-vodopad-od-auta-2</desc><trkseg>
+    <trkpt lat="48.638101" lon="20.850050"><ele>352</ele></trkpt>
+    <trkpt lat="48.638111" lon="20.850120"><ele>354</ele></trkpt>
+    <trkpt lat="48.638652" lon="20.849929"><ele>359</ele></trkpt>
+    <trkpt lat="48.639812" lon="20.849280"><ele>371</ele></trkpt>
+    <trkpt lat="48.639967" lon="20.849274"><ele>373</ele></trkpt>
+    <trkpt lat="48.640225" lon="20.849458"><ele>379</ele></trkpt>
+    <trkpt lat="48.640396" lon="20.849473"><ele>380</ele></trkpt>
+    <trkpt lat="48.640572" lon="20.849422"><ele>379</ele></trkpt>
+    <trkpt lat="48.640737" lon="20.849283"><ele>382</ele></trkpt>
+    <trkpt lat="48.641076" lon="20.848889"><ele>386</ele></trkpt>
+    <trkpt lat="48.641237" lon="20.848784"><ele>391</ele></trkpt>
+    <trkpt lat="48.641666" lon="20.848624"><ele>396</ele></trkpt>
     <trkpt lat="48.642269" lon="20.848088"><ele>404</ele></trkpt>
-    <trkpt lat="48.642763" lon="20.847572"><ele>410</ele></trkpt>
-    <trkpt lat="48.643733" lon="20.846972"><ele>425</ele></trkpt>
-    <trkpt lat="48.643992" lon="20.846944"><ele>426</ele></trkpt>
-    <trkpt lat="48.644344" lon="20.847015"><ele>427</ele></trkpt>
+    <trkpt lat="48.641666" lon="20.848624"><ele>396</ele></trkpt>
+    <trkpt lat="48.641237" lon="20.848784"><ele>391</ele></trkpt>
+    <trkpt lat="48.641076" lon="20.848889"><ele>386</ele></trkpt>
+    <trkpt lat="48.640737" lon="20.849283"><ele>382</ele></trkpt>
+    <trkpt lat="48.640572" lon="20.849422"><ele>379</ele></trkpt>
+    <trkpt lat="48.640396" lon="20.849473"><ele>380</ele></trkpt>
+    <trkpt lat="48.640225" lon="20.849458"><ele>379</ele></trkpt>
+    <trkpt lat="48.639967" lon="20.849274"><ele>373</ele></trkpt>
+    <trkpt lat="48.639812" lon="20.849280"><ele>371</ele></trkpt>
+    <trkpt lat="48.638652" lon="20.849929"><ele>359</ele></trkpt>
+    <trkpt lat="48.638111" lon="20.850120"><ele>354</ele></trkpt>
+    <trkpt lat="48.638101" lon="20.850050"><ele>352</ele></trkpt>
   </trkseg></trk>
 </gpx>
