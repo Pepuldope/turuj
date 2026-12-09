@@ -14,3 +14,6 @@ trips:
 drop:
   # Červený most is the car park side of Železná studnička, where people start, not a goal (Peter, 2026-10-13).
   - cerveny-most
+  # Kamzík keeps its routes from below: the walks round the top there are Posed's, Kozie rebrá's and the lookout's,
+  # offered under its routes ("also_here"); its own loop went round the west side (Peter, 2026-12-09).
+  - kamzik-prechadzka

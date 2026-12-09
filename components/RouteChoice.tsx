@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
-import type { RouteBrief } from "@/lib/tripSchema";
+import type { AlsoHere, RouteBrief } from "@/lib/tripSchema";
 import type { RouteWalk } from "@/lib/walkFacts";
 import { formatDuration } from "@/lib/format";
 import { KidsRow } from "@/components/FilterChips";
@@ -26,6 +26,8 @@ interface Props {
   walks: Record<string, RouteWalk>;
   /** The step's own map (phones), drawn above the list. */
   map: ReactNode;
+  /** Other places' trips that walk by this goal (the trip file's "also_here"). */
+  alsoHere?: AlsoHere[];
 }
 
 /**
@@ -41,7 +43,7 @@ interface Props {
  */
 const unfolded = new Set<string>();
 
-export function RoutesStep({ n, slug, routes, walks, map }: Props) {
+export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props) {
   const t = useT();
   const lang = useLang();
   const { withKids } = useTripSettings();
@@ -87,6 +89,37 @@ export function RoutesStep({ n, slug, routes, walks, map }: Props) {
           {t("Porovnať na mape")} ›
         </LangLink>
       </div>
+      <AlsoHereList trips={alsoHere} />
     </PlanStep>
+  );
+}
+
+/**
+ * Under the routes: trips of other places that walk by this goal. Someone after the walk round the top of
+ * Kamzík finds it as Posed's loop, from the same car park (Peter, 2026-12-09: "didn't find the right route?
+ * Switch to this trip").
+ */
+export function AlsoHereList({ trips }: { trips: AlsoHere[] }) {
+  const t = useT();
+  const lang = useLang();
+  if (!trips.length) return null;
+  return (
+    <div className="flex flex-col gap-1.5 rounded-xl border border-dashed border-[var(--border)] p-3">
+      <p className="text-sm font-bold">{t("Nenašli ste správnu cestu?")}</p>
+      <p className="text-sm text-[var(--muted)]">{t("Tieto výlety idú okolo tiež. Prepnite na ten, ktorý hľadáte:")}</p>
+      <ul className="flex flex-col">
+        {trips.map((o) => (
+          <li key={o.slug}>
+            <LangLink href={`/trasa/${o.slug}`} className="flex min-h-10 items-center justify-between gap-3 text-sm">
+              <span className="min-w-0">
+                <span className="font-bold text-[var(--accent)]">{o.name}</span>
+                {o.route_label ? <span className="text-[var(--muted)]"> · {routeNameIn(lang, o.route_label)}</span> : null}
+              </span>
+              <span className="font-data whitespace-nowrap text-[var(--muted)]">{formatDuration(o.duration_min)} ›</span>
+            </LangLink>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

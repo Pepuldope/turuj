@@ -277,6 +277,8 @@ export const EN: Record<string, string> = {
   "Ukázať výlety v pohorí na mape": "Show trips in these mountains on the map",
   "Všetky výlety na mape": "All trips on the map",
   "Porovnať na mape": "Compare on the map",
+  "Nenašli ste správnu cestu?": "Didn't find the right route?",
+  "Tieto výlety idú okolo tiež. Prepnite na ten, ktorý hľadáte:": "These trips pass by here too. Switch to the one you're after:",
   "Cesty k cieľu {name} na mape": "Routes to {name} on the map",
   "Cesty k cieľu: {name}": "Routes to {name}",
   "{name}: priblížiť": "{name}: zoom in",
