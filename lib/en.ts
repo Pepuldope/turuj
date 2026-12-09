@@ -465,6 +465,7 @@ export const EN: Record<string, string> = {
   "Zo severovýchodu": "From the north-east",
   "Zo severozápadu": "From the north-west",
   "Krátko od auta": "Short walk from the car",
+  "Prechádzka hore": "Stroll round the top",
   "Menej do kopca": "Less climbing",
   "Iná cesta": "Other route",
   "Okruh": "Loop",
