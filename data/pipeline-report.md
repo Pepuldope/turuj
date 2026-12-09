@@ -1,30 +1,30 @@
 # Trip pipeline report
 
-Run: 2026-12-09T15:29:22+00:00 · OSM data: 2026-12-08T21:21:32Z
+Run: 2026-12-09T16:34:42+00:00 · OSM data: 2026-12-08T21:21:32Z
 
-**6555 trips**
+**6562 trips**
 
 | Region | Trips | Family | Candidates |
 |---|---|---|---|
-| tatry | 454 | 66 | 351 |
+| tatry | 454 | 67 | 351 |
 | slovensky-raj | 158 | 36 | 71 |
-| mala-fatra | 220 | 32 | 94 |
-| male-karpaty | 575 | 246 | 204 |
-| velka-fatra | 494 | 128 | 218 |
+| mala-fatra | 221 | 32 | 94 |
+| male-karpaty | 576 | 247 | 204 |
+| velka-fatra | 495 | 129 | 218 |
 | nizke-tatry | 322 | 42 | 150 |
-| chocske-vrchy-orava | 176 | 39 | 92 |
+| chocske-vrchy-orava | 178 | 41 | 92 |
 | pieniny | 37 | 8 | 11 |
 | kysuce-javorniky | 418 | 105 | 166 |
-| strazovske-vrchy | 239 | 57 | 93 |
-| biele-karpaty | 299 | 140 | 100 |
-| inovec-tribec-vtacnik | 551 | 141 | 226 |
+| strazovske-vrchy | 240 | 58 | 93 |
+| biele-karpaty | 300 | 141 | 100 |
+| inovec-tribec-vtacnik | 550 | 140 | 226 |
 | stiavnicke-kremnicke-vrchy | 511 | 241 | 211 |
-| polana-muran | 310 | 61 | 117 |
-| slovensky-kras | 343 | 85 | 153 |
-| levocske-cergov | 577 | 135 | 215 |
+| polana-muran | 310 | 62 | 117 |
+| slovensky-kras | 344 | 85 | 153 |
+| levocske-cergov | 579 | 134 | 215 |
 | vychod | 328 | 91 | 149 |
 | zahorie-podunajsko | 15 | 4 | 18 |
-| krupina-cerova | 195 | 51 | 97 |
+| krupina-cerova | 193 | 49 | 97 |
 | kosice-juh | 31 | 8 | 20 |
 | dalsie | 302 | 86 | 129 |
 
@@ -47,7 +47,7 @@ Flag ⚠ when off by more than 15 %.
 
 ## Places with more than one route
 
-1917 of 2154 places have other routes; 4426 other routes in all, 1134 of them another way from a start the place already has.
+1917 of 2152 places have other routes; 4435 other routes in all, 1138 of them another way from a start the place already has.
 
 | Place | Main route (start, time) | Other routes |
 |---|---|---|
@@ -58,10 +58,10 @@ Flag ⚠ when off by more than 15 %.
 | cabrad | Cerina 3:15 | Dlhšia: Čabraďský Vrbovok 4:30 |
 | hrad-lietava | Lietavská Svinná 1:30 | Zo západu: Babkov, Imrišek 2:30; Dlhšia: Lietavská Lúčka 3:45 |
 | strecno | Parkovisko pod hradom 0:45 | Prechádzka hore: Parkovisko pod hradom 1:30; Dlhšia: Stráňavy 5:00; Na celý deň: Stráňavy 8:30; Zo severu: Strečno, lávka 1:00 |
-| lubovniansky-hrad | Parkovisko pod hradom 0:45 | Iným chodníkom: Pasterník 1:00; Dlhšia: Pasterník 1:30; Prechádzka hore: Parkovisko pod hradom 1:30; Na celý deň: Údol 7:15 |
+| lubovniansky-hrad | Parkovisko pod hradom 0:45 | Iným chodníkom: Pasterník 1:00; Dlhšia: Pasterník 1:30; Prechádzka hore: Parkovisko pod hradom 1:45; Na celý deň: Údol 7:15 |
 | sarissky-hrad | Veľký Šariš, obec 3:15 | Zo západu: Šarišské Michaľany 3:00 |
 | spissky-hrad | Spišský Hrad 0:15 | Dlhšia: Sivá Brada, minerálne pramene 3:00; Zo západu: Spišské Podhradie, parkovisko 1:15 |
-| devin | Parkovisko pod hradom 0:45 | Dlhšia: Pod Devínskou Kobylou 1:30 |
+| devin | Parkovisko pod hradom 0:45 | Dlhšia: Pod Devínskou Kobylou 1:30; Prechádzka hore: Parkovisko pod hradom 1:00 |
 | muran-muranska-lehota | Muráň, parkovisko 3:45 | Z východu: Sedlo Predná Hora 3:30 |
 | turniansky-hrad | Parkovisko Turniansky hrad 0:45 | Iným chodníkom: Háj 2:15; Dlhšia: Háj 2:30; Z juhu: Turňa nad Bodvou 1:00 |
 | banska-bystrica | Parkovisko pod hradom 0:15 | Dlhšia: Radvaň 3:00; Prechádzka hore: Parkovisko pod hradom 0:45; Iným chodníkom: Radvaň 1:45; Z juhu: Urpín, vyhliadka 2:00 |
@@ -77,7 +77,7 @@ Flag ⚠ when off by more than 15 %.
 | derese | Srdiečko 6:00 | Iným chodníkom: Jasná, okolie 5:30; Na celý deň: Jasná, okolie 8:00; Kratšia: Srdiečko 5:30; Zo severu: Tri vody 5:45 |
 | kralova-hola | Krížová cesta 6:15 | Dlhšia: Krížová cesta 8:15; Z východu: Pusté Pole 8:00; Iným chodníkom: Telgárt, vstup do lesa 6:45; Na celý deň: Telgárt, vstup do lesa 8:30 |
 | tematin | Nová Lehota, okolie 2:30 | Dlhšia: Hrádocká Dolina 3:15; Autobusom: Lúka 4:00 |
-| filakovsky-hrad | Parkovisko - Autobusová stanica 0:30 | Na celý deň: Pomník SNP 8:00; Prechádzka hore: Parkovisko - Autobusová stanica 0:30 |
+| filakovsky-hrad | Parkovisko - Autobusová stanica 0:30 | Na celý deň: Pomník SNP 8:00 |
 | skalnate-pleso | Pod Štartom 5:00 | Iným chodníkom: Pod Štartom 5:30; Na celý deň: Starý Smokovec (pozemná lanovka) 6:15 |
 | velky-krivan | Chata Vrátna 6:15 | Na celý deň: Chata Vrátna 7:30 |
 | pilsko | Limier 5:00 | Autobusom: Oravské Veselé 5:30 |
@@ -94,7 +94,7 @@ Flag ⚠ when off by more than 15 %.
 | zborov | Andrejová 2:30 | Dlhšia: Andrejová 4:00; Kratšia: Dlhá Lúka 1:45 |
 | pusty-dolny-hrad | Haputka 1:30 | Zo západu: Červený medokýš 2:00; Z juhu: Pod Veľkým vrchom 1:30 |
 | pusty-horny-hrad | Pod Haputkou 2:00 | Zo západu: Červený medokýš 2:15; Menej do kopca: Pod Veľkým vrchom 1:45 |
-| sasov | Parkovisko pod hradom 0:45 | Prechádzka hore: Parkovisko pod hradom 1:30; Na celý deň: Sklené Teplice 7:00; Dlhšia: Trnavá Hora 4:00 |
+| sasov | Parkovisko pod hradom 0:45 | Prechádzka hore: Parkovisko pod hradom 1:15; Na celý deň: Sklené Teplice 7:00; Dlhšia: Trnavá Hora 4:00 |
 | stary-zamok | Parkovisko pod hradom 0:45 | Z východu: Banská Štiavnica, juh 1:30; Iným chodníkom: Červená studňa (bežkárske trate) 1:30; Dlhšia: Červená studňa (bežkárske trate) 1:30 |
 | povazsky-hrad | Manínska tiesňava, kemp 3:00 | Zo západu: Orlové, zámok 2:45; Na celý deň: Udiča 6:15 |
 | ostrva | Štrbské Pleso 5:45 | Kratšia: Holá Úboč 5:15; Na celý deň: Vyšné Hágy 8:15 |
@@ -103,14 +103,14 @@ Flag ⚠ when off by more than 15 %.
 | ostra-blatnica-pamatnik | Ústie Konského Dolu 5:15 | Na celý deň: Ústie Konského Dolu 6:30 |
 | hrad-divin | Parkovisko pod hradom 0:30 | Na celý deň: Píla centrum 6:45; Prechádzka hore: Parkovisko pod hradom 1:30; Dlhšia: Tuhár - Jánovec 2:15 |
 | modry-kamen | Parkovisko pod hradom 0:30 | Dlhšia: Horné Strháre 4:45; Z juhu: Veľký Krtíš 4:30 |
-| somoska | Parkovisko pod hradom 0:15 | Dlhšia: Pomník SNP 4:15; Prechádzka hore: Parkovisko pod hradom 1:30; Zo západu: Šiatorská Bukovinka 2:30 |
-| biely-kamen | Parkovisko pod hradom 0:45 | Zo západu: Matulov kríž 1:00; Prechádzka hore: Parkovisko pod hradom 1:45; Autobusom: Svätý Jur, infocentrum 1:00; Dlhšia: Svätý Jur, infocentrum 1:45 |
+| somoska | Parkovisko pod hradom 0:15 | Dlhšia: Pomník SNP 4:15; Zo západu: Šiatorská Bukovinka 2:30 |
+| biely-kamen | Parkovisko pod hradom 0:45 | Zo západu: Matulov kríž 1:00; Prechádzka hore: Parkovisko pod hradom 1:30; Autobusom: Svätý Jur, infocentrum 1:00; Dlhšia: Svätý Jur, infocentrum 1:45 |
 | velicke-pleso | Tatranská polianka 4:45 | Dlhšia: Tatranská polianka 6:45; Z východu: Tatranské Zruby 4:45; Na celý deň: Vyšné Hágy 8:00 |
 | ploska | Stredná Revúca 6:15 | Na celý deň: Kráľova studňa, hotel 8:15; Dlhšia: Stredná Revúca 7:00; Kratšia: Vyšná Revúca 5:45; Iným chodníkom: Vyšná Revúca 6:45 |
 | rakytov | Močidlo, hotel Smrekovica 3:15 | Autobusom: Hájovňa pred Teplou dolinou 6:45; Dlhšia: Stredná Revúca 7:30; Na celý deň: Stredná Revúca 8:30 |
-| brekov | Brekov 1:15 | Prechádzka hore: Parkovisko pod hradom 1:45 |
+| brekov | Brekov 1:15 | Prechádzka hore: Parkovisko pod hradom 1:15 |
 | jasenov | Jasenov 1:45 | Iným chodníkom: Jasenov 1:45; Na celý deň: Strážske (Bus) 6:00 |
-| velka-javorina | Kachľové Grúne 1:15 | Dlhšia: Hamovanie 5:15; Na celý deň: Narcie 6:15 |
+| velka-javorina | Kachľové Grúne 1:15 | Dlhšia: Hamovanie 5:15; Na celý deň: Narcie 6:15; Prechádzka hore: Veľká Javorina, parkovisko 0:45 |
 
 ## Other ways from the same start (hand-picked trips)
 
@@ -395,7 +395,7 @@ Flag ⚠ when off by more than 15 %.
 
 ## Walk cap (9 h with the walk from the car park or stop)
 
-76 changes: 21 routes removed, 52 routes lost stops, 3 main routes still over the cap by car.
+75 changes: 21 routes removed, 52 routes lost stops, 2 main routes still over the cap by car.
 
 | Trip | What | Minutes |
 |---|---|---|
@@ -413,7 +413,6 @@ Flag ⚠ when off by more than 15 %.
 | zvonarka-uhliska | route over cap by car, removed | 565 |
 | na-kamennu-drahu-udol | 1 stops over the cap by bus left out | 540 |
 | skalka-kysak | 1 stops over the cap by bus left out | 540 |
-| topolky-kamenica-ina-cesta | route over cap by car, removed | 545 |
 | vysoky-vrch-chatova-osada-poracska-nalepkovo | 2 stops over the cap by bus left out | 540 |
 | chata-vratna-pod-dolinou-obsivanka | 1 stops over the cap by bus left out | 540 |
 | suchy-turcianske-klacany-2 | 1 stops over the cap by bus left out | 540 |
@@ -442,6 +441,7 @@ Flag ⚠ when off by more than 15 %.
 | kohut | 1 stops over the cap by bus left out | 540 |
 | hrb-lopej-bus | 1 stops over the cap by bus left out | 540 |
 | machnacov-grun-havrilovo | 2 stops over the cap by bus left out | 540 |
+| ziarec-horsky-hotel-polana | route over cap by car, removed | 550 |
 | rozhladna-zbojska-tisovec-slavca | 1 stops over the cap by bus left out | 540 |
 | bistiakovica-hnusta | 1 stops over the cap by bus left out | 540 |
 | rozsypok-jasenina | 1 stops over the cap by bus left out | 540 |
@@ -460,12 +460,11 @@ Flag ⚠ when off by more than 15 %.
 | miklovske-nitrianske-pravno | 1 stops over the cap by bus left out | 540 |
 | volovec-zapadne-tatry-uzka-dolina-ustie | route over cap by car, removed | 550 |
 | batizovske-pleso-odbocka-pri-heliose | 3 stops over the cap by bus left out | 540 |
-| baranec-odbocka-nad-oresnicou | route over cap by car, removed | 545 |
 | placlive-uzka-dolina-ustie | route over cap by car, removed | 550 |
 | litvorove-pleso | 1 stops over the cap by bus left out | 540 |
-| pfinnova-kopa | main over cap by car | 560 |
 | salatinska-kopa | 2 stops over the cap by bus left out | 540 |
 | krivansky-hrb-liecebny-dom-solisko | 1 stops over the cap by bus left out | 540 |
+| kazatelnica-monkova-dolina | route over cap by car, removed | 560 |
 | velka-chochula-kilian-stolna | route over cap by car, removed | 550 |
 | bohunovo-ludrova-ina-cesta | 2 stops over the cap by bus left out | 540 |
 | magura-smrekovica-pod-milkovom | 1 stops over the cap by bus left out | 540 |
@@ -986,7 +985,7 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Zobor | found in OSM as vrchol (node/409758850, Wikipedia in 13 languages); found in OSM as vyhliadka (node/13120659489, Wikipedia in 0 languages); found in OSM as vyhliadka (node/13120659497, Wikipedia in 0 languages); trip zobor; left out: within 400 m of the trip to Zobor |
 | Vršatec | found in OSM as hrad (way/905860073, Wikipedia in 6 languages); left out: loop does not meet the way up; trip vrsatec |
 | Strečno | found in OSM as hrad (relation/14503754, Wikipedia in 16 languages); trip strecno |
-| Spišský hrad | found in OSM as hrad (way/219698596, Wikipedia in 48 languages); left out: loop does not meet the way up; trip spissky-hrad |
+| Spišský hrad | found in OSM as hrad (way/219698596, Wikipedia in 48 languages); trip spissky-hrad |
 | Oravský hrad | found in OSM as hrad (way/881997852, Wikipedia in 26 languages); trip oravsky-hrad |
 | Muráň | found in OSM as vrchol (node/380648416, Wikipedia in 8 languages); no marked trail within 150 m; found in OSM as vrchol (node/2659360927, Wikipedia in 0 languages); found in OSM as vrchol (node/5449347500, Wikipedia in 0 languages); found in OSM as vrchol (node/5657427811, Wikipedia in 0 languages); found in OSM as vrchol (node/5657428103, Wikipedia in 2 languages); found in OSM as vrchol (node/5657428730, Wikipedia in 0 languages); found in OSM as vrchol (node/5657432259, Wikipedia in 0 languages); found in OSM as vyhliadka (node/14133773487, Wikipedia in 0 languages); found in OSM as hrad (relation/1561764, Wikipedia in 11 languages); trip muran-muranska-lehota; trip muran |
 | Tomášovský výhľad | found in OSM as vyhliadka (node/457875377, Wikipedia in 1 languages); trip tomasovsky-vyhlad |
@@ -1288,8 +1287,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Hlboké nad Váhom, rázcestie | Hlboké n.Váhom,,kríž | node/850544784 |
 | Hliník nad Hronom, rázcestie | Hliník nad Hronom | node/1831377205 |
 | Majdan, odb. staré kúpalisko | Horné Orešany, Pálffyho nám. | node/274722600 |
-| Vrchdetva, rázc. | Horský hotel Poľana | node/293567036 |
 | Pod hotelom, rázc. | Horský hotel Poľana | node/293204074 |
+| Vrchdetva, rázc. | Horský hotel Poľana | node/293567036 |
 | Za Kalváriou, rázc. | Hrabovo | node/8075807270 |
 | Hradište pod Vrátnom, rázc. | Hradište pod Vrátnom | node/303820707 |
 | Rázcestie nad Hutami | Huty, Javorinský potok | node/9046046008 |
@@ -1353,24 +1352,24 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Rázcestie pod Jahodnou | Vyšný Klátov, okolie | node/173407586 |
 | Zaježová, rázcestie | Zaježová | node/4440896334 |
 | Rázcestie Prte | Zuberec, okolie | node/243453531 |
-| Rázcestie Zverovka | Zverovka | node/244881275 |
 | Rázcestie Šindľovec | Zverovka | node/1888793050 |
+| Rázcestie Zverovka | Zverovka | node/244881275 |
 | Odbočka na Hradisko | Záturčie, okolie | node/312934226 |
 | Štefanov, rázc. | Štefanov nad Oravou | node/7913906566 |
-| Rázcestie pred Heliosom | Štrbské Pleso | node/281108101 |
 | Odbočka pri Heliose | Štrbské Pleso | node/306246045 |
+| Rázcestie pred Heliosom | Štrbské Pleso | node/281108101 |
 | Odbočka na Baranec a Plačlivé | Žiar, okolie | node/496004526 |
 
 ## Rejected candidates
 
 - almost the same walk as another trip: 116
-- loop does not meet the way up: 49
+- loop does not meet the way up: 45
 - mostly unmarked: 39
 - no trailhead within reach: 19
 - one-way path without a way back: 3
 - sight in a city centre: 8
 - sight in a town: 7
-- start already has enough trips: 43
+- start already has enough trips: 46
 - too flat (city walk): 10
 - too long: 54
 - trailheads too close: 1
@@ -1379,9 +1378,9 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 
 | Rule | Trips | Lowest top (m) | Lowest trips |
 |---|---|---|---|
-| malafatra-jarna-uzavera | 7 | 1051 | chata-vratna-pod-dolinou-obsivanka (1051), tiesnavy-sucany-hrabiny (1407), velky-rozsutec (1590), velky-rozsutec-biely-potok-ina-cesta (1590), velky-rozsutec-stefanova-bus-ina-cesta (1590) |
+| malafatra-jarna-uzavera | 8 | 1051 | chata-vratna-pod-dolinou-obsivanka (1051), tiesnavy-sucany-hrabiny (1407), velky-rozsutec (1590), velky-rozsutec-biely-potok-ina-cesta (1590), velky-rozsutec-stefanova-bus-ina-cesta (1590) |
 | tanap-juranova-dolina | 5 | 932 | vodopad-juranovho-potoka (932), juranova-dolina (939), vodopad-juranovho-potoka-brestova-nad-skanzenom (956), juranova-dolina-brestova-nad-skanzenom (1008), vodopad-juranovho-potoka-razcestie-pod-cistym-ina-cesta (1008) |
-| tanap-sezonna-uzavera | 169 | 1136 | horica (1136), ostry-grun (1185), ostry-grun-kobyli-potok-razcestie (1185), tiesnava-branka (1215), latana-dolina (1256) |
+| tanap-sezonna-uzavera | 168 | 1136 | horica (1136), ostry-grun (1185), ostry-grun-kobyli-potok-razcestie (1185), tiesnava-branka (1215), latana-dolina (1256) |
 | tanap-symbolicky-cintorin | 2 | 1519 | popradske-pleso-hola-uboc (1519), ostrva-hola-uboc (1936) |
 
 Stretches of tanap-sezonna-uzavera:
@@ -1467,7 +1466,7 @@ Stretches of malafatra-jarna-uzavera:
 |---|---|---|---|---|---|---|---|
 | beckov-trencianske-bohuslavice | biele-karpaty | Parkovisko pod hradom | 1.2 | 37 | 0:30 | lahka |  |
 | beckov-trencianske-bohuslavice-kalnica-dolny-koniec | biele-karpaty | Kálnica, dolný koniec | 7.9 | 318 | 3:00 | lahka |  |
-| beckov-trencianske-bohuslavice-prechadzka-2 | biele-karpaty | Parkovisko pod hradom | 3.3 | 93 | 1:15 | lahka |  |
+| beckov-trencianske-bohuslavice-prechadzka | biele-karpaty | Parkovisko pod hradom | 3.6 | 99 | 1:15 | lahka |  |
 | beckov-trencianske-bohuslavice-selec | biele-karpaty | Selec | 18.4 | 674 | 6:30 | tazka |  |
 | trenciansky-hrad | biele-karpaty | Parkovisko pod hradom | 1.7 | 68 | 0:45 | lahka | osm fee |
 | trenciansky-hrad-brezina | biele-karpaty | Brezina | 3.5 | 134 | 1:15 | lahka | osm fee |
@@ -1476,12 +1475,13 @@ Stretches of malafatra-jarna-uzavera:
 | velka-javorina | biele-karpaty | Kachľové Grúne | 3.0 | 116 | 1:15 | lahka |  |
 | velka-javorina-hamovanie | biele-karpaty | Hamovanie | 14.7 | 499 | 5:15 | stredna |  |
 | velka-javorina-narcie | biele-karpaty | Narcie | 18.4 | 594 | 6:15 | tazka |  |
+| velka-javorina-prechadzka | biele-karpaty | Veľká Javorina, parkovisko | 2.2 | 70 | 0:45 | lahka |  |
 | vrsatec | biele-karpaty | Parkovisko pod hradom | 1.2 | 59 | 0:30 | lahka |  |
 | vrsatec-cerveny-kamen | biele-karpaty | Červený Kameň | 8.8 | 609 | 4:30 | stredna |  |
 | vrsatec-horne-srnie-rybniky | biele-karpaty | Horné Srnie,Rybníky | 22.0 | 590 | 7:15 | tazka |  |
 | lednica | biele-karpaty | Parkovisko pod hradom | 1.1 | 51 | 0:30 | lahka | osm fee |
 | lednica-cerveny-kamen | biele-karpaty | Červený Kameň | 9.4 | 522 | 4:00 | stredna | osm fee |
-| lednica-prechadzka | biele-karpaty | Parkovisko pod hradom | 4.3 | 237 | 2:00 | lahka | osm fee |
+| lednica-prechadzka | biele-karpaty | Parkovisko pod hradom | 4.2 | 232 | 2:00 | lahka | osm fee |
 | lednica-zubak | biele-karpaty | Zubák | 11.7 | 723 | 5:30 | stredna | osm fee |
 | inovec | biele-karpaty | Inovecká chata | 2.7 | 259 | 1:45 | lahka |  |
 | inovec-dubodiel | biele-karpaty | Dubodiel | 9.2 | 650 | 4:45 | stredna |  |
@@ -1494,7 +1494,7 @@ Stretches of malafatra-jarna-uzavera:
 | hrad-ilava | biele-karpaty | Parkovisko pod hradom | 1.9 | 31 | 0:45 | lahka |  |
 | hrad-ilava-iliavka | biele-karpaty | Iliavka | 13.5 | 379 | 4:30 | stredna |  |
 | hrad-ilava-iliavka-chaty | biele-karpaty | Iliavka, chaty | 11.9 | 362 | 4:00 | stredna |  |
-| hrad-ilava-prechadzka | biele-karpaty | Parkovisko pod hradom | 5.2 | 52 | 1:30 | lahka |  |
+| hrad-ilava-prechadzka | biele-karpaty | Parkovisko pod hradom | 4.0 | 36 | 1:15 | lahka |  |
 | chmelova | biele-karpaty | Vršatské Pohdradie | 2.9 | 255 | 1:45 | lahka |  |
 | chmelova-cerveny-kamen | biele-karpaty | Červený Kameň | 7.7 | 570 | 4:15 | stredna |  |
 | chmelova-vrsatske-pohdradie-ina-cesta | biele-karpaty | Vršatské Pohdradie | 3.9 | 278 | 2:00 | lahka |  |
@@ -1510,9 +1510,10 @@ Stretches of malafatra-jarna-uzavera:
 | rozhladna-dubravka-kubra-kyselka-ina-cesta | biele-karpaty | Kubrá, kyselka | 6.7 | 178 | 2:15 | lahka |  |
 | rozhladna-dubravka-mlade-haje-byvala | biele-karpaty | Mladé háje, bývalá horáreň Soblahov | 5.2 | 125 | 1:45 | lahka |  |
 | rozhladna-dubravka-od-auta-2 | biele-karpaty | Parkovisko pod vyhliadkou | 0.6 | 17 | 0:15 | lahka |  |
-| rozhladna-dubravka-prechadzka-2 | biele-karpaty | Parkovisko pod vyhliadkou | 3.1 | 58 | 1:00 | lahka |  |
+| rozhladna-dubravka-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.1 | 58 | 1:00 | lahka |  |
 | holubyho-chata | biele-karpaty | Cetuna | 10.2 | 536 | 4:15 | stredna |  |
 | holubyho-chata-hamovanie | biele-karpaty | Hamovanie | 15.8 | 554 | 5:30 | stredna |  |
+| holubyho-chata-prechadzka | biele-karpaty | Holubyho chata, parkovisko | 3.4 | 102 | 1:15 | lahka |  |
 | holubyho-chata-travniky | biele-karpaty | Trávniky | 16.0 | 650 | 5:45 | stredna |  |
 | ostry-vrch | biele-karpaty | Chata pod Ostrým vrchom | 4.8 | 328 | 2:30 | lahka |  |
 | ostry-vrch-kubrica | biele-karpaty | Kubrica | 12.0 | 539 | 4:30 | stredna |  |
@@ -1557,7 +1558,7 @@ Stretches of malafatra-jarna-uzavera:
 | kliza | biele-karpaty | Beckov - cesta na hrad | 5.0 | 204 | 2:00 | lahka |  |
 | kliza-kalnica | biele-karpaty | Kálnica | 5.2 | 98 | 1:45 | lahka |  |
 | kliza-kalnica-ina-cesta | biele-karpaty | Kálnica | 6.5 | 119 | 2:00 | lahka |  |
-| kliza-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.4 | 144 | 1:15 | lahka |  |
+| kliza-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.7 | 145 | 1:30 | lahka |  |
 | suca | biele-karpaty | Náučný chodník Krásin | 3.0 | 203 | 1:30 | lahka |  |
 | suca-istebnik | biele-karpaty | Istebník | 19.4 | 561 | 6:30 | tazka |  |
 | suca-naucny-chodnik-krasin-ina-cesta | biele-karpaty | Náučný chodník Krásin | 4.0 | 213 | 1:45 | lahka |  |
@@ -1565,7 +1566,7 @@ Stretches of malafatra-jarna-uzavera:
 | hajnica-bosaca | biele-karpaty | Trenč. Bohuslavice - Pod Hájnicou | 5.2 | 168 | 2:00 | lahka |  |
 | hajnica-bosaca-bosaca | biele-karpaty | Bošáca | 5.1 | 126 | 1:45 | lahka |  |
 | hajnica-bosaca-od-auta-2 | biele-karpaty | Parkovisko pod vyhliadkou | 1.2 | 65 | 0:30 | lahka |  |
-| hajnica-bosaca-prechadzka-2 | biele-karpaty | Parkovisko pod vyhliadkou | 2.1 | 103 | 1:00 | lahka |  |
+| hajnica-bosaca-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.8 | 99 | 1:15 | lahka |  |
 | hajnica-bosaca-zabudisova-pod-mlacovcom | biele-karpaty | Zabudišová - Pod Mlačovcom | 9.2 | 284 | 3:15 | stredna |  |
 | krzelnica | biele-karpaty | Chata pod Inovcom | 5.3 | 336 | 2:30 | lahka |  |
 | krzelnica-chata-pod-inovcom-ina-cesta | biele-karpaty | Chata pod Inovcom | 8.3 | 480 | 3:45 | stredna |  |
@@ -1577,7 +1578,6 @@ Stretches of malafatra-jarna-uzavera:
 | jarabsky-vrch-jarabina | biele-karpaty | Jarabina | 6.8 | 331 | 2:45 | lahka |  |
 | jarabsky-vrch-jarabina-ina-cesta | biele-karpaty | Jarabina | 8.0 | 340 | 3:00 | lahka |  |
 | jarabsky-vrch-mnichova-lehota-radar-ii-ina-cesta | biele-karpaty | Mníchova Lehota - Radar II | 9.3 | 507 | 4:00 | stredna |  |
-| jarabsky-vrch-prechadzka | biele-karpaty | Jarabský vrch, parkovisko | 3.7 | 149 | 1:30 | lahka |  |
 | jarabsky-vrch-selec | biele-karpaty | Selec | 12.2 | 872 | 6:15 | tazka |  |
 | mackova | biele-karpaty | Čiernachov | 2.3 | 114 | 1:00 | lahka |  |
 | mackova-mnichova-lehota-zast | biele-karpaty | Mníchova Lehota, zast. | 5.2 | 332 | 2:30 | lahka |  |
@@ -1587,7 +1587,7 @@ Stretches of malafatra-jarna-uzavera:
 | chata-pod-ostrym-vrchom | biele-karpaty | Mladé háje, bývalá horáreň Soblahov | 2.7 | 169 | 1:15 | lahka | osm fee |
 | chata-pod-ostrym-vrchom-nad-mnichovou-lehotou | biele-karpaty | Nad Mníchovou Lehotou, Lom | 6.2 | 215 | 2:15 | lahka | osm fee |
 | chata-pod-ostrym-vrchom-petovka | biele-karpaty | Peťovka | 11.6 | 511 | 4:30 | stredna | osm fee |
-| chata-pod-ostrym-vrchom-prechadzka | biele-karpaty | Chata pod Ostrým vrchom, parkovisko | 3.7 | 176 | 1:30 | lahka | osm fee |
+| chata-pod-ostrym-vrchom-prechadzka | biele-karpaty | Chata pod Ostrým vrchom, parkovisko | 2.7 | 150 | 1:15 | lahka | osm fee |
 | dracia-studna | biele-karpaty | Chata Gilianka | 9.6 | 158 | 3:00 | lahka |  |
 | dracia-studna-vrsatske-pohdradie | biele-karpaty | Vršatské Pohdradie | 14.2 | 608 | 5:15 | stredna |  |
 | skalice | biele-karpaty | Beckov - cesta na hrad | 3.7 | 131 | 1:30 | lahka |  |
@@ -1621,7 +1621,7 @@ Stretches of malafatra-jarna-uzavera:
 | klackova-vyhliadka-podvozok | biele-karpaty | Podvozok | 6.1 | 388 | 3:00 | lahka |  |
 | kriz-vyhliadka-c-4 | biele-karpaty | Nad parkom | 12.2 | 402 | 4:15 | stredna |  |
 | kriz-vyhliadka-c-4-cvirigovec-hradisko | biele-karpaty | Čvirigovec,hradisko | 8.5 | 368 | 3:15 | stredna |  |
-| kriz-vyhliadka-c-4-prechadzka-2 | biele-karpaty | Parkovisko pod vyhliadkou | 3.4 | 150 | 1:15 | lahka |  |
+| kriz-vyhliadka-c-4-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.6 | 184 | 1:30 | lahka |  |
 | machnac-liesna | biele-karpaty | Liešna | 7.4 | 451 | 3:30 | stredna |  |
 | machnac-liesna-chocholna | biele-karpaty | Chocholná | 17.6 | 748 | 6:30 | tazka |  |
 | machnac-liesna-drietoma | biele-karpaty | Drietoma | 14.1 | 825 | 6:15 | tazka |  |
@@ -1648,7 +1648,7 @@ Stretches of malafatra-jarna-uzavera:
 | stary-haj-kamenne-vrata-omsenie-ina-cesta | biele-karpaty | Omšenie | 7.5 | 409 | 3:15 | stredna |  |
 | stefanikova-vyhliadka | biele-karpaty | Trenčín, Železničná stanica | 2.4 | 117 | 1:00 | lahka |  |
 | stefanikova-vyhliadka-kubra-kyselka | biele-karpaty | Kubrá, kyselka | 8.7 | 170 | 2:45 | lahka |  |
-| stefanikova-vyhliadka-prechadzka-2 | biele-karpaty | Parkovisko pod vyhliadkou | 3.6 | 154 | 1:30 | lahka |  |
+| stefanikova-vyhliadka-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.5 | 154 | 1:30 | lahka |  |
 | stefanikova-vyhliadka-trencin-zeleznicna-ina-cesta | biele-karpaty | Trenčín, Železničná stanica | 3.1 | 151 | 1:15 | lahka |  |
 | stefanikova-vyhliadka-zlatovce | biele-karpaty | Zlatovce | 7.0 | 124 | 2:15 | lahka |  |
 | stefanikova-vyhliadka-zlatovce-ina-cesta | biele-karpaty | Zlatovce | 8.9 | 201 | 3:00 | lahka |  |
@@ -1657,7 +1657,7 @@ Stretches of malafatra-jarna-uzavera:
 | tlsty-vrch-melcice-lieskove-ocu | biele-karpaty | Melčice - Lieskové, OcÚ | 23.7 | 929 | 8:30 | tazka |  |
 | vyhliadka-vrsok | biele-karpaty | Omšenie | 2.1 | 118 | 1:00 | lahka |  |
 | vyhliadka-vrsok-baracka | biele-karpaty | Baračka | 8.4 | 195 | 2:45 | lahka |  |
-| vyhliadka-vrsok-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.2 | 123 | 1:15 | lahka |  |
+| vyhliadka-vrsok-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.2 | 128 | 1:15 | lahka |  |
 | ciernachov | biele-karpaty | Chata pod Ostrým vrchom | 2.8 | 194 | 1:30 | lahka |  |
 | ciernachov-mnichova-lehota | biele-karpaty | Mníchova Lehota | 8.8 | 552 | 4:15 | stredna |  |
 | ciernachov-mnichova-lehota-zast | biele-karpaty | Mníchova Lehota, zast. | 7.3 | 454 | 3:30 | stredna |  |
@@ -1729,7 +1729,7 @@ Stretches of malafatra-jarna-uzavera:
 | kozi-vrch | biele-karpaty | Trenčín, hotel Elizabeth | 4.7 | 161 | 1:45 | lahka |  |
 | kozi-vrch-kubra | biele-karpaty | Kubrá | 8.1 | 214 | 2:45 | lahka |  |
 | kozi-vrch-kubra-ina-cesta | biele-karpaty | Kubrá | 8.0 | 177 | 2:30 | lahka |  |
-| kozi-vrch-prechadzka-2 | biele-karpaty | Kozí vrch, parkovisko | 3.8 | 87 | 1:15 | lahka |  |
+| kozi-vrch-prechadzka | biele-karpaty | Kozí vrch, parkovisko | 4.0 | 98 | 1:30 | lahka |  |
 | kozi-vrch-soblahov-obec | biele-karpaty | Soblahov, obec | 6.6 | 165 | 2:15 | lahka |  |
 | kozi-vrch-trencin-hotel-elizabeth-ina-cesta | biele-karpaty | Trenčín, hotel Elizabeth | 5.5 | 176 | 2:00 | lahka |  |
 | lagin | biele-karpaty | Melčice - Lieskové, OcÚ | 5.5 | 176 | 2:00 | lahka |  |
@@ -1741,10 +1741,10 @@ Stretches of malafatra-jarna-uzavera:
 | pliesky-kamenne-vrata | biele-karpaty | Kamenné vráta | 7.9 | 215 | 2:45 | lahka |  |
 | pliesky-kamenne-vrata-ina-cesta | biele-karpaty | Kamenné vráta | 8.0 | 374 | 3:00 | lahka |  |
 | pliesky-pod-grofovcom | biele-karpaty | Pod Grófovcom | 5.1 | 214 | 2:00 | lahka |  |
-| pliesky-prechadzka-2 | biele-karpaty | Pliešky, parkovisko | 3.2 | 157 | 1:15 | lahka |  |
+| pliesky-prechadzka | biele-karpaty | Pliešky, parkovisko | 3.4 | 170 | 1:30 | lahka |  |
 | pliesky-velky-kolacin-ina-cesta | biele-karpaty | Veľký Kolačín | 3.6 | 142 | 1:30 | lahka |  |
 | priepast | biele-karpaty | Pod Veľkou Skalkou | 2.1 | 137 | 1:00 | lahka |  |
-| priepast-prechadzka | biele-karpaty | Priepasť, parkovisko | 3.9 | 233 | 1:45 | lahka |  |
+| priepast-prechadzka | biele-karpaty | Priepasť, parkovisko | 4.1 | 252 | 2:00 | lahka |  |
 | sychrov | biele-karpaty | Beckov, Inovecká cesta | 3.2 | 188 | 1:30 | lahka |  |
 | sychrov-beckov-inovecka-cesta-ina-cesta | biele-karpaty | Beckov, Inovecká cesta | 4.7 | 198 | 1:45 | lahka |  |
 | sychrov-selec | biele-karpaty | Selec | 15.0 | 557 | 5:15 | stredna |  |
@@ -1807,7 +1807,6 @@ Stretches of malafatra-jarna-uzavera:
 | radicina | chocske-vrchy-orava | Ružomberok, Rybárpole | 9.7 | 660 | 4:45 | stredna |  |
 | chata-na-kubinskej-holi | chocske-vrchy-orava | SKIALP trasa | 4.6 | 345 | 2:30 | lahka |  |
 | chata-na-kubinskej-holi-mokrad-lavica | chocske-vrchy-orava | Mokraď lavica | 14.3 | 670 | 5:30 | stredna |  |
-| chata-na-kubinskej-holi-prechadzka | chocske-vrchy-orava | Chata na Kubínskej holi, parkovisko | 4.8 | 228 | 2:00 | lahka |  |
 | chata-na-kubinskej-holi-prislop | chocske-vrchy-orava | Príslop | 18.4 | 850 | 7:00 | tazka |  |
 | kycera-valaska-dubova | chocske-vrchy-orava | Valaská Dubová | 6.7 | 610 | 4:15 | stredna |  |
 | kycera-valaska-dubova-likavsky-hrad | chocske-vrchy-orava | Likavský hrad | 12.3 | 959 | 6:45 | tazka |  |
@@ -1865,6 +1864,7 @@ Stretches of malafatra-jarna-uzavera:
 | surov-vasilov-bus | chocske-vrchy-orava | Vasiľov, bus | 9.8 | 295 | 3:15 | stredna |  |
 | grapa | chocske-vrchy-orava | Klin, kostol | 4.4 | 155 | 1:45 | lahka |  |
 | grapa-klin-chotar | chocske-vrchy-orava | Klin, chotár | 3.4 | 118 | 1:15 | lahka |  |
+| grapa-prechadzka | chocske-vrchy-orava | Grapa, parkovisko | 1.8 | 90 | 0:45 | lahka |  |
 | grapa-rabca | chocske-vrchy-orava | Rabča | 8.1 | 282 | 3:00 | lahka |  |
 | v-brale | chocske-vrchy-orava | Jasenová, bus | 2.3 | 106 | 1:00 | lahka |  |
 | budin-ii | chocske-vrchy-orava | Lokca, bus | 11.7 | 559 | 4:30 | stredna |  |
@@ -1924,6 +1924,7 @@ Stretches of malafatra-jarna-uzavera:
 | dielec | chocske-vrchy-orava | Kalameny | 3.1 | 130 | 1:15 | lahka |  |
 | dielec-lucky-aqua-vital-park | chocske-vrchy-orava | Lúčky, Aqua - Vital park | 5.2 | 290 | 2:15 | lahka |  |
 | dielec-lucky-aqua-vital-park-ina-cesta | chocske-vrchy-orava | Lúčky, Aqua - Vital park | 6.2 | 421 | 3:15 | stredna |  |
+| dielec-prechadzka | chocske-vrchy-orava | Dielec, parkovisko | 3.9 | 208 | 1:45 | lahka |  |
 | dielec-woodlandia | chocske-vrchy-orava | Woodlandia | 6.7 | 286 | 2:30 | lahka |  |
 | krivina | chocske-vrchy-orava | Vavrečka | 15.6 | 713 | 6:00 | tazka |  |
 | krivina-stefanov-razc | chocske-vrchy-orava | Štefanov nad Oravou | 3.8 | 110 | 1:15 | lahka |  |
@@ -1937,6 +1938,7 @@ Stretches of malafatra-jarna-uzavera:
 | pikula-chata-na-kubinskej-holi | chocske-vrchy-orava | Chata na Kubínskej holi | 6.4 | 407 | 3:00 | stredna |  |
 | pikula-chata-na-kubinskej-holi-ina-cesta | chocske-vrchy-orava | Chata na Kubínskej holi | 9.0 | 524 | 4:00 | stredna |  |
 | pikula-pod-brehmi | chocske-vrchy-orava | Pod Brehmi | 8.8 | 350 | 3:15 | stredna |  |
+| pikula-prechadzka | chocske-vrchy-orava | Pikula, parkovisko | 5.2 | 220 | 2:00 | lahka |  |
 | vrchy | chocske-vrchy-orava | Veľké Borové | 10.4 | 249 | 3:30 | stredna |  |
 | vrchy-malatina-stare-lazy | chocske-vrchy-orava | Malatiná, Staré Lazy | 2.8 | 96 | 1:00 | lahka |  |
 | vrchy-ustie-prosieckej-doliny | chocske-vrchy-orava | Ústie Prosieckej doliny | 15.8 | 569 | 5:30 | stredna |  |
@@ -2013,7 +2015,7 @@ Stretches of malafatra-jarna-uzavera:
 | rozhladna-trchovnica-prechadzka | dalsie | Parkovisko pod vyhliadkou | 3.9 | 56 | 1:15 | lahka |  |
 | terchovske-srdce | dalsie | Terchová | 2.0 | 96 | 1:00 | lahka |  |
 | terchovske-srdce-od-auta-2 | dalsie | Parkovisko pod vyhliadkou | 1.2 | 81 | 0:45 | lahka |  |
-| terchovske-srdce-prechadzka-2 | dalsie | Parkovisko pod vyhliadkou | 3.1 | 108 | 1:15 | lahka |  |
+| terchovske-srdce-prechadzka | dalsie | Parkovisko pod vyhliadkou | 3.1 | 108 | 1:15 | lahka |  |
 | terchovske-srdce-sedlo-lutiska | dalsie | Sedlo Lutiška | 9.9 | 717 | 5:15 | stredna |  |
 | terchovske-srdce-sedlo-lutiska-ina-cesta | dalsie | Sedlo Lutiška | 13.0 | 676 | 5:15 | stredna |  |
 | svitkova | dalsie | Sedlo Demänová | 5.5 | 247 | 2:15 | lahka |  |
@@ -2027,7 +2029,7 @@ Stretches of malafatra-jarna-uzavera:
 | hrad-svidnik | dalsie | Svidník | 9.6 | 227 | 3:15 | stredna |  |
 | magurka-bacowka-krawcowy-wierch | dalsie | Novoť – Glinka, hranica | 18.8 | 749 | 6:45 | tazka |  |
 | chata-slana-voda | dalsie | Oravská Polhora, Jednota | 5.0 | 107 | 1:45 | lahka |  |
-| chata-slana-voda-prechadzka | dalsie | Chata Slaná voda, parkovisko | 4.4 | 92 | 1:30 | lahka |  |
+| chata-slana-voda-prechadzka | dalsie | Chata Slaná voda, parkovisko | 4.3 | 86 | 1:30 | lahka |  |
 | krizova | dalsie | Kvetnica, lesopark | 3.2 | 207 | 1:45 | lahka |  |
 | krizova-kvetnica-lesopark-ina-cesta | dalsie | Kvetnica, lesopark | 5.0 | 251 | 2:00 | lahka |  |
 | krizova-zvernik-kvetnica | dalsie | Zverník Kvetnica | 2.9 | 188 | 1:30 | lahka |  |
@@ -2036,10 +2038,10 @@ Stretches of malafatra-jarna-uzavera:
 | rozhladna-dukla | dalsie | Krajná Porúbka | 11.0 | 510 | 4:15 | stredna | osm fee |
 | rozhladna-dukla-nizny-komarnik | dalsie | Nižný Komárnik | 22.4 | 484 | 7:00 | tazka | osm fee |
 | rozhladna-dukla-od-auta-2 | dalsie | Parkovisko pod vyhliadkou | 1.0 | 45 | 0:30 | lahka | osm fee |
-| rozhladna-dukla-prechadzka | dalsie | Parkovisko pod vyhliadkou | 3.0 | 90 | 1:00 | lahka | osm fee |
+| rozhladna-dukla-prechadzka | dalsie | Parkovisko pod vyhliadkou | 1.6 | 52 | 0:45 | lahka | osm fee |
 | rozhladna-pavcina-lehota | dalsie | Lazisko, Za obcou | 2.2 | 84 | 1:00 | lahka |  |
 | rozhladna-pavcina-lehota-od-auta | dalsie | Parkovisko pod vyhliadkou | 0.8 | 28 | 0:30 | lahka |  |
-| rozhladna-pavcina-lehota-prechadzka | dalsie | Parkovisko pod vyhliadkou | 3.2 | 87 | 1:15 | lahka |  |
+| rozhladna-pavcina-lehota-prechadzka | dalsie | Parkovisko pod vyhliadkou | 2.7 | 63 | 1:00 | lahka |  |
 | rozhladna-pri-hviezdoslavovej-horarni | dalsie | Slaná voda, chata | 5.8 | 161 | 2:00 | lahka |  |
 | rozhladna-pri-hviezdoslavovej-horarni-oravska-polhora | dalsie | Oravská Polhora | 19.0 | 349 | 5:45 | stredna |  |
 | rozhladna-sedlo-beskyd | dalsie | Vychylovka, Chmúrovci | 8.5 | 344 | 3:15 | stredna |  |
@@ -2049,6 +2051,7 @@ Stretches of malafatra-jarna-uzavera:
 | svatojanska-rozhladna | dalsie | Jánska dolina | 5.1 | 102 | 1:45 | lahka |  |
 | svatojanska-rozhladna-borova-sihot | dalsie | Borová Sihoť | 5.7 | 207 | 2:00 | lahka |  |
 | svatojanska-rozhladna-od-auta | dalsie | Parkovisko pod vyhliadkou | 1.1 | 64 | 0:30 | lahka |  |
+| svatojanska-rozhladna-prechadzka | dalsie | Parkovisko pod vyhliadkou | 4.7 | 130 | 1:45 | lahka |  |
 | svatojanska-rozhladna-zavazna-poruba-2 | dalsie | Závažná Poruba, minerálny prameň Medokýš | 9.4 | 188 | 3:00 | lahka |  |
 | danawa-danova | dalsie | Laborecký Priesmyk | 12.8 | 458 | 4:30 | stredna |  |
 | danawa-danova-kalinov | dalsie | Kalinov | 14.2 | 567 | 5:15 | stredna |  |
@@ -2086,7 +2089,7 @@ Stretches of malafatra-jarna-uzavera:
 | kucova-liptovske-klacany-pri | dalsie | Liptovské Kľačany, pri kríži | 20.9 | 753 | 7:15 | tazka |  |
 | kucova-lupcianska-dolina-tajch | dalsie | Ľupčianska dolina, tajch | 17.7 | 714 | 6:30 | tazka |  |
 | nad-jelsinami | dalsie | Havrania, okolie | 4.2 | 178 | 1:45 | lahka |  |
-| nad-jelsinami-prechadzka | dalsie | Nad jelšinami, parkovisko | 4.6 | 142 | 1:45 | lahka |  |
+| nad-jelsinami-prechadzka | dalsie | Nad jelšinami, parkovisko | 3.5 | 79 | 1:15 | lahka |  |
 | nad-jelsinami-sipkova | dalsie | Šípková | 18.7 | 859 | 7:00 | tazka |  |
 | nad-jelsinami-sipkova-ina-cesta | dalsie | Šípková | 22.0 | 878 | 8:00 | tazka |  |
 | nad-jelsinami-zazriva-ustredie | dalsie | Zázrivá, ústredie | 13.9 | 773 | 6:00 | tazka |  |
@@ -2160,7 +2163,7 @@ Stretches of malafatra-jarna-uzavera:
 | jeruzalemsky-vrch | dalsie | Kežmarok, Nižná Brána | 2.1 | 90 | 1:00 | lahka |  |
 | jeruzalemsky-vrch-kezmarok-nizna-brana-ina-cesta | dalsie | Kežmarok, Nižná Brána | 3.9 | 101 | 1:15 | lahka |  |
 | jeruzalemsky-vrch-maly-jarecek | dalsie | Malý jareček | 2.4 | 90 | 1:00 | lahka |  |
-| jeruzalemsky-vrch-prechadzka-2 | dalsie | Jeruzalemský vrch, parkovisko | 3.3 | 96 | 1:15 | lahka |  |
+| jeruzalemsky-vrch-prechadzka | dalsie | Jeruzalemský vrch, parkovisko | 3.3 | 97 | 1:15 | lahka |  |
 | na-demanovsku-dolinu | dalsie | Demänovská hora, Ploštín | 5.1 | 491 | 3:30 | stredna |  |
 | na-demanovsku-dolinu-demanovska-hora-plostin-ina-cesta | dalsie | Demänovská hora, Ploštín | 13.7 | 601 | 5:15 | stredna |  |
 | na-demanovsku-dolinu-lucky-chata | dalsie | Lúčky, chata | 16.3 | 659 | 6:00 | tazka |  |
@@ -2193,6 +2196,7 @@ Stretches of malafatra-jarna-uzavera:
 | mohyla | dalsie | Liptovská Štiavnica | 4.4 | 87 | 1:30 | lahka |  |
 | mohyla-biela-lupca | dalsie | Biela Ľupča | 10.1 | 144 | 3:00 | lahka |  |
 | mohyla-liptovska-tepla | dalsie | Liptovská Teplá | 18.6 | 404 | 5:45 | stredna |  |
+| mohyla-prechadzka | dalsie | Mohyla, parkovisko | 3.5 | 44 | 1:00 | lahka |  |
 | vrch | dalsie | Údolie smrti | 12.7 | 407 | 4:30 | stredna |  |
 | vrch-dukla-pamatnik | dalsie | Dukla, pamätník | 17.6 | 697 | 6:15 | tazka |  |
 | vrch-dukla-pamatnik-ina-cesta | dalsie | Dukla, pamätník | 25.2 | 943 | 9:00 | tazka |  |
@@ -2215,7 +2219,6 @@ Stretches of malafatra-jarna-uzavera:
 | hrabniky-kapisova | dalsie | Kapišová | 10.2 | 273 | 3:30 | stredna |  |
 | hrabniky-kapisova-ina-cesta | dalsie | Kapišová | 16.6 | 541 | 5:45 | stredna |  |
 | hrabniky-keckovce-mostik | dalsie | Kečkovce, mostík | 23.4 | 769 | 8:00 | tazka |  |
-| hrabniky-prechadzka | dalsie | Hrabníky, parkovisko | 4.1 | 115 | 1:30 | lahka |  |
 | hrabniky-svidnik-ina-cesta | dalsie | Svidník | 6.0 | 122 | 2:00 | lahka |  |
 | janikov-vrch | dalsie | Zázrivá, ústredie | 6.4 | 408 | 3:00 | stredna |  |
 | janikov-vrch-sipkova | dalsie | Šípková | 15.1 | 841 | 6:30 | tazka |  |
@@ -2241,7 +2244,6 @@ Stretches of malafatra-jarna-uzavera:
 | vysoky-les-lucivna-zast | dalsie | Lučivná, zast. | 22.0 | 169 | 6:00 | tazka |  |
 | zamocky-kopec | dalsie | Kežmarok, sídlisko sever | 2.2 | 100 | 1:00 | lahka |  |
 | zamocky-kopec-maly-jarecek | dalsie | Malý jareček | 3.7 | 101 | 1:15 | lahka |  |
-| zamocky-kopec-prechadzka-2 | dalsie | Zámocký kopec, parkovisko | 3.7 | 96 | 1:15 | lahka |  |
 | tematin | inovec-tribec-vtacnik | Nová Lehota, okolie | 7.4 | 237 | 2:30 | lahka | osm fee |
 | tematin-hradocka-dolina | inovec-tribec-vtacnik | Hrádocká Dolina | 8.7 | 365 | 3:15 | stredna | osm fee |
 | tematin-luka | inovec-tribec-vtacnik | Lúka | 11.6 | 414 | 4:00 | stredna | osm fee |
@@ -2269,7 +2271,6 @@ Stretches of malafatra-jarna-uzavera:
 | oponicky-hrad-remitaz-rybnik | inovec-tribec-vtacnik | Remitáž, rybník | 16.2 | 341 | 5:00 | stredna |  |
 | reviste | inovec-tribec-vtacnik | Parkovisko pod hradom | 1.0 | 28 | 0:30 | lahka |  |
 | reviste-hronske-luky | inovec-tribec-vtacnik | Hronské lúky | 3.6 | 143 | 1:30 | lahka |  |
-| reviste-prechadzka | inovec-tribec-vtacnik | Parkovisko pod hradom | 4.0 | 130 | 1:30 | lahka |  |
 | reviste-revistske-podzamcie | inovec-tribec-vtacnik | Revištské Podzámčie | 3.8 | 86 | 1:15 | lahka |  |
 | breznicky-hrad | inovec-tribec-vtacnik | Tekovská Breznica | 2.5 | 236 | 1:45 | lahka |  |
 | breznicky-hrad-devicany | inovec-tribec-vtacnik | Devičany | 20.9 | 1033 | 8:15 | tazka |  |
@@ -2413,7 +2414,7 @@ Stretches of malafatra-jarna-uzavera:
 | vyhniansky-travertin-vindislajtna | inovec-tribec-vtacnik | Vindišlajtňa | 9.9 | 262 | 3:15 | stredna |  |
 | hradisko-hradec | inovec-tribec-vtacnik | Parkovisko pod hradom | 1.5 | 62 | 0:45 | lahka |  |
 | hradisko-hradec-mala-lehotka-okolie | inovec-tribec-vtacnik | Malá Lehôtka, okolie | 6.1 | 192 | 2:15 | lahka |  |
-| hradisko-hradec-prechadzka | inovec-tribec-vtacnik | Parkovisko pod hradom | 4.6 | 152 | 1:45 | lahka |  |
+| hradisko-hradec-prechadzka | inovec-tribec-vtacnik | Parkovisko pod hradom | 3.8 | 140 | 1:30 | lahka |  |
 | hradisko-hradec-velka-lehotka | inovec-tribec-vtacnik | Veľká Lehôtka | 3.6 | 126 | 1:15 | lahka |  |
 | cierny-vrch-rudnianska-lehota | inovec-tribec-vtacnik | Rudnianska Lehota | 9.8 | 632 | 4:45 | stredna |  |
 | cierny-vrch-rudnianska-lehota-ksinna | inovec-tribec-vtacnik | Kšinná | 11.9 | 674 | 5:15 | stredna |  |
@@ -2564,7 +2565,7 @@ Stretches of malafatra-jarna-uzavera:
 | havrania-skala-zvonicka-nova-bana-lidl | inovec-tribec-vtacnik | Nová Baňa /Lídl/ | 3.4 | 225 | 1:45 | lahka |  |
 | holy-vrch-sedlo-lachtriska | inovec-tribec-vtacnik | Uhliská, ObÚ | 2.5 | 115 | 1:00 | lahka |  |
 | holy-vrch-sedlo-lachtriska-hodrusa-hamre-sandrik | inovec-tribec-vtacnik | Hodruša Hámre (Sandrik) | 14.0 | 683 | 5:30 | stredna |  |
-| holy-vrch-sedlo-lachtriska-prechadzka | inovec-tribec-vtacnik | Holý vrch, parkovisko | 3.8 | 156 | 1:30 | lahka |  |
+| holy-vrch-sedlo-lachtriska-prechadzka | inovec-tribec-vtacnik | Holý vrch, parkovisko | 3.1 | 97 | 1:15 | lahka |  |
 | holy-vrch-sedlo-lachtriska-vysoka | inovec-tribec-vtacnik | Vysoká | 7.7 | 197 | 2:30 | lahka |  |
 | hruby-vrch-uhliska-obu | inovec-tribec-vtacnik | Uhliská, ObÚ | 5.3 | 166 | 2:00 | lahka |  |
 | hruby-vrch-uhliska-obu-brehy | inovec-tribec-vtacnik | Brehy | 18.7 | 1160 | 8:45 | tazka |  |
@@ -2621,7 +2622,7 @@ Stretches of malafatra-jarna-uzavera:
 | trejbolc-vyhne-ina-cesta | inovec-tribec-vtacnik | Vyhne | 15.8 | 601 | 5:45 | stredna |  |
 | trojkralova-skala | inovec-tribec-vtacnik | Chata Smrečina | 2.1 | 139 | 1:15 | lahka |  |
 | trojkralova-skala-chata-smrecina-ina-cesta | inovec-tribec-vtacnik | Chata Smrečina | 4.6 | 258 | 2:00 | lahka |  |
-| trojkralova-skala-prechadzka | inovec-tribec-vtacnik | Parkovisko pod vyhliadkou | 3.0 | 168 | 1:30 | lahka |  |
+| trojkralova-skala-prechadzka | inovec-tribec-vtacnik | Parkovisko pod vyhliadkou | 2.1 | 143 | 1:15 | lahka |  |
 | valovy | inovec-tribec-vtacnik | Žernová | 6.8 | 395 | 3:00 | lahka |  |
 | valovy-ksinna | inovec-tribec-vtacnik | Kšinná | 18.1 | 1036 | 8:00 | tazka |  |
 | dolnozdanska-skala | inovec-tribec-vtacnik | Dolná Ždaňa | 9.1 | 388 | 3:30 | stredna |  |
@@ -2678,7 +2679,7 @@ Stretches of malafatra-jarna-uzavera:
 | hranicny-vrch | inovec-tribec-vtacnik | Piesky | 3.6 | 120 | 1:15 | lahka |  |
 | mala-skalka | inovec-tribec-vtacnik | Nitra, ARTin | 2.3 | 152 | 1:15 | lahka |  |
 | mala-skalka-buganka | inovec-tribec-vtacnik | Buganka | 2.7 | 171 | 1:15 | lahka |  |
-| mala-skalka-prechadzka | inovec-tribec-vtacnik | Malá Skalka, parkovisko | 3.4 | 166 | 1:30 | lahka |  |
+| mala-skalka-prechadzka | inovec-tribec-vtacnik | Malá Skalka, parkovisko | 3.4 | 144 | 1:15 | lahka |  |
 | mala-skalka-tri-duby | inovec-tribec-vtacnik | Tri duby | 3.5 | 234 | 1:45 | lahka |  |
 | mala-skalka-tri-duby-ina-cesta | inovec-tribec-vtacnik | Tri duby | 4.4 | 187 | 1:45 | lahka |  |
 | mely | inovec-tribec-vtacnik | Krásna Ves | 6.6 | 382 | 3:00 | lahka |  |
@@ -2722,7 +2723,7 @@ Stretches of malafatra-jarna-uzavera:
 | plieska-svoradova-jaskyna-ina-cesta | inovec-tribec-vtacnik | Svoradova jaskyňa | 7.0 | 265 | 2:30 | lahka |  |
 | skalka-vodna-nadrz-striebornica | inovec-tribec-vtacnik | Hubina, cintorín | 2.4 | 169 | 1:15 | lahka |  |
 | varticka | inovec-tribec-vtacnik | Tekovské Nemce | 7.4 | 117 | 2:15 | lahka |  |
-| varticka-prechadzka-2 | inovec-tribec-vtacnik | Vartička, parkovisko | 2.9 | 108 | 1:15 | lahka |  |
+| varticka-prechadzka | inovec-tribec-vtacnik | Vartička, parkovisko | 2.9 | 109 | 1:15 | lahka |  |
 | baba-trebichava | inovec-tribec-vtacnik | Trebichava | 3.8 | 259 | 2:00 | lahka |  |
 | baba-trebichava-krasna-ves | inovec-tribec-vtacnik | Krásna Ves | 14.1 | 836 | 6:15 | tazka |  |
 | baba-trebichava-krasna-ves-ina-cesta | inovec-tribec-vtacnik | Krásna Ves | 15.9 | 549 | 5:30 | stredna |  |
@@ -2775,9 +2776,9 @@ Stretches of malafatra-jarna-uzavera:
 | pisarovo | inovec-tribec-vtacnik | Prestavlky | 10.7 | 577 | 4:30 | stredna |  |
 | pisarovo-chata-smrecina | inovec-tribec-vtacnik | Chata Smrečina | 20.6 | 1107 | 8:30 | tazka |  |
 | skalka-beckovska-vieska-stvrte | inovec-tribec-vtacnik | Beckov - cesta na hrad | 16.3 | 362 | 5:15 | stredna |  |
-| skalka-beckovska-vieska-stvrte-prechadzka-2 | inovec-tribec-vtacnik | Skalka, parkovisko | 3.3 | 71 | 1:15 | lahka |  |
+| skalka-beckovska-vieska-stvrte-prechadzka | inovec-tribec-vtacnik | Skalka, parkovisko | 3.3 | 71 | 1:15 | lahka |  |
 | sobotiste | inovec-tribec-vtacnik | Bukovina, medokýš | 4.2 | 109 | 1:30 | lahka |  |
-| sobotiste-prechadzka | inovec-tribec-vtacnik | Sobotište, parkovisko | 3.7 | 66 | 1:15 | lahka |  |
+| sobotiste-prechadzka | inovec-tribec-vtacnik | Sobotište, parkovisko | 3.4 | 66 | 1:15 | lahka |  |
 | sobotiste-repiste | inovec-tribec-vtacnik | Repište | 17.9 | 760 | 6:45 | tazka |  |
 | sobotiste-repiste-ina-cesta | inovec-tribec-vtacnik | Repište | 27.2 | 693 | 8:45 | tazka |  |
 | sobotiste-stupy | inovec-tribec-vtacnik | Stupy | 6.8 | 163 | 2:15 | lahka |  |
@@ -2828,7 +2829,6 @@ Stretches of malafatra-jarna-uzavera:
 | cabrad-cabradsky-vrbovok | krupina-cerova | Čabraďský Vrbovok | 13.9 | 301 | 4:30 | stredna |  |
 | filakovsky-hrad | krupina-cerova | Parkovisko - Autobusová stanica | 1.2 | 22 | 0:30 | lahka |  |
 | filakovsky-hrad-pomnik-snp | krupina-cerova | Pomník SNP | 24.9 | 580 | 8:00 | tazka |  |
-| filakovsky-hrad-prechadzka | krupina-cerova | Parkovisko - Autobusová stanica | 1.7 | 22 | 0:30 | lahka |  |
 | hrad-divin | krupina-cerova | Parkovisko pod hradom | 1.1 | 37 | 0:30 | lahka |  |
 | hrad-divin-pila-centrum | krupina-cerova | Píla centrum | 18.1 | 802 | 6:45 | tazka |  |
 | hrad-divin-prechadzka | krupina-cerova | Parkovisko pod hradom | 3.7 | 127 | 1:30 | lahka |  |
@@ -2838,7 +2838,6 @@ Stretches of malafatra-jarna-uzavera:
 | modry-kamen-velky-krtis | krupina-cerova | Veľký Krtíš | 13.4 | 353 | 4:30 | stredna |  |
 | somoska | krupina-cerova | Parkovisko pod hradom | 0.3 | 13 | 0:15 | lahka |  |
 | somoska-pomnik-snp | krupina-cerova | Pomník SNP | 12.2 | 412 | 4:15 | stredna |  |
-| somoska-prechadzka | krupina-cerova | Parkovisko pod hradom | 4.2 | 153 | 1:30 | lahka |  |
 | somoska-siatorska-bukovinka | krupina-cerova | Šiatorská Bukovinka | 7.4 | 223 | 2:30 | lahka |  |
 | hajnacka | krupina-cerova | Parkovisko pod hradom | 1.1 | 60 | 0:30 | lahka |  |
 | hajnacka-gemersky-jablonec | krupina-cerova | Gemerský Jablonec | 9.0 | 104 | 2:45 | lahka |  |
@@ -2912,7 +2911,7 @@ Stretches of malafatra-jarna-uzavera:
 | zbrojnica-od-auta | krupina-cerova | Parkovisko pod vyhliadkou | 0.2 | 0 | 0:15 | lahka |  |
 | zbrojnica-polichno-namestie | krupina-cerova | Polichno, námestie | 18.6 | 341 | 5:45 | stredna |  |
 | zbrojnica-praha | krupina-cerova | Praha | 12.5 | 250 | 4:00 | stredna |  |
-| zbrojnica-prechadzka | krupina-cerova | Parkovisko pod vyhliadkou | 3.4 | 47 | 1:00 | lahka |  |
+| zbrojnica-prechadzka | krupina-cerova | Parkovisko pod vyhliadkou | 3.2 | 33 | 1:00 | lahka |  |
 | cervenakov-vrch | krupina-cerova | Zaježová, oú | 21.5 | 759 | 7:30 | tazka |  |
 | strieborna | krupina-cerova | Cinobaňa | 9.5 | 456 | 3:45 | stredna |  |
 | strieborna-hrnciarky | krupina-cerova | Hrnčiarky | 9.9 | 415 | 3:45 | stredna |  |
@@ -2963,7 +2962,7 @@ Stretches of malafatra-jarna-uzavera:
 | pohansky-vrch-zabry | krupina-cerova | Zabry | 23.2 | 964 | 8:30 | tazka |  |
 | banka | krupina-cerova | Rimavská Sobota | 8.6 | 158 | 2:45 | lahka |  |
 | banka-horne-zahorany-skvara | krupina-cerova | Horné Zahorany, škvára | 9.9 | 270 | 3:15 | stredna |  |
-| banka-prechadzka | krupina-cerova | Banka, parkovisko | 5.3 | 52 | 1:30 | lahka |  |
+| banka-prechadzka | krupina-cerova | Banka, parkovisko | 4.9 | 28 | 1:30 | lahka |  |
 | banka-vysny-skalnik | krupina-cerova | Vyšný Skálnik | 18.9 | 414 | 6:00 | tazka |  |
 | crep | krupina-cerova | Hodejov | 12.8 | 424 | 4:30 | stredna |  |
 | crep-planina-lapos | krupina-cerova | Planina - Lapoš | 12.4 | 524 | 4:30 | stredna |  |
@@ -3023,7 +3022,7 @@ Stretches of malafatra-jarna-uzavera:
 | hrad-lietava-babkov-imrisek | kysuce-javorniky | Babkov, Imrišek | 7.1 | 198 | 2:30 | lahka |  |
 | hrad-lietava-lietavska-lucka | kysuce-javorniky | Lietavská Lúčka | 8.5 | 461 | 3:45 | stredna |  |
 | strecno | kysuce-javorniky | Parkovisko pod hradom | 1.7 | 72 | 0:45 | lahka | osm fee |
-| strecno-prechadzka-2 | kysuce-javorniky | Parkovisko pod hradom | 3.7 | 132 | 1:30 | lahka | osm fee |
+| strecno-prechadzka | kysuce-javorniky | Parkovisko pod hradom | 3.7 | 132 | 1:30 | lahka | osm fee |
 | strecno-stranavy | kysuce-javorniky | Stráňavy | 10.3 | 668 | 5:00 | stredna | osm fee |
 | strecno-stranavy-ina-cesta | kysuce-javorniky | Stráňavy | 18.0 | 1158 | 8:30 | tazka | osm fee |
 | strecno-strecno-lavka | kysuce-javorniky | Strečno, lávka | 2.3 | 88 | 1:00 | lahka | osm fee |
@@ -3258,7 +3257,7 @@ Stretches of malafatra-jarna-uzavera:
 | turisticka-chata-lkj-zlin | kysuce-javorniky | Ráztoka - bus | 19.9 | 786 | 7:15 | tazka |  |
 | turisticka-chata-lkj-zlin-makov-kopanice | kysuce-javorniky | Makov, Kopanice | 13.2 | 474 | 4:45 | stredna |  |
 | turisticka-chata-lkj-zlin-makov-kopanice-ina-cesta | kysuce-javorniky | Makov, Kopanice | 18.1 | 790 | 6:45 | tazka |  |
-| turisticka-chata-lkj-zlin-prechadzka-2 | kysuce-javorniky | Turistická chata LKJ Zlín, parkovisko | 3.7 | 154 | 1:30 | lahka |  |
+| turisticka-chata-lkj-zlin-prechadzka | kysuce-javorniky | Turistická chata LKJ Zlín, parkovisko | 3.7 | 154 | 1:30 | lahka |  |
 | turisticka-chata-lkj-zlin-stiavnik-raztoka | kysuce-javorniky | Štiavnik, Ráztoka | 8.9 | 468 | 3:45 | stredna |  |
 | turisticka-chata-lkj-zlin-stiavnik-raztoka-ina-cesta | kysuce-javorniky | Štiavnik, Ráztoka | 12.5 | 657 | 5:15 | stredna |  |
 | zonka | kysuce-javorniky | Lalíky, penzión | 7.0 | 398 | 3:00 | lahka |  |
@@ -3285,7 +3284,7 @@ Stretches of malafatra-jarna-uzavera:
 | stary-kosiar-oscadnica-svancarovci | kysuce-javorniky | Oščadnica, Švancárovci | 3.7 | 183 | 1:30 | lahka |  |
 | stary-kosiar-zwardon-sedlo-ina-cesta | kysuce-javorniky | Zwardoń, sedlo | 18.8 | 1031 | 8:00 | tazka |  |
 | sulov-klokocov-klin | kysuce-javorniky | Klokočov, Vrchpredmier | 6.2 | 317 | 2:30 | lahka |  |
-| sulov-klokocov-klin-prechadzka | kysuce-javorniky | Súľov, parkovisko | 4.3 | 194 | 1:45 | lahka |  |
+| sulov-klokocov-klin-prechadzka | kysuce-javorniky | Súľov, parkovisko | 1.9 | 68 | 0:45 | lahka |  |
 | vrchrieka | kysuce-javorniky | Zákopčie, u Holých | 10.2 | 349 | 3:30 | stredna |  |
 | vrchrieka-neslusa | kysuce-javorniky | Nesluša | 6.9 | 384 | 3:00 | lahka |  |
 | vrchrieka-pod-pripory | kysuce-javorniky | Pod Prípory | 17.9 | 584 | 6:15 | tazka |  |
@@ -3342,7 +3341,7 @@ Stretches of malafatra-jarna-uzavera:
 | tisova-udica | kysuce-javorniky | Udiča | 21.3 | 1057 | 8:30 | tazka |  |
 | zbojnicka-basta | kysuce-javorniky | Lodno | 10.8 | 504 | 4:15 | stredna |  |
 | zbojnicka-basta-od-auta-2 | kysuce-javorniky | Parkovisko pod vyhliadkou | 0.3 | 0 | 0:15 | lahka |  |
-| zbojnicka-basta-prechadzka-2 | kysuce-javorniky | Parkovisko pod vyhliadkou | 3.9 | 181 | 1:30 | lahka |  |
+| zbojnicka-basta-prechadzka | kysuce-javorniky | Parkovisko pod vyhliadkou | 3.2 | 67 | 1:00 | lahka |  |
 | bukovina-papradno | kysuce-javorniky | Papradno | 7.7 | 337 | 3:00 | lahka |  |
 | bukovina-papradno-udica | kysuce-javorniky | Udiča | 14.8 | 672 | 5:30 | stredna |  |
 | cernakovec | kysuce-javorniky | Záriečie | 9.0 | 351 | 3:15 | stredna |  |
@@ -3394,12 +3393,13 @@ Stretches of malafatra-jarna-uzavera:
 | michalka-korchanovci | kysuce-javorniky | Korcháňovci | 15.3 | 570 | 5:30 | stredna |  |
 | pod-dielcom | kysuce-javorniky | Zádubnie, Prípojná | 8.1 | 163 | 2:30 | lahka |  |
 | pod-dielcom-dolny-vadicov | kysuce-javorniky | Dolný Vadičov | 7.5 | 378 | 3:00 | lahka |  |
+| pod-dielcom-prechadzka | kysuce-javorniky | Pod Dielcom, parkovisko | 3.6 | 109 | 1:15 | lahka |  |
 | pod-dielcom-radola | kysuce-javorniky | Radoľa | 12.3 | 471 | 4:30 | stredna |  |
 | pod-dielcom-zadubnie-pripojna-ina-cesta | kysuce-javorniky | Zádubnie, Prípojná | 11.5 | 436 | 4:15 | stredna |  |
 | pri-krizi | kysuce-javorniky | Čierne, stanica | 7.7 | 245 | 2:45 | lahka |  |
 | pri-krizi-milosova-u-kadlubca | kysuce-javorniky | Milošová, U Kadlubca | 13.2 | 567 | 5:00 | stredna |  |
 | borek | kysuce-javorniky | Nezbudská Lúčka, lávka | 2.2 | 103 | 1:00 | lahka |  |
-| borek-prechadzka | kysuce-javorniky | Bôrek, parkovisko | 3.7 | 119 | 1:15 | lahka |  |
+| borek-prechadzka | kysuce-javorniky | Bôrek, parkovisko | 3.4 | 72 | 1:15 | lahka |  |
 | borek-stranavy | kysuce-javorniky | Stráňavy | 9.7 | 641 | 4:45 | stredna |  |
 | budin-krasno-nad-kysucou | kysuce-javorniky | Krásno nad Kysucou | 7.9 | 274 | 2:45 | lahka |  |
 | budin-krasno-nad-kysucou-chata-cucoriedka | kysuce-javorniky | Chata Čučoriedka | 14.3 | 512 | 5:00 | stredna |  |
@@ -3424,7 +3424,6 @@ Stretches of malafatra-jarna-uzavera:
 | lukavice-konecna | kysuce-javorniky | Konečná | 11.6 | 408 | 4:00 | stredna |  |
 | mestecianska-skala | kysuce-javorniky | Zubák | 10.9 | 568 | 4:30 | stredna |  |
 | mestecianska-skala-dolna-marikova-ficovci | kysuce-javorniky | Dolná Mariková, Ficovci | 19.0 | 861 | 7:15 | tazka |  |
-| mestecianska-skala-prechadzka | kysuce-javorniky | Mestečianska skala, parkovisko | 1.8 | 105 | 1:00 | lahka |  |
 | polana-stara-bystrica | kysuce-javorniky | Zborov nad Bystricou, lávka | 14.2 | 648 | 5:30 | stredna |  |
 | polana-stara-bystrica-dunajov | kysuce-javorniky | Dunajov | 15.1 | 549 | 5:15 | stredna |  |
 | polana-stara-bystrica-lodno | kysuce-javorniky | Lodno | 4.0 | 253 | 2:00 | lahka |  |
@@ -3440,7 +3439,7 @@ Stretches of malafatra-jarna-uzavera:
 | lubovniansky-hrad | levocske-cergov | Parkovisko pod hradom | 1.9 | 73 | 0:45 | lahka | osm fee |
 | lubovniansky-hrad-pasternik | levocske-cergov | Pasterník | 2.6 | 117 | 1:00 | lahka | osm fee |
 | lubovniansky-hrad-pasternik-ina-cesta | levocske-cergov | Pasterník | 3.8 | 117 | 1:30 | lahka | osm fee |
-| lubovniansky-hrad-prechadzka | levocske-cergov | Parkovisko pod hradom | 4.4 | 135 | 1:30 | lahka | osm fee |
+| lubovniansky-hrad-prechadzka | levocske-cergov | Parkovisko pod hradom | 4.4 | 165 | 1:45 | lahka | osm fee |
 | lubovniansky-hrad-udol | levocske-cergov | Údol | 21.0 | 712 | 7:15 | tazka | osm fee |
 | sarissky-hrad | levocske-cergov | Veľký Šariš, obec | 8.9 | 300 | 3:15 | stredna |  |
 | sarissky-hrad-sarisske-michalany | levocske-cergov | Šarišské Michaľany | 8.5 | 289 | 3:00 | lahka |  |
@@ -3465,7 +3464,7 @@ Stretches of malafatra-jarna-uzavera:
 | lipovce | levocske-cergov | Parkovisko pod hradom | 1.4 | 42 | 0:30 | lahka |  |
 | lipovce-dubovica | levocske-cergov | Dubovica | 22.2 | 1137 | 9:00 | tazka |  |
 | lipovce-lipovce-cintorin | levocske-cergov | Lipovce, cintorín | 5.0 | 121 | 1:45 | lahka |  |
-| lipovce-prechadzka | levocske-cergov | Parkovisko pod hradom | 4.0 | 138 | 1:30 | lahka |  |
+| lipovce-prechadzka | levocske-cergov | Parkovisko pod hradom | 4.1 | 222 | 1:45 | lahka |  |
 | slubica | levocske-cergov | Vyšné lúky | 7.7 | 597 | 4:15 | stredna |  |
 | slubica-richnava | levocske-cergov | Richnava | 15.7 | 882 | 6:45 | tazka |  |
 | slubica-vitaz | levocske-cergov | Víťaz | 15.3 | 763 | 6:00 | tazka |  |
@@ -3489,7 +3488,6 @@ Stretches of malafatra-jarna-uzavera:
 | marianska-hora | levocske-cergov | Levoča, pri Košickej bráne | 4.1 | 235 | 2:00 | lahka |  |
 | marianska-hora-levocska-dolina-atc | levocske-cergov | Levočská dolina, ATC | 5.4 | 247 | 2:15 | lahka |  |
 | marianska-hora-levocska-dolina-atc-ina-cesta | levocske-cergov | Levočská dolina, ATC | 7.8 | 344 | 3:00 | lahka |  |
-| marianska-hora-prechadzka | levocske-cergov | Mariánska hora, parkovisko | 2.5 | 69 | 1:00 | lahka |  |
 | marianska-hora-pri-diablovej-diere | levocske-cergov | Pri Diablovej diere | 8.0 | 317 | 3:00 | lahka |  |
 | patria | levocske-cergov | Dúbrava | 15.9 | 974 | 7:15 | tazka |  |
 | patria-lacnov-kaplnka | levocske-cergov | Lačnov, kaplnka | 17.8 | 648 | 6:15 | tazka |  |
@@ -3715,7 +3713,7 @@ Stretches of malafatra-jarna-uzavera:
 | brezova-uhliska-vlkova-obecny-urad | levocske-cergov | Vlková, obecný úrad | 20.1 | 539 | 6:30 | tazka |  |
 | bukvica | levocske-cergov | Lipovce, cintorín | 4.7 | 294 | 2:15 | lahka |  |
 | bukvica-hermanovce | levocske-cergov | Hermanovce | 14.4 | 591 | 5:15 | stredna |  |
-| bukvica-prechadzka | levocske-cergov | Bukvica, parkovisko | 3.4 | 180 | 1:30 | lahka |  |
+| bukvica-prechadzka | levocske-cergov | Bukvica, parkovisko | 2.9 | 152 | 1:15 | lahka |  |
 | bukvica-uzovske-peklany | levocske-cergov | Uzovské Pekľany | 14.4 | 535 | 5:15 | stredna |  |
 | bystra-klenov | levocske-cergov | Klenov | 5.5 | 164 | 2:00 | lahka |  |
 | bystra-klenov-mala-lodina | levocske-cergov | Malá Lodina | 18.1 | 626 | 6:15 | tazka |  |
@@ -3754,6 +3752,8 @@ Stretches of malafatra-jarna-uzavera:
 | sedlo | levocske-cergov | Nižné Ružbachy | 13.6 | 391 | 4:30 | stredna |  |
 | sedlo-nova-lubovna | levocske-cergov | Nová Ľubovňa | 19.0 | 645 | 6:30 | tazka |  |
 | sedlo-nova-lubovna-ina-cesta | levocske-cergov | Nová Ľubovňa | 22.2 | 874 | 8:00 | tazka |  |
+| sedlo-stara-lubovna-stary | levocske-cergov | Stará ľubovňa, starý cintorín | 25.0 | 874 | 8:45 | tazka |  |
+| sedlo-stara-lubovna-stary-ina-cesta | levocske-cergov | Stará ľubovňa, starý cintorín | 24.5 | 680 | 8:00 | tazka |  |
 | trepes | levocske-cergov | Jakovany, Most | 6.4 | 452 | 3:15 | stredna |  |
 | trepes-majdan | levocske-cergov | Majdan | 8.5 | 390 | 3:15 | stredna |  |
 | trepes-podstepy | levocske-cergov | Podštepy | 8.4 | 518 | 4:00 | stredna |  |
@@ -3845,7 +3845,6 @@ Stretches of malafatra-jarna-uzavera:
 | nizka-hora-forbasy-stanica | levocske-cergov | Forbasy, stanica | 9.5 | 377 | 3:30 | stredna |  |
 | nizka-hora-nova-lubovna | levocske-cergov | Nová Ľubovňa | 5.6 | 236 | 2:15 | lahka |  |
 | pri-lubickom-chotari | levocske-cergov | Kežmarok, sídlisko sever | 3.7 | 134 | 1:30 | lahka |  |
-| pri-lubickom-chotari-prechadzka | levocske-cergov | Pri ľubickom chotári, parkovisko | 3.7 | 90 | 1:15 | lahka |  |
 | raj | levocske-cergov | Slovinky, kaplnka | 19.5 | 677 | 6:45 | tazka |  |
 | raj-porac | levocske-cergov | Poráč | 8.5 | 297 | 3:00 | lahka |  |
 | skalka-kysak | levocske-cergov | Kendice | 20.7 | 877 | 7:45 | tazka |  |
@@ -3866,7 +3865,7 @@ Stretches of malafatra-jarna-uzavera:
 | gavart-vojkovce | levocske-cergov | Vojkovce | 10.2 | 467 | 4:00 | stredna |  |
 | libersar | levocske-cergov | Kamenica, kostol | 3.4 | 81 | 1:15 | lahka |  |
 | libersar-livovska-huta | levocske-cergov | Livovská Huta | 21.5 | 1058 | 8:30 | tazka |  |
-| libersar-prechadzka-2 | levocske-cergov | Liberšar, parkovisko | 4.2 | 94 | 1:30 | lahka |  |
+| libersar-prechadzka | levocske-cergov | Liberšar, parkovisko | 4.2 | 94 | 1:30 | lahka |  |
 | libersar-puste-pole | levocske-cergov | Pusté Pole | 7.5 | 222 | 2:30 | lahka |  |
 | ostry-hrb | levocske-cergov | Klenov | 12.6 | 389 | 4:15 | stredna |  |
 | ostry-hrb-bajerov | levocske-cergov | Bajerov | 18.3 | 628 | 6:15 | tazka |  |
@@ -3896,6 +3895,7 @@ Stretches of malafatra-jarna-uzavera:
 | hola-radatice-kostol-lubovec | levocske-cergov | Ľubovec | 5.0 | 186 | 1:45 | lahka |  |
 | krizova-hora | levocske-cergov | Spišské Podhradie, námestie | 3.7 | 91 | 1:15 | lahka |  |
 | krizova-hora-odbocka-do-pavlan | levocske-cergov | Vyšné Repaše | 21.7 | 539 | 7:00 | tazka |  |
+| krizova-hora-prechadzka | levocske-cergov | Krížová hora, parkovisko | 2.5 | 51 | 1:00 | lahka |  |
 | maliniak | levocske-cergov | Pod lipami | 9.8 | 272 | 3:15 | stredna |  |
 | maliniak-kanas | levocske-cergov | Kanaš | 5.5 | 266 | 2:15 | lahka |  |
 | maliniak-terna | levocske-cergov | Terňa | 12.9 | 396 | 4:30 | stredna |  |
@@ -4004,6 +4004,7 @@ Stretches of malafatra-jarna-uzavera:
 | stavenec-lacnov-kaplnka | levocske-cergov | Lačnov, kaplnka | 16.4 | 574 | 5:45 | stredna |  |
 | stavenec-uzovske-peklany | levocske-cergov | Uzovské Pekľany | 13.4 | 589 | 5:00 | stredna |  |
 | topolky | levocske-cergov | Kamenica | 14.9 | 777 | 6:15 | tazka |  |
+| topolky-kamenica-ina-cesta | levocske-cergov | Kamenica | 20.3 | 1157 | 8:45 | tazka |  |
 | topolky-livovska-huta | levocske-cergov | Livovská Huta | 4.8 | 294 | 2:15 | lahka |  |
 | topolky-puste-pole | levocske-cergov | Pusté Pole | 18.1 | 687 | 6:30 | tazka |  |
 | vysoky-vrch-chatova-osada-poracska | levocske-cergov | Chatová osada Poráčska dolina | 3.8 | 223 | 1:45 | lahka |  |
@@ -4191,6 +4192,7 @@ Stretches of malafatra-jarna-uzavera:
 | tiesnava-korbelka-vodna-nadrz-krpelany-ina-cesta | mala-fatra | Vodná nádrž Krpeľany | 16.0 | 1172 | 8:15 | tazka |  |
 | tiesnava-korbelka-zaskov-ocu | mala-fatra | Žaškov, Ocú | 18.6 | 823 | 7:00 | tazka |  |
 | tiesnavy-sucany-hrabiny | mala-fatra | Sučany - Hrabiny | 16.6 | 1002 | 7:30 | tazka | malafatra-jarna-uzavera |
+| tiesnavy-sucany-hrabiny-stara-dolina | mala-fatra | Stará dolina | 14.6 | 1345 | 9:00 | tazka | malafatra-jarna-uzavera |
 | ladopad-bystricka | mala-fatra | Dolina Bystrička | 2.1 | 109 | 1:00 | lahka |  |
 | lipnerova-rizna | mala-fatra | Chata Vrátna | 3.6 | 353 | 2:30 | lahka |  |
 | jankova | mala-fatra | Široká | 9.8 | 579 | 4:30 | stredna |  |
@@ -4220,13 +4222,13 @@ Stretches of malafatra-jarna-uzavera:
 | oravcove | mala-fatra | Terchová | 2.0 | 110 | 1:00 | lahka |  |
 | oravcove-male-noclahy | mala-fatra | Malé Nocľahy | 4.5 | 568 | 3:45 | stredna |  |
 | oravcove-podolina | mala-fatra | Podolina | 3.2 | 101 | 1:15 | lahka |  |
-| oravcove-prechadzka-2 | mala-fatra | Tiesňavy | 4.4 | 228 | 2:00 | lahka |  |
+| oravcove-prechadzka | mala-fatra | Tiesňavy | 3.2 | 224 | 1:45 | lahka |  |
 | hradiste | mala-fatra | Martin, ATC Turiec | 5.7 | 303 | 2:30 | lahka |  |
 | hradiste-martin-atc-turiec-ina-cesta | mala-fatra | Martin, ATC Turiec | 6.4 | 389 | 3:00 | lahka |  |
 | kycera-siroka | mala-fatra | Široká | 12.7 | 824 | 6:00 | tazka |  |
+| kycera-siroka-rajec | mala-fatra | Rajec | 24.6 | 1060 | 9:00 | tazka |  |
 | kycera-siroka-valca | mala-fatra | Valča | 21.4 | 841 | 7:45 | tazka |  |
 | kycera-siroka-valca-ina-cesta | mala-fatra | Valča | 18.9 | 964 | 7:45 | tazka |  |
-| kycera-siroka-zamok-kunerad | mala-fatra | Zámok Kunerad | 17.0 | 799 | 6:30 | tazka |  |
 | noviny | mala-fatra | Lučivná | 14.4 | 1090 | 7:45 | tazka |  |
 | oselna | mala-fatra | Zámok Kunerad | 15.9 | 758 | 6:15 | tazka |  |
 | oselna-siroka | mala-fatra | Široká | 13.7 | 863 | 6:30 | tazka |  |
@@ -4236,26 +4238,28 @@ Stretches of malafatra-jarna-uzavera:
 | pivnica-valcianska-dolina-rekr-ina-cesta | mala-fatra | Valčianska dolina, rekr. stred. | 11.1 | 522 | 4:15 | stredna |  |
 | devin | male-karpaty | Parkovisko pod hradom | 2.1 | 41 | 0:45 | lahka |  |
 | devin-pod-devinskou-kobylou | male-karpaty | Pod Devínskou Kobylou | 4.1 | 139 | 1:30 | lahka |  |
+| devin-prechadzka | male-karpaty | Parkovisko pod hradom | 3.3 | 48 | 1:00 | lahka |  |
 | jaskyna-driny | male-karpaty | Smolenice, ObU | 4.9 | 235 | 2:00 | lahka | osm fee |
 | jaskyna-driny-losonec | male-karpaty | Lošonec | 5.3 | 241 | 2:00 | lahka | osm fee |
 | jaskyna-driny-smolenice-obu-ina-cesta | male-karpaty | Smolenice, ObU | 5.3 | 241 | 2:00 | lahka | osm fee |
 | jaskyna-driny-vodna-nadrz-bukova | male-karpaty | Vodná nádrž Buková, hrádza | 15.4 | 696 | 5:45 | stredna | osm fee |
 | biely-kamen | male-karpaty | Parkovisko pod hradom | 1.4 | 63 | 0:45 | lahka |  |
 | biely-kamen-matulov-kriz | male-karpaty | Matulov kríž | 2.4 | 91 | 1:00 | lahka |  |
-| biely-kamen-prechadzka-2 | male-karpaty | Parkovisko pod hradom | 4.4 | 160 | 1:45 | lahka |  |
+| biely-kamen-prechadzka | male-karpaty | Parkovisko pod hradom | 4.3 | 161 | 1:30 | lahka |  |
 | biely-kamen-svaty-jur-infocentrum | male-karpaty | Svätý Jur, infocentrum | 2.6 | 126 | 1:00 | lahka |  |
 | biely-kamen-svaty-jur-infocentrum-ina-cesta | male-karpaty | Svätý Jur, infocentrum | 4.2 | 203 | 1:45 | lahka |  |
 | dobra-voda | male-karpaty | Dobrá Voda | 2.9 | 102 | 1:15 | lahka |  |
 | dobra-voda-hradiste-pod-vratnom | male-karpaty | Hradište pod Vrátnom | 9.1 | 321 | 3:15 | stredna |  |
 | dobra-voda-marias-rekr-stredisko | male-karpaty | Mariáš, rekr. stredisko | 2.4 | 105 | 1:00 | lahka |  |
 | dobra-voda-marias-rekr-stredisko-ina-cesta | male-karpaty | Mariáš, rekr. stredisko | 6.2 | 136 | 2:00 | lahka |  |
-| dobra-voda-prechadzka | male-karpaty | Parkovisko pod hradom | 4.0 | 175 | 1:30 | lahka |  |
+| dobra-voda-prechadzka | male-karpaty | Parkovisko pod hradom | 3.9 | 153 | 1:30 | lahka |  |
 | ostry-kamen | male-karpaty | Vodná nádrž Buková, hrádza | 5.4 | 271 | 2:15 | lahka |  |
 | ostry-kamen-bukova-kamenolom | male-karpaty | Buková, kameňolom | 12.6 | 356 | 4:15 | stredna |  |
 | ostry-kamen-plavecky-mikulas-vodojem | male-karpaty | Plavecký Mikuláš, vodojem | 14.2 | 676 | 5:30 | stredna |  |
 | ostry-kamen-plavecky-mikulas-vodojem-ina-cesta | male-karpaty | Plavecký Mikuláš, vodojem | 20.3 | 989 | 8:00 | tazka |  |
 | branc | male-karpaty | Parkovisko pod hradom | 1.9 | 86 | 0:45 | lahka | osm fee |
 | branc-podbranc-martisovci | male-karpaty | Podbranč, Martišovci | 3.3 | 181 | 1:30 | lahka | osm fee |
+| branc-prechadzka | male-karpaty | Parkovisko pod hradom | 2.7 | 87 | 1:00 | lahka | osm fee |
 | branc-tura-luka | male-karpaty | Turá lúka | 13.3 | 439 | 4:30 | stredna | osm fee |
 | mohyla-generala-milana-rastislava-stefanika | male-karpaty | Brezová pod Bradlom, kostol Najsvätejšej Trojice | 4.9 | 260 | 2:15 | lahka |  |
 | mohyla-generala-milana-rastislava-stefanika-dolne-kosariska | male-karpaty | Dolné Košariská | 4.2 | 219 | 1:45 | lahka |  |
@@ -4267,6 +4271,7 @@ Stretches of malafatra-jarna-uzavera:
 | draci-hradok-stupava-obora-hor | male-karpaty | Stupava, obora, hor. | 12.5 | 527 | 4:45 | stredna |  |
 | korlatka | male-karpaty | Parkovisko pod hradom | 1.2 | 11 | 0:30 | lahka |  |
 | korlatka-jablonica | male-karpaty | Jablonica | 12.3 | 295 | 4:00 | stredna |  |
+| korlatka-prechadzka | male-karpaty | Parkovisko pod hradom | 3.1 | 73 | 1:00 | lahka |  |
 | korlatka-prievaly | male-karpaty | Prievaly | 9.2 | 300 | 3:15 | stredna |  |
 | biely-kriz | male-karpaty | Pekná cesta, Záhrady | 16.0 | 518 | 5:30 | stredna |  |
 | biely-kriz-matulov-kriz | male-karpaty | Matulov kríž | 7.2 | 197 | 2:30 | lahka |  |
@@ -4281,7 +4286,7 @@ Stretches of malafatra-jarna-uzavera:
 | cerveny-kamen-od-auta-3 | male-karpaty | Parkovisko pod hradom | 1.1 | 11 | 0:30 | lahka |  |
 | cerveny-kamen-piesok-chata-uk | male-karpaty | Piesok, chata UK | 10.3 | 272 | 3:30 | stredna |  |
 | cerveny-kamen-piesok-chata-uk-ina-cesta | male-karpaty | Piesok, chata UK | 16.0 | 709 | 6:00 | tazka |  |
-| cerveny-kamen-prechadzka | male-karpaty | Parkovisko pod hradom | 3.7 | 117 | 1:15 | lahka |  |
+| cerveny-kamen-prechadzka | male-karpaty | Parkovisko pod hradom | 3.7 | 129 | 1:30 | lahka |  |
 | devinska-kobyla | male-karpaty | Devín, pod hradom | 6.8 | 366 | 3:00 | lahka |  |
 | devinska-kobyla-devin-pod-hradom-ina-cesta | male-karpaty | Devín, pod hradom | 9.9 | 400 | 3:45 | stredna |  |
 | devinska-kobyla-dubravska-hlavica | male-karpaty | Dúbravská hlavica | 3.7 | 135 | 1:30 | lahka |  |
@@ -4294,7 +4299,7 @@ Stretches of malafatra-jarna-uzavera:
 | kamzik | male-karpaty | Koliba | 3.3 | 147 | 1:15 | lahka |  |
 | kamzik-figaro | male-karpaty | Figaro | 5.9 | 307 | 2:30 | lahka |  |
 | kamzik-koliba-ina-cesta | male-karpaty | Koliba | 5.0 | 161 | 1:45 | lahka |  |
-| kamzik-prechadzka-2 | male-karpaty | Kamzík, parkovisko | 3.6 | 146 | 1:30 | lahka |  |
+| kamzik-prechadzka | male-karpaty | Kamzík, parkovisko | 2.6 | 84 | 1:00 | lahka |  |
 | kamzik-zelezna-studnicka | male-karpaty | Železná studnička | 5.1 | 235 | 2:00 | lahka |  |
 | kamzik-zelezna-studnicka-ina-cesta | male-karpaty | Železná studnička | 5.2 | 250 | 2:00 | lahka |  |
 | pajstun | male-karpaty | Borinka | 3.4 | 239 | 1:45 | lahka |  |
@@ -4326,7 +4331,7 @@ Stretches of malafatra-jarna-uzavera:
 | bratislavsky-hrad-most-snp-ina-cesta | male-karpaty | Most SNP | 4.8 | 101 | 1:30 | lahka | osm fee |
 | bratislavsky-hrad-od-auta-2 | male-karpaty | IPP Park Hrad | 0.6 | 5 | 0:15 | lahka | osm fee |
 | bratislavsky-hrad-pod-pristavnym-mostom | male-karpaty | Pod Prístavným mostom | 8.8 | 84 | 2:30 | lahka | osm fee |
-| bratislavsky-hrad-prechadzka-2 | male-karpaty | Parkovisko pod hradom | 3.9 | 86 | 1:15 | lahka | osm fee |
+| bratislavsky-hrad-prechadzka | male-karpaty | Parkovisko pod hradom | 3.9 | 93 | 1:15 | lahka | osm fee |
 | kukla | male-karpaty | Tri kopce | 3.0 | 120 | 1:15 | lahka |  |
 | kukla-dubova | male-karpaty | Dubová | 7.6 | 346 | 3:00 | lahka |  |
 | kukla-dubova-ina-cesta | male-karpaty | Dubová | 9.5 | 335 | 3:30 | stredna |  |
@@ -4364,7 +4369,7 @@ Stretches of malafatra-jarna-uzavera:
 | klokoc-pod-malou-vapennou | male-karpaty | Pod Malou Vápennou | 10.7 | 601 | 4:45 | stredna |  |
 | klokoc-pod-malou-vapennou-ina-cesta | male-karpaty | Pod Malou Vápennou | 19.1 | 680 | 6:45 | tazka |  |
 | molpir | male-karpaty | Smolenice,,OcÚ | 2.4 | 131 | 1:00 | lahka |  |
-| molpir-prechadzka-2 | male-karpaty | Molpír, parkovisko | 3.0 | 128 | 1:15 | lahka |  |
+| molpir-prechadzka | male-karpaty | Molpír, parkovisko | 3.0 | 128 | 1:15 | lahka |  |
 | molpir-smolenice-razcestie-na-ina-cesta | male-karpaty | Smolenice,,OcÚ | 3.7 | 131 | 1:30 | lahka |  |
 | molpir-smolenicky-zamok | male-karpaty | Smolenický zámok | 2.1 | 93 | 1:00 | lahka |  |
 | molpir-smolenicky-zamok-ina-cesta | male-karpaty | Smolenický zámok | 2.9 | 81 | 1:00 | lahka |  |
@@ -4406,12 +4411,11 @@ Stretches of malafatra-jarna-uzavera:
 | rozhladna-americke-namestie-kamzik-luka-ina-cesta | male-karpaty | Kamzík, lúka | 2.8 | 97 | 1:00 | lahka |  |
 | rozhladna-americke-namestie-od-auta | male-karpaty | Parkovisko pod vyhliadkou | 1.5 | 56 | 0:45 | lahka |  |
 | rozhladna-americke-namestie-partizanska-luka | male-karpaty | Partizánska lúka | 2.9 | 201 | 1:30 | lahka |  |
-| rozhladna-americke-namestie-prechadzka-2 | male-karpaty | Parkovisko pod vyhliadkou | 3.1 | 137 | 1:15 | lahka |  |
+| rozhladna-americke-namestie-prechadzka | male-karpaty | Parkovisko pod vyhliadkou | 2.6 | 96 | 1:00 | lahka |  |
 | rozhladna-lipky | male-karpaty | Unín, obecný úrad | 5.5 | 156 | 2:00 | lahka |  |
 | rozhladna-lipky-smrdaky-nam | male-karpaty | Smrdáky nám. | 11.3 | 355 | 4:00 | stredna |  |
 | rozhladna-na-hrebeni | male-karpaty | Holíč, Lesná ulica | 7.0 | 81 | 2:00 | lahka |  |
 | rozhladna-na-hrebeni-od-auta | male-karpaty | Parkovisko pod vyhliadkou | 1.5 | 17 | 0:30 | lahka |  |
-| rozhladna-na-hrebeni-prechadzka | male-karpaty | Parkovisko pod vyhliadkou | 4.4 | 62 | 1:30 | lahka |  |
 | rozhladna-na-hrebeni-skalica-kaplnka-sv | male-karpaty | Skalica, kaplnka sv. Františka | 15.9 | 176 | 4:30 | stredna |  |
 | rozhladna-rozbehy | male-karpaty | Prievaly | 9.1 | 280 | 3:15 | stredna |  |
 | rozhladna-rozbehy-bukova | male-karpaty | Buková | 9.4 | 325 | 3:15 | stredna |  |
@@ -4501,7 +4505,7 @@ Stretches of malafatra-jarna-uzavera:
 | jelenia-hora-plavecky-hrad | male-karpaty | Plavecký hrad | 8.6 | 337 | 3:15 | stredna |  |
 | horska-chata-hubert | male-karpaty | Piesok, chata UK | 3.1 | 94 | 1:15 | lahka |  |
 | horska-chata-hubert-piesok-chata-uk-ina-cesta | male-karpaty | Piesok, chata UK | 4.1 | 94 | 1:30 | lahka |  |
-| horska-chata-hubert-prechadzka | male-karpaty | Horská chata Hubert, parkovisko | 4.0 | 124 | 1:30 | lahka |  |
+| horska-chata-hubert-prechadzka | male-karpaty | Horská chata Hubert, parkovisko | 3.6 | 92 | 1:15 | lahka |  |
 | kamenna-buda | male-karpaty | Šmatlavé uhlisko | 9.0 | 227 | 3:00 | lahka |  |
 | kamenna-buda-chvojnica-sifflovci | male-karpaty | Chvojnica, Šifflovci | 12.9 | 644 | 5:15 | stredna |  |
 | kamenna-buda-radosovce | male-karpaty | Radošovce | 17.3 | 465 | 5:45 | stredna |  |
@@ -4524,7 +4528,7 @@ Stretches of malafatra-jarna-uzavera:
 | posed-koliba-ina-cesta | male-karpaty | Koliba | 5.5 | 193 | 2:00 | lahka |  |
 | posed-krasna-horka | male-karpaty | Krásna Hôrka | 4.4 | 161 | 1:45 | lahka |  |
 | posed-od-auta-2 | male-karpaty | Parkovisko pod vyhliadkou | 1.5 | 35 | 0:30 | lahka |  |
-| posed-prechadzka-2 | male-karpaty | Parkovisko pod vyhliadkou | 3.9 | 221 | 1:45 | lahka |  |
+| posed-prechadzka | male-karpaty | Parkovisko pod vyhliadkou | 3.1 | 123 | 1:15 | lahka |  |
 | posed-pri-cervenom-moste | male-karpaty | Pri Červenom moste | 4.6 | 261 | 2:00 | lahka |  |
 | pozorovatelna-zvierat-vydrica | male-karpaty | Rača, amfiteáter | 6.3 | 290 | 2:30 | lahka |  |
 | pozorovatelna-zvierat-vydrica-marianka-svata-studna | male-karpaty | Marianka, Svätá studňa | 9.9 | 382 | 3:30 | stredna |  |
@@ -4572,7 +4576,7 @@ Stretches of malafatra-jarna-uzavera:
 | cibulkova-zamcisko-sedlo-ina-cesta | male-karpaty | Zámčisko, sedlo | 16.3 | 765 | 6:15 | tazka |  |
 | hruby-hajduch | male-karpaty | Matulov kríž | 8.5 | 217 | 2:45 | lahka |  |
 | hruby-hajduch-mechy-javornik | male-karpaty | Mechy, Javorník | 10.6 | 448 | 4:00 | stredna |  |
-| hruby-hajduch-prechadzka | male-karpaty | Hrubý Hajdúch, parkovisko | 2.8 | 81 | 1:00 | lahka |  |
+| hruby-hajduch-prechadzka | male-karpaty | Hrubý Hajdúch, parkovisko | 3.0 | 59 | 1:00 | lahka |  |
 | hruby-hajduch-slalomka | male-karpaty | Slalomka | 6.9 | 267 | 2:30 | lahka |  |
 | hruby-hajduch-slalomka-ina-cesta | male-karpaty | Slalomka | 9.4 | 336 | 3:15 | stredna |  |
 | javorina-biely-kriz-2 | male-karpaty | Pod Bielym krížom | 3.2 | 100 | 1:15 | lahka |  |
@@ -4653,7 +4657,7 @@ Stretches of malafatra-jarna-uzavera:
 | hruby-rink-radosovce | male-karpaty | Radošovce | 20.3 | 498 | 6:30 | tazka |  |
 | klokoc-piesok-chata-uk | male-karpaty | Tisové skaly | 3.4 | 115 | 1:15 | lahka |  |
 | klokoc-piesok-chata-uk-horna-pila | male-karpaty | Horná Píla | 6.7 | 184 | 2:15 | lahka |  |
-| klokoc-piesok-chata-uk-prechadzka | male-karpaty | Klokoč, parkovisko | 4.3 | 181 | 1:45 | lahka |  |
+| klokoc-piesok-chata-uk-prechadzka | male-karpaty | Klokoč, parkovisko | 2.3 | 61 | 0:45 | lahka |  |
 | klokoc-piesok-chata-uk-tri-kopce | male-karpaty | Tri kopce | 2.5 | 83 | 1:00 | lahka |  |
 | klokoc-piesok-chata-uk-tri-kopce-ina-cesta | male-karpaty | Tri kopce | 4.8 | 200 | 1:45 | lahka |  |
 | kostolny-vrch | male-karpaty | Zámčisko, sedlo | 3.3 | 179 | 1:30 | lahka |  |
@@ -4702,7 +4706,7 @@ Stretches of malafatra-jarna-uzavera:
 | zamcisko-harmonia-badogy-harmonia-badogy-ina-cesta | male-karpaty | Harmónia, Badogy | 4.1 | 178 | 1:30 | lahka |  |
 | zamcisko-harmonia-badogy-pansky-dom | male-karpaty | Panský dom | 7.1 | 230 | 2:30 | lahka |  |
 | zamcisko-harmonia-badogy-pansky-dom-ina-cesta | male-karpaty | Panský dom | 9.7 | 416 | 3:45 | stredna |  |
-| zamcisko-harmonia-badogy-prechadzka | male-karpaty | Zámčisko, parkovisko | 3.4 | 180 | 1:30 | lahka |  |
+| zamcisko-harmonia-badogy-prechadzka | male-karpaty | Zámčisko, parkovisko | 3.1 | 150 | 1:15 | lahka |  |
 | barvienok | male-karpaty | Kramárka | 5.6 | 186 | 2:00 | lahka |  |
 | barvienok-tisove-skaly | male-karpaty | Tisové skaly | 10.1 | 563 | 4:30 | stredna |  |
 | barvienok-tisove-skaly-ina-cesta | male-karpaty | Tisové skaly | 14.7 | 499 | 5:00 | stredna |  |
@@ -4720,11 +4724,11 @@ Stretches of malafatra-jarna-uzavera:
 | kozie-rebra-klanec | male-karpaty | Klanec | 3.1 | 193 | 1:30 | lahka |  |
 | kozie-rebra-klanec-ina-cesta | male-karpaty | Klanec | 4.4 | 177 | 1:45 | lahka |  |
 | kozie-rebra-partizanska-luka-ina-cesta | male-karpaty | Partizánska lúka | 4.2 | 112 | 1:30 | lahka |  |
-| kozie-rebra-prechadzka-2 | male-karpaty | Kozie rebrá, parkovisko | 3.4 | 181 | 1:30 | lahka |  |
+| kozie-rebra-prechadzka | male-karpaty | Kozie rebrá, parkovisko | 3.6 | 177 | 1:30 | lahka |  |
 | krupy-vrch | male-karpaty | Lamač, Bakošova | 3.0 | 138 | 1:15 | lahka |  |
 | krupy-vrch-deviaty-mlyn | male-karpaty | Deviaty Mlyn | 4.4 | 172 | 1:45 | lahka |  |
 | krupy-vrch-lamac-bakosova-ina-cesta | male-karpaty | Lamač, Bakošova | 5.2 | 147 | 1:45 | lahka |  |
-| krupy-vrch-prechadzka | male-karpaty | Krupý vrch, parkovisko | 3.5 | 111 | 1:15 | lahka |  |
+| krupy-vrch-prechadzka | male-karpaty | Krupý vrch, parkovisko | 3.6 | 117 | 1:15 | lahka |  |
 | krupy-vrch-za-kacinom | male-karpaty | Za Kačínom | 4.6 | 113 | 1:30 | lahka |  |
 | krupy-vrch-za-kacinom-ina-cesta | male-karpaty | Za Kačínom | 5.7 | 113 | 1:45 | lahka |  |
 | lozornianske-breziny | male-karpaty | Jablonové | 4.9 | 150 | 1:45 | lahka |  |
@@ -4748,7 +4752,7 @@ Stretches of malafatra-jarna-uzavera:
 | revin-cerveny-most | male-karpaty | Červený most | 5.2 | 130 | 1:45 | lahka |  |
 | revin-cerveny-most-ina-cesta | male-karpaty | Červený most | 5.3 | 213 | 2:00 | lahka |  |
 | revin-kamzik-ina-cesta | male-karpaty | Kamzík | 4.9 | 179 | 1:45 | lahka |  |
-| revin-prechadzka | male-karpaty | Parkovisko Limbová ulica | 3.5 | 121 | 1:15 | lahka |  |
+| revin-prechadzka | male-karpaty | Parkovisko Limbová ulica | 3.6 | 123 | 1:15 | lahka |  |
 | rosslerov-vrch | male-karpaty | Koliba | 3.0 | 138 | 1:15 | lahka |  |
 | rosslerov-vrch-figaro | male-karpaty | Figaro | 4.5 | 248 | 2:00 | lahka |  |
 | rosslerov-vrch-krasna-horka | male-karpaty | Krásna Hôrka | 4.2 | 168 | 1:45 | lahka |  |
@@ -4763,12 +4767,11 @@ Stretches of malafatra-jarna-uzavera:
 | boricky | male-karpaty | Dechtice, námestie | 3.8 | 115 | 1:30 | lahka |  |
 | boricky-dechtice-namestie-ina-cesta | male-karpaty | Dechtice, námestie | 5.1 | 113 | 1:45 | lahka |  |
 | boricky-nove-hory | male-karpaty | Nové Hory | 7.1 | 221 | 2:30 | lahka |  |
-| boricky-prechadzka | male-karpaty | Boričky, parkovisko | 2.9 | 98 | 1:00 | lahka |  |
+| boricky-prechadzka | male-karpaty | Boričky, parkovisko | 4.5 | 116 | 1:30 | lahka |  |
 | bozajvrsok | male-karpaty | Šaštín, nám. | 21.5 | 163 | 6:00 | tazka |  |
 | bozajvrsok-plavecky-mikulas | male-karpaty | Plavecký Mikuláš | 20.8 | 166 | 5:45 | stredna |  |
 | bozajvrsok-tomky-chaty | male-karpaty | Tomky, chaty | 25.5 | 148 | 7:00 | tazka |  |
 | chrib | male-karpaty | Pustá Ves, pam.SNP | 9.9 | 310 | 3:30 | stredna |  |
-| chrib-prechadzka | male-karpaty | Chríb, parkovisko | 5.0 | 109 | 1:45 | lahka |  |
 | chrib-vrbove | male-karpaty | Vrbové | 22.9 | 635 | 7:30 | tazka |  |
 | krasna-horka | male-karpaty | Kamzík | 3.8 | 144 | 1:30 | lahka |  |
 | krasna-horka-kamzik-ina-cesta | male-karpaty | Kamzík | 5.2 | 192 | 2:00 | lahka |  |
@@ -4777,7 +4780,7 @@ Stretches of malafatra-jarna-uzavera:
 | nad-obilnym-jarkom | male-karpaty | Partizánska lúka | 3.2 | 97 | 1:15 | lahka |  |
 | nad-obilnym-jarkom-lamac-bakosova | male-karpaty | Lamač, Bakošova | 4.0 | 103 | 1:30 | lahka |  |
 | nad-obilnym-jarkom-lamac-bakosova-ina-cesta | male-karpaty | Lamač, Bakošova | 6.0 | 202 | 2:15 | lahka |  |
-| nad-obilnym-jarkom-prechadzka | male-karpaty | Nad Obilným jarkom, parkovisko | 3.8 | 120 | 1:30 | lahka |  |
+| nad-obilnym-jarkom-prechadzka | male-karpaty | Nad Obilným jarkom, parkovisko | 3.8 | 114 | 1:15 | lahka |  |
 | nad-obilnym-jarkom-pri-cervenom-moste | male-karpaty | Pri Červenom moste | 4.3 | 165 | 1:45 | lahka |  |
 | nad-obilnym-jarkom-pri-cervenom-moste-ina-cesta | male-karpaty | Pri Červenom moste | 4.9 | 194 | 2:00 | lahka |  |
 | polborny-vrsok | male-karpaty | Plavecký Mikuláš | 16.4 | 138 | 4:30 | stredna |  |
@@ -4788,7 +4791,7 @@ Stretches of malafatra-jarna-uzavera:
 | pridavky-mikulasov-ina-cesta | male-karpaty | Mikulášov | 14.2 | 84 | 4:00 | stredna |  |
 | stary-grunt-i | male-karpaty | Karlova Ves, Kútiky | 2.7 | 107 | 1:00 | lahka |  |
 | stary-grunt-i-mlynska-dolina-internaty | male-karpaty | Mlynská dolina, internáty | 3.3 | 91 | 1:15 | lahka |  |
-| stary-grunt-i-prechadzka-2 | male-karpaty | Starý grunt I., parkovisko | 3.3 | 108 | 1:15 | lahka |  |
+| stary-grunt-i-prechadzka | male-karpaty | Starý grunt I., parkovisko | 3.6 | 119 | 1:15 | lahka |  |
 | svatodusnica | male-karpaty | Nové Hory | 7.2 | 175 | 2:30 | lahka |  |
 | v-sasi | male-karpaty | Závod | 23.9 | 166 | 6:30 | tazka |  |
 | v-sasi-mikulasov | male-karpaty | Mikulášov | 13.0 | 88 | 3:30 | stredna |  |
@@ -4798,7 +4801,7 @@ Stretches of malafatra-jarna-uzavera:
 | panska-sec-laksarska-nova-ves-ina-cesta | male-karpaty | Lakšárska Nová Ves, Dolný koniec | 17.7 | 88 | 4:45 | stredna |  |
 | panska-sec-zavod-zast | male-karpaty | Závod, zast. | 19.7 | 150 | 5:30 | stredna |  |
 | panske | male-karpaty | Weitov Lom | 7.8 | 89 | 2:15 | lahka |  |
-| panske-prechadzka-2 | male-karpaty | Pánske, parkovisko | 3.5 | 5 | 1:00 | lahka |  |
+| panske-prechadzka | male-karpaty | Pánske, parkovisko | 3.6 | 16 | 1:00 | lahka |  |
 | kacis | male-karpaty | Čachtický Hrad | 3.2 | 87 | 1:15 | lahka |  |
 | kacis-cachtice | male-karpaty | Čachtice | 4.9 | 201 | 2:00 | lahka |  |
 | kacis-nove-mesto-nad-vahom | male-karpaty | Nové Mesto nad Váhom | 18.9 | 540 | 6:15 | tazka |  |
@@ -5224,7 +5227,6 @@ Stretches of malafatra-jarna-uzavera:
 | vrchdetva-skliarovo | polana-muran | Skliarovo | 6.5 | 482 | 3:30 | stredna |  |
 | ziarec | polana-muran | Ponická huta | 21.4 | 690 | 7:15 | tazka |  |
 | ziarec-hrochot | polana-muran | Hrochoť | 14.2 | 539 | 5:00 | stredna |  |
-| ziarec-strelniky | polana-muran | Strelníky | 21.6 | 1021 | 8:15 | tazka |  |
 | tisovec | polana-muran | Tisovec - námestie | 6.3 | 466 | 3:30 | stredna |  |
 | tisovec-kordove-lucky | polana-muran | Kordove lúčky | 5.0 | 399 | 3:00 | lahka |  |
 | vydrova | polana-muran | Čierny Balog, Závodie | 8.1 | 182 | 2:45 | lahka |  |
@@ -5256,6 +5258,7 @@ Stretches of malafatra-jarna-uzavera:
 | chata-pod-hrbom-predajna-bus | polana-muran | Predajná, bus | 20.2 | 1018 | 8:00 | tazka |  |
 | nad-zeleznikom | polana-muran | Sirk, závod | 2.6 | 194 | 1:30 | lahka |  |
 | nad-zeleznikom-od-auta | polana-muran | Parkovisko pod vyhliadkou | 0.3 | 18 | 0:15 | lahka |  |
+| nad-zeleznikom-prechadzka | polana-muran | Parkovisko pod vyhliadkou | 2.8 | 112 | 1:00 | lahka |  |
 | ostra-rimavska-pila | polana-muran | Hnúšťa | 16.0 | 786 | 6:15 | tazka |  |
 | ostra-rimavska-pila-klenovec-namestie | polana-muran | Klenovec, námestie | 17.1 | 780 | 6:30 | tazka |  |
 | ostra-rimavska-pila-tisovec-namestie | polana-muran | Tisovec - námestie | 18.1 | 924 | 7:15 | tazka |  |
@@ -5290,7 +5293,7 @@ Stretches of malafatra-jarna-uzavera:
 | kalamarka | polana-muran | Horský hotel Poľana | 9.8 | 515 | 4:00 | stredna |  |
 | kalamarka-blato-bus | polana-muran | Blato, bus | 16.4 | 750 | 6:15 | tazka |  |
 | kalamarka-ocova-zrkadlo | polana-muran | Očová, zrkadlo | 23.3 | 552 | 7:30 | tazka |  |
-| kalamarka-prechadzka-2 | polana-muran | Kalamárka, parkovisko | 4.3 | 194 | 1:45 | lahka |  |
+| kalamarka-prechadzka | polana-muran | Kalamárka, parkovisko | 4.3 | 184 | 1:45 | lahka |  |
 | mociar | polana-muran | Kokava - Háj | 4.2 | 175 | 1:45 | lahka |  |
 | mociar-prechadzka | polana-muran | Močiar, parkovisko | 2.4 | 59 | 1:00 | lahka |  |
 | mociar-utekac | polana-muran | Utekáč | 10.7 | 509 | 4:15 | stredna |  |
@@ -5322,7 +5325,7 @@ Stretches of malafatra-jarna-uzavera:
 | klepana-skala-revuca-namestie-ina-cesta | polana-muran | Revúca, námestie | 20.2 | 880 | 7:30 | tazka |  |
 | chata-erika | polana-muran | Utekáč | 12.0 | 546 | 4:30 | stredna |  |
 | chata-erika-drahova | polana-muran | Drahová | 10.0 | 311 | 3:30 | stredna |  |
-| chata-erika-prechadzka | polana-muran | Chata Erika, parkovisko | 1.9 | 55 | 0:45 | lahka |  |
+| chata-erika-prechadzka | polana-muran | Chata Erika, parkovisko | 1.6 | 57 | 0:45 | lahka |  |
 | horalka | polana-muran | Ponická huta | 21.1 | 807 | 7:30 | tazka |  |
 | horalka-hrochot | polana-muran | Hrochoť | 19.3 | 726 | 7:00 | tazka |  |
 | jaseninka | polana-muran | Kokava - Háj | 12.8 | 584 | 4:45 | stredna |  |
@@ -5435,7 +5438,7 @@ Stretches of malafatra-jarna-uzavera:
 | hrb-hnusta-rimavska-pila-zast | polana-muran | Rimavská Píla, zast. | 18.6 | 927 | 7:30 | tazka |  |
 | kalvaria-namestie-snp-pri-budove | polana-muran | Železničná stanica Detva | 8.5 | 81 | 2:30 | lahka |  |
 | kalvaria-namestie-snp-pri-budove-horaren-kalamarka | polana-muran | Horáreň Kalamárka | 11.0 | 411 | 4:00 | stredna |  |
-| kalvaria-namestie-snp-pri-budove-prechadzka-2 | polana-muran | Kalvária, parkovisko | 3.3 | 64 | 1:15 | lahka |  |
+| kalvaria-namestie-snp-pri-budove-prechadzka | polana-muran | Kalvária, parkovisko | 2.9 | 49 | 1:00 | lahka |  |
 | kalvaria-namestie-snp-pri-budove-skliarovo | polana-muran | Skliarovo | 6.0 | 102 | 2:00 | lahka |  |
 | kasperka | polana-muran | Revúca, námestie | 7.2 | 316 | 2:45 | lahka |  |
 | kasperka-novy-sirk | polana-muran | Nový Sirk | 11.6 | 280 | 3:45 | stredna |  |
@@ -5497,7 +5500,7 @@ Stretches of malafatra-jarna-uzavera:
 | ochtinska-aragonitova-jaskyna-stitnik | slovensky-kras | Štítnik | 16.6 | 666 | 6:00 | tazka | osm fee |
 | kosicky-hrad | slovensky-kras | Košice, Čermeľ | 5.2 | 270 | 2:15 | lahka |  |
 | kosicky-hrad-kosice-cermel-ina-cesta | slovensky-kras | Košice, Čermeľ | 6.9 | 267 | 2:30 | lahka |  |
-| kosicky-hrad-prechadzka-2 | slovensky-kras | Parkovisko pod hradom | 3.7 | 121 | 1:15 | lahka |  |
+| kosicky-hrad-prechadzka | slovensky-kras | Parkovisko pod hradom | 3.5 | 107 | 1:15 | lahka |  |
 | kosicky-hrad-tahanovce | slovensky-kras | Ťahanovce | 5.0 | 261 | 2:15 | lahka |  |
 | kosicky-hrad-tahanovce-ina-cesta | slovensky-kras | Ťahanovce | 10.1 | 260 | 3:15 | stredna |  |
 | skalisko | slovensky-kras | Henclová | 15.0 | 651 | 5:30 | stredna |  |
@@ -5526,7 +5529,7 @@ Stretches of malafatra-jarna-uzavera:
 | strazna-veza-cucma-zavod | slovensky-kras | Čučma, závod | 10.4 | 151 | 3:00 | lahka |  |
 | strazna-veza-jovice | slovensky-kras | Jovice | 7.6 | 82 | 2:15 | lahka |  |
 | strazna-veza-od-auta-2 | slovensky-kras | Parkovisko pod vyhliadkou | 1.0 | 5 | 0:30 | lahka |  |
-| strazna-veza-prechadzka-2 | slovensky-kras | Parkovisko pod vyhliadkou | 3.7 | 85 | 1:15 | lahka |  |
+| strazna-veza-prechadzka | slovensky-kras | Parkovisko pod vyhliadkou | 3.3 | 26 | 1:00 | lahka |  |
 | lajoska | slovensky-kras | Košická Belá, polesie | 13.0 | 649 | 5:15 | stredna |  |
 | lajoska-jahodna-pod-zjazdovkou | slovensky-kras | Jahodná, Pod zjazdovkou | 9.1 | 379 | 3:30 | stredna |  |
 | lajoska-vysny-klatov-razcestie | slovensky-kras | Vyšný Klátov | 8.7 | 394 | 3:15 | stredna |  |
@@ -5562,7 +5565,7 @@ Stretches of malafatra-jarna-uzavera:
 | borovniak-telgart-stredisko | slovensky-kras | Telgárt, stredisko | 12.6 | 709 | 5:30 | stredna |  |
 | jasov | slovensky-kras | Šugov, ranč | 17.4 | 536 | 6:00 | tazka |  |
 | jasov-drienovec | slovensky-kras | Drienovec | 22.9 | 717 | 7:45 | tazka |  |
-| jasov-prechadzka | slovensky-kras | Parkovisko Jasovská jaskyňa | 4.3 | 189 | 1:45 | lahka |  |
+| jasov-prechadzka | slovensky-kras | Parkovisko Jasovská jaskyňa | 3.5 | 98 | 1:15 | lahka |  |
 | folkmarska-skala | slovensky-kras | Červená Skala | 6.2 | 539 | 3:45 | stredna |  |
 | folkmarska-skala-kojsov | slovensky-kras | Kojšov | 6.2 | 457 | 3:15 | stredna |  |
 | folkmarska-skala-vodna-nadrz-ruzin-most | slovensky-kras | Vodná nádrž Ružín, most | 11.9 | 626 | 5:00 | stredna |  |
@@ -5579,7 +5582,7 @@ Stretches of malafatra-jarna-uzavera:
 | plesivsky-hrad | slovensky-kras | Parkovisko pod hradom | 1.1 | 5 | 0:30 | lahka |  |
 | plesivsky-hrad-gombasecka-jaskyna | slovensky-kras | Gombasecká jaskyňa | 12.0 | 168 | 3:30 | stredna |  |
 | plesivsky-hrad-meliata | slovensky-kras | Meliata | 17.5 | 280 | 5:15 | stredna |  |
-| plesivsky-hrad-prechadzka | slovensky-kras | Parkovisko pod hradom | 5.6 | 84 | 1:45 | lahka |  |
+| plesivsky-hrad-prechadzka | slovensky-kras | Parkovisko pod hradom | 4.2 | 11 | 1:15 | lahka |  |
 | sokoli-kamen-silica | slovensky-kras | Silica | 7.6 | 107 | 2:15 | lahka |  |
 | sokoli-kamen-silica-silicka-jablonica | slovensky-kras | Silická Jablonica | 9.2 | 334 | 3:15 | stredna |  |
 | stary-jelsavsky-hrad | slovensky-kras | Jelšava nám. SNP | 7.7 | 191 | 2:30 | lahka |  |
@@ -5600,7 +5603,7 @@ Stretches of malafatra-jarna-uzavera:
 | veza-na-vlasku-hacava | slovensky-kras | Hačava | 8.1 | 361 | 3:00 | lahka |  |
 | veza-na-vlasku-hradna-stran-sedlo-ina-cesta | slovensky-kras | Hradná stráň, sedlo | 7.0 | 193 | 2:30 | lahka |  |
 | veza-na-vlasku-od-auta-2 | slovensky-kras | Parkovisko pod vyhliadkou | 1.5 | 53 | 0:45 | lahka |  |
-| veza-na-vlasku-prechadzka-2 | slovensky-kras | Parkovisko pod vyhliadkou | 3.5 | 229 | 1:45 | lahka |  |
+| veza-na-vlasku-prechadzka | slovensky-kras | Parkovisko pod vyhliadkou | 3.7 | 252 | 2:00 | lahka |  |
 | veza-na-vlasku-zadiel | slovensky-kras | Zádiel | 10.4 | 666 | 5:00 | stredna |  |
 | vyhliadka-dielkova | slovensky-kras | Hrádok, horáreň | 3.3 | 140 | 1:15 | lahka |  |
 | vyhliadka-dielkova-cierna-lehota | slovensky-kras | Čierna Lehota | 19.4 | 668 | 6:45 | tazka |  |
@@ -5617,6 +5620,7 @@ Stretches of malafatra-jarna-uzavera:
 | gerlasska-skala | slovensky-kras | Kružná | 11.0 | 504 | 4:15 | stredna |  |
 | gerlasska-skala-stitnik-kostol | slovensky-kras | Štítnik, kostol | 14.4 | 650 | 5:30 | stredna |  |
 | nad-bystrianskou-studnou | slovensky-kras | Kružná | 8.8 | 460 | 3:45 | stredna |  |
+| nad-bystrianskou-studnou-plesivec-aut-st | slovensky-kras | Plešivec, aut. st. | 28.4 | 714 | 9:00 | tazka |  |
 | nad-bystrianskou-studnou-stitnik-kostol | slovensky-kras | Štítnik, kostol | 15.6 | 655 | 5:45 | stredna |  |
 | prielohy | slovensky-kras | Kysak | 13.3 | 550 | 5:00 | stredna |  |
 | prielohy-kavecany | slovensky-kras | Kavečany | 19.4 | 496 | 6:15 | tazka |  |
@@ -5712,7 +5716,7 @@ Stretches of malafatra-jarna-uzavera:
 | folkmarsky-kopec-jaklovce-razcestie | slovensky-kras | Jaklovce, Nová ul. č. 315 | 12.0 | 339 | 4:00 | stredna |  |
 | folkmarsky-kopec-margecany | slovensky-kras | Margecany | 13.6 | 487 | 4:45 | stredna |  |
 | folkmarsky-kopec-od-auta | slovensky-kras | Parkovisko pod vyhliadkou | 1.4 | 50 | 0:30 | lahka |  |
-| folkmarsky-kopec-prechadzka | slovensky-kras | Parkovisko pod vyhliadkou | 5.4 | 150 | 2:00 | lahka |  |
+| folkmarsky-kopec-prechadzka | slovensky-kras | Parkovisko pod vyhliadkou | 3.7 | 127 | 1:30 | lahka |  |
 | gloriet | slovensky-kras | Gelnica, stanica | 5.1 | 200 | 2:00 | lahka |  |
 | gloriet-hutno | slovensky-kras | Hutno | 12.4 | 536 | 4:45 | stredna |  |
 | hlinna | slovensky-kras | Zádielska dolina, horáreň | 4.8 | 290 | 2:15 | lahka |  |
@@ -5889,7 +5893,7 @@ Stretches of malafatra-jarna-uzavera:
 | zavojovy-vodopad-pri-starej-horarni-ina-cesta | slovensky-raj | Pri Starej Horárni | 19.7 | 965 | 7:45 | tazka | slovensky-raj-rebriky |
 | modry-vrch | slovensky-raj | Spišká Nová Ves, stanica | 4.1 | 106 | 1:30 | lahka |  |
 | modry-vrch-iliasovce | slovensky-raj | Iliašovce | 9.6 | 230 | 3:15 | stredna |  |
-| modry-vrch-prechadzka | slovensky-raj | Modrý vrch, parkovisko | 5.2 | 148 | 1:45 | lahka | slovensky-raj-rebriky |
+| modry-vrch-prechadzka | slovensky-raj | Modrý vrch, parkovisko | 3.9 | 117 | 1:30 | lahka | slovensky-raj-rebriky |
 | rothova-roklina | slovensky-raj | Sokol, hor. | 15.2 | 540 | 5:15 | stredna | slovensky-raj-rebriky |
 | tiesnavy | slovensky-raj | Dobšinská ľadová jaskyňa | 6.1 | 494 | 3:30 | stredna |  |
 | tiesnavy-dobsina-depovo | slovensky-raj | Dobšiná - Depovo | 16.6 | 690 | 6:00 | tazka |  |
@@ -5981,7 +5985,7 @@ Stretches of malafatra-jarna-uzavera:
 | trubacovec-strazanska-huta | slovensky-raj | Stražanská huta | 5.5 | 259 | 2:15 | lahka |  |
 | banska-bystrica | stiavnicke-kremnicke-vrchy | Parkovisko pod hradom | 0.1 | 0 | 0:15 | lahka |  |
 | banska-bystrica-odbocka-na-urpin-ina-cesta | stiavnicke-kremnicke-vrchy | Radvaň | 8.2 | 282 | 3:00 | lahka |  |
-| banska-bystrica-prechadzka | stiavnicke-kremnicke-vrchy | Parkovisko pod hradom | 2.8 | 6 | 0:45 | lahka |  |
+| banska-bystrica-prechadzka | stiavnicke-kremnicke-vrchy | Parkovisko pod hradom | 2.4 | 16 | 0:45 | lahka |  |
 | banska-bystrica-radvan | stiavnicke-kremnicke-vrchy | Radvaň | 4.4 | 155 | 1:45 | lahka |  |
 | banska-bystrica-urpin-vyhliadka | stiavnicke-kremnicke-vrchy | Urpín, vyhliadka | 5.0 | 191 | 2:00 | lahka |  |
 | novy-zamok | stiavnicke-kremnicke-vrchy | Parkovisko pod hradom | 0.4 | 12 | 0:15 | lahka |  |
@@ -5998,7 +6002,7 @@ Stretches of malafatra-jarna-uzavera:
 | pusty-horny-hrad-cerveny-medokys | stiavnicke-kremnicke-vrchy | Červený medokýš | 5.6 | 268 | 2:15 | lahka |  |
 | pusty-horny-hrad-pod-velkym-vrchom | stiavnicke-kremnicke-vrchy | Pod Veľkým vrchom | 4.1 | 182 | 1:45 | lahka |  |
 | sasov | stiavnicke-kremnicke-vrchy | Parkovisko pod hradom | 1.0 | 87 | 0:45 | lahka |  |
-| sasov-prechadzka | stiavnicke-kremnicke-vrchy | Parkovisko pod hradom | 3.1 | 169 | 1:30 | lahka |  |
+| sasov-prechadzka | stiavnicke-kremnicke-vrchy | Parkovisko pod hradom | 2.7 | 133 | 1:15 | lahka |  |
 | sasov-sklene-teplice | stiavnicke-kremnicke-vrchy | Sklené Teplice | 17.8 | 864 | 7:00 | tazka |  |
 | sasov-trnava-hora | stiavnicke-kremnicke-vrchy | Trnavá Hora | 10.0 | 476 | 4:00 | stredna |  |
 | stary-zamok | stiavnicke-kremnicke-vrchy | Parkovisko pod hradom | 1.7 | 66 | 0:45 | lahka |  |
@@ -6032,7 +6036,7 @@ Stretches of malafatra-jarna-uzavera:
 | skalka-chata-na-skalke-chata-nad-tajovom | stiavnicke-kremnicke-vrchy | Chata nad Tajovom | 8.0 | 525 | 4:00 | stredna |  |
 | skalka-chata-na-skalke-chata-nad-tajovom-ina-cesta | stiavnicke-kremnicke-vrchy | Chata nad Tajovom | 11.6 | 747 | 5:30 | stredna |  |
 | skalka-chata-na-skalke-horny-turcek | stiavnicke-kremnicke-vrchy | Horný Turček | 14.3 | 599 | 5:15 | stredna |  |
-| skalka-chata-na-skalke-prechadzka | stiavnicke-kremnicke-vrchy | Skalka, parkovisko | 3.4 | 107 | 1:15 | lahka |  |
+| skalka-chata-na-skalke-prechadzka | stiavnicke-kremnicke-vrchy | Skalka, parkovisko | 3.3 | 69 | 1:15 | lahka |  |
 | velestur | stiavnicke-kremnicke-vrchy | Skalka, križ. S - J okruh | 7.6 | 192 | 2:30 | lahka |  |
 | velestur-kremnica | stiavnicke-kremnicke-vrchy | Kremnica | 16.3 | 701 | 6:00 | tazka |  |
 | velestur-suchy-vrch-odb-na | stiavnicke-kremnicke-vrchy | Suchý vrch, parkovisko | 13.5 | 731 | 5:45 | stredna |  |
@@ -6067,11 +6071,10 @@ Stretches of malafatra-jarna-uzavera:
 | kremnicka-skala-chata-nad-tajovom | stiavnicke-kremnicke-vrchy | Chata nad Tajovom | 6.7 | 444 | 3:15 | stredna |  |
 | kremnicka-skala-chata-nad-tajovom-ina-cesta | stiavnicke-kremnicke-vrchy | Chata nad Tajovom | 11.0 | 730 | 5:30 | stredna |  |
 | kremnicka-skala-horny-turcek | stiavnicke-kremnicke-vrchy | Horný Turček | 13.3 | 581 | 5:00 | stredna |  |
-| kremnicka-skala-prechadzka | stiavnicke-kremnicke-vrchy | Kremnická skala, parkovisko | 3.2 | 104 | 1:15 | lahka |  |
 | tanad | stiavnicke-kremnicke-vrchy | Sedlo pod Kanderkou | 2.8 | 162 | 1:15 | lahka |  |
 | tanad-krizovatka-henricha-d | stiavnicke-kremnicke-vrchy | Križovatka Henricha D. Wilckensa | 2.2 | 116 | 1:00 | lahka |  |
 | tanad-krizovatka-henricha-d-ina-cesta | stiavnicke-kremnicke-vrchy | Križovatka Henricha D. Wilckensa | 5.0 | 249 | 2:00 | lahka |  |
-| tanad-prechadzka | stiavnicke-kremnicke-vrchy | Tanád, parkovisko | 3.7 | 187 | 1:30 | lahka |  |
+| tanad-prechadzka | stiavnicke-kremnicke-vrchy | Tanád, parkovisko | 3.0 | 162 | 1:15 | lahka |  |
 | tanad-sedlo-pod-kanderkou-ina-cesta | stiavnicke-kremnicke-vrchy | Sedlo pod Kanderkou | 4.5 | 216 | 1:45 | lahka |  |
 | tanad-tajch-klinger | stiavnicke-kremnicke-vrchy | tajch Klinger | 3.5 | 232 | 1:45 | lahka |  |
 | dolny-hodrussky-tajch | stiavnicke-kremnicke-vrchy | Hornohodrušský banský závod | 4.1 | 109 | 1:30 | lahka |  |
@@ -6220,7 +6223,7 @@ Stretches of malafatra-jarna-uzavera:
 | maly-paradajs-banska-stiavnica-juh | stiavnicke-kremnicke-vrchy | Banská Štiavnica, juh | 5.9 | 327 | 2:30 | lahka |  |
 | maly-paradajs-banska-stiavnica-juh-ina-cesta | stiavnicke-kremnicke-vrchy | Banská Štiavnica, juh | 7.6 | 357 | 3:00 | lahka |  |
 | maly-paradajs-horna-roven | stiavnicke-kremnicke-vrchy | Horná Roveň | 4.4 | 156 | 1:45 | lahka |  |
-| maly-paradajs-prechadzka | stiavnicke-kremnicke-vrchy | Malý Paradajs, parkovisko | 3.4 | 123 | 1:15 | lahka |  |
+| maly-paradajs-prechadzka | stiavnicke-kremnicke-vrchy | Malý Paradajs, parkovisko | 3.5 | 133 | 1:15 | lahka |  |
 | maly-paradajs-tajch-klinger-ina-cesta | stiavnicke-kremnicke-vrchy | tajch Klinger | 5.2 | 217 | 2:00 | lahka |  |
 | mlacok | stiavnicke-kremnicke-vrchy | Tŕnie | 19.4 | 675 | 6:45 | tazka |  |
 | mlacok-kupelna | stiavnicke-kremnicke-vrchy | Kúpeľná | 22.6 | 772 | 7:45 | tazka |  |
@@ -6240,6 +6243,7 @@ Stretches of malafatra-jarna-uzavera:
 | kozie-chrbty-kunesov | stiavnicke-kremnicke-vrchy | Kunešov | 9.6 | 183 | 3:00 | lahka |  |
 | maly-tanad | stiavnicke-kremnicke-vrchy | tajch Klinger | 3.9 | 159 | 1:30 | lahka |  |
 | maly-tanad-dolny-hodrussky-jarok | stiavnicke-kremnicke-vrchy | Dolný Hodrušský jarok | 6.9 | 376 | 3:00 | lahka |  |
+| maly-tanad-prechadzka | stiavnicke-kremnicke-vrchy | Malý Tanád, parkovisko | 3.5 | 118 | 1:15 | lahka |  |
 | maly-tanad-sedlo-peciny | stiavnicke-kremnicke-vrchy | Sedlo Peciny | 6.4 | 208 | 2:15 | lahka |  |
 | maly-tanad-tajch-klinger-ina-cesta | stiavnicke-kremnicke-vrchy | tajch Klinger | 5.6 | 328 | 2:30 | lahka |  |
 | mysia-hora | stiavnicke-kremnicke-vrchy | Farárova hôrka | 2.6 | 97 | 1:00 | lahka |  |
@@ -6251,7 +6255,7 @@ Stretches of malafatra-jarna-uzavera:
 | buzalkov-vrch-zibritov | stiavnicke-kremnicke-vrchy | Žibritov | 3.8 | 250 | 2:00 | lahka |  |
 | glanzenberg | stiavnicke-kremnicke-vrchy | Námestie Svätej trojice | 2.8 | 175 | 1:30 | lahka |  |
 | glanzenberg-namestie-svatej-trojice-ina-cesta | stiavnicke-kremnicke-vrchy | Námestie Svätej trojice | 3.5 | 187 | 1:30 | lahka |  |
-| glanzenberg-prechadzka | stiavnicke-kremnicke-vrchy | Glanzenberg, parkovisko | 3.8 | 191 | 1:30 | lahka |  |
+| glanzenberg-prechadzka | stiavnicke-kremnicke-vrchy | Glanzenberg, parkovisko | 2.4 | 67 | 1:00 | lahka |  |
 | glanzenberg-sedlo-pod-cukmantlom | stiavnicke-kremnicke-vrchy | Sedlo pod Cukmantlom | 3.7 | 87 | 1:15 | lahka |  |
 | glanzenberg-vodarenska | stiavnicke-kremnicke-vrchy | Vodárenská | 2.3 | 139 | 1:15 | lahka |  |
 | jastrabska-skala | stiavnicke-kremnicke-vrchy | Bartošova Lehôtka | 4.6 | 339 | 2:30 | lahka |  |
@@ -6282,7 +6286,7 @@ Stretches of malafatra-jarna-uzavera:
 | kastorno-od-auta | stiavnicke-kremnicke-vrchy | Parkovisko pod vyhliadkou | 1.6 | 82 | 0:45 | lahka |  |
 | kastorno-pod-lukacom | stiavnicke-kremnicke-vrchy | Pod Lukáčom | 13.8 | 839 | 6:15 | tazka |  |
 | kastorno-pod-lukacom-ina-cesta | stiavnicke-kremnicke-vrchy | Pod Lukáčom | 25.2 | 936 | 9:00 | tazka |  |
-| kastorno-prechadzka | stiavnicke-kremnicke-vrchy | Parkovisko pod vyhliadkou | 5.0 | 191 | 2:00 | lahka |  |
+| kastorno-prechadzka | stiavnicke-kremnicke-vrchy | Parkovisko pod vyhliadkou | 3.2 | 130 | 1:15 | lahka |  |
 | kiepa | stiavnicke-kremnicke-vrchy | Počúvadlianske jazero | 16.8 | 396 | 5:15 | stredna |  |
 | kiepa-pocuvadlianske-jazero-ina-cesta | stiavnicke-kremnicke-vrchy | Počúvadlianske jazero | 23.7 | 1047 | 8:45 | tazka |  |
 | kiepa-stara-hora | stiavnicke-kremnicke-vrchy | Stará hora | 20.0 | 455 | 6:15 | tazka |  |
@@ -6301,7 +6305,7 @@ Stretches of malafatra-jarna-uzavera:
 | na-drienovu-akvadukt-ina-cesta | stiavnicke-kremnicke-vrchy | Akvadukt | 3.1 | 109 | 1:15 | lahka |  |
 | na-drienovu-michal-stolna | stiavnicke-kremnicke-vrchy | Michal štôlňa | 5.0 | 132 | 1:45 | lahka |  |
 | na-drienovu-od-auta-2 | stiavnicke-kremnicke-vrchy | Parkovisko pod vyhliadkou | 1.1 | 41 | 0:30 | lahka |  |
-| na-drienovu-prechadzka-2 | stiavnicke-kremnicke-vrchy | Parkovisko pod vyhliadkou | 3.7 | 110 | 1:15 | lahka |  |
+| na-drienovu-prechadzka | stiavnicke-kremnicke-vrchy | Parkovisko pod vyhliadkou | 2.6 | 74 | 1:00 | lahka |  |
 | na-holy-vrch | stiavnicke-kremnicke-vrchy | Banský Studenec, Pod vŕškom | 7.9 | 223 | 2:45 | lahka |  |
 | na-holy-vrch-babina-ou | stiavnicke-kremnicke-vrchy | Babiná, OÚ | 10.7 | 278 | 3:30 | stredna |  |
 | na-iliju | stiavnicke-kremnicke-vrchy | Vlčia jama | 3.8 | 190 | 1:30 | lahka |  |
@@ -6320,6 +6324,7 @@ Stretches of malafatra-jarna-uzavera:
 | nad-smintorinom-horna-roven | stiavnicke-kremnicke-vrchy | Horná Roveň | 3.7 | 150 | 1:30 | lahka |  |
 | nad-tajchom-bakomi | stiavnicke-kremnicke-vrchy | Sedlo pod Kanderkou | 3.0 | 110 | 1:15 | lahka |  |
 | nad-tajchom-bakomi-kopanice-domky | stiavnicke-kremnicke-vrchy | Kopanice - Dômky | 7.2 | 198 | 2:30 | lahka |  |
+| nad-tajchom-bakomi-prechadzka | stiavnicke-kremnicke-vrchy | Parkovisko pod vyhliadkou | 3.6 | 97 | 1:15 | lahka |  |
 | nad-tajchom-bakomi-sedlo-pod-kanderkou-ina-cesta | stiavnicke-kremnicke-vrchy | Sedlo pod Kanderkou | 4.0 | 104 | 1:30 | lahka |  |
 | nad-vlachovou | stiavnicke-kremnicke-vrchy | Horná Roveň | 4.0 | 179 | 1:30 | lahka |  |
 | nad-vlachovou-evickino-jazero | stiavnicke-kremnicke-vrchy | Evičkino jazero | 5.0 | 104 | 1:45 | lahka |  |
@@ -6399,7 +6404,6 @@ Stretches of malafatra-jarna-uzavera:
 | rejchard-zakyl | stiavnicke-kremnicke-vrchy | Žakýl | 15.9 | 865 | 6:45 | tazka |  |
 | schindelberg | stiavnicke-kremnicke-vrchy | Vodárenská | 2.1 | 105 | 1:00 | lahka |  |
 | schindelberg-kysihybel | stiavnicke-kremnicke-vrchy | Kysihýbel | 5.3 | 93 | 1:45 | lahka |  |
-| schindelberg-prechadzka | stiavnicke-kremnicke-vrchy | Schindelberg, parkovisko | 3.4 | 72 | 1:15 | lahka |  |
 | zeliarec | stiavnicke-kremnicke-vrchy | Suchý vrch, parkovisko | 2.7 | 102 | 1:00 | lahka |  |
 | zeliarec-banska-bystrica-tulska | stiavnicke-kremnicke-vrchy | Banská Bystrica, Tulská | 5.1 | 257 | 2:15 | lahka |  |
 | zeliarec-banska-bystrica-tulska-ina-cesta | stiavnicke-kremnicke-vrchy | Banská Bystrica, Tulská | 7.9 | 269 | 2:45 | lahka |  |
@@ -6412,14 +6416,14 @@ Stretches of malafatra-jarna-uzavera:
 | flos | stiavnicke-kremnicke-vrchy | Želiarec | 3.1 | 95 | 1:15 | lahka |  |
 | flos-banska-bystrica | stiavnicke-kremnicke-vrchy | Banská Bystrica - Námestie Ľ. Štúra | 6.6 | 208 | 2:15 | lahka |  |
 | flos-banska-bystrica-tulska | stiavnicke-kremnicke-vrchy | Banská Bystrica, Tulská | 6.2 | 174 | 2:15 | lahka |  |
-| flos-prechadzka | stiavnicke-kremnicke-vrchy | Flos, parkovisko | 3.6 | 116 | 1:15 | lahka |  |
+| flos-prechadzka | stiavnicke-kremnicke-vrchy | Flos, parkovisko | 2.0 | 60 | 0:45 | lahka |  |
 | flos-zeliarec-ina-cesta | stiavnicke-kremnicke-vrchy | Želiarec | 5.8 | 155 | 2:00 | lahka |  |
 | tupa-hora | stiavnicke-kremnicke-vrchy | Stará Kremnička vodojem | 8.4 | 291 | 3:00 | lahka |  |
 | tupa-hora-bartosova-lehotka | stiavnicke-kremnicke-vrchy | Bartošova Lehôtka | 13.0 | 333 | 4:15 | stredna |  |
 | tupa-hora-stara-kremnicka-vodojem-ina-cesta | stiavnicke-kremnicke-vrchy | Stará Kremnička vodojem | 9.7 | 314 | 3:30 | stredna |  |
 | pumpergal | stiavnicke-kremnicke-vrchy | Kysihýbel | 7.4 | 282 | 2:45 | lahka |  |
 | pumpergal-pod-lukacom | stiavnicke-kremnicke-vrchy | Pod Lukáčom | 14.4 | 919 | 6:45 | tazka |  |
-| pumpergal-prechadzka-2 | stiavnicke-kremnicke-vrchy | Pumpergal, parkovisko | 2.9 | 136 | 1:15 | lahka |  |
+| pumpergal-prechadzka | stiavnicke-kremnicke-vrchy | Pumpergal, parkovisko | 4.0 | 183 | 1:30 | lahka |  |
 | rovna-hora | stiavnicke-kremnicke-vrchy | Stará Kremnička vodojem | 3.5 | 91 | 1:15 | lahka |  |
 | rovna-hora-bartosova-lehotka | stiavnicke-kremnicke-vrchy | Bartošova Lehôtka | 18.0 | 533 | 6:00 | tazka |  |
 | rovna-hora-bartosova-lehotka-ina-cesta | stiavnicke-kremnicke-vrchy | Bartošova Lehôtka | 20.2 | 528 | 6:30 | tazka |  |
@@ -6477,7 +6481,7 @@ Stretches of malafatra-jarna-uzavera:
 | nad-kamen | stiavnicke-kremnicke-vrchy | Veterné sedlo | 2.1 | 126 | 1:00 | lahka |  |
 | nad-kamen-paradajs | stiavnicke-kremnicke-vrchy | Paradajs | 2.8 | 114 | 1:15 | lahka |  |
 | nad-kamen-paradajs-ina-cesta | stiavnicke-kremnicke-vrchy | Paradajs | 4.7 | 203 | 1:45 | lahka |  |
-| nad-kamen-prechadzka | stiavnicke-kremnicke-vrchy | Nad Kameň, parkovisko | 4.0 | 157 | 1:30 | lahka |  |
+| nad-kamen-prechadzka | stiavnicke-kremnicke-vrchy | Nad Kameň, parkovisko | 3.7 | 90 | 1:15 | lahka |  |
 | nad-kamen-veterne-sedlo-ina-cesta | stiavnicke-kremnicke-vrchy | Veterné sedlo | 2.7 | 100 | 1:00 | lahka |  |
 | skalka-stara-kremnicka-vodojem | stiavnicke-kremnicke-vrchy | Lutilský potok | 4.6 | 169 | 1:45 | lahka |  |
 | skalka-stara-kremnicka-vodojem-bartosova-lehotka | stiavnicke-kremnicke-vrchy | Bartošova Lehôtka | 23.2 | 698 | 7:45 | tazka |  |
@@ -6489,7 +6493,7 @@ Stretches of malafatra-jarna-uzavera:
 | vrsok-bansky-studenec-zapad | stiavnicke-kremnicke-vrchy | Svätý Anton (bus) | 8.2 | 256 | 2:45 | lahka |  |
 | vrsok-bansky-studenec-zapad-babina-ou | stiavnicke-kremnicke-vrchy | Babiná, OÚ | 19.0 | 518 | 6:15 | tazka |  |
 | vrsok-bansky-studenec-zapad-kysihybel | stiavnicke-kremnicke-vrchy | Kysihýbel | 9.1 | 282 | 3:15 | stredna |  |
-| vrsok-bansky-studenec-zapad-prechadzka | stiavnicke-kremnicke-vrchy | Vŕšok, parkovisko | 2.2 | 75 | 0:45 | lahka |  |
+| vrsok-bansky-studenec-zapad-prechadzka | stiavnicke-kremnicke-vrchy | Vŕšok, parkovisko | 2.8 | 86 | 1:00 | lahka |  |
 | povazsky-hrad | strazovske-vrchy | Manínska tiesňava, kemp | 9.2 | 199 | 3:00 | lahka |  |
 | povazsky-hrad-orlove-zamok | strazovske-vrchy | Orlové, zámok | 7.2 | 283 | 2:45 | lahka |  |
 | povazsky-hrad-udica | strazovske-vrchy | Udiča | 11.9 | 862 | 6:15 | tazka |  |
@@ -6701,6 +6705,7 @@ Stretches of malafatra-jarna-uzavera:
 | osikoviny-iliavka-chaty | strazovske-vrchy | Iliavka, chaty | 6.3 | 282 | 2:30 | lahka |  |
 | skotna | strazovske-vrchy | Zbyňov | 11.4 | 85 | 3:15 | stredna |  |
 | skotna-mala-cierna-kostol | strazovske-vrchy | Malá Čierna, kostol | 11.4 | 131 | 3:15 | stredna |  |
+| skotna-prechadzka | strazovske-vrchy | Skotňa, parkovisko | 4.4 | 56 | 1:30 | lahka |  |
 | stary-haj | strazovske-vrchy | Ilava | 9.8 | 277 | 3:15 | stredna |  |
 | stary-haj-iliavka-chaty | strazovske-vrchy | Iliavka, chaty | 2.4 | 81 | 1:00 | lahka |  |
 | strazne | strazovske-vrchy | Slatinka nad Bebravou | 12.3 | 363 | 4:15 | stredna |  |
@@ -6771,6 +6776,7 @@ Stretches of malafatra-jarna-uzavera:
 | batizovske-pleso-vysne-hagy | tatry | Vyšné Hágy | 10.2 | 804 | 5:45 | stredna | tanap-sezonna-uzavera |
 | capie-pleso | tatry | Štrbské Pleso | 12.5 | 724 | 5:30 | stredna | tanap-sezonna-uzavera |
 | baranec | tatry | Žiar, okolie | 11.4 | 1243 | 8:15 | tazka |  |
+| baranec-odbocka-nad-oresnicou | tatry | Pribylina, okolie | 13.9 | 1315 | 8:45 | tazka | tanap-sezonna-uzavera |
 | baranec-razcestie-pod-holym | tatry | Jakubovany, okolie | 10.3 | 1267 | 8:15 | tazka | tanap-sezonna-uzavera |
 | placlive | tatry | Zverovka | 15.7 | 1082 | 7:45 | tazka | tanap-sezonna-uzavera |
 | ostry-rohac | tatry | Zverovka | 17.9 | 1221 | 9:00 | tazka | tanap-sezonna-uzavera |
@@ -6783,7 +6789,7 @@ Stretches of malafatra-jarna-uzavera:
 | brestova-pod-spalenou-ina-cesta | tatry | Pod Spálenou | 8.8 | 891 | 6:00 | tazka | tanap-sezonna-uzavera |
 | brestova-razcestie-prte | tatry | Zuberec, okolie | 16.0 | 1134 | 8:15 | tazka | tanap-sezonna-uzavera |
 | litvorove-pleso | tatry | Lysá Poľana | 24.3 | 969 | 8:45 | tazka | tanap-sezonna-uzavera |
-| pfinnova-kopa | tatry | Starý Smokovec | 19.6 | 1185 | 9:00 | tazka | tanap-sezonna-uzavera |
+| pfinnova-kopa | tatry | Starý Smokovec (pozemná lanovka) | 19.0 | 1158 | 8:45 | tazka | tanap-sezonna-uzavera |
 | pleso-nad-skokom | tatry | Štrbské Pleso | 8.9 | 453 | 3:45 | stredna | tanap-sezonna-uzavera |
 | sivy-vrch | tatry | Jalovec, okolie | 15.4 | 1131 | 8:00 | tazka | tanap-sezonna-uzavera |
 | sivy-vrch-razcestie-na-tokarinach-ina-cesta | tatry | Jalovec, okolie | 21.3 | 1039 | 8:15 | tazka | tanap-sezonna-uzavera |
@@ -6919,7 +6925,6 @@ Stretches of malafatra-jarna-uzavera:
 | nad-pavlovou-byvala-vazecka-chata-ina-cesta | tatry | Bývalá Važecká chata | 18.6 | 774 | 6:45 | tazka | tanap-sezonna-uzavera |
 | nad-pavlovou-liecebny-dom-solisko-ina-cesta | tatry | Liečebný dom Solisko | 18.6 | 912 | 7:15 | tazka | tanap-sezonna-uzavera |
 | nad-pavlovou-tri-studnicky-stara | tatry | Tri Studničky (Stará horáreň) | 11.7 | 1156 | 7:45 | tazka | tanap-sezonna-uzavera |
-| nos | tatry | Starý Smokovec (pozemná lanovka) | 12.7 | 1226 | 8:15 | tazka | tanap-sezonna-uzavera |
 | maly-jahnaci-zub | tatry | Biela voda | 19.5 | 1187 | 9:00 | tazka | tanap-sezonna-uzavera |
 | plesnivec | tatry | Tatranská kotlina (zastávka SAD) | 9.1 | 532 | 4:00 | stredna |  |
 | plesnivec-kezmarske-zlaby | tatry | Kežmarské Žľaby | 10.9 | 454 | 4:00 | stredna |  |
@@ -7016,7 +7021,6 @@ Stretches of malafatra-jarna-uzavera:
 | mnich-oravsky-biely-potok | tatry | Oravský Biely Potok | 7.8 | 466 | 3:30 | stredna |  |
 | mnich-velke-borove | tatry | Veľké Borové | 20.1 | 762 | 7:15 | tazka |  |
 | nizne-bystre-pleso | tatry | Hrdovo | 14.5 | 967 | 7:00 | tazka | tanap-sezonna-uzavera |
-| nizne-strelecke-pleso | tatry | Starý Smokovec (Tatrasport Zampa) | 21.6 | 1180 | 9:00 | tazka | tanap-sezonna-uzavera |
 | pleso-pod-zverovkou | tatry | Pomník SNP | 2.6 | 44 | 1:00 | lahka |  |
 | pleso-pod-zverovkou-horaren-brestova | tatry | Horáreň Brestová | 5.8 | 144 | 2:00 | lahka |  |
 | pleso-pod-zverovkou-od-auta | tatry | Parkovisko pri plese | 0.7 | 12 | 0:15 | lahka |  |
@@ -7055,7 +7059,7 @@ Stretches of malafatra-jarna-uzavera:
 | klinovate | tatry | Pribylina, okolie | 6.1 | 709 | 4:45 | stredna | tanap-sezonna-uzavera |
 | chata-zverovka | tatry | Horáreň Brestová | 8.7 | 197 | 2:45 | lahka |  |
 | chata-zverovka-horaren-brestova-ina-cesta | tatry | Horáreň Brestová | 9.5 | 435 | 3:45 | stredna |  |
-| chata-zverovka-prechadzka | tatry | Chata Zverovka, parkovisko | 3.6 | 74 | 1:15 | lahka |  |
+| chata-zverovka-prechadzka | tatry | Chata Zverovka, parkovisko | 3.0 | 55 | 1:00 | lahka |  |
 | bobrovecke-cierne-pleso | tatry | Jalovec, okolie | 13.7 | 612 | 5:15 | stredna | tanap-sezonna-uzavera |
 | bobrovecke-cierne-pleso-razcestie-prte | tatry | Zuberec, okolie | 15.0 | 962 | 7:15 | tazka | tanap-sezonna-uzavera |
 | mlynicke-pleso | tatry | Štrbské Pleso | 5.1 | 189 | 2:00 | lahka |  |
@@ -7077,7 +7081,7 @@ Stretches of malafatra-jarna-uzavera:
 | rozhladna-velke-borove-kvacany | tatry | Kvačany | 14.1 | 562 | 5:15 | stredna |  |
 | rozhladna-velke-borove-kvacany-ina-cesta | tatry | Kvačany | 14.9 | 685 | 5:45 | stredna |  |
 | rozhladna-velke-borove-od-auta | tatry | Parkovisko pod vyhliadkou | 0.6 | 0 | 0:15 | lahka |  |
-| rozhladna-velke-borove-prechadzka | tatry | Parkovisko pod vyhliadkou | 3.4 | 148 | 1:30 | lahka |  |
+| rozhladna-velke-borove-prechadzka | tatry | Parkovisko pod vyhliadkou | 2.4 | 82 | 1:00 | lahka |  |
 | rozhladna-velke-borove-razcestie-nad-hutami | tatry | Huty, Javorinský potok | 16.9 | 478 | 5:45 | stredna |  |
 | tiesnava-branka | tatry | Tatranská Javorina | 7.7 | 210 | 2:30 | lahka | tanap-sezonna-uzavera |
 | tiesnava-vrata | tatry | Veľké Borové | 11.8 | 420 | 4:15 | stredna |  |
@@ -7136,7 +7140,7 @@ Stretches of malafatra-jarna-uzavera:
 | grun-velke-borove | tatry | Pod Mostkami | 13.4 | 376 | 4:30 | stredna |  |
 | grun-velke-borove-kvacany | tatry | Kvačany | 12.2 | 524 | 4:30 | stredna |  |
 | grun-velke-borove-kvacany-ina-cesta | tatry | Kvačany | 14.7 | 721 | 5:45 | stredna |  |
-| grun-velke-borove-prechadzka | tatry | Grúň, parkovisko | 2.6 | 87 | 1:00 | lahka |  |
+| grun-velke-borove-prechadzka | tatry | Grúň, parkovisko | 4.0 | 187 | 1:45 | lahka |  |
 | grun-velke-borove-zuberec | tatry | Zuberec | 23.3 | 932 | 8:30 | tazka |  |
 | kosiare | tatry | Trstená, námestie | 12.4 | 381 | 4:15 | stredna |  |
 | kosiare-habovka-breh | tatry | Habovka, Breh | 14.3 | 756 | 6:00 | tazka |  |
@@ -7165,10 +7169,11 @@ Stretches of malafatra-jarna-uzavera:
 | woodlandia | tatry | Prosiek (bus) | 8.4 | 250 | 3:00 | lahka |  |
 | woodlandia-kalameny-jazierko | tatry | Kalameny, jazierko | 7.1 | 361 | 3:00 | lahka |  |
 | woodlandia-od-auta | tatry | Parkovisko pod vyhliadkou | 0.7 | 5 | 0:15 | lahka |  |
-| woodlandia-prechadzka | tatry | Parkovisko pod vyhliadkou | 3.5 | 53 | 1:15 | lahka |  |
+| woodlandia-prechadzka | tatry | Parkovisko pod vyhliadkou | 3.2 | 70 | 1:00 | lahka |  |
 | woodlandia-vlasky-kostol | tatry | Vlašky, kostol | 12.4 | 315 | 4:00 | stredna |  |
 | havranok | tatry | Vlašky, kostol | 4.7 | 163 | 1:45 | lahka |  |
 | havranok-bobrovnik | tatry | Bobrovník | 5.3 | 199 | 2:00 | lahka |  |
+| havranok-prechadzka | tatry | Havránok, parkovisko | 3.7 | 215 | 1:45 | lahka |  |
 | datlianka | tatry | Habovka, Breh | 5.0 | 222 | 2:00 | lahka |  |
 | datlianka-tvrdosin-centrum | tatry | Tvrdošín, centrum | 13.7 | 424 | 4:45 | stredna |  |
 | datlianka-zabiedovo-ocu | tatry | Zabiedovo, OCÚ | 6.8 | 289 | 2:30 | lahka |  |
@@ -7422,7 +7427,7 @@ Stretches of malafatra-jarna-uzavera:
 | rozhladna-sachticka | velka-fatra | Pod Šachtičkou | 2.3 | 87 | 1:00 | lahka |  |
 | rozhladna-sachticka-kaliste | velka-fatra | Kalište | 20.2 | 945 | 7:45 | tazka |  |
 | rozhladna-sachticka-od-auta | velka-fatra | P1 | 0.4 | 0 | 0:15 | lahka |  |
-| rozhladna-sachticka-prechadzka | velka-fatra | P1 | 3.5 | 237 | 1:45 | lahka |  |
+| rozhladna-sachticka-prechadzka | velka-fatra | P1 | 3.2 | 149 | 1:15 | lahka |  |
 | rozhladna-sachticka-spania-dolina | velka-fatra | Špania Dolina | 3.0 | 248 | 1:45 | lahka |  |
 | rozhladna-sachticka-spania-dolina-ina-cesta | velka-fatra | Špania Dolina | 6.8 | 298 | 2:45 | lahka |  |
 | tiesnava-za-dierou | velka-fatra | Pod Milkovom | 9.8 | 384 | 3:30 | stredna |  |
@@ -7521,12 +7526,13 @@ Stretches of malafatra-jarna-uzavera:
 | horska-utulna-limba-pod-rakytovom-hajovna-pred-teplou-2 | velka-fatra | Hájovňa pred Teplou dolinou | 9.2 | 583 | 4:30 | stredna |  |
 | janosicka | velka-fatra | Močidlo, hotel Smrekovica | 3.9 | 167 | 1:30 | lahka |  |
 | janosicka-podsucha-bodega | velka-fatra | Podsuchá, Bodega | 15.8 | 863 | 6:45 | tazka |  |
+| janosicka-prechadzka | velka-fatra | Jánošíčka, parkovisko | 3.1 | 98 | 1:15 | lahka |  |
 | janosicka-ustie-sucheho-hrabova | velka-fatra | Ústie Suchého Hrabova (Vlkolínske lúky) | 17.4 | 830 | 6:45 | tazka |  |
 | kycera-hubova | velka-fatra | Hubová | 8.1 | 587 | 4:15 | stredna |  |
 | kycera-hubova-hubova-ina-cesta | velka-fatra | Hubová | 12.9 | 491 | 4:45 | stredna |  |
 | kycera-hubova-smer-kutnikov-kopec | velka-fatra | smer Kútnikov kopec | 9.5 | 554 | 4:15 | stredna |  |
 | majekova-chata | velka-fatra | Vlkolínske lúky | 2.4 | 121 | 1:00 | lahka |  |
-| majekova-chata-prechadzka-2 | velka-fatra | Majekova chata, parkovisko | 3.4 | 147 | 1:15 | lahka |  |
+| majekova-chata-prechadzka | velka-fatra | Majekova chata, parkovisko | 4.0 | 259 | 2:00 | lahka |  |
 | selciansky-diel | velka-fatra | Šachtička, rekr. stredisko | 4.3 | 152 | 1:30 | lahka |  |
 | selciansky-diel-na-hrbe | velka-fatra | Na Hrbe | 15.8 | 599 | 5:45 | stredna |  |
 | selciansky-diel-sachticka-rekr-stredisko-ina-cesta | velka-fatra | Šachtička, rekr. stredisko | 5.9 | 226 | 2:15 | lahka |  |
@@ -7537,6 +7543,7 @@ Stretches of malafatra-jarna-uzavera:
 | turisticka-ubytovna-smrekovica | velka-fatra | Močidlo, hotel Smrekovica | 2.5 | 84 | 1:00 | lahka |  |
 | turisticka-ubytovna-smrekovica-podsucha-bodega | velka-fatra | Podsuchá, Bodega | 15.9 | 842 | 6:30 | tazka |  |
 | turisticka-ubytovna-smrekovica-podsucha-bodega-ina-cesta | velka-fatra | Podsuchá, Bodega | 18.1 | 984 | 7:45 | tazka |  |
+| turisticka-ubytovna-smrekovica-prechadzka | velka-fatra | Turistická ubytovňa Smrekovica, parkovisko | 2.5 | 51 | 1:00 | lahka |  |
 | turisticka-ubytovna-smrekovica-ustie-sucheho-hrabova | velka-fatra | Ústie Suchého Hrabova (Vlkolínske lúky) | 18.6 | 916 | 7:15 | tazka |  |
 | borovnisko | velka-fatra | Biely Potok | 3.9 | 349 | 2:30 | lahka |  |
 | borovnisko-biely-potok-ina-cesta | velka-fatra | Biely Potok | 5.2 | 348 | 2:45 | lahka |  |
@@ -7554,6 +7561,7 @@ Stretches of malafatra-jarna-uzavera:
 | 3-chraneny-vyhlad-unesco-vlkolinec-biely-potok | velka-fatra | Biely Potok | 4.0 | 294 | 2:15 | lahka |  |
 | 3-chraneny-vyhlad-unesco-vlkolinec-biely-potok-ustie | velka-fatra | Biely potok, Ústie Trlenskej doliny | 5.4 | 267 | 2:15 | lahka |  |
 | 3-chraneny-vyhlad-unesco-vlkolinec-od-auta-2 | velka-fatra | Parking 2. - Vlkolínec Unesco s. r. o. | 1.3 | 86 | 0:45 | lahka |  |
+| 3-chraneny-vyhlad-unesco-vlkolinec-prechadzka | velka-fatra | Parking 2. - Vlkolínec Unesco s. r. o. | 4.2 | 268 | 2:00 | lahka |  |
 | bukovinka | velka-fatra | Likavka | 7.5 | 230 | 2:30 | lahka |  |
 | bukovinka-liskova | velka-fatra | Lisková | 5.8 | 219 | 2:15 | lahka |  |
 | bukovinka-liskova-ina-cesta | velka-fatra | Lisková | 7.9 | 248 | 2:45 | lahka |  |
@@ -7561,11 +7569,10 @@ Stretches of malafatra-jarna-uzavera:
 | cutkovo-obrove-okuliare | velka-fatra | Obrove okuliare | 5.8 | 253 | 2:15 | lahka |  |
 | cutkovo-obrove-okuliare-ina-cesta | velka-fatra | Obrove okuliare | 8.7 | 322 | 3:15 | stredna |  |
 | cutkovo-od-auta | velka-fatra | Parkovisko pod vyhliadkou | 1.7 | 29 | 0:45 | lahka |  |
-| cutkovo-prechadzka-2 | velka-fatra | Parkovisko pod vyhliadkou | 2.6 | 59 | 1:00 | lahka |  |
+| cutkovo-prechadzka | velka-fatra | Parkovisko pod vyhliadkou | 3.8 | 209 | 1:45 | lahka |  |
 | gerecka-skala | velka-fatra | Vlkolínec | 2.4 | 173 | 1:15 | lahka |  |
 | gerecka-skala-malino-brdo | velka-fatra | Malinô Brdo | 2.1 | 137 | 1:00 | lahka |  |
 | gerecka-skala-od-auta | velka-fatra | Parkovisko pod vyhliadkou | 1.1 | 78 | 0:45 | lahka |  |
-| gerecka-skala-prechadzka | velka-fatra | Parkovisko pod vyhliadkou | 3.3 | 192 | 1:30 | lahka |  |
 | gerecka-skala-vlkolinec-ina-cesta | velka-fatra | Vlkolínec | 3.2 | 190 | 1:30 | lahka |  |
 | gerecka-skala-za-kalvariou-razc | velka-fatra | Hrabovo | 6.5 | 269 | 2:30 | lahka |  |
 | homolky | velka-fatra | Prievalec | 6.6 | 114 | 2:00 | lahka |  |
@@ -7575,7 +7582,7 @@ Stretches of malafatra-jarna-uzavera:
 | lastek-biely-potok-ustie | velka-fatra | Biely potok, Ústie Trlenskej doliny | 6.4 | 268 | 2:30 | lahka |  |
 | lastek-biely-potok-ustie-ina-cesta | velka-fatra | Biely potok, Ústie Trlenskej doliny | 8.8 | 332 | 3:15 | stredna |  |
 | lastek-jazierce | velka-fatra | Jazierce | 7.8 | 218 | 2:45 | lahka |  |
-| lastek-prechadzka | velka-fatra | Parking 2. - Vlkolínec Unesco s. r. o. | 4.6 | 199 | 1:45 | lahka |  |
+| lastek-prechadzka | velka-fatra | Parking 2. - Vlkolínec Unesco s. r. o. | 4.3 | 195 | 1:45 | lahka |  |
 | laz | velka-fatra | Biely potok, Ústie Trlenskej doliny | 8.0 | 293 | 3:00 | lahka |  |
 | laz-biely-potok | velka-fatra | Biely Potok | 6.3 | 340 | 2:45 | lahka |  |
 | laz-biely-potok-ina-cesta | velka-fatra | Biely Potok | 10.3 | 472 | 4:00 | stredna |  |
@@ -7602,14 +7609,13 @@ Stretches of malafatra-jarna-uzavera:
 | na-ruzomberok | velka-fatra | Hrabovo | 2.4 | 105 | 1:00 | lahka |  |
 | na-ruzomberok-hrabovo-ina-cesta | velka-fatra | Hrabovo | 2.8 | 118 | 1:15 | lahka |  |
 | na-ruzomberok-od-auta | velka-fatra | Parkovisko pod vyhliadkou | 1.1 | 61 | 0:30 | lahka |  |
-| na-ruzomberok-prechadzka | velka-fatra | Parkovisko pod vyhliadkou | 3.8 | 212 | 1:45 | lahka |  |
+| na-ruzomberok-prechadzka | velka-fatra | Parkovisko pod vyhliadkou | 2.9 | 115 | 1:15 | lahka |  |
 | na-ruzomberok-sidorovo-10-min | velka-fatra | Sidorovo, pod vrcholom | 5.6 | 446 | 3:15 | stredna |  |
 | na-ruzomberok-vlkolinske-luky | velka-fatra | Vlkolínske lúky | 6.4 | 206 | 2:15 | lahka |  |
 | na-vlkolinec | velka-fatra | Biely potok, Ústie Trlenskej doliny | 4.4 | 128 | 1:30 | lahka |  |
 | na-vlkolinec-biely-potok | velka-fatra | Biely Potok | 4.5 | 345 | 2:30 | lahka |  |
 | na-vlkolinec-biely-potok-ustie-ina-cesta | velka-fatra | Biely potok, Ústie Trlenskej doliny | 5.4 | 252 | 2:15 | lahka |  |
 | na-vlkolinec-od-auta | velka-fatra | Parking 2. - Vlkolínec Unesco s. r. o. | 0.8 | 28 | 0:30 | lahka |  |
-| na-vlkolinec-prechadzka | velka-fatra | Parking 2. - Vlkolínec Unesco s. r. o. | 4.5 | 211 | 1:45 | lahka |  |
 | na-vlkolinec-sedlo-pod-sidorovom | velka-fatra | Sedlo pod Sidorovom | 3.0 | 201 | 1:30 | lahka |  |
 | plesniva | velka-fatra | Stará Černová | 20.9 | 818 | 7:30 | tazka |  |
 | plesniva-pod-milkovom | velka-fatra | Pod Milkovom | 17.7 | 1199 | 8:45 | tazka |  |
@@ -7648,7 +7654,7 @@ Stretches of malafatra-jarna-uzavera:
 | hrbky-banska-bystrica-ina-cesta | velka-fatra | Banská Bystrica - Námestie Ľ. Štúra | 12.5 | 187 | 3:45 | stredna |  |
 | hrbky-pansky-diel | velka-fatra | Panský diel | 7.6 | 579 | 4:15 | stredna |  |
 | hrbky-pansky-diel-ina-cesta | velka-fatra | Panský diel | 12.5 | 644 | 5:15 | stredna |  |
-| hrbky-prechadzka-2 | velka-fatra | Hŕbky, parkovisko | 3.9 | 88 | 1:15 | lahka |  |
+| hrbky-prechadzka | velka-fatra | Hŕbky, parkovisko | 4.0 | 96 | 1:30 | lahka |  |
 | hriadky | velka-fatra | Lesopark Bôr | 5.9 | 228 | 2:15 | lahka |  |
 | hriadky-cremosne | velka-fatra | Čremošné | 4.0 | 158 | 1:30 | lahka |  |
 | kyjonka | velka-fatra | Necpaly | 26.0 | 723 | 8:30 | tazka |  |
@@ -7681,14 +7687,14 @@ Stretches of malafatra-jarna-uzavera:
 | morske-oko-lesny-naucny-chodnik | vychod | Lesný náučný chodník Morské oko | 2.7 | 67 | 1:00 | lahka |  |
 | morske-oko-strihovce | vychod | Strihovce | 20.3 | 1025 | 8:15 | tazka |  |
 | brekov | vychod | Brekov | 3.0 | 129 | 1:15 | lahka |  |
-| brekov-prechadzka | vychod | Parkovisko pod hradom | 4.6 | 199 | 1:45 | lahka |  |
+| brekov-prechadzka | vychod | Parkovisko pod hradom | 2.9 | 130 | 1:15 | lahka |  |
 | jasenov | vychod | Jasenov | 2.6 | 227 | 1:45 | lahka |  |
 | jasenov-jasenov-ina-cesta | vychod | Jasenov | 3.5 | 226 | 1:45 | lahka |  |
 | jasenov-strazske-bus | vychod | Strážske (Bus) | 15.9 | 751 | 6:00 | tazka |  |
 | sninsky-kamen | vychod | Pod tromi Tablami | 3.1 | 233 | 1:45 | lahka |  |
 | sninsky-kamen-zemplinske-hamre-lom | vychod | Zemplínske Hámre, lom | 5.9 | 560 | 3:45 | stredna |  |
 | cicva | vychod | Parkovisko pod hradom | 1.1 | 76 | 0:45 | lahka |  |
-| cicva-prechadzka | vychod | Parkovisko pod hradom | 3.2 | 164 | 1:30 | lahka |  |
+| cicva-prechadzka | vychod | Parkovisko pod hradom | 3.7 | 211 | 1:45 | lahka |  |
 | cicva-vranov-nad-toplou | vychod | Vranov nad Topľou, Sídlisko Lúčna | 20.5 | 644 | 7:00 | tazka |  |
 | slanec | vychod | Slanec | 2.7 | 156 | 1:15 | lahka |  |
 | slanec-durkov | vychod | Ďurkov | 23.5 | 824 | 8:15 | tazka |  |
@@ -7717,7 +7723,7 @@ Stretches of malafatra-jarna-uzavera:
 | branicev-herlianske-sedlo | vychod | Herlianske sedlo | 12.5 | 739 | 5:45 | stredna |  |
 | sebes | vychod | Parkovisko pod hradom | 0.8 | 55 | 0:30 | lahka |  |
 | sebes-pavlovce-otoc | vychod | Pavlovce, otoč. | 16.0 | 546 | 5:30 | stredna |  |
-| sebes-prechadzka | vychod | Parkovisko pod hradom | 3.4 | 115 | 1:15 | lahka |  |
+| sebes-prechadzka | vychod | Parkovisko pod hradom | 3.4 | 114 | 1:15 | lahka |  |
 | tibava | vychod | Beňatina - Lom | 5.9 | 415 | 3:00 | stredna |  |
 | kamenna-luka-polana | vychod | Poľana | 14.6 | 898 | 6:45 | tazka |  |
 | makovica | vychod | Herľany, gejzír | 17.4 | 655 | 6:15 | tazka |  |
@@ -7885,7 +7891,7 @@ Stretches of malafatra-jarna-uzavera:
 | roh-falasov-potok-strihovce | vychod | Strihovce | 19.1 | 763 | 7:00 | tazka |  |
 | skalka-jasenov | vychod | Jasenov | 5.0 | 131 | 1:45 | lahka |  |
 | skalka-jasenov-od-auta | vychod | Parkovisko pod vyhliadkou | 1.2 | 63 | 0:30 | lahka |  |
-| skalka-jasenov-prechadzka | vychod | Parkovisko pod vyhliadkou | 4.4 | 129 | 1:30 | lahka |  |
+| skalka-jasenov-prechadzka | vychod | Parkovisko pod vyhliadkou | 2.8 | 73 | 1:00 | lahka |  |
 | skalka-jasenov-trnava-pri-laborci | vychod | Trnava pri Laborci | 22.9 | 852 | 8:15 | tazka |  |
 | stredna-hora | vychod | Mochnáč | 14.9 | 554 | 5:15 | stredna |  |
 | mazolin | vychod | Cabov | 7.3 | 471 | 3:30 | stredna |  |
@@ -8021,4 +8027,4 @@ Stretches of malafatra-jarna-uzavera:
 | vystrkov-podhajska-belek | zahorie-podunajsko | Podhájska, Belek | 10.3 | 196 | 3:15 | stredna |  |
 | vystrkov-podhajska-belek-ina-cesta | zahorie-podunajsko | Podhájska, Belek | 15.5 | 270 | 4:45 | stredna |  |
 
-Drive table: 141 towns x 2154 main trips, 0 pairs without a route.
+Drive table: 141 towns x 2152 main trips, 0 pairs without a route.

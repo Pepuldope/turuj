@@ -161,6 +161,49 @@
     <trkpt lat="49.443551" lon="19.492237"><ele>682</ele></trkpt>
     <trkpt lat="49.443027" lon="19.493216"><ele>678</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Grapa</name><desc>grapa-prechadzka</desc><trkseg>
+    <trkpt lat="49.451406" lon="19.483485"><ele>753</ele></trkpt>
+    <trkpt lat="49.452929" lon="19.483376"><ele>780</ele></trkpt>
+    <trkpt lat="49.452994" lon="19.483037"><ele>782</ele></trkpt>
+    <trkpt lat="49.453089" lon="19.482865"><ele>785</ele></trkpt>
+    <trkpt lat="49.453273" lon="19.482816"><ele>790</ele></trkpt>
+    <trkpt lat="49.453363" lon="19.482892"><ele>791</ele></trkpt>
+    <trkpt lat="49.453384" lon="19.482848"><ele>792</ele></trkpt>
+    <trkpt lat="49.453548" lon="19.482206"><ele>796</ele></trkpt>
+    <trkpt lat="49.453535" lon="19.481683"><ele>796</ele></trkpt>
+    <trkpt lat="49.453548" lon="19.482206"><ele>796</ele></trkpt>
+    <trkpt lat="49.453363" lon="19.482892"><ele>791</ele></trkpt>
+    <trkpt lat="49.453557" lon="19.483414"><ele>790</ele></trkpt>
+    <trkpt lat="49.453669" lon="19.484135"><ele>786</ele></trkpt>
+    <trkpt lat="49.453705" lon="19.484706"><ele>781</ele></trkpt>
+    <trkpt lat="49.453682" lon="19.485026"><ele>776</ele></trkpt>
+    <trkpt lat="49.453745" lon="19.485211"><ele>774</ele></trkpt>
+    <trkpt lat="49.453897" lon="19.485405"><ele>772</ele></trkpt>
+    <trkpt lat="49.453922" lon="19.485501"><ele>769</ele></trkpt>
+    <trkpt lat="49.453885" lon="19.485734"><ele>765</ele></trkpt>
+    <trkpt lat="49.454112" lon="19.486070"><ele>759</ele></trkpt>
+    <trkpt lat="49.454342" lon="19.486993"><ele>744</ele></trkpt>
+    <trkpt lat="49.454433" lon="19.487175"><ele>740</ele></trkpt>
+    <trkpt lat="49.454425" lon="19.487422"><ele>737</ele></trkpt>
+    <trkpt lat="49.454537" lon="19.488248"><ele>725</ele></trkpt>
+    <trkpt lat="49.454425" lon="19.487422"><ele>737</ele></trkpt>
+    <trkpt lat="49.454433" lon="19.487175"><ele>740</ele></trkpt>
+    <trkpt lat="49.454342" lon="19.486993"><ele>744</ele></trkpt>
+    <trkpt lat="49.454112" lon="19.486070"><ele>759</ele></trkpt>
+    <trkpt lat="49.453885" lon="19.485734"><ele>765</ele></trkpt>
+    <trkpt lat="49.452568" lon="19.485820"><ele>754</ele></trkpt>
+    <trkpt lat="49.452000" lon="19.485693"><ele>747</ele></trkpt>
+    <trkpt lat="49.451285" lon="19.485436"><ele>739</ele></trkpt>
+    <trkpt lat="49.450742" lon="19.485165"><ele>734</ele></trkpt>
+    <trkpt lat="49.450376" lon="19.484702"><ele>732</ele></trkpt>
+    <trkpt lat="49.449803" lon="19.484233"><ele>725</ele></trkpt>
+    <trkpt lat="49.449658" lon="19.484051"><ele>723</ele></trkpt>
+    <trkpt lat="49.449513" lon="19.483760"><ele>721</ele></trkpt>
+    <trkpt lat="49.449475" lon="19.483589"><ele>721</ele></trkpt>
+    <trkpt lat="49.449698" lon="19.483669"><ele>725</ele></trkpt>
+    <trkpt lat="49.450500" lon="19.483653"><ele>737</ele></trkpt>
+    <trkpt lat="49.451406" lon="19.483485"><ele>753</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Grapa</name><desc>grapa-rabca</desc><trkseg>
     <trkpt lat="49.481147" lon="19.480388"><ele>642</ele></trkpt>
     <trkpt lat="49.480885" lon="19.479888"><ele>642</ele></trkpt>

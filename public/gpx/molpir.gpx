@@ -66,7 +66,7 @@
     <trkpt lat="48.506225" lon="17.430286"><ele>230</ele></trkpt>
     <trkpt lat="48.505987" lon="17.430104"><ele>230</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Molpír</name><desc>molpir-prechadzka-2</desc><trkseg>
+  <trk><name>Molpír</name><desc>molpir-prechadzka</desc><trkseg>
     <trkpt lat="48.509567" lon="17.432320"><ele>242</ele></trkpt>
     <trkpt lat="48.509676" lon="17.431782"><ele>245</ele></trkpt>
     <trkpt lat="48.509672" lon="17.431605"><ele>244</ele></trkpt>

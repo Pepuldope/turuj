@@ -501,7 +501,7 @@
     <trkpt lat="48.629106" lon="20.853415"><ele>275</ele></trkpt>
     <trkpt lat="48.628658" lon="20.854416"><ele>272</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Veža na vlásku</name><desc>veza-na-vlasku-prechadzka-2</desc><trkseg>
+  <trk><name>Veža na vlásku</name><desc>veza-na-vlasku-prechadzka</desc><trkseg>
     <trkpt lat="48.628658" lon="20.854416"><ele>272</ele></trkpt>
     <trkpt lat="48.629106" lon="20.853415"><ele>275</ele></trkpt>
     <trkpt lat="48.628998" lon="20.853310"><ele>276</ele></trkpt>
@@ -540,6 +540,12 @@
     <trkpt lat="48.627750" lon="20.846230"><ele>499</ele></trkpt>
     <trkpt lat="48.627980" lon="20.845959"><ele>499</ele></trkpt>
     <trkpt lat="48.628438" lon="20.845150"><ele>514</ele></trkpt>
+    <trkpt lat="48.628831" lon="20.844790"><ele>521</ele></trkpt>
+    <trkpt lat="48.628991" lon="20.844455"><ele>533</ele></trkpt>
+    <trkpt lat="48.629154" lon="20.844423"><ele>533</ele></trkpt>
+    <trkpt lat="48.628991" lon="20.844455"><ele>533</ele></trkpt>
+    <trkpt lat="48.628831" lon="20.844790"><ele>521</ele></trkpt>
+    <trkpt lat="48.628438" lon="20.845150"><ele>514</ele></trkpt>
     <trkpt lat="48.627980" lon="20.845959"><ele>499</ele></trkpt>
     <trkpt lat="48.627750" lon="20.846230"><ele>499</ele></trkpt>
     <trkpt lat="48.627661" lon="20.846502"><ele>493</ele></trkpt>
@@ -575,6 +581,7 @@
     <trkpt lat="48.632027" lon="20.850710"><ele>291</ele></trkpt>
     <trkpt lat="48.631789" lon="20.850662"><ele>290</ele></trkpt>
     <trkpt lat="48.631590" lon="20.850691"><ele>288</ele></trkpt>
+    <trkpt lat="48.631475" lon="20.850752"><ele>287</ele></trkpt>
     <trkpt lat="48.631150" lon="20.850969"><ele>287</ele></trkpt>
     <trkpt lat="48.630900" lon="20.851191"><ele>286</ele></trkpt>
     <trkpt lat="48.630513" lon="20.851723"><ele>284</ele></trkpt>

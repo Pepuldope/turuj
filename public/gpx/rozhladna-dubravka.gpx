@@ -540,7 +540,7 @@
     <trkpt lat="48.864865" lon="18.085895"><ele>308</ele></trkpt>
     <trkpt lat="48.864699" lon="18.085331"><ele>304</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Rozhladňa Dúbravka</name><desc>rozhladna-dubravka-prechadzka-2</desc><trkseg>
+  <trk><name>Rozhladňa Dúbravka</name><desc>rozhladna-dubravka-prechadzka</desc><trkseg>
     <trkpt lat="48.863749" lon="18.078080"><ele>270</ele></trkpt>
     <trkpt lat="48.863586" lon="18.078309"><ele>270</ele></trkpt>
     <trkpt lat="48.863552" lon="18.078426"><ele>270</ele></trkpt>
@@ -583,7 +583,10 @@
     <trkpt lat="48.871427" lon="18.077908"><ele>304</ele></trkpt>
     <trkpt lat="48.871049" lon="18.077067"><ele>304</ele></trkpt>
     <trkpt lat="48.871056" lon="18.076715"><ele>305</ele></trkpt>
-    <trkpt lat="48.871476" lon="18.076609"><ele>303</ele></trkpt>
+    <trkpt lat="48.871116" lon="18.076611"><ele>305</ele></trkpt>
+    <trkpt lat="48.871423" lon="18.076529"><ele>303</ele></trkpt>
+    <trkpt lat="48.871116" lon="18.076611"><ele>305</ele></trkpt>
+    <trkpt lat="48.871056" lon="18.076715"><ele>305</ele></trkpt>
     <trkpt lat="48.869755" lon="18.076937"><ele>298</ele></trkpt>
     <trkpt lat="48.868970" lon="18.077029"><ele>297</ele></trkpt>
     <trkpt lat="48.866954" lon="18.077062"><ele>283</ele></trkpt>

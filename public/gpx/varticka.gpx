@@ -94,7 +94,7 @@
     <trkpt lat="48.355826" lon="18.525531"><ele>258</ele></trkpt>
     <trkpt lat="48.355954" lon="18.525195"><ele>258</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vartička</name><desc>varticka-prechadzka-2</desc><trkseg>
+  <trk><name>Vartička</name><desc>varticka-prechadzka</desc><trkseg>
     <trkpt lat="48.345817" lon="18.550432"><ele>213</ele></trkpt>
     <trkpt lat="48.345614" lon="18.549960"><ele>210</ele></trkpt>
     <trkpt lat="48.345421" lon="18.549981"><ele>208</ele></trkpt>
@@ -147,20 +147,18 @@
     <trkpt lat="48.341878" lon="18.552145"><ele>261</ele></trkpt>
     <trkpt lat="48.342038" lon="18.551894"><ele>256</ele></trkpt>
     <trkpt lat="48.342198" lon="18.551724"><ele>250</ele></trkpt>
-    <trkpt lat="48.342169" lon="18.551458"><ele>246</ele></trkpt>
-    <trkpt lat="48.342184" lon="18.551327"><ele>243</ele></trkpt>
+    <trkpt lat="48.342174" lon="18.551386"><ele>244</ele></trkpt>
     <trkpt lat="48.342268" lon="18.551118"><ele>238</ele></trkpt>
     <trkpt lat="48.342369" lon="18.550611"><ele>233</ele></trkpt>
-    <trkpt lat="48.342390" lon="18.550669"><ele>233</ele></trkpt>
-    <trkpt lat="48.342479" lon="18.550147"><ele>233</ele></trkpt>
-    <trkpt lat="48.342643" lon="18.549720"><ele>236</ele></trkpt>
-    <trkpt lat="48.342678" lon="18.549516"><ele>238</ele></trkpt>
-    <trkpt lat="48.342659" lon="18.549240"><ele>242</ele></trkpt>
-    <trkpt lat="48.342570" lon="18.549116"><ele>247</ele></trkpt>
-    <trkpt lat="48.342801" lon="18.548841"><ele>238</ele></trkpt>
-    <trkpt lat="48.343438" lon="18.548328"><ele>217</ele></trkpt>
-    <trkpt lat="48.343509" lon="18.548334"><ele>216</ele></trkpt>
-    <trkpt lat="48.343601" lon="18.548415"><ele>213</ele></trkpt>
+    <trkpt lat="48.342715" lon="18.551279"><ele>232</ele></trkpt>
+    <trkpt lat="48.342800" lon="18.551583"><ele>230</ele></trkpt>
+    <trkpt lat="48.342821" lon="18.551619"><ele>229</ele></trkpt>
+    <trkpt lat="48.342874" lon="18.551583"><ele>227</ele></trkpt>
+    <trkpt lat="48.342894" lon="18.551523"><ele>226</ele></trkpt>
+    <trkpt lat="48.342786" lon="18.550849"><ele>227</ele></trkpt>
+    <trkpt lat="48.342845" lon="18.550399"><ele>225</ele></trkpt>
+    <trkpt lat="48.343107" lon="18.549728"><ele>218</ele></trkpt>
+    <trkpt lat="48.343506" lon="18.549245"><ele>210</ele></trkpt>
     <trkpt lat="48.343874" lon="18.548906"><ele>207</ele></trkpt>
     <trkpt lat="48.344296" lon="18.548671"><ele>207</ele></trkpt>
     <trkpt lat="48.344182" lon="18.549070"><ele>205</ele></trkpt>

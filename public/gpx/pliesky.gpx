@@ -521,7 +521,7 @@
     <trkpt lat="48.914494" lon="18.179662"><ele>540</ele></trkpt>
     <trkpt lat="48.914570" lon="18.179411"><ele>537</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Pliešky</name><desc>pliesky-prechadzka-2</desc><trkseg>
+  <trk><name>Pliešky</name><desc>pliesky-prechadzka</desc><trkseg>
     <trkpt lat="48.935297" lon="18.165784"><ele>262</ele></trkpt>
     <trkpt lat="48.935297" lon="18.165596"><ele>262</ele></trkpt>
     <trkpt lat="48.934888" lon="18.166014"><ele>264</ele></trkpt>
@@ -574,18 +574,18 @@
     <trkpt lat="48.930098" lon="18.173327"><ele>304</ele></trkpt>
     <trkpt lat="48.930324" lon="18.173095"><ele>302</ele></trkpt>
     <trkpt lat="48.930457" lon="18.172641"><ele>297</ele></trkpt>
-    <trkpt lat="48.930653" lon="18.172459"><ele>297</ele></trkpt>
-    <trkpt lat="48.930457" lon="18.172641"><ele>297</ele></trkpt>
     <trkpt lat="48.930196" lon="18.172790"><ele>298</ele></trkpt>
-    <trkpt lat="48.929874" lon="18.172899"><ele>299</ele></trkpt>
-    <trkpt lat="48.929799" lon="18.172365"><ele>297</ele></trkpt>
-    <trkpt lat="48.930046" lon="18.171637"><ele>297</ele></trkpt>
-    <trkpt lat="48.930052" lon="18.171452"><ele>298</ele></trkpt>
-    <trkpt lat="48.930195" lon="18.170827"><ele>302</ele></trkpt>
-    <trkpt lat="48.930278" lon="18.170587"><ele>298</ele></trkpt>
-    <trkpt lat="48.930451" lon="18.170346"><ele>294</ele></trkpt>
-    <trkpt lat="48.930461" lon="18.170217"><ele>292</ele></trkpt>
-    <trkpt lat="48.930363" lon="18.169863"><ele>293</ele></trkpt>
+    <trkpt lat="48.929700" lon="18.172937"><ele>299</ele></trkpt>
+    <trkpt lat="48.929143" lon="18.172819"><ele>300</ele></trkpt>
+    <trkpt lat="48.928578" lon="18.172596"><ele>310</ele></trkpt>
+    <trkpt lat="48.928724" lon="18.172454"><ele>314</ele></trkpt>
+    <trkpt lat="48.929337" lon="18.172154"><ele>310</ele></trkpt>
+    <trkpt lat="48.929471" lon="18.171971"><ele>307</ele></trkpt>
+    <trkpt lat="48.929559" lon="18.171617"><ele>310</ele></trkpt>
+    <trkpt lat="48.929707" lon="18.171226"><ele>312</ele></trkpt>
+    <trkpt lat="48.929890" lon="18.170947"><ele>310</ele></trkpt>
+    <trkpt lat="48.929996" lon="18.170684"><ele>309</ele></trkpt>
+    <trkpt lat="48.930116" lon="18.169987"><ele>298</ele></trkpt>
     <trkpt lat="48.930341" lon="18.169563"><ele>293</ele></trkpt>
     <trkpt lat="48.930670" lon="18.169302"><ele>290</ele></trkpt>
     <trkpt lat="48.931537" lon="18.168122"><ele>286</ele></trkpt>

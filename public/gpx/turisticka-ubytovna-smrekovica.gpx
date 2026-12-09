@@ -812,6 +812,65 @@
     <trkpt lat="48.991423" lon="19.281701"><ele>570</ele></trkpt>
     <trkpt lat="48.991337" lon="19.281781"><ele>570</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Turistická ubytovňa Smrekovica</name><desc>turisticka-ubytovna-smrekovica-prechadzka</desc><trkseg>
+    <trkpt lat="48.998893" lon="19.202380"><ele>1358</ele></trkpt>
+    <trkpt lat="48.998824" lon="19.202704"><ele>1357</ele></trkpt>
+    <trkpt lat="48.998845" lon="19.202785"><ele>1357</ele></trkpt>
+    <trkpt lat="48.998943" lon="19.202913"><ele>1357</ele></trkpt>
+    <trkpt lat="48.998735" lon="19.204093"><ele>1350</ele></trkpt>
+    <trkpt lat="48.998800" lon="19.204743"><ele>1347</ele></trkpt>
+    <trkpt lat="48.998922" lon="19.204777"><ele>1350</ele></trkpt>
+    <trkpt lat="48.998812" lon="19.203586"><ele>1353</ele></trkpt>
+    <trkpt lat="48.998627" lon="19.203346"><ele>1351</ele></trkpt>
+    <trkpt lat="48.998479" lon="19.202854"><ele>1354</ele></trkpt>
+    <trkpt lat="48.998291" lon="19.202616"><ele>1355</ele></trkpt>
+    <trkpt lat="48.998215" lon="19.202347"><ele>1357</ele></trkpt>
+    <trkpt lat="48.998078" lon="19.201532"><ele>1360</ele></trkpt>
+    <trkpt lat="48.997997" lon="19.201266"><ele>1360</ele></trkpt>
+    <trkpt lat="48.997568" lon="19.200787"><ele>1360</ele></trkpt>
+    <trkpt lat="48.996843" lon="19.200478"><ele>1361</ele></trkpt>
+    <trkpt lat="48.996508" lon="19.200191"><ele>1359</ele></trkpt>
+    <trkpt lat="48.996297" lon="19.199861"><ele>1352</ele></trkpt>
+    <trkpt lat="48.995275" lon="19.198768"><ele>1330</ele></trkpt>
+    <trkpt lat="48.995178" lon="19.198721"><ele>1329</ele></trkpt>
+    <trkpt lat="48.994991" lon="19.198713"><ele>1327</ele></trkpt>
+    <trkpt lat="48.994194" lon="19.198775"><ele>1320</ele></trkpt>
+    <trkpt lat="48.993911" lon="19.198743"><ele>1318</ele></trkpt>
+    <trkpt lat="48.993946" lon="19.198387"><ele>1317</ele></trkpt>
+    <trkpt lat="48.993677" lon="19.197136"><ele>1314</ele></trkpt>
+    <trkpt lat="48.993488" lon="19.196743"><ele>1315</ele></trkpt>
+    <trkpt lat="48.993200" lon="19.195952"><ele>1318</ele></trkpt>
+    <trkpt lat="48.992927" lon="19.195393"><ele>1320</ele></trkpt>
+    <trkpt lat="48.992813" lon="19.195022"><ele>1322</ele></trkpt>
+    <trkpt lat="48.992683" lon="19.194827"><ele>1324</ele></trkpt>
+    <trkpt lat="48.992813" lon="19.195022"><ele>1322</ele></trkpt>
+    <trkpt lat="48.992927" lon="19.195393"><ele>1320</ele></trkpt>
+    <trkpt lat="48.993200" lon="19.195952"><ele>1318</ele></trkpt>
+    <trkpt lat="48.993488" lon="19.196743"><ele>1315</ele></trkpt>
+    <trkpt lat="48.993677" lon="19.197136"><ele>1314</ele></trkpt>
+    <trkpt lat="48.993946" lon="19.198387"><ele>1317</ele></trkpt>
+    <trkpt lat="48.993911" lon="19.198743"><ele>1318</ele></trkpt>
+    <trkpt lat="48.993735" lon="19.198720"><ele>1316</ele></trkpt>
+    <trkpt lat="48.993748" lon="19.198944"><ele>1317</ele></trkpt>
+    <trkpt lat="48.993920" lon="19.199465"><ele>1321</ele></trkpt>
+    <trkpt lat="48.993911" lon="19.199593"><ele>1322</ele></trkpt>
+    <trkpt lat="48.993735" lon="19.200201"><ele>1320</ele></trkpt>
+    <trkpt lat="48.993626" lon="19.200337"><ele>1319</ele></trkpt>
+    <trkpt lat="48.993537" lon="19.200530"><ele>1318</ele></trkpt>
+    <trkpt lat="48.994129" lon="19.200402"><ele>1327</ele></trkpt>
+    <trkpt lat="48.995085" lon="19.200496"><ele>1346</ele></trkpt>
+    <trkpt lat="48.995625" lon="19.200441"><ele>1353</ele></trkpt>
+    <trkpt lat="48.995855" lon="19.200291"><ele>1355</ele></trkpt>
+    <trkpt lat="48.996186" lon="19.200216"><ele>1358</ele></trkpt>
+    <trkpt lat="48.996403" lon="19.200120"><ele>1357</ele></trkpt>
+    <trkpt lat="48.996843" lon="19.200478"><ele>1361</ele></trkpt>
+    <trkpt lat="48.997568" lon="19.200787"><ele>1360</ele></trkpt>
+    <trkpt lat="48.997997" lon="19.201266"><ele>1360</ele></trkpt>
+    <trkpt lat="48.998662" lon="19.201713"><ele>1361</ele></trkpt>
+    <trkpt lat="48.998831" lon="19.202028"><ele>1359</ele></trkpt>
+    <trkpt lat="48.998823" lon="19.202230"><ele>1358</ele></trkpt>
+    <trkpt lat="48.998893" lon="19.202380"><ele>1358</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Turistická ubytovňa Smrekovica</name><desc>turisticka-ubytovna-smrekovica-ustie-sucheho-hrabova</desc><trkseg>
     <trkpt lat="49.045583" lon="19.266683"><ele>888</ele></trkpt>
     <trkpt lat="49.044860" lon="19.263448"><ele>916</ele></trkpt>

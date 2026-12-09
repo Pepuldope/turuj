@@ -174,7 +174,7 @@
     <trkpt lat="49.154066" lon="20.443769"><ele>617</ele></trkpt>
     <trkpt lat="49.154150" lon="20.443327"><ele>616</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Jeruzalemský vrch</name><desc>jeruzalemsky-vrch-prechadzka-2</desc><trkseg>
+  <trk><name>Jeruzalemský vrch</name><desc>jeruzalemsky-vrch-prechadzka</desc><trkseg>
     <trkpt lat="49.139310" lon="20.433597"><ele>625</ele></trkpt>
     <trkpt lat="49.139480" lon="20.433864"><ele>626</ele></trkpt>
     <trkpt lat="49.139514" lon="20.433847"><ele>626</ele></trkpt>
@@ -226,27 +226,24 @@
     <trkpt lat="49.146064" lon="20.436308"><ele>675</ele></trkpt>
     <trkpt lat="49.145341" lon="20.436484"><ele>669</ele></trkpt>
     <trkpt lat="49.144624" lon="20.436312"><ele>658</ele></trkpt>
-    <trkpt lat="49.144828" lon="20.436490"><ele>662</ele></trkpt>
-    <trkpt lat="49.144620" lon="20.436977"><ele>646</ele></trkpt>
-    <trkpt lat="49.144427" lon="20.436800"><ele>644</ele></trkpt>
-    <trkpt lat="49.143873" lon="20.436065"><ele>632</ele></trkpt>
-    <trkpt lat="49.143620" lon="20.435658"><ele>624</ele></trkpt>
+    <trkpt lat="49.144165" lon="20.435968"><ele>642</ele></trkpt>
+    <trkpt lat="49.143927" lon="20.435645"><ele>632</ele></trkpt>
     <trkpt lat="49.143586" lon="20.435524"><ele>623</ele></trkpt>
     <trkpt lat="49.143636" lon="20.435388"><ele>622</ele></trkpt>
-    <trkpt lat="49.144348" lon="20.434416"><ele>617</ele></trkpt>
-    <trkpt lat="49.144152" lon="20.434170"><ele>617</ele></trkpt>
-    <trkpt lat="49.143808" lon="20.434114"><ele>619</ele></trkpt>
-    <trkpt lat="49.143412" lon="20.434144"><ele>617</ele></trkpt>
-    <trkpt lat="49.143398" lon="20.434024"><ele>618</ele></trkpt>
-    <trkpt lat="49.142858" lon="20.434105"><ele>620</ele></trkpt>
-    <trkpt lat="49.142828" lon="20.434171"><ele>622</ele></trkpt>
-    <trkpt lat="49.142546" lon="20.434227"><ele>619</ele></trkpt>
-    <trkpt lat="49.142517" lon="20.433991"><ele>618</ele></trkpt>
-    <trkpt lat="49.141784" lon="20.434077"><ele>617</ele></trkpt>
-    <trkpt lat="49.141466" lon="20.434350"><ele>615</ele></trkpt>
-    <trkpt lat="49.141296" lon="20.434551"><ele>615</ele></trkpt>
-    <trkpt lat="49.140704" lon="20.433816"><ele>618</ele></trkpt>
-    <trkpt lat="49.140439" lon="20.434158"><ele>618</ele></trkpt>
+    <trkpt lat="49.144491" lon="20.434224"><ele>617</ele></trkpt>
+    <trkpt lat="49.144433" lon="20.433543"><ele>615</ele></trkpt>
+    <trkpt lat="49.143734" lon="20.433379"><ele>619</ele></trkpt>
+    <trkpt lat="49.143264" lon="20.433092"><ele>614</ele></trkpt>
+    <trkpt lat="49.142781" lon="20.433082"><ele>615</ele></trkpt>
+    <trkpt lat="49.142598" lon="20.433162"><ele>617</ele></trkpt>
+    <trkpt lat="49.142468" lon="20.432839"><ele>615</ele></trkpt>
+    <trkpt lat="49.141974" lon="20.432113"><ele>616</ele></trkpt>
+    <trkpt lat="49.141743" lon="20.432329"><ele>616</ele></trkpt>
+    <trkpt lat="49.141172" lon="20.432500"><ele>618</ele></trkpt>
+    <trkpt lat="49.140991" lon="20.432603"><ele>620</ele></trkpt>
+    <trkpt lat="49.140792" lon="20.433702"><ele>618</ele></trkpt>
+    <trkpt lat="49.140753" lon="20.433675"><ele>619</ele></trkpt>
+    <trkpt lat="49.140640" lon="20.433920"><ele>617</ele></trkpt>
     <trkpt lat="49.140295" lon="20.434286"><ele>619</ele></trkpt>
     <trkpt lat="49.139538" lon="20.434745"><ele>622</ele></trkpt>
     <trkpt lat="49.139547" lon="20.434129"><ele>624</ele></trkpt>

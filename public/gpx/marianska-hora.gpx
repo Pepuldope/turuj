@@ -392,54 +392,6 @@
     <trkpt lat="49.049342" lon="20.587030"><ele>578</ele></trkpt>
     <trkpt lat="49.049105" lon="20.586907"><ele>570</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Mariánska hora</name><desc>marianska-hora-prechadzka</desc><trkseg>
-    <trkpt lat="49.048481" lon="20.605926"><ele>781</ele></trkpt>
-    <trkpt lat="49.047833" lon="20.604382"><ele>770</ele></trkpt>
-    <trkpt lat="49.047404" lon="20.603828"><ele>769</ele></trkpt>
-    <trkpt lat="49.046490" lon="20.602061"><ele>767</ele></trkpt>
-    <trkpt lat="49.046165" lon="20.601609"><ele>767</ele></trkpt>
-    <trkpt lat="49.045155" lon="20.600663"><ele>764</ele></trkpt>
-    <trkpt lat="49.044502" lon="20.599635"><ele>771</ele></trkpt>
-    <trkpt lat="49.044052" lon="20.599248"><ele>777</ele></trkpt>
-    <trkpt lat="49.043740" lon="20.598878"><ele>781</ele></trkpt>
-    <trkpt lat="49.043493" lon="20.598353"><ele>780</ele></trkpt>
-    <trkpt lat="49.043635" lon="20.598332"><ele>781</ele></trkpt>
-    <trkpt lat="49.043716" lon="20.598233"><ele>784</ele></trkpt>
-    <trkpt lat="49.043790" lon="20.598224"><ele>785</ele></trkpt>
-    <trkpt lat="49.043835" lon="20.598038"><ele>788</ele></trkpt>
-    <trkpt lat="49.043915" lon="20.597903"><ele>790</ele></trkpt>
-    <trkpt lat="49.043919" lon="20.597693"><ele>790</ele></trkpt>
-    <trkpt lat="49.043915" lon="20.597903"><ele>790</ele></trkpt>
-    <trkpt lat="49.043835" lon="20.598038"><ele>788</ele></trkpt>
-    <trkpt lat="49.043790" lon="20.598224"><ele>785</ele></trkpt>
-    <trkpt lat="49.043716" lon="20.598233"><ele>784</ele></trkpt>
-    <trkpt lat="49.043635" lon="20.598332"><ele>781</ele></trkpt>
-    <trkpt lat="49.043493" lon="20.598353"><ele>780</ele></trkpt>
-    <trkpt lat="49.043253" lon="20.598044"><ele>782</ele></trkpt>
-    <trkpt lat="49.043150" lon="20.597793"><ele>783</ele></trkpt>
-    <trkpt lat="49.042443" lon="20.597971"><ele>767</ele></trkpt>
-    <trkpt lat="49.042147" lon="20.597965"><ele>759</ele></trkpt>
-    <trkpt lat="49.041443" lon="20.598109"><ele>744</ele></trkpt>
-    <trkpt lat="49.040864" lon="20.597916"><ele>726</ele></trkpt>
-    <trkpt lat="49.040769" lon="20.598478"><ele>724</ele></trkpt>
-    <trkpt lat="49.040790" lon="20.598585"><ele>724</ele></trkpt>
-    <trkpt lat="49.040862" lon="20.598681"><ele>726</ele></trkpt>
-    <trkpt lat="49.040939" lon="20.598756"><ele>729</ele></trkpt>
-    <trkpt lat="49.041572" lon="20.598820"><ele>748</ele></trkpt>
-    <trkpt lat="49.042395" lon="20.599367"><ele>750</ele></trkpt>
-    <trkpt lat="49.044013" lon="20.601020"><ele>759</ele></trkpt>
-    <trkpt lat="49.044863" lon="20.601470"><ele>762</ele></trkpt>
-    <trkpt lat="49.045074" lon="20.601384"><ele>770</ele></trkpt>
-    <trkpt lat="49.045077" lon="20.600919"><ele>765</ele></trkpt>
-    <trkpt lat="49.045155" lon="20.600663"><ele>764</ele></trkpt>
-    <trkpt lat="49.045001" lon="20.600419"><ele>764</ele></trkpt>
-    <trkpt lat="49.045155" lon="20.600663"><ele>764</ele></trkpt>
-    <trkpt lat="49.046165" lon="20.601609"><ele>767</ele></trkpt>
-    <trkpt lat="49.046490" lon="20.602061"><ele>767</ele></trkpt>
-    <trkpt lat="49.047404" lon="20.603828"><ele>769</ele></trkpt>
-    <trkpt lat="49.047833" lon="20.604382"><ele>770</ele></trkpt>
-    <trkpt lat="49.048481" lon="20.605926"><ele>781</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Mariánska hora</name><desc>marianska-hora-pri-diablovej-diere</desc><trkseg>
     <trkpt lat="49.064684" lon="20.610914"><ele>754</ele></trkpt>
     <trkpt lat="49.064486" lon="20.611596"><ele>758</ele></trkpt>

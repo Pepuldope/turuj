@@ -239,7 +239,7 @@
     <trkpt lat="48.765043" lon="17.911062"><ele>210</ele></trkpt>
     <trkpt lat="48.764107" lon="17.911497"><ele>215</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Hrad Beckov</name><desc>beckov-trencianske-bohuslavice-prechadzka-2</desc><trkseg>
+  <trk><name>Hrad Beckov</name><desc>beckov-trencianske-bohuslavice-prechadzka</desc><trkseg>
     <trkpt lat="48.789370" lon="17.895045"><ele>192</ele></trkpt>
     <trkpt lat="48.789322" lon="17.896169"><ele>193</ele></trkpt>
     <trkpt lat="48.789270" lon="17.896692"><ele>193</ele></trkpt>
@@ -289,9 +289,15 @@
     <trkpt lat="48.792033" lon="17.907879"><ele>277</ele></trkpt>
     <trkpt lat="48.792065" lon="17.907754"><ele>277</ele></trkpt>
     <trkpt lat="48.791817" lon="17.907445"><ele>271</ele></trkpt>
-    <trkpt lat="48.791312" lon="17.907201"><ele>260</ele></trkpt>
-    <trkpt lat="48.791134" lon="17.906940"><ele>254</ele></trkpt>
-    <trkpt lat="48.790835" lon="17.906627"><ele>248</ele></trkpt>
+    <trkpt lat="48.791374" lon="17.907242"><ele>260</ele></trkpt>
+    <trkpt lat="48.791202" lon="17.907051"><ele>257</ele></trkpt>
+    <trkpt lat="48.791608" lon="17.906012"><ele>247</ele></trkpt>
+    <trkpt lat="48.791775" lon="17.905435"><ele>239</ele></trkpt>
+    <trkpt lat="48.791620" lon="17.905205"><ele>233</ele></trkpt>
+    <trkpt lat="48.791531" lon="17.905240"><ele>233</ele></trkpt>
+    <trkpt lat="48.791252" lon="17.905669"><ele>238</ele></trkpt>
+    <trkpt lat="48.791102" lon="17.906029"><ele>241</ele></trkpt>
+    <trkpt lat="48.790816" lon="17.906564"><ele>247</ele></trkpt>
     <trkpt lat="48.790799" lon="17.906423"><ele>245</ele></trkpt>
     <trkpt lat="48.790937" lon="17.906079"><ele>243</ele></trkpt>
     <trkpt lat="48.791110" lon="17.905455"><ele>238</ele></trkpt>
