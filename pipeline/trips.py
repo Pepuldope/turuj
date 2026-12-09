@@ -869,7 +869,11 @@ class TripBuilder:
             return None
         reach = t.get("loop_reach_max_m", 1500)
         tried = 0
-        for d, f in self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], t.get("loop_park_max_m", 1000)):
+        parks = self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], t.get("loop_park_max_m", 1000))
+        # The car park everyone uses first, not simply the nearest: at Kamzík the small ones by the TV tower
+        # serve the hotel and the restaurant, the public one is a little lower by the bus stop (Peter 9 Dec 2026).
+        parks = sorted(parks, key=lambda df: (-self._public_score(df[1]), df[0]))
+        for d, f in parks:
             if tried >= t.get("loop_parks_tried", 2):
                 break
             if self.car_ok and not self.car_ok(f):
@@ -911,6 +915,25 @@ class TripBuilder:
             trip["_edges"] = self._edge_set(full)
             return trip
         return None
+
+    def _public_score(self, f):
+        """How surely a car park is for anyone who drives up, from its OSM tags and what is round it:
+        a fee tag either way, open access or an operator, room for many cars, a bus stop next to it.
+        A bare unnamed point by a hotel or a tower scores lowest: that is mostly staff or guests' parking."""
+        tg, s = f.tags, 0
+        if tg.get("fee") in ("yes", "no"):
+            s += 2
+        if osm_mod.says_public(tg):
+            s += 2
+        if _cars(f) >= 20:
+            s += 1
+        if f.name and not is_generic_parking(f.name):
+            s += 1
+        if self._near(self.stop_tree, self.osm.stops, f.lat, f.lon, self.t.get("loop_stop_near_m", 150)):
+            s += 2
+        if not tg.get("_area_m2") and not tg.get("capacity"):
+            s -= 1
+        return s
 
     def _loop_back(self, up, goal, car):
         """The way from the goal back to the car that makes the best loop: on to a point some way off

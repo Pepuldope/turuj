@@ -39,8 +39,11 @@ def hill_xml():
     for k in range(14):
         node(100 + k, 48.475 + 0.0017857 * k, 19.500)
     # a car park 140 m from the summit, a footway to it
-    node(4, 48.4995, 19.5018, amenity="parking", name="Parkovisko pri veži")
+    node(4, 48.4995, 19.5018, amenity="parking", name="Parkovisko pri veži", fee="no")
     node(5, 48.4996, 19.5016)
+    node(7, 48.4994, 19.5020, highway="bus_stop", name="Kopec, veža")
+    # a bare car park nearer the summit, by the hotel: unnamed, no tags, so likely guests' and staff's only
+    node(8, 48.49975, 19.50135, amenity="parking")
     # a marked ring path, 500 m round, through the summit
     ring = []
     cy, ry, rx = PEAK[0] + 0.0045, 0.0045, 0.0045 / math.cos(math.radians(PEAK[0]))
@@ -74,6 +77,7 @@ def test_a_peak_with_a_car_park_at_the_top_gets_a_loop_walk(tmp_path, monkeypatc
     # the hike from the valley stays the main route; the walk round the top is one of the others
     assert main["start"]["name"] == "Údolie" and main["duration_min"] >= 60
     assert loop["variant_of"] == main["slug"] and loop["slug"] == f"{main['slug']}-prechadzka"
+    # from the public car park by the bus stop, not the nearer bare one by the hotel (Kamzík, Peter 9 Dec 2026)
     assert loop["route"] == "okruh" and loop["start"]["name"] == "Parkovisko pri veži"
     assert loop["parking"]["name"] == "Parkovisko pri veži"
     assert 2500 < loop["distance_m"] < 4500 and 30 <= loop["duration_min"] <= 120
