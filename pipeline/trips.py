@@ -1086,11 +1086,13 @@ class TripBuilder:
         starts = self._keep_starts(others)
         kept = {id(main)} | {id(r) for r in starts}
         alts = [r for r in others if "_alt_of" in r and id(r["_alt_of"]) in kept]
-        short = [r for r in others if r.get("_short") or r.get("_loop")]
+        short = [r for r in others if r.get("_short")]
+        loop = [r for r in others if r.get("_loop")]
         # The main start's other way first: most people start there. The car park by the goal
-        # and the walk round the top always stay, last.
+        # always stays, last. The walk round the top comes on top of the cap: it must not push out
+        # another way up (Kamzík's from Železná studnička, Veža na Vlášku's by bus).
         alts.sort(key=lambda r: r["_alt_of"] is not main)
-        keep = (alts[:1] + starts + alts[1:])[: self.t.get("max_routes_per_destination", 5) - 1 - len(short)] + short
+        keep = (alts[:1] + starts + alts[1:])[: self.t.get("max_routes_per_destination", 5) - 1 - len(short)] + short + loop
         out = []
         for r in keep:
             if r["slug"] == PENDING:
