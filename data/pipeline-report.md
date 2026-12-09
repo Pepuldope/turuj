@@ -1,15 +1,15 @@
 # Trip pipeline report
 
-Run: 2026-12-09T16:34:42+00:00 · OSM data: 2026-12-08T21:21:32Z
+Run: 2026-12-09T21:25:14+00:00 · OSM data: 2026-12-08T21:21:32Z
 
-**6562 trips**
+**6561 trips**
 
 | Region | Trips | Family | Candidates |
 |---|---|---|---|
 | tatry | 454 | 67 | 351 |
 | slovensky-raj | 158 | 36 | 71 |
 | mala-fatra | 221 | 32 | 94 |
-| male-karpaty | 576 | 247 | 204 |
+| male-karpaty | 575 | 246 | 204 |
 | velka-fatra | 495 | 129 | 218 |
 | nizke-tatry | 322 | 42 | 150 |
 | chocske-vrchy-orava | 178 | 41 | 92 |
@@ -1352,8 +1352,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Rázcestie pod Jahodnou | Vyšný Klátov, okolie | node/173407586 |
 | Zaježová, rázcestie | Zaježová | node/4440896334 |
 | Rázcestie Prte | Zuberec, okolie | node/243453531 |
-| Rázcestie Šindľovec | Zverovka | node/1888793050 |
 | Rázcestie Zverovka | Zverovka | node/244881275 |
+| Rázcestie Šindľovec | Zverovka | node/1888793050 |
 | Odbočka na Hradisko | Záturčie, okolie | node/312934226 |
 | Štefanov, rázc. | Štefanov nad Oravou | node/7913906566 |
 | Odbočka pri Heliose | Štrbské Pleso | node/306246045 |
@@ -4299,7 +4299,6 @@ Stretches of malafatra-jarna-uzavera:
 | kamzik | male-karpaty | Koliba | 3.3 | 147 | 1:15 | lahka |  |
 | kamzik-figaro | male-karpaty | Figaro | 5.9 | 307 | 2:30 | lahka |  |
 | kamzik-koliba-ina-cesta | male-karpaty | Koliba | 5.0 | 161 | 1:45 | lahka |  |
-| kamzik-prechadzka | male-karpaty | Kamzík, parkovisko | 2.6 | 84 | 1:00 | lahka |  |
 | kamzik-zelezna-studnicka | male-karpaty | Železná studnička | 5.1 | 235 | 2:00 | lahka |  |
 | kamzik-zelezna-studnicka-ina-cesta | male-karpaty | Železná studnička | 5.2 | 250 | 2:00 | lahka |  |
 | pajstun | male-karpaty | Borinka | 3.4 | 239 | 1:45 | lahka |  |
