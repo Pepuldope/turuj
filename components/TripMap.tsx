@@ -503,8 +503,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   }, [day, markers, transit, stops, stopChoice, parkingLots, choice, dayModel, addedStops]);
   // The walker follows the sun dial's moment (lib/dayClock.ts).
   const dayLayer = useMemo(
-    () => (day && dayModel ? (ml: Parameters<typeof attachDayWalker>[0], map: Parameters<typeof attachDayWalker>[1]) => attachDayWalker(ml, map, dayModel, { trail: points, approach: walkLeg, ride: rideAt, drive: driveLeg }) : undefined),
-    [day, dayModel, points, walkLeg, rideAt, driveLeg]
+    () => (day && dayModel ? (ml: Parameters<typeof attachDayWalker>[0], map: Parameters<typeof attachDayWalker>[1]) => attachDayWalker(ml, map, dayModel, { trail: points, approach: walkLeg, ride: rideAt, drive: driveLeg, side: sideLegs.map((l) => l.points) }) : undefined),
+    [day, dayModel, points, walkLeg, rideAt, driveLeg, sideLegs]
   );
 
   // Opens on the trail and where the car stops. The drive is drawn too, but a long drive would

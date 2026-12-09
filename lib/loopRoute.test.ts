@@ -35,6 +35,14 @@ describe("loop routes", () => {
     expect(loop.duration_min).toBeGreaterThanOrEqual(lo - 10);
     expect(loop.duration_min).toBeLessThanOrEqual(hi + 10);
     expect(loop.gpx_url).toBe("");
+    // The box covers the whole loop, so a picked loop is fitted whole on the map (Peter, 9 Dec 2026).
+    const [w, s, e, n] = loop.bbox;
+    for (const [lon, lat] of loop.path) {
+      expect(lon).toBeGreaterThanOrEqual(w - 1e-5);
+      expect(lon).toBeLessThanOrEqual(e + 1e-5);
+      expect(lat).toBeGreaterThanOrEqual(s - 1e-5);
+      expect(lat).toBeLessThanOrEqual(n + 1e-5);
+    }
   });
 });
 

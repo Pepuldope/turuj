@@ -50,6 +50,14 @@ export function loopPartner(slug: string, routes: readonly RouteBrief[]): RouteB
   return best?.r ?? null;
 }
 
+/** [west, south, east, north] round a path, as the pipeline writes `bbox`. */
+function boxOf(path: TripDetail["path"]): TripDetail["bbox"] {
+  const lons = path.map((p) => p[0]);
+  const lats = path.map((p) => p[1]);
+  const r = (v: number) => Math.round(v * 1e5) / 1e5;
+  return [r(Math.min(...lons)), r(Math.min(...lats)), r(Math.max(...lons)), r(Math.max(...lats))];
+}
+
 /** Walking hours and climb along a path in the given order (only ratios are used). */
 function effort(path: TripDetail["path"], order: number[]): { hours: number; m: number; climb: number } {
   let last = path.find((p) => p[2] !== null)?.[2] ?? 0;
@@ -101,6 +109,9 @@ export function loopTrip(own: TripDetail, other: TripDetail): TripDetail {
     ascent_m: scale(own.ascent_m, now.climb, was.climb),
     max_ele_m: Math.max(own.max_ele_m ?? 0, other.max_ele_m ?? 0) || own.max_ele_m,
     marking: [...new Set([...own.marking, ...other.marking])],
+    // The whole loop's box, not the way up's: the map fits a picked route to it (Peter 9 Dec 2026: the second
+    // half of a loop ran off the screen).
+    bbox: boxOf(path),
     pois: [...own.pois, ...other.pois.filter((p) => !seen.has(p.name))],
     // The GPX file is the there-and-back route's: no file for the loop yet.
     gpx_url: "",

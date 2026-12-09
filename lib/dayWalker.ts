@@ -38,6 +38,8 @@ export function attachDayWalker(
     ride: LatLng | null;
     /** The ride from the start to `ride` along the roads, [lat, lon]: drawn on the map, runs off its edge, the car rides along it. */
     drive?: [number, number][];
+    /** The ways off the trail to the added stops (a buffet, a viewpoint), each from the trail to the place, [lat, lon]. */
+    side?: [number, number][][];
   }
 ): () => void {
   const el = document.createElement("div");
@@ -250,6 +252,40 @@ export function attachDayWalker(
   /** The car is shown only this far inside the map's edge, so it is never half cut off by it. */
   const EDGE_PX = 14;
 
+  // A stop off the trail: during its pause the walker goes out along the way to it, stays, and comes back
+  // (Peter, 9 Dec 2026: in the recap it stood on the trail where you turn off to the buffet).
+  const sides = (route.side ?? []).filter((l) => l.length >= 2).map((l) => {
+    const pts = l.map(([lat, lon]) => ({ lat, lon }));
+    const at: number[] = [0];
+    for (let i = 1; i < pts.length; i++) at.push(at[i - 1] + haversineM(pts[i - 1], pts[i]));
+    return { pts, at, len: at[at.length - 1] };
+  });
+  const alongSide = (leg: (typeof sides)[number], f: number): LatLng => {
+    const want = f * leg.len;
+    let i = 1;
+    while (i < leg.at.length - 1 && leg.at[i] < want) i++;
+    const g = (want - leg.at[i - 1]) / (leg.at[i] - leg.at[i - 1] || 1);
+    const a = leg.pts[i - 1], b = leg.pts[i];
+    return { lat: a.lat + (b.lat - a.lat) * g, lon: a.lon + (b.lon - a.lon) * g };
+  };
+  /** Out along the side leg in the first third of the pause, at the place in the middle, back in the last third. */
+  const SIDE_JOIN_M = 150;
+  const offTrail = (onTrail: LatLng, share: number): LatLng | null => {
+    if (!sides.length) return null;
+    let best: (typeof sides)[number] | null = null;
+    let bestD = SIDE_JOIN_M;
+    for (const leg of sides) {
+      const d = haversineM(leg.pts[0], onTrail);
+      if (d < bestD) {
+        best = leg;
+        bestD = d;
+      }
+    }
+    if (!best || best.len < 20) return null;
+    const f = share < 1 / 3 ? share * 3 : share > 2 / 3 ? (1 - share) * 3 : 1;
+    return alongSide(best, f);
+  };
+
   let lastKind = "";
   const place = () => {
     // Nothing scrubbed yet: where the dial's walker rests, at the goal.
@@ -303,11 +339,20 @@ export function attachDayWalker(
     }
     if (!shown) el.style.display = "";
     shown = true;
-    marker.setLngLat([where.lon, where.lat]);
     // The car (or bus, train) where the ride ends before and after the walk, the walker everywhere else. Standing at
     // a stop the walker turns into that place's pin, as the sun dial's walker does (Peter, 17 Nov, C189).
     const s = (t - model.hs) / (model.he - model.hs || 1);
-    const pause = riding ? undefined : model.pauses.find((p) => (p.kind || p.goal) && s >= p.from && s <= p.to);
+    let pause = riding ? undefined : model.pauses.find((p) => (p.kind || p.goal) && s >= p.from && s <= p.to);
+    if (pause?.kind) {
+      const share = (s - pause.from) / (pause.to - pause.from || 1);
+      const off = offTrail(where, share);
+      if (off) {
+        where = off;
+        // On the way there and back it is the walker; at the place, the place's pin.
+        if (share < 1 / 3 || share > 2 / 3) pause = undefined;
+      }
+    }
+    marker.setLngLat([where.lon, where.lat]);
     // At the goal (its stay, C190) the walker turns into the goal's own pin.
     const pin = pause ? (pause.kind ? { key: pause.icon ?? pause.kind, svg: KIND_ICON[pause.icon ?? pause.kind], colour: POI_COLOUR[pause.kind] } : { key: pause.goal!, svg: KIND_ICON[pause.goal!], colour: GOAL_COLOUR[pause.goal!] }) : null;
     const kind = pin ? `stop-${pin.key}` : riding && model.mode !== "foot" ? model.mode : "foot";
