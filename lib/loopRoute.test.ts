@@ -13,9 +13,9 @@ describe("loop routes", () => {
     const other = routes.find((r) => r.slug === "rozhladna-dubravka-kubra-kyselka-ina-cesta")!;
     const hike = routes.find((r) => r !== other && r.start_name === other.start_name)!;
     expect(loopPartner(hike.slug, routes)?.slug).toBe(other.slug);
-    // The short way from the upper car park starts elsewhere: never a way back.
-    const short = routes.find((r) => r.start_name !== other.start_name && r.duration_min <= 45)!;
-    expect(loopPartner(short.slug, routes)).toBeNull();
+    // A route from another start is never a way back (the short visit from the upper car park was one
+    // until C282 kept short visits to castles and caves; any other start checks the same thing).
+    for (const r of routes.filter((r) => r.start_name !== other.start_name)) expect(loopPartner(r.slug, routes)).toBeNull();
     // Trenčiansky hrad's other path from Brezina runs mostly along the main one: not a loop.
     const hrad = read("trenciansky-hrad");
     expect(loopPartner(hrad.slug, hrad.routes!)).toBeNull();
