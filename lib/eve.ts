@@ -41,7 +41,7 @@ export function eveAtFor(date: string): number | null {
 /** What the server needs for a plan's evening reminder; null when the day plan is not for that day. Used by the switch on the trip page and by moving a plan to another day. */
 export function eveJobFor(
   trip: { name: string; slug: string; key?: string; date: string },
-  plan: { hikeStart: Date; hikeEnd: Date; latestStart: Date; noTrainInLight?: boolean },
+  plan: { hikeStart: Date; hikeEnd: Date; latestStart: Date },
   sun: { lat: number; lon: number },
   lang: Lang,
   closures: { starts_on: string; ends_on: string }[],
@@ -56,7 +56,7 @@ export function eveJobFor(
     lon: Math.round(sun.lon * 1e4) / 1e4,
     from: plan.hikeStart.getTime(),
     to: plan.hikeEnd.getTime(),
-    leave: plan.noTrainInLight ? null : plan.latestStart.getTime(),
+    leave: plan.latestStart.getTime(),
     closedUntil: closedUntilFor(trip.date, closures),
   };
 }

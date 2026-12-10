@@ -1,14 +1,12 @@
 "use client";
 
 import { useMemo } from "react";
-import { SAFE_MARGIN_MIN, atDayMinute, hikeMinutes, planDay } from "@/lib/dayPlan";
-import type { DayPlan, FixedRide } from "@/lib/dayPlan";
+import { hikeMinutes, planDay } from "@/lib/dayPlan";
+import type { DayPlan } from "@/lib/dayPlan";
 import { estimateDriveMin, quickDriveMin, transitMinutes } from "@/lib/drive";
 import type { DriveRoute } from "@/lib/drive";
 import { useDriveRoute, useTownDrives } from "@/lib/useDriveRoute";
 import { useTripStops } from "@/lib/tripStops";
-import { useRailTrip } from "@/lib/useRailTrip";
-import type { RailTrip } from "@/lib/useRailTrip";
 import type { DriveStatus } from "@/lib/useDriveRoute";
 import { useTripDay, useTripSettings } from "@/lib/tripSettings";
 import { useUserLocation } from "@/lib/userLocation";
@@ -27,15 +25,14 @@ export interface TripPlan {
   roadMin: number | null;
   /** driveMin is a straight-line estimate because routing failed. */
   driveApprox: boolean;
-  /** Travelling by bus or train: driveMin is the ride, an estimate unless `rail` found real trains. */
+  /**
+   * Travelling by bus or train: driveMin is the ride, always an estimate from the road time. Túruj keeps no
+   * timetable of its own; the exact connection is on cp.sk / Google Maps / Apple Maps (Peter, 10 Dec 2026).
+   */
   transit: boolean;
-  /** Real train connections, when the stop is a train station and trains make the trip. */
-  rail: RailTrip;
-  /** The timetabled train ride the plan uses, if any (saved with the trip so the saved day matches). */
-  fixed: FixedRide | null;
   withKids: boolean;
   driveStatus: DriveStatus;
-  /** The drive or the train times are still loading: the plan will still change. */
+  /** The drive is still loading: the plan will still change. */
   loading: boolean;
   route: DriveRoute | null;
 }
@@ -48,7 +45,6 @@ export function useTripPlan(
   sun: LatLng | null,
   destination: LatLng | null,
   baseHikeMin: number,
-  railStation: LatLng | null = null,
   /** By bus or train (useTripAccess decides: the remembered choice, unless the start has only one of a car park or a stop). */
   transit = false,
   /** The trip, to look it up in the start town's weekly drive table while the exact route loads. */
@@ -74,36 +70,14 @@ export function useTripPlan(
   const tableMin = slug ? (drives?.minutes[slug] ?? null) : null;
   const guessMin = driveGuess ? (drive.status === "loading" ? quickDriveMin(start!, destination!, drives, tableMin) : estimateDriveMin(start!, destination!)) : null;
   const roadMin = drive.route?.durationMin ?? guessMin;
-  const rail = useRailTrip(start, transit && !walking ? railStation : null, date, time, hikeMin);
-  const there = rail.status === "ok" ? rail.there[rail.thereChoice] : null;
-  const back = rail.status === "ok" ? (rail.back[rail.backChoice] ?? null) : null;
-  const fixed = there
-    ? {
-        there: { leave: there.dep - rail.accessMin, arrive: there.arr },
-        back: back ? { leave: back.dep, home: back.arr + rail.accessMin } : null,
-      }
-    : null;
-  const driveMin = walking ? null : fixed ? fixed.there.arrive - fixed.there.leave : roadMin !== null && transit ? transitMinutes(roadMin) : roadMin;
-  const approx = walking ? false : fixed ? false : transit || driveGuess;
+  const driveMin = walking ? null : roadMin !== null && transit ? transitMinutes(roadMin) : roadMin;
+  const approx = walking ? false : transit || driveGuess;
 
   const plan = useMemo(
-    () => {
-      const p = date && time && sun ? planDay({ date, start: time, driveMin, hikeMin, location: sun, travelMode: transit && !walking ? "transit" : "auto", approx, fixed }) : null;
-      // By train, the latest departure is a real train: the last one that still gets you off the trail in time.
-      if (p && fixed && rail.day.length) {
-        const ok = rail.day.filter((j) => atDayMinute(date!, j.arr + hikeMin + SAFE_MARGIN_MIN) <= p.sunset);
-        // No train makes it: the first train is no "leave by" time, the page says no train fits instead.
-        const last = ok[ok.length - 1] ?? rail.day[0];
-        p.latestStart = atDayMinute(date!, last.leave);
-        p.noTrainInLight = ok.length === 0;
-      }
-      return p;
-    },
-    // fixed is rebuilt every render; its numbers are what matter.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [date, time, driveMin, hikeMin, sun, transit, walking, approx, rail.day, fixed?.there.leave, fixed?.there.arrive, fixed?.back?.leave, fixed?.back?.home]
+    () => (date && time && sun ? planDay({ date, start: time, driveMin, hikeMin, location: sun, travelMode: transit && !walking ? "transit" : "auto", approx }) : null),
+    [date, time, driveMin, hikeMin, sun, transit, walking, approx]
   );
 
-  const loading = drive.status === "loading" || rail.status === "loading";
-  return { plan, date, time, hikeMin, driveMin, roadMin, driveApprox: walking ? false : driveApprox, transit: transit && !walking, rail, fixed, withKids, driveStatus: drive.status, loading, route: drive.route };
+  const loading = drive.status === "loading";
+  return { plan, date, time, hikeMin, driveMin, roadMin, driveApprox: walking ? false : driveApprox, transit: transit && !walking, withKids, driveStatus: drive.status, loading, route: drive.route };
 }

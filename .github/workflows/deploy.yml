@@ -16,7 +16,7 @@ on:
   # so deploy after each of them instead. "Place photos" is not listed: it starts this
   # workflow itself, and only when it committed new photos (a no-change run used to deploy too).
   workflow_run:
-    workflows: [Weekly trip data, Weekly trail map, Weekly train timetable, Monthly report]
+    workflows: [Weekly trip data, Weekly trail map, Monthly report]
     types: [completed]
     branches: [main]
   workflow_dispatch:

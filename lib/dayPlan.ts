@@ -44,8 +44,6 @@ export interface DayPlan {
   startsInDark: boolean;
   /** Latest departure (or hike start, without a drive) that still ends the hike SAFE_MARGIN_MIN before sunset. */
   latestStart: Date;
-  /** By train: no train of the day gets the walk done SAFE_MARGIN_MIN before sunset (latestStart is then no advice). */
-  noTrainInLight?: boolean;
   /** How the "drive" segments travel: by car, or by bus/train. */
   travelMode: TravelMode;
   /** The travel times are an estimate (a bus guessed from the road time, a drive from the distance). */
