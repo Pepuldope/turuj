@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { loopPartner, loopTrip, orderRoutes } from "@/lib/loopRoute";
+import { isRound, loopPartner, loopTrip, orderRoutes, sameWalk } from "@/lib/loopRoute";
 import type { RouteBrief, TripDetail } from "@/lib/tripSchema";
 
 const read = (slug: string) => JSON.parse(readFileSync(join(process.cwd(), "public", "data", "trips", `${slug}.json`), "utf8")) as TripDetail;
@@ -54,5 +54,20 @@ describe("orderRoutes", () => {
   });
   it("counts a route without a label as the main one", () => {
     expect(orderRoutes([r("b", "Iná cesta"), r("a", null)]).map((x) => x.slug)).toEqual(["a", "b"]);
+  });
+});
+
+describe("loops that are the same walk (Rozhľadňa na Kamzíku, Peter 2026-12-10)", () => {
+  const ring = (dx: number) => Array.from({ length: 40 }, (_, i) => [17.1 + dx + 0.005 * Math.cos((i / 40) * 2 * Math.PI), 48.18 + 0.003 * Math.sin((i / 40) * 2 * Math.PI)] as [number, number]);
+  it("one walk from two car parks is the same walk; a walk next door is not", () => {
+    const a = ring(0);
+    expect(sameWalk(a, [...a.slice(10), ...a.slice(0, 10)])).toBe(true);
+    expect(sameWalk(a, ring(0.02))).toBe(false);
+  });
+  it("a route that ends where it starts is round and never half of a put-together loop", () => {
+    const r = (slug: string, up: [number, number][]) => ({ slug, route_label: null, up, duration_min: 60 }) as unknown as RouteBrief;
+    const round = r("x-prechadzka", ring(0));
+    expect(isRound(round)).toBe(true);
+    expect(loopPartner("x-prechadzka", [round, r("x", [[17.105, 48.18], [17.11, 48.19]])])).toBeNull();
   });
 });

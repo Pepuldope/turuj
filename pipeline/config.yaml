@@ -143,6 +143,8 @@ trips:
   short_walk_max_m: 800
   short_max_min: 45
   short_main_min: 60
+  # ...but not when it is the last stretch of a route (this share of it) from a car park that route offers (Peter, 2026-12-10)
+  short_on_route_share: 0.8
   # park near the top and walk round it ("Prechádzka hore", C269): a loop from a car park at most
   # loop_park_max_m from the goal and loop_below_max_m below it, about loop_target_m long, loop_min_min to
   # loop_max_min, mostly on paths, for peaks, viewpoints, huts and castles whose main route takes loop_main_min

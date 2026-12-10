@@ -782,6 +782,19 @@ class TripBuilder:
         e = g.edges(path) if len(path) > 1 else np.zeros(0, int)
         return {(min(a, b), max(a, b)): float(L) for a, b, L in zip(path[:-1], path[1:], g.edge_len[e])}
 
+    def _on_a_route(self, path, park_osm, routes):
+        """The walk runs along one of the routes (short_on_route_share of it), and that route offers this car park."""
+        mine = self._edge_set(path)
+        total = sum(mine.values())
+        for r in routes:
+            parks = {p.get("osm") for p in [r.get("parking"), *(r.get("parking_alternatives") or [])] if p}
+            if park_osm not in parks:
+                continue
+            theirs = r.get("_edges") or self._edge_set(r["_path"])
+            if sum(L for k, L in mine.items() if k in theirs) >= self.t.get("short_on_route_share", 0.8) * total:
+                return True
+        return False
+
     def _overlap(self, a, b):
         la, lb = sum(a.values()), sum(b.values())
         if la <= 0 or lb <= 0:
@@ -854,7 +867,7 @@ class TripBuilder:
             for a in self.alternatives(base, target, dest, region, seen, lim):
                 seen.append(a["_edges"])
                 alts.append(a)
-        short = self.short_visit(main, routes, target, dest, region)
+        short = self.short_visit(main, routes + alts, target, dest, region, not_on_routes=True)
         loop = self.loop_walk(main, target, dest, region, lim)
         return alts + ([short] if short else []) + ([loop] if loop else [])
 
@@ -1053,10 +1066,14 @@ class TripBuilder:
         finally:
             g.G.data[pos] = old
 
-    def short_visit(self, main, routes, target, dest, region):
+    def short_visit(self, main, routes, target, dest, region, not_on_routes=False):
         """Park by the castle and look round it: a few hundred metres from a car park at the goal.
         Never the main route and only where the main route is a real walk; an option for people
-        who came for the place, not the hike."""
+        who came for the place, not the hike.
+
+        not_on_routes: no visit that is the last stretch of a route the place has, from a car park that
+        route already offers (Rozhľadňa na Kamzíku: "Krátko od auta" was the main route from the car park
+        you can pick on it; Peter, 2026-12-10)."""
         if dest["kind"] not in SHORT_KINDS or main["duration_min"] < self.t.get("short_main_min", 60):
             return None
         if any(r["duration_min"] <= self.t.get("short_max_min", 45) for r in routes):
@@ -1071,6 +1088,9 @@ class TripBuilder:
             dist, pred = g.costs_from(node, 4 * max_m)
             path = g.walk_from_source(pred, node, target) if np.isfinite(dist[target]) else None
             if path is None or len(path) < 2 or float(g.edge_len[g.edges(path)].sum()) > max_m:
+                continue
+            if not_on_routes and self._on_a_route(path, f.osm, routes):
+                self.report.setdefault("short_on_route", []).append((dest["name"], f.osm))
                 continue
             name = f.name
             if is_generic_parking(name):  # "Parkovisko pod hradom", not a bare "Parkovisko" (it is often a main route's start)

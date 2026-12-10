@@ -4,7 +4,7 @@ import { slugOfPath, tripBody } from "@/lib/tripJson";
 import { driveDestination, routeWalk, trailDetailFrom, walkFromCar } from "@/lib/data";
 import { summaryFromList } from "@/lib/trips";
 import { EN_TRIPS_AHEAD } from "@/lib/site";
-import { LOOP_SUFFIX, loopPartner, loopTrip, orderRoutes } from "@/lib/loopRoute";
+import { LOOP_SUFFIX, isRound, loopPartner, loopTrip, orderRoutes, sameWalk } from "@/lib/loopRoute";
 import type { DestinationKind, RouteBrief, TownDriveFile, TripDetail, TripIndex, TripList, TripSummary } from "@/lib/tripSchema";
 import type { TrailDetail } from "@/lib/types";
 import type { RouteWalk } from "@/lib/walkFacts";
@@ -336,6 +336,8 @@ export async function withLoopRoutes(routes: RouteBrief[]): Promise<RouteBrief[]
     const loop = await getLoop(r.slug);
     if (!loop) continue;
     const t = loop.trip;
+    // The same walk as a loop the place has (its "Prechádzka hore", or one put together already) from another car park: once is enough.
+    if ([...routes.filter(isRound), ...loops].some((o) => sameWalk(o.up, t.path))) continue;
     loops.push({
       slug: `${r.slug}${LOOP_SUFFIX}`,
       route_label: loops.length ? `Okruh ${loops.length + 1}` : "Okruh",
