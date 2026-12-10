@@ -793,6 +793,27 @@ class TripBuilder:
             t["_walk_xy"] = np.column_stack([lons * KX_48, lats * 111_195.0])
         return t["_walk_xy"]
 
+    def _unused_trails(self, main, routes):
+        """Report only (route audit, Peter 2026-12-10): marked trails that reach the goal but that none of the
+        place's routes walks, the likely missing popular ways up."""
+        g, loc = self.g, main["destination"]["location"]
+        if g.routable_tree is None or not main.get("_path"):
+            return
+        near = set()
+        for i in g.routable_tree.query_ball_point(g.proj.xy([loc["lat"]], [loc["lon"]])[0], self.t.get("unused_trail_goal_m", 150)):
+            a = int(g.routable_nodes[i])
+            for b in g.G.indices[g.G.indptr[a]:g.G.indptr[a + 1]]:
+                near.update(g.ways[g.edge_way[g.edges([a, int(b)])[0]]].routes)
+        used = set()
+        for r in [main] + routes:
+            if r.get("_path") and len(r["_path"]) > 1:
+                for w in g.edge_way[g.edges(r["_path"])]:
+                    used.update(g.ways[w].routes)
+        for i in sorted(near - used):
+            rt = self.osm.routes[i]
+            self.report.setdefault("unused_trails", []).append(
+                (main["slug"], main["destination"]["name"], rt.get("colour"), rt.get("ref"), rt.get("name"), rt.get("id")))
+
     def _along(self, a, b):
         """Share of walk a that runs within same_walk_m of walk b."""
         return float((cKDTree(self._walk_points(b)).query(self._walk_points(a))[0] <= self.t.get("same_walk_m", 30)).mean())
@@ -1244,6 +1265,7 @@ class TripBuilder:
             r["route_label"] = SHORT_LABEL if r.get("_short") else LOOP_LABEL if r.get("_loop") else "Iná cesta"
             r["region"], r["region_name"], r["protected_area"] = main["region"], main["region_name"], main["protected_area"]
             out.append(r)
+        self._unused_trails(main, out)
         for r in [main] + others:
             for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_walk_xy"):
                 r.pop(k, None)
