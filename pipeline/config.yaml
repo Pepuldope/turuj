@@ -142,6 +142,11 @@ trips:
   # ("Krátko od auta"), when the main route is at least short_main_min and no route is short
   short_walk_max_m: 800
   short_max_min: 45
+  # TEMPORARY (C283, until the outside logic check): a small sight whose every route takes far_sight_min
+  # or more also gets a walk from a car park up to far_walk_max_m away, at most far_max_min there and back.
+  far_sight_min: 150
+  far_walk_max_m: 1500
+  far_max_min: 75
   short_main_min: 60
   # ...but not when it is the last stretch of a route (this share of it) from a car park that route offers (Peter, 2026-12-10)
   short_on_route_share: 0.8

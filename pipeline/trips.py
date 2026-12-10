@@ -62,6 +62,8 @@ SHORT_LABEL = "Krátko od auta"  # a car park by the goal: look round the castle
 # Peter 10 Dec 2026: a short visit only where the place itself fills an hour or two (castle grounds, a cave tour).
 # A waterfall, viewpoint or lake seen in 15 minutes is not a day out, so those keep only real walks.
 SHORT_KINDS = {"hrad", "jaskyna"}
+# Never a "small sight" for the temporary far-sight walk (C283): a peak or a hut is the hike itself.
+FAR_SKIP_KINDS = {"vrchol", "chata"}
 # Park near the top and walk round it (C269, Peter 9 Dec 2026: testers like parking at Kamzík's top and walking
 # about there more than going up and back): a loop from a car park by the goal, past it and back to the car.
 LOOP_LABEL = "Prechádzka hore"
@@ -1150,6 +1152,11 @@ class TripBuilder:
         finally:
             g.G.data[pos] = old
 
+    def _far_sight(self, main, routes, dest):
+        """A small sight (not a peak or a hut) whose every route takes far_sight_min or more (C283, temporary)."""
+        return dest["kind"] not in FAR_SKIP_KINDS and min(
+            [main["duration_min"]] + [r["duration_min"] for r in routes]) >= self.t.get("far_sight_min", 150)
+
     def short_visit(self, main, routes, target, dest, region, not_on_routes=False):
         """Park by the castle and look round it: a few hundred metres from a car park at the goal.
         Never the main route and only where the main route is a real walk; an option for people
@@ -1158,11 +1165,17 @@ class TripBuilder:
         not_on_routes: no visit that is the last stretch of a route the place has, from a car park that
         route already offers (Rozhľadňa na Kamzíku: "Krátko od auta" was the main route from the car park
         you can pick on it; Peter, 2026-12-10)."""
-        if dest["kind"] not in SHORT_KINDS or main["duration_min"] < self.t.get("short_main_min", 60):
+        # TEMPORARY (C283, Peter 10 Dec 2026, until the outside logic check reports): a small sight whose
+        # every route is a long hike (Hrhovský vodopád: 6 h 30 min, a car park 200 m away) also gets a walk
+        # from a car park near it, a little further out than at a castle.
+        far = self._far_sight(main, routes, dest)
+        if (dest["kind"] not in SHORT_KINDS and not far) or main["duration_min"] < self.t.get("short_main_min", 60):
             return None
         if any(r["duration_min"] <= self.t.get("short_max_min", 45) for r in routes):
             return None  # a short route is there already
-        g, max_m = self.g, self.t.get("short_walk_max_m", 800)
+        g = self.g
+        max_m = self.t.get("far_walk_max_m", 1500) if far else self.t.get("short_walk_max_m", 800)
+        max_min = self.t.get("far_max_min", 75) if far else self.t.get("short_max_min", 45)
         for d, f in self._rank_parks(self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], max_m), None):
             if self.car_ok and not self.car_ok(f):
                 continue
@@ -1182,8 +1195,10 @@ class TripBuilder:
                 name = KIND_PARKING.get(dest["kind"]) or (f"{near[0][1].name}, parkovisko" if near else f"{dest['name']}, parkovisko")
             st = self.make_start(name, f.lat, f.lon, None, f.osm, node)
             trip = self.make_trip(st, dest, path, region, curated=False, slug=PENDING)
-            if not trip or trip["duration_min"] > self.t.get("short_max_min", 45):
+            if not trip or trip["duration_min"] > max_min:
                 continue
+            if far:
+                self.report.setdefault("far_sight", []).append((dest["name"], trip["duration_min"]))
             trip["_known"] = 0
             trip["_short"] = True
             return trip
