@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Kopa (Dolná Tižina)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Kopa (Dolná Tižina)</name><desc>kopa-pod-jedlovinou</desc><trkseg>
+  <metadata><name>Kopa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Kopa</name><desc>kopa-pod-jedlovinou</desc><trkseg>
     <trkpt lat="49.195221" lon="18.908416"><ele>604</ele></trkpt>
     <trkpt lat="49.195200" lon="18.908463"><ele>604</ele></trkpt>
     <trkpt lat="49.195288" lon="18.908661"><ele>609</ele></trkpt>
@@ -186,7 +186,7 @@
     <trkpt lat="49.195200" lon="18.908463"><ele>604</ele></trkpt>
     <trkpt lat="49.195221" lon="18.908416"><ele>604</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Kopa (Dolná Tižina)</name><desc>kopa-pod-jedlovinou-krasnany-bus</desc><trkseg>
+  <trk><name>Kopa</name><desc>kopa-pod-jedlovinou-krasnany-bus</desc><trkseg>
     <trkpt lat="49.213905" lon="18.886103"><ele>386</ele></trkpt>
     <trkpt lat="49.212764" lon="18.889099"><ele>386</ele></trkpt>
     <trkpt lat="49.212484" lon="18.889983"><ele>392</ele></trkpt>
@@ -411,7 +411,7 @@
     <trkpt lat="49.212764" lon="18.889099"><ele>386</ele></trkpt>
     <trkpt lat="49.213905" lon="18.886103"><ele>386</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Kopa (Dolná Tižina)</name><desc>kopa-pod-jedlovinou-podhradske</desc><trkseg>
+  <trk><name>Kopa</name><desc>kopa-pod-jedlovinou-podhradske</desc><trkseg>
     <trkpt lat="49.179890" lon="18.892847"><ele>451</ele></trkpt>
     <trkpt lat="49.180168" lon="18.893415"><ele>456</ele></trkpt>
     <trkpt lat="49.180354" lon="18.894099"><ele>466</ele></trkpt>

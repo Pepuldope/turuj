@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Veľký vodopád (Stratená)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Veľký vodopád (Stratená)</name><desc>velky-vodopad-blajzloch</desc><trkseg>
+  <metadata><name>Veľký vodopád</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Veľký vodopád</name><desc>velky-vodopad-blajzloch</desc><trkseg>
     <trkpt lat="48.933331" lon="20.333699"><ele>614</ele></trkpt>
     <trkpt lat="48.933266" lon="20.333558"><ele>614</ele></trkpt>
     <trkpt lat="48.933158" lon="20.333649"><ele>613</ele></trkpt>
