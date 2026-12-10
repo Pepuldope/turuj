@@ -57,6 +57,8 @@ export function parseReview(body: unknown): ReviewIn | null {
 const SCHEMA = `CREATE TABLE IF NOT EXISTS review (slug TEXT NOT NULL, reviewer TEXT NOT NULL, stars INTEGER NOT NULL, fit TEXT, crowded INTEGER, note TEXT NOT NULL, at TEXT NOT NULL, timing TEXT, PRIMARY KEY (slug, reviewer)) WITHOUT ROWID`;
 // Tables made before the timing question get the column once; "duplicate column" afterwards is fine.
 const ADD_TIMING = `ALTER TABLE review ADD COLUMN timing TEXT`;
+// "Your own reviews" looks rows up by browser; without this it read the whole table on every call (outside review A5).
+const BY_REVIEWER = `CREATE INDEX IF NOT EXISTS review_by_reviewer ON review (reviewer)`;
 let ready: Promise<unknown> | null = null;
 
 async function db() {
@@ -66,6 +68,7 @@ async function db() {
     .prepare(SCHEMA)
     .run()
     .then(() => d.prepare(ADD_TIMING).run().catch(() => undefined))
+    .then(() => d.prepare(BY_REVIEWER).run())
     .catch((err) => {
       ready = null;
       throw err;
@@ -105,8 +108,7 @@ export interface OwnReview {
 
 /**
  * The reviews one browser sent, by trip slug; {} without the database, null when the id is not one of ours.
- * Reads the whole table (its key starts with the trip): fine while it has hundreds of rows and each browser asks
- * once; give it an index on `reviewer` before it has tens of thousands.
+ * Uses the index review_by_reviewer (the table's own key starts with the trip).
  */
 export async function ownReviews(reviewer: unknown): Promise<Record<string, OwnReview> | null> {
   if (typeof reviewer !== "string" || !REVIEWER.test(reviewer)) return null;
