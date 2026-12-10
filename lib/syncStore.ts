@@ -1,4 +1,5 @@
 import { accountDb } from "@/lib/auth";
+import { ACCOUNT_BYTES, SYNC_WRITES, budgetLeft, spendBudget } from "@/lib/dayBudget";
 import { MAX_PLANS, MAX_VISITS, SEND_BUDGET, cleanItem, decide } from "@/lib/syncMerge";
 import type { Held, KindAnswer, SyncAnswer, SyncKind, SyncRequest, WireItem } from "@/lib/syncMerge";
 
@@ -20,7 +21,10 @@ const empty = (): KindAnswer => ({ send: [], want: [], at: {} });
 /** The part of one kind's merge that happens before bodies are read for the answer. */
 interface Merged { answer: KindAnswer; sendKeys: string[]; held: Map<string, Held> }
 
-async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, accountId: string, kind: SyncKind, raw: unknown, partial: boolean, now: number, max: number): Promise<Merged> {
+/** What one sync call may still write: rows today (SYNC_WRITES) and bytes held by the account (ACCOUNT_BYTES). */
+interface Room { writes: number; bytes: number; maxBytes: number }
+
+async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, accountId: string, kind: SyncKind, raw: unknown, partial: boolean, now: number, max: number, room: Room): Promise<Merged> {
   const answer = empty();
   // Items past the cap are ignored, not an error: the rest of the list still counts.
   const items: WireItem[] = [];
@@ -40,36 +44,57 @@ async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, 
   answer.want = want;
 
   let count = held.size;
-  const writes: WireItem[] = [];
+  const writes: { item: WireItem; body: string | null }[] = [];
   for (const item of store) {
     if (!held.has(item.key)) {
       // A full account takes no new keys; existing ones still update.
       if (count >= max) continue;
-      count++;
     }
-    writes.push(item);
+    // Outside review A1, A2 (6 Dec 2026): a day's writes and the account's size are capped, so one
+    // account can't spend the site's free 100k row writes or fill the database. What doesn't fit is
+    // refused like an item past the cap, and the device sends it again on a later sync.
+    if (room.writes <= 0) break;
+    const body = item.gone ? null : JSON.stringify(item.body);
+    const grow = (body?.length ?? 0) - (held.get(item.key)?.size ?? 0);
+    if (grow > 0 && room.bytes + grow > room.maxBytes) continue;
+    if (!held.has(item.key)) count++;
+    room.writes--;
+    room.bytes += grow;
+    writes.push({ item, body });
   }
   const upsert = `INSERT INTO account_item (account, kind, key, at, gone, body) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (account, kind, key) DO UPDATE SET at = excluded.at, gone = excluded.gone, body = ${BODY} WHERE excluded.at > account_item.at`;
   for (let i = 0; i < writes.length; i += WRITE_CHUNK) {
     await d.batch(
-      writes.slice(i, i + WRITE_CHUNK).map((w) => d.prepare(upsert).bind(accountId, kind, w.key, w.at, w.gone ? 1 : 0, w.gone ? null : JSON.stringify(w.body))),
+      writes.slice(i, i + WRITE_CHUNK).map(({ item: w, body }) => d.prepare(upsert).bind(accountId, kind, w.key, w.at, w.gone ? 1 : 0, body)),
     );
   }
   // An `at` the server clamped is told back, so the device can correct its copy.
   const wanted = new Set(want);
-  const written = new Set(writes);
+  const written = new Set(writes.map((w) => w.item));
   const refused = new Set(store.filter((s) => !written.has(s)).map((s) => s.key));
   for (const item of list) if (item.at !== sentAt.get(item) && !wanted.has(item.key) && !refused.has(item.key)) answer.at[item.key] = item.at;
   return { answer, sendKeys, held };
 }
 
 /** Takes what a device has and answers with what it is missing (bodies in rounds of at most SEND_BUDGET characters). */
-export async function syncAccount(accountId: string, req: SyncRequest, now = Date.now(), max: Record<SyncKind, number> = { plan: MAX_PLANS, visit: MAX_VISITS }): Promise<SyncAnswer> {
+export async function syncAccount(
+  accountId: string,
+  req: SyncRequest,
+  now = Date.now(),
+  max: Record<SyncKind, number> = { plan: MAX_PLANS, visit: MAX_VISITS },
+  caps: { writes: number; bytes: number } = { writes: SYNC_WRITES, bytes: ACCOUNT_BYTES },
+): Promise<SyncAnswer> {
   const d = await accountDb();
   if (!d) throw new Error("no database");
   const partial = req.partial === true;
-  const plans = await mergeKind(d, accountId, "plan", req.plans, partial, now, max.plan);
-  const visits = await mergeKind(d, accountId, "visit", req.visits, partial, now, max.visit);
+  const scope = `sync:${accountId}`;
+  const held = await d.prepare(`SELECT COALESCE(SUM(length(body)), 0) AS bytes FROM account_item WHERE account = ?`).bind(accountId).first<{ bytes: number }>();
+  const room: Room = { writes: await budgetLeft(d, scope, caps.writes, now), bytes: held?.bytes ?? 0, maxBytes: caps.bytes };
+  const startWrites = room.writes;
+  const plans = await mergeKind(d, accountId, "plan", req.plans, partial, now, max.plan, room);
+  const visits = await mergeKind(d, accountId, "visit", req.visits, partial, now, max.visit, room);
+  const spent = startWrites - room.writes;
+  if (spent > 0) await spendBudget(d, scope, spent, now);
 
   // Pick what fits the budget from the sizes already known, then read just those bodies.
   let used = 0;

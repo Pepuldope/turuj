@@ -28,6 +28,10 @@
   "ratelimits": [
     { "name": "ROUTE_LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },
     { "name": "COUNT_LIMIT", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } },
-    { "name": "READ_LIMIT", "namespace_id": "1003", "simple": { "limit": 300, "period": 60 } }
+    { "name": "READ_LIMIT", "namespace_id": "1003", "simple": { "limit": 300, "period": 60 } },
+    // WRITE_CEILING: all anonymous writes together (one key), so many addresses can't add up to the
+    // day's free 100k row writes (outside review A4, 6 Dec 2026). 70 a minute (about 100k a day if kept up
+    // all day) is far above real use (about 600 a day) and still fits a class of 60 opening the site at once.
+    { "name": "WRITE_CEILING", "namespace_id": "1004", "simple": { "limit": 70, "period": 60 } }
   ]
 }

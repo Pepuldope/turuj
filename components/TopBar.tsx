@@ -343,6 +343,7 @@ const ERRORS: Record<string, string> = {
   off: "Prihlásenie teraz nefunguje. Skúste to neskôr.",
   preview: PREVIEW_MESSAGE,
   mail: "Email sa nepodarilo poslať. Skúste to neskôr.",
+  today: "Dnes sme už poslali priveľa kódov. Prihláste sa heslom alebo cez Google, alebo to skúste zajtra.",
   pw: "Heslo musí mať aspoň 8 znakov.",
   wrongpw: "Email alebo heslo nesedí.",
   locked: "Priveľa pokusov. Skúste o 15 minút alebo si nastavte nové heslo.",
