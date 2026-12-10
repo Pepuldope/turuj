@@ -18,6 +18,10 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # The same tests on a machine in New York: nothing may lean on the machine's own time zone (outside review A37).
+      - run: npm test
+        env:
+          TEST_TZ: America/New_York
       # Runs `next build` and bundles the Cloudflare Worker (OpenNext).
       - run: npm run cf:build
       # Every page is built ahead or kept after its first visit, never drawn per visit (error 1102).

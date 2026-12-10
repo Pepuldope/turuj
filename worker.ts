@@ -20,6 +20,7 @@
 // Both files exist only after a build, so the type check (run before it in CI) may or may not see them.
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: written by opennextjs-cloudflare build
+import { withBaseHeaders } from "./lib/baseHeaders";
 import openNext from "./.open-next/worker.js";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: written by scripts/fast-pages.mjs
@@ -208,67 +209,75 @@ async function keptAnswer(req: Request): Promise<Response | null> {
 
 const worker = {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
-    // First of all: a trip listed in data/pulled-trips.json gets the "taken down" notice, even
-    // though its page is built ahead (lib/pulledTrips.ts).
-    const pulled = pulledResponse(req, pulledTrips);
-    if (pulled) return pulled;
-    // A trip's own file comes from D1 (lib/tripJson.ts), not from a static file: the deploy is
-    // under Cloudflare's 20,000-file limit only without them. Nothing in D1: the assets answer (or 404).
-    if ((req.method === "GET" || req.method === "HEAD") && new URL(req.url).pathname.startsWith("/data/trips/")) {
-      // A branch preview (*.workers.dev) keeps the trips its data changed as static files (preview.yml):
-      // those win over the live database's older copy. The live site has none, so it goes straight to D1.
-      if (new URL(req.url).hostname.endsWith(".workers.dev")) {
-        const own = await env.ASSETS.fetch(req);
-        if (own.ok) return own;
-      }
-      try {
-        const res = await tripJson(req, env.VISITS_DB, ctx);
-        if (res) return res;
-      } catch (err) {
-        console.warn("[trip-json] fell back to the assets:", err);
-      }
-      return env.ASSETS.fetch(req);
-    }
-    try {
-      // HEAD (link previews) is answered as the GET it stands for, without the body.
-      const asGet = req.method === "HEAD" ? new Request(req.url, { method: "GET", headers: req.headers }) : req;
-      const page = (await cachedFastPage(asGet, env, ctx)) ?? (await keptAnswer(req));
-      if (page) return req.method === "HEAD" ? new Response(null, { status: page.status, headers: page.headers }) : page;
-    } catch (err) {
-      // Anything odd in the fast path: Next.js answers as before.
-      console.warn("[fast] fell back to Next.js:", err);
-    }
-    const route = req.method === "GET" ? DATA_ROUTES[new URL(req.url).pathname] : undefined;
-    if (route) {
-      if (new URL(req.url).pathname === "/api/auth/me" && !sessionToken(req)) return route(req);
-      return runWithCloudflareRequestContext(req, env, ctx, () => route(req));
-    }
-    const res: Response = await openNext.fetch(req, env, ctx);
-    if (!isEnglish(new URL(req.url).pathname) || !res.headers.get("Content-Type")?.startsWith("text/html")) return res;
-    return new HTMLRewriter().on("html", { element: (el) => el.setAttribute("lang", "en") }).transform(res);
+    return withBaseHeaders(await answer(req, env, ctx));
   },
   async scheduled(event: unknown, env: Env, ctx: Ctx) {
-    const at = (event as { scheduledTime?: number })?.scheduledTime ?? Date.now();
-    // Once a day (the run at 06:30 Slovak time): start the Ship batch workflow on GitHub.
-    ctx.waitUntil(
-      shipTimer(at, env).then(
-        (r) => (r === "started" || r === "failed") && console.log(`[ship] Ship batch workflow: ${r}`),
-        (err) => console.warn("[ship] timer failed:", err)
-      )
-    );
-    if (!env.VISITS_DB) return;
-    // Once an hour (the run at :00): old email codes, sessions and messages (lib/cleanup.ts).
-    if (new Date(at).getUTCMinutes() < 5) {
-      const db = env.VISITS_DB;
-      ctx.waitUntil(cleanup(db, at).then((n) => n > 0 && console.log(`[cleanup] removed ${n} rows`), (err) => console.warn("[cleanup] failed:", err)));
-    }
-    ctx.waitUntil(
-      sendDue(env.VISITS_DB).then(
-        (r) => r.sent + r.dropped > 0 && console.log(`[push] sent ${r.sent}, dropped ${r.dropped}`),
-        (err) => console.warn("[push] cron failed:", err)
-      )
-    );
+    await cron(event, env, ctx);
   },
 };
+
+async function answer(req: Request, env: Env, ctx: Ctx): Promise<Response> {
+  // First of all: a trip listed in data/pulled-trips.json gets the "taken down" notice, even
+  // though its page is built ahead (lib/pulledTrips.ts).
+  const pulled = pulledResponse(req, pulledTrips);
+  if (pulled) return pulled;
+  // A trip's own file comes from D1 (lib/tripJson.ts), not from a static file: the deploy is
+  // under Cloudflare's 20,000-file limit only without them. Nothing in D1: the assets answer (or 404).
+  if ((req.method === "GET" || req.method === "HEAD") && new URL(req.url).pathname.startsWith("/data/trips/")) {
+    // A branch preview (*.workers.dev) keeps the trips its data changed as static files (preview.yml):
+    // those win over the live database's older copy. The live site has none, so it goes straight to D1.
+    if (new URL(req.url).hostname.endsWith(".workers.dev")) {
+      const own = await env.ASSETS.fetch(req);
+      if (own.ok) return own;
+    }
+    try {
+      const res = await tripJson(req, env.VISITS_DB, ctx);
+      if (res) return res;
+    } catch (err) {
+      console.warn("[trip-json] fell back to the assets:", err);
+    }
+    return env.ASSETS.fetch(req);
+  }
+  try {
+    // HEAD (link previews) is answered as the GET it stands for, without the body.
+    const asGet = req.method === "HEAD" ? new Request(req.url, { method: "GET", headers: req.headers }) : req;
+    const page = (await cachedFastPage(asGet, env, ctx)) ?? (await keptAnswer(req));
+    if (page) return req.method === "HEAD" ? new Response(null, { status: page.status, headers: page.headers }) : page;
+  } catch (err) {
+    // Anything odd in the fast path: Next.js answers as before.
+    console.warn("[fast] fell back to Next.js:", err);
+  }
+  const route = req.method === "GET" ? DATA_ROUTES[new URL(req.url).pathname] : undefined;
+  if (route) {
+    if (new URL(req.url).pathname === "/api/auth/me" && !sessionToken(req)) return route(req);
+    return runWithCloudflareRequestContext(req, env, ctx, () => route(req));
+  }
+  const res: Response = await openNext.fetch(req, env, ctx);
+  if (!isEnglish(new URL(req.url).pathname) || !res.headers.get("Content-Type")?.startsWith("text/html")) return res;
+  return new HTMLRewriter().on("html", { element: (el) => el.setAttribute("lang", "en") }).transform(res);
+}
+
+async function cron(event: unknown, env: Env, ctx: Ctx) {
+  const at = (event as { scheduledTime?: number })?.scheduledTime ?? Date.now();
+  // Once a day (the run at 06:30 Slovak time): start the Ship batch workflow on GitHub.
+  ctx.waitUntil(
+    shipTimer(at, env).then(
+      (r) => (r === "started" || r === "failed") && console.log(`[ship] Ship batch workflow: ${r}`),
+      (err) => console.warn("[ship] timer failed:", err)
+    )
+  );
+  if (!env.VISITS_DB) return;
+  // Once an hour (the run at :00): old email codes, sessions and messages (lib/cleanup.ts).
+  if (new Date(at).getUTCMinutes() < 5) {
+    const db = env.VISITS_DB;
+    ctx.waitUntil(cleanup(db, at).then((n) => n > 0 && console.log(`[cleanup] removed ${n} rows`), (err) => console.warn("[cleanup] failed:", err)));
+  }
+  ctx.waitUntil(
+    sendDue(env.VISITS_DB).then(
+      (r) => r.sent + r.dropped > 0 && console.log(`[push] sent ${r.sent}, dropped ${r.dropped}`),
+      (err) => console.warn("[push] cron failed:", err)
+    )
+  );
+}
 
 export default worker;

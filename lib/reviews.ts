@@ -82,9 +82,12 @@ async function db() {
  * unanswered the second time keeps its first answer: changing the stars later (Peter, 26 Nov 2026) or rating an
  * old visit, where only the stars are asked, must not wipe what was said about the trail.
  */
-export async function saveReview(r: ReviewIn, at: Date): Promise<boolean> {
+export async function saveReview(r: ReviewIn, at: Date): Promise<boolean | "unknown"> {
   const d = await db();
   if (!d) return false;
+  // Only trips that exist (outside review A63, 6 Dec 2026: any made-up slug counted as a vote). The trip
+  // files live in the same database (lib/tripJson.ts); while they are missing or reloading, the check is skipped.
+  if (!(await tripKnown(d, r.slug))) return "unknown";
   await d
     .prepare(
       `INSERT INTO review (slug, reviewer, stars, fit, crowded, note, at, timing) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
@@ -93,6 +96,16 @@ export async function saveReview(r: ReviewIn, at: Date): Promise<boolean> {
     .bind(r.slug, r.reviewer, r.stars, r.fit, r.crowded === null ? null : Number(r.crowded), r.note, at.toISOString(), r.timing)
     .run();
   return true;
+}
+
+async function tripKnown(d: NonNullable<Awaited<ReturnType<typeof getDb>>>, slug: string): Promise<boolean> {
+  try {
+    const any = await d.prepare(`SELECT 1 AS x FROM trip_json LIMIT 1`).first();
+    if (!any) return true;
+    return !!(await d.prepare(`SELECT 1 AS x FROM trip_json WHERE slug = ?1`).bind(slug).first());
+  } catch {
+    return true;
+  }
 }
 
 /** The most trips one browser's reviews are given for. */

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { badDays, baseSymbol, forecastForDay, mergeForecast, betterDay, betterTime, skyKind, summarize, tripWeatherReport, weatherAt, weatherNotes, weatherWords, frostAllDay } from "@/lib/weather";
 import type { WeatherForecast } from "@/lib/weather";
+import { clock as clockSk, wallClock, zonedDate } from "@/lib/zoned";
+// Slovak wall-clock dates whatever the machine's zone (outside review A37); months counted from 0 like Date.
+const sk = (y: number, m: number, d: number, h = 0, mi = 0) => zonedDate(y, m + 1, d, h, mi);
+
 
 const hourly = (h: number, temp: number, rain: number, symbol: string) => ({
   t: `2026-10-17T${String(h).padStart(2, "0")}:00:00Z`,
@@ -126,7 +130,7 @@ describe("trip weather report", () => {
 });
 
 function hm(d: Date) {
-  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  return clockSk(d);
 }
 
 describe("better day", () => {
@@ -134,31 +138,31 @@ describe("better day", () => {
   const sixHourly = (symbolFor: (d: Date) => string): WeatherForecast => ({
     updated: "2026-10-22T12:00:00Z",
     steps: Array.from({ length: 4 * 5 }, (_, i) => {
-      const t = new Date(2026, 9, 23, i * 6);
+      const t = sk(2026, 9, 23, i * 6);
       const symbol = symbolFor(t);
       return { t: t.toISOString(), temp: 8, wind: 3, rain: symbol.includes("rain") ? 3 : 0, hours: 6, symbol };
     }),
   });
-  const wetSaturday = sixHourly((t) => (t.getDate() === 24 ? "rain" : t.getDate() === 23 ? "cloudy" : "partlycloudy_day"));
-  const sat = [new Date(2026, 9, 24, 9), new Date(2026, 9, 24, 13)] as const;
+  const wetSaturday = sixHourly((t) => (wallClock(t).d === 24 ? "rain" : wallClock(t).d === 23 ? "cloudy" : "partlycloudy_day"));
+  const sat = [sk(2026, 9, 24, 9), sk(2026, 9, 24, 13)] as const;
 
   it("suggests the next dry day at the same time, across the clock change", () => {
-    const r = betterDay(wetSaturday, null, sat[0], sat[1], new Date(2026, 9, 24, 7))!;
+    const r = betterDay(wetSaturday, null, sat[0], sat[1], sk(2026, 9, 24, 7))!;
     expect(r.offset).toBe(1);
     expect(r.summary.symbol).toBe("partlycloudy");
   });
 
   it("prefers an earlier day when it is still ahead and as near", () => {
-    const r = betterDay(wetSaturday, null, sat[0], sat[1], new Date(2026, 9, 22, 20))!;
+    const r = betterDay(wetSaturday, null, sat[0], sat[1], sk(2026, 9, 22, 20))!;
     expect(r.offset).toBe(1);
-    const fridayOnly = sixHourly((t) => (t.getDate() === 23 ? "fair_day" : "rain"));
-    expect(betterDay(fridayOnly, null, sat[0], sat[1], new Date(2026, 9, 22, 20))!.offset).toBe(-1);
+    const fridayOnly = sixHourly((t) => (wallClock(t).d === 23 ? "fair_day" : "rain"));
+    expect(betterDay(fridayOnly, null, sat[0], sat[1], sk(2026, 9, 22, 20))!.offset).toBe(-1);
   });
 
   it("says nothing on a dry day or when every day is wet", () => {
-    expect(betterDay(wetSaturday, null, new Date(2026, 9, 25, 9), new Date(2026, 9, 25, 13), new Date(2026, 9, 24))).toBeNull();
+    expect(betterDay(wetSaturday, null, sk(2026, 9, 25, 9), sk(2026, 9, 25, 13), sk(2026, 9, 24))).toBeNull();
     const allWet = sixHourly(() => "rain");
-    expect(betterDay(allWet, null, sat[0], sat[1], new Date(2026, 9, 22))).toBeNull();
+    expect(betterDay(allWet, null, sat[0], sat[1], sk(2026, 9, 22))).toBeNull();
   });
 });
 
@@ -166,15 +170,15 @@ describe("bad days", () => {
   const steps = (kind: (d: Date) => string): WeatherForecast => ({
     updated: "2026-10-22T12:00:00Z",
     steps: Array.from({ length: 4 * 4 }, (_, i) => {
-      const t = new Date(2026, 9, 23, i * 6);
+      const t = sk(2026, 9, 23, i * 6);
       return { t: t.toISOString(), temp: 2, wind: 3, rain: 0, hours: 6, symbol: kind(t) };
     }),
   });
 
   it("marks only rain, snow, fog and storm days, and nothing past the forecast", () => {
-    const f = steps((t) => ({ 23: "fog", 24: "heavysnow", 25: "partlycloudy_day", 26: "rainandthunder" })[t.getDate()]!);
+    const f = steps((t) => ({ 23: "fog", 24: "heavysnow", 25: "partlycloudy_day", 26: "rainandthunder" })[wallClock(t).d]!);
     const days = ["2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-30"];
-    expect(badDays(f, new Date(2026, 9, 24, 9), new Date(2026, 9, 24, 13), days)).toEqual({
+    expect(badDays(f, sk(2026, 9, 24, 9), sk(2026, 9, 24, 13), days)).toEqual({
       "2026-10-23": "fog",
       "2026-10-24": "snow",
       "2026-10-26": "thunder",
@@ -187,28 +191,28 @@ describe("better time", () => {
   const day: WeatherForecast = {
     updated: "2026-10-23T12:00:00Z",
     steps: Array.from({ length: 24 }, (_, h) => {
-      const t = new Date(2026, 9, 24, h);
+      const t = sk(2026, 9, 24, h);
       const wet = h >= 9 && h < 12;
       return { t: t.toISOString(), temp: 6, wind: 3, rain: wet ? 1 : 0, hours: 1, symbol: wet ? "rain" : "partlycloudy_day" };
     }),
   };
-  const window = { earliest: new Date(2026, 9, 24, 7), latest: new Date(2026, 9, 24, 17) };
+  const window = { earliest: sk(2026, 9, 24, 7), latest: sk(2026, 9, 24, 17) };
 
   it("finds the nearest dry start the same day", () => {
-    const r = betterTime(day, null, new Date(2026, 9, 24, 10), new Date(2026, 9, 24, 12), window)!;
+    const r = betterTime(day, null, sk(2026, 9, 24, 10), sk(2026, 9, 24, 12), window)!;
     expect(r.shiftMin).toBe(120);
     expect(r.summary.rainMm).toBe(0);
   });
 
   it("goes earlier when later would end after the window", () => {
-    const late = { ...window, latest: new Date(2026, 9, 24, 13) };
-    expect(betterTime(day, null, new Date(2026, 9, 24, 10), new Date(2026, 9, 24, 12), late)!.shiftMin).toBe(-180);
+    const late = { ...window, latest: sk(2026, 9, 24, 13) };
+    expect(betterTime(day, null, sk(2026, 9, 24, 10), sk(2026, 9, 24, 12), late)!.shiftMin).toBe(-180);
   });
 
   it("says nothing on a dry walk or when no time fits", () => {
-    expect(betterTime(day, null, new Date(2026, 9, 24, 13), new Date(2026, 9, 24, 15), window)).toBeNull();
-    const tight = { earliest: new Date(2026, 9, 24, 8), latest: new Date(2026, 9, 24, 13) };
-    expect(betterTime(day, null, new Date(2026, 9, 24, 9), new Date(2026, 9, 24, 13), tight)).toBeNull();
+    expect(betterTime(day, null, sk(2026, 9, 24, 13), sk(2026, 9, 24, 15), window)).toBeNull();
+    const tight = { earliest: sk(2026, 9, 24, 8), latest: sk(2026, 9, 24, 13) };
+    expect(betterTime(day, null, sk(2026, 9, 24, 9), sk(2026, 9, 24, 13), tight)).toBeNull();
   });
 });
 

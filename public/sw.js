@@ -18,6 +18,8 @@ const MAX_SEEN = 200;
 
 // The one file kept before anything is saved: the "Ste bez signálu" page (C203). A page opened with no
 // signal and no saved copy gets it instead of the browser's error. It lists the trips saved on this device.
+/** How long a page waits on the network when a saved copy could stand in. */
+const NAV_WAIT_MS = 4000;
 const OFFLINE_URL = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -198,12 +200,25 @@ self.addEventListener("fetch", (event) => {
       const key = req.url;
       // Pages: network first so a saved trip shows fresh data when online;
       // fall back to the saved copy (ignoring ?query) when offline.
+      // With a saved copy, the network gets 4 s and a server error loses to the copy (outside review A30,
+      // 6 Dec 2026: one bar of signal kept the tab blank, and a 5xx page beat the saved trip).
       if (req.mode === "navigate") {
+        const saved = await caches.match(key, { ignoreSearch: true });
+        const net = fetch(req);
+        if (saved) {
+          const timer = new Promise((resolve) => setTimeout(() => resolve(null), NAV_WAIT_MS));
+          try {
+            const res = await Promise.race([net, timer]);
+            if (res && res.status < 500) return res;
+          } catch {
+            // Offline: the copy below.
+          }
+          net.catch(() => {});
+          return saved;
+        }
         try {
-          return await fetch(req);
+          return await net;
         } catch (err) {
-          const saved = await caches.match(key, { ignoreSearch: true });
-          if (saved) return saved;
           const offline = await caches.match(OFFLINE_URL);
           if (offline) return offline;
           throw err;
