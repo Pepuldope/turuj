@@ -2,6 +2,21 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Zbojnícka bašta</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Zbojnícka bašta</name><desc>zbojnicka-basta</desc><trkseg>
+    <trkpt lat="49.347206" lon="18.938108"><ele>486</ele></trkpt>
+    <trkpt lat="49.347146" lon="18.937811"><ele>485</ele></trkpt>
+    <trkpt lat="49.346910" lon="18.937884"><ele>484</ele></trkpt>
+    <trkpt lat="49.346871" lon="18.937832"><ele>484</ele></trkpt>
+    <trkpt lat="49.346817" lon="18.937295"><ele>483</ele></trkpt>
+    <trkpt lat="49.346732" lon="18.937061"><ele>483</ele></trkpt>
+    <trkpt lat="49.346561" lon="18.937222"><ele>483</ele></trkpt>
+    <trkpt lat="49.346732" lon="18.937061"><ele>483</ele></trkpt>
+    <trkpt lat="49.346817" lon="18.937295"><ele>483</ele></trkpt>
+    <trkpt lat="49.346871" lon="18.937832"><ele>484</ele></trkpt>
+    <trkpt lat="49.346910" lon="18.937884"><ele>484</ele></trkpt>
+    <trkpt lat="49.347146" lon="18.937811"><ele>485</ele></trkpt>
+    <trkpt lat="49.347206" lon="18.938108"><ele>486</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Zbojnícka bašta</name><desc>zbojnicka-basta-lodno</desc><trkseg>
     <trkpt lat="49.332571" lon="18.877298"><ele>507</ele></trkpt>
     <trkpt lat="49.332663" lon="18.877295"><ele>508</ele></trkpt>
     <trkpt lat="49.332760" lon="18.877188"><ele>509</ele></trkpt>
@@ -199,21 +214,6 @@
     <trkpt lat="49.332760" lon="18.877188"><ele>509</ele></trkpt>
     <trkpt lat="49.332663" lon="18.877295"><ele>508</ele></trkpt>
     <trkpt lat="49.332571" lon="18.877298"><ele>507</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Zbojnícka bašta</name><desc>zbojnicka-basta-od-auta-2</desc><trkseg>
-    <trkpt lat="49.347206" lon="18.938108"><ele>486</ele></trkpt>
-    <trkpt lat="49.347146" lon="18.937811"><ele>485</ele></trkpt>
-    <trkpt lat="49.346910" lon="18.937884"><ele>484</ele></trkpt>
-    <trkpt lat="49.346871" lon="18.937832"><ele>484</ele></trkpt>
-    <trkpt lat="49.346817" lon="18.937295"><ele>483</ele></trkpt>
-    <trkpt lat="49.346732" lon="18.937061"><ele>483</ele></trkpt>
-    <trkpt lat="49.346561" lon="18.937222"><ele>483</ele></trkpt>
-    <trkpt lat="49.346732" lon="18.937061"><ele>483</ele></trkpt>
-    <trkpt lat="49.346817" lon="18.937295"><ele>483</ele></trkpt>
-    <trkpt lat="49.346871" lon="18.937832"><ele>484</ele></trkpt>
-    <trkpt lat="49.346910" lon="18.937884"><ele>484</ele></trkpt>
-    <trkpt lat="49.347146" lon="18.937811"><ele>485</ele></trkpt>
-    <trkpt lat="49.347206" lon="18.938108"><ele>486</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zbojnícka bašta</name><desc>zbojnicka-basta-prechadzka</desc><trkseg>
     <trkpt lat="49.347206" lon="18.938108"><ele>486</ele></trkpt>

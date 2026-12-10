@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Podkova</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Podkova</name><desc>podkova-sedlo-podkova</desc><trkseg>
+  <metadata><name>Podkova (Nováčany)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Podkova (Nováčany)</name><desc>podkova-sedlo-podkova</desc><trkseg>
     <trkpt lat="48.714391" lon="20.980370"><ele>408</ele></trkpt>
     <trkpt lat="48.714617" lon="20.981718"><ele>405</ele></trkpt>
     <trkpt lat="48.714708" lon="20.982013"><ele>404</ele></trkpt>
@@ -232,7 +232,7 @@
     <trkpt lat="48.714617" lon="20.981718"><ele>405</ele></trkpt>
     <trkpt lat="48.714391" lon="20.980370"><ele>408</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Podkova</name><desc>podkova-sedlo-podkova-novacany</desc><trkseg>
+  <trk><name>Podkova (Nováčany)</name><desc>podkova-sedlo-podkova-novacany</desc><trkseg>
     <trkpt lat="48.689832" lon="21.071721"><ele>333</ele></trkpt>
     <trkpt lat="48.690276" lon="21.071667"><ele>335</ele></trkpt>
     <trkpt lat="48.691633" lon="21.071686"><ele>342</ele></trkpt>
@@ -411,7 +411,7 @@
     <trkpt lat="48.690276" lon="21.071667"><ele>335</ele></trkpt>
     <trkpt lat="48.689832" lon="21.071721"><ele>333</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Podkova</name><desc>podkova-sedlo-podkova-novacany-ina-cesta</desc><trkseg>
+  <trk><name>Podkova (Nováčany)</name><desc>podkova-sedlo-podkova-novacany-ina-cesta</desc><trkseg>
     <trkpt lat="48.689832" lon="21.071721"><ele>333</ele></trkpt>
     <trkpt lat="48.689742" lon="21.071717"><ele>332</ele></trkpt>
     <trkpt lat="48.689790" lon="21.070273"><ele>337</ele></trkpt>
@@ -584,7 +584,7 @@
     <trkpt lat="48.689742" lon="21.071717"><ele>332</ele></trkpt>
     <trkpt lat="48.689832" lon="21.071721"><ele>333</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Podkova</name><desc>podkova-sedlo-podkova-zlata-idka-chata-vsz</desc><trkseg>
+  <trk><name>Podkova (Nováčany)</name><desc>podkova-sedlo-podkova-zlata-idka-chata-vsz</desc><trkseg>
     <trkpt lat="48.747934" lon="21.027643"><ele>607</ele></trkpt>
     <trkpt lat="48.747837" lon="21.027471"><ele>606</ele></trkpt>
     <trkpt lat="48.747328" lon="21.027200"><ele>602</ele></trkpt>

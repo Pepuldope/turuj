@@ -2,6 +2,13 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Harmanecký vodopád</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Harmanecký vodopád</name><desc>harmanecky-vodopad</desc><trkseg>
+    <trkpt lat="48.822816" lon="19.032228"><ele>588</ele></trkpt>
+    <trkpt lat="48.822913" lon="19.032081"><ele>591</ele></trkpt>
+    <trkpt lat="48.823256" lon="19.031209"><ele>599</ele></trkpt>
+    <trkpt lat="48.822913" lon="19.032081"><ele>591</ele></trkpt>
+    <trkpt lat="48.822816" lon="19.032228"><ele>588</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Harmanecký vodopád</name><desc>harmanecky-vodopad-chata-bartoska</desc><trkseg>
     <trkpt lat="48.835965" lon="18.962088"><ele>736</ele></trkpt>
     <trkpt lat="48.836002" lon="18.962354"><ele>734</ele></trkpt>
     <trkpt lat="48.836124" lon="18.962445"><ele>732</ele></trkpt>
@@ -872,12 +879,5 @@
     <trkpt lat="48.876395" lon="19.039887"><ele>1265</ele></trkpt>
     <trkpt lat="48.876579" lon="19.040511"><ele>1273</ele></trkpt>
     <trkpt lat="48.876417" lon="19.040508"><ele>1271</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Harmanecký vodopád</name><desc>harmanecky-vodopad-od-auta</desc><trkseg>
-    <trkpt lat="48.822816" lon="19.032228"><ele>588</ele></trkpt>
-    <trkpt lat="48.822913" lon="19.032081"><ele>591</ele></trkpt>
-    <trkpt lat="48.823256" lon="19.031209"><ele>599</ele></trkpt>
-    <trkpt lat="48.822913" lon="19.032081"><ele>591</ele></trkpt>
-    <trkpt lat="48.822816" lon="19.032228"><ele>588</ele></trkpt>
   </trkseg></trk>
 </gpx>

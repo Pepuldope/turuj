@@ -2,6 +2,29 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Rozhľadňa Dukla</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Rozhľadňa Dukla</name><desc>rozhladna-dukla</desc><trkseg>
+    <trkpt lat="49.417093" lon="21.702633"><ele>506</ele></trkpt>
+    <trkpt lat="49.416927" lon="21.703000"><ele>507</ele></trkpt>
+    <trkpt lat="49.416767" lon="21.703486"><ele>511</ele></trkpt>
+    <trkpt lat="49.416545" lon="21.704356"><ele>520</ele></trkpt>
+    <trkpt lat="49.416311" lon="21.705086"><ele>523</ele></trkpt>
+    <trkpt lat="49.415685" lon="21.706600"><ele>536</ele></trkpt>
+    <trkpt lat="49.415543" lon="21.706871"><ele>541</ele></trkpt>
+    <trkpt lat="49.415343" lon="21.707520"><ele>547</ele></trkpt>
+    <trkpt lat="49.415109" lon="21.708126"><ele>551</ele></trkpt>
+    <trkpt lat="49.415020" lon="21.708295"><ele>553</ele></trkpt>
+    <trkpt lat="49.414761" lon="21.708545"><ele>555</ele></trkpt>
+    <trkpt lat="49.415020" lon="21.708295"><ele>553</ele></trkpt>
+    <trkpt lat="49.415109" lon="21.708126"><ele>551</ele></trkpt>
+    <trkpt lat="49.415343" lon="21.707520"><ele>547</ele></trkpt>
+    <trkpt lat="49.415543" lon="21.706871"><ele>541</ele></trkpt>
+    <trkpt lat="49.415685" lon="21.706600"><ele>536</ele></trkpt>
+    <trkpt lat="49.416311" lon="21.705086"><ele>523</ele></trkpt>
+    <trkpt lat="49.416545" lon="21.704356"><ele>520</ele></trkpt>
+    <trkpt lat="49.416767" lon="21.703486"><ele>511</ele></trkpt>
+    <trkpt lat="49.416927" lon="21.703000"><ele>507</ele></trkpt>
+    <trkpt lat="49.417093" lon="21.702633"><ele>506</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Rozhľadňa Dukla</name><desc>rozhladna-dukla-krajna-porubka</desc><trkseg>
     <trkpt lat="49.413841" lon="21.648578"><ele>424</ele></trkpt>
     <trkpt lat="49.413310" lon="21.648285"><ele>420</ele></trkpt>
     <trkpt lat="49.412915" lon="21.649473"><ele>426</ele></trkpt>
@@ -575,29 +598,6 @@
     <trkpt lat="49.375882" lon="21.694152"><ele>373</ele></trkpt>
     <trkpt lat="49.375842" lon="21.693811"><ele>375</ele></trkpt>
     <trkpt lat="49.375853" lon="21.693579"><ele>378</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Rozhľadňa Dukla</name><desc>rozhladna-dukla-od-auta-2</desc><trkseg>
-    <trkpt lat="49.417093" lon="21.702633"><ele>506</ele></trkpt>
-    <trkpt lat="49.416927" lon="21.703000"><ele>507</ele></trkpt>
-    <trkpt lat="49.416767" lon="21.703486"><ele>511</ele></trkpt>
-    <trkpt lat="49.416545" lon="21.704356"><ele>520</ele></trkpt>
-    <trkpt lat="49.416311" lon="21.705086"><ele>523</ele></trkpt>
-    <trkpt lat="49.415685" lon="21.706600"><ele>536</ele></trkpt>
-    <trkpt lat="49.415543" lon="21.706871"><ele>541</ele></trkpt>
-    <trkpt lat="49.415343" lon="21.707520"><ele>547</ele></trkpt>
-    <trkpt lat="49.415109" lon="21.708126"><ele>551</ele></trkpt>
-    <trkpt lat="49.415020" lon="21.708295"><ele>553</ele></trkpt>
-    <trkpt lat="49.414761" lon="21.708545"><ele>555</ele></trkpt>
-    <trkpt lat="49.415020" lon="21.708295"><ele>553</ele></trkpt>
-    <trkpt lat="49.415109" lon="21.708126"><ele>551</ele></trkpt>
-    <trkpt lat="49.415343" lon="21.707520"><ele>547</ele></trkpt>
-    <trkpt lat="49.415543" lon="21.706871"><ele>541</ele></trkpt>
-    <trkpt lat="49.415685" lon="21.706600"><ele>536</ele></trkpt>
-    <trkpt lat="49.416311" lon="21.705086"><ele>523</ele></trkpt>
-    <trkpt lat="49.416545" lon="21.704356"><ele>520</ele></trkpt>
-    <trkpt lat="49.416767" lon="21.703486"><ele>511</ele></trkpt>
-    <trkpt lat="49.416927" lon="21.703000"><ele>507</ele></trkpt>
-    <trkpt lat="49.417093" lon="21.702633"><ele>506</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rozhľadňa Dukla</name><desc>rozhladna-dukla-prechadzka</desc><trkseg>
     <trkpt lat="49.417093" lon="21.702633"><ele>506</ele></trkpt>

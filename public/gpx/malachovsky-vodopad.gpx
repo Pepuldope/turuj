@@ -2,6 +2,19 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Malachovský vodopád</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Malachovský vodopád</name><desc>malachovsky-vodopad</desc><trkseg>
+    <trkpt lat="48.709470" lon="19.060635"><ele>573</ele></trkpt>
+    <trkpt lat="48.709420" lon="19.060388"><ele>575</ele></trkpt>
+    <trkpt lat="48.709315" lon="19.060119"><ele>581</ele></trkpt>
+    <trkpt lat="48.708921" lon="19.059487"><ele>592</ele></trkpt>
+    <trkpt lat="48.708852" lon="19.059246"><ele>593</ele></trkpt>
+    <trkpt lat="48.708782" lon="19.058677"><ele>598</ele></trkpt>
+    <trkpt lat="48.708852" lon="19.059246"><ele>593</ele></trkpt>
+    <trkpt lat="48.708921" lon="19.059487"><ele>592</ele></trkpt>
+    <trkpt lat="48.709315" lon="19.060119"><ele>581</ele></trkpt>
+    <trkpt lat="48.709420" lon="19.060388"><ele>575</ele></trkpt>
+    <trkpt lat="48.709470" lon="19.060635"><ele>573</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Malachovský vodopád</name><desc>malachovsky-vodopad-kraliky-u-ruskov</desc><trkseg>
     <trkpt lat="48.734973" lon="19.026533"><ele>761</ele></trkpt>
     <trkpt lat="48.734788" lon="19.025934"><ele>765</ele></trkpt>
     <trkpt lat="48.734650" lon="19.025689"><ele>766</ele></trkpt>
@@ -281,144 +294,6 @@
     <trkpt lat="48.734650" lon="19.025689"><ele>766</ele></trkpt>
     <trkpt lat="48.734788" lon="19.025934"><ele>765</ele></trkpt>
     <trkpt lat="48.734973" lon="19.026533"><ele>761</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Malachovský vodopád</name><desc>malachovsky-vodopad-horne-prsany</desc><trkseg>
-    <trkpt lat="48.700226" lon="19.084817"><ele>634</ele></trkpt>
-    <trkpt lat="48.700340" lon="19.084235"><ele>638</ele></trkpt>
-    <trkpt lat="48.700849" lon="19.082728"><ele>648</ele></trkpt>
-    <trkpt lat="48.700901" lon="19.082499"><ele>651</ele></trkpt>
-    <trkpt lat="48.700968" lon="19.081841"><ele>656</ele></trkpt>
-    <trkpt lat="48.700935" lon="19.081550"><ele>658</ele></trkpt>
-    <trkpt lat="48.701221" lon="19.080238"><ele>670</ele></trkpt>
-    <trkpt lat="48.701355" lon="19.080171"><ele>672</ele></trkpt>
-    <trkpt lat="48.701816" lon="19.079532"><ele>677</ele></trkpt>
-    <trkpt lat="48.701975" lon="19.079452"><ele>679</ele></trkpt>
-    <trkpt lat="48.702083" lon="19.079163"><ele>681</ele></trkpt>
-    <trkpt lat="48.702256" lon="19.078942"><ele>681</ele></trkpt>
-    <trkpt lat="48.702393" lon="19.078661"><ele>679</ele></trkpt>
-    <trkpt lat="48.702405" lon="19.078248"><ele>679</ele></trkpt>
-    <trkpt lat="48.702450" lon="19.077920"><ele>682</ele></trkpt>
-    <trkpt lat="48.702321" lon="19.077378"><ele>680</ele></trkpt>
-    <trkpt lat="48.702056" lon="19.077007"><ele>677</ele></trkpt>
-    <trkpt lat="48.701924" lon="19.076570"><ele>668</ele></trkpt>
-    <trkpt lat="48.701799" lon="19.075682"><ele>661</ele></trkpt>
-    <trkpt lat="48.701819" lon="19.075299"><ele>657</ele></trkpt>
-    <trkpt lat="48.701860" lon="19.074922"><ele>659</ele></trkpt>
-    <trkpt lat="48.701932" lon="19.074709"><ele>659</ele></trkpt>
-    <trkpt lat="48.702128" lon="19.074395"><ele>663</ele></trkpt>
-    <trkpt lat="48.702261" lon="19.073997"><ele>670</ele></trkpt>
-    <trkpt lat="48.702409" lon="19.073851"><ele>670</ele></trkpt>
-    <trkpt lat="48.702630" lon="19.073432"><ele>669</ele></trkpt>
-    <trkpt lat="48.702714" lon="19.072909"><ele>671</ele></trkpt>
-    <trkpt lat="48.702928" lon="19.072722"><ele>660</ele></trkpt>
-    <trkpt lat="48.703365" lon="19.072201"><ele>641</ele></trkpt>
-    <trkpt lat="48.704155" lon="19.071901"><ele>620</ele></trkpt>
-    <trkpt lat="48.704302" lon="19.071905"><ele>619</ele></trkpt>
-    <trkpt lat="48.704901" lon="19.071524"><ele>599</ele></trkpt>
-    <trkpt lat="48.705303" lon="19.071173"><ele>587</ele></trkpt>
-    <trkpt lat="48.705473" lon="19.071130"><ele>585</ele></trkpt>
-    <trkpt lat="48.705883" lon="19.071127"><ele>580</ele></trkpt>
-    <trkpt lat="48.706390" lon="19.071010"><ele>564</ele></trkpt>
-    <trkpt lat="48.706679" lon="19.070999"><ele>557</ele></trkpt>
-    <trkpt lat="48.706897" lon="19.071160"><ele>552</ele></trkpt>
-    <trkpt lat="48.707102" lon="19.071556"><ele>546</ele></trkpt>
-    <trkpt lat="48.707178" lon="19.071915"><ele>540</ele></trkpt>
-    <trkpt lat="48.707220" lon="19.071989"><ele>538</ele></trkpt>
-    <trkpt lat="48.707291" lon="19.072020"><ele>537</ele></trkpt>
-    <trkpt lat="48.707705" lon="19.070557"><ele>540</ele></trkpt>
-    <trkpt lat="48.708085" lon="19.069524"><ele>548</ele></trkpt>
-    <trkpt lat="48.708151" lon="19.069090"><ele>549</ele></trkpt>
-    <trkpt lat="48.708222" lon="19.068059"><ele>545</ele></trkpt>
-    <trkpt lat="48.708465" lon="19.067080"><ele>545</ele></trkpt>
-    <trkpt lat="48.708557" lon="19.067009"><ele>542</ele></trkpt>
-    <trkpt lat="48.708566" lon="19.065557"><ele>549</ele></trkpt>
-    <trkpt lat="48.708534" lon="19.064109"><ele>566</ele></trkpt>
-    <trkpt lat="48.708640" lon="19.063516"><ele>566</ele></trkpt>
-    <trkpt lat="48.708884" lon="19.062953"><ele>564</ele></trkpt>
-    <trkpt lat="48.709208" lon="19.062417"><ele>567</ele></trkpt>
-    <trkpt lat="48.709049" lon="19.061580"><ele>578</ele></trkpt>
-    <trkpt lat="48.709026" lon="19.060909"><ele>583</ele></trkpt>
-    <trkpt lat="48.709090" lon="19.060531"><ele>581</ele></trkpt>
-    <trkpt lat="48.709272" lon="19.060311"><ele>578</ele></trkpt>
-    <trkpt lat="48.709231" lon="19.060123"><ele>581</ele></trkpt>
-    <trkpt lat="48.709097" lon="19.059887"><ele>588</ele></trkpt>
-    <trkpt lat="48.709068" lon="19.059731"><ele>591</ele></trkpt>
-    <trkpt lat="48.708885" lon="19.059378"><ele>591</ele></trkpt>
-    <trkpt lat="48.708782" lon="19.058677"><ele>598</ele></trkpt>
-    <trkpt lat="48.708885" lon="19.059378"><ele>591</ele></trkpt>
-    <trkpt lat="48.709068" lon="19.059731"><ele>591</ele></trkpt>
-    <trkpt lat="48.709097" lon="19.059887"><ele>588</ele></trkpt>
-    <trkpt lat="48.709231" lon="19.060123"><ele>581</ele></trkpt>
-    <trkpt lat="48.709272" lon="19.060311"><ele>578</ele></trkpt>
-    <trkpt lat="48.709090" lon="19.060531"><ele>581</ele></trkpt>
-    <trkpt lat="48.709026" lon="19.060909"><ele>583</ele></trkpt>
-    <trkpt lat="48.709049" lon="19.061580"><ele>578</ele></trkpt>
-    <trkpt lat="48.709208" lon="19.062417"><ele>567</ele></trkpt>
-    <trkpt lat="48.708884" lon="19.062953"><ele>564</ele></trkpt>
-    <trkpt lat="48.708640" lon="19.063516"><ele>566</ele></trkpt>
-    <trkpt lat="48.708534" lon="19.064109"><ele>566</ele></trkpt>
-    <trkpt lat="48.708566" lon="19.065557"><ele>549</ele></trkpt>
-    <trkpt lat="48.708557" lon="19.067009"><ele>542</ele></trkpt>
-    <trkpt lat="48.708465" lon="19.067080"><ele>545</ele></trkpt>
-    <trkpt lat="48.708222" lon="19.068059"><ele>545</ele></trkpt>
-    <trkpt lat="48.708151" lon="19.069090"><ele>549</ele></trkpt>
-    <trkpt lat="48.708085" lon="19.069524"><ele>548</ele></trkpt>
-    <trkpt lat="48.707705" lon="19.070557"><ele>540</ele></trkpt>
-    <trkpt lat="48.707291" lon="19.072020"><ele>537</ele></trkpt>
-    <trkpt lat="48.707220" lon="19.071989"><ele>538</ele></trkpt>
-    <trkpt lat="48.707178" lon="19.071915"><ele>540</ele></trkpt>
-    <trkpt lat="48.707102" lon="19.071556"><ele>546</ele></trkpt>
-    <trkpt lat="48.706897" lon="19.071160"><ele>552</ele></trkpt>
-    <trkpt lat="48.706679" lon="19.070999"><ele>557</ele></trkpt>
-    <trkpt lat="48.706390" lon="19.071010"><ele>564</ele></trkpt>
-    <trkpt lat="48.705883" lon="19.071127"><ele>580</ele></trkpt>
-    <trkpt lat="48.705473" lon="19.071130"><ele>585</ele></trkpt>
-    <trkpt lat="48.705303" lon="19.071173"><ele>587</ele></trkpt>
-    <trkpt lat="48.704901" lon="19.071524"><ele>599</ele></trkpt>
-    <trkpt lat="48.704302" lon="19.071905"><ele>619</ele></trkpt>
-    <trkpt lat="48.704155" lon="19.071901"><ele>620</ele></trkpt>
-    <trkpt lat="48.703365" lon="19.072201"><ele>641</ele></trkpt>
-    <trkpt lat="48.702928" lon="19.072722"><ele>660</ele></trkpt>
-    <trkpt lat="48.702714" lon="19.072909"><ele>671</ele></trkpt>
-    <trkpt lat="48.702630" lon="19.073432"><ele>669</ele></trkpt>
-    <trkpt lat="48.702409" lon="19.073851"><ele>670</ele></trkpt>
-    <trkpt lat="48.702261" lon="19.073997"><ele>670</ele></trkpt>
-    <trkpt lat="48.702128" lon="19.074395"><ele>663</ele></trkpt>
-    <trkpt lat="48.701932" lon="19.074709"><ele>659</ele></trkpt>
-    <trkpt lat="48.701860" lon="19.074922"><ele>659</ele></trkpt>
-    <trkpt lat="48.701819" lon="19.075299"><ele>657</ele></trkpt>
-    <trkpt lat="48.701799" lon="19.075682"><ele>661</ele></trkpt>
-    <trkpt lat="48.701924" lon="19.076570"><ele>668</ele></trkpt>
-    <trkpt lat="48.702056" lon="19.077007"><ele>677</ele></trkpt>
-    <trkpt lat="48.702321" lon="19.077378"><ele>680</ele></trkpt>
-    <trkpt lat="48.702450" lon="19.077920"><ele>682</ele></trkpt>
-    <trkpt lat="48.702405" lon="19.078248"><ele>679</ele></trkpt>
-    <trkpt lat="48.702393" lon="19.078661"><ele>679</ele></trkpt>
-    <trkpt lat="48.702256" lon="19.078942"><ele>681</ele></trkpt>
-    <trkpt lat="48.702083" lon="19.079163"><ele>681</ele></trkpt>
-    <trkpt lat="48.701975" lon="19.079452"><ele>679</ele></trkpt>
-    <trkpt lat="48.701816" lon="19.079532"><ele>677</ele></trkpt>
-    <trkpt lat="48.701355" lon="19.080171"><ele>672</ele></trkpt>
-    <trkpt lat="48.701221" lon="19.080238"><ele>670</ele></trkpt>
-    <trkpt lat="48.700935" lon="19.081550"><ele>658</ele></trkpt>
-    <trkpt lat="48.700968" lon="19.081841"><ele>656</ele></trkpt>
-    <trkpt lat="48.700901" lon="19.082499"><ele>651</ele></trkpt>
-    <trkpt lat="48.700849" lon="19.082728"><ele>648</ele></trkpt>
-    <trkpt lat="48.700340" lon="19.084235"><ele>638</ele></trkpt>
-    <trkpt lat="48.700226" lon="19.084817"><ele>634</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Malachovský vodopád</name><desc>malachovsky-vodopad-od-auta</desc><trkseg>
-    <trkpt lat="48.709470" lon="19.060635"><ele>573</ele></trkpt>
-    <trkpt lat="48.709420" lon="19.060388"><ele>575</ele></trkpt>
-    <trkpt lat="48.709315" lon="19.060119"><ele>581</ele></trkpt>
-    <trkpt lat="48.708921" lon="19.059487"><ele>592</ele></trkpt>
-    <trkpt lat="48.708852" lon="19.059246"><ele>593</ele></trkpt>
-    <trkpt lat="48.708782" lon="19.058677"><ele>598</ele></trkpt>
-    <trkpt lat="48.708852" lon="19.059246"><ele>593</ele></trkpt>
-    <trkpt lat="48.708921" lon="19.059487"><ele>592</ele></trkpt>
-    <trkpt lat="48.709315" lon="19.060119"><ele>581</ele></trkpt>
-    <trkpt lat="48.709420" lon="19.060388"><ele>575</ele></trkpt>
-    <trkpt lat="48.709470" lon="19.060635"><ele>573</ele></trkpt>
   </trkseg></trk>
   <trk><name>Malachovský vodopád</name><desc>malachovsky-vodopad-suchy-vrch-odb-na</desc><trkseg>
     <trkpt lat="48.723066" lon="19.066006"><ele>739</ele></trkpt>

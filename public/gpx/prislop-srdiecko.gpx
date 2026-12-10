@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Príslop</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Príslop</name><desc>prislop-srdiecko</desc><trkseg>
+  <metadata><name>Príslop (Demänovská Dolina)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Príslop (Demänovská Dolina)</name><desc>prislop-srdiecko</desc><trkseg>
     <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
     <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
     <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
@@ -156,7 +156,7 @@
     <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
     <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Príslop</name><desc>prislop-srdiecko-crmne</desc><trkseg>
+  <trk><name>Príslop (Demänovská Dolina)</name><desc>prislop-srdiecko-crmne</desc><trkseg>
     <trkpt lat="48.869647" lon="19.526429"><ele>641</ele></trkpt>
     <trkpt lat="48.870345" lon="19.526865"><ele>643</ele></trkpt>
     <trkpt lat="48.871204" lon="19.527533"><ele>652</ele></trkpt>
@@ -532,7 +532,7 @@
     <trkpt lat="48.870345" lon="19.526865"><ele>643</ele></trkpt>
     <trkpt lat="48.869647" lon="19.526429"><ele>641</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Príslop</name><desc>prislop-srdiecko-tale-hotel-partizan</desc><trkseg>
+  <trk><name>Príslop (Demänovská Dolina)</name><desc>prislop-srdiecko-tale-hotel-partizan</desc><trkseg>
     <trkpt lat="48.874313" lon="19.600767"><ele>719</ele></trkpt>
     <trkpt lat="48.874495" lon="19.600611"><ele>731</ele></trkpt>
     <trkpt lat="48.874727" lon="19.600207"><ele>749</ele></trkpt>
