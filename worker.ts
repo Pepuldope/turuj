@@ -17,10 +17,11 @@
 // worked out here too (DATA_ROUTES). scripts/fast-pages.mjs writes
 // the table of pages at build time.
 
+import { withBaseHeaders } from "./lib/baseHeaders";
+
 // Both files exist only after a build, so the type check (run before it in CI) may or may not see them.
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: written by opennextjs-cloudflare build
-import { withBaseHeaders } from "./lib/baseHeaders";
 import openNext from "./.open-next/worker.js";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: written by scripts/fast-pages.mjs
