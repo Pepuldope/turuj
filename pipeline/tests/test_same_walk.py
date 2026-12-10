@@ -5,7 +5,7 @@ from pipeline.trips import TripBuilder
 
 def builder():
     tb = object.__new__(TripBuilder)
-    tb.t, tb.report = {"same_walk_m": 30, "same_walk_share": 0.7, "short_on_route_share": 0.8}, {}
+    tb.t, tb.report = {"twin_route_m": 30, "twin_route_share": 0.7, "short_on_route_share": 0.8}, {}
     return tb
 
 

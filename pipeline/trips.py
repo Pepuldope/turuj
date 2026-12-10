@@ -837,17 +837,17 @@ class TripBuilder:
                 (main["slug"], main["destination"]["name"], rt.get("colour"), rt.get("ref"), rt.get("name"), rt.get("id")))
 
     def _along(self, a, b):
-        """Share of walk a that runs within same_walk_m of walk b."""
-        return float((cKDTree(self._walk_points(b)).query(self._walk_points(a))[0] <= self.t.get("same_walk_m", 30)).mean())
+        """Share of walk a that runs within twin_route_m of walk b."""
+        return float((cKDTree(self._walk_points(b)).query(self._walk_points(a))[0] <= self.t.get("twin_route_m", 30)).mean())
 
     def _same_walk(self, a, b):
-        """Both walks run along the other for most of their length (same_walk_share), or a is a short visit along
+        """Both walks run along the other for most of their length (twin_route_share), or a is a short visit along
         b from a car park b offers (Rozhľadňa na Kamzíku over a path beside b's: short_on_route_share)."""
         if a.get("_short") and a.get("parking"):
             parks = {p.get("osm") for p in [b.get("parking"), *(b.get("parking_alternatives") or [])] if p}
             if a["parking"].get("osm") in parks and self._along(a, b) >= self.t.get("short_on_route_share", 0.8):
                 return True
-        share = self.t.get("same_walk_share", 0.7)
+        share = self.t.get("twin_route_share", 0.7)
         return self._along(a, b) >= share and self._along(b, a) >= share
 
     def _distinct(self, kept, candidates):
