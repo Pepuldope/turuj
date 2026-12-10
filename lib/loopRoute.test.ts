@@ -8,18 +8,23 @@ const read = (slug: string) => JSON.parse(readFileSync(join(process.cwd(), "publ
 
 describe("loop routes", () => {
   it("come back by another route from the same start", () => {
-    const own = read("rozhladna-dubravka");
-    expect(loopPartner(own.slug, own.routes!)?.slug).toBe("rozhladna-dubravka-kubra-kyselka-ina-cesta");
+    const routes = read("rozhladna-dubravka").routes!;
+    // Found by the start, not by slug: which route is the main one can change (C281 made short visits main).
+    const other = routes.find((r) => r.slug === "rozhladna-dubravka-kubra-kyselka-ina-cesta")!;
+    const hike = routes.find((r) => r !== other && r.start_name === other.start_name)!;
+    expect(loopPartner(hike.slug, routes)?.slug).toBe(other.slug);
     // The short way from the upper car park starts elsewhere: never a way back.
-    expect(loopPartner("rozhladna-dubravka-od-auta", own.routes!)).toBeNull();
+    const short = routes.find((r) => r.start_name !== other.start_name && r.duration_min <= 45)!;
+    expect(loopPartner(short.slug, routes)).toBeNull();
     // Trenčiansky hrad's other path from Brezina runs mostly along the main one: not a loop.
     const hrad = read("trenciansky-hrad");
     expect(loopPartner(hrad.slug, hrad.routes!)).toBeNull();
   });
 
   it("go up one way and down the other, counted like the trip it starts from", () => {
-    const own = read("rozhladna-dubravka");
     const other = read("rozhladna-dubravka-kubra-kyselka-ina-cesta");
+    const hike = read("rozhladna-dubravka").routes!.find((r) => r.slug !== other.slug && r.start_name === other.start.name)!;
+    const own = read(hike.slug);
     const loop = loopTrip(own, other);
     expect(loop.route).toBe("okruh");
     expect(loop.path).toHaveLength(own.path.length + other.path.length - 1);
