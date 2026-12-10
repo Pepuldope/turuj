@@ -1285,6 +1285,8 @@ export const EN: Record<string, string> = {
   // The trip plan card (2026-11-11): four numbered choices.
   "Váš plán": "Your plan",
   "Kedy": "When",
+  "Kedy a s kým": "When and with whom",
+  "S deťmi": "With kids",
   "Kadiaľ pôjdete": "Which way",
   "Ako pôjdete": "Getting there",
   "Kde zaparkujete": "Where to park",
