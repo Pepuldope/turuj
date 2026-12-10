@@ -84,19 +84,6 @@
     <trkpt lat="48.620744" lon="20.099569"><ele>341</ele></trkpt>
     <trkpt lat="48.621270" lon="20.099370"><ele>340</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vyhliadka nad Železníkom</name><desc>nad-zeleznikom-od-auta</desc><trkseg>
-    <trkpt lat="48.621725" lon="20.113077"><ele>516</ele></trkpt>
-    <trkpt lat="48.622075" lon="20.112669"><ele>517</ele></trkpt>
-    <trkpt lat="48.622137" lon="20.112813"><ele>521</ele></trkpt>
-    <trkpt lat="48.622133" lon="20.113228"><ele>527</ele></trkpt>
-    <trkpt lat="48.622071" lon="20.113622"><ele>536</ele></trkpt>
-    <trkpt lat="48.621933" lon="20.113707"><ele>536</ele></trkpt>
-    <trkpt lat="48.622071" lon="20.113622"><ele>536</ele></trkpt>
-    <trkpt lat="48.622099" lon="20.113544"><ele>534</ele></trkpt>
-    <trkpt lat="48.622137" lon="20.112813"><ele>521</ele></trkpt>
-    <trkpt lat="48.622075" lon="20.112669"><ele>517</ele></trkpt>
-    <trkpt lat="48.621725" lon="20.113077"><ele>516</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Vyhliadka nad Železníkom</name><desc>nad-zeleznikom-prechadzka</desc><trkseg>
     <trkpt lat="48.621725" lon="20.113077"><ele>516</ele></trkpt>
     <trkpt lat="48.622075" lon="20.112669"><ele>517</ele></trkpt>

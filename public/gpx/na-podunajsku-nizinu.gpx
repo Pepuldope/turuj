@@ -2,25 +2,6 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Vyhliadka na Podunajskú nížinu</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Vyhliadka na Podunajskú nížinu</name><desc>na-podunajsku-nizinu</desc><trkseg>
-    <trkpt lat="48.412002" lon="18.791675"><ele>663</ele></trkpt>
-    <trkpt lat="48.411972" lon="18.791628"><ele>663</ele></trkpt>
-    <trkpt lat="48.412007" lon="18.791412"><ele>663</ele></trkpt>
-    <trkpt lat="48.411862" lon="18.791449"><ele>663</ele></trkpt>
-    <trkpt lat="48.411620" lon="18.791189"><ele>666</ele></trkpt>
-    <trkpt lat="48.411230" lon="18.790954"><ele>671</ele></trkpt>
-    <trkpt lat="48.411198" lon="18.790882"><ele>672</ele></trkpt>
-    <trkpt lat="48.411208" lon="18.790786"><ele>671</ele></trkpt>
-    <trkpt lat="48.410987" lon="18.790544"><ele>665</ele></trkpt>
-    <trkpt lat="48.411208" lon="18.790786"><ele>671</ele></trkpt>
-    <trkpt lat="48.411198" lon="18.790882"><ele>672</ele></trkpt>
-    <trkpt lat="48.411230" lon="18.790954"><ele>671</ele></trkpt>
-    <trkpt lat="48.411620" lon="18.791189"><ele>666</ele></trkpt>
-    <trkpt lat="48.411862" lon="18.791449"><ele>663</ele></trkpt>
-    <trkpt lat="48.412007" lon="18.791412"><ele>663</ele></trkpt>
-    <trkpt lat="48.411972" lon="18.791628"><ele>663</ele></trkpt>
-    <trkpt lat="48.412002" lon="18.791675"><ele>663</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Vyhliadka na Podunajskú nížinu</name><desc>na-podunajsku-nizinu-sedlo-lachtriska</desc><trkseg>
     <trkpt lat="48.409565" lon="18.755110"><ele>685</ele></trkpt>
     <trkpt lat="48.409401" lon="18.755241"><ele>684</ele></trkpt>
     <trkpt lat="48.409440" lon="18.755368"><ele>685</ele></trkpt>

@@ -389,19 +389,4 @@
     <trkpt lat="48.474221" lon="18.854606"><ele>811</ele></trkpt>
     <trkpt lat="48.474229" lon="18.855109"><ele>811</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Dolný Hodrušský tajch</name><desc>dolny-hodrussky-tajch-od-auta</desc><trkseg>
-    <trkpt lat="48.463555" lon="18.848918"><ele>538</ele></trkpt>
-    <trkpt lat="48.463658" lon="18.848915"><ele>536</ele></trkpt>
-    <trkpt lat="48.463800" lon="18.849158"><ele>534</ele></trkpt>
-    <trkpt lat="48.463656" lon="18.849358"><ele>533</ele></trkpt>
-    <trkpt lat="48.463556" lon="18.849673"><ele>535</ele></trkpt>
-    <trkpt lat="48.463581" lon="18.851148"><ele>541</ele></trkpt>
-    <trkpt lat="48.463487" lon="18.851654"><ele>544</ele></trkpt>
-    <trkpt lat="48.463581" lon="18.851148"><ele>541</ele></trkpt>
-    <trkpt lat="48.463556" lon="18.849673"><ele>535</ele></trkpt>
-    <trkpt lat="48.463656" lon="18.849358"><ele>533</ele></trkpt>
-    <trkpt lat="48.463800" lon="18.849158"><ele>534</ele></trkpt>
-    <trkpt lat="48.463658" lon="18.848915"><ele>536</ele></trkpt>
-    <trkpt lat="48.463555" lon="18.848918"><ele>538</ele></trkpt>
-  </trkseg></trk>
 </gpx>

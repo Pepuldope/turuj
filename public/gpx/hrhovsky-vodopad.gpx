@@ -2,27 +2,6 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrhovský vodopád</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrhovský vodopád</name><desc>hrhovsky-vodopad</desc><trkseg>
-    <trkpt lat="48.605934" lon="20.749433"><ele>208</ele></trkpt>
-    <trkpt lat="48.605862" lon="20.749433"><ele>207</ele></trkpt>
-    <trkpt lat="48.605763" lon="20.748744"><ele>208</ele></trkpt>
-    <trkpt lat="48.605642" lon="20.748249"><ele>208</ele></trkpt>
-    <trkpt lat="48.605826" lon="20.748237"><ele>209</ele></trkpt>
-    <trkpt lat="48.606226" lon="20.748358"><ele>211</ele></trkpt>
-    <trkpt lat="48.606494" lon="20.748280"><ele>212</ele></trkpt>
-    <trkpt lat="48.606688" lon="20.748078"><ele>214</ele></trkpt>
-    <trkpt lat="48.606949" lon="20.748188"><ele>216</ele></trkpt>
-    <trkpt lat="48.607400" lon="20.748145"><ele>217</ele></trkpt>
-    <trkpt lat="48.606949" lon="20.748188"><ele>216</ele></trkpt>
-    <trkpt lat="48.606688" lon="20.748078"><ele>214</ele></trkpt>
-    <trkpt lat="48.606494" lon="20.748280"><ele>212</ele></trkpt>
-    <trkpt lat="48.606226" lon="20.748358"><ele>211</ele></trkpt>
-    <trkpt lat="48.605826" lon="20.748237"><ele>209</ele></trkpt>
-    <trkpt lat="48.605642" lon="20.748249"><ele>208</ele></trkpt>
-    <trkpt lat="48.605763" lon="20.748744"><ele>208</ele></trkpt>
-    <trkpt lat="48.605862" lon="20.749433"><ele>207</ele></trkpt>
-    <trkpt lat="48.605934" lon="20.749433"><ele>208</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Hrhovský vodopád</name><desc>hrhovsky-vodopad-borka</desc><trkseg>
     <trkpt lat="48.630947" lon="20.764816"><ele>565</ele></trkpt>
     <trkpt lat="48.630595" lon="20.762979"><ele>560</ele></trkpt>
     <trkpt lat="48.630491" lon="20.762579"><ele>560</ele></trkpt>

@@ -110,33 +110,6 @@
     <trkpt lat="48.820567" lon="17.158525"><ele>166</ele></trkpt>
     <trkpt lat="48.821635" lon="17.157279"><ele>163</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Rozhľadňa na hrebeni</name><desc>rozhladna-na-hrebeni-od-auta</desc><trkseg>
-    <trkpt lat="48.805794" lon="17.166379"><ele>202</ele></trkpt>
-    <trkpt lat="48.804873" lon="17.167413"><ele>204</ele></trkpt>
-    <trkpt lat="48.803300" lon="17.169028"><ele>210</ele></trkpt>
-    <trkpt lat="48.803024" lon="17.169422"><ele>210</ele></trkpt>
-    <trkpt lat="48.802729" lon="17.169614"><ele>210</ele></trkpt>
-    <trkpt lat="48.802467" lon="17.169851"><ele>210</ele></trkpt>
-    <trkpt lat="48.802124" lon="17.170306"><ele>212</ele></trkpt>
-    <trkpt lat="48.801272" lon="17.171645"><ele>217</ele></trkpt>
-    <trkpt lat="48.800985" lon="17.171984"><ele>219</ele></trkpt>
-    <trkpt lat="48.800898" lon="17.172028"><ele>219</ele></trkpt>
-    <trkpt lat="48.800749" lon="17.172255"><ele>221</ele></trkpt>
-    <trkpt lat="48.800539" lon="17.172351"><ele>225</ele></trkpt>
-    <trkpt lat="48.800525" lon="17.172141"><ele>225</ele></trkpt>
-    <trkpt lat="48.800539" lon="17.172351"><ele>225</ele></trkpt>
-    <trkpt lat="48.800685" lon="17.172304"><ele>222</ele></trkpt>
-    <trkpt lat="48.800898" lon="17.172028"><ele>219</ele></trkpt>
-    <trkpt lat="48.800985" lon="17.171984"><ele>219</ele></trkpt>
-    <trkpt lat="48.801272" lon="17.171645"><ele>217</ele></trkpt>
-    <trkpt lat="48.802124" lon="17.170306"><ele>212</ele></trkpt>
-    <trkpt lat="48.802467" lon="17.169851"><ele>210</ele></trkpt>
-    <trkpt lat="48.802729" lon="17.169614"><ele>210</ele></trkpt>
-    <trkpt lat="48.803024" lon="17.169422"><ele>210</ele></trkpt>
-    <trkpt lat="48.803300" lon="17.169028"><ele>210</ele></trkpt>
-    <trkpt lat="48.804873" lon="17.167413"><ele>204</ele></trkpt>
-    <trkpt lat="48.805794" lon="17.166379"><ele>202</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Rozhľadňa na hrebeni</name><desc>rozhladna-na-hrebeni-skalica-kaplnka-sv</desc><trkseg>
     <trkpt lat="48.837499" lon="17.231382"><ele>193</ele></trkpt>
     <trkpt lat="48.837408" lon="17.231424"><ele>193</ele></trkpt>

@@ -436,47 +436,6 @@
     <trkpt lat="48.447939" lon="18.874802"><ele>821</ele></trkpt>
     <trkpt lat="48.447909" lon="18.874893"><ele>821</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vyhliadka nad Vlachovou</name><desc>nad-vlachovou-od-auta</desc><trkseg>
-    <trkpt lat="48.442459" lon="18.891538"><ele>591</ele></trkpt>
-    <trkpt lat="48.442285" lon="18.891506"><ele>592</ele></trkpt>
-    <trkpt lat="48.442161" lon="18.891416"><ele>592</ele></trkpt>
-    <trkpt lat="48.441973" lon="18.891091"><ele>592</ele></trkpt>
-    <trkpt lat="48.441907" lon="18.890733"><ele>597</ele></trkpt>
-    <trkpt lat="48.441823" lon="18.890748"><ele>600</ele></trkpt>
-    <trkpt lat="48.441765" lon="18.890703"><ele>603</ele></trkpt>
-    <trkpt lat="48.441756" lon="18.890426"><ele>610</ele></trkpt>
-    <trkpt lat="48.441686" lon="18.890002"><ele>621</ele></trkpt>
-    <trkpt lat="48.441652" lon="18.889566"><ele>624</ele></trkpt>
-    <trkpt lat="48.441544" lon="18.889314"><ele>630</ele></trkpt>
-    <trkpt lat="48.441407" lon="18.887902"><ele>644</ele></trkpt>
-    <trkpt lat="48.441534" lon="18.886810"><ele>644</ele></trkpt>
-    <trkpt lat="48.441567" lon="18.886110"><ele>640</ele></trkpt>
-    <trkpt lat="48.441485" lon="18.885825"><ele>642</ele></trkpt>
-    <trkpt lat="48.441331" lon="18.885691"><ele>644</ele></trkpt>
-    <trkpt lat="48.441286" lon="18.885599"><ele>645</ele></trkpt>
-    <trkpt lat="48.441286" lon="18.885503"><ele>646</ele></trkpt>
-    <trkpt lat="48.441145" lon="18.885697"><ele>642</ele></trkpt>
-    <trkpt lat="48.440948" lon="18.885748"><ele>639</ele></trkpt>
-    <trkpt lat="48.441145" lon="18.885697"><ele>642</ele></trkpt>
-    <trkpt lat="48.441286" lon="18.885503"><ele>646</ele></trkpt>
-    <trkpt lat="48.441286" lon="18.885599"><ele>645</ele></trkpt>
-    <trkpt lat="48.441331" lon="18.885691"><ele>644</ele></trkpt>
-    <trkpt lat="48.441485" lon="18.885825"><ele>642</ele></trkpt>
-    <trkpt lat="48.441567" lon="18.886110"><ele>640</ele></trkpt>
-    <trkpt lat="48.441534" lon="18.886810"><ele>644</ele></trkpt>
-    <trkpt lat="48.441407" lon="18.887902"><ele>644</ele></trkpt>
-    <trkpt lat="48.441544" lon="18.889314"><ele>630</ele></trkpt>
-    <trkpt lat="48.441652" lon="18.889566"><ele>624</ele></trkpt>
-    <trkpt lat="48.441686" lon="18.890002"><ele>621</ele></trkpt>
-    <trkpt lat="48.441756" lon="18.890426"><ele>610</ele></trkpt>
-    <trkpt lat="48.441765" lon="18.890703"><ele>603</ele></trkpt>
-    <trkpt lat="48.441823" lon="18.890748"><ele>600</ele></trkpt>
-    <trkpt lat="48.441907" lon="18.890733"><ele>597</ele></trkpt>
-    <trkpt lat="48.441973" lon="18.891091"><ele>592</ele></trkpt>
-    <trkpt lat="48.442161" lon="18.891416"><ele>592</ele></trkpt>
-    <trkpt lat="48.442285" lon="18.891506"><ele>592</ele></trkpt>
-    <trkpt lat="48.442459" lon="18.891538"><ele>591</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Vyhliadka nad Vlachovou</name><desc>nad-vlachovou-sedlo-krizna</desc><trkseg>
     <trkpt lat="48.417955" lon="18.859949"><ele>700</ele></trkpt>
     <trkpt lat="48.418196" lon="18.860135"><ele>702</ele></trkpt>

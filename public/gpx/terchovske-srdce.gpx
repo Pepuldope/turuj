@@ -64,44 +64,6 @@
     <trkpt lat="49.257639" lon="19.031377"><ele>516</ele></trkpt>
     <trkpt lat="49.257573" lon="19.031474"><ele>517</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Terchovské srdce</name><desc>terchovske-srdce-od-auta-2</desc><trkseg>
-    <trkpt lat="49.259856" lon="19.029447"><ele>528</ele></trkpt>
-    <trkpt lat="49.259746" lon="19.028984"><ele>529</ele></trkpt>
-    <trkpt lat="49.259756" lon="19.028685"><ele>530</ele></trkpt>
-    <trkpt lat="49.259799" lon="19.028449"><ele>532</ele></trkpt>
-    <trkpt lat="49.260149" lon="19.027175"><ele>547</ele></trkpt>
-    <trkpt lat="49.260451" lon="19.026330"><ele>552</ele></trkpt>
-    <trkpt lat="49.260584" lon="19.027654"><ele>575</ele></trkpt>
-    <trkpt lat="49.260636" lon="19.028590"><ele>580</ele></trkpt>
-    <trkpt lat="49.260680" lon="19.028778"><ele>581</ele></trkpt>
-    <trkpt lat="49.260804" lon="19.028952"><ele>585</ele></trkpt>
-    <trkpt lat="49.261067" lon="19.029105"><ele>595</ele></trkpt>
-    <trkpt lat="49.261403" lon="19.028994"><ele>603</ele></trkpt>
-    <trkpt lat="49.261457" lon="19.028919"><ele>604</ele></trkpt>
-    <trkpt lat="49.261317" lon="19.028644"><ele>609</ele></trkpt>
-    <trkpt lat="49.261280" lon="19.028465"><ele>609</ele></trkpt>
-    <trkpt lat="49.261320" lon="19.028249"><ele>612</ele></trkpt>
-    <trkpt lat="49.261409" lon="19.028091"><ele>614</ele></trkpt>
-    <trkpt lat="49.261389" lon="19.027894"><ele>614</ele></trkpt>
-    <trkpt lat="49.261409" lon="19.028091"><ele>614</ele></trkpt>
-    <trkpt lat="49.261320" lon="19.028249"><ele>612</ele></trkpt>
-    <trkpt lat="49.261280" lon="19.028465"><ele>609</ele></trkpt>
-    <trkpt lat="49.261317" lon="19.028644"><ele>609</ele></trkpt>
-    <trkpt lat="49.261454" lon="19.028889"><ele>605</ele></trkpt>
-    <trkpt lat="49.261436" lon="19.028974"><ele>603</ele></trkpt>
-    <trkpt lat="49.261166" lon="19.029090"><ele>598</ele></trkpt>
-    <trkpt lat="49.261042" lon="19.029100"><ele>594</ele></trkpt>
-    <trkpt lat="49.260804" lon="19.028952"><ele>585</ele></trkpt>
-    <trkpt lat="49.260680" lon="19.028778"><ele>581</ele></trkpt>
-    <trkpt lat="49.260636" lon="19.028590"><ele>580</ele></trkpt>
-    <trkpt lat="49.260584" lon="19.027654"><ele>575</ele></trkpt>
-    <trkpt lat="49.260451" lon="19.026330"><ele>552</ele></trkpt>
-    <trkpt lat="49.260149" lon="19.027175"><ele>547</ele></trkpt>
-    <trkpt lat="49.259799" lon="19.028449"><ele>532</ele></trkpt>
-    <trkpt lat="49.259756" lon="19.028685"><ele>530</ele></trkpt>
-    <trkpt lat="49.259746" lon="19.028984"><ele>529</ele></trkpt>
-    <trkpt lat="49.259856" lon="19.029447"><ele>528</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Terchovské srdce</name><desc>terchovske-srdce-prechadzka</desc><trkseg>
     <trkpt lat="49.256466" lon="19.031688"><ele>517</ele></trkpt>
     <trkpt lat="49.256490" lon="19.031839"><ele>518</ele></trkpt>

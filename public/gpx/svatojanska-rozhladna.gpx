@@ -226,41 +226,6 @@
     <trkpt lat="49.038057" lon="19.702097"><ele>628</ele></trkpt>
     <trkpt lat="49.037972" lon="19.701895"><ele>627</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Svätojánska rozhľadňa</name><desc>svatojanska-rozhladna-od-auta</desc><trkseg>
-    <trkpt lat="49.045023" lon="19.676997"><ele>648</ele></trkpt>
-    <trkpt lat="49.044941" lon="19.676966"><ele>649</ele></trkpt>
-    <trkpt lat="49.044889" lon="19.677194"><ele>649</ele></trkpt>
-    <trkpt lat="49.044272" lon="19.677671"><ele>647</ele></trkpt>
-    <trkpt lat="49.043891" lon="19.677553"><ele>647</ele></trkpt>
-    <trkpt lat="49.043779" lon="19.677998"><ele>644</ele></trkpt>
-    <trkpt lat="49.043292" lon="19.678490"><ele>647</ele></trkpt>
-    <trkpt lat="49.043092" lon="19.678737"><ele>647</ele></trkpt>
-    <trkpt lat="49.042918" lon="19.679036"><ele>653</ele></trkpt>
-    <trkpt lat="49.043180" lon="19.678977"><ele>651</ele></trkpt>
-    <trkpt lat="49.043190" lon="19.679192"><ele>656</ele></trkpt>
-    <trkpt lat="49.043096" lon="19.679461"><ele>665</ele></trkpt>
-    <trkpt lat="49.043023" lon="19.679488"><ele>666</ele></trkpt>
-    <trkpt lat="49.042788" lon="19.679904"><ele>687</ele></trkpt>
-    <trkpt lat="49.042734" lon="19.680196"><ele>701</ele></trkpt>
-    <trkpt lat="49.042768" lon="19.681000"><ele>722</ele></trkpt>
-    <trkpt lat="49.042914" lon="19.680722"><ele>713</ele></trkpt>
-    <trkpt lat="49.042768" lon="19.681000"><ele>722</ele></trkpt>
-    <trkpt lat="49.042734" lon="19.680196"><ele>701</ele></trkpt>
-    <trkpt lat="49.042788" lon="19.679904"><ele>687</ele></trkpt>
-    <trkpt lat="49.043023" lon="19.679488"><ele>666</ele></trkpt>
-    <trkpt lat="49.043096" lon="19.679461"><ele>665</ele></trkpt>
-    <trkpt lat="49.043190" lon="19.679192"><ele>656</ele></trkpt>
-    <trkpt lat="49.043180" lon="19.678977"><ele>651</ele></trkpt>
-    <trkpt lat="49.042918" lon="19.679036"><ele>653</ele></trkpt>
-    <trkpt lat="49.043092" lon="19.678737"><ele>647</ele></trkpt>
-    <trkpt lat="49.043292" lon="19.678490"><ele>647</ele></trkpt>
-    <trkpt lat="49.043779" lon="19.677998"><ele>644</ele></trkpt>
-    <trkpt lat="49.043891" lon="19.677553"><ele>647</ele></trkpt>
-    <trkpt lat="49.044272" lon="19.677671"><ele>647</ele></trkpt>
-    <trkpt lat="49.044889" lon="19.677194"><ele>649</ele></trkpt>
-    <trkpt lat="49.044941" lon="19.676966"><ele>649</ele></trkpt>
-    <trkpt lat="49.045023" lon="19.676997"><ele>648</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Svätojánska rozhľadňa</name><desc>svatojanska-rozhladna-prechadzka</desc><trkseg>
     <trkpt lat="49.045023" lon="19.676997"><ele>648</ele></trkpt>
     <trkpt lat="49.044941" lon="19.676966"><ele>649</ele></trkpt>
