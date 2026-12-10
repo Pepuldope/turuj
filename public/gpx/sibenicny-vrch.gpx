@@ -497,6 +497,79 @@
     <trkpt lat="48.653858" lon="18.910699"><ele>385</ele></trkpt>
     <trkpt lat="48.653908" lon="18.910492"><ele>385</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Šibeničný vrch</name><desc>sibenicny-vrch-od-auta</desc><trkseg>
+    <trkpt lat="48.586865" lon="18.860566"><ele>272</ele></trkpt>
+    <trkpt lat="48.587018" lon="18.860575"><ele>271</ele></trkpt>
+    <trkpt lat="48.587114" lon="18.860649"><ele>271</ele></trkpt>
+    <trkpt lat="48.587486" lon="18.861138"><ele>265</ele></trkpt>
+    <trkpt lat="48.587842" lon="18.861719"><ele>260</ele></trkpt>
+    <trkpt lat="48.587908" lon="18.861617"><ele>259</ele></trkpt>
+    <trkpt lat="48.590037" lon="18.865204"><ele>256</ele></trkpt>
+    <trkpt lat="48.590054" lon="18.865319"><ele>255</ele></trkpt>
+    <trkpt lat="48.590389" lon="18.866041"><ele>254</ele></trkpt>
+    <trkpt lat="48.590530" lon="18.866461"><ele>253</ele></trkpt>
+    <trkpt lat="48.590628" lon="18.867624"><ele>254</ele></trkpt>
+    <trkpt lat="48.590577" lon="18.867639"><ele>254</ele></trkpt>
+    <trkpt lat="48.590562" lon="18.868298"><ele>255</ele></trkpt>
+    <trkpt lat="48.590645" lon="18.868420"><ele>257</ele></trkpt>
+    <trkpt lat="48.590798" lon="18.868553"><ele>262</ele></trkpt>
+    <trkpt lat="48.590846" lon="18.868662"><ele>265</ele></trkpt>
+    <trkpt lat="48.590960" lon="18.868697"><ele>270</ele></trkpt>
+    <trkpt lat="48.591008" lon="18.868770"><ele>273</ele></trkpt>
+    <trkpt lat="48.591174" lon="18.868720"><ele>278</ele></trkpt>
+    <trkpt lat="48.591300" lon="18.868743"><ele>282</ele></trkpt>
+    <trkpt lat="48.591470" lon="18.868876"><ele>287</ele></trkpt>
+    <trkpt lat="48.591545" lon="18.868855"><ele>288</ele></trkpt>
+    <trkpt lat="48.591792" lon="18.868542"><ele>291</ele></trkpt>
+    <trkpt lat="48.591919" lon="18.868538"><ele>293</ele></trkpt>
+    <trkpt lat="48.592209" lon="18.868674"><ele>302</ele></trkpt>
+    <trkpt lat="48.592766" lon="18.869080"><ele>306</ele></trkpt>
+    <trkpt lat="48.593825" lon="18.869668"><ele>324</ele></trkpt>
+    <trkpt lat="48.594006" lon="18.869681"><ele>328</ele></trkpt>
+    <trkpt lat="48.594027" lon="18.869740"><ele>329</ele></trkpt>
+    <trkpt lat="48.593999" lon="18.869930"><ele>330</ele></trkpt>
+    <trkpt lat="48.593883" lon="18.870253"><ele>330</ele></trkpt>
+    <trkpt lat="48.593791" lon="18.870376"><ele>330</ele></trkpt>
+    <trkpt lat="48.593722" lon="18.870679"><ele>334</ele></trkpt>
+    <trkpt lat="48.593641" lon="18.870838"><ele>335</ele></trkpt>
+    <trkpt lat="48.593529" lon="18.871942"><ele>361</ele></trkpt>
+    <trkpt lat="48.593362" lon="18.873027"><ele>381</ele></trkpt>
+    <trkpt lat="48.593529" lon="18.871942"><ele>361</ele></trkpt>
+    <trkpt lat="48.593641" lon="18.870838"><ele>335</ele></trkpt>
+    <trkpt lat="48.593722" lon="18.870679"><ele>334</ele></trkpt>
+    <trkpt lat="48.593791" lon="18.870376"><ele>330</ele></trkpt>
+    <trkpt lat="48.593883" lon="18.870253"><ele>330</ele></trkpt>
+    <trkpt lat="48.593999" lon="18.869930"><ele>330</ele></trkpt>
+    <trkpt lat="48.594027" lon="18.869740"><ele>329</ele></trkpt>
+    <trkpt lat="48.594006" lon="18.869681"><ele>328</ele></trkpt>
+    <trkpt lat="48.593825" lon="18.869668"><ele>324</ele></trkpt>
+    <trkpt lat="48.592766" lon="18.869080"><ele>306</ele></trkpt>
+    <trkpt lat="48.592209" lon="18.868674"><ele>302</ele></trkpt>
+    <trkpt lat="48.591919" lon="18.868538"><ele>293</ele></trkpt>
+    <trkpt lat="48.591792" lon="18.868542"><ele>291</ele></trkpt>
+    <trkpt lat="48.591545" lon="18.868855"><ele>288</ele></trkpt>
+    <trkpt lat="48.591470" lon="18.868876"><ele>287</ele></trkpt>
+    <trkpt lat="48.591300" lon="18.868743"><ele>282</ele></trkpt>
+    <trkpt lat="48.591174" lon="18.868720"><ele>278</ele></trkpt>
+    <trkpt lat="48.591008" lon="18.868770"><ele>273</ele></trkpt>
+    <trkpt lat="48.590960" lon="18.868697"><ele>270</ele></trkpt>
+    <trkpt lat="48.590846" lon="18.868662"><ele>265</ele></trkpt>
+    <trkpt lat="48.590798" lon="18.868553"><ele>262</ele></trkpt>
+    <trkpt lat="48.590645" lon="18.868420"><ele>257</ele></trkpt>
+    <trkpt lat="48.590562" lon="18.868298"><ele>255</ele></trkpt>
+    <trkpt lat="48.590577" lon="18.867639"><ele>254</ele></trkpt>
+    <trkpt lat="48.590628" lon="18.867624"><ele>254</ele></trkpt>
+    <trkpt lat="48.590530" lon="18.866461"><ele>253</ele></trkpt>
+    <trkpt lat="48.590389" lon="18.866041"><ele>254</ele></trkpt>
+    <trkpt lat="48.590054" lon="18.865319"><ele>255</ele></trkpt>
+    <trkpt lat="48.590037" lon="18.865204"><ele>256</ele></trkpt>
+    <trkpt lat="48.587908" lon="18.861617"><ele>259</ele></trkpt>
+    <trkpt lat="48.587842" lon="18.861719"><ele>260</ele></trkpt>
+    <trkpt lat="48.587486" lon="18.861138"><ele>265</ele></trkpt>
+    <trkpt lat="48.587114" lon="18.860649"><ele>271</ele></trkpt>
+    <trkpt lat="48.587018" lon="18.860575"><ele>271</ele></trkpt>
+    <trkpt lat="48.586865" lon="18.860566"><ele>272</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Šibeničný vrch</name><desc>sibenicny-vrch-prechadzka</desc><trkseg>
     <trkpt lat="48.587379" lon="18.862872"><ele>255</ele></trkpt>
     <trkpt lat="48.587540" lon="18.862333"><ele>257</ele></trkpt>

@@ -214,6 +214,59 @@
     <trkpt lat="48.943855" lon="20.346953"><ele>592</ele></trkpt>
     <trkpt lat="48.943368" lon="20.346558"><ele>595</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Prielom Hornádu</name><desc>prielom-hornadu-od-auta</desc><trkseg>
+    <trkpt lat="48.971475" lon="20.404977"><ele>538</ele></trkpt>
+    <trkpt lat="48.971387" lon="20.405107"><ele>538</ele></trkpt>
+    <trkpt lat="48.971540" lon="20.405416"><ele>538</ele></trkpt>
+    <trkpt lat="48.971246" lon="20.405768"><ele>538</ele></trkpt>
+    <trkpt lat="48.971192" lon="20.405906"><ele>538</ele></trkpt>
+    <trkpt lat="48.971126" lon="20.405840"><ele>538</ele></trkpt>
+    <trkpt lat="48.970797" lon="20.405715"><ele>537</ele></trkpt>
+    <trkpt lat="48.970421" lon="20.405638"><ele>537</ele></trkpt>
+    <trkpt lat="48.967408" lon="20.406365"><ele>535</ele></trkpt>
+    <trkpt lat="48.967313" lon="20.406393"><ele>535</ele></trkpt>
+    <trkpt lat="48.967287" lon="20.406499"><ele>535</ele></trkpt>
+    <trkpt lat="48.966986" lon="20.406241"><ele>535</ele></trkpt>
+    <trkpt lat="48.966828" lon="20.406194"><ele>535</ele></trkpt>
+    <trkpt lat="48.965383" lon="20.406650"><ele>534</ele></trkpt>
+    <trkpt lat="48.964571" lon="20.406622"><ele>534</ele></trkpt>
+    <trkpt lat="48.964058" lon="20.406423"><ele>536</ele></trkpt>
+    <trkpt lat="48.963652" lon="20.406009"><ele>538</ele></trkpt>
+    <trkpt lat="48.963496" lon="20.405747"><ele>539</ele></trkpt>
+    <trkpt lat="48.963361" lon="20.405377"><ele>539</ele></trkpt>
+    <trkpt lat="48.963001" lon="20.404775"><ele>538</ele></trkpt>
+    <trkpt lat="48.962691" lon="20.403968"><ele>539</ele></trkpt>
+    <trkpt lat="48.962523" lon="20.403780"><ele>540</ele></trkpt>
+    <trkpt lat="48.962417" lon="20.403579"><ele>542</ele></trkpt>
+    <trkpt lat="48.962336" lon="20.403230"><ele>539</ele></trkpt>
+    <trkpt lat="48.962206" lon="20.402943"><ele>537</ele></trkpt>
+    <trkpt lat="48.962286" lon="20.402679"><ele>532</ele></trkpt>
+    <trkpt lat="48.962206" lon="20.402943"><ele>537</ele></trkpt>
+    <trkpt lat="48.962336" lon="20.403230"><ele>539</ele></trkpt>
+    <trkpt lat="48.962417" lon="20.403579"><ele>542</ele></trkpt>
+    <trkpt lat="48.962523" lon="20.403780"><ele>540</ele></trkpt>
+    <trkpt lat="48.962691" lon="20.403968"><ele>539</ele></trkpt>
+    <trkpt lat="48.963001" lon="20.404775"><ele>538</ele></trkpt>
+    <trkpt lat="48.963361" lon="20.405377"><ele>539</ele></trkpt>
+    <trkpt lat="48.963496" lon="20.405747"><ele>539</ele></trkpt>
+    <trkpt lat="48.963652" lon="20.406009"><ele>538</ele></trkpt>
+    <trkpt lat="48.964058" lon="20.406423"><ele>536</ele></trkpt>
+    <trkpt lat="48.964571" lon="20.406622"><ele>534</ele></trkpt>
+    <trkpt lat="48.965383" lon="20.406650"><ele>534</ele></trkpt>
+    <trkpt lat="48.966828" lon="20.406194"><ele>535</ele></trkpt>
+    <trkpt lat="48.966986" lon="20.406241"><ele>535</ele></trkpt>
+    <trkpt lat="48.967287" lon="20.406499"><ele>535</ele></trkpt>
+    <trkpt lat="48.967313" lon="20.406393"><ele>535</ele></trkpt>
+    <trkpt lat="48.967408" lon="20.406365"><ele>535</ele></trkpt>
+    <trkpt lat="48.970421" lon="20.405638"><ele>537</ele></trkpt>
+    <trkpt lat="48.970797" lon="20.405715"><ele>537</ele></trkpt>
+    <trkpt lat="48.971126" lon="20.405840"><ele>538</ele></trkpt>
+    <trkpt lat="48.971192" lon="20.405906"><ele>538</ele></trkpt>
+    <trkpt lat="48.971246" lon="20.405768"><ele>538</ele></trkpt>
+    <trkpt lat="48.971540" lon="20.405416"><ele>538</ele></trkpt>
+    <trkpt lat="48.971387" lon="20.405107"><ele>538</ele></trkpt>
+    <trkpt lat="48.971475" lon="20.404977"><ele>538</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Prielom Hornádu</name><desc>prielom-hornadu-spisske-tomasovce</desc><trkseg>
     <trkpt lat="48.960877" lon="20.471142"><ele>533</ele></trkpt>
     <trkpt lat="48.960856" lon="20.471180"><ele>533</ele></trkpt>

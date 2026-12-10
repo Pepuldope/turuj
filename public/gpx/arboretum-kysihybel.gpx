@@ -418,41 +418,4 @@
     <trkpt lat="48.470807" lon="18.944226"><ele>451</ele></trkpt>
     <trkpt lat="48.471193" lon="18.944263"><ele>450</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Arborétum Kysihýbeľ</name><desc>arboretum-kysihybel-od-auta-2</desc><trkseg>
-    <trkpt lat="48.451522" lon="18.926996"><ele>546</ele></trkpt>
-    <trkpt lat="48.451333" lon="18.927218"><ele>546</ele></trkpt>
-    <trkpt lat="48.451226" lon="18.927279"><ele>547</ele></trkpt>
-    <trkpt lat="48.451519" lon="18.927664"><ele>553</ele></trkpt>
-    <trkpt lat="48.451617" lon="18.927957"><ele>556</ele></trkpt>
-    <trkpt lat="48.451596" lon="18.928589"><ele>562</ele></trkpt>
-    <trkpt lat="48.451683" lon="18.929007"><ele>565</ele></trkpt>
-    <trkpt lat="48.451623" lon="18.930401"><ele>559</ele></trkpt>
-    <trkpt lat="48.451572" lon="18.930688"><ele>559</ele></trkpt>
-    <trkpt lat="48.451519" lon="18.930850"><ele>559</ele></trkpt>
-    <trkpt lat="48.451380" lon="18.931102"><ele>563</ele></trkpt>
-    <trkpt lat="48.450840" lon="18.931742"><ele>557</ele></trkpt>
-    <trkpt lat="48.450743" lon="18.931704"><ele>557</ele></trkpt>
-    <trkpt lat="48.450504" lon="18.931843"><ele>558</ele></trkpt>
-    <trkpt lat="48.450413" lon="18.931834"><ele>558</ele></trkpt>
-    <trkpt lat="48.450343" lon="18.931902"><ele>558</ele></trkpt>
-    <trkpt lat="48.450217" lon="18.931440"><ele>553</ele></trkpt>
-    <trkpt lat="48.450097" lon="18.931482"><ele>556</ele></trkpt>
-    <trkpt lat="48.450217" lon="18.931440"><ele>553</ele></trkpt>
-    <trkpt lat="48.450343" lon="18.931902"><ele>558</ele></trkpt>
-    <trkpt lat="48.450413" lon="18.931834"><ele>558</ele></trkpt>
-    <trkpt lat="48.450504" lon="18.931843"><ele>558</ele></trkpt>
-    <trkpt lat="48.450743" lon="18.931704"><ele>557</ele></trkpt>
-    <trkpt lat="48.450840" lon="18.931742"><ele>557</ele></trkpt>
-    <trkpt lat="48.451380" lon="18.931102"><ele>563</ele></trkpt>
-    <trkpt lat="48.451519" lon="18.930850"><ele>559</ele></trkpt>
-    <trkpt lat="48.451572" lon="18.930688"><ele>559</ele></trkpt>
-    <trkpt lat="48.451623" lon="18.930401"><ele>559</ele></trkpt>
-    <trkpt lat="48.451683" lon="18.929007"><ele>565</ele></trkpt>
-    <trkpt lat="48.451596" lon="18.928589"><ele>562</ele></trkpt>
-    <trkpt lat="48.451617" lon="18.927957"><ele>556</ele></trkpt>
-    <trkpt lat="48.451519" lon="18.927664"><ele>553</ele></trkpt>
-    <trkpt lat="48.451226" lon="18.927279"><ele>547</ele></trkpt>
-    <trkpt lat="48.451333" lon="18.927218"><ele>546</ele></trkpt>
-    <trkpt lat="48.451522" lon="18.926996"><ele>546</ele></trkpt>
-  </trkseg></trk>
 </gpx>

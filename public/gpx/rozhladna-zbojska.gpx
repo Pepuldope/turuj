@@ -66,21 +66,6 @@
     <trkpt lat="48.750471" lon="19.846161"><ele>795</ele></trkpt>
     <trkpt lat="48.750585" lon="19.846221"><ele>801</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Rozhľadňa Zbojská</name><desc>rozhladna-zbojska-od-auta</desc><trkseg>
-    <trkpt lat="48.743696" lon="19.850921"><ele>732</ele></trkpt>
-    <trkpt lat="48.743519" lon="19.850891"><ele>734</ele></trkpt>
-    <trkpt lat="48.742925" lon="19.850953"><ele>739</ele></trkpt>
-    <trkpt lat="48.742217" lon="19.850704"><ele>748</ele></trkpt>
-    <trkpt lat="48.742038" lon="19.850600"><ele>751</ele></trkpt>
-    <trkpt lat="48.741596" lon="19.850062"><ele>757</ele></trkpt>
-    <trkpt lat="48.740774" lon="19.850307"><ele>767</ele></trkpt>
-    <trkpt lat="48.741596" lon="19.850062"><ele>757</ele></trkpt>
-    <trkpt lat="48.742038" lon="19.850600"><ele>751</ele></trkpt>
-    <trkpt lat="48.742217" lon="19.850704"><ele>748</ele></trkpt>
-    <trkpt lat="48.742925" lon="19.850953"><ele>739</ele></trkpt>
-    <trkpt lat="48.743519" lon="19.850891"><ele>734</ele></trkpt>
-    <trkpt lat="48.743696" lon="19.850921"><ele>732</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Rozhľadňa Zbojská</name><desc>rozhladna-zbojska-tisovec-slavca</desc><trkseg>
     <trkpt lat="48.691907" lon="19.933107"><ele>433</ele></trkpt>
     <trkpt lat="48.691666" lon="19.933028"><ele>433</ele></trkpt>

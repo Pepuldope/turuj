@@ -541,4 +541,23 @@
     <trkpt lat="48.934034" lon="19.339255"><ele>771</ele></trkpt>
     <trkpt lat="48.934626" lon="19.340706"><ele>777</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Vodopád Nemcovô</name><desc>nemcovo-od-auta</desc><trkseg>
+    <trkpt lat="48.889730" lon="19.280437"><ele>809</ele></trkpt>
+    <trkpt lat="48.889626" lon="19.279221"><ele>812</ele></trkpt>
+    <trkpt lat="48.889130" lon="19.277130"><ele>806</ele></trkpt>
+    <trkpt lat="48.888970" lon="19.276588"><ele>801</ele></trkpt>
+    <trkpt lat="48.888680" lon="19.275201"><ele>790</ele></trkpt>
+    <trkpt lat="48.888662" lon="19.274637"><ele>783</ele></trkpt>
+    <trkpt lat="48.888769" lon="19.273925"><ele>784</ele></trkpt>
+    <trkpt lat="48.889058" lon="19.272938"><ele>789</ele></trkpt>
+    <trkpt lat="48.889446" lon="19.272015"><ele>768</ele></trkpt>
+    <trkpt lat="48.889058" lon="19.272938"><ele>789</ele></trkpt>
+    <trkpt lat="48.888769" lon="19.273925"><ele>784</ele></trkpt>
+    <trkpt lat="48.888662" lon="19.274637"><ele>783</ele></trkpt>
+    <trkpt lat="48.888680" lon="19.275201"><ele>790</ele></trkpt>
+    <trkpt lat="48.888970" lon="19.276588"><ele>801</ele></trkpt>
+    <trkpt lat="48.889130" lon="19.277130"><ele>806</ele></trkpt>
+    <trkpt lat="48.889626" lon="19.279221"><ele>812</ele></trkpt>
+    <trkpt lat="48.889730" lon="19.280437"><ele>809</ele></trkpt>
+  </trkseg></trk>
 </gpx>

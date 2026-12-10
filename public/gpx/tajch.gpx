@@ -529,6 +529,43 @@
     <trkpt lat="49.120917" lon="19.859238"><ele>852</ele></trkpt>
     <trkpt lat="49.120976" lon="19.859272"><ele>853</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Tajch</name><desc>tajch-od-auta</desc><trkseg>
+    <trkpt lat="49.133690" lon="19.792889"><ele>892</ele></trkpt>
+    <trkpt lat="49.134550" lon="19.792230"><ele>906</ele></trkpt>
+    <trkpt lat="49.134626" lon="19.792046"><ele>906</ele></trkpt>
+    <trkpt lat="49.134592" lon="19.791669"><ele>906</ele></trkpt>
+    <trkpt lat="49.134775" lon="19.791540"><ele>907</ele></trkpt>
+    <trkpt lat="49.135651" lon="19.791200"><ele>911</ele></trkpt>
+    <trkpt lat="49.135916" lon="19.791179"><ele>913</ele></trkpt>
+    <trkpt lat="49.136240" lon="19.791248"><ele>914</ele></trkpt>
+    <trkpt lat="49.136408" lon="19.791344"><ele>913</ele></trkpt>
+    <trkpt lat="49.136606" lon="19.791540"><ele>914</ele></trkpt>
+    <trkpt lat="49.137462" lon="19.792758"><ele>912</ele></trkpt>
+    <trkpt lat="49.137897" lon="19.793771"><ele>918</ele></trkpt>
+    <trkpt lat="49.138060" lon="19.793945"><ele>919</ele></trkpt>
+    <trkpt lat="49.138561" lon="19.794268"><ele>923</ele></trkpt>
+    <trkpt lat="49.139548" lon="19.795287"><ele>940</ele></trkpt>
+    <trkpt lat="49.140152" lon="19.795793"><ele>937</ele></trkpt>
+    <trkpt lat="49.140392" lon="19.795924"><ele>939</ele></trkpt>
+    <trkpt lat="49.140593" lon="19.795977"><ele>943</ele></trkpt>
+    <trkpt lat="49.140392" lon="19.795924"><ele>939</ele></trkpt>
+    <trkpt lat="49.140152" lon="19.795793"><ele>937</ele></trkpt>
+    <trkpt lat="49.139548" lon="19.795287"><ele>940</ele></trkpt>
+    <trkpt lat="49.138561" lon="19.794268"><ele>923</ele></trkpt>
+    <trkpt lat="49.138060" lon="19.793945"><ele>919</ele></trkpt>
+    <trkpt lat="49.137897" lon="19.793771"><ele>918</ele></trkpt>
+    <trkpt lat="49.137462" lon="19.792758"><ele>912</ele></trkpt>
+    <trkpt lat="49.136606" lon="19.791540"><ele>914</ele></trkpt>
+    <trkpt lat="49.136408" lon="19.791344"><ele>913</ele></trkpt>
+    <trkpt lat="49.136240" lon="19.791248"><ele>914</ele></trkpt>
+    <trkpt lat="49.135916" lon="19.791179"><ele>913</ele></trkpt>
+    <trkpt lat="49.135651" lon="19.791200"><ele>911</ele></trkpt>
+    <trkpt lat="49.134775" lon="19.791540"><ele>907</ele></trkpt>
+    <trkpt lat="49.134592" lon="19.791669"><ele>906</ele></trkpt>
+    <trkpt lat="49.134626" lon="19.792046"><ele>906</ele></trkpt>
+    <trkpt lat="49.134550" lon="19.792230"><ele>906</ele></trkpt>
+    <trkpt lat="49.133690" lon="19.792889"><ele>892</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Tajch</name><desc>tajch-pod-holym-vrchom-jedliny</desc><trkseg>
     <trkpt lat="49.134384" lon="19.746590"><ele>952</ele></trkpt>
     <trkpt lat="49.134491" lon="19.746898"><ele>956</ele></trkpt>

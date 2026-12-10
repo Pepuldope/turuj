@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "precheck": "npm run lint && npm run typecheck && npm test && npm run cf:build && node scripts/check-page-cache.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "count-unlinked": "vite-node --config vitest.config.ts scripts/count-unlinked.ts",
