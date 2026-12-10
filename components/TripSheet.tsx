@@ -267,7 +267,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
         <JsonLd data={trailJsonLd(detail, photo, town, lang, about, lang === "en" ? describeTripEn(trip, detail) : null, loopBack ? null : updated, (trip as { name_osm?: string }).name_osm)} />
         <TrackEvent name="trip_open" data={{ trail: trail.slug }} />
         <TripSeenFlag />
-        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-7 px-4 pt-4 pb-6 max-lg:[&_p]:leading-[1.55] md:max-w-[760px] lg:mx-0 lg:gap-5 lg:w-[460px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-contain">
+        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-7 px-4 pt-4 pb-6 max-lg:[&_p]:leading-[1.55] md:max-w-[760px] lg:mx-0 lg:gap-5 lg:w-[460px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain">
           <header className="relative -mx-4 -mt-4 flex min-h-[220px] shrink-0 flex-col justify-between sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
             {photo ? (
               <>

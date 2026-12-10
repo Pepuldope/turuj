@@ -119,11 +119,12 @@ body {
 }
 
 /* Desktop is a fixed two-pane layout (list scrolls, map stays): no rubber-band
-   bounce of the whole page, which dragged the map along at the top/bottom. */
+   bounce of the whole page, which dragged the map along at the top/bottom. Up and down only: sideways it
+   would also stop the two-finger swipe back in Chrome, Edge and Arc (Peter, 2026-12-10). */
 @media (min-width: 1024px) {
   html,
   body {
-    overscroll-behavior: none;
+    overscroll-behavior-y: none;
   }
 }
 

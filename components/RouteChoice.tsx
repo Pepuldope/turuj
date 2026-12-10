@@ -11,6 +11,7 @@ import { PlanStep } from "@/components/PlanStep";
 import { RouteRows, useRouteNumbers } from "@/components/RouteRows";
 import { routeLabel } from "@/components/routeBits";
 import { ShowMore, shownRows } from "@/components/ShowMore";
+import { UiIcon } from "@/components/UiIcon";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { routeNameIn } from "@/lib/lang";
 import { useTripSettings } from "@/lib/tripSettings";
@@ -97,7 +98,8 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
 /**
  * Under the routes, folded: trips of other places that walk by this goal. A backup for someone who didn't find
  * the walk they're after (the walk round the top of Kamzík is Posed's loop), so one quiet line until opened
- * (Peter, 2026-12-09/10: "didn't find the right route? Switch to this trip"; "a dropdown, it should not take much space").
+ * (Peter, 2026-12-09/10: "didn't find the right route? Switch to this trip"; "a dropdown, it should not take much space";
+ * picked design A, rows like the routes, inside the dropdown).
  */
 export function AlsoHereList({ trips }: { trips: AlsoHere[] }) {
   const t = useT();
@@ -117,11 +119,13 @@ export function AlsoHereList({ trips }: { trips: AlsoHere[] }) {
         </span>
         <span className="shrink-0 text-sm text-[var(--accent)]">{open ? `${t("Skryť")} ▴` : `${t("Ukázať")} ▾`}</span>
       </button>
+      {open && <p className="-mt-1 text-[13px] text-[var(--muted)]">{t("Ťuknutím otvoríte celý výlet.")}</p>}
       {open && (
         <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
           {trips.map((o) => (
             <li key={o.slug}>
               <LangLink href={`/trasa/${o.slug}`} className="flex min-h-11 items-center gap-2.5 px-3 py-2 hover:bg-[var(--segment-bg)]">
+                <UiIcon name="pin" className="text-[var(--accent)]" />
                 <span className="flex min-w-0 flex-col leading-snug">
                   <span className="text-[15px] font-bold">{o.name}</span>
                   {o.route_label ? <span className="text-[13px] text-[var(--muted)]">{routeNameIn(lang, o.route_label)}</span> : null}
