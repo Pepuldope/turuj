@@ -1,7 +1,7 @@
 "use client";
 
 import type { Closure } from "@/lib/types";
-import { activeClosures } from "@/lib/closures";
+import { activeClosures, closureRulesStale } from "@/lib/closures";
 import { formatDateSk } from "@/lib/format";
 import { useTripDay } from "@/lib/tripSettings";
 import { LangLink, useLang, useT } from "@/lib/i18n";
@@ -117,6 +117,18 @@ export function ClosureBanner({ closures, region = null, nearbyHref = "/" }: Pro
   const mostRecentlyVerified = closures.reduce((latest, c) =>
     c.verified_on > latest.verified_on ? c : latest
   );
+
+  // Rules nobody re-checked for over a year say so: an old date must not read as current knowledge.
+  if (closureRulesStale(mostRecentlyVerified.verified_on, checkDate)) {
+    return (
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--neutral-bg)] p-4">
+        <p className="font-semibold">{t("Stav chodníka neoverený")}</p>
+        <p className="text-sm text-[var(--muted)]">
+          {t("Pravidlá uzáver sme naposledy overili {date}. Pred túrou si stav overte u správy parku.", { date: formatDateSk(mostRecentlyVerified.verified_on, lang) })}
+        </p>
+      </div>
+    );
+  }
 
   return (
     // Neutral, not green: the date is when the rules were checked, and only seasonal

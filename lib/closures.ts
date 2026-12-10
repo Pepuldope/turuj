@@ -46,6 +46,17 @@ export function isClosureActive(closure: Closure, today: string): boolean {
   return now >= start || now <= end;
 }
 
+/** Closure rules last checked longer ago than this read as unverified, not as known (outside review A54). */
+export const STALE_AFTER_MONTHS = 13;
+
+/** True when rules verified on `verifiedOn` are too old to vouch for `today` (both ISO YYYY-MM-DD). */
+export function closureRulesStale(verifiedOn: string, today: string): boolean {
+  const v = parseDate(verifiedOn);
+  const months = v.m - 1 + STALE_AFTER_MONTHS;
+  const limit = `${v.y + Math.floor(months / 12)}-${String((months % 12) + 1).padStart(2, "0")}-${String(v.d).padStart(2, "0")}`;
+  return today > limit;
+}
+
 /** Returns the active closures for `today` (ISO YYYY-MM-DD), if any. */
 export function activeClosures(closures: Closure[], today: string): Closure[] {
   return closures.filter((c) => isClosureActive(c, today));

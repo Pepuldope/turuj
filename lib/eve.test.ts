@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closedUntilFor, eveAtFor, eveMessage, eveWanted } from "./eve";
+import { closedUntilFor, eveAtFor, eveJobFor, eveMessage, eveWanted } from "./eve";
 import type { EveJob } from "./eve";
 import type { WeatherForecast } from "./weather";
 import { clock, zonedDate } from "./zoned";
@@ -76,5 +76,28 @@ describe("closures covering the day", () => {
       { starts_on: "2026-06-01", ends_on: "2026-06-30" },
     ];
     expect(closedUntilFor("2026-11-08", rules)).toEqual(["2027-05-31"]);
+  });
+  it("judges a yearly rule by month and day, in any year (review A21)", () => {
+    const tanap = [{ kind: "rocna" as const, starts_on: "2026-11-01", ends_on: "2027-05-31" }];
+    expect(closedUntilFor("2027-11-08", tanap)).toEqual(["2028-05-31"]);
+    expect(closedUntilFor("2028-03-01", tanap)).toEqual(["2028-05-31"]);
+    expect(closedUntilFor("2028-07-01", tanap)).toEqual([]);
+    const once = [{ kind: "jednorazova" as const, starts_on: "2026-11-01", ends_on: "2026-11-30" }];
+    expect(closedUntilFor("2027-11-08", once)).toEqual([]);
+  });
+});
+
+describe("the evening reminder's leave-by time (review A22)", () => {
+  const trip = { name: "Kriváň", slug: "krivan", date: "2026-12-12" };
+  const sun = { lat: 49.16, lon: 19.99 };
+  const at = (h: number, m: number) => zonedDate(2026, 12, 12, h, m);
+  const base = { hikeStart: at(9, 0), hikeEnd: at(14, 0), sunrise: at(7, 30), segments: [{ start: at(8, 0) }] };
+  it("is rounded down to 5 minutes, like the trip page", () => {
+    expect(eveJobFor(trip, { ...base, latestStart: at(9, 58) }, sun, "sk", [])?.leave).toBe(at(9, 55).getTime());
+  });
+  it("is left out when the page calls the walk too long for the day", () => {
+    // Leaving at 6:55 puts the walk's start (an hour later) before sunrise.
+    expect(eveJobFor(trip, { ...base, latestStart: at(6, 0) }, sun, "sk", [])?.leave).toBeNull();
+    expect(eveJobFor(trip, { ...base, latestStart: at(4, 30), segments: [{ start: at(9, 0) }] }, sun, "sk", [])?.leave).toBeNull();
   });
 });
