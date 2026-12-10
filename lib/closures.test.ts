@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeClosures, isClosureActive } from "./closures";
+import { activeClosures, closureRulesStale, isClosureActive } from "./closures";
 import type { Closure } from "./types";
 
 function closure(kind: Closure["kind"], starts_on: string, ends_on: string, id = "c1"): Closure {
@@ -77,5 +77,14 @@ describe("activeClosures", () => {
     expect(activeClosures(list, "2026-03-15").map((c) => c.id)).toEqual(["a", "b"]);
     expect(activeClosures(list, "2026-07-15").map((c) => c.id)).toEqual(["c"]);
     expect(activeClosures(list, "2026-09-15")).toEqual([]);
+  });
+});
+
+describe("stale closure rules (review A54)", () => {
+  it("vouches for 13 months after the check, then not", () => {
+    expect(closureRulesStale("2026-10-31", "2027-11-30")).toBe(false);
+    expect(closureRulesStale("2026-10-31", "2027-12-01")).toBe(true);
+    expect(closureRulesStale("2026-12-15", "2028-01-15")).toBe(false);
+    expect(closureRulesStale("2026-12-15", "2028-01-16")).toBe(true);
   });
 });

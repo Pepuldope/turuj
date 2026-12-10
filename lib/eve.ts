@@ -4,6 +4,9 @@
 // its end date; with no data the closure line is left out (the trip page says "Stav chodníka neoverený").
 import { MONTH_SHORT_EN, tr } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
+import { isClosureActive } from "@/lib/closures";
+import { floorTo5, planTooLong } from "@/lib/days";
+import type { Closure } from "@/lib/types";
 import { skyKind, summarize, tripWeatherReport, weatherNotes } from "@/lib/weather";
 import type { WeatherForecast } from "@/lib/weather";
 import { clockShort, wallClock, zonedDate } from "@/lib/zoned";
@@ -41,10 +44,10 @@ export function eveAtFor(date: string): number | null {
 /** What the server needs for a plan's evening reminder; null when the day plan is not for that day. Used by the switch on the trip page and by moving a plan to another day. */
 export function eveJobFor(
   trip: { name: string; slug: string; key?: string; date: string },
-  plan: { hikeStart: Date; hikeEnd: Date; latestStart: Date },
+  plan: { hikeStart: Date; hikeEnd: Date; latestStart: Date; sunrise: Date; segments: { start: Date }[] },
   sun: { lat: number; lon: number },
   lang: Lang,
-  closures: { starts_on: string; ends_on: string }[],
+  closures: { starts_on: string; ends_on: string; kind?: Closure["kind"] }[],
 ): EveJob | null {
   if (new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(plan.hikeStart) !== trip.date) return null;
   return {
@@ -56,7 +59,10 @@ export function eveJobFor(
     lon: Math.round(sun.lon * 1e4) / 1e4,
     from: plan.hikeStart.getTime(),
     to: plan.hikeEnd.getTime(),
-    leave: plan.latestStart.getTime(),
+    // Rounded down to 5 min like the page, and none when the page calls the walk too long for the day (review A22).
+    leave: planTooLong(plan, ((plan.hikeStart.getTime() - (plan.segments[0]?.start ?? plan.hikeStart).getTime()) / 60_000) || null)
+      ? null
+      : floorTo5(plan.latestStart).getTime(),
     closedUntil: closedUntilFor(trip.date, closures),
   };
 }
@@ -123,7 +129,18 @@ export function isoDayOf(at: number): string {
   return `${w.y}-${String(w.mo).padStart(2, "0")}-${String(w.d).padStart(2, "0")}`;
 }
 
-/** Closure end dates that cover a day. `closures` is the trip's rule list. */
-export function closedUntilFor(date: string, closures: { starts_on: string; ends_on: string }[]): string[] {
-  return closures.filter((c) => c.starts_on <= date && date <= c.ends_on).map((c) => c.ends_on);
+/**
+ * Closure end dates that cover a day. `closures` is the trip's rule list. A yearly rule ("rocna") is judged
+ * by month and day, as on the trip page (lib/closures.ts), and its end is the next one after the day: with
+ * the stored years the reminder dropped "trasa je zatvorená" once the rule's year had passed (outside review A21).
+ */
+export function closedUntilFor(date: string, closures: { starts_on: string; ends_on: string; kind?: Closure["kind"] }[]): string[] {
+  return closures
+    .filter((c) => (c.kind === "rocna" ? isClosureActive(c as Closure, date) : c.starts_on <= date && date <= c.ends_on))
+    .map((c) => {
+      if (c.kind !== "rocna") return c.ends_on;
+      const end = c.ends_on.slice(5);
+      const year = Number(date.slice(0, 4)) + (end >= date.slice(5) ? 0 : 1);
+      return `${year}-${end}`;
+    });
 }

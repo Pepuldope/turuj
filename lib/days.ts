@@ -5,7 +5,7 @@
 import { SAFE_MARGIN_MIN } from "@/lib/dayPlan";
 import { getSunTimes } from "@/lib/sun";
 import type { LatLng } from "@/lib/types";
-import { wallClock, zonedDate } from "@/lib/zoned";
+import { hourOf, wallClock, zonedDate } from "@/lib/zoned";
 import type { Lang } from "@/lib/lang";
 
 const MIN = 60000;
@@ -153,6 +153,16 @@ export type FitStatus =
 
 /** Nobody leaves for a day trip at 3 a.m.: earlier latest departures don't count as fitting. */
 export const EARLIEST_DEPARTURE_HOUR = 5;
+
+/**
+ * Too long for the day's light: even leaving at first light (or before EARLIEST_DEPARTURE_HOUR) won't do.
+ * `leadMin` is the time from leaving to the start of the walk. One rule for the trip page and the evening
+ * reminder, which said "leave by 4:56" for a plan the page called too long (outside review A22).
+ */
+export function planTooLong(plan: { latestStart: Date; sunrise: Date }, leadMin: number | null): boolean {
+  const latest = floorTo5(plan.latestStart);
+  return latest.getTime() < plan.sunrise.getTime() - (leadMin ?? 0) * MIN || hourOf(latest) < EARLIEST_DEPARTURE_HOUR;
+}
 
 export interface DayFit {
   status: FitStatus;
