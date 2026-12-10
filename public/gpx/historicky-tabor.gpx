@@ -134,29 +134,4 @@
     <trkpt lat="49.300738" lon="20.693326"><ele>527</ele></trkpt>
     <trkpt lat="49.300613" lon="20.693575"><ele>527</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Historický tábor</name><desc>historicky-tabor-od-auta-2</desc><trkseg>
-    <trkpt lat="49.316720" lon="20.693372"><ele>599</ele></trkpt>
-    <trkpt lat="49.316786" lon="20.693205"><ele>598</ele></trkpt>
-    <trkpt lat="49.316867" lon="20.693251"><ele>600</ele></trkpt>
-    <trkpt lat="49.317064" lon="20.692581"><ele>597</ele></trkpt>
-    <trkpt lat="49.317141" lon="20.692521"><ele>598</ele></trkpt>
-    <trkpt lat="49.317487" lon="20.691191"><ele>589</ele></trkpt>
-    <trkpt lat="49.317747" lon="20.690356"><ele>581</ele></trkpt>
-    <trkpt lat="49.318047" lon="20.689747"><ele>575</ele></trkpt>
-    <trkpt lat="49.318287" lon="20.689385"><ele>573</ele></trkpt>
-    <trkpt lat="49.318490" lon="20.688681"><ele>568</ele></trkpt>
-    <trkpt lat="49.318628" lon="20.688747"><ele>569</ele></trkpt>
-    <trkpt lat="49.319438" lon="20.689487"><ele>574</ele></trkpt>
-    <trkpt lat="49.318628" lon="20.688747"><ele>569</ele></trkpt>
-    <trkpt lat="49.318490" lon="20.688681"><ele>568</ele></trkpt>
-    <trkpt lat="49.318287" lon="20.689385"><ele>573</ele></trkpt>
-    <trkpt lat="49.318047" lon="20.689747"><ele>575</ele></trkpt>
-    <trkpt lat="49.317747" lon="20.690356"><ele>581</ele></trkpt>
-    <trkpt lat="49.317487" lon="20.691191"><ele>589</ele></trkpt>
-    <trkpt lat="49.317141" lon="20.692521"><ele>598</ele></trkpt>
-    <trkpt lat="49.317064" lon="20.692581"><ele>597</ele></trkpt>
-    <trkpt lat="49.316867" lon="20.693251"><ele>600</ele></trkpt>
-    <trkpt lat="49.316786" lon="20.693205"><ele>598</ele></trkpt>
-    <trkpt lat="49.316720" lon="20.693372"><ele>599</ele></trkpt>
-  </trkseg></trk>
 </gpx>

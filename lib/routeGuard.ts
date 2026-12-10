@@ -20,7 +20,21 @@ export function fromOtherSite(req: Request): boolean {
   return site !== null && site !== "same-origin" && site !== "none";
 }
 
-type Binding = "ROUTE_LIMIT" | "COUNT_LIMIT" | "READ_LIMIT";
+type Binding = "ROUTE_LIMIT" | "COUNT_LIMIT" | "READ_LIMIT" | "WRITE_CEILING";
+
+/**
+ * The visitor's address as a limiter key: IPv4 as it is, IPv6 cut to its /64, the block one home or
+ * phone gets. A full IPv6 address gave one visitor unlimited keys (outside review A4, 6 Dec 2026).
+ */
+export function clientKey(ip: string | null): string {
+  if (!ip) return "unknown";
+  if (!ip.includes(":")) return ip;
+  const [head, tail = ""] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const full = ip.includes("::") ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return `${full.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
 
 async function limiter(binding: Binding): Promise<RateLimiter | null> {
   try {
@@ -34,7 +48,7 @@ async function limiter(binding: Binding): Promise<RateLimiter | null> {
 async function overLimit(req: Request, binding: Binding, prefix: string): Promise<boolean> {
   const rl = await limiter(binding);
   if (!rl) return false;
-  const ip = req.headers.get("CF-Connecting-IP") ?? "unknown";
+  const ip = clientKey(req.headers.get("CF-Connecting-IP"));
   try {
     const { success } = await rl.limit({ key: `${prefix}${ip}` });
     return !success;
@@ -58,7 +72,37 @@ export async function overRouteLimit(req: Request): Promise<Response | null> {
  * day's free database writes or reads.
  */
 export async function overCallLimit(req: Request, use: "visit" | "event" | "review" | "vylety" | "feedback" | "push" | "auth"): Promise<boolean> {
-  return overLimit(req, "COUNT_LIMIT", `${use}:`);
+  if (await overLimit(req, "COUNT_LIMIT", `${use}:`)) return true;
+  return ANON_WRITES.includes(use) && (await overCeiling());
+}
+
+/** The uses that write a row without a signed-in account. */
+const ANON_WRITES: string[] = ["visit", "event", "review", "feedback", "push"];
+
+/**
+ * One ceiling over all anonymous writes together (WRITE_CEILING, one key for everybody): each use had
+ * its own 60 a minute, so one address could write about 300 rows a minute and many addresses had no
+ * limit at all (outside review A4). Normal traffic writes about 600 rows a day.
+ */
+async function overCeiling(): Promise<boolean> {
+  const rl = await limiter("WRITE_CEILING");
+  if (!rl) return false;
+  try {
+    return !(await rl.limit({ key: "anon-writes" })).success;
+  } catch {
+    return false;
+  }
+}
+
+/** A signed-in account's own per-minute limit (sync), whatever address it comes from. */
+export async function overAccountLimit(accountId: string, use: "sync"): Promise<boolean> {
+  const rl = await limiter("COUNT_LIMIT");
+  if (!rl) return false;
+  try {
+    return !(await rl.limit({ key: `${use}:account:${accountId}` })).success;
+  } catch {
+    return false;
+  }
 }
 
 /**

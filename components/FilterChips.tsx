@@ -29,6 +29,8 @@ interface Props {
   activeDate?: string | null;
   /** Trip page: days whose walk gets rain, snow, fog or a storm, drawn under the day in the strip. */
   dayWeather?: Record<string, BadSky>;
+  /** Called once a day is picked (not when "Iný deň" only opens the strip): the home chip row closes. */
+  onPicked?: () => void;
 }
 
 const segment = "grid grid-cols-3 gap-[3px] rounded-xl bg-[var(--segment-bg)] p-[3px]";
@@ -43,7 +45,7 @@ function ChipDate({ iso, lang }: { iso: string; lang: Lang }) {
 }
 
 /** The day: Dnes, Zajtra, or Iný deň (two weeks to tap, and the full calendar). */
-export function FilterChips({ variant = "home", activeDate, dayWeather }: Props) {
+export function FilterChips({ variant = "home", activeDate, dayWeather, onPicked }: Props) {
   const { date, today, update } = useTripSettings();
   const t = useT();
   const lang = useLang();
@@ -66,6 +68,7 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
     setStripOpen(false);
     if (iso !== date) track("day_pick", { day });
     update({ date: iso });
+    onPicked?.();
   }
 
   // "Iný deň" is picked at once (the day after tomorrow), then the strip lets you move it.
@@ -185,6 +188,46 @@ export function FilterChips({ variant = "home", activeDate, dayWeather }: Props)
           </div>
         </div>
         )}
+      </Reveal>
+    </div>
+  );
+}
+
+const chip = (on: boolean) =>
+  `inline-flex h-11 items-center gap-1.5 rounded-full border px-3.5 text-[15px] font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+    on ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]" : "border-[var(--card-edge)] bg-[var(--card-bg)] text-[var(--foreground)]"
+  }`;
+
+/**
+ * Home's "Kedy" and "S deťmi" chips (outside review A33, Peter 10 Dec 2026 picked the chip row over hiding the
+ * kids icon): the list's times follow the day and the kids' pace, as the trip page does. The day chip opens the
+ * usual Dnes / Zajtra / Iný deň choice; S deťmi is the same setting as the trip page's "Idete s deťmi?".
+ */
+export function HomeChips() {
+  const { date, today, withKids, update } = useTripSettings();
+  const t = useT();
+  const lang = useLang();
+  const [open, setOpen] = useState(false);
+  const now = today ? isoDate(new Date()) : null;
+  const label = !date || !now ? t("Kedy") : date === now ? t("Dnes") : date === addDaysIso(now, 1) ? t("Zajtra") : shortDay(date, lang);
+  const named = !!date && !!now && (date === now || date === addDaysIso(now, 1));
+  return (
+    <div className="flex flex-col gap-2">
+      <div role="group" aria-label={t("Kedy a s kým")} className="flex flex-wrap gap-2">
+        <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className={chip(open)}>
+          <UiIcon name="cal" size={16} />
+          {label}
+          {named && date && lang === "sk" && <ChipDate iso={date} lang={lang} />}
+          <UiIcon name="down" size={14} />
+        </button>
+        <button type="button" aria-pressed={withKids} onClick={() => update({ withKids: !withKids, easier: !withKids })} className={chip(withKids)}>
+          <UiIcon name="kid" size={18} />
+          {t("S deťmi")}
+          {withKids && <UiIcon name="check" size={14} />}
+        </button>
+      </div>
+      <Reveal open={open}>
+        <FilterChips variant="home" onPicked={() => setOpen(false)} />
       </Reveal>
     </div>
   );

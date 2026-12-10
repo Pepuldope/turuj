@@ -972,6 +972,11 @@
     <trkpt lat="49.257628" lon="19.066885"><ele>569</ele></trkpt>
     <trkpt lat="49.257595" lon="19.066754"><ele>569</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Vrátna dolina</name><desc>vratna-dolina-od-auta</desc><trkseg>
+    <trkpt lat="49.229736" lon="19.035989"><ele>607</ele></trkpt>
+    <trkpt lat="49.229130" lon="19.035581"><ele>610</ele></trkpt>
+    <trkpt lat="49.229736" lon="19.035989"><ele>607</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Vrátna dolina</name><desc>vratna-dolina-sokolie-hreben-ina-cesta</desc><trkseg>
     <trkpt lat="49.238392" lon="19.027835"><ele>1039</ele></trkpt>
     <trkpt lat="49.238560" lon="19.027636"><ele>1050</ele></trkpt>

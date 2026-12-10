@@ -74,29 +74,6 @@
     <trkpt lat="48.808506" lon="21.966383"><ele>148</ele></trkpt>
     <trkpt lat="48.808496" lon="21.966434"><ele>148</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vinianske jazero</name><desc>vinianske-jazero-od-auta-2</desc><trkseg>
-    <trkpt lat="48.816318" lon="21.985752"><ele>208</ele></trkpt>
-    <trkpt lat="48.816217" lon="21.986194"><ele>209</ele></trkpt>
-    <trkpt lat="48.816247" lon="21.986343"><ele>209</ele></trkpt>
-    <trkpt lat="48.816181" lon="21.986424"><ele>211</ele></trkpt>
-    <trkpt lat="48.816209" lon="21.986567"><ele>211</ele></trkpt>
-    <trkpt lat="48.816179" lon="21.986868"><ele>213</ele></trkpt>
-    <trkpt lat="48.815990" lon="21.987609"><ele>219</ele></trkpt>
-    <trkpt lat="48.816025" lon="21.987876"><ele>217</ele></trkpt>
-    <trkpt lat="48.816077" lon="21.988058"><ele>215</ele></trkpt>
-    <trkpt lat="48.816149" lon="21.988179"><ele>213</ele></trkpt>
-    <trkpt lat="48.816840" lon="21.988892"><ele>209</ele></trkpt>
-    <trkpt lat="48.816149" lon="21.988179"><ele>213</ele></trkpt>
-    <trkpt lat="48.816077" lon="21.988058"><ele>215</ele></trkpt>
-    <trkpt lat="48.816025" lon="21.987876"><ele>217</ele></trkpt>
-    <trkpt lat="48.815990" lon="21.987609"><ele>219</ele></trkpt>
-    <trkpt lat="48.816179" lon="21.986868"><ele>213</ele></trkpt>
-    <trkpt lat="48.816209" lon="21.986567"><ele>211</ele></trkpt>
-    <trkpt lat="48.816181" lon="21.986424"><ele>211</ele></trkpt>
-    <trkpt lat="48.816247" lon="21.986343"><ele>209</ele></trkpt>
-    <trkpt lat="48.816217" lon="21.986194"><ele>209</ele></trkpt>
-    <trkpt lat="48.816318" lon="21.985752"><ele>208</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Vinianske jazero</name><desc>vinianske-jazero-pod-senderovom</desc><trkseg>
     <trkpt lat="48.805669" lon="21.992241"><ele>178</ele></trkpt>
     <trkpt lat="48.805990" lon="21.991934"><ele>181</ele></trkpt>

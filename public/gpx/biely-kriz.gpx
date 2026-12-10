@@ -570,11 +570,4 @@
     <trkpt lat="48.230060" lon="17.189433"><ele>172</ele></trkpt>
     <trkpt lat="48.229061" lon="17.191336"><ele>156</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Biely kríž z Krasnian</name><desc>biely-kriz-od-auta</desc><trkseg>
-    <trkpt lat="48.248411" lon="17.143303"><ele>507</ele></trkpt>
-    <trkpt lat="48.248234" lon="17.144046"><ele>509</ele></trkpt>
-    <trkpt lat="48.248426" lon="17.144199"><ele>509</ele></trkpt>
-    <trkpt lat="48.248234" lon="17.144046"><ele>509</ele></trkpt>
-    <trkpt lat="48.248411" lon="17.143303"><ele>507</ele></trkpt>
-  </trkseg></trk>
 </gpx>

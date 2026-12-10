@@ -86,37 +86,6 @@
     <trkpt lat="48.447432" lon="18.876184"><ele>805</ele></trkpt>
     <trkpt lat="48.447909" lon="18.874893"><ele>821</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Karol šachta</name><desc>karol-sachta-od-auta</desc><trkseg>
-    <trkpt lat="48.440084" lon="18.870918"><ele>685</ele></trkpt>
-    <trkpt lat="48.440050" lon="18.870884"><ele>686</ele></trkpt>
-    <trkpt lat="48.440026" lon="18.870928"><ele>684</ele></trkpt>
-    <trkpt lat="48.440244" lon="18.871207"><ele>678</ele></trkpt>
-    <trkpt lat="48.440440" lon="18.871672"><ele>676</ele></trkpt>
-    <trkpt lat="48.440723" lon="18.872696"><ele>675</ele></trkpt>
-    <trkpt lat="48.440981" lon="18.873477"><ele>667</ele></trkpt>
-    <trkpt lat="48.440767" lon="18.873514"><ele>666</ele></trkpt>
-    <trkpt lat="48.440431" lon="18.873443"><ele>663</ele></trkpt>
-    <trkpt lat="48.439978" lon="18.873448"><ele>656</ele></trkpt>
-    <trkpt lat="48.439391" lon="18.873320"><ele>646</ele></trkpt>
-    <trkpt lat="48.439320" lon="18.873358"><ele>645</ele></trkpt>
-    <trkpt lat="48.439220" lon="18.873500"><ele>642</ele></trkpt>
-    <trkpt lat="48.439057" lon="18.873876"><ele>641</ele></trkpt>
-    <trkpt lat="48.438670" lon="18.874230"><ele>640</ele></trkpt>
-    <trkpt lat="48.439057" lon="18.873876"><ele>641</ele></trkpt>
-    <trkpt lat="48.439220" lon="18.873500"><ele>642</ele></trkpt>
-    <trkpt lat="48.439320" lon="18.873358"><ele>645</ele></trkpt>
-    <trkpt lat="48.439391" lon="18.873320"><ele>646</ele></trkpt>
-    <trkpt lat="48.439978" lon="18.873448"><ele>656</ele></trkpt>
-    <trkpt lat="48.440431" lon="18.873443"><ele>663</ele></trkpt>
-    <trkpt lat="48.440767" lon="18.873514"><ele>666</ele></trkpt>
-    <trkpt lat="48.440981" lon="18.873477"><ele>667</ele></trkpt>
-    <trkpt lat="48.440723" lon="18.872696"><ele>675</ele></trkpt>
-    <trkpt lat="48.440440" lon="18.871672"><ele>676</ele></trkpt>
-    <trkpt lat="48.440244" lon="18.871207"><ele>678</ele></trkpt>
-    <trkpt lat="48.440026" lon="18.870928"><ele>684</ele></trkpt>
-    <trkpt lat="48.440050" lon="18.870884"><ele>686</ele></trkpt>
-    <trkpt lat="48.440084" lon="18.870918"><ele>685</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Karol šachta</name><desc>karol-sachta-sedlo-krizna</desc><trkseg>
     <trkpt lat="48.417955" lon="18.859949"><ele>700</ele></trkpt>
     <trkpt lat="48.418196" lon="18.860135"><ele>702</ele></trkpt>

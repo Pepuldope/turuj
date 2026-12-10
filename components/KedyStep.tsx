@@ -6,7 +6,6 @@ import type { CSSProperties, PointerEvent, ReactNode, RefObject } from "react";
 import { KedyDays } from "@/components/KedyDays";
 import { ScrollStrip } from "@/components/ScrollStrip";
 import { UiIcon } from "@/components/UiIcon";
-import { wetText } from "@/components/WeatherBlock";
 import type { TripWeather } from "@/components/WeatherBlock";
 import type { DayPlan } from "@/lib/dayPlan";
 import { activeClosures } from "@/lib/closures";
@@ -25,7 +24,6 @@ import {
   darkSpans,
   dayMinutes,
   dayTiles,
-  dryFix,
   hhmmToMin,
   keptAfterPick,
   kedyCards,
@@ -42,13 +40,14 @@ import {
 } from "@/lib/kedyTimeline";
 import type { BarPiece, KedyCandidate, KedyCard, KedyWarning, RowCell, WarnFix } from "@/lib/kedyTimeline";
 import { HOT_DAY, tempHint } from "@/lib/kedyTimeline";
+import { stepWarnings } from "@/lib/kedyWarnings";
 import { usePlanDay } from "@/lib/planDay";
 import { edgeScroll, latestThumbMin } from "@/lib/trackDrag";
 import { getSunTimes } from "@/lib/sun";
 import { useTripSettings } from "@/lib/tripSettings";
 import type { Closure, LatLng, TransitMode } from "@/lib/types";
 import type { BadSky, SkyKind } from "@/lib/weather";
-import { FORECAST_DAYS, tripWeatherReport, weatherNotes, frostAllDay } from "@/lib/weather";
+import { FORECAST_DAYS } from "@/lib/weather";
 import { badSkySvg, hourSkySvg, nightSkySvg } from "@/lib/weatherIcons";
 import { clock, clockShort } from "@/lib/zoned";
 
@@ -119,56 +118,9 @@ function sunForDay(at: LatLng | null) {
   };
 }
 
-/**
- * Each warning on its own (Peter, 2026-11-12: never rain, frost and after-dark in one box), with its cause and,
- * where there is one, its way out as a tap. Nothing the old step or the recap showed is dropped: the late start,
- * a start before sunrise, the TANAP daylight rule, rain or snow, storms, wind and frost. `cards` null: only the list is needed.
- * The ways out are times to set: departures with a leg (Peter, 2026-11-13), the walk start without one.
- */
-/** `dayFix`: the best dry day from the day tiles, offered when no drier time the same day exists. */
-export function kedyWarnings(p: KedyProps, t: T, lang: Lang, cards: KedyCard[] | null, dayFix: WarnFix | null = null): KedyWarning[] {
-  const plan = p.plan;
-  if (!plan || p.loading) return [];
-  const out: KedyWarning[] = [];
-  const current = hhmmToMin(clock(startTime(plan)));
-  const latest = latestSetStart(plan);
-  const untilFix: WarnFix | null = !p.tooLong && !p.latestPassed && hhmmToMin(clock(latest)) < current ? { kind: "time", start: clock(latest), way: "until" } : null;
-  // The first 5 minutes that put the walk at or after sunrise (with a leg: the departure that far before it).
-  const afterRise = new Date(Math.ceil((plan.sunrise.getTime() - (plan.hikeStart.getTime() - startTime(plan).getTime())) / (5 * MIN)) * 5 * MIN);
-  const afterFix: WarnFix = { kind: "time", start: clock(afterRise), way: "after" };
-
-  if (p.lateText) out.push({ key: "late", tone: "warn", text: p.lateText(clockShort(latest)), fix: untilFix });
-  if (plan.startsInDark) out.push({ key: "dark", tone: "warn", text: t("Túra začína pred východom slnka, vezmite si čelovku."), fix: afterFix });
-  if (p.tanapLate) {
-    out.push({
-      key: "tanap",
-      tone: "warn",
-      text:
-        p.tanapLate === "late"
-          ? t("V Tatranskom národnom parku (TANAP) sa mimo obcí smie chodiť len od východu do západu slnka. Vyrazte skôr alebo vyberte kratší výlet.")
-          : t("V Tatranskom národnom parku (TANAP) sa mimo obcí smie chodiť len od východu do západu slnka. Vyrazte až po východe slnka."),
-      fix: p.tanapLate === "late" ? untilFix : afterFix,
-    });
-  }
-
-  const below = p.weather.below;
-  if (below && !p.weather.loading) {
-    const notes = weatherNotes(below, p.weather.above, plan.hikeStart, plan.hikeEnd, lang);
-    const stormy = notes.some((n) => n.strong);
-    // By bus or train the window is the whole day out: waiting at a stop is outdoors too.
-    const from = p.transit ? plan.segments[0].start : plan.hikeStart;
-    const to = p.transit ? plan.segments[plan.segments.length - 1].end : plan.hikeEnd;
-    const wet = tripWeatherReport(below, p.weather.above, from, to, { from: plan.hikeStart, to: plan.hikeEnd }, lang)?.wet ?? null;
-    const dry = cards ? (dryFix(cards) ?? dayFix) : null;
-    if (wet && !stormy) out.push({ key: "wet", tone: "warn", text: wetText(wet, lang), fix: dry });
-    notes.forEach((n, i) => {
-      // Frost at every start of the day (winter): no time clears it, so it says what to take instead (Peter, 2 Dec 2026).
-      if (n.frost && frostAllDay(below, p.weather.above, plan.hikeStart, plan.hikeEnd, plan.sunrise, plan.sunset)) {
-        out.push({ key: "frost-all-day", tone: "warn", text: t("Mráz celý deň, iný čas to nezmení. Chodník môže byť zľadovatený, vezmite si teplé oblečenie a nesmeky."), fix: null, stuck: true });
-      } else out.push({ key: `weather-${i}`, tone: n.strong ? "danger" : "warn", text: n.text, fix: n.strong ? dry : null });
-    });
-  }
-  return out;
+/** The step's warnings (lib/kedyWarnings.ts, where they are tested: outside review A11). `t` is kept for the callers. */
+export function kedyWarnings(p: KedyProps, _t: T, lang: Lang, cards: KedyCard[] | null, dayFix: WarnFix | null = null): KedyWarning[] {
+  return stepWarnings(p, lang, cards, dayFix);
 }
 
 /**
@@ -916,7 +868,7 @@ export function KedyBody(p: KedyProps) {
               {card.selected && (
                 <>
                   <StartBlock plan={plan} strip={strip} cells={cells!} way={way} late={homeAfterSunset} onSet={setStart} onTyped={p.onTyped} />
-                  {!strip && <p className="text-sm text-[var(--muted)]">{p.weather.loading ? t("Načítavame predpoveď počasia…") : p.weather.strip ? t("Predpoveď na tento deň ešte nie je.") : ""}</p>}
+                  {!strip && <p className="text-sm text-[var(--muted)]">{p.weather.loading ? t("Načítavame predpoveď počasia…") : p.weather.strip ? t("Predpoveď na tento deň ešte nie je.") : p.weather.failed ? t("Predpoveď počasia sa nepodarilo načítať. Pred odchodom si ju pozrite inde.") : ""}</p>}
                   <Warnings warnings={warnings} cells={cells} leg={leg} onFix={apply} />
                   {limit && (
                     <p className="text-[13.5px] text-[var(--muted)]">

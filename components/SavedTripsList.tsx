@@ -396,9 +396,14 @@ function TripCard({
                 </div>
                 <p className="text-sm">
                   <span className="opacity-70">{t("koniec túry")} {formatTime(plan.hikeEnd)} </span>
-                  <span className={`font-medium ${good ? "text-[var(--ok)]" : "text-[var(--warn)]"}`}>
-                    {t(VERDICT_SHORT[plan.verdict])}
-                  </span>
+                  {/* No green "you'll make it" (decided 21 Oct, outside review A55): a fitting plan shows the sunset plainly. */}
+                  {good ? (
+                    <span className="opacity-70">
+                      · {t("západ slnka")} {formatTime(plan.sunset)}
+                    </span>
+                  ) : (
+                    <span className="font-medium text-[var(--warn)]">{t(VERDICT_SHORT[plan.verdict])}</span>
+                  )}
                 </p>
                 <SavedWeatherLines plan={plan} below={weather.below} above={weather.above} copyAt={weather.copyAt} missing={weather.missing} />
               </>

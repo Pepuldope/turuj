@@ -2,19 +2,20 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Castrum Salis - Soľný hrad</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Castrum Salis - Soľný hrad</name><desc>castrum-salis-solny-hrad</desc><trkseg>
-    <trkpt lat="48.979374" lon="21.274666"><ele>260</ele></trkpt>
-    <trkpt lat="48.979444" lon="21.274740"><ele>261</ele></trkpt>
-    <trkpt lat="48.979470" lon="21.274719"><ele>261</ele></trkpt>
-    <trkpt lat="48.979442" lon="21.274610"><ele>261</ele></trkpt>
-    <trkpt lat="48.979585" lon="21.274506"><ele>261</ele></trkpt>
-    <trkpt lat="48.979426" lon="21.273993"><ele>262</ele></trkpt>
-    <trkpt lat="48.979206" lon="21.273000"><ele>263</ele></trkpt>
-    <trkpt lat="48.978690" lon="21.270110"><ele>262</ele></trkpt>
-    <trkpt lat="48.978594" lon="21.269856"><ele>262</ele></trkpt>
-    <trkpt lat="48.977871" lon="21.268919"><ele>256</ele></trkpt>
-    <trkpt lat="48.977749" lon="21.268615"><ele>254</ele></trkpt>
-    <trkpt lat="48.977684" lon="21.268366"><ele>254</ele></trkpt>
-    <trkpt lat="48.977616" lon="21.267854"><ele>255</ele></trkpt>
+    <trkpt lat="48.972106" lon="21.259370"><ele>247</ele></trkpt>
+    <trkpt lat="48.974381" lon="21.261637"><ele>248</ele></trkpt>
+    <trkpt lat="48.974279" lon="21.261907"><ele>247</ele></trkpt>
+    <trkpt lat="48.974782" lon="21.262431"><ele>247</ele></trkpt>
+    <trkpt lat="48.974829" lon="21.262550"><ele>247</ele></trkpt>
+    <trkpt lat="48.974971" lon="21.262708"><ele>247</ele></trkpt>
+    <trkpt lat="48.975254" lon="21.262943"><ele>247</ele></trkpt>
+    <trkpt lat="48.975715" lon="21.263199"><ele>246</ele></trkpt>
+    <trkpt lat="48.977516" lon="21.263880"><ele>249</ele></trkpt>
+    <trkpt lat="48.977506" lon="21.264184"><ele>250</ele></trkpt>
+    <trkpt lat="48.977632" lon="21.264292"><ele>251</ele></trkpt>
+    <trkpt lat="48.977558" lon="21.264472"><ele>252</ele></trkpt>
+    <trkpt lat="48.977430" lon="21.265101"><ele>252</ele></trkpt>
+    <trkpt lat="48.977426" lon="21.265572"><ele>252</ele></trkpt>
     <trkpt lat="48.977461" lon="21.266054"><ele>252</ele></trkpt>
     <trkpt lat="48.977294" lon="21.266065"><ele>250</ele></trkpt>
     <trkpt lat="48.977387" lon="21.266808"><ele>253</ele></trkpt>
@@ -38,19 +39,20 @@
     <trkpt lat="48.977387" lon="21.266808"><ele>253</ele></trkpt>
     <trkpt lat="48.977294" lon="21.266065"><ele>250</ele></trkpt>
     <trkpt lat="48.977461" lon="21.266054"><ele>252</ele></trkpt>
-    <trkpt lat="48.977616" lon="21.267854"><ele>255</ele></trkpt>
-    <trkpt lat="48.977684" lon="21.268366"><ele>254</ele></trkpt>
-    <trkpt lat="48.977749" lon="21.268615"><ele>254</ele></trkpt>
-    <trkpt lat="48.977871" lon="21.268919"><ele>256</ele></trkpt>
-    <trkpt lat="48.978594" lon="21.269856"><ele>262</ele></trkpt>
-    <trkpt lat="48.978690" lon="21.270110"><ele>262</ele></trkpt>
-    <trkpt lat="48.979206" lon="21.273000"><ele>263</ele></trkpt>
-    <trkpt lat="48.979426" lon="21.273993"><ele>262</ele></trkpt>
-    <trkpt lat="48.979585" lon="21.274506"><ele>261</ele></trkpt>
-    <trkpt lat="48.979442" lon="21.274610"><ele>261</ele></trkpt>
-    <trkpt lat="48.979470" lon="21.274719"><ele>261</ele></trkpt>
-    <trkpt lat="48.979444" lon="21.274740"><ele>261</ele></trkpt>
-    <trkpt lat="48.979374" lon="21.274666"><ele>260</ele></trkpt>
+    <trkpt lat="48.977426" lon="21.265572"><ele>252</ele></trkpt>
+    <trkpt lat="48.977430" lon="21.265101"><ele>252</ele></trkpt>
+    <trkpt lat="48.977558" lon="21.264472"><ele>252</ele></trkpt>
+    <trkpt lat="48.977632" lon="21.264292"><ele>251</ele></trkpt>
+    <trkpt lat="48.977506" lon="21.264184"><ele>250</ele></trkpt>
+    <trkpt lat="48.977516" lon="21.263880"><ele>249</ele></trkpt>
+    <trkpt lat="48.975715" lon="21.263199"><ele>246</ele></trkpt>
+    <trkpt lat="48.975254" lon="21.262943"><ele>247</ele></trkpt>
+    <trkpt lat="48.974971" lon="21.262708"><ele>247</ele></trkpt>
+    <trkpt lat="48.974829" lon="21.262550"><ele>247</ele></trkpt>
+    <trkpt lat="48.974782" lon="21.262431"><ele>247</ele></trkpt>
+    <trkpt lat="48.974279" lon="21.261907"><ele>247</ele></trkpt>
+    <trkpt lat="48.974381" lon="21.261637"><ele>248</ele></trkpt>
+    <trkpt lat="48.972106" lon="21.259370"><ele>247</ele></trkpt>
   </trkseg></trk>
   <trk><name>Castrum Salis - Soľný hrad</name><desc>castrum-salis-solny-hrad-borkut</desc><trkseg>
     <trkpt lat="48.958965" lon="21.235426"><ele>249</ele></trkpt>

@@ -275,31 +275,6 @@
     <trkpt lat="48.510808" lon="18.789138"><ele>508</ele></trkpt>
     <trkpt lat="48.510827" lon="18.789341"><ele>510</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vodopád Vyhniansky travertín</name><desc>vyhniansky-travertin-od-auta-2</desc><trkseg>
-    <trkpt lat="48.506476" lon="18.790917"><ele>317</ele></trkpt>
-    <trkpt lat="48.505938" lon="18.790024"><ele>318</ele></trkpt>
-    <trkpt lat="48.505755" lon="18.789158"><ele>315</ele></trkpt>
-    <trkpt lat="48.505678" lon="18.788655"><ele>314</ele></trkpt>
-    <trkpt lat="48.505693" lon="18.788516"><ele>314</ele></trkpt>
-    <trkpt lat="48.505051" lon="18.787985"><ele>313</ele></trkpt>
-    <trkpt lat="48.504889" lon="18.787307"><ele>311</ele></trkpt>
-    <trkpt lat="48.504661" lon="18.787095"><ele>311</ele></trkpt>
-    <trkpt lat="48.504573" lon="18.787109"><ele>312</ele></trkpt>
-    <trkpt lat="48.504432" lon="18.787168"><ele>314</ele></trkpt>
-    <trkpt lat="48.504280" lon="18.787434"><ele>321</ele></trkpt>
-    <trkpt lat="48.504014" lon="18.787475"><ele>335</ele></trkpt>
-    <trkpt lat="48.504280" lon="18.787434"><ele>321</ele></trkpt>
-    <trkpt lat="48.504432" lon="18.787168"><ele>314</ele></trkpt>
-    <trkpt lat="48.504573" lon="18.787109"><ele>312</ele></trkpt>
-    <trkpt lat="48.504661" lon="18.787095"><ele>311</ele></trkpt>
-    <trkpt lat="48.504889" lon="18.787307"><ele>311</ele></trkpt>
-    <trkpt lat="48.505051" lon="18.787985"><ele>313</ele></trkpt>
-    <trkpt lat="48.505693" lon="18.788516"><ele>314</ele></trkpt>
-    <trkpt lat="48.505678" lon="18.788655"><ele>314</ele></trkpt>
-    <trkpt lat="48.505755" lon="18.789158"><ele>315</ele></trkpt>
-    <trkpt lat="48.505938" lon="18.790024"><ele>318</ele></trkpt>
-    <trkpt lat="48.506476" lon="18.790917"><ele>317</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Vodopád Vyhniansky travertín</name><desc>vyhniansky-travertin-stupy</desc><trkseg>
     <trkpt lat="48.512065" lon="18.777115"><ele>297</ele></trkpt>
     <trkpt lat="48.511910" lon="18.777084"><ele>304</ele></trkpt>

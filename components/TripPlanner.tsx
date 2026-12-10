@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { outsideDaylight } from "@/lib/dayPlan";
 import type { Verdict } from "@/lib/dayPlan";
-import { EARLIEST_DEPARTURE_HOUR, addDaysIso, dayAfterNa, dayStrip, floorTo5, longDay } from "@/lib/days";
+import { addDaysIso, dayAfterNa, dayStrip, floorTo5, longDay, planTooLong } from "@/lib/days";
 import { badDays } from "@/lib/weather";
 import { collectPlanWarnings } from "@/lib/planWarnings";
 import { PlanDayProvider } from "@/lib/planDay";
@@ -323,10 +323,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   // Only when the chosen start oversteps: one plain warning under the day, nothing otherwise.
   const late = plan !== null && (plan.verdict === "tight" || plan.verdict === "after-sunset" || plan.verdict === "after-dusk");
   // Too long for the day's light: even leaving at first light (or before EARLIEST_DEPARTURE_HOUR) won't do.
-  const tooLong =
-    plan !== null &&
-    latest !== null &&
-    (latest.getTime() < plan.sunrise.getTime() - (driveMin ?? 0) * 60_000 || hourOf(latest) < EARLIEST_DEPARTURE_HOUR);
+  const tooLong = plan !== null && planTooLong(plan, driveMin);
 
   // A time picked by hand that is far off a usual day out (back only in the dark, or leaving in the
   // middle of the night) is asked about once: change it to the latest good start, or keep it.

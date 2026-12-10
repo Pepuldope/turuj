@@ -59,7 +59,11 @@ DISTINCT_GOALS = {"vodopad", "pleso", "jaskyna", "hrad", "roklina"}  # two of th
 GORGE_VALLEY_FAME = 3
 GORGE_TOP_MAX_ELE = 1300  # m; a valley reaching higher is a mountain valley  # a plain "dolina" counts as a gorge when this many Wikipedias have it
 SHORT_LABEL = "Krátko od auta"  # a car park by the goal: look round the castle, no hike
-SHORT_KINDS = {"hrad", "jaskyna", "vodopad", "vyhliadka", "pleso", "ine"}
+# Peter 10 Dec 2026: a short visit only where the place itself fills an hour or two (castle grounds, a cave tour).
+# A waterfall, viewpoint or lake seen in 15 minutes is not a day out, so those keep only real walks.
+SHORT_KINDS = {"hrad", "jaskyna"}
+# Never a "small sight" for the temporary far-sight walk (C283): a peak or a hut is the hike itself.
+FAR_SKIP_KINDS = {"vrchol", "chata"}
 # Park near the top and walk round it (C269, Peter 9 Dec 2026: testers like parking at Kamzík's top and walking
 # about there more than going up and back): a loop from a car park by the goal, past it and back to the car.
 LOOP_LABEL = "Prechádzka hore"
@@ -153,6 +157,9 @@ class Candidate:
     score: float
     limits: dict | None = None  # per-place limits from the config `include:` list
     included: bool = False  # hand-picked in `include:`: skips the fame and valley checks
+
+
+KX_48 = 111_195.0 * math.cos(math.radians(48.7))  # metres per degree of longitude across Slovakia
 
 
 class TripBuilder:
@@ -680,7 +687,32 @@ class TripBuilder:
         others = [r for r in routes if r is not main]
         main["_others"] = [] if visit_only else others + self._alternatives_for(
             hike, [r for r in others if r is not hike], c.node, dest, c.region, routes, c.limits)
-        return main
+        return self._short_main(main, dest, c.score)
+
+    def _short_main(self, main, dest, score):
+        """A place whose main route takes hours while a visit from a car park by it or a walk round the top takes
+        a fraction of that: the short one is the main route, the hike another (Peter, 2026-12-10: Hrhovský vodopád
+        showed 6 h 30 min, 15 min from its car park). Not where config `main_start:` names the main route's start."""
+        if self.main_start.get(dest["osm"]):
+            return main
+        # A main route is a trip of its own: a 15-minute look at a waterfall is no day out (Peter, 2026-12-10), so
+        # only a walk of short_main_min_min or more (in practice the walk round the top) can take the main route.
+        short = [r for r in main["_others"] if (r.get("_short") or r.get("_loop"))
+                 and r["duration_min"] >= self.t.get("short_main_min_min", 60)]
+        if not short:
+            return main
+        best = min(short, key=lambda r: r["duration_min"])
+        if main["duration_min"] < self.t.get("short_main_ratio", 3) * best["duration_min"] or \
+                main["duration_min"] - best["duration_min"] < self.t.get("short_main_gap_min", 120):
+            return main
+        self.report.setdefault("short_main", []).append((main["slug"], main["duration_min"], best["duration_min"]))
+        best["_others"] = [main] + [r for r in main.pop("_others") if r is not best]
+        self._set_slug(best, main["slug"])  # the place keeps its address
+        self._set_slug(main, PENDING)  # the hike gets a route's address from its start (_finish_variants)
+        best["_known"], best["_score"] = main.get("_known", 0), score
+        best.pop("_short", None)
+        best.pop("_loop", None)
+        return best
 
     def routes_to(self, target, dest, region, ths, th_nodes, known=(), limits=None):
         """Good routes to `target` from different trailheads, cheapest first.
@@ -781,6 +813,60 @@ class TripBuilder:
         g = self.g
         e = g.edges(path) if len(path) > 1 else np.zeros(0, int)
         return {(min(a, b), max(a, b)): float(L) for a, b, L in zip(path[:-1], path[1:], g.edge_len[e])}
+
+    def _walk_points(self, t):
+        """A route's walk (the way up; a loop whole) as points every 15 m, in metres."""
+        if "_walk_xy" not in t:
+            p = t["path"] if t["route"] == "okruh" else t["path"][: t["turnaround_index"] + 1]
+            lats, lons, _ = resample([q[1] for q in p], [q[0] for q in p], 15.0)
+            t["_walk_xy"] = np.column_stack([lons * KX_48, lats * 111_195.0])
+        return t["_walk_xy"]
+
+    def _unused_trails(self, main, routes):
+        """Report only (route audit, Peter 2026-12-10): marked trails that reach the goal but that none of the
+        place's routes walks, the likely missing popular ways up."""
+        g, loc = self.g, main["destination"]["location"]
+        if g.routable_tree is None or not main.get("_path"):
+            return
+        near = set()
+        for i in g.routable_tree.query_ball_point(g.proj.xy([loc["lat"]], [loc["lon"]])[0], self.t.get("unused_trail_goal_m", 150)):
+            a = int(g.routable_nodes[i])
+            for b in g.G.indices[g.G.indptr[a]:g.G.indptr[a + 1]]:
+                near.update(g.ways[g.edge_way[g.edges([a, int(b)])[0]]].routes)
+        used = set()
+        for r in [main] + routes:
+            if r.get("_path") and len(r["_path"]) > 1:
+                for w in g.edge_way[g.edges(r["_path"])]:
+                    used.update(g.ways[w].routes)
+        for i in sorted(near - used):
+            rt = self.osm.routes[i]
+            self.report.setdefault("unused_trails", []).append(
+                (main["slug"], main["destination"]["name"], rt.get("colour"), rt.get("ref"), rt.get("name"), rt.get("id")))
+
+    def _along(self, a, b):
+        """Share of walk a that runs within twin_route_m of walk b."""
+        return float((cKDTree(self._walk_points(b)).query(self._walk_points(a))[0] <= self.t.get("twin_route_m", 30)).mean())
+
+    def _same_walk(self, a, b):
+        """Both walks run along the other for most of their length (twin_route_share), or a is a short visit along
+        b from a car park b offers (Rozhľadňa na Kamzíku over a path beside b's: short_on_route_share)."""
+        if a.get("_short") and a.get("parking"):
+            parks = {p.get("osm") for p in [b.get("parking"), *(b.get("parking_alternatives") or [])] if p}
+            if a["parking"].get("osm") in parks and self._along(a, b) >= self.t.get("short_on_route_share", 0.8):
+                return True
+        share = self.t.get("twin_route_share", 0.7)
+        return self._along(a, b) >= share and self._along(b, a) >= share
+
+    def _distinct(self, kept, candidates):
+        """The candidates, in order, without any that is the same walk as one kept or one before it."""
+        out = []
+        for r in candidates:
+            twin = next((k for k in kept + out if self._same_walk(r, k)), None)
+            if twin is None:
+                out.append(r)
+            else:
+                self.report.setdefault("same_walk", []).append((r["destination"]["name"], r["start"]["name"], twin["start"]["name"]))
+        return out
 
     def _on_a_route(self, path, park_osm, routes):
         """The walk runs along one of the routes (short_on_route_share of it), and that route offers this car park."""
@@ -1066,6 +1152,11 @@ class TripBuilder:
         finally:
             g.G.data[pos] = old
 
+    def _far_sight(self, main, routes, dest):
+        """A small sight (not a peak or a hut) whose every route takes far_sight_min or more (C283, temporary)."""
+        return dest["kind"] not in FAR_SKIP_KINDS and min(
+            [main["duration_min"]] + [r["duration_min"] for r in routes]) >= self.t.get("far_sight_min", 150)
+
     def short_visit(self, main, routes, target, dest, region, not_on_routes=False):
         """Park by the castle and look round it: a few hundred metres from a car park at the goal.
         Never the main route and only where the main route is a real walk; an option for people
@@ -1074,11 +1165,17 @@ class TripBuilder:
         not_on_routes: no visit that is the last stretch of a route the place has, from a car park that
         route already offers (Rozhľadňa na Kamzíku: "Krátko od auta" was the main route from the car park
         you can pick on it; Peter, 2026-12-10)."""
-        if dest["kind"] not in SHORT_KINDS or main["duration_min"] < self.t.get("short_main_min", 60):
+        # TEMPORARY (C283, Peter 10 Dec 2026, until the outside logic check reports): a small sight whose
+        # every route is a long hike (Hrhovský vodopád: 6 h 30 min, a car park 200 m away) also gets a walk
+        # from a car park near it, a little further out than at a castle.
+        far = self._far_sight(main, routes, dest)
+        if (dest["kind"] not in SHORT_KINDS and not far) or main["duration_min"] < self.t.get("short_main_min", 60):
             return None
         if any(r["duration_min"] <= self.t.get("short_max_min", 45) for r in routes):
             return None  # a short route is there already
-        g, max_m = self.g, self.t.get("short_walk_max_m", 800)
+        g = self.g
+        max_m = self.t.get("far_walk_max_m", 1500) if far else self.t.get("short_walk_max_m", 800)
+        max_min = self.t.get("far_max_min", 75) if far else self.t.get("short_max_min", 45)
         for d, f in self._rank_parks(self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], max_m), None):
             if self.car_ok and not self.car_ok(f):
                 continue
@@ -1098,8 +1195,10 @@ class TripBuilder:
                 name = KIND_PARKING.get(dest["kind"]) or (f"{near[0][1].name}, parkovisko" if near else f"{dest['name']}, parkovisko")
             st = self.make_start(name, f.lat, f.lon, None, f.osm, node)
             trip = self.make_trip(st, dest, path, region, curated=False, slug=PENDING)
-            if not trip or trip["duration_min"] > self.t.get("short_max_min", 45):
+            if not trip or trip["duration_min"] > max_min:
                 continue
+            if far:
+                self.report.setdefault("far_sight", []).append((dest["name"], trip["duration_min"]))
             trip["_known"] = 0
             trip["_short"] = True
             return trip
@@ -1192,7 +1291,14 @@ class TripBuilder:
         # always stays, last. The walk round the top comes on top of the cap: it must not push out
         # another way up (Kamzík's from Železná studnička, Veža na Vlášku's by bus).
         alts.sort(key=lambda r: r["_alt_of"] is not main)
-        keep = (alts[:1] + starts + alts[1:])[: self.t.get("max_routes_per_destination", 5) - 1 - len(short)] + short + loop
+        # A route that walks the same paths as one kept before it is the same walk, whatever its start or car park
+        # (Peter, 10 Dec 2026: Abrazná's other way was its main route a few metres over; Trojkráľová skala's walk
+        # round the top was its main route). Dropped before the cap, so it frees its place for another way.
+        ways, short, loop = self._distinct([main], alts[:1] + starts + alts[1:]), self._distinct([main], short), self._distinct([main], loop)
+        keep = ways[: self.t.get("max_routes_per_destination", 5) - 1 - len(short)]
+        short = self._distinct([main] + keep, short)
+        loop = self._distinct([main] + keep + short, loop)
+        keep = keep + short + loop
         out = []
         for r in keep:
             if r["slug"] == PENDING:
@@ -1201,8 +1307,9 @@ class TripBuilder:
             r["route_label"] = SHORT_LABEL if r.get("_short") else LOOP_LABEL if r.get("_loop") else "Iná cesta"
             r["region"], r["region_name"], r["protected_area"] = main["region"], main["region_name"], main["protected_area"]
             out.append(r)
+        self._unused_trails(main, out)
         for r in [main] + others:
-            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop"):
+            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_walk_xy"):
                 r.pop(k, None)
         if out:  # one route only: no route fields at all
             main["route_label"] = "Hlavná cesta"

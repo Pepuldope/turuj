@@ -333,6 +333,31 @@
     <trkpt lat="49.003058" lon="18.978681"><ele>493</ele></trkpt>
     <trkpt lat="49.002858" lon="18.979559"><ele>495</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Jasenská dolina</name><desc>jasenska-dolina-od-auta</desc><trkseg>
+    <trkpt lat="49.011640" lon="19.028709"><ele>585</ele></trkpt>
+    <trkpt lat="49.011684" lon="19.029402"><ele>584</ele></trkpt>
+    <trkpt lat="49.011668" lon="19.029932"><ele>586</ele></trkpt>
+    <trkpt lat="49.011740" lon="19.030271"><ele>587</ele></trkpt>
+    <trkpt lat="49.011877" lon="19.030613"><ele>584</ele></trkpt>
+    <trkpt lat="49.011952" lon="19.030595"><ele>582</ele></trkpt>
+    <trkpt lat="49.012047" lon="19.030499"><ele>587</ele></trkpt>
+    <trkpt lat="49.012127" lon="19.032517"><ele>602</ele></trkpt>
+    <trkpt lat="49.012301" lon="19.033398"><ele>601</ele></trkpt>
+    <trkpt lat="49.012648" lon="19.034623"><ele>604</ele></trkpt>
+    <trkpt lat="49.013073" lon="19.035832"><ele>601</ele></trkpt>
+    <trkpt lat="49.013154" lon="19.036247"><ele>601</ele></trkpt>
+    <trkpt lat="49.013073" lon="19.035832"><ele>601</ele></trkpt>
+    <trkpt lat="49.012648" lon="19.034623"><ele>604</ele></trkpt>
+    <trkpt lat="49.012301" lon="19.033398"><ele>601</ele></trkpt>
+    <trkpt lat="49.012127" lon="19.032517"><ele>602</ele></trkpt>
+    <trkpt lat="49.012047" lon="19.030499"><ele>587</ele></trkpt>
+    <trkpt lat="49.011952" lon="19.030595"><ele>582</ele></trkpt>
+    <trkpt lat="49.011877" lon="19.030613"><ele>584</ele></trkpt>
+    <trkpt lat="49.011740" lon="19.030271"><ele>587</ele></trkpt>
+    <trkpt lat="49.011668" lon="19.029932"><ele>586</ele></trkpt>
+    <trkpt lat="49.011684" lon="19.029402"><ele>584</ele></trkpt>
+    <trkpt lat="49.011640" lon="19.028709"><ele>585</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Jasenská dolina</name><desc>jasenska-dolina-sklabina</desc><trkseg>
     <trkpt lat="49.046324" lon="19.006491"><ele>490</ele></trkpt>
     <trkpt lat="49.046437" lon="19.007166"><ele>492</ele></trkpt>
