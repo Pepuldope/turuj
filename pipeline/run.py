@@ -167,6 +167,7 @@ def main(argv=None):
     tb.report["unresolved"] = unresolved
     log(f"bare car parks by a restaurant or cafe, ranked lower: {len(tb.report.get('guest_parking', []))}")
     log(f"routes dropped as the same walk as another route of the place: {len(tb.report.get('same_walk', []))}")
+    log(f"places whose short visit or walk round the top became the main route: {len(tb.report.get('short_main', []))}")
     unused = tb.report.get("unused_trails", [])
     log(f"marked trails reaching a goal that no route of the place walks: {len(unused)} in {len({u[0] for u in unused})} places")
     for u in unused:

@@ -683,7 +683,29 @@ class TripBuilder:
         others = [r for r in routes if r is not main]
         main["_others"] = [] if visit_only else others + self._alternatives_for(
             hike, [r for r in others if r is not hike], c.node, dest, c.region, routes, c.limits)
-        return main
+        return self._short_main(main, dest, c.score)
+
+    def _short_main(self, main, dest, score):
+        """A place whose main route takes hours while a visit from a car park by it or a walk round the top takes
+        a fraction of that: the short one is the main route, the hike another (Peter, 2026-12-10: Hrhovský vodopád
+        showed 6 h 30 min, 15 min from its car park). Not where config `main_start:` names the main route's start."""
+        if self.main_start.get(dest["osm"]):
+            return main
+        short = [r for r in main["_others"] if r.get("_short") or r.get("_loop")]
+        if not short:
+            return main
+        best = min(short, key=lambda r: r["duration_min"])
+        if main["duration_min"] < self.t.get("short_main_ratio", 3) * best["duration_min"] or \
+                main["duration_min"] - best["duration_min"] < self.t.get("short_main_gap_min", 120):
+            return main
+        self.report.setdefault("short_main", []).append((main["slug"], main["duration_min"], best["duration_min"]))
+        best["_others"] = [main] + [r for r in main.pop("_others") if r is not best]
+        self._set_slug(best, main["slug"])  # the place keeps its address
+        self._set_slug(main, PENDING)  # the hike gets a route's address from its start (_finish_variants)
+        best["_known"], best["_score"] = main.get("_known", 0), score
+        best.pop("_short", None)
+        best.pop("_loop", None)
+        return best
 
     def routes_to(self, target, dest, region, ths, th_nodes, known=(), limits=None):
         """Good routes to `target` from different trailheads, cheapest first.

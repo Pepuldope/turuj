@@ -146,6 +146,9 @@ trips:
   # ...but not when it is the last stretch of a route (this share of it) from a car park that route offers (Peter, 2026-12-10)
   short_on_route_share: 0.8
   # two routes of a place are the same walk when each runs this close to the other for this share of it (Peter, 2026-12-10)
+  # the short visit or walk round the top is the main route when the main takes this many times as long and this much longer (Peter, 2026-12-10)
+  short_main_ratio: 3
+  short_main_gap_min: 120
   same_walk_m: 30
   same_walk_share: 0.7
   # park near the top and walk round it ("Prechádzka hore", C269): a loop from a car park at most
