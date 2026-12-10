@@ -149,6 +149,7 @@ trips:
   # the short visit or walk round the top is the main route when the main takes this many times as long and this much longer (Peter, 2026-12-10)
   short_main_ratio: 3
   short_main_gap_min: 120
+  short_main_min_min: 60
   twin_route_m: 30
   twin_route_share: 0.7
   # park near the top and walk round it ("Prechádzka hore", C269): a loop from a car park at most

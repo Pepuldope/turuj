@@ -691,7 +691,10 @@ class TripBuilder:
         showed 6 h 30 min, 15 min from its car park). Not where config `main_start:` names the main route's start."""
         if self.main_start.get(dest["osm"]):
             return main
-        short = [r for r in main["_others"] if r.get("_short") or r.get("_loop")]
+        # A main route is a trip of its own: a 15-minute look at a waterfall is no day out (Peter, 2026-12-10), so
+        # only a walk of short_main_min_min or more (in practice the walk round the top) can take the main route.
+        short = [r for r in main["_others"] if (r.get("_short") or r.get("_loop"))
+                 and r["duration_min"] >= self.t.get("short_main_min_min", 60)]
         if not short:
             return main
         best = min(short, key=lambda r: r["duration_min"])
