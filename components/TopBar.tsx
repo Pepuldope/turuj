@@ -345,9 +345,8 @@ const ERRORS: Record<string, string> = {
   mail: "Email sa nepodarilo poslať. Skúste to neskôr.",
   today: "Dnes sme už poslali priveľa kódov. Prihláste sa heslom alebo cez Google, alebo to skúste zajtra.",
   pw: "Heslo musí mať aspoň 8 znakov.",
-  wrongpw: "Email alebo heslo nesedí.",
+  wrongpw: "Email alebo heslo nesedí. Ak ste sa doteraz prihlasovali cez Google alebo kódom, nastavte si heslo cez „Zabudli ste heslo?“.",
   locked: "Priveľa pokusov. Skúste o 15 minút alebo si nastavte nové heslo.",
-  nopw: "Tento účet ešte nemá heslo. Nastavte si ho cez „Zabudli ste heslo?“ alebo sa prihláste cez Google.",
 };
 
 /** login and signup are the two tabs; reset ("Zabudli ste heslo?") and code (sign in by email code) hang off login. */

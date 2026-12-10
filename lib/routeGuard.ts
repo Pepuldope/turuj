@@ -14,10 +14,29 @@ interface RateLimiter {
 /** Wait this long after hitting the limit (the limiter counts per minute). */
 const LIMIT_RETRY_S = 60;
 
-/** A request from another site's page (the browser says so); scripts and our own pages pass. */
+/**
+ * A request from another site's page (the browser says so); scripts and our own pages pass. Browsers
+ * without Sec-Fetch-Site (older Safari) still send Origin on a POST: a foreign one counts too
+ * (outside review A48, 6 Dec 2026).
+ */
 export function fromOtherSite(req: Request): boolean {
   const site = req.headers.get("Sec-Fetch-Site");
-  return site !== null && site !== "same-origin" && site !== "none";
+  if (site !== null) return site !== "same-origin" && site !== "none";
+  const origin = req.headers.get("Origin");
+  if (!origin || origin === "null") return origin === "null";
+  try {
+    return new URL(origin).host !== new URL(req.url).host;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Sign-in forms post JSON, which another site's plain HTML form can't send without the browser asking
+ * first; anything else is refused (A48: login CSRF).
+ */
+export function notJson(req: Request): boolean {
+  return !(req.headers.get("Content-Type") ?? "").toLowerCase().startsWith("application/json");
 }
 
 type Binding = "ROUTE_LIMIT" | "COUNT_LIMIT" | "READ_LIMIT" | "WRITE_CEILING";
@@ -119,3 +138,9 @@ export const TOO_MANY = () =>
   Response.json({ error: "Príliš veľa požiadaviek naraz, skúste o chvíľu." }, { status: 429, headers: { "Retry-After": String(LIMIT_RETRY_S) } });
 
 export const OTHER_SITE = () => Response.json({ error: "only for turuj pages" }, { status: 403 });
+
+/** The body says it is longer than `max` bytes: refused before reading it (outside review A53, 6 Dec 2026). */
+export function declaredTooBig(req: Request, max: number): boolean {
+  const n = Number(req.headers.get("Content-Length"));
+  return Number.isFinite(n) && n > max;
+}

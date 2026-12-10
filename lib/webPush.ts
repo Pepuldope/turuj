@@ -90,7 +90,9 @@ export async function encryptFor(sub: PushSub, message: string, salt = crypto.ge
 }
 
 /** Push services we send to. Anything else is refused, so the server only ever calls these. */
-const PUSH_HOSTS = [/\.googleapis\.com$/, /\.push\.apple\.com$/, /\.mozilla\.com$/, /\.notify\.windows\.com$/, /^push\.services\.mozilla\.com$/];
+// Exact hosts where we can (outside review A52, 6 Dec 2026: any *.googleapis.com or *.mozilla.com was
+// let through); Windows hands out numbered wns2-xx hosts, so that one stays a pattern.
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^web\.push\.apple\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^push\.services\.mozilla\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/];
 
 export function isPushEndpoint(endpoint: string): boolean {
   try {
@@ -107,6 +109,8 @@ export async function sendPush(sub: PushSub, message: string, keys: VapidKeys, n
   try {
     const res = await fetch(sub.endpoint, {
       method: "POST",
+      // A push service never needs to send us elsewhere: a redirect is not followed (A52).
+      redirect: "manual",
       headers: {
         Authorization: await vapidAuth(sub.endpoint, keys, now),
         "Content-Encoding": "aes128gcm",

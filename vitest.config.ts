@@ -9,6 +9,7 @@ export default defineConfig({
     environment: "node",
     include: ["lib/**/*.test.ts"],
     // Local wall-clock times in tests are Slovak, like the users'.
-    env: { TZ: "Europe/Bratislava" },
+    // CI runs the suite a second time with TEST_TZ=America/New_York: no code may lean on the machine's own zone (outside review A37).
+    env: { TZ: process.env.TEST_TZ ?? "Europe/Bratislava" },
   },
 });
