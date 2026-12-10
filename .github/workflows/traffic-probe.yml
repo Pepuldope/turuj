@@ -1,0 +1,20 @@
+name: Traffic probe (temporary)
+# One-off read-only check of /api/statistiky daily counts (10 Dec re-check). Remove after use.
+on:
+  push:
+    branches: ["claude/traffic-probe-*"]
+    paths: [".github/workflows/traffic-probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS --retry 3 https://turuj.sk/api/statistiky -o s.json
+          python3 - <<'P'
+          import json
+          d = json.load(open("s.json"))
+          print("KEYS", list(d))
+          days = d.get("days")
+          print("DAYS", json.dumps(days)[-4000:])
+          print("MONTHS", json.dumps(d.get("months"))[-1500:])
+          P
