@@ -302,8 +302,14 @@
     <trkpt lat="48.465227" lon="18.900137"><ele>657</ele></trkpt>
     <trkpt lat="48.465885" lon="18.899970"><ele>644</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vyhliadka na Drieňovú</name><desc>na-drienovu-od-auta-2</desc><trkseg>
-    <trkpt lat="48.461739" lon="18.907924"><ele>623</ele></trkpt>
+  <trk><name>Vyhliadka na Drieňovú</name><desc>na-drienovu-od-auta-3</desc><trkseg>
+    <trkpt lat="48.462122" lon="18.907744"><ele>628</ele></trkpt>
+    <trkpt lat="48.462158" lon="18.908073"><ele>629</ele></trkpt>
+    <trkpt lat="48.462054" lon="18.908498"><ele>629</ele></trkpt>
+    <trkpt lat="48.462065" lon="18.908752"><ele>629</ele></trkpt>
+    <trkpt lat="48.461956" lon="18.908827"><ele>627</ele></trkpt>
+    <trkpt lat="48.461898" lon="18.908812"><ele>626</ele></trkpt>
+    <trkpt lat="48.461732" lon="18.908542"><ele>624</ele></trkpt>
     <trkpt lat="48.461709" lon="18.908676"><ele>624</ele></trkpt>
     <trkpt lat="48.461714" lon="18.911274"><ele>654</ele></trkpt>
     <trkpt lat="48.461549" lon="18.911520"><ele>659</ele></trkpt>
@@ -331,7 +337,13 @@
     <trkpt lat="48.461549" lon="18.911520"><ele>659</ele></trkpt>
     <trkpt lat="48.461714" lon="18.911274"><ele>654</ele></trkpt>
     <trkpt lat="48.461709" lon="18.908676"><ele>624</ele></trkpt>
-    <trkpt lat="48.461739" lon="18.907924"><ele>623</ele></trkpt>
+    <trkpt lat="48.461732" lon="18.908542"><ele>624</ele></trkpt>
+    <trkpt lat="48.461898" lon="18.908812"><ele>626</ele></trkpt>
+    <trkpt lat="48.461956" lon="18.908827"><ele>627</ele></trkpt>
+    <trkpt lat="48.462065" lon="18.908752"><ele>629</ele></trkpt>
+    <trkpt lat="48.462054" lon="18.908498"><ele>629</ele></trkpt>
+    <trkpt lat="48.462158" lon="18.908073"><ele>629</ele></trkpt>
+    <trkpt lat="48.462122" lon="18.907744"><ele>628</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vyhliadka na Drieňovú</name><desc>na-drienovu-prechadzka</desc><trkseg>
     <trkpt lat="48.461739" lon="18.907924"><ele>623</ele></trkpt>

@@ -165,31 +165,6 @@
     <trkpt lat="49.260249" lon="19.666296"><ele>881</ele></trkpt>
     <trkpt lat="49.260280" lon="19.665859"><ele>879</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Pleso pod Zverovkou</name><desc>pleso-pod-zverovkou-od-auta</desc><trkseg>
-    <trkpt lat="49.251255" lon="19.704169"><ele>990</ele></trkpt>
-    <trkpt lat="49.251172" lon="19.704062"><ele>990</ele></trkpt>
-    <trkpt lat="49.251688" lon="19.703198"><ele>997</ele></trkpt>
-    <trkpt lat="49.251852" lon="19.702785"><ele>998</ele></trkpt>
-    <trkpt lat="49.251983" lon="19.701938"><ele>999</ele></trkpt>
-    <trkpt lat="49.252088" lon="19.701535"><ele>992</ele></trkpt>
-    <trkpt lat="49.252299" lon="19.701734"><ele>997</ele></trkpt>
-    <trkpt lat="49.252359" lon="19.701736"><ele>998</ele></trkpt>
-    <trkpt lat="49.252545" lon="19.701545"><ele>1003</ele></trkpt>
-    <trkpt lat="49.252742" lon="19.701185"><ele>1004</ele></trkpt>
-    <trkpt lat="49.252840" lon="19.701117"><ele>1004</ele></trkpt>
-    <trkpt lat="49.253030" lon="19.701122"><ele>1003</ele></trkpt>
-    <trkpt lat="49.252840" lon="19.701117"><ele>1004</ele></trkpt>
-    <trkpt lat="49.252742" lon="19.701185"><ele>1004</ele></trkpt>
-    <trkpt lat="49.252545" lon="19.701545"><ele>1003</ele></trkpt>
-    <trkpt lat="49.252359" lon="19.701736"><ele>998</ele></trkpt>
-    <trkpt lat="49.252299" lon="19.701734"><ele>997</ele></trkpt>
-    <trkpt lat="49.252088" lon="19.701535"><ele>992</ele></trkpt>
-    <trkpt lat="49.251983" lon="19.701938"><ele>999</ele></trkpt>
-    <trkpt lat="49.251852" lon="19.702785"><ele>998</ele></trkpt>
-    <trkpt lat="49.251688" lon="19.703198"><ele>997</ele></trkpt>
-    <trkpt lat="49.251172" lon="19.704062"><ele>990</ele></trkpt>
-    <trkpt lat="49.251255" lon="19.704169"><ele>990</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Pleso pod Zverovkou</name><desc>pleso-pod-zverovkou-pomnik-snp-ina-cesta</desc><trkseg>
     <trkpt lat="49.245100" lon="19.707678"><ele>1026</ele></trkpt>
     <trkpt lat="49.245304" lon="19.707561"><ele>1024</ele></trkpt>

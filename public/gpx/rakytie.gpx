@@ -130,9 +130,9 @@
   </trkseg></trk>
   <trk><name>Rakytie</name><desc>rakytie-stranavy</desc><trkseg>
     <trkpt lat="49.171141" lon="18.820458"><ele>433</ele></trkpt>
-    <trkpt lat="49.171161" lon="18.820547"><ele>433</ele></trkpt>
+    <trkpt lat="49.171161" lon="18.820546"><ele>433</ele></trkpt>
     <trkpt lat="49.171441" lon="18.820542"><ele>431</ele></trkpt>
-    <trkpt lat="49.171945" lon="18.820659"><ele>430</ele></trkpt>
+    <trkpt lat="49.171947" lon="18.820636"><ele>430</ele></trkpt>
     <trkpt lat="49.171537" lon="18.822281"><ele>433</ele></trkpt>
     <trkpt lat="49.171370" lon="18.822699"><ele>435</ele></trkpt>
     <trkpt lat="49.171209" lon="18.823815"><ele>443</ele></trkpt>
@@ -392,22 +392,21 @@
     <trkpt lat="49.171209" lon="18.823815"><ele>443</ele></trkpt>
     <trkpt lat="49.171370" lon="18.822699"><ele>435</ele></trkpt>
     <trkpt lat="49.171537" lon="18.822281"><ele>433</ele></trkpt>
-    <trkpt lat="49.171945" lon="18.820659"><ele>430</ele></trkpt>
+    <trkpt lat="49.171947" lon="18.820636"><ele>430</ele></trkpt>
     <trkpt lat="49.171441" lon="18.820542"><ele>431</ele></trkpt>
-    <trkpt lat="49.171161" lon="18.820547"><ele>433</ele></trkpt>
+    <trkpt lat="49.171161" lon="18.820546"><ele>433</ele></trkpt>
     <trkpt lat="49.171141" lon="18.820458"><ele>433</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rakytie</name><desc>rakytie-stranavy-ina-cesta</desc><trkseg>
     <trkpt lat="49.171141" lon="18.820458"><ele>433</ele></trkpt>
-    <trkpt lat="49.171161" lon="18.820547"><ele>433</ele></trkpt>
-    <trkpt lat="49.171056" lon="18.820559"><ele>434</ele></trkpt>
+    <trkpt lat="49.171161" lon="18.820546"><ele>433</ele></trkpt>
     <trkpt lat="49.170535" lon="18.820517"><ele>436</ele></trkpt>
     <trkpt lat="49.169741" lon="18.820353"><ele>439</ele></trkpt>
-    <trkpt lat="49.169057" lon="18.820154"><ele>442</ele></trkpt>
-    <trkpt lat="49.168154" lon="18.820185"><ele>447</ele></trkpt>
-    <trkpt lat="49.167482" lon="18.820066"><ele>452</ele></trkpt>
-    <trkpt lat="49.167209" lon="18.820057"><ele>454</ele></trkpt>
-    <trkpt lat="49.166436" lon="18.820199"><ele>463</ele></trkpt>
+    <trkpt lat="49.169070" lon="18.820147"><ele>442</ele></trkpt>
+    <trkpt lat="49.168696" lon="18.820127"><ele>445</ele></trkpt>
+    <trkpt lat="49.168156" lon="18.820196"><ele>447</ele></trkpt>
+    <trkpt lat="49.167378" lon="18.820043"><ele>453</ele></trkpt>
+    <trkpt lat="49.166438" lon="18.820186"><ele>463</ele></trkpt>
     <trkpt lat="49.162315" lon="18.820333"><ele>508</ele></trkpt>
     <trkpt lat="49.162203" lon="18.820398"><ele>510</ele></trkpt>
     <trkpt lat="49.162021" lon="18.820385"><ele>511</ele></trkpt>
@@ -681,15 +680,14 @@
     <trkpt lat="49.162021" lon="18.820385"><ele>511</ele></trkpt>
     <trkpt lat="49.162203" lon="18.820398"><ele>510</ele></trkpt>
     <trkpt lat="49.162315" lon="18.820333"><ele>508</ele></trkpt>
-    <trkpt lat="49.166436" lon="18.820199"><ele>463</ele></trkpt>
-    <trkpt lat="49.167209" lon="18.820057"><ele>454</ele></trkpt>
-    <trkpt lat="49.167482" lon="18.820066"><ele>452</ele></trkpt>
-    <trkpt lat="49.168154" lon="18.820185"><ele>447</ele></trkpt>
-    <trkpt lat="49.169057" lon="18.820154"><ele>442</ele></trkpt>
+    <trkpt lat="49.166438" lon="18.820186"><ele>463</ele></trkpt>
+    <trkpt lat="49.167378" lon="18.820043"><ele>453</ele></trkpt>
+    <trkpt lat="49.168156" lon="18.820196"><ele>447</ele></trkpt>
+    <trkpt lat="49.168696" lon="18.820127"><ele>445</ele></trkpt>
+    <trkpt lat="49.169070" lon="18.820147"><ele>442</ele></trkpt>
     <trkpt lat="49.169741" lon="18.820353"><ele>439</ele></trkpt>
     <trkpt lat="49.170535" lon="18.820517"><ele>436</ele></trkpt>
-    <trkpt lat="49.171056" lon="18.820559"><ele>434</ele></trkpt>
-    <trkpt lat="49.171161" lon="18.820547"><ele>433</ele></trkpt>
+    <trkpt lat="49.171161" lon="18.820546"><ele>433</ele></trkpt>
     <trkpt lat="49.171141" lon="18.820458"><ele>433</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rakytie</name><desc>rakytie-strecno-pod-hradom-ina-cesta</desc><trkseg>

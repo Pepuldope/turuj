@@ -665,47 +665,6 @@
     <trkpt lat="49.241243" lon="19.028814"><ele>1016</ele></trkpt>
     <trkpt lat="49.241308" lon="19.028854"><ele>1014</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Okno v Mníchu</name><desc>okno-v-mnichu-od-auta</desc><trkseg>
-    <trkpt lat="49.244889" lon="19.038397"><ele>571</ele></trkpt>
-    <trkpt lat="49.244677" lon="19.038330"><ele>572</ele></trkpt>
-    <trkpt lat="49.244670" lon="19.038239"><ele>575</ele></trkpt>
-    <trkpt lat="49.244689" lon="19.038165"><ele>578</ele></trkpt>
-    <trkpt lat="49.244952" lon="19.037871"><ele>590</ele></trkpt>
-    <trkpt lat="49.245238" lon="19.037711"><ele>605</ele></trkpt>
-    <trkpt lat="49.245317" lon="19.037605"><ele>615</ele></trkpt>
-    <trkpt lat="49.245437" lon="19.037673"><ele>617</ele></trkpt>
-    <trkpt lat="49.245821" lon="19.037461"><ele>645</ele></trkpt>
-    <trkpt lat="49.245987" lon="19.037421"><ele>649</ele></trkpt>
-    <trkpt lat="49.246062" lon="19.037472"><ele>647</ele></trkpt>
-    <trkpt lat="49.246097" lon="19.037558"><ele>644</ele></trkpt>
-    <trkpt lat="49.246203" lon="19.037395"><ele>650</ele></trkpt>
-    <trkpt lat="49.246238" lon="19.037215"><ele>657</ele></trkpt>
-    <trkpt lat="49.246502" lon="19.036700"><ele>677</ele></trkpt>
-    <trkpt lat="49.246672" lon="19.036683"><ele>677</ele></trkpt>
-    <trkpt lat="49.246857" lon="19.036564"><ele>685</ele></trkpt>
-    <trkpt lat="49.246981" lon="19.036602"><ele>684</ele></trkpt>
-    <trkpt lat="49.247195" lon="19.036554"><ele>686</ele></trkpt>
-    <trkpt lat="49.247113" lon="19.036706"><ele>676</ele></trkpt>
-    <trkpt lat="49.247195" lon="19.036554"><ele>686</ele></trkpt>
-    <trkpt lat="49.246981" lon="19.036602"><ele>684</ele></trkpt>
-    <trkpt lat="49.246857" lon="19.036564"><ele>685</ele></trkpt>
-    <trkpt lat="49.246672" lon="19.036683"><ele>677</ele></trkpt>
-    <trkpt lat="49.246502" lon="19.036700"><ele>677</ele></trkpt>
-    <trkpt lat="49.246238" lon="19.037215"><ele>657</ele></trkpt>
-    <trkpt lat="49.246203" lon="19.037395"><ele>650</ele></trkpt>
-    <trkpt lat="49.246097" lon="19.037558"><ele>644</ele></trkpt>
-    <trkpt lat="49.246062" lon="19.037472"><ele>647</ele></trkpt>
-    <trkpt lat="49.245987" lon="19.037421"><ele>649</ele></trkpt>
-    <trkpt lat="49.245821" lon="19.037461"><ele>645</ele></trkpt>
-    <trkpt lat="49.245437" lon="19.037673"><ele>617</ele></trkpt>
-    <trkpt lat="49.245317" lon="19.037605"><ele>615</ele></trkpt>
-    <trkpt lat="49.245238" lon="19.037711"><ele>605</ele></trkpt>
-    <trkpt lat="49.244952" lon="19.037871"><ele>590</ele></trkpt>
-    <trkpt lat="49.244689" lon="19.038165"><ele>578</ele></trkpt>
-    <trkpt lat="49.244670" lon="19.038239"><ele>575</ele></trkpt>
-    <trkpt lat="49.244677" lon="19.038330"><ele>572</ele></trkpt>
-    <trkpt lat="49.244889" lon="19.038397"><ele>571</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Okno v Mníchu</name><desc>okno-v-mnichu-osada-mazgutovci</desc><trkseg>
     <trkpt lat="49.243866" lon="18.993602"><ele>534</ele></trkpt>
     <trkpt lat="49.243900" lon="18.993607"><ele>534</ele></trkpt>

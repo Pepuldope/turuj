@@ -1177,11 +1177,11 @@
   <trk><name>Klenovský Vepor</name><desc>klenovsky-vepor-skorusina-vlek</desc><trkseg>
     <trkpt lat="48.662163" lon="19.760905"><ele>688</ele></trkpt>
     <trkpt lat="48.662740" lon="19.760527"><ele>697</ele></trkpt>
-    <trkpt lat="48.663057" lon="19.760208"><ele>702</ele></trkpt>
-    <trkpt lat="48.663083" lon="19.759604"><ele>711</ele></trkpt>
-    <trkpt lat="48.663268" lon="19.759061"><ele>722</ele></trkpt>
-    <trkpt lat="48.663647" lon="19.757357"><ele>729</ele></trkpt>
-    <trkpt lat="48.663513" lon="19.756338"><ele>742</ele></trkpt>
+    <trkpt lat="48.662917" lon="19.760311"><ele>702</ele></trkpt>
+    <trkpt lat="48.663428" lon="19.758656"><ele>727</ele></trkpt>
+    <trkpt lat="48.663489" lon="19.758160"><ele>732</ele></trkpt>
+    <trkpt lat="48.663569" lon="19.756533"><ele>737</ele></trkpt>
+    <trkpt lat="48.663531" lon="19.756317"><ele>741</ele></trkpt>
     <trkpt lat="48.663349" lon="19.756003"><ele>754</ele></trkpt>
     <trkpt lat="48.663260" lon="19.755669"><ele>756</ele></trkpt>
     <trkpt lat="48.663302" lon="19.755589"><ele>755</ele></trkpt>
@@ -1437,11 +1437,11 @@
     <trkpt lat="48.663302" lon="19.755589"><ele>755</ele></trkpt>
     <trkpt lat="48.663260" lon="19.755669"><ele>756</ele></trkpt>
     <trkpt lat="48.663349" lon="19.756003"><ele>754</ele></trkpt>
-    <trkpt lat="48.663513" lon="19.756338"><ele>742</ele></trkpt>
-    <trkpt lat="48.663647" lon="19.757357"><ele>729</ele></trkpt>
-    <trkpt lat="48.663268" lon="19.759061"><ele>722</ele></trkpt>
-    <trkpt lat="48.663083" lon="19.759604"><ele>711</ele></trkpt>
-    <trkpt lat="48.663057" lon="19.760208"><ele>702</ele></trkpt>
+    <trkpt lat="48.663531" lon="19.756317"><ele>741</ele></trkpt>
+    <trkpt lat="48.663569" lon="19.756533"><ele>737</ele></trkpt>
+    <trkpt lat="48.663489" lon="19.758160"><ele>732</ele></trkpt>
+    <trkpt lat="48.663428" lon="19.758656"><ele>727</ele></trkpt>
+    <trkpt lat="48.662917" lon="19.760311"><ele>702</ele></trkpt>
     <trkpt lat="48.662740" lon="19.760527"><ele>697</ele></trkpt>
     <trkpt lat="48.662163" lon="19.760905"><ele>688</ele></trkpt>
   </trkseg></trk>
