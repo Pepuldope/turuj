@@ -35,3 +35,9 @@ def test_a_hike_not_that_much_longer_stays_main_and_a_named_main_start_always_do
     tb = builder()
     tb.main_start = {"node/1": "node/9"}
     assert tb._short_main(hike, dict(osm="node/1"), 7) is hike
+
+
+def test_short_visit_only_where_the_place_fills_an_hour():
+    # Peter 10 Dec 2026: a 15-minute look at a waterfall or viewpoint is not a day out
+    from pipeline.trips import SHORT_KINDS
+    assert SHORT_KINDS == {"hrad", "jaskyna"}

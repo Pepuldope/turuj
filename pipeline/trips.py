@@ -59,7 +59,9 @@ DISTINCT_GOALS = {"vodopad", "pleso", "jaskyna", "hrad", "roklina"}  # two of th
 GORGE_VALLEY_FAME = 3
 GORGE_TOP_MAX_ELE = 1300  # m; a valley reaching higher is a mountain valley  # a plain "dolina" counts as a gorge when this many Wikipedias have it
 SHORT_LABEL = "Krátko od auta"  # a car park by the goal: look round the castle, no hike
-SHORT_KINDS = {"hrad", "jaskyna", "vodopad", "vyhliadka", "pleso", "ine"}
+# Peter 10 Dec 2026: a short visit only where the place itself fills an hour or two (castle grounds, a cave tour).
+# A waterfall, viewpoint or lake seen in 15 minutes is not a day out, so those keep only real walks.
+SHORT_KINDS = {"hrad", "jaskyna"}
 # Park near the top and walk round it (C269, Peter 9 Dec 2026: testers like parking at Kamzík's top and walking
 # about there more than going up and back): a loop from a car park by the goal, past it and back to the car.
 LOOP_LABEL = "Prechádzka hore"
