@@ -2,27 +2,79 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Starý zámok</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Starý zámok</name><desc>stary-zamok</desc><trkseg>
-    <trkpt lat="48.459732" lon="18.891624"><ele>626</ele></trkpt>
-    <trkpt lat="48.459770" lon="18.891584"><ele>627</ele></trkpt>
-    <trkpt lat="48.459394" lon="18.891700"><ele>625</ele></trkpt>
+    <trkpt lat="48.455978" lon="18.894930"><ele>634</ele></trkpt>
+    <trkpt lat="48.455977" lon="18.894431"><ele>633</ele></trkpt>
+    <trkpt lat="48.456314" lon="18.894457"><ele>629</ele></trkpt>
+    <trkpt lat="48.456746" lon="18.894376"><ele>625</ele></trkpt>
+    <trkpt lat="48.457217" lon="18.894115"><ele>617</ele></trkpt>
+    <trkpt lat="48.457504" lon="18.894149"><ele>612</ele></trkpt>
+    <trkpt lat="48.457827" lon="18.894065"><ele>607</ele></trkpt>
+    <trkpt lat="48.458005" lon="18.893900"><ele>603</ele></trkpt>
+    <trkpt lat="48.458344" lon="18.893368"><ele>604</ele></trkpt>
+    <trkpt lat="48.458442" lon="18.893340"><ele>603</ele></trkpt>
+    <trkpt lat="48.458510" lon="18.893262"><ele>602</ele></trkpt>
+    <trkpt lat="48.458714" lon="18.893280"><ele>601</ele></trkpt>
+    <trkpt lat="48.458735" lon="18.892802"><ele>604</ele></trkpt>
+    <trkpt lat="48.458783" lon="18.892766"><ele>603</ele></trkpt>
+    <trkpt lat="48.458780" lon="18.892299"><ele>609</ele></trkpt>
+    <trkpt lat="48.458749" lon="18.892297"><ele>609</ele></trkpt>
+    <trkpt lat="48.458752" lon="18.892035"><ele>610</ele></trkpt>
+    <trkpt lat="48.458668" lon="18.891476"><ele>613</ele></trkpt>
+    <trkpt lat="48.458722" lon="18.891388"><ele>614</ele></trkpt>
+    <trkpt lat="48.458746" lon="18.891761"><ele>610</ele></trkpt>
+    <trkpt lat="48.458821" lon="18.891946"><ele>610</ele></trkpt>
+    <trkpt lat="48.458871" lon="18.891978"><ele>610</ele></trkpt>
+    <trkpt lat="48.458878" lon="18.891756"><ele>611</ele></trkpt>
+    <trkpt lat="48.458923" lon="18.891724"><ele>612</ele></trkpt>
+    <trkpt lat="48.459046" lon="18.891849"><ele>615</ele></trkpt>
+    <trkpt lat="48.459018" lon="18.891681"><ele>616</ele></trkpt>
+    <trkpt lat="48.459122" lon="18.891820"><ele>618</ele></trkpt>
+    <trkpt lat="48.459133" lon="18.891375"><ele>623</ele></trkpt>
+    <trkpt lat="48.459301" lon="18.891752"><ele>623</ele></trkpt>
     <trkpt lat="48.459350" lon="18.891696"><ele>625</ele></trkpt>
     <trkpt lat="48.459314" lon="18.891611"><ele>625</ele></trkpt>
     <trkpt lat="48.459317" lon="18.891491"><ele>626</ele></trkpt>
     <trkpt lat="48.459409" lon="18.891347"><ele>629</ele></trkpt>
     <trkpt lat="48.459416" lon="18.890770"><ele>634</ele></trkpt>
-    <trkpt lat="48.459502" lon="18.890653"><ele>638</ele></trkpt>
+    <trkpt lat="48.459461" lon="18.890678"><ele>637</ele></trkpt>
     <trkpt lat="48.459579" lon="18.890647"><ele>640</ele></trkpt>
     <trkpt lat="48.459600" lon="18.891049"><ele>637</ele></trkpt>
     <trkpt lat="48.459579" lon="18.890647"><ele>640</ele></trkpt>
-    <trkpt lat="48.459502" lon="18.890653"><ele>638</ele></trkpt>
-    <trkpt lat="48.459428" lon="18.890726"><ele>635</ele></trkpt>
+    <trkpt lat="48.459461" lon="18.890678"><ele>637</ele></trkpt>
+    <trkpt lat="48.459416" lon="18.890770"><ele>634</ele></trkpt>
     <trkpt lat="48.459409" lon="18.891347"><ele>629</ele></trkpt>
     <trkpt lat="48.459317" lon="18.891491"><ele>626</ele></trkpt>
     <trkpt lat="48.459314" lon="18.891611"><ele>625</ele></trkpt>
     <trkpt lat="48.459350" lon="18.891696"><ele>625</ele></trkpt>
-    <trkpt lat="48.459394" lon="18.891700"><ele>625</ele></trkpt>
-    <trkpt lat="48.459770" lon="18.891584"><ele>627</ele></trkpt>
-    <trkpt lat="48.459732" lon="18.891624"><ele>626</ele></trkpt>
+    <trkpt lat="48.459301" lon="18.891752"><ele>623</ele></trkpt>
+    <trkpt lat="48.459133" lon="18.891375"><ele>623</ele></trkpt>
+    <trkpt lat="48.459122" lon="18.891820"><ele>618</ele></trkpt>
+    <trkpt lat="48.459018" lon="18.891681"><ele>616</ele></trkpt>
+    <trkpt lat="48.459046" lon="18.891849"><ele>615</ele></trkpt>
+    <trkpt lat="48.458923" lon="18.891724"><ele>612</ele></trkpt>
+    <trkpt lat="48.458878" lon="18.891756"><ele>611</ele></trkpt>
+    <trkpt lat="48.458871" lon="18.891978"><ele>610</ele></trkpt>
+    <trkpt lat="48.458821" lon="18.891946"><ele>610</ele></trkpt>
+    <trkpt lat="48.458746" lon="18.891761"><ele>610</ele></trkpt>
+    <trkpt lat="48.458722" lon="18.891388"><ele>614</ele></trkpt>
+    <trkpt lat="48.458668" lon="18.891476"><ele>613</ele></trkpt>
+    <trkpt lat="48.458752" lon="18.892035"><ele>610</ele></trkpt>
+    <trkpt lat="48.458749" lon="18.892297"><ele>609</ele></trkpt>
+    <trkpt lat="48.458780" lon="18.892299"><ele>609</ele></trkpt>
+    <trkpt lat="48.458783" lon="18.892766"><ele>603</ele></trkpt>
+    <trkpt lat="48.458735" lon="18.892802"><ele>604</ele></trkpt>
+    <trkpt lat="48.458714" lon="18.893280"><ele>601</ele></trkpt>
+    <trkpt lat="48.458510" lon="18.893262"><ele>602</ele></trkpt>
+    <trkpt lat="48.458442" lon="18.893340"><ele>603</ele></trkpt>
+    <trkpt lat="48.458344" lon="18.893368"><ele>604</ele></trkpt>
+    <trkpt lat="48.458005" lon="18.893900"><ele>603</ele></trkpt>
+    <trkpt lat="48.457827" lon="18.894065"><ele>607</ele></trkpt>
+    <trkpt lat="48.457504" lon="18.894149"><ele>612</ele></trkpt>
+    <trkpt lat="48.457217" lon="18.894115"><ele>617</ele></trkpt>
+    <trkpt lat="48.456746" lon="18.894376"><ele>625</ele></trkpt>
+    <trkpt lat="48.456314" lon="18.894457"><ele>629</ele></trkpt>
+    <trkpt lat="48.455977" lon="18.894431"><ele>633</ele></trkpt>
+    <trkpt lat="48.455978" lon="18.894930"><ele>634</ele></trkpt>
   </trkseg></trk>
   <trk><name>Starý zámok</name><desc>stary-zamok-banska-stiavnica-juh</desc><trkseg>
     <trkpt lat="48.450304" lon="18.906608"><ele>521</ele></trkpt>

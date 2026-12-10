@@ -232,20 +232,46 @@
     <trkpt lat="48.458763" lon="18.893435"><ele>600</ele></trkpt>
     <trkpt lat="48.458781" lon="18.893455"><ele>600</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Tajch Klinger</name><desc>tajch-klinger-od-auta</desc><trkseg>
-    <trkpt lat="48.451323" lon="18.881123"><ele>714</ele></trkpt>
-    <trkpt lat="48.451131" lon="18.881294"><ele>716</ele></trkpt>
-    <trkpt lat="48.450946" lon="18.881512"><ele>715</ele></trkpt>
-    <trkpt lat="48.450884" lon="18.881640"><ele>715</ele></trkpt>
-    <trkpt lat="48.450660" lon="18.882792"><ele>718</ele></trkpt>
-    <trkpt lat="48.450645" lon="18.883018"><ele>715</ele></trkpt>
+  <trk><name>Tajch Klinger</name><desc>tajch-klinger-od-auta-2</desc><trkseg>
+    <trkpt lat="48.451640" lon="18.888254"><ele>663</ele></trkpt>
+    <trkpt lat="48.451765" lon="18.887695"><ele>668</ele></trkpt>
+    <trkpt lat="48.451862" lon="18.887512"><ele>672</ele></trkpt>
+    <trkpt lat="48.451906" lon="18.887314"><ele>676</ele></trkpt>
+    <trkpt lat="48.451980" lon="18.887503"><ele>679</ele></trkpt>
+    <trkpt lat="48.452021" lon="18.887475"><ele>681</ele></trkpt>
+    <trkpt lat="48.452025" lon="18.887200"><ele>684</ele></trkpt>
+    <trkpt lat="48.451915" lon="18.886594"><ele>682</ele></trkpt>
+    <trkpt lat="48.452094" lon="18.885880"><ele>692</ele></trkpt>
+    <trkpt lat="48.452099" lon="18.885680"><ele>695</ele></trkpt>
+    <trkpt lat="48.452034" lon="18.885548"><ele>693</ele></trkpt>
+    <trkpt lat="48.451879" lon="18.885380"><ele>687</ele></trkpt>
+    <trkpt lat="48.451851" lon="18.885268"><ele>687</ele></trkpt>
+    <trkpt lat="48.451896" lon="18.885031"><ele>693</ele></trkpt>
+    <trkpt lat="48.451892" lon="18.884666"><ele>691</ele></trkpt>
+    <trkpt lat="48.451855" lon="18.884544"><ele>689</ele></trkpt>
+    <trkpt lat="48.451315" lon="18.884307"><ele>679</ele></trkpt>
+    <trkpt lat="48.450741" lon="18.883995"><ele>699</ele></trkpt>
+    <trkpt lat="48.450708" lon="18.883910"><ele>702</ele></trkpt>
     <trkpt lat="48.450667" lon="18.883181"><ele>713</ele></trkpt>
-    <trkpt lat="48.450645" lon="18.883018"><ele>715</ele></trkpt>
-    <trkpt lat="48.450660" lon="18.882792"><ele>718</ele></trkpt>
-    <trkpt lat="48.450884" lon="18.881640"><ele>715</ele></trkpt>
-    <trkpt lat="48.450946" lon="18.881512"><ele>715</ele></trkpt>
-    <trkpt lat="48.451131" lon="18.881294"><ele>716</ele></trkpt>
-    <trkpt lat="48.451323" lon="18.881123"><ele>714</ele></trkpt>
+    <trkpt lat="48.450708" lon="18.883910"><ele>702</ele></trkpt>
+    <trkpt lat="48.450741" lon="18.883995"><ele>699</ele></trkpt>
+    <trkpt lat="48.451315" lon="18.884307"><ele>679</ele></trkpt>
+    <trkpt lat="48.451855" lon="18.884544"><ele>689</ele></trkpt>
+    <trkpt lat="48.451892" lon="18.884666"><ele>691</ele></trkpt>
+    <trkpt lat="48.451896" lon="18.885031"><ele>693</ele></trkpt>
+    <trkpt lat="48.451851" lon="18.885268"><ele>687</ele></trkpt>
+    <trkpt lat="48.451879" lon="18.885380"><ele>687</ele></trkpt>
+    <trkpt lat="48.452034" lon="18.885548"><ele>693</ele></trkpt>
+    <trkpt lat="48.452099" lon="18.885680"><ele>695</ele></trkpt>
+    <trkpt lat="48.452094" lon="18.885880"><ele>692</ele></trkpt>
+    <trkpt lat="48.451915" lon="18.886594"><ele>682</ele></trkpt>
+    <trkpt lat="48.452025" lon="18.887200"><ele>684</ele></trkpt>
+    <trkpt lat="48.452021" lon="18.887475"><ele>681</ele></trkpt>
+    <trkpt lat="48.451980" lon="18.887503"><ele>679</ele></trkpt>
+    <trkpt lat="48.451906" lon="18.887314"><ele>676</ele></trkpt>
+    <trkpt lat="48.451862" lon="18.887512"><ele>672</ele></trkpt>
+    <trkpt lat="48.451765" lon="18.887695"><ele>668</ele></trkpt>
+    <trkpt lat="48.451640" lon="18.888254"><ele>663</ele></trkpt>
   </trkseg></trk>
   <trk><name>Tajch Klinger</name><desc>tajch-klinger-sedlo-cervena-studna</desc><trkseg>
     <trkpt lat="48.468649" lon="18.882525"><ele>796</ele></trkpt>

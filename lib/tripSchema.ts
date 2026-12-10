@@ -252,6 +252,20 @@ export interface TripDetail extends TripSummary {
   pois: Poi[];
   /** Every route to this place, main first, when there is more than one (absent otherwise). */
   routes?: RouteBrief[];
+  /**
+   * Trips of other places that walk by this place's goal, at most 3, the same on every route of the place:
+   * folded "Tadiaľto vedú aj iné výlety" under the routes (pipeline/publish.py _attach_also_here; Peter, 2026-12-09).
+   */
+  also_here?: AlsoHere[];
+}
+
+/** Another place's trip that passes this goal, offered under the routes. */
+export interface AlsoHere {
+  slug: string;
+  name: string;
+  route_label: string | null;
+  duration_min: number;
+  distance_m: number;
 }
 
 /** One route to a place, as the trip page lists it next to the others. */

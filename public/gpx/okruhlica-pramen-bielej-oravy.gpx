@@ -677,6 +677,87 @@
     <trkpt lat="49.380817" lon="19.222182"><ele>742</ele></trkpt>
     <trkpt lat="49.380791" lon="19.222503"><ele>739</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Okrúhlica (Ďalšie miesta na Slovensku)</name><desc>okruhlica-pramen-bielej-oravy-prechadzka</desc><trkseg>
+    <trkpt lat="49.316949" lon="19.187256"><ele>1065</ele></trkpt>
+    <trkpt lat="49.316885" lon="19.188884"><ele>1089</ele></trkpt>
+    <trkpt lat="49.316900" lon="19.190017"><ele>1098</ele></trkpt>
+    <trkpt lat="49.317066" lon="19.191045"><ele>1099</ele></trkpt>
+    <trkpt lat="49.317414" lon="19.192651"><ele>1117</ele></trkpt>
+    <trkpt lat="49.317459" lon="19.193220"><ele>1122</ele></trkpt>
+    <trkpt lat="49.317588" lon="19.193783"><ele>1122</ele></trkpt>
+    <trkpt lat="49.317630" lon="19.194116"><ele>1122</ele></trkpt>
+    <trkpt lat="49.317552" lon="19.195111"><ele>1137</ele></trkpt>
+    <trkpt lat="49.317555" lon="19.195508"><ele>1143</ele></trkpt>
+    <trkpt lat="49.317478" lon="19.196058"><ele>1147</ele></trkpt>
+    <trkpt lat="49.317520" lon="19.196248"><ele>1150</ele></trkpt>
+    <trkpt lat="49.317503" lon="19.196473"><ele>1153</ele></trkpt>
+    <trkpt lat="49.317338" lon="19.196935"><ele>1160</ele></trkpt>
+    <trkpt lat="49.317249" lon="19.197294"><ele>1167</ele></trkpt>
+    <trkpt lat="49.317239" lon="19.197509"><ele>1170</ele></trkpt>
+    <trkpt lat="49.317293" lon="19.197755"><ele>1171</ele></trkpt>
+    <trkpt lat="49.317388" lon="19.197962"><ele>1171</ele></trkpt>
+    <trkpt lat="49.317540" lon="19.198101"><ele>1172</ele></trkpt>
+    <trkpt lat="49.317810" lon="19.198583"><ele>1175</ele></trkpt>
+    <trkpt lat="49.318033" lon="19.198860"><ele>1176</ele></trkpt>
+    <trkpt lat="49.318272" lon="19.199306"><ele>1181</ele></trkpt>
+    <trkpt lat="49.318445" lon="19.199488"><ele>1184</ele></trkpt>
+    <trkpt lat="49.318673" lon="19.199861"><ele>1189</ele></trkpt>
+    <trkpt lat="49.319082" lon="19.200325"><ele>1196</ele></trkpt>
+    <trkpt lat="49.319244" lon="19.200591"><ele>1202</ele></trkpt>
+    <trkpt lat="49.319874" lon="19.201977"><ele>1220</ele></trkpt>
+    <trkpt lat="49.320112" lon="19.201894"><ele>1218</ele></trkpt>
+    <trkpt lat="49.320211" lon="19.201929"><ele>1218</ele></trkpt>
+    <trkpt lat="49.320494" lon="19.201752"><ele>1216</ele></trkpt>
+    <trkpt lat="49.320639" lon="19.201564"><ele>1215</ele></trkpt>
+    <trkpt lat="49.320748" lon="19.201492"><ele>1217</ele></trkpt>
+    <trkpt lat="49.320898" lon="19.201156"><ele>1211</ele></trkpt>
+    <trkpt lat="49.321265" lon="19.200730"><ele>1203</ele></trkpt>
+    <trkpt lat="49.321426" lon="19.200647"><ele>1204</ele></trkpt>
+    <trkpt lat="49.321561" lon="19.200641"><ele>1207</ele></trkpt>
+    <trkpt lat="49.321638" lon="19.200580"><ele>1207</ele></trkpt>
+    <trkpt lat="49.321919" lon="19.200185"><ele>1217</ele></trkpt>
+    <trkpt lat="49.322420" lon="19.200095"><ele>1224</ele></trkpt>
+    <trkpt lat="49.323176" lon="19.199569"><ele>1210</ele></trkpt>
+    <trkpt lat="49.323270" lon="19.199581"><ele>1212</ele></trkpt>
+    <trkpt lat="49.323452" lon="19.199501"><ele>1209</ele></trkpt>
+    <trkpt lat="49.323738" lon="19.199260"><ele>1200</ele></trkpt>
+    <trkpt lat="49.324112" lon="19.199195"><ele>1193</ele></trkpt>
+    <trkpt lat="49.324760" lon="19.198814"><ele>1178</ele></trkpt>
+    <trkpt lat="49.326111" lon="19.199083"><ele>1150</ele></trkpt>
+    <trkpt lat="49.325617" lon="19.198105"><ele>1143</ele></trkpt>
+    <trkpt lat="49.325272" lon="19.197744"><ele>1139</ele></trkpt>
+    <trkpt lat="49.324796" lon="19.197033"><ele>1128</ele></trkpt>
+    <trkpt lat="49.324472" lon="19.196669"><ele>1120</ele></trkpt>
+    <trkpt lat="49.324259" lon="19.196611"><ele>1124</ele></trkpt>
+    <trkpt lat="49.324041" lon="19.196438"><ele>1123</ele></trkpt>
+    <trkpt lat="49.323963" lon="19.196241"><ele>1119</ele></trkpt>
+    <trkpt lat="49.323849" lon="19.196119"><ele>1117</ele></trkpt>
+    <trkpt lat="49.323127" lon="19.195671"><ele>1108</ele></trkpt>
+    <trkpt lat="49.322963" lon="19.195622"><ele>1109</ele></trkpt>
+    <trkpt lat="49.322178" lon="19.194726"><ele>1111</ele></trkpt>
+    <trkpt lat="49.321672" lon="19.194440"><ele>1109</ele></trkpt>
+    <trkpt lat="49.321581" lon="19.194314"><ele>1106</ele></trkpt>
+    <trkpt lat="49.321443" lon="19.194229"><ele>1102</ele></trkpt>
+    <trkpt lat="49.321117" lon="19.194172"><ele>1092</ele></trkpt>
+    <trkpt lat="49.320854" lon="19.193892"><ele>1081</ele></trkpt>
+    <trkpt lat="49.320412" lon="19.194018"><ele>1079</ele></trkpt>
+    <trkpt lat="49.320474" lon="19.193619"><ele>1074</ele></trkpt>
+    <trkpt lat="49.320470" lon="19.193346"><ele>1070</ele></trkpt>
+    <trkpt lat="49.320562" lon="19.192398"><ele>1062</ele></trkpt>
+    <trkpt lat="49.320554" lon="19.191103"><ele>1027</ele></trkpt>
+    <trkpt lat="49.320347" lon="19.191163"><ele>1029</ele></trkpt>
+    <trkpt lat="49.320160" lon="19.191022"><ele>1031</ele></trkpt>
+    <trkpt lat="49.320016" lon="19.190791"><ele>1032</ele></trkpt>
+    <trkpt lat="49.319616" lon="19.189763"><ele>1039</ele></trkpt>
+    <trkpt lat="49.319481" lon="19.189542"><ele>1039</ele></trkpt>
+    <trkpt lat="49.319168" lon="19.189231"><ele>1043</ele></trkpt>
+    <trkpt lat="49.318287" lon="19.188590"><ele>1051</ele></trkpt>
+    <trkpt lat="49.317497" lon="19.187303"><ele>1064</ele></trkpt>
+    <trkpt lat="49.317357" lon="19.187160"><ele>1066</ele></trkpt>
+    <trkpt lat="49.317178" lon="19.187087"><ele>1067</ele></trkpt>
+    <trkpt lat="49.317022" lon="19.187107"><ele>1067</ele></trkpt>
+    <trkpt lat="49.316949" lon="19.187256"><ele>1065</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Okrúhlica (Ďalšie miesta na Slovensku)</name><desc>okruhlica-pramen-bielej-oravy-sipkova</desc><trkseg>
     <trkpt lat="49.290788" lon="19.076075"><ele>614</ele></trkpt>
     <trkpt lat="49.291448" lon="19.076887"><ele>616</ele></trkpt>

@@ -237,6 +237,79 @@
     <trkpt lat="49.267916" lon="18.849633"><ele>446</ele></trkpt>
     <trkpt lat="49.267411" lon="18.850117"><ele>446</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Pod Dielcom</name><desc>pod-dielcom-prechadzka</desc><trkseg>
+    <trkpt lat="49.238478" lon="18.814884"><ele>562</ele></trkpt>
+    <trkpt lat="49.238048" lon="18.815572"><ele>568</ele></trkpt>
+    <trkpt lat="49.237609" lon="18.816670"><ele>579</ele></trkpt>
+    <trkpt lat="49.237329" lon="18.817267"><ele>586</ele></trkpt>
+    <trkpt lat="49.237467" lon="18.817452"><ele>586</ele></trkpt>
+    <trkpt lat="49.238268" lon="18.817771"><ele>586</ele></trkpt>
+    <trkpt lat="49.239154" lon="18.818220"><ele>585</ele></trkpt>
+    <trkpt lat="49.240023" lon="18.818876"><ele>586</ele></trkpt>
+    <trkpt lat="49.240643" lon="18.819268"><ele>585</ele></trkpt>
+    <trkpt lat="49.240763" lon="18.819276"><ele>585</ele></trkpt>
+    <trkpt lat="49.241428" lon="18.819814"><ele>584</ele></trkpt>
+    <trkpt lat="49.241950" lon="18.820412"><ele>581</ele></trkpt>
+    <trkpt lat="49.241989" lon="18.820560"><ele>581</ele></trkpt>
+    <trkpt lat="49.242502" lon="18.821366"><ele>580</ele></trkpt>
+    <trkpt lat="49.242599" lon="18.821659"><ele>581</ele></trkpt>
+    <trkpt lat="49.242693" lon="18.822184"><ele>581</ele></trkpt>
+    <trkpt lat="49.242754" lon="18.822337"><ele>581</ele></trkpt>
+    <trkpt lat="49.243284" lon="18.822870"><ele>583</ele></trkpt>
+    <trkpt lat="49.243560" lon="18.822985"><ele>583</ele></trkpt>
+    <trkpt lat="49.243768" lon="18.822968"><ele>582</ele></trkpt>
+    <trkpt lat="49.243970" lon="18.822863"><ele>582</ele></trkpt>
+    <trkpt lat="49.244693" lon="18.822216"><ele>583</ele></trkpt>
+    <trkpt lat="49.244858" lon="18.822197"><ele>583</ele></trkpt>
+    <trkpt lat="49.244693" lon="18.822216"><ele>583</ele></trkpt>
+    <trkpt lat="49.244248" lon="18.821976"><ele>579</ele></trkpt>
+    <trkpt lat="49.243735" lon="18.821608"><ele>574</ele></trkpt>
+    <trkpt lat="49.243349" lon="18.821249"><ele>571</ele></trkpt>
+    <trkpt lat="49.243217" lon="18.821235"><ele>571</ele></trkpt>
+    <trkpt lat="49.243176" lon="18.821279"><ele>572</ele></trkpt>
+    <trkpt lat="49.243102" lon="18.821498"><ele>573</ele></trkpt>
+    <trkpt lat="49.243020" lon="18.822000"><ele>578</ele></trkpt>
+    <trkpt lat="49.242818" lon="18.822423"><ele>581</ele></trkpt>
+    <trkpt lat="49.243284" lon="18.822870"><ele>583</ele></trkpt>
+    <trkpt lat="49.243422" lon="18.823056"><ele>583</ele></trkpt>
+    <trkpt lat="49.243465" lon="18.823174"><ele>583</ele></trkpt>
+    <trkpt lat="49.243453" lon="18.823288"><ele>583</ele></trkpt>
+    <trkpt lat="49.243338" lon="18.823582"><ele>582</ele></trkpt>
+    <trkpt lat="49.243016" lon="18.823261"><ele>585</ele></trkpt>
+    <trkpt lat="49.242838" lon="18.823138"><ele>586</ele></trkpt>
+    <trkpt lat="49.242725" lon="18.823150"><ele>587</ele></trkpt>
+    <trkpt lat="49.242067" lon="18.824147"><ele>598</ele></trkpt>
+    <trkpt lat="49.241825" lon="18.824442"><ele>602</ele></trkpt>
+    <trkpt lat="49.241716" lon="18.824475"><ele>603</ele></trkpt>
+    <trkpt lat="49.241645" lon="18.824482"><ele>604</ele></trkpt>
+    <trkpt lat="49.241493" lon="18.824259"><ele>607</ele></trkpt>
+    <trkpt lat="49.240159" lon="18.822922"><ele>619</ele></trkpt>
+    <trkpt lat="49.239905" lon="18.822835"><ele>623</ele></trkpt>
+    <trkpt lat="49.239598" lon="18.822841"><ele>629</ele></trkpt>
+    <trkpt lat="49.239267" lon="18.822972"><ele>638</ele></trkpt>
+    <trkpt lat="49.238050" lon="18.823048"><ele>669</ele></trkpt>
+    <trkpt lat="49.238027" lon="18.822910"><ele>667</ele></trkpt>
+    <trkpt lat="49.237242" lon="18.821760"><ele>661</ele></trkpt>
+    <trkpt lat="49.236838" lon="18.821190"><ele>651</ele></trkpt>
+    <trkpt lat="49.236569" lon="18.820892"><ele>643</ele></trkpt>
+    <trkpt lat="49.236545" lon="18.820684"><ele>639</ele></trkpt>
+    <trkpt lat="49.236544" lon="18.819394"><ele>615</ele></trkpt>
+    <trkpt lat="49.236422" lon="18.818207"><ele>601</ele></trkpt>
+    <trkpt lat="49.236355" lon="18.817898"><ele>598</ele></trkpt>
+    <trkpt lat="49.236173" lon="18.817383"><ele>596</ele></trkpt>
+    <trkpt lat="49.236055" lon="18.817252"><ele>596</ele></trkpt>
+    <trkpt lat="49.235690" lon="18.815651"><ele>595</ele></trkpt>
+    <trkpt lat="49.235736" lon="18.815468"><ele>595</ele></trkpt>
+    <trkpt lat="49.236365" lon="18.814013"><ele>586</ele></trkpt>
+    <trkpt lat="49.236605" lon="18.813292"><ele>582</ele></trkpt>
+    <trkpt lat="49.236702" lon="18.812771"><ele>579</ele></trkpt>
+    <trkpt lat="49.236715" lon="18.812022"><ele>577</ele></trkpt>
+    <trkpt lat="49.237369" lon="18.812503"><ele>567</ele></trkpt>
+    <trkpt lat="49.237870" lon="18.813058"><ele>562</ele></trkpt>
+    <trkpt lat="49.238449" lon="18.813815"><ele>559</ele></trkpt>
+    <trkpt lat="49.238838" lon="18.814416"><ele>558</ele></trkpt>
+    <trkpt lat="49.238478" lon="18.814884"><ele>562</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Pod Dielcom</name><desc>pod-dielcom-radola</desc><trkseg>
     <trkpt lat="49.283344" lon="18.808469"><ele>398</ele></trkpt>
     <trkpt lat="49.283203" lon="18.808729"><ele>394</ele></trkpt>

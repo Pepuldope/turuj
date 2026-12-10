@@ -2,7 +2,11 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Géczyovský kaštieľ</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Géczyovský kaštieľ</name><desc>geczyovsky-kastiel</desc><trkseg>
-    <trkpt lat="48.650289" lon="19.158033"><ele>313</ele></trkpt>
+    <trkpt lat="48.652905" lon="19.156354"><ele>311</ele></trkpt>
+    <trkpt lat="48.652798" lon="19.156351"><ele>311</ele></trkpt>
+    <trkpt lat="48.652805" lon="19.156575"><ele>311</ele></trkpt>
+    <trkpt lat="48.650430" lon="19.158190"><ele>313</ele></trkpt>
+    <trkpt lat="48.650391" lon="19.157990"><ele>313</ele></trkpt>
     <trkpt lat="48.650128" lon="19.158057"><ele>312</ele></trkpt>
     <trkpt lat="48.649988" lon="19.156153"><ele>314</ele></trkpt>
     <trkpt lat="48.649836" lon="19.156181"><ele>313</ele></trkpt>
@@ -18,7 +22,11 @@
     <trkpt lat="48.649836" lon="19.156181"><ele>313</ele></trkpt>
     <trkpt lat="48.649988" lon="19.156153"><ele>314</ele></trkpt>
     <trkpt lat="48.650128" lon="19.158057"><ele>312</ele></trkpt>
-    <trkpt lat="48.650289" lon="19.158033"><ele>313</ele></trkpt>
+    <trkpt lat="48.650391" lon="19.157990"><ele>313</ele></trkpt>
+    <trkpt lat="48.650430" lon="19.158190"><ele>313</ele></trkpt>
+    <trkpt lat="48.652805" lon="19.156575"><ele>311</ele></trkpt>
+    <trkpt lat="48.652798" lon="19.156351"><ele>311</ele></trkpt>
+    <trkpt lat="48.652905" lon="19.156354"><ele>311</ele></trkpt>
   </trkseg></trk>
   <trk><name>Géczyovský kaštieľ</name><desc>geczyovsky-kastiel-horna-micina</desc><trkseg>
     <trkpt lat="48.697330" lon="19.214445"><ele>429</ele></trkpt>

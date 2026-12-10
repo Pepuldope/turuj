@@ -214,7 +214,7 @@
   </trkseg></trk>
   <trk><name>Nocľahy</name><desc>noclahy-stara-bystrica-lany</desc><trkseg>
     <trkpt lat="49.348011" lon="18.965133"><ele>498</ele></trkpt>
-    <trkpt lat="49.348065" lon="18.965359"><ele>498</ele></trkpt>
+    <trkpt lat="49.348096" lon="18.965748"><ele>501</ele></trkpt>
     <trkpt lat="49.348104" lon="18.966231"><ele>502</ele></trkpt>
     <trkpt lat="49.348070" lon="18.966651"><ele>502</ele></trkpt>
     <trkpt lat="49.347983" lon="18.967200"><ele>501</ele></trkpt>
@@ -258,7 +258,7 @@
     <trkpt lat="49.347983" lon="18.967200"><ele>501</ele></trkpt>
     <trkpt lat="49.348070" lon="18.966651"><ele>502</ele></trkpt>
     <trkpt lat="49.348104" lon="18.966231"><ele>502</ele></trkpt>
-    <trkpt lat="49.348065" lon="18.965359"><ele>498</ele></trkpt>
+    <trkpt lat="49.348096" lon="18.965748"><ele>501</ele></trkpt>
     <trkpt lat="49.348011" lon="18.965133"><ele>498</ele></trkpt>
   </trkseg></trk>
 </gpx>

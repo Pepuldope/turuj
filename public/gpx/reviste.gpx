@@ -2,26 +2,21 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrad Revište</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Revište</name><desc>reviste</desc><trkseg>
-    <trkpt lat="48.520518" lon="18.726321"><ele>229</ele></trkpt>
-    <trkpt lat="48.520688" lon="18.726209"><ele>227</ele></trkpt>
-    <trkpt lat="48.520536" lon="18.725889"><ele>229</ele></trkpt>
-    <trkpt lat="48.520377" lon="18.725155"><ele>235</ele></trkpt>
-    <trkpt lat="48.520136" lon="18.724445"><ele>241</ele></trkpt>
-    <trkpt lat="48.520262" lon="18.724515"><ele>241</ele></trkpt>
-    <trkpt lat="48.520398" lon="18.724245"><ele>251</ele></trkpt>
-    <trkpt lat="48.520519" lon="18.724201"><ele>260</ele></trkpt>
-    <trkpt lat="48.520644" lon="18.723888"><ele>274</ele></trkpt>
-    <trkpt lat="48.520928" lon="18.723486"><ele>292</ele></trkpt>
-    <trkpt lat="48.521057" lon="18.722815"><ele>304</ele></trkpt>
-    <trkpt lat="48.521174" lon="18.722591"><ele>305</ele></trkpt>
-    <trkpt lat="48.521465" lon="18.722326"><ele>305</ele></trkpt>
-    <trkpt lat="48.521686" lon="18.722232"><ele>305</ele></trkpt>
+    <trkpt lat="48.523720" lon="18.719742"><ele>306</ele></trkpt>
+    <trkpt lat="48.523932" lon="18.719889"><ele>309</ele></trkpt>
+    <trkpt lat="48.524008" lon="18.720040"><ele>309</ele></trkpt>
+    <trkpt lat="48.524010" lon="18.720152"><ele>307</ele></trkpt>
+    <trkpt lat="48.523846" lon="18.720679"><ele>297</ele></trkpt>
+    <trkpt lat="48.523657" lon="18.721467"><ele>296</ele></trkpt>
+    <trkpt lat="48.523423" lon="18.721628"><ele>296</ele></trkpt>
+    <trkpt lat="48.523061" lon="18.721563"><ele>294</ele></trkpt>
+    <trkpt lat="48.522689" lon="18.721592"><ele>295</ele></trkpt>
+    <trkpt lat="48.522548" lon="18.721660"><ele>296</ele></trkpt>
     <trkpt lat="48.521789" lon="18.722275"><ele>307</ele></trkpt>
     <trkpt lat="48.521466" lon="18.722479"><ele>309</ele></trkpt>
     <trkpt lat="48.521265" lon="18.722682"><ele>308</ele></trkpt>
     <trkpt lat="48.521248" lon="18.722797"><ele>309</ele></trkpt>
     <trkpt lat="48.521323" lon="18.722925"><ele>311</ele></trkpt>
-    <trkpt lat="48.521360" lon="18.722928"><ele>311</ele></trkpt>
     <trkpt lat="48.521461" lon="18.722853"><ele>313</ele></trkpt>
     <trkpt lat="48.521451" lon="18.722805"><ele>313</ele></trkpt>
     <trkpt lat="48.521498" lon="18.722770"><ele>314</ele></trkpt>
@@ -30,22 +25,18 @@
     <trkpt lat="48.521323" lon="18.722925"><ele>311</ele></trkpt>
     <trkpt lat="48.521248" lon="18.722797"><ele>309</ele></trkpt>
     <trkpt lat="48.521265" lon="18.722682"><ele>308</ele></trkpt>
-    <trkpt lat="48.521466" lon="18.722479"><ele>309</ele></trkpt>
+    <trkpt lat="48.521378" lon="18.722556"><ele>309</ele></trkpt>
     <trkpt lat="48.521789" lon="18.722275"><ele>307</ele></trkpt>
-    <trkpt lat="48.521686" lon="18.722232"><ele>305</ele></trkpt>
-    <trkpt lat="48.521465" lon="18.722326"><ele>305</ele></trkpt>
-    <trkpt lat="48.521174" lon="18.722591"><ele>305</ele></trkpt>
-    <trkpt lat="48.521057" lon="18.722815"><ele>304</ele></trkpt>
-    <trkpt lat="48.520928" lon="18.723486"><ele>292</ele></trkpt>
-    <trkpt lat="48.520644" lon="18.723888"><ele>274</ele></trkpt>
-    <trkpt lat="48.520519" lon="18.724201"><ele>260</ele></trkpt>
-    <trkpt lat="48.520398" lon="18.724245"><ele>251</ele></trkpt>
-    <trkpt lat="48.520262" lon="18.724515"><ele>241</ele></trkpt>
-    <trkpt lat="48.520136" lon="18.724445"><ele>241</ele></trkpt>
-    <trkpt lat="48.520377" lon="18.725155"><ele>235</ele></trkpt>
-    <trkpt lat="48.520536" lon="18.725889"><ele>229</ele></trkpt>
-    <trkpt lat="48.520688" lon="18.726209"><ele>227</ele></trkpt>
-    <trkpt lat="48.520518" lon="18.726321"><ele>229</ele></trkpt>
+    <trkpt lat="48.522548" lon="18.721660"><ele>296</ele></trkpt>
+    <trkpt lat="48.522689" lon="18.721592"><ele>295</ele></trkpt>
+    <trkpt lat="48.523061" lon="18.721563"><ele>294</ele></trkpt>
+    <trkpt lat="48.523423" lon="18.721628"><ele>296</ele></trkpt>
+    <trkpt lat="48.523657" lon="18.721467"><ele>296</ele></trkpt>
+    <trkpt lat="48.523846" lon="18.720679"><ele>297</ele></trkpt>
+    <trkpt lat="48.524010" lon="18.720152"><ele>307</ele></trkpt>
+    <trkpt lat="48.524008" lon="18.720040"><ele>309</ele></trkpt>
+    <trkpt lat="48.523932" lon="18.719889"><ele>309</ele></trkpt>
+    <trkpt lat="48.523720" lon="18.719742"><ele>306</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Revište</name><desc>reviste-hronske-luky</desc><trkseg>
     <trkpt lat="48.531785" lon="18.730649"><ele>235</ele></trkpt>

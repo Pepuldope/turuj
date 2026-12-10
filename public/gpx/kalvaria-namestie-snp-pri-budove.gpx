@@ -351,6 +351,76 @@
     <trkpt lat="48.604775" lon="19.420091"><ele>776</ele></trkpt>
     <trkpt lat="48.604931" lon="19.420285"><ele>777</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Kalvária</name><desc>kalvaria-namestie-snp-pri-budove-prechadzka</desc><trkseg>
+    <trkpt lat="48.562257" lon="19.418618"><ele>417</ele></trkpt>
+    <trkpt lat="48.562178" lon="19.418997"><ele>416</ele></trkpt>
+    <trkpt lat="48.562060" lon="19.418937"><ele>417</ele></trkpt>
+    <trkpt lat="48.562028" lon="19.419103"><ele>416</ele></trkpt>
+    <trkpt lat="48.562064" lon="19.419185"><ele>416</ele></trkpt>
+    <trkpt lat="48.561999" lon="19.419401"><ele>415</ele></trkpt>
+    <trkpt lat="48.562541" lon="19.419769"><ele>419</ele></trkpt>
+    <trkpt lat="48.562625" lon="19.420437"><ele>419</ele></trkpt>
+    <trkpt lat="48.563789" lon="19.420793"><ele>421</ele></trkpt>
+    <trkpt lat="48.563875" lon="19.420993"><ele>422</ele></trkpt>
+    <trkpt lat="48.563892" lon="19.421114"><ele>423</ele></trkpt>
+    <trkpt lat="48.563443" lon="19.422679"><ele>434</ele></trkpt>
+    <trkpt lat="48.563390" lon="19.423480"><ele>438</ele></trkpt>
+    <trkpt lat="48.563692" lon="19.423693"><ele>439</ele></trkpt>
+    <trkpt lat="48.564492" lon="19.424445"><ele>448</ele></trkpt>
+    <trkpt lat="48.564906" lon="19.424977"><ele>456</ele></trkpt>
+    <trkpt lat="48.565064" lon="19.425104"><ele>458</ele></trkpt>
+    <trkpt lat="48.565195" lon="19.425153"><ele>460</ele></trkpt>
+    <trkpt lat="48.565368" lon="19.425131"><ele>462</ele></trkpt>
+    <trkpt lat="48.565791" lon="19.425008"><ele>462</ele></trkpt>
+    <trkpt lat="48.565796" lon="19.425138"><ele>461</ele></trkpt>
+    <trkpt lat="48.565137" lon="19.425364"><ele>455</ele></trkpt>
+    <trkpt lat="48.564772" lon="19.424887"><ele>454</ele></trkpt>
+    <trkpt lat="48.564713" lon="19.424989"><ele>452</ele></trkpt>
+    <trkpt lat="48.563276" lon="19.423858"><ele>437</ele></trkpt>
+    <trkpt lat="48.563390" lon="19.423480"><ele>438</ele></trkpt>
+    <trkpt lat="48.563448" lon="19.423520"><ele>438</ele></trkpt>
+    <trkpt lat="48.563462" lon="19.423472"><ele>439</ele></trkpt>
+    <trkpt lat="48.563431" lon="19.423337"><ele>439</ele></trkpt>
+    <trkpt lat="48.563452" lon="19.422925"><ele>435</ele></trkpt>
+    <trkpt lat="48.563521" lon="19.422482"><ele>433</ele></trkpt>
+    <trkpt lat="48.563922" lon="19.421118"><ele>423</ele></trkpt>
+    <trkpt lat="48.564036" lon="19.420898"><ele>422</ele></trkpt>
+    <trkpt lat="48.564193" lon="19.420796"><ele>422</ele></trkpt>
+    <trkpt lat="48.564185" lon="19.420732"><ele>422</ele></trkpt>
+    <trkpt lat="48.564357" lon="19.420596"><ele>423</ele></trkpt>
+    <trkpt lat="48.564647" lon="19.420718"><ele>424</ele></trkpt>
+    <trkpt lat="48.565002" lon="19.420906"><ele>424</ele></trkpt>
+    <trkpt lat="48.566303" lon="19.422000"><ele>427</ele></trkpt>
+    <trkpt lat="48.566452" lon="19.422058"><ele>427</ele></trkpt>
+    <trkpt lat="48.566556" lon="19.422044"><ele>428</ele></trkpt>
+    <trkpt lat="48.567018" lon="19.421820"><ele>429</ele></trkpt>
+    <trkpt lat="48.567431" lon="19.421939"><ele>430</ele></trkpt>
+    <trkpt lat="48.567738" lon="19.421887"><ele>433</ele></trkpt>
+    <trkpt lat="48.567834" lon="19.421812"><ele>434</ele></trkpt>
+    <trkpt lat="48.567947" lon="19.421869"><ele>435</ele></trkpt>
+    <trkpt lat="48.568629" lon="19.421713"><ele>436</ele></trkpt>
+    <trkpt lat="48.568934" lon="19.421029"><ele>436</ele></trkpt>
+    <trkpt lat="48.568769" lon="19.420812"><ele>434</ele></trkpt>
+    <trkpt lat="48.568793" lon="19.420768"><ele>434</ele></trkpt>
+    <trkpt lat="48.568694" lon="19.420630"><ele>435</ele></trkpt>
+    <trkpt lat="48.568662" lon="19.420497"><ele>435</ele></trkpt>
+    <trkpt lat="48.568624" lon="19.420522"><ele>435</ele></trkpt>
+    <trkpt lat="48.568570" lon="19.420414"><ele>436</ele></trkpt>
+    <trkpt lat="48.567862" lon="19.420600"><ele>434</ele></trkpt>
+    <trkpt lat="48.567041" lon="19.420630"><ele>432</ele></trkpt>
+    <trkpt lat="48.566293" lon="19.420601"><ele>428</ele></trkpt>
+    <trkpt lat="48.566008" lon="19.420516"><ele>427</ele></trkpt>
+    <trkpt lat="48.565519" lon="19.420154"><ele>426</ele></trkpt>
+    <trkpt lat="48.565390" lon="19.420109"><ele>426</ele></trkpt>
+    <trkpt lat="48.564917" lon="19.420237"><ele>424</ele></trkpt>
+    <trkpt lat="48.564798" lon="19.420195"><ele>424</ele></trkpt>
+    <trkpt lat="48.564798" lon="19.420126"><ele>424</ele></trkpt>
+    <trkpt lat="48.564716" lon="19.420044"><ele>423</ele></trkpt>
+    <trkpt lat="48.564614" lon="19.420123"><ele>423</ele></trkpt>
+    <trkpt lat="48.564104" lon="19.419981"><ele>422</ele></trkpt>
+    <trkpt lat="48.562178" lon="19.418997"><ele>416</ele></trkpt>
+    <trkpt lat="48.562257" lon="19.418618"><ele>417</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Kalvária</name><desc>kalvaria-namestie-snp-pri-budove-skliarovo</desc><trkseg>
     <trkpt lat="48.584855" lon="19.449768"><ele>567</ele></trkpt>
     <trkpt lat="48.584647" lon="19.449835"><ele>565</ele></trkpt>

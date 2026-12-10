@@ -2,19 +2,39 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hradná jaskyňa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hradná jaskyňa</name><desc>hradna-jaskyna</desc><trkseg>
-    <trkpt lat="48.319746" lon="18.087079"><ele>142</ele></trkpt>
-    <trkpt lat="48.319299" lon="18.087028"><ele>148</ele></trkpt>
-    <trkpt lat="48.319318" lon="18.086584"><ele>147</ele></trkpt>
-    <trkpt lat="48.319294" lon="18.086364"><ele>147</ele></trkpt>
-    <trkpt lat="48.319246" lon="18.086136"><ele>146</ele></trkpt>
-    <trkpt lat="48.319078" lon="18.085648"><ele>148</ele></trkpt>
+    <trkpt lat="48.316027" lon="18.087228"><ele>154</ele></trkpt>
+    <trkpt lat="48.316066" lon="18.086033"><ele>156</ele></trkpt>
+    <trkpt lat="48.315982" lon="18.085938"><ele>156</ele></trkpt>
+    <trkpt lat="48.315596" lon="18.085848"><ele>149</ele></trkpt>
+    <trkpt lat="48.315454" lon="18.085663"><ele>148</ele></trkpt>
+    <trkpt lat="48.315422" lon="18.085537"><ele>148</ele></trkpt>
+    <trkpt lat="48.315519" lon="18.085210"><ele>147</ele></trkpt>
+    <trkpt lat="48.315728" lon="18.084991"><ele>149</ele></trkpt>
+    <trkpt lat="48.316714" lon="18.085380"><ele>150</ele></trkpt>
+    <trkpt lat="48.316840" lon="18.085389"><ele>150</ele></trkpt>
+    <trkpt lat="48.317639" lon="18.085210"><ele>144</ele></trkpt>
+    <trkpt lat="48.317807" lon="18.085162"><ele>146</ele></trkpt>
+    <trkpt lat="48.317859" lon="18.085106"><ele>146</ele></trkpt>
+    <trkpt lat="48.318035" lon="18.085126"><ele>149</ele></trkpt>
+    <trkpt lat="48.318579" lon="18.085241"><ele>150</ele></trkpt>
+    <trkpt lat="48.318958" lon="18.085500"><ele>149</ele></trkpt>
     <trkpt lat="48.318990" lon="18.085556"><ele>149</ele></trkpt>
-    <trkpt lat="48.319078" lon="18.085648"><ele>148</ele></trkpt>
-    <trkpt lat="48.319246" lon="18.086136"><ele>146</ele></trkpt>
-    <trkpt lat="48.319294" lon="18.086364"><ele>147</ele></trkpt>
-    <trkpt lat="48.319318" lon="18.086584"><ele>147</ele></trkpt>
-    <trkpt lat="48.319299" lon="18.087028"><ele>148</ele></trkpt>
-    <trkpt lat="48.319746" lon="18.087079"><ele>142</ele></trkpt>
+    <trkpt lat="48.318958" lon="18.085500"><ele>149</ele></trkpt>
+    <trkpt lat="48.318579" lon="18.085241"><ele>150</ele></trkpt>
+    <trkpt lat="48.318035" lon="18.085126"><ele>149</ele></trkpt>
+    <trkpt lat="48.317859" lon="18.085106"><ele>146</ele></trkpt>
+    <trkpt lat="48.317807" lon="18.085162"><ele>146</ele></trkpt>
+    <trkpt lat="48.317639" lon="18.085210"><ele>144</ele></trkpt>
+    <trkpt lat="48.316840" lon="18.085389"><ele>150</ele></trkpt>
+    <trkpt lat="48.316714" lon="18.085380"><ele>150</ele></trkpt>
+    <trkpt lat="48.315728" lon="18.084991"><ele>149</ele></trkpt>
+    <trkpt lat="48.315519" lon="18.085210"><ele>147</ele></trkpt>
+    <trkpt lat="48.315422" lon="18.085537"><ele>148</ele></trkpt>
+    <trkpt lat="48.315454" lon="18.085663"><ele>148</ele></trkpt>
+    <trkpt lat="48.315596" lon="18.085848"><ele>149</ele></trkpt>
+    <trkpt lat="48.315982" lon="18.085938"><ele>156</ele></trkpt>
+    <trkpt lat="48.316066" lon="18.086033"><ele>156</ele></trkpt>
+    <trkpt lat="48.316027" lon="18.087228"><ele>154</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hradná jaskyňa</name><desc>hradna-jaskyna-nitra-sindolka</desc><trkseg>
     <trkpt lat="48.331303" lon="18.084844"><ele>166</ele></trkpt>

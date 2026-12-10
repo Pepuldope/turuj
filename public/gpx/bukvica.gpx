@@ -349,6 +349,60 @@
     <trkpt lat="49.046256" lon="21.019399"><ele>475</ele></trkpt>
     <trkpt lat="49.046398" lon="21.019736"><ele>478</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Chata Bukvica</name><desc>bukvica-prechadzka</desc><trkseg>
+    <trkpt lat="49.079738" lon="20.950225"><ele>833</ele></trkpt>
+    <trkpt lat="49.079723" lon="20.950109"><ele>835</ele></trkpt>
+    <trkpt lat="49.079689" lon="20.950161"><ele>835</ele></trkpt>
+    <trkpt lat="49.079506" lon="20.950178"><ele>836</ele></trkpt>
+    <trkpt lat="49.079301" lon="20.950260"><ele>836</ele></trkpt>
+    <trkpt lat="49.078601" lon="20.949616"><ele>852</ele></trkpt>
+    <trkpt lat="49.077511" lon="20.948270"><ele>879</ele></trkpt>
+    <trkpt lat="49.076537" lon="20.947320"><ele>900</ele></trkpt>
+    <trkpt lat="49.076226" lon="20.946916"><ele>909</ele></trkpt>
+    <trkpt lat="49.075525" lon="20.945595"><ele>926</ele></trkpt>
+    <trkpt lat="49.075374" lon="20.945383"><ele>929</ele></trkpt>
+    <trkpt lat="49.075180" lon="20.944753"><ele>934</ele></trkpt>
+    <trkpt lat="49.075054" lon="20.944537"><ele>936</ele></trkpt>
+    <trkpt lat="49.074988" lon="20.944226"><ele>939</ele></trkpt>
+    <trkpt lat="49.074960" lon="20.943610"><ele>948</ele></trkpt>
+    <trkpt lat="49.074987" lon="20.943008"><ele>962</ele></trkpt>
+    <trkpt lat="49.075067" lon="20.942406"><ele>966</ele></trkpt>
+    <trkpt lat="49.075177" lon="20.941946"><ele>966</ele></trkpt>
+    <trkpt lat="49.075313" lon="20.941629"><ele>965</ele></trkpt>
+    <trkpt lat="49.075348" lon="20.941260"><ele>965</ele></trkpt>
+    <trkpt lat="49.075491" lon="20.940760"><ele>971</ele></trkpt>
+    <trkpt lat="49.075489" lon="20.940579"><ele>974</ele></trkpt>
+    <trkpt lat="49.075302" lon="20.940072"><ele>986</ele></trkpt>
+    <trkpt lat="49.074849" lon="20.938225"><ele>996</ele></trkpt>
+    <trkpt lat="49.075302" lon="20.940072"><ele>986</ele></trkpt>
+    <trkpt lat="49.075489" lon="20.940579"><ele>974</ele></trkpt>
+    <trkpt lat="49.075491" lon="20.940760"><ele>971</ele></trkpt>
+    <trkpt lat="49.075435" lon="20.940937"><ele>968</ele></trkpt>
+    <trkpt lat="49.075526" lon="20.941755"><ele>964</ele></trkpt>
+    <trkpt lat="49.075504" lon="20.942259"><ele>963</ele></trkpt>
+    <trkpt lat="49.075282" lon="20.943804"><ele>947</ele></trkpt>
+    <trkpt lat="49.075054" lon="20.944537"><ele>936</ele></trkpt>
+    <trkpt lat="49.074988" lon="20.944226"><ele>939</ele></trkpt>
+    <trkpt lat="49.074795" lon="20.945596"><ele>935</ele></trkpt>
+    <trkpt lat="49.074386" lon="20.949231"><ele>895</ele></trkpt>
+    <trkpt lat="49.074370" lon="20.949566"><ele>890</ele></trkpt>
+    <trkpt lat="49.074405" lon="20.950872"><ele>878</ele></trkpt>
+    <trkpt lat="49.074355" lon="20.951758"><ele>876</ele></trkpt>
+    <trkpt lat="49.074605" lon="20.951611"><ele>875</ele></trkpt>
+    <trkpt lat="49.074942" lon="20.951615"><ele>876</ele></trkpt>
+    <trkpt lat="49.075353" lon="20.951525"><ele>873</ele></trkpt>
+    <trkpt lat="49.076441" lon="20.951141"><ele>867</ele></trkpt>
+    <trkpt lat="49.077281" lon="20.950969"><ele>859</ele></trkpt>
+    <trkpt lat="49.077620" lon="20.950823"><ele>851</ele></trkpt>
+    <trkpt lat="49.078249" lon="20.950470"><ele>844</ele></trkpt>
+    <trkpt lat="49.078721" lon="20.950321"><ele>840</ele></trkpt>
+    <trkpt lat="49.079019" lon="20.950238"><ele>838</ele></trkpt>
+    <trkpt lat="49.079301" lon="20.950260"><ele>836</ele></trkpt>
+    <trkpt lat="49.079506" lon="20.950178"><ele>836</ele></trkpt>
+    <trkpt lat="49.079689" lon="20.950161"><ele>835</ele></trkpt>
+    <trkpt lat="49.079723" lon="20.950109"><ele>835</ele></trkpt>
+    <trkpt lat="49.079738" lon="20.950225"><ele>833</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Chata Bukvica</name><desc>bukvica-uzovske-peklany</desc><trkseg>
     <trkpt lat="49.087991" lon="21.017640"><ele>496</ele></trkpt>
     <trkpt lat="49.087995" lon="21.017125"><ele>494</ele></trkpt>

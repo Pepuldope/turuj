@@ -2,23 +2,49 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrad Beckov</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Beckov</name><desc>beckov-trencianske-bohuslavice</desc><trkseg>
+    <trkpt lat="48.789370" lon="17.895045"><ele>192</ele></trkpt>
+    <trkpt lat="48.789322" lon="17.896169"><ele>193</ele></trkpt>
+    <trkpt lat="48.789270" lon="17.896692"><ele>193</ele></trkpt>
+    <trkpt lat="48.789173" lon="17.897089"><ele>195</ele></trkpt>
+    <trkpt lat="48.789052" lon="17.897257"><ele>194</ele></trkpt>
+    <trkpt lat="48.789054" lon="17.897592"><ele>194</ele></trkpt>
+    <trkpt lat="48.789093" lon="17.897858"><ele>196</ele></trkpt>
+    <trkpt lat="48.789530" lon="17.898314"><ele>206</ele></trkpt>
+    <trkpt lat="48.789661" lon="17.898396"><ele>212</ele></trkpt>
+    <trkpt lat="48.790036" lon="17.898471"><ele>218</ele></trkpt>
+    <trkpt lat="48.790201" lon="17.898845"><ele>220</ele></trkpt>
+    <trkpt lat="48.790306" lon="17.898983"><ele>219</ele></trkpt>
     <trkpt lat="48.790374" lon="17.898991"><ele>219</ele></trkpt>
     <trkpt lat="48.790544" lon="17.898880"><ele>222</ele></trkpt>
     <trkpt lat="48.790895" lon="17.898752"><ele>226</ele></trkpt>
     <trkpt lat="48.790936" lon="17.898667"><ele>228</ele></trkpt>
-    <trkpt lat="48.790510" lon="17.898441"><ele>232</ele></trkpt>
+    <trkpt lat="48.790565" lon="17.898491"><ele>233</ele></trkpt>
+    <trkpt lat="48.790471" lon="17.898378"><ele>232</ele></trkpt>
     <trkpt lat="48.790440" lon="17.898271"><ele>231</ele></trkpt>
     <trkpt lat="48.790487" lon="17.898208"><ele>233</ele></trkpt>
     <trkpt lat="48.790517" lon="17.898025"><ele>233</ele></trkpt>
+    <trkpt lat="48.790541" lon="17.898020"><ele>233</ele></trkpt>
     <trkpt lat="48.790901" lon="17.898257"><ele>232</ele></trkpt>
-    <trkpt lat="48.790517" lon="17.898025"><ele>233</ele></trkpt>
+    <trkpt lat="48.790528" lon="17.898019"><ele>233</ele></trkpt>
     <trkpt lat="48.790487" lon="17.898208"><ele>233</ele></trkpt>
     <trkpt lat="48.790440" lon="17.898271"><ele>231</ele></trkpt>
-    <trkpt lat="48.790510" lon="17.898441"><ele>232</ele></trkpt>
+    <trkpt lat="48.790471" lon="17.898378"><ele>232</ele></trkpt>
+    <trkpt lat="48.790565" lon="17.898491"><ele>233</ele></trkpt>
     <trkpt lat="48.790936" lon="17.898667"><ele>228</ele></trkpt>
     <trkpt lat="48.790895" lon="17.898752"><ele>226</ele></trkpt>
     <trkpt lat="48.790544" lon="17.898880"><ele>222</ele></trkpt>
     <trkpt lat="48.790374" lon="17.898991"><ele>219</ele></trkpt>
+    <trkpt lat="48.790264" lon="17.898944"><ele>219</ele></trkpt>
+    <trkpt lat="48.790036" lon="17.898471"><ele>218</ele></trkpt>
+    <trkpt lat="48.789661" lon="17.898396"><ele>212</ele></trkpt>
+    <trkpt lat="48.789530" lon="17.898314"><ele>206</ele></trkpt>
+    <trkpt lat="48.789093" lon="17.897858"><ele>196</ele></trkpt>
+    <trkpt lat="48.789054" lon="17.897592"><ele>194</ele></trkpt>
+    <trkpt lat="48.789052" lon="17.897257"><ele>194</ele></trkpt>
+    <trkpt lat="48.789173" lon="17.897089"><ele>195</ele></trkpt>
+    <trkpt lat="48.789270" lon="17.896692"><ele>193</ele></trkpt>
+    <trkpt lat="48.789322" lon="17.896169"><ele>193</ele></trkpt>
+    <trkpt lat="48.789370" lon="17.895045"><ele>192</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Beckov</name><desc>beckov-trencianske-bohuslavice-kalnica-dolny-koniec</desc><trkseg>
     <trkpt lat="48.764107" lon="17.911497"><ele>215</ele></trkpt>
@@ -212,6 +238,94 @@
     <trkpt lat="48.766154" lon="17.910711"><ele>214</ele></trkpt>
     <trkpt lat="48.765043" lon="17.911062"><ele>210</ele></trkpt>
     <trkpt lat="48.764107" lon="17.911497"><ele>215</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Hrad Beckov</name><desc>beckov-trencianske-bohuslavice-prechadzka</desc><trkseg>
+    <trkpt lat="48.789370" lon="17.895045"><ele>192</ele></trkpt>
+    <trkpt lat="48.789322" lon="17.896169"><ele>193</ele></trkpt>
+    <trkpt lat="48.789270" lon="17.896692"><ele>193</ele></trkpt>
+    <trkpt lat="48.789173" lon="17.897089"><ele>195</ele></trkpt>
+    <trkpt lat="48.789052" lon="17.897257"><ele>194</ele></trkpt>
+    <trkpt lat="48.789054" lon="17.897592"><ele>194</ele></trkpt>
+    <trkpt lat="48.789093" lon="17.897858"><ele>196</ele></trkpt>
+    <trkpt lat="48.789530" lon="17.898314"><ele>206</ele></trkpt>
+    <trkpt lat="48.789661" lon="17.898396"><ele>212</ele></trkpt>
+    <trkpt lat="48.790036" lon="17.898471"><ele>218</ele></trkpt>
+    <trkpt lat="48.790201" lon="17.898845"><ele>220</ele></trkpt>
+    <trkpt lat="48.790306" lon="17.898983"><ele>219</ele></trkpt>
+    <trkpt lat="48.790374" lon="17.898991"><ele>219</ele></trkpt>
+    <trkpt lat="48.790544" lon="17.898880"><ele>222</ele></trkpt>
+    <trkpt lat="48.790895" lon="17.898752"><ele>226</ele></trkpt>
+    <trkpt lat="48.790936" lon="17.898667"><ele>228</ele></trkpt>
+    <trkpt lat="48.790510" lon="17.898441"><ele>232</ele></trkpt>
+    <trkpt lat="48.790440" lon="17.898271"><ele>231</ele></trkpt>
+    <trkpt lat="48.790487" lon="17.898208"><ele>233</ele></trkpt>
+    <trkpt lat="48.790517" lon="17.898025"><ele>233</ele></trkpt>
+    <trkpt lat="48.790901" lon="17.898257"><ele>232</ele></trkpt>
+    <trkpt lat="48.790528" lon="17.898019"><ele>233</ele></trkpt>
+    <trkpt lat="48.790487" lon="17.898208"><ele>233</ele></trkpt>
+    <trkpt lat="48.790440" lon="17.898271"><ele>231</ele></trkpt>
+    <trkpt lat="48.790471" lon="17.898378"><ele>232</ele></trkpt>
+    <trkpt lat="48.790565" lon="17.898491"><ele>233</ele></trkpt>
+    <trkpt lat="48.790936" lon="17.898667"><ele>228</ele></trkpt>
+    <trkpt lat="48.790902" lon="17.898741"><ele>227</ele></trkpt>
+    <trkpt lat="48.790544" lon="17.898880"><ele>222</ele></trkpt>
+    <trkpt lat="48.790374" lon="17.898991"><ele>219</ele></trkpt>
+    <trkpt lat="48.790306" lon="17.898983"><ele>219</ele></trkpt>
+    <trkpt lat="48.790201" lon="17.898845"><ele>220</ele></trkpt>
+    <trkpt lat="48.789396" lon="17.900114"><ele>237</ele></trkpt>
+    <trkpt lat="48.789112" lon="17.900656"><ele>245</ele></trkpt>
+    <trkpt lat="48.789094" lon="17.900753"><ele>245</ele></trkpt>
+    <trkpt lat="48.789124" lon="17.901271"><ele>245</ele></trkpt>
+    <trkpt lat="48.789150" lon="17.903105"><ele>245</ele></trkpt>
+    <trkpt lat="48.789707" lon="17.907428"><ele>252</ele></trkpt>
+    <trkpt lat="48.789669" lon="17.908092"><ele>255</ele></trkpt>
+    <trkpt lat="48.790066" lon="17.909211"><ele>263</ele></trkpt>
+    <trkpt lat="48.790196" lon="17.909161"><ele>264</ele></trkpt>
+    <trkpt lat="48.790462" lon="17.908929"><ele>266</ele></trkpt>
+    <trkpt lat="48.791039" lon="17.907912"><ele>266</ele></trkpt>
+    <trkpt lat="48.791165" lon="17.907855"><ele>268</ele></trkpt>
+    <trkpt lat="48.791792" lon="17.908007"><ele>276</ele></trkpt>
+    <trkpt lat="48.791962" lon="17.907964"><ele>277</ele></trkpt>
+    <trkpt lat="48.792033" lon="17.907879"><ele>277</ele></trkpt>
+    <trkpt lat="48.792065" lon="17.907754"><ele>277</ele></trkpt>
+    <trkpt lat="48.791817" lon="17.907445"><ele>271</ele></trkpt>
+    <trkpt lat="48.791374" lon="17.907242"><ele>260</ele></trkpt>
+    <trkpt lat="48.791202" lon="17.907051"><ele>257</ele></trkpt>
+    <trkpt lat="48.791608" lon="17.906012"><ele>247</ele></trkpt>
+    <trkpt lat="48.791775" lon="17.905435"><ele>239</ele></trkpt>
+    <trkpt lat="48.791620" lon="17.905205"><ele>233</ele></trkpt>
+    <trkpt lat="48.791531" lon="17.905240"><ele>233</ele></trkpt>
+    <trkpt lat="48.791252" lon="17.905669"><ele>238</ele></trkpt>
+    <trkpt lat="48.791102" lon="17.906029"><ele>241</ele></trkpt>
+    <trkpt lat="48.790816" lon="17.906564"><ele>247</ele></trkpt>
+    <trkpt lat="48.790799" lon="17.906423"><ele>245</ele></trkpt>
+    <trkpt lat="48.790937" lon="17.906079"><ele>243</ele></trkpt>
+    <trkpt lat="48.791110" lon="17.905455"><ele>238</ele></trkpt>
+    <trkpt lat="48.791575" lon="17.904527"><ele>227</ele></trkpt>
+    <trkpt lat="48.791893" lon="17.904152"><ele>222</ele></trkpt>
+    <trkpt lat="48.792095" lon="17.904071"><ele>216</ele></trkpt>
+    <trkpt lat="48.792437" lon="17.903781"><ele>205</ele></trkpt>
+    <trkpt lat="48.793019" lon="17.903443"><ele>200</ele></trkpt>
+    <trkpt lat="48.793100" lon="17.903269"><ele>198</ele></trkpt>
+    <trkpt lat="48.793273" lon="17.902678"><ele>196</ele></trkpt>
+    <trkpt lat="48.792150" lon="17.899613"><ele>193</ele></trkpt>
+    <trkpt lat="48.792081" lon="17.899202"><ele>192</ele></trkpt>
+    <trkpt lat="48.792129" lon="17.898591"><ele>193</ele></trkpt>
+    <trkpt lat="48.792119" lon="17.898383"><ele>193</ele></trkpt>
+    <trkpt lat="48.792034" lon="17.898136"><ele>194</ele></trkpt>
+    <trkpt lat="48.791894" lon="17.897974"><ele>194</ele></trkpt>
+    <trkpt lat="48.791925" lon="17.897882"><ele>193</ele></trkpt>
+    <trkpt lat="48.791146" lon="17.897142"><ele>195</ele></trkpt>
+    <trkpt lat="48.790797" lon="17.896929"><ele>198</ele></trkpt>
+    <trkpt lat="48.790454" lon="17.896823"><ele>195</ele></trkpt>
+    <trkpt lat="48.790061" lon="17.896798"><ele>196</ele></trkpt>
+    <trkpt lat="48.789726" lon="17.896849"><ele>196</ele></trkpt>
+    <trkpt lat="48.789441" lon="17.896970"><ele>197</ele></trkpt>
+    <trkpt lat="48.789332" lon="17.896478"><ele>193</ele></trkpt>
+    <trkpt lat="48.789405" lon="17.895528"><ele>193</ele></trkpt>
+    <trkpt lat="48.789411" lon="17.895277"><ele>193</ele></trkpt>
+    <trkpt lat="48.789375" lon="17.895276"><ele>193</ele></trkpt>
+    <trkpt lat="48.789370" lon="17.895045"><ele>192</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Beckov</name><desc>beckov-trencianske-bohuslavice-selec</desc><trkseg>
     <trkpt lat="48.779668" lon="17.991069"><ele>335</ele></trkpt>

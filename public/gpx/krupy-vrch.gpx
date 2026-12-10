@@ -244,6 +244,85 @@
     <trkpt lat="48.196782" lon="17.049311"><ele>214</ele></trkpt>
     <trkpt lat="48.196876" lon="17.049191"><ele>213</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Krupý vrch</name><desc>krupy-vrch-prechadzka</desc><trkseg>
+    <trkpt lat="48.193486" lon="17.058084"><ele>253</ele></trkpt>
+    <trkpt lat="48.193215" lon="17.058349"><ele>254</ele></trkpt>
+    <trkpt lat="48.193172" lon="17.058234"><ele>254</ele></trkpt>
+    <trkpt lat="48.192711" lon="17.058553"><ele>259</ele></trkpt>
+    <trkpt lat="48.192562" lon="17.058566"><ele>259</ele></trkpt>
+    <trkpt lat="48.192389" lon="17.058850"><ele>262</ele></trkpt>
+    <trkpt lat="48.192095" lon="17.059865"><ele>269</ele></trkpt>
+    <trkpt lat="48.192541" lon="17.060225"><ele>275</ele></trkpt>
+    <trkpt lat="48.192590" lon="17.060464"><ele>276</ele></trkpt>
+    <trkpt lat="48.192847" lon="17.060693"><ele>283</ele></trkpt>
+    <trkpt lat="48.193447" lon="17.060865"><ele>299</ele></trkpt>
+    <trkpt lat="48.195069" lon="17.061022"><ele>322</ele></trkpt>
+    <trkpt lat="48.195766" lon="17.060700"><ele>327</ele></trkpt>
+    <trkpt lat="48.196993" lon="17.060688"><ele>341</ele></trkpt>
+    <trkpt lat="48.197278" lon="17.061429"><ele>338</ele></trkpt>
+    <trkpt lat="48.197389" lon="17.061813"><ele>341</ele></trkpt>
+    <trkpt lat="48.197494" lon="17.062576"><ele>344</ele></trkpt>
+    <trkpt lat="48.197541" lon="17.063556"><ele>346</ele></trkpt>
+    <trkpt lat="48.197597" lon="17.063960"><ele>345</ele></trkpt>
+    <trkpt lat="48.197669" lon="17.064125"><ele>345</ele></trkpt>
+    <trkpt lat="48.197929" lon="17.064517"><ele>349</ele></trkpt>
+    <trkpt lat="48.198706" lon="17.065524"><ele>354</ele></trkpt>
+    <trkpt lat="48.199370" lon="17.066122"><ele>351</ele></trkpt>
+    <trkpt lat="48.199995" lon="17.066147"><ele>350</ele></trkpt>
+    <trkpt lat="48.200788" lon="17.065927"><ele>350</ele></trkpt>
+    <trkpt lat="48.201230" lon="17.065926"><ele>347</ele></trkpt>
+    <trkpt lat="48.201607" lon="17.066044"><ele>341</ele></trkpt>
+    <trkpt lat="48.202323" lon="17.066579"><ele>339</ele></trkpt>
+    <trkpt lat="48.201785" lon="17.065879"><ele>341</ele></trkpt>
+    <trkpt lat="48.201550" lon="17.065754"><ele>343</ele></trkpt>
+    <trkpt lat="48.200944" lon="17.065612"><ele>347</ele></trkpt>
+    <trkpt lat="48.200658" lon="17.065713"><ele>350</ele></trkpt>
+    <trkpt lat="48.200433" lon="17.065732"><ele>352</ele></trkpt>
+    <trkpt lat="48.199922" lon="17.065346"><ele>354</ele></trkpt>
+    <trkpt lat="48.200208" lon="17.064835"><ele>354</ele></trkpt>
+    <trkpt lat="48.200417" lon="17.063941"><ele>353</ele></trkpt>
+    <trkpt lat="48.200395" lon="17.063685"><ele>353</ele></trkpt>
+    <trkpt lat="48.200179" lon="17.063207"><ele>355</ele></trkpt>
+    <trkpt lat="48.199960" lon="17.063070"><ele>355</ele></trkpt>
+    <trkpt lat="48.199510" lon="17.062953"><ele>354</ele></trkpt>
+    <trkpt lat="48.199233" lon="17.062752"><ele>352</ele></trkpt>
+    <trkpt lat="48.198626" lon="17.062052"><ele>350</ele></trkpt>
+    <trkpt lat="48.198607" lon="17.061986"><ele>349</ele></trkpt>
+    <trkpt lat="48.198414" lon="17.061931"><ele>350</ele></trkpt>
+    <trkpt lat="48.198031" lon="17.061643"><ele>349</ele></trkpt>
+    <trkpt lat="48.197661" lon="17.061539"><ele>340</ele></trkpt>
+    <trkpt lat="48.197585" lon="17.061556"><ele>339</ele></trkpt>
+    <trkpt lat="48.197367" lon="17.061432"><ele>337</ele></trkpt>
+    <trkpt lat="48.197278" lon="17.061429"><ele>338</ele></trkpt>
+    <trkpt lat="48.196780" lon="17.060164"><ele>336</ele></trkpt>
+    <trkpt lat="48.196769" lon="17.059743"><ele>334</ele></trkpt>
+    <trkpt lat="48.196816" lon="17.059193"><ele>329</ele></trkpt>
+    <trkpt lat="48.197109" lon="17.058428"><ele>321</ele></trkpt>
+    <trkpt lat="48.197221" lon="17.058311"><ele>320</ele></trkpt>
+    <trkpt lat="48.197137" lon="17.057897"><ele>316</ele></trkpt>
+    <trkpt lat="48.196506" lon="17.057613"><ele>309</ele></trkpt>
+    <trkpt lat="48.195628" lon="17.056670"><ele>285</ele></trkpt>
+    <trkpt lat="48.195284" lon="17.056180"><ele>272</ele></trkpt>
+    <trkpt lat="48.195122" lon="17.055898"><ele>265</ele></trkpt>
+    <trkpt lat="48.195105" lon="17.055751"><ele>262</ele></trkpt>
+    <trkpt lat="48.195264" lon="17.055477"><ele>261</ele></trkpt>
+    <trkpt lat="48.195285" lon="17.055266"><ele>257</ele></trkpt>
+    <trkpt lat="48.195267" lon="17.055061"><ele>250</ele></trkpt>
+    <trkpt lat="48.195224" lon="17.055002"><ele>248</ele></trkpt>
+    <trkpt lat="48.195237" lon="17.054873"><ele>246</ele></trkpt>
+    <trkpt lat="48.195200" lon="17.054865"><ele>245</ele></trkpt>
+    <trkpt lat="48.195137" lon="17.055029"><ele>248</ele></trkpt>
+    <trkpt lat="48.194747" lon="17.054700"><ele>238</ele></trkpt>
+    <trkpt lat="48.194824" lon="17.054471"><ele>236</ele></trkpt>
+    <trkpt lat="48.194818" lon="17.054394"><ele>235</ele></trkpt>
+    <trkpt lat="48.194792" lon="17.054375"><ele>234</ele></trkpt>
+    <trkpt lat="48.194333" lon="17.055808"><ele>242</ele></trkpt>
+    <trkpt lat="48.194043" lon="17.056826"><ele>247</ele></trkpt>
+    <trkpt lat="48.194006" lon="17.056862"><ele>247</ele></trkpt>
+    <trkpt lat="48.193877" lon="17.057394"><ele>251</ele></trkpt>
+    <trkpt lat="48.193699" lon="17.057783"><ele>252</ele></trkpt>
+    <trkpt lat="48.193486" lon="17.058084"><ele>253</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Krupý vrch</name><desc>krupy-vrch-za-kacinom</desc><trkseg>
     <trkpt lat="48.219099" lon="17.070489"><ele>395</ele></trkpt>
     <trkpt lat="48.218852" lon="17.070479"><ele>394</ele></trkpt>

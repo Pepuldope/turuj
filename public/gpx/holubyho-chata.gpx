@@ -466,6 +466,69 @@
     <trkpt lat="48.825947" lon="17.610892"><ele>606</ele></trkpt>
     <trkpt lat="48.824732" lon="17.609351"><ele>589</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Holubyho chata</name><desc>holubyho-chata-prechadzka</desc><trkseg>
+    <trkpt lat="48.856441" lon="17.682294"><ele>903</ele></trkpt>
+    <trkpt lat="48.856766" lon="17.682155"><ele>906</ele></trkpt>
+    <trkpt lat="48.857705" lon="17.682025"><ele>908</ele></trkpt>
+    <trkpt lat="48.857870" lon="17.681906"><ele>909</ele></trkpt>
+    <trkpt lat="48.857772" lon="17.681596"><ele>914</ele></trkpt>
+    <trkpt lat="48.857867" lon="17.680134"><ele>936</ele></trkpt>
+    <trkpt lat="48.857828" lon="17.678724"><ele>952</ele></trkpt>
+    <trkpt lat="48.857858" lon="17.678352"><ele>955</ele></trkpt>
+    <trkpt lat="48.857955" lon="17.677824"><ele>958</ele></trkpt>
+    <trkpt lat="48.857965" lon="17.677485"><ele>960</ele></trkpt>
+    <trkpt lat="48.857782" lon="17.676175"><ele>967</ele></trkpt>
+    <trkpt lat="48.857789" lon="17.675826"><ele>969</ele></trkpt>
+    <trkpt lat="48.857610" lon="17.675770"><ele>968</ele></trkpt>
+    <trkpt lat="48.857378" lon="17.675375"><ele>968</ele></trkpt>
+    <trkpt lat="48.857198" lon="17.674614"><ele>964</ele></trkpt>
+    <trkpt lat="48.857086" lon="17.674547"><ele>964</ele></trkpt>
+    <trkpt lat="48.857006" lon="17.674252"><ele>962</ele></trkpt>
+    <trkpt lat="48.856492" lon="17.673340"><ele>958</ele></trkpt>
+    <trkpt lat="48.856142" lon="17.672617"><ele>957</ele></trkpt>
+    <trkpt lat="48.855575" lon="17.671278"><ele>957</ele></trkpt>
+    <trkpt lat="48.854867" lon="17.669435"><ele>962</ele></trkpt>
+    <trkpt lat="48.854765" lon="17.669229"><ele>962</ele></trkpt>
+    <trkpt lat="48.854404" lon="17.668788"><ele>960</ele></trkpt>
+    <trkpt lat="48.853435" lon="17.667857"><ele>950</ele></trkpt>
+    <trkpt lat="48.852839" lon="17.667778"><ele>944</ele></trkpt>
+    <trkpt lat="48.852509" lon="17.667947"><ele>945</ele></trkpt>
+    <trkpt lat="48.851880" lon="17.667850"><ele>950</ele></trkpt>
+    <trkpt lat="48.851218" lon="17.667876"><ele>945</ele></trkpt>
+    <trkpt lat="48.850964" lon="17.667817"><ele>943</ele></trkpt>
+    <trkpt lat="48.850490" lon="17.667562"><ele>941</ele></trkpt>
+    <trkpt lat="48.850310" lon="17.667519"><ele>940</ele></trkpt>
+    <trkpt lat="48.849076" lon="17.667837"><ele>929</ele></trkpt>
+    <trkpt lat="48.850058" lon="17.670017"><ele>914</ele></trkpt>
+    <trkpt lat="48.850512" lon="17.670838"><ele>892</ele></trkpt>
+    <trkpt lat="48.850694" lon="17.671262"><ele>888</ele></trkpt>
+    <trkpt lat="48.851038" lon="17.671637"><ele>888</ele></trkpt>
+    <trkpt lat="48.851585" lon="17.672444"><ele>901</ele></trkpt>
+    <trkpt lat="48.851853" lon="17.672892"><ele>902</ele></trkpt>
+    <trkpt lat="48.852042" lon="17.673416"><ele>901</ele></trkpt>
+    <trkpt lat="48.852663" lon="17.674296"><ele>911</ele></trkpt>
+    <trkpt lat="48.852851" lon="17.674787"><ele>904</ele></trkpt>
+    <trkpt lat="48.852961" lon="17.675280"><ele>888</ele></trkpt>
+    <trkpt lat="48.852989" lon="17.675582"><ele>885</ele></trkpt>
+    <trkpt lat="48.852623" lon="17.676044"><ele>875</ele></trkpt>
+    <trkpt lat="48.852467" lon="17.676438"><ele>867</ele></trkpt>
+    <trkpt lat="48.852483" lon="17.676627"><ele>865</ele></trkpt>
+    <trkpt lat="48.852918" lon="17.677396"><ele>869</ele></trkpt>
+    <trkpt lat="48.852944" lon="17.677565"><ele>869</ele></trkpt>
+    <trkpt lat="48.852918" lon="17.677854"><ele>869</ele></trkpt>
+    <trkpt lat="48.853054" lon="17.678381"><ele>874</ele></trkpt>
+    <trkpt lat="48.853358" lon="17.679875"><ele>876</ele></trkpt>
+    <trkpt lat="48.853521" lon="17.680549"><ele>877</ele></trkpt>
+    <trkpt lat="48.853664" lon="17.680973"><ele>879</ele></trkpt>
+    <trkpt lat="48.853922" lon="17.681569"><ele>885</ele></trkpt>
+    <trkpt lat="48.854307" lon="17.682281"><ele>895</ele></trkpt>
+    <trkpt lat="48.854495" lon="17.682524"><ele>895</ele></trkpt>
+    <trkpt lat="48.854675" lon="17.682675"><ele>894</ele></trkpt>
+    <trkpt lat="48.855005" lon="17.682837"><ele>895</ele></trkpt>
+    <trkpt lat="48.855176" lon="17.682840"><ele>896</ele></trkpt>
+    <trkpt lat="48.855452" lon="17.682761"><ele>898</ele></trkpt>
+    <trkpt lat="48.856441" lon="17.682294"><ele>903</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Holubyho chata</name><desc>holubyho-chata-travniky</desc><trkseg>
     <trkpt lat="48.794703" lon="17.686136"><ele>326</ele></trkpt>
     <trkpt lat="48.794767" lon="17.686427"><ele>328</ele></trkpt>

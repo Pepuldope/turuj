@@ -34,13 +34,24 @@ function shared(a: readonly LonLat[], b: readonly LonLat[]): number {
   return pts.filter((p) => ref.some((q) => metres(p, q) < ON_WAY_M)).length / pts.length;
 }
 
+/** A route that is a loop of its own ("Prechádzka hore"): it ends where it starts, so it has no way up to pair. */
+const ROUND_M = 150;
+export const isRound = (r: RouteBrief) => r.up.length > 2 && metres(r.up[0], r.up[r.up.length - 1]) < ROUND_M;
+
+/** Two loops that walk the same paths, more of each than this on the other. */
+const SAME_WALK = 0.7;
+/** Whether two walks are the same one with a different start (Rozhľadňa na Kamzíku had three such loops; Peter, 2026-12-10). */
+export function sameWalk(a: readonly LonLat[], b: readonly LonLat[]): boolean {
+  return shared(a, b) >= SAME_WALK && shared(b, a) >= SAME_WALK;
+}
+
 /** The other route to come back by from this one, or null: same start, a clearly different way, not far longer. */
 export function loopPartner(slug: string, routes: readonly RouteBrief[]): RouteBrief | null {
   const own = routes.find((r) => r.slug === slug);
-  if (!own || own.up.length < 2) return null;
+  if (!own || own.up.length < 2 || isRound(own)) return null;
   let best: { r: RouteBrief; shared: number } | null = null;
   for (const r of routes) {
-    if (r === own || r.up.length < 2 || r.slug.endsWith(LOOP_SUFFIX)) continue;
+    if (r === own || r.up.length < 2 || r.slug.endsWith(LOOP_SUFFIX) || isRound(r)) continue;
     if (metres(own.up[0], r.up[0]) > SAME_START_M) continue;
     if (r.duration_min > own.duration_min * MAX_LONGER) continue;
     const s = Math.max(shared(own.up, r.up), shared(r.up, own.up));
@@ -48,6 +59,14 @@ export function loopPartner(slug: string, routes: readonly RouteBrief[]): RouteB
     if (!best || s < best.shared) best = { r, shared: s };
   }
   return best?.r ?? null;
+}
+
+/** [west, south, east, north] round a path, as the pipeline writes `bbox`. */
+function boxOf(path: TripDetail["path"]): TripDetail["bbox"] {
+  const lons = path.map((p) => p[0]);
+  const lats = path.map((p) => p[1]);
+  const r = (v: number) => Math.round(v * 1e5) / 1e5;
+  return [r(Math.min(...lons)), r(Math.min(...lats)), r(Math.max(...lons)), r(Math.max(...lats))];
 }
 
 /** Walking hours and climb along a path in the given order (only ratios are used). */
@@ -101,6 +120,9 @@ export function loopTrip(own: TripDetail, other: TripDetail): TripDetail {
     ascent_m: scale(own.ascent_m, now.climb, was.climb),
     max_ele_m: Math.max(own.max_ele_m ?? 0, other.max_ele_m ?? 0) || own.max_ele_m,
     marking: [...new Set([...own.marking, ...other.marking])],
+    // The whole loop's box, not the way up's: the map fits a picked route to it (Peter 9 Dec 2026: the second
+    // half of a loop ran off the screen).
+    bbox: boxOf(path),
     pois: [...own.pois, ...other.pois.filter((p) => !seen.has(p.name))],
     // The GPX file is the there-and-back route's: no file for the loop yet.
     gpx_url: "",

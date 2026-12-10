@@ -186,18 +186,16 @@
     <trkpt lat="49.039241" lon="19.278269"><ele>722</ele></trkpt>
     <trkpt lat="49.039310" lon="19.278304"><ele>723</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vodopád na Jaziercoch</name><desc>na-jaziercoch-od-auta</desc><trkseg>
-    <trkpt lat="49.017365" lon="19.291798"><ele>531</ele></trkpt>
-    <trkpt lat="49.017264" lon="19.292362"><ele>534</ele></trkpt>
-    <trkpt lat="49.017264" lon="19.292581"><ele>535</ele></trkpt>
-    <trkpt lat="49.017679" lon="19.292310"><ele>534</ele></trkpt>
-    <trkpt lat="49.017918" lon="19.292231"><ele>533</ele></trkpt>
+  <trk><name>Vodopád na Jaziercoch</name><desc>na-jaziercoch-od-auta-2</desc><trkseg>
+    <trkpt lat="49.022069" lon="19.292270"><ele>531</ele></trkpt>
+    <trkpt lat="49.021664" lon="19.292244"><ele>531</ele></trkpt>
+    <trkpt lat="49.021692" lon="19.291989"><ele>530</ele></trkpt>
+    <trkpt lat="49.021276" lon="19.291940"><ele>529</ele></trkpt>
     <trkpt lat="49.018696" lon="19.292172"><ele>532</ele></trkpt>
-    <trkpt lat="49.017918" lon="19.292231"><ele>533</ele></trkpt>
-    <trkpt lat="49.017679" lon="19.292310"><ele>534</ele></trkpt>
-    <trkpt lat="49.017264" lon="19.292581"><ele>535</ele></trkpt>
-    <trkpt lat="49.017264" lon="19.292362"><ele>534</ele></trkpt>
-    <trkpt lat="49.017365" lon="19.291798"><ele>531</ele></trkpt>
+    <trkpt lat="49.021276" lon="19.291940"><ele>529</ele></trkpt>
+    <trkpt lat="49.021692" lon="19.291989"><ele>530</ele></trkpt>
+    <trkpt lat="49.021664" lon="19.292244"><ele>531</ele></trkpt>
+    <trkpt lat="49.022069" lon="19.292270"><ele>531</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vodopád na Jaziercoch</name><desc>na-jaziercoch-ustie-vysneho-brankova</desc><trkseg>
     <trkpt lat="48.993547" lon="19.289216"><ele>570</ele></trkpt>

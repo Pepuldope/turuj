@@ -977,6 +977,63 @@
     <trkpt lat="49.203910" lon="19.502256"><ele>902</ele></trkpt>
     <trkpt lat="49.204022" lon="19.502237"><ele>902</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Rozhľadňa Veľké Borové</name><desc>rozhladna-velke-borove-prechadzka</desc><trkseg>
+    <trkpt lat="49.204022" lon="19.502237"><ele>902</ele></trkpt>
+    <trkpt lat="49.203910" lon="19.502256"><ele>902</ele></trkpt>
+    <trkpt lat="49.203322" lon="19.501617"><ele>900</ele></trkpt>
+    <trkpt lat="49.202982" lon="19.501033"><ele>899</ele></trkpt>
+    <trkpt lat="49.202570" lon="19.500414"><ele>902</ele></trkpt>
+    <trkpt lat="49.202445" lon="19.500086"><ele>904</ele></trkpt>
+    <trkpt lat="49.202416" lon="19.499911"><ele>904</ele></trkpt>
+    <trkpt lat="49.202413" lon="19.499592"><ele>904</ele></trkpt>
+    <trkpt lat="49.202470" lon="19.499334"><ele>903</ele></trkpt>
+    <trkpt lat="49.202561" lon="19.499291"><ele>901</ele></trkpt>
+    <trkpt lat="49.202699" lon="19.499346"><ele>899</ele></trkpt>
+    <trkpt lat="49.202746" lon="19.499484"><ele>898</ele></trkpt>
+    <trkpt lat="49.202778" lon="19.499824"><ele>895</ele></trkpt>
+    <trkpt lat="49.203166" lon="19.500056"><ele>887</ele></trkpt>
+    <trkpt lat="49.203281" lon="19.500258"><ele>886</ele></trkpt>
+    <trkpt lat="49.203387" lon="19.500614"><ele>888</ele></trkpt>
+    <trkpt lat="49.203471" lon="19.501537"><ele>897</ele></trkpt>
+    <trkpt lat="49.203532" lon="19.501666"><ele>898</ele></trkpt>
+    <trkpt lat="49.203875" lon="19.502119"><ele>901</ele></trkpt>
+    <trkpt lat="49.204022" lon="19.502237"><ele>902</ele></trkpt>
+    <trkpt lat="49.203910" lon="19.502256"><ele>902</ele></trkpt>
+    <trkpt lat="49.203798" lon="19.502999"><ele>902</ele></trkpt>
+    <trkpt lat="49.203806" lon="19.503224"><ele>901</ele></trkpt>
+    <trkpt lat="49.204014" lon="19.504263"><ele>898</ele></trkpt>
+    <trkpt lat="49.204027" lon="19.505006"><ele>902</ele></trkpt>
+    <trkpt lat="49.203926" lon="19.505504"><ele>903</ele></trkpt>
+    <trkpt lat="49.203626" lon="19.505880"><ele>899</ele></trkpt>
+    <trkpt lat="49.203506" lon="19.505944"><ele>898</ele></trkpt>
+    <trkpt lat="49.203653" lon="19.506432"><ele>901</ele></trkpt>
+    <trkpt lat="49.203982" lon="19.507180"><ele>907</ele></trkpt>
+    <trkpt lat="49.204410" lon="19.508666"><ele>917</ele></trkpt>
+    <trkpt lat="49.204857" lon="19.509855"><ele>932</ele></trkpt>
+    <trkpt lat="49.204888" lon="19.510303"><ele>937</ele></trkpt>
+    <trkpt lat="49.205055" lon="19.510863"><ele>946</ele></trkpt>
+    <trkpt lat="49.205346" lon="19.511464"><ele>953</ele></trkpt>
+    <trkpt lat="49.205522" lon="19.511608"><ele>953</ele></trkpt>
+    <trkpt lat="49.205745" lon="19.511000"><ele>956</ele></trkpt>
+    <trkpt lat="49.206013" lon="19.510450"><ele>963</ele></trkpt>
+    <trkpt lat="49.206197" lon="19.509887"><ele>971</ele></trkpt>
+    <trkpt lat="49.206255" lon="19.509552"><ele>976</ele></trkpt>
+    <trkpt lat="49.206244" lon="19.509264"><ele>975</ele></trkpt>
+    <trkpt lat="49.206318" lon="19.508907"><ele>978</ele></trkpt>
+    <trkpt lat="49.206194" lon="19.508011"><ele>968</ele></trkpt>
+    <trkpt lat="49.205940" lon="19.507451"><ele>967</ele></trkpt>
+    <trkpt lat="49.205750" lon="19.506889"><ele>964</ele></trkpt>
+    <trkpt lat="49.205280" lon="19.504972"><ele>948</ele></trkpt>
+    <trkpt lat="49.205330" lon="19.503873"><ele>931</ele></trkpt>
+    <trkpt lat="49.205421" lon="19.503353"><ele>925</ele></trkpt>
+    <trkpt lat="49.205420" lon="19.502190"><ele>904</ele></trkpt>
+    <trkpt lat="49.205618" lon="19.501514"><ele>892</ele></trkpt>
+    <trkpt lat="49.205500" lon="19.501331"><ele>890</ele></trkpt>
+    <trkpt lat="49.205446" lon="19.501451"><ele>891</ele></trkpt>
+    <trkpt lat="49.205053" lon="19.501911"><ele>897</ele></trkpt>
+    <trkpt lat="49.204750" lon="19.502111"><ele>900</ele></trkpt>
+    <trkpt lat="49.204022" lon="19.502237"><ele>902</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Rozhľadňa Veľké Borové</name><desc>rozhladna-velke-borove-razcestie-nad-hutami</desc><trkseg>
     <trkpt lat="49.219858" lon="19.592620"><ele>927</ele></trkpt>
     <trkpt lat="49.219960" lon="19.592498"><ele>923</ele></trkpt>

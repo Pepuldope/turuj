@@ -2,12 +2,17 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Mestský hrad v Kremnici</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Mestský hrad v Kremnici</name><desc>mestsky-hrad-v-kremnici</desc><trkseg>
-    <trkpt lat="48.704875" lon="18.916514"><ele>552</ele></trkpt>
-    <trkpt lat="48.704759" lon="18.916499"><ele>550</ele></trkpt>
+    <trkpt lat="48.703288" lon="18.916906"><ele>542</ele></trkpt>
+    <trkpt lat="48.703307" lon="18.916836"><ele>542</ele></trkpt>
+    <trkpt lat="48.703280" lon="18.916747"><ele>542</ele></trkpt>
+    <trkpt lat="48.703322" lon="18.916749"><ele>542</ele></trkpt>
+    <trkpt lat="48.703412" lon="18.916651"><ele>544</ele></trkpt>
+    <trkpt lat="48.703588" lon="18.916623"><ele>548</ele></trkpt>
+    <trkpt lat="48.703891" lon="18.916673"><ele>552</ele></trkpt>
+    <trkpt lat="48.703922" lon="18.916753"><ele>552</ele></trkpt>
     <trkpt lat="48.704458" lon="18.917220"><ele>552</ele></trkpt>
     <trkpt lat="48.704639" lon="18.917495"><ele>558</ele></trkpt>
     <trkpt lat="48.704708" lon="18.917507"><ele>559</ele></trkpt>
-    <trkpt lat="48.704767" lon="18.917601"><ele>562</ele></trkpt>
     <trkpt lat="48.705564" lon="18.919048"><ele>574</ele></trkpt>
     <trkpt lat="48.706279" lon="18.918419"><ele>582</ele></trkpt>
     <trkpt lat="48.706521" lon="18.918132"><ele>588</ele></trkpt>
@@ -29,12 +34,17 @@
     <trkpt lat="48.706521" lon="18.918132"><ele>588</ele></trkpt>
     <trkpt lat="48.706279" lon="18.918419"><ele>582</ele></trkpt>
     <trkpt lat="48.705564" lon="18.919048"><ele>574</ele></trkpt>
-    <trkpt lat="48.704767" lon="18.917601"><ele>562</ele></trkpt>
     <trkpt lat="48.704708" lon="18.917507"><ele>559</ele></trkpt>
     <trkpt lat="48.704639" lon="18.917495"><ele>558</ele></trkpt>
     <trkpt lat="48.704458" lon="18.917220"><ele>552</ele></trkpt>
-    <trkpt lat="48.704759" lon="18.916499"><ele>550</ele></trkpt>
-    <trkpt lat="48.704875" lon="18.916514"><ele>552</ele></trkpt>
+    <trkpt lat="48.703922" lon="18.916753"><ele>552</ele></trkpt>
+    <trkpt lat="48.703891" lon="18.916673"><ele>552</ele></trkpt>
+    <trkpt lat="48.703588" lon="18.916623"><ele>548</ele></trkpt>
+    <trkpt lat="48.703412" lon="18.916651"><ele>544</ele></trkpt>
+    <trkpt lat="48.703322" lon="18.916749"><ele>542</ele></trkpt>
+    <trkpt lat="48.703280" lon="18.916747"><ele>542</ele></trkpt>
+    <trkpt lat="48.703307" lon="18.916836"><ele>542</ele></trkpt>
+    <trkpt lat="48.703288" lon="18.916906"><ele>542</ele></trkpt>
   </trkseg></trk>
   <trk><name>Mestský hrad v Kremnici</name><desc>mestsky-hrad-v-kremnici-krahule-chatky</desc><trkseg>
     <trkpt lat="48.731338" lon="18.937027"><ele>923</ele></trkpt>

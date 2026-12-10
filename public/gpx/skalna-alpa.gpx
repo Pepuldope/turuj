@@ -497,6 +497,79 @@
     <trkpt lat="48.942673" lon="19.234255"><ele>637</ele></trkpt>
     <trkpt lat="48.942658" lon="19.234180"><ele>638</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Skalná Alpa</name><desc>skalna-alpa-prechadzka</desc><trkseg>
+    <trkpt lat="48.989967" lon="19.201361"><ele>1337</ele></trkpt>
+    <trkpt lat="48.990078" lon="19.200998"><ele>1337</ele></trkpt>
+    <trkpt lat="48.990014" lon="19.200856"><ele>1338</ele></trkpt>
+    <trkpt lat="48.989793" lon="19.200612"><ele>1346</ele></trkpt>
+    <trkpt lat="48.989745" lon="19.200513"><ele>1348</ele></trkpt>
+    <trkpt lat="48.989518" lon="19.199815"><ele>1358</ele></trkpt>
+    <trkpt lat="48.988759" lon="19.198757"><ele>1369</ele></trkpt>
+    <trkpt lat="48.988139" lon="19.197979"><ele>1375</ele></trkpt>
+    <trkpt lat="48.987456" lon="19.197293"><ele>1384</ele></trkpt>
+    <trkpt lat="48.986624" lon="19.196803"><ele>1396</ele></trkpt>
+    <trkpt lat="48.986255" lon="19.196728"><ele>1400</ele></trkpt>
+    <trkpt lat="48.985558" lon="19.196793"><ele>1407</ele></trkpt>
+    <trkpt lat="48.985303" lon="19.196725"><ele>1409</ele></trkpt>
+    <trkpt lat="48.985156" lon="19.196638"><ele>1409</ele></trkpt>
+    <trkpt lat="48.985049" lon="19.196495"><ele>1407</ele></trkpt>
+    <trkpt lat="48.984827" lon="19.195758"><ele>1404</ele></trkpt>
+    <trkpt lat="48.984653" lon="19.195433"><ele>1403</ele></trkpt>
+    <trkpt lat="48.984459" lon="19.195111"><ele>1402</ele></trkpt>
+    <trkpt lat="48.984238" lon="19.194833"><ele>1403</ele></trkpt>
+    <trkpt lat="48.983979" lon="19.194668"><ele>1401</ele></trkpt>
+    <trkpt lat="48.984238" lon="19.194833"><ele>1403</ele></trkpt>
+    <trkpt lat="48.984459" lon="19.195111"><ele>1402</ele></trkpt>
+    <trkpt lat="48.984827" lon="19.195758"><ele>1404</ele></trkpt>
+    <trkpt lat="48.984901" lon="19.195972"><ele>1405</ele></trkpt>
+    <trkpt lat="48.985071" lon="19.196651"><ele>1407</ele></trkpt>
+    <trkpt lat="48.985080" lon="19.196960"><ele>1410</ele></trkpt>
+    <trkpt lat="48.985026" lon="19.197304"><ele>1412</ele></trkpt>
+    <trkpt lat="48.985043" lon="19.197427"><ele>1412</ele></trkpt>
+    <trkpt lat="48.985302" lon="19.198324"><ele>1412</ele></trkpt>
+    <trkpt lat="48.985426" lon="19.199048"><ele>1416</ele></trkpt>
+    <trkpt lat="48.985424" lon="19.199385"><ele>1419</ele></trkpt>
+    <trkpt lat="48.985484" lon="19.199499"><ele>1420</ele></trkpt>
+    <trkpt lat="48.985467" lon="19.199679"><ele>1418</ele></trkpt>
+    <trkpt lat="48.985585" lon="19.199916"><ele>1419</ele></trkpt>
+    <trkpt lat="48.985590" lon="19.200141"><ele>1418</ele></trkpt>
+    <trkpt lat="48.985690" lon="19.200691"><ele>1412</ele></trkpt>
+    <trkpt lat="48.985764" lon="19.200796"><ele>1412</ele></trkpt>
+    <trkpt lat="48.985861" lon="19.201390"><ele>1413</ele></trkpt>
+    <trkpt lat="48.985808" lon="19.201533"><ele>1413</ele></trkpt>
+    <trkpt lat="48.985786" lon="19.201806"><ele>1411</ele></trkpt>
+    <trkpt lat="48.985872" lon="19.202107"><ele>1407</ele></trkpt>
+    <trkpt lat="48.986149" lon="19.202658"><ele>1400</ele></trkpt>
+    <trkpt lat="48.986291" lon="19.203062"><ele>1396</ele></trkpt>
+    <trkpt lat="48.986423" lon="19.203279"><ele>1393</ele></trkpt>
+    <trkpt lat="48.986545" lon="19.203292"><ele>1391</ele></trkpt>
+    <trkpt lat="48.986614" lon="19.203377"><ele>1389</ele></trkpt>
+    <trkpt lat="48.986766" lon="19.203404"><ele>1387</ele></trkpt>
+    <trkpt lat="48.987031" lon="19.203565"><ele>1380</ele></trkpt>
+    <trkpt lat="48.987897" lon="19.204529"><ele>1358</ele></trkpt>
+    <trkpt lat="48.988509" lon="19.205046"><ele>1341</ele></trkpt>
+    <trkpt lat="48.988717" lon="19.205164"><ele>1334</ele></trkpt>
+    <trkpt lat="48.988918" lon="19.205404"><ele>1328</ele></trkpt>
+    <trkpt lat="48.989086" lon="19.205473"><ele>1328</ele></trkpt>
+    <trkpt lat="48.988956" lon="19.205158"><ele>1328</ele></trkpt>
+    <trkpt lat="48.988645" lon="19.203849"><ele>1324</ele></trkpt>
+    <trkpt lat="48.988293" lon="19.202846"><ele>1322</ele></trkpt>
+    <trkpt lat="48.988263" lon="19.202589"><ele>1322</ele></trkpt>
+    <trkpt lat="48.988286" lon="19.202310"><ele>1321</ele></trkpt>
+    <trkpt lat="48.988399" lon="19.202152"><ele>1319</ele></trkpt>
+    <trkpt lat="48.988249" lon="19.201883"><ele>1322</ele></trkpt>
+    <trkpt lat="48.988219" lon="19.201689"><ele>1323</ele></trkpt>
+    <trkpt lat="48.988230" lon="19.201336"><ele>1324</ele></trkpt>
+    <trkpt lat="48.988270" lon="19.201242"><ele>1324</ele></trkpt>
+    <trkpt lat="48.988328" lon="19.201199"><ele>1324</ele></trkpt>
+    <trkpt lat="48.988414" lon="19.201203"><ele>1325</ele></trkpt>
+    <trkpt lat="48.988497" lon="19.201283"><ele>1325</ele></trkpt>
+    <trkpt lat="48.989248" lon="19.201650"><ele>1331</ele></trkpt>
+    <trkpt lat="48.989493" lon="19.201674"><ele>1334</ele></trkpt>
+    <trkpt lat="48.989622" lon="19.201669"><ele>1335</ele></trkpt>
+    <trkpt lat="48.989731" lon="19.201607"><ele>1336</ele></trkpt>
+    <trkpt lat="48.989967" lon="19.201361"><ele>1337</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Skalná Alpa</name><desc>skalna-alpa-vysne-matejkovo-pod</desc><trkseg>
     <trkpt lat="48.994847" lon="19.207082"><ele>1269</ele></trkpt>
     <trkpt lat="48.994786" lon="19.207072"><ele>1266</ele></trkpt>

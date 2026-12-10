@@ -456,27 +456,17 @@
     <trkpt lat="48.474221" lon="18.854606"><ele>811</ele></trkpt>
     <trkpt lat="48.474229" lon="18.855109"><ele>811</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Horný Hodrušský tajch</name><desc>horny-hodrussky-tajch-od-auta</desc><trkseg>
-    <trkpt lat="48.458844" lon="18.852969"><ele>578</ele></trkpt>
-    <trkpt lat="48.459114" lon="18.852927"><ele>579</ele></trkpt>
-    <trkpt lat="48.459163" lon="18.852994"><ele>578</ele></trkpt>
-    <trkpt lat="48.459450" lon="18.853689"><ele>578</ele></trkpt>
-    <trkpt lat="48.459505" lon="18.853928"><ele>576</ele></trkpt>
-    <trkpt lat="48.459542" lon="18.854292"><ele>577</ele></trkpt>
-    <trkpt lat="48.459527" lon="18.854460"><ele>578</ele></trkpt>
-    <trkpt lat="48.459452" lon="18.854629"><ele>578</ele></trkpt>
-    <trkpt lat="48.459311" lon="18.854822"><ele>577</ele></trkpt>
-    <trkpt lat="48.458962" lon="18.855129"><ele>580</ele></trkpt>
+  <trk><name>Horný Hodrušský tajch</name><desc>horny-hodrussky-tajch-od-auta-2</desc><trkseg>
+    <trkpt lat="48.458074" lon="18.853958"><ele>576</ele></trkpt>
+    <trkpt lat="48.457908" lon="18.853931"><ele>577</ele></trkpt>
+    <trkpt lat="48.457985" lon="18.854200"><ele>579</ele></trkpt>
+    <trkpt lat="48.458821" lon="18.855011"><ele>581</ele></trkpt>
+    <trkpt lat="48.458869" lon="18.855223"><ele>583</ele></trkpt>
     <trkpt lat="48.458828" lon="18.855402"><ele>585</ele></trkpt>
-    <trkpt lat="48.458962" lon="18.855129"><ele>580</ele></trkpt>
-    <trkpt lat="48.459311" lon="18.854822"><ele>577</ele></trkpt>
-    <trkpt lat="48.459452" lon="18.854629"><ele>578</ele></trkpt>
-    <trkpt lat="48.459527" lon="18.854460"><ele>578</ele></trkpt>
-    <trkpt lat="48.459542" lon="18.854292"><ele>577</ele></trkpt>
-    <trkpt lat="48.459505" lon="18.853928"><ele>576</ele></trkpt>
-    <trkpt lat="48.459450" lon="18.853689"><ele>578</ele></trkpt>
-    <trkpt lat="48.459163" lon="18.852994"><ele>578</ele></trkpt>
-    <trkpt lat="48.459114" lon="18.852927"><ele>579</ele></trkpt>
-    <trkpt lat="48.458844" lon="18.852969"><ele>578</ele></trkpt>
+    <trkpt lat="48.458869" lon="18.855223"><ele>583</ele></trkpt>
+    <trkpt lat="48.458821" lon="18.855011"><ele>581</ele></trkpt>
+    <trkpt lat="48.457985" lon="18.854200"><ele>579</ele></trkpt>
+    <trkpt lat="48.457908" lon="18.853931"><ele>577</ele></trkpt>
+    <trkpt lat="48.458074" lon="18.853958"><ele>576</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -96,6 +96,13 @@ regions:
 trips:
   # a trailhead is a KST guidepost with public parking or a stop nearby
   parking_max_m: 800
+  # a start's first car park: the nearest, unless one clearly more public (score lead >= public_parking_lead:
+  # fee tag, access, operator, size, name, bus stop, trailhead) is at most this much further
+  public_parking_slack_m: 200
+  public_parking_lead: 2
+  # a small bare car park (no fee tag, no name, not public, <20 cars) this close to a restaurant or café is
+  # likely the place's own: ranked below a public one, never hidden (Peter 9 Dec 2026)
+  guest_parking_near_m: 60
   bus_stop_max_m: 1000
   train_max_m: 2000
   trailhead_needs_stop_max_m: 500
@@ -136,6 +143,28 @@ trips:
   short_walk_max_m: 800
   short_max_min: 45
   short_main_min: 60
+  # ...but not when it is the last stretch of a route (this share of it) from a car park that route offers (Peter, 2026-12-10)
+  short_on_route_share: 0.8
+  # park near the top and walk round it ("Prechádzka hore", C269): a loop from a car park at most
+  # loop_park_max_m from the goal and loop_below_max_m below it, about loop_target_m long, loop_min_min to
+  # loop_max_min, mostly on paths, for peaks, viewpoints, huts and castles whose main route takes loop_main_min
+  loop_park_max_m: 1000
+  loop_below_max_m: 120
+  loop_reach_max_m: 1500
+  loop_parks_tried: 2
+  loop_target_m: 3500
+  loop_min_m: 1500
+  loop_min_min: 30
+  loop_max_min: 120
+  loop_main_min: 60
+  loop_penalty: 8.0
+  loop_max_shared: 0.3
+  loop_via_min: 0.2
+  loop_via_max: 0.55
+  loop_directions: 8
+  loop_stroll_share: 0.75
+  # the loop stays up top: never more than this below the lower of the car park and the goal
+  loop_drop_max_m: 40
   # two routes are the same route when they share more than this part of the shorter one
   route_overlap_max: 0.5
   # trailheads tried per destination, nearest first

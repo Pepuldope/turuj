@@ -388,6 +388,79 @@
     <trkpt lat="49.133889" lon="19.398518"><ele>620</ele></trkpt>
     <trkpt lat="49.133703" lon="19.398660"><ele>619</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Dielec</name><desc>dielec-prechadzka</desc><trkseg>
+    <trkpt lat="49.132603" lon="19.419250"><ele>577</ele></trkpt>
+    <trkpt lat="49.132990" lon="19.419322"><ele>584</ele></trkpt>
+    <trkpt lat="49.133194" lon="19.419466"><ele>583</ele></trkpt>
+    <trkpt lat="49.133301" lon="19.419447"><ele>586</ele></trkpt>
+    <trkpt lat="49.133456" lon="19.419635"><ele>583</ele></trkpt>
+    <trkpt lat="49.133449" lon="19.419820"><ele>580</ele></trkpt>
+    <trkpt lat="49.133376" lon="19.419799"><ele>580</ele></trkpt>
+    <trkpt lat="49.133471" lon="19.420253"><ele>587</ele></trkpt>
+    <trkpt lat="49.133550" lon="19.420457"><ele>590</ele></trkpt>
+    <trkpt lat="49.134510" lon="19.421838"><ele>619</ele></trkpt>
+    <trkpt lat="49.134759" lon="19.422160"><ele>624</ele></trkpt>
+    <trkpt lat="49.135169" lon="19.422551"><ele>633</ele></trkpt>
+    <trkpt lat="49.135296" lon="19.422855"><ele>627</ele></trkpt>
+    <trkpt lat="49.135365" lon="19.423181"><ele>629</ele></trkpt>
+    <trkpt lat="49.135480" lon="19.423447"><ele>633</ele></trkpt>
+    <trkpt lat="49.135663" lon="19.423710"><ele>639</ele></trkpt>
+    <trkpt lat="49.136209" lon="19.424278"><ele>656</ele></trkpt>
+    <trkpt lat="49.137003" lon="19.425000"><ele>678</ele></trkpt>
+    <trkpt lat="49.137051" lon="19.424803"><ele>681</ele></trkpt>
+    <trkpt lat="49.137092" lon="19.424302"><ele>697</ele></trkpt>
+    <trkpt lat="49.137051" lon="19.424803"><ele>681</ele></trkpt>
+    <trkpt lat="49.137003" lon="19.425000"><ele>678</ele></trkpt>
+    <trkpt lat="49.136928" lon="19.424909"><ele>676</ele></trkpt>
+    <trkpt lat="49.137728" lon="19.425923"><ele>690</ele></trkpt>
+    <trkpt lat="49.138061" lon="19.426446"><ele>702</ele></trkpt>
+    <trkpt lat="49.138350" lon="19.426984"><ele>711</ele></trkpt>
+    <trkpt lat="49.138546" lon="19.429541"><ele>732</ele></trkpt>
+    <trkpt lat="49.138689" lon="19.430340"><ele>742</ele></trkpt>
+    <trkpt lat="49.138774" lon="19.430585"><ele>746</ele></trkpt>
+    <trkpt lat="49.138882" lon="19.430761"><ele>748</ele></trkpt>
+    <trkpt lat="49.139164" lon="19.431057"><ele>755</ele></trkpt>
+    <trkpt lat="49.139493" lon="19.431317"><ele>762</ele></trkpt>
+    <trkpt lat="49.140315" lon="19.431795"><ele>786</ele></trkpt>
+    <trkpt lat="49.140148" lon="19.431826"><ele>780</ele></trkpt>
+    <trkpt lat="49.140081" lon="19.431879"><ele>777</ele></trkpt>
+    <trkpt lat="49.139672" lon="19.431851"><ele>769</ele></trkpt>
+    <trkpt lat="49.138788" lon="19.431744"><ele>758</ele></trkpt>
+    <trkpt lat="49.137861" lon="19.431572"><ele>758</ele></trkpt>
+    <trkpt lat="49.136907" lon="19.431272"><ele>768</ele></trkpt>
+    <trkpt lat="49.135560" lon="19.430611"><ele>758</ele></trkpt>
+    <trkpt lat="49.135439" lon="19.430436"><ele>755</ele></trkpt>
+    <trkpt lat="49.134872" lon="19.429971"><ele>744</ele></trkpt>
+    <trkpt lat="49.134332" lon="19.429428"><ele>733</ele></trkpt>
+    <trkpt lat="49.133776" lon="19.428946"><ele>723</ele></trkpt>
+    <trkpt lat="49.132919" lon="19.427924"><ele>707</ele></trkpt>
+    <trkpt lat="49.132661" lon="19.427438"><ele>701</ele></trkpt>
+    <trkpt lat="49.132428" lon="19.426772"><ele>691</ele></trkpt>
+    <trkpt lat="49.131763" lon="19.425225"><ele>667</ele></trkpt>
+    <trkpt lat="49.131282" lon="19.424308"><ele>654</ele></trkpt>
+    <trkpt lat="49.131017" lon="19.423701"><ele>648</ele></trkpt>
+    <trkpt lat="49.130919" lon="19.423030"><ele>641</ele></trkpt>
+    <trkpt lat="49.130735" lon="19.422640"><ele>636</ele></trkpt>
+    <trkpt lat="49.129666" lon="19.421210"><ele>620</ele></trkpt>
+    <trkpt lat="49.129097" lon="19.420336"><ele>610</ele></trkpt>
+    <trkpt lat="49.129028" lon="19.420065"><ele>606</ele></trkpt>
+    <trkpt lat="49.129134" lon="19.419024"><ele>591</ele></trkpt>
+    <trkpt lat="49.129192" lon="19.418759"><ele>587</ele></trkpt>
+    <trkpt lat="49.129057" lon="19.418322"><ele>582</ele></trkpt>
+    <trkpt lat="49.128769" lon="19.417906"><ele>578</ele></trkpt>
+    <trkpt lat="49.128363" lon="19.417817"><ele>575</ele></trkpt>
+    <trkpt lat="49.128284" lon="19.417766"><ele>574</ele></trkpt>
+    <trkpt lat="49.128585" lon="19.417723"><ele>577</ele></trkpt>
+    <trkpt lat="49.128835" lon="19.417762"><ele>577</ele></trkpt>
+    <trkpt lat="49.129111" lon="19.417938"><ele>578</ele></trkpt>
+    <trkpt lat="49.129416" lon="19.418220"><ele>579</ele></trkpt>
+    <trkpt lat="49.131256" lon="19.419376"><ele>578</ele></trkpt>
+    <trkpt lat="49.131577" lon="19.419453"><ele>577</ele></trkpt>
+    <trkpt lat="49.132323" lon="19.419534"><ele>576</ele></trkpt>
+    <trkpt lat="49.132368" lon="19.419228"><ele>576</ele></trkpt>
+    <trkpt lat="49.132473" lon="19.419170"><ele>576</ele></trkpt>
+    <trkpt lat="49.132603" lon="19.419250"><ele>577</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Dielec</name><desc>dielec-woodlandia</desc><trkseg>
     <trkpt lat="49.139787" lon="19.464413"><ele>612</ele></trkpt>
     <trkpt lat="49.139806" lon="19.464451"><ele>612</ele></trkpt>

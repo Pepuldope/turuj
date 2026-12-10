@@ -2,19 +2,21 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Jaskyňa Parenica</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Jaskyňa Parenica</name><desc>parenica</desc><trkseg>
-    <trkpt lat="48.527226" lon="18.863511"><ele>350</ele></trkpt>
-    <trkpt lat="48.527376" lon="18.863472"><ele>349</ele></trkpt>
-    <trkpt lat="48.527119" lon="18.863799"><ele>351</ele></trkpt>
-    <trkpt lat="48.527116" lon="18.863994"><ele>350</ele></trkpt>
+    <trkpt lat="48.526158" lon="18.864109"><ele>359</ele></trkpt>
+    <trkpt lat="48.526292" lon="18.864044"><ele>357</ele></trkpt>
+    <trkpt lat="48.526349" lon="18.864235"><ele>354</ele></trkpt>
+    <trkpt lat="48.526830" lon="18.863971"><ele>353</ele></trkpt>
+    <trkpt lat="48.526874" lon="18.864119"><ele>352</ele></trkpt>
     <trkpt lat="48.526988" lon="18.864073"><ele>351</ele></trkpt>
     <trkpt lat="48.527019" lon="18.864161"><ele>350</ele></trkpt>
     <trkpt lat="48.527120" lon="18.864265"><ele>349</ele></trkpt>
     <trkpt lat="48.527019" lon="18.864161"><ele>350</ele></trkpt>
     <trkpt lat="48.526988" lon="18.864073"><ele>351</ele></trkpt>
-    <trkpt lat="48.527116" lon="18.863994"><ele>350</ele></trkpt>
-    <trkpt lat="48.527119" lon="18.863799"><ele>351</ele></trkpt>
-    <trkpt lat="48.527376" lon="18.863472"><ele>349</ele></trkpt>
-    <trkpt lat="48.527226" lon="18.863511"><ele>350</ele></trkpt>
+    <trkpt lat="48.526874" lon="18.864119"><ele>352</ele></trkpt>
+    <trkpt lat="48.526830" lon="18.863971"><ele>353</ele></trkpt>
+    <trkpt lat="48.526349" lon="18.864235"><ele>354</ele></trkpt>
+    <trkpt lat="48.526292" lon="18.864044"><ele>357</ele></trkpt>
+    <trkpt lat="48.526158" lon="18.864109"><ele>359</ele></trkpt>
   </trkseg></trk>
   <trk><name>Jaskyňa Parenica</name><desc>parenica-lehotka-pod-brehmi</desc><trkseg>
     <trkpt lat="48.544051" lon="18.805634"><ele>241</ele></trkpt>

@@ -117,6 +117,53 @@
     <trkpt lat="48.888901" lon="21.935762"><ele>233</ele></trkpt>
     <trkpt lat="48.887835" lon="21.935432"><ele>232</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Vyhliadka Skalka (Chlmec)</name><desc>skalka-jasenov-prechadzka</desc><trkseg>
+    <trkpt lat="48.887835" lon="21.935432"><ele>232</ele></trkpt>
+    <trkpt lat="48.888901" lon="21.935762"><ele>233</ele></trkpt>
+    <trkpt lat="48.889386" lon="21.935685"><ele>233</ele></trkpt>
+    <trkpt lat="48.889482" lon="21.935703"><ele>232</ele></trkpt>
+    <trkpt lat="48.889674" lon="21.935821"><ele>232</ele></trkpt>
+    <trkpt lat="48.889854" lon="21.936001"><ele>232</ele></trkpt>
+    <trkpt lat="48.890020" lon="21.936254"><ele>232</ele></trkpt>
+    <trkpt lat="48.890076" lon="21.936437"><ele>233</ele></trkpt>
+    <trkpt lat="48.890623" lon="21.936147"><ele>240</ele></trkpt>
+    <trkpt lat="48.890756" lon="21.936000"><ele>243</ele></trkpt>
+    <trkpt lat="48.890909" lon="21.935728"><ele>247</ele></trkpt>
+    <trkpt lat="48.891370" lon="21.935147"><ele>261</ele></trkpt>
+    <trkpt lat="48.891410" lon="21.934735"><ele>270</ele></trkpt>
+    <trkpt lat="48.891376" lon="21.934451"><ele>278</ele></trkpt>
+    <trkpt lat="48.891312" lon="21.934389"><ele>279</ele></trkpt>
+    <trkpt lat="48.891038" lon="21.933577"><ele>298</ele></trkpt>
+    <trkpt lat="48.891131" lon="21.933218"><ele>304</ele></trkpt>
+    <trkpt lat="48.891153" lon="21.932926"><ele>304</ele></trkpt>
+    <trkpt lat="48.891330" lon="21.932380"><ele>303</ele></trkpt>
+    <trkpt lat="48.891502" lon="21.931711"><ele>299</ele></trkpt>
+    <trkpt lat="48.891560" lon="21.931299"><ele>292</ele></trkpt>
+    <trkpt lat="48.891844" lon="21.930575"><ele>285</ele></trkpt>
+    <trkpt lat="48.891628" lon="21.929720"><ele>285</ele></trkpt>
+    <trkpt lat="48.891541" lon="21.928952"><ele>287</ele></trkpt>
+    <trkpt lat="48.891604" lon="21.927987"><ele>287</ele></trkpt>
+    <trkpt lat="48.891906" lon="21.926612"><ele>285</ele></trkpt>
+    <trkpt lat="48.892431" lon="21.925354"><ele>282</ele></trkpt>
+    <trkpt lat="48.892550" lon="21.922021"><ele>262</ele></trkpt>
+    <trkpt lat="48.891612" lon="21.924516"><ele>266</ele></trkpt>
+    <trkpt lat="48.891393" lon="21.924859"><ele>267</ele></trkpt>
+    <trkpt lat="48.889792" lon="21.926565"><ele>265</ele></trkpt>
+    <trkpt lat="48.888663" lon="21.927949"><ele>249</ele></trkpt>
+    <trkpt lat="48.887746" lon="21.928668"><ele>239</ele></trkpt>
+    <trkpt lat="48.887570" lon="21.929086"><ele>237</ele></trkpt>
+    <trkpt lat="48.887531" lon="21.929269"><ele>235</ele></trkpt>
+    <trkpt lat="48.887521" lon="21.929650"><ele>234</ele></trkpt>
+    <trkpt lat="48.887422" lon="21.929988"><ele>233</ele></trkpt>
+    <trkpt lat="48.887394" lon="21.930197"><ele>233</ele></trkpt>
+    <trkpt lat="48.887422" lon="21.930894"><ele>235</ele></trkpt>
+    <trkpt lat="48.887362" lon="21.931393"><ele>235</ele></trkpt>
+    <trkpt lat="48.886953" lon="21.933340"><ele>233</ele></trkpt>
+    <trkpt lat="48.886961" lon="21.933713"><ele>232</ele></trkpt>
+    <trkpt lat="48.886775" lon="21.934927"><ele>224</ele></trkpt>
+    <trkpt lat="48.887219" lon="21.935049"><ele>228</ele></trkpt>
+    <trkpt lat="48.887835" lon="21.935432"><ele>232</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Vyhliadka Skalka (Chlmec)</name><desc>skalka-jasenov-trnava-pri-laborci</desc><trkseg>
     <trkpt lat="48.817413" lon="21.932955"><ele>161</ele></trkpt>
     <trkpt lat="48.817445" lon="21.933117"><ele>161</ele></trkpt>

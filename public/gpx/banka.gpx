@@ -362,6 +362,78 @@
     <trkpt lat="48.445796" lon="20.013470"><ele>495</ele></trkpt>
     <trkpt lat="48.445829" lon="20.013254"><ele>495</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Banka (Zacharovce)</name><desc>banka-prechadzka</desc><trkseg>
+    <trkpt lat="48.417701" lon="20.023613"><ele>375</ele></trkpt>
+    <trkpt lat="48.417853" lon="20.024849"><ele>377</ele></trkpt>
+    <trkpt lat="48.417818" lon="20.025311"><ele>376</ele></trkpt>
+    <trkpt lat="48.417761" lon="20.025614"><ele>376</ele></trkpt>
+    <trkpt lat="48.417627" lon="20.025946"><ele>376</ele></trkpt>
+    <trkpt lat="48.416712" lon="20.027553"><ele>378</ele></trkpt>
+    <trkpt lat="48.415741" lon="20.029482"><ele>376</ele></trkpt>
+    <trkpt lat="48.415569" lon="20.029881"><ele>375</ele></trkpt>
+    <trkpt lat="48.415341" lon="20.030549"><ele>374</ele></trkpt>
+    <trkpt lat="48.415154" lon="20.031393"><ele>377</ele></trkpt>
+    <trkpt lat="48.415057" lon="20.031095"><ele>376</ele></trkpt>
+    <trkpt lat="48.414964" lon="20.030953"><ele>375</ele></trkpt>
+    <trkpt lat="48.414813" lon="20.030844"><ele>374</ele></trkpt>
+    <trkpt lat="48.414652" lon="20.030821"><ele>374</ele></trkpt>
+    <trkpt lat="48.414882" lon="20.030880"><ele>375</ele></trkpt>
+    <trkpt lat="48.415057" lon="20.031095"><ele>376</ele></trkpt>
+    <trkpt lat="48.415495" lon="20.032302"><ele>377</ele></trkpt>
+    <trkpt lat="48.416424" lon="20.034657"><ele>373</ele></trkpt>
+    <trkpt lat="48.416505" lon="20.034973"><ele>374</ele></trkpt>
+    <trkpt lat="48.416543" lon="20.035443"><ele>374</ele></trkpt>
+    <trkpt lat="48.416525" lon="20.035694"><ele>375</ele></trkpt>
+    <trkpt lat="48.416304" lon="20.036751"><ele>377</ele></trkpt>
+    <trkpt lat="48.416556" lon="20.036785"><ele>379</ele></trkpt>
+    <trkpt lat="48.417195" lon="20.036289"><ele>383</ele></trkpt>
+    <trkpt lat="48.417806" lon="20.035888"><ele>385</ele></trkpt>
+    <trkpt lat="48.418215" lon="20.035677"><ele>389</ele></trkpt>
+    <trkpt lat="48.418467" lon="20.035439"><ele>390</ele></trkpt>
+    <trkpt lat="48.419087" lon="20.034505"><ele>393</ele></trkpt>
+    <trkpt lat="48.419402" lon="20.034121"><ele>392</ele></trkpt>
+    <trkpt lat="48.419597" lon="20.033788"><ele>393</ele></trkpt>
+    <trkpt lat="48.419629" lon="20.033588"><ele>392</ele></trkpt>
+    <trkpt lat="48.419596" lon="20.033463"><ele>391</ele></trkpt>
+    <trkpt lat="48.419593" lon="20.033277"><ele>391</ele></trkpt>
+    <trkpt lat="48.419726" lon="20.032944"><ele>390</ele></trkpt>
+    <trkpt lat="48.419997" lon="20.032633"><ele>392</ele></trkpt>
+    <trkpt lat="48.420397" lon="20.032247"><ele>391</ele></trkpt>
+    <trkpt lat="48.420993" lon="20.031804"><ele>391</ele></trkpt>
+    <trkpt lat="48.421307" lon="20.031654"><ele>391</ele></trkpt>
+    <trkpt lat="48.421709" lon="20.031563"><ele>393</ele></trkpt>
+    <trkpt lat="48.422004" lon="20.031424"><ele>393</ele></trkpt>
+    <trkpt lat="48.422442" lon="20.031064"><ele>394</ele></trkpt>
+    <trkpt lat="48.422675" lon="20.030738"><ele>396</ele></trkpt>
+    <trkpt lat="48.423452" lon="20.029278"><ele>397</ele></trkpt>
+    <trkpt lat="48.423891" lon="20.028532"><ele>395</ele></trkpt>
+    <trkpt lat="48.424188" lon="20.028143"><ele>396</ele></trkpt>
+    <trkpt lat="48.424537" lon="20.027735"><ele>396</ele></trkpt>
+    <trkpt lat="48.425919" lon="20.026553"><ele>396</ele></trkpt>
+    <trkpt lat="48.426759" lon="20.025528"><ele>394</ele></trkpt>
+    <trkpt lat="48.426919" lon="20.025029"><ele>393</ele></trkpt>
+    <trkpt lat="48.427261" lon="20.023468"><ele>394</ele></trkpt>
+    <trkpt lat="48.427376" lon="20.021878"><ele>392</ele></trkpt>
+    <trkpt lat="48.427593" lon="20.020778"><ele>391</ele></trkpt>
+    <trkpt lat="48.427809" lon="20.020019"><ele>389</ele></trkpt>
+    <trkpt lat="48.428006" lon="20.018498"><ele>391</ele></trkpt>
+    <trkpt lat="48.427976" lon="20.018365"><ele>391</ele></trkpt>
+    <trkpt lat="48.427199" lon="20.018479"><ele>389</ele></trkpt>
+    <trkpt lat="48.426740" lon="20.018473"><ele>388</ele></trkpt>
+    <trkpt lat="48.426189" lon="20.018323"><ele>386</ele></trkpt>
+    <trkpt lat="48.424498" lon="20.017734"><ele>379</ele></trkpt>
+    <trkpt lat="48.424100" lon="20.017641"><ele>376</ele></trkpt>
+    <trkpt lat="48.421082" lon="20.017658"><ele>370</ele></trkpt>
+    <trkpt lat="48.420157" lon="20.017953"><ele>366</ele></trkpt>
+    <trkpt lat="48.418853" lon="20.018649"><ele>362</ele></trkpt>
+    <trkpt lat="48.417405" lon="20.019724"><ele>362</ele></trkpt>
+    <trkpt lat="48.417346" lon="20.019727"><ele>362</ele></trkpt>
+    <trkpt lat="48.417293" lon="20.019874"><ele>362</ele></trkpt>
+    <trkpt lat="48.416561" lon="20.020825"><ele>362</ele></trkpt>
+    <trkpt lat="48.417449" lon="20.022765"><ele>373</ele></trkpt>
+    <trkpt lat="48.417578" lon="20.023107"><ele>375</ele></trkpt>
+    <trkpt lat="48.417701" lon="20.023613"><ele>375</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Banka (Zacharovce)</name><desc>banka-vysny-skalnik</desc><trkseg>
     <trkpt lat="48.465379" lon="19.963770"><ele>241</ele></trkpt>
     <trkpt lat="48.465297" lon="19.963807"><ele>241</ele></trkpt>

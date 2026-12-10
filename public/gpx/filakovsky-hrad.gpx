@@ -2,19 +2,25 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Fiľakovský hrad</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Fiľakovský hrad</name><desc>filakovsky-hrad</desc><trkseg>
-    <trkpt lat="48.272095" lon="19.823797"><ele>191</ele></trkpt>
-    <trkpt lat="48.271961" lon="19.823735"><ele>192</ele></trkpt>
-    <trkpt lat="48.271934" lon="19.823870"><ele>192</ele></trkpt>
-    <trkpt lat="48.271711" lon="19.823764"><ele>194</ele></trkpt>
-    <trkpt lat="48.271610" lon="19.824016"><ele>195</ele></trkpt>
+    <trkpt lat="48.272985" lon="19.827726"><ele>192</ele></trkpt>
+    <trkpt lat="48.273164" lon="19.827618"><ele>191</ele></trkpt>
+    <trkpt lat="48.273140" lon="19.827568"><ele>191</ele></trkpt>
+    <trkpt lat="48.272838" lon="19.827416"><ele>193</ele></trkpt>
+    <trkpt lat="48.273131" lon="19.827122"><ele>191</ele></trkpt>
+    <trkpt lat="48.272847" lon="19.826129"><ele>192</ele></trkpt>
+    <trkpt lat="48.272836" lon="19.825744"><ele>193</ele></trkpt>
+    <trkpt lat="48.272862" lon="19.825453"><ele>192</ele></trkpt>
+    <trkpt lat="48.272832" lon="19.825447"><ele>192</ele></trkpt>
+    <trkpt lat="48.272797" lon="19.825624"><ele>193</ele></trkpt>
+    <trkpt lat="48.272677" lon="19.825291"><ele>195</ele></trkpt>
+    <trkpt lat="48.272422" lon="19.824829"><ele>197</ele></trkpt>
     <trkpt lat="48.271659" lon="19.824067"><ele>195</ele></trkpt>
     <trkpt lat="48.271355" lon="19.824609"><ele>201</ele></trkpt>
     <trkpt lat="48.271491" lon="19.824622"><ele>204</ele></trkpt>
     <trkpt lat="48.271410" lon="19.824947"><ele>208</ele></trkpt>
     <trkpt lat="48.271430" lon="19.825054"><ele>211</ele></trkpt>
     <trkpt lat="48.271411" lon="19.825160"><ele>212</ele></trkpt>
-    <trkpt lat="48.271299" lon="19.825524"><ele>211</ele></trkpt>
-    <trkpt lat="48.271309" lon="19.825574"><ele>211</ele></trkpt>
+    <trkpt lat="48.271299" lon="19.825557"><ele>211</ele></trkpt>
     <trkpt lat="48.271383" lon="19.825616"><ele>215</ele></trkpt>
     <trkpt lat="48.271549" lon="19.825186"><ele>218</ele></trkpt>
     <trkpt lat="48.271383" lon="19.825616"><ele>215</ele></trkpt>
@@ -25,11 +31,18 @@
     <trkpt lat="48.271491" lon="19.824622"><ele>204</ele></trkpt>
     <trkpt lat="48.271355" lon="19.824609"><ele>201</ele></trkpt>
     <trkpt lat="48.271659" lon="19.824067"><ele>195</ele></trkpt>
-    <trkpt lat="48.271610" lon="19.824016"><ele>195</ele></trkpt>
-    <trkpt lat="48.271711" lon="19.823764"><ele>194</ele></trkpt>
-    <trkpt lat="48.271934" lon="19.823870"><ele>192</ele></trkpt>
-    <trkpt lat="48.271961" lon="19.823735"><ele>192</ele></trkpt>
-    <trkpt lat="48.272095" lon="19.823797"><ele>191</ele></trkpt>
+    <trkpt lat="48.272422" lon="19.824829"><ele>197</ele></trkpt>
+    <trkpt lat="48.272677" lon="19.825291"><ele>195</ele></trkpt>
+    <trkpt lat="48.272797" lon="19.825624"><ele>193</ele></trkpt>
+    <trkpt lat="48.272832" lon="19.825447"><ele>192</ele></trkpt>
+    <trkpt lat="48.272862" lon="19.825453"><ele>192</ele></trkpt>
+    <trkpt lat="48.272836" lon="19.825744"><ele>193</ele></trkpt>
+    <trkpt lat="48.272847" lon="19.826129"><ele>192</ele></trkpt>
+    <trkpt lat="48.273131" lon="19.827122"><ele>191</ele></trkpt>
+    <trkpt lat="48.272838" lon="19.827416"><ele>193</ele></trkpt>
+    <trkpt lat="48.273140" lon="19.827568"><ele>191</ele></trkpt>
+    <trkpt lat="48.273164" lon="19.827618"><ele>191</ele></trkpt>
+    <trkpt lat="48.272985" lon="19.827726"><ele>192</ele></trkpt>
   </trkseg></trk>
   <trk><name>Fiľakovský hrad</name><desc>filakovsky-hrad-pomnik-snp</desc><trkseg>
     <trkpt lat="48.196835" lon="19.878437"><ele>307</ele></trkpt>

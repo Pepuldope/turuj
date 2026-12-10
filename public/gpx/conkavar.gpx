@@ -2,22 +2,26 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Čonkavár</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Čonkavár</name><desc>conkavar</desc><trkseg>
-    <trkpt lat="48.423430" lon="21.978160"><ele>114</ele></trkpt>
-    <trkpt lat="48.424212" lon="21.977012"><ele>121</ele></trkpt>
-    <trkpt lat="48.424066" lon="21.976917"><ele>120</ele></trkpt>
-    <trkpt lat="48.423664" lon="21.975973"><ele>127</ele></trkpt>
-    <trkpt lat="48.423745" lon="21.975482"><ele>132</ele></trkpt>
-    <trkpt lat="48.423857" lon="21.975271"><ele>137</ele></trkpt>
-    <trkpt lat="48.423953" lon="21.975176"><ele>138</ele></trkpt>
-    <trkpt lat="48.423983" lon="21.975085"><ele>139</ele></trkpt>
+    <trkpt lat="48.419081" lon="21.975781"><ele>144</ele></trkpt>
+    <trkpt lat="48.419287" lon="21.976371"><ele>143</ele></trkpt>
+    <trkpt lat="48.419869" lon="21.975953"><ele>147</ele></trkpt>
+    <trkpt lat="48.421131" lon="21.975311"><ele>153</ele></trkpt>
+    <trkpt lat="48.421683" lon="21.974426"><ele>154</ele></trkpt>
+    <trkpt lat="48.421814" lon="21.974401"><ele>154</ele></trkpt>
+    <trkpt lat="48.423195" lon="21.974413"><ele>150</ele></trkpt>
+    <trkpt lat="48.423318" lon="21.974467"><ele>147</ele></trkpt>
+    <trkpt lat="48.423640" lon="21.974837"><ele>145</ele></trkpt>
+    <trkpt lat="48.423744" lon="21.974891"><ele>143</ele></trkpt>
     <trkpt lat="48.423973" lon="21.974893"><ele>141</ele></trkpt>
-    <trkpt lat="48.423983" lon="21.975085"><ele>139</ele></trkpt>
-    <trkpt lat="48.423953" lon="21.975176"><ele>138</ele></trkpt>
-    <trkpt lat="48.423857" lon="21.975271"><ele>137</ele></trkpt>
-    <trkpt lat="48.423745" lon="21.975482"><ele>132</ele></trkpt>
-    <trkpt lat="48.423664" lon="21.975973"><ele>127</ele></trkpt>
-    <trkpt lat="48.424066" lon="21.976917"><ele>120</ele></trkpt>
-    <trkpt lat="48.424212" lon="21.977012"><ele>121</ele></trkpt>
-    <trkpt lat="48.423430" lon="21.978160"><ele>114</ele></trkpt>
+    <trkpt lat="48.423744" lon="21.974891"><ele>143</ele></trkpt>
+    <trkpt lat="48.423640" lon="21.974837"><ele>145</ele></trkpt>
+    <trkpt lat="48.423318" lon="21.974467"><ele>147</ele></trkpt>
+    <trkpt lat="48.423195" lon="21.974413"><ele>150</ele></trkpt>
+    <trkpt lat="48.421814" lon="21.974401"><ele>154</ele></trkpt>
+    <trkpt lat="48.421683" lon="21.974426"><ele>154</ele></trkpt>
+    <trkpt lat="48.421131" lon="21.975311"><ele>153</ele></trkpt>
+    <trkpt lat="48.419869" lon="21.975953"><ele>147</ele></trkpt>
+    <trkpt lat="48.419287" lon="21.976371"><ele>143</ele></trkpt>
+    <trkpt lat="48.419081" lon="21.975781"><ele>144</ele></trkpt>
   </trkseg></trk>
 </gpx>

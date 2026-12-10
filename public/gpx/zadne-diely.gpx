@@ -64,6 +64,81 @@
     <trkpt lat="48.728162" lon="18.949371"><ele>1026</ele></trkpt>
     <trkpt lat="48.728645" lon="18.948528"><ele>1021</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Zadné diely</name><desc>zadne-diely-prechadzka</desc><trkseg>
+    <trkpt lat="48.738315" lon="18.988901"><ele>1177</ele></trkpt>
+    <trkpt lat="48.738928" lon="18.988881"><ele>1180</ele></trkpt>
+    <trkpt lat="48.739163" lon="18.988910"><ele>1182</ele></trkpt>
+    <trkpt lat="48.739249" lon="18.988979"><ele>1182</ele></trkpt>
+    <trkpt lat="48.739252" lon="18.989101"><ele>1183</ele></trkpt>
+    <trkpt lat="48.738890" lon="18.990101"><ele>1186</ele></trkpt>
+    <trkpt lat="48.738921" lon="18.990300"><ele>1186</ele></trkpt>
+    <trkpt lat="48.739020" lon="18.990375"><ele>1187</ele></trkpt>
+    <trkpt lat="48.739327" lon="18.989809"><ele>1188</ele></trkpt>
+    <trkpt lat="48.739401" lon="18.989279"><ele>1185</ele></trkpt>
+    <trkpt lat="48.739778" lon="18.988792"><ele>1186</ele></trkpt>
+    <trkpt lat="48.739529" lon="18.986245"><ele>1179</ele></trkpt>
+    <trkpt lat="48.739479" lon="18.984837"><ele>1171</ele></trkpt>
+    <trkpt lat="48.739399" lon="18.984503"><ele>1168</ele></trkpt>
+    <trkpt lat="48.739415" lon="18.983988"><ele>1169</ele></trkpt>
+    <trkpt lat="48.739507" lon="18.983653"><ele>1175</ele></trkpt>
+    <trkpt lat="48.739510" lon="18.983397"><ele>1181</ele></trkpt>
+    <trkpt lat="48.739470" lon="18.983148"><ele>1186</ele></trkpt>
+    <trkpt lat="48.739343" lon="18.982865"><ele>1187</ele></trkpt>
+    <trkpt lat="48.739298" lon="18.982663"><ele>1187</ele></trkpt>
+    <trkpt lat="48.739289" lon="18.982456"><ele>1188</ele></trkpt>
+    <trkpt lat="48.739330" lon="18.981907"><ele>1187</ele></trkpt>
+    <trkpt lat="48.739280" lon="18.981351"><ele>1189</ele></trkpt>
+    <trkpt lat="48.739073" lon="18.980414"><ele>1186</ele></trkpt>
+    <trkpt lat="48.738576" lon="18.978477"><ele>1186</ele></trkpt>
+    <trkpt lat="48.738484" lon="18.977832"><ele>1186</ele></trkpt>
+    <trkpt lat="48.738340" lon="18.977325"><ele>1182</ele></trkpt>
+    <trkpt lat="48.738260" lon="18.976762"><ele>1185</ele></trkpt>
+    <trkpt lat="48.738055" lon="18.975791"><ele>1185</ele></trkpt>
+    <trkpt lat="48.737945" lon="18.974950"><ele>1185</ele></trkpt>
+    <trkpt lat="48.738055" lon="18.975791"><ele>1185</ele></trkpt>
+    <trkpt lat="48.738260" lon="18.976762"><ele>1185</ele></trkpt>
+    <trkpt lat="48.738340" lon="18.977325"><ele>1182</ele></trkpt>
+    <trkpt lat="48.738484" lon="18.977832"><ele>1186</ele></trkpt>
+    <trkpt lat="48.738576" lon="18.978477"><ele>1186</ele></trkpt>
+    <trkpt lat="48.738699" lon="18.978930"><ele>1188</ele></trkpt>
+    <trkpt lat="48.738962" lon="18.978566"><ele>1189</ele></trkpt>
+    <trkpt lat="48.739253" lon="18.978506"><ele>1188</ele></trkpt>
+    <trkpt lat="48.739374" lon="18.978436"><ele>1190</ele></trkpt>
+    <trkpt lat="48.739474" lon="18.978721"><ele>1193</ele></trkpt>
+    <trkpt lat="48.739509" lon="18.978961"><ele>1194</ele></trkpt>
+    <trkpt lat="48.739501" lon="18.979128"><ele>1195</ele></trkpt>
+    <trkpt lat="48.739421" lon="18.979465"><ele>1196</ele></trkpt>
+    <trkpt lat="48.739185" lon="18.979803"><ele>1195</ele></trkpt>
+    <trkpt lat="48.739010" lon="18.980198"><ele>1188</ele></trkpt>
+    <trkpt lat="48.739280" lon="18.981351"><ele>1189</ele></trkpt>
+    <trkpt lat="48.739330" lon="18.981907"><ele>1187</ele></trkpt>
+    <trkpt lat="48.739290" lon="18.982592"><ele>1187</ele></trkpt>
+    <trkpt lat="48.739343" lon="18.982865"><ele>1187</ele></trkpt>
+    <trkpt lat="48.739470" lon="18.983148"><ele>1186</ele></trkpt>
+    <trkpt lat="48.739513" lon="18.983554"><ele>1177</ele></trkpt>
+    <trkpt lat="48.739415" lon="18.983988"><ele>1169</ele></trkpt>
+    <trkpt lat="48.739399" lon="18.984503"><ele>1168</ele></trkpt>
+    <trkpt lat="48.739264" lon="18.985413"><ele>1178</ele></trkpt>
+    <trkpt lat="48.739242" lon="18.986625"><ele>1180</ele></trkpt>
+    <trkpt lat="48.739057" lon="18.987352"><ele>1180</ele></trkpt>
+    <trkpt lat="48.738823" lon="18.988005"><ele>1177</ele></trkpt>
+    <trkpt lat="48.739158" lon="18.987795"><ele>1183</ele></trkpt>
+    <trkpt lat="48.739648" lon="18.987365"><ele>1183</ele></trkpt>
+    <trkpt lat="48.739778" lon="18.988792"><ele>1186</ele></trkpt>
+    <trkpt lat="48.739401" lon="18.989279"><ele>1185</ele></trkpt>
+    <trkpt lat="48.739327" lon="18.989809"><ele>1188</ele></trkpt>
+    <trkpt lat="48.739020" lon="18.990375"><ele>1187</ele></trkpt>
+    <trkpt lat="48.738829" lon="18.990269"><ele>1185</ele></trkpt>
+    <trkpt lat="48.738553" lon="18.990388"><ele>1187</ele></trkpt>
+    <trkpt lat="48.737820" lon="18.990843"><ele>1187</ele></trkpt>
+    <trkpt lat="48.737277" lon="18.990851"><ele>1192</ele></trkpt>
+    <trkpt lat="48.737069" lon="18.990557"><ele>1192</ele></trkpt>
+    <trkpt lat="48.736743" lon="18.989572"><ele>1188</ele></trkpt>
+    <trkpt lat="48.736426" lon="18.989195"><ele>1180</ele></trkpt>
+    <trkpt lat="48.736823" lon="18.989249"><ele>1182</ele></trkpt>
+    <trkpt lat="48.737599" lon="18.988767"><ele>1172</ele></trkpt>
+    <trkpt lat="48.738315" lon="18.988901"><ele>1177</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Zadné diely</name><desc>zadne-diely-skalka-ferrata</desc><trkseg>
     <trkpt lat="48.742571" lon="18.996917"><ele>1189</ele></trkpt>
     <trkpt lat="48.742617" lon="18.996894"><ele>1188</ele></trkpt>

@@ -344,6 +344,54 @@
     <trkpt lat="48.729469" lon="19.111186"><ele>415</ele></trkpt>
     <trkpt lat="48.729547" lon="19.111390"><ele>414</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Flos</name><desc>flos-prechadzka</desc><trkseg>
+    <trkpt lat="48.717414" lon="19.105193"><ele>492</ele></trkpt>
+    <trkpt lat="48.717288" lon="19.104851"><ele>495</ele></trkpt>
+    <trkpt lat="48.717112" lon="19.104621"><ele>497</ele></trkpt>
+    <trkpt lat="48.717405" lon="19.104203"><ele>497</ele></trkpt>
+    <trkpt lat="48.717233" lon="19.103868"><ele>502</ele></trkpt>
+    <trkpt lat="48.717168" lon="19.103478"><ele>507</ele></trkpt>
+    <trkpt lat="48.717156" lon="19.103215"><ele>510</ele></trkpt>
+    <trkpt lat="48.717308" lon="19.102169"><ele>519</ele></trkpt>
+    <trkpt lat="48.717347" lon="19.101807"><ele>521</ele></trkpt>
+    <trkpt lat="48.717347" lon="19.101478"><ele>523</ele></trkpt>
+    <trkpt lat="48.717106" lon="19.099860"><ele>533</ele></trkpt>
+    <trkpt lat="48.717089" lon="19.099334"><ele>536</ele></trkpt>
+    <trkpt lat="48.717362" lon="19.096167"><ele>546</ele></trkpt>
+    <trkpt lat="48.717380" lon="19.095254"><ele>551</ele></trkpt>
+    <trkpt lat="48.717361" lon="19.094822"><ele>554</ele></trkpt>
+    <trkpt lat="48.717318" lon="19.094612"><ele>554</ele></trkpt>
+    <trkpt lat="48.717147" lon="19.094124"><ele>553</ele></trkpt>
+    <trkpt lat="48.717068" lon="19.094318"><ele>554</ele></trkpt>
+    <trkpt lat="48.717064" lon="19.094609"><ele>555</ele></trkpt>
+    <trkpt lat="48.717177" lon="19.096564"><ele>543</ele></trkpt>
+    <trkpt lat="48.717194" lon="19.097332"><ele>541</ele></trkpt>
+    <trkpt lat="48.717139" lon="19.097837"><ele>540</ele></trkpt>
+    <trkpt lat="48.716933" lon="19.098906"><ele>537</ele></trkpt>
+    <trkpt lat="48.716964" lon="19.100243"><ele>531</ele></trkpt>
+    <trkpt lat="48.717037" lon="19.100424"><ele>530</ele></trkpt>
+    <trkpt lat="48.716876" lon="19.100478"><ele>529</ele></trkpt>
+    <trkpt lat="48.716683" lon="19.100689"><ele>526</ele></trkpt>
+    <trkpt lat="48.716664" lon="19.100933"><ele>525</ele></trkpt>
+    <trkpt lat="48.716716" lon="19.101564"><ele>520</ele></trkpt>
+    <trkpt lat="48.716683" lon="19.101769"><ele>518</ele></trkpt>
+    <trkpt lat="48.716578" lon="19.102202"><ele>514</ele></trkpt>
+    <trkpt lat="48.716433" lon="19.102550"><ele>512</ele></trkpt>
+    <trkpt lat="48.716143" lon="19.103091"><ele>509</ele></trkpt>
+    <trkpt lat="48.716032" lon="19.104013"><ele>504</ele></trkpt>
+    <trkpt lat="48.716057" lon="19.104307"><ele>502</ele></trkpt>
+    <trkpt lat="48.716036" lon="19.104632"><ele>500</ele></trkpt>
+    <trkpt lat="48.716305" lon="19.105318"><ele>497</ele></trkpt>
+    <trkpt lat="48.716376" lon="19.105603"><ele>496</ele></trkpt>
+    <trkpt lat="48.716602" lon="19.106127"><ele>492</ele></trkpt>
+    <trkpt lat="48.716744" lon="19.105691"><ele>496</ele></trkpt>
+    <trkpt lat="48.716775" lon="19.105713"><ele>495</ele></trkpt>
+    <trkpt lat="48.716860" lon="19.105503"><ele>496</ele></trkpt>
+    <trkpt lat="48.717051" lon="19.104856"><ele>497</ele></trkpt>
+    <trkpt lat="48.717138" lon="19.104654"><ele>497</ele></trkpt>
+    <trkpt lat="48.717288" lon="19.104851"><ele>495</ele></trkpt>
+    <trkpt lat="48.717414" lon="19.105193"><ele>492</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Flos</name><desc>flos-zeliarec-ina-cesta</desc><trkseg>
     <trkpt lat="48.722096" lon="19.080173"><ele>654</ele></trkpt>
     <trkpt lat="48.722042" lon="19.080704"><ele>659</ele></trkpt>

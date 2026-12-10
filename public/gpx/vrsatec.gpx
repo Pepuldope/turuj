@@ -2,7 +2,18 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrad Vršatec</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Vršatec</name><desc>vrsatec</desc><trkseg>
-    <trkpt lat="49.067230" lon="18.153023"><ele>726</ele></trkpt>
+    <trkpt lat="49.069081" lon="18.152157"><ele>713</ele></trkpt>
+    <trkpt lat="49.069122" lon="18.151925"><ele>712</ele></trkpt>
+    <trkpt lat="49.069115" lon="18.151558"><ele>712</ele></trkpt>
+    <trkpt lat="49.069262" lon="18.151923"><ele>717</ele></trkpt>
+    <trkpt lat="49.069348" lon="18.152570"><ele>724</ele></trkpt>
+    <trkpt lat="49.069180" lon="18.152827"><ele>725</ele></trkpt>
+    <trkpt lat="49.068787" lon="18.153144"><ele>736</ele></trkpt>
+    <trkpt lat="49.068313" lon="18.153199"><ele>745</ele></trkpt>
+    <trkpt lat="49.067943" lon="18.152976"><ele>737</ele></trkpt>
+    <trkpt lat="49.067591" lon="18.153097"><ele>734</ele></trkpt>
+    <trkpt lat="49.067446" lon="18.153118"><ele>732</ele></trkpt>
+    <trkpt lat="49.067353" lon="18.153084"><ele>729</ele></trkpt>
     <trkpt lat="49.067070" lon="18.152951"><ele>723</ele></trkpt>
     <trkpt lat="49.067062" lon="18.152871"><ele>725</ele></trkpt>
     <trkpt lat="49.066923" lon="18.152682"><ele>726</ele></trkpt>
@@ -22,7 +33,18 @@
     <trkpt lat="49.066923" lon="18.152682"><ele>726</ele></trkpt>
     <trkpt lat="49.067062" lon="18.152871"><ele>725</ele></trkpt>
     <trkpt lat="49.067070" lon="18.152951"><ele>723</ele></trkpt>
-    <trkpt lat="49.067230" lon="18.153023"><ele>726</ele></trkpt>
+    <trkpt lat="49.067353" lon="18.153084"><ele>729</ele></trkpt>
+    <trkpt lat="49.067446" lon="18.153118"><ele>732</ele></trkpt>
+    <trkpt lat="49.067591" lon="18.153097"><ele>734</ele></trkpt>
+    <trkpt lat="49.067943" lon="18.152976"><ele>737</ele></trkpt>
+    <trkpt lat="49.068313" lon="18.153199"><ele>745</ele></trkpt>
+    <trkpt lat="49.068787" lon="18.153144"><ele>736</ele></trkpt>
+    <trkpt lat="49.069180" lon="18.152827"><ele>725</ele></trkpt>
+    <trkpt lat="49.069348" lon="18.152570"><ele>724</ele></trkpt>
+    <trkpt lat="49.069262" lon="18.151923"><ele>717</ele></trkpt>
+    <trkpt lat="49.069115" lon="18.151558"><ele>712</ele></trkpt>
+    <trkpt lat="49.069122" lon="18.151925"><ele>712</ele></trkpt>
+    <trkpt lat="49.069081" lon="18.152157"><ele>713</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Vršatec</name><desc>vrsatec-cerveny-kamen</desc><trkseg>
     <trkpt lat="49.086395" lon="18.185500"><ele>358</ele></trkpt>

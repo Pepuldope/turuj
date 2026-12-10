@@ -99,7 +99,7 @@
   <trk><name>Urpín</name><desc>urpin-banska-bystrica</desc><trkseg>
     <trkpt lat="48.734484" lon="19.158779"><ele>341</ele></trkpt>
     <trkpt lat="48.734527" lon="19.158703"><ele>341</ele></trkpt>
-    <trkpt lat="48.734535" lon="19.158477"><ele>341</ele></trkpt>
+    <trkpt lat="48.734536" lon="19.158482"><ele>341</ele></trkpt>
     <trkpt lat="48.734481" lon="19.158418"><ele>341</ele></trkpt>
     <trkpt lat="48.734442" lon="19.158222"><ele>341</ele></trkpt>
     <trkpt lat="48.734530" lon="19.158040"><ele>342</ele></trkpt>
@@ -231,7 +231,7 @@
     <trkpt lat="48.734530" lon="19.158040"><ele>342</ele></trkpt>
     <trkpt lat="48.734442" lon="19.158222"><ele>341</ele></trkpt>
     <trkpt lat="48.734481" lon="19.158418"><ele>341</ele></trkpt>
-    <trkpt lat="48.734535" lon="19.158477"><ele>341</ele></trkpt>
+    <trkpt lat="48.734536" lon="19.158482"><ele>341</ele></trkpt>
     <trkpt lat="48.734527" lon="19.158703"><ele>341</ele></trkpt>
     <trkpt lat="48.734484" lon="19.158779"><ele>341</ele></trkpt>
   </trkseg></trk>

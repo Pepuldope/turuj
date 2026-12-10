@@ -2,9 +2,18 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Zvolenský zámok</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Zvolenský zámok</name><desc>zvolensky-zamok</desc><trkseg>
-    <trkpt lat="48.573545" lon="19.128678"><ele>295</ele></trkpt>
-    <trkpt lat="48.573665" lon="19.128667"><ele>295</ele></trkpt>
-    <trkpt lat="48.573739" lon="19.128575"><ele>295</ele></trkpt>
+    <trkpt lat="48.574267" lon="19.126700"><ele>293</ele></trkpt>
+    <trkpt lat="48.574135" lon="19.126704"><ele>292</ele></trkpt>
+    <trkpt lat="48.573978" lon="19.126855"><ele>293</ele></trkpt>
+    <trkpt lat="48.573775" lon="19.126623"><ele>293</ele></trkpt>
+    <trkpt lat="48.573701" lon="19.126353"><ele>294</ele></trkpt>
+    <trkpt lat="48.573642" lon="19.126286"><ele>293</ele></trkpt>
+    <trkpt lat="48.573428" lon="19.126221"><ele>292</ele></trkpt>
+    <trkpt lat="48.573538" lon="19.126518"><ele>293</ele></trkpt>
+    <trkpt lat="48.573473" lon="19.126630"><ele>294</ele></trkpt>
+    <trkpt lat="48.573642" lon="19.126921"><ele>295</ele></trkpt>
+    <trkpt lat="48.573735" lon="19.127257"><ele>296</ele></trkpt>
+    <trkpt lat="48.573942" lon="19.128501"><ele>295</ele></trkpt>
     <trkpt lat="48.573877" lon="19.128523"><ele>295</ele></trkpt>
     <trkpt lat="48.573487" lon="19.128013"><ele>303</ele></trkpt>
     <trkpt lat="48.573196" lon="19.127868"><ele>304</ele></trkpt>
@@ -16,9 +25,18 @@
     <trkpt lat="48.573196" lon="19.127868"><ele>304</ele></trkpt>
     <trkpt lat="48.573487" lon="19.128013"><ele>303</ele></trkpt>
     <trkpt lat="48.573877" lon="19.128523"><ele>295</ele></trkpt>
-    <trkpt lat="48.573739" lon="19.128575"><ele>295</ele></trkpt>
-    <trkpt lat="48.573665" lon="19.128667"><ele>295</ele></trkpt>
-    <trkpt lat="48.573545" lon="19.128678"><ele>295</ele></trkpt>
+    <trkpt lat="48.573942" lon="19.128501"><ele>295</ele></trkpt>
+    <trkpt lat="48.573735" lon="19.127257"><ele>296</ele></trkpt>
+    <trkpt lat="48.573642" lon="19.126921"><ele>295</ele></trkpt>
+    <trkpt lat="48.573473" lon="19.126630"><ele>294</ele></trkpt>
+    <trkpt lat="48.573538" lon="19.126518"><ele>293</ele></trkpt>
+    <trkpt lat="48.573428" lon="19.126221"><ele>292</ele></trkpt>
+    <trkpt lat="48.573642" lon="19.126286"><ele>293</ele></trkpt>
+    <trkpt lat="48.573701" lon="19.126353"><ele>294</ele></trkpt>
+    <trkpt lat="48.573775" lon="19.126623"><ele>293</ele></trkpt>
+    <trkpt lat="48.573978" lon="19.126855"><ele>293</ele></trkpt>
+    <trkpt lat="48.574135" lon="19.126704"><ele>292</ele></trkpt>
+    <trkpt lat="48.574267" lon="19.126700"><ele>293</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zvolenský zámok</name><desc>zvolensky-zamok-bike-park-pusty-hrad-11</desc><trkseg>
     <trkpt lat="48.553537" lon="19.081299"><ele>412</ele></trkpt>

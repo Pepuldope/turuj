@@ -359,6 +359,72 @@
     <trkpt lat="48.230060" lon="17.189433"><ele>172</ele></trkpt>
     <trkpt lat="48.229061" lon="17.191336"><ele>156</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Hrubý Hajdúch</name><desc>hruby-hajduch-prechadzka</desc><trkseg>
+    <trkpt lat="48.248411" lon="17.143303"><ele>507</ele></trkpt>
+    <trkpt lat="48.248234" lon="17.144046"><ele>509</ele></trkpt>
+    <trkpt lat="48.248348" lon="17.143836"><ele>508</ele></trkpt>
+    <trkpt lat="48.248660" lon="17.143410"><ele>507</ele></trkpt>
+    <trkpt lat="48.248705" lon="17.143374"><ele>509</ele></trkpt>
+    <trkpt lat="48.248845" lon="17.143392"><ele>512</ele></trkpt>
+    <trkpt lat="48.249069" lon="17.142996"><ele>523</ele></trkpt>
+    <trkpt lat="48.249297" lon="17.142420"><ele>522</ele></trkpt>
+    <trkpt lat="48.249571" lon="17.142154"><ele>519</ele></trkpt>
+    <trkpt lat="48.249662" lon="17.142000"><ele>519</ele></trkpt>
+    <trkpt lat="48.249587" lon="17.141928"><ele>517</ele></trkpt>
+    <trkpt lat="48.249716" lon="17.141550"><ele>517</ele></trkpt>
+    <trkpt lat="48.249783" lon="17.140975"><ele>515</ele></trkpt>
+    <trkpt lat="48.249871" lon="17.140777"><ele>515</ele></trkpt>
+    <trkpt lat="48.250159" lon="17.140400"><ele>518</ele></trkpt>
+    <trkpt lat="48.250542" lon="17.140171"><ele>526</ele></trkpt>
+    <trkpt lat="48.250729" lon="17.140014"><ele>526</ele></trkpt>
+    <trkpt lat="48.251080" lon="17.139452"><ele>527</ele></trkpt>
+    <trkpt lat="48.251205" lon="17.139122"><ele>529</ele></trkpt>
+    <trkpt lat="48.251367" lon="17.137832"><ele>532</ele></trkpt>
+    <trkpt lat="48.251517" lon="17.137541"><ele>531</ele></trkpt>
+    <trkpt lat="48.251367" lon="17.137832"><ele>532</ele></trkpt>
+    <trkpt lat="48.251205" lon="17.139122"><ele>529</ele></trkpt>
+    <trkpt lat="48.251080" lon="17.139452"><ele>527</ele></trkpt>
+    <trkpt lat="48.250893" lon="17.139769"><ele>526</ele></trkpt>
+    <trkpt lat="48.251320" lon="17.139751"><ele>527</ele></trkpt>
+    <trkpt lat="48.251607" lon="17.139927"><ele>532</ele></trkpt>
+    <trkpt lat="48.251874" lon="17.140159"><ele>534</ele></trkpt>
+    <trkpt lat="48.252150" lon="17.140225"><ele>535</ele></trkpt>
+    <trkpt lat="48.252545" lon="17.140139"><ele>538</ele></trkpt>
+    <trkpt lat="48.253000" lon="17.139832"><ele>538</ele></trkpt>
+    <trkpt lat="48.253231" lon="17.139745"><ele>536</ele></trkpt>
+    <trkpt lat="48.254245" lon="17.139853"><ele>537</ele></trkpt>
+    <trkpt lat="48.254368" lon="17.139931"><ele>537</ele></trkpt>
+    <trkpt lat="48.254549" lon="17.140170"><ele>537</ele></trkpt>
+    <trkpt lat="48.254720" lon="17.140284"><ele>536</ele></trkpt>
+    <trkpt lat="48.255926" lon="17.140191"><ele>529</ele></trkpt>
+    <trkpt lat="48.255794" lon="17.140556"><ele>531</ele></trkpt>
+    <trkpt lat="48.255687" lon="17.141029"><ele>536</ele></trkpt>
+    <trkpt lat="48.255324" lon="17.141693"><ele>538</ele></trkpt>
+    <trkpt lat="48.255102" lon="17.142755"><ele>545</ele></trkpt>
+    <trkpt lat="48.254695" lon="17.143785"><ele>546</ele></trkpt>
+    <trkpt lat="48.254667" lon="17.144568"><ele>551</ele></trkpt>
+    <trkpt lat="48.254502" lon="17.144954"><ele>553</ele></trkpt>
+    <trkpt lat="48.254527" lon="17.145474"><ele>554</ele></trkpt>
+    <trkpt lat="48.254695" lon="17.146038"><ele>556</ele></trkpt>
+    <trkpt lat="48.254973" lon="17.147640"><ele>557</ele></trkpt>
+    <trkpt lat="48.254657" lon="17.147561"><ele>549</ele></trkpt>
+    <trkpt lat="48.254235" lon="17.147203"><ele>546</ele></trkpt>
+    <trkpt lat="48.253937" lon="17.147240"><ele>537</ele></trkpt>
+    <trkpt lat="48.253824" lon="17.147204"><ele>536</ele></trkpt>
+    <trkpt lat="48.253339" lon="17.146715"><ele>549</ele></trkpt>
+    <trkpt lat="48.253081" lon="17.146572"><ele>548</ele></trkpt>
+    <trkpt lat="48.252168" lon="17.146574"><ele>540</ele></trkpt>
+    <trkpt lat="48.251865" lon="17.146665"><ele>539</ele></trkpt>
+    <trkpt lat="48.251084" lon="17.146607"><ele>534</ele></trkpt>
+    <trkpt lat="48.250982" lon="17.146546"><ele>530</ele></trkpt>
+    <trkpt lat="48.250456" lon="17.145996"><ele>526</ele></trkpt>
+    <trkpt lat="48.249840" lon="17.145692"><ele>532</ele></trkpt>
+    <trkpt lat="48.249570" lon="17.145623"><ele>529</ele></trkpt>
+    <trkpt lat="48.248554" lon="17.144391"><ele>506</ele></trkpt>
+    <trkpt lat="48.248520" lon="17.144284"><ele>507</ele></trkpt>
+    <trkpt lat="48.248234" lon="17.144046"><ele>509</ele></trkpt>
+    <trkpt lat="48.248411" lon="17.143303"><ele>507</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Hrubý Hajdúch</name><desc>hruby-hajduch-slalomka</desc><trkseg>
     <trkpt lat="48.227083" lon="17.142463"><ele>307</ele></trkpt>
     <trkpt lat="48.227079" lon="17.142368"><ele>306</ele></trkpt>

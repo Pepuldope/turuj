@@ -106,4 +106,55 @@
     <trkpt lat="49.475820" lon="18.563252"><ele>597</ele></trkpt>
     <trkpt lat="49.475490" lon="18.563218"><ele>597</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Súľov</name><desc>sulov-klokocov-klin-prechadzka</desc><trkseg>
+    <trkpt lat="49.498993" lon="18.542037"><ele>893</ele></trkpt>
+    <trkpt lat="49.498387" lon="18.542931"><ele>888</ele></trkpt>
+    <trkpt lat="49.498162" lon="18.543093"><ele>885</ele></trkpt>
+    <trkpt lat="49.498037" lon="18.543111"><ele>884</ele></trkpt>
+    <trkpt lat="49.497035" lon="18.542836"><ele>884</ele></trkpt>
+    <trkpt lat="49.496707" lon="18.542802"><ele>882</ele></trkpt>
+    <trkpt lat="49.496144" lon="18.542499"><ele>878</ele></trkpt>
+    <trkpt lat="49.495845" lon="18.542429"><ele>875</ele></trkpt>
+    <trkpt lat="49.495228" lon="18.542463"><ele>870</ele></trkpt>
+    <trkpt lat="49.494533" lon="18.542327"><ele>860</ele></trkpt>
+    <trkpt lat="49.494234" lon="18.542212"><ele>861</ele></trkpt>
+    <trkpt lat="49.493838" lon="18.541886"><ele>863</ele></trkpt>
+    <trkpt lat="49.493779" lon="18.541878"><ele>864</ele></trkpt>
+    <trkpt lat="49.493545" lon="18.542125"><ele>869</ele></trkpt>
+    <trkpt lat="49.493138" lon="18.542440"><ele>884</ele></trkpt>
+    <trkpt lat="49.492482" lon="18.542792"><ele>899</ele></trkpt>
+    <trkpt lat="49.492282" lon="18.542939"><ele>901</ele></trkpt>
+    <trkpt lat="49.492140" lon="18.543109"><ele>898</ele></trkpt>
+    <trkpt lat="49.491868" lon="18.543274"><ele>896</ele></trkpt>
+    <trkpt lat="49.491820" lon="18.543229"><ele>896</ele></trkpt>
+    <trkpt lat="49.491805" lon="18.543138"><ele>896</ele></trkpt>
+    <trkpt lat="49.492061" lon="18.542599"><ele>903</ele></trkpt>
+    <trkpt lat="49.492351" lon="18.542165"><ele>903</ele></trkpt>
+    <trkpt lat="49.492573" lon="18.541992"><ele>904</ele></trkpt>
+    <trkpt lat="49.492594" lon="18.541910"><ele>904</ele></trkpt>
+    <trkpt lat="49.492733" lon="18.541764"><ele>904</ele></trkpt>
+    <trkpt lat="49.492728" lon="18.541625"><ele>903</ele></trkpt>
+    <trkpt lat="49.492944" lon="18.541796"><ele>892</ele></trkpt>
+    <trkpt lat="49.493021" lon="18.541722"><ele>885</ele></trkpt>
+    <trkpt lat="49.493052" lon="18.541805"><ele>885</ele></trkpt>
+    <trkpt lat="49.493243" lon="18.541726"><ele>879</ele></trkpt>
+    <trkpt lat="49.493460" lon="18.541735"><ele>872</ele></trkpt>
+    <trkpt lat="49.493838" lon="18.541886"><ele>863</ele></trkpt>
+    <trkpt lat="49.494234" lon="18.542212"><ele>861</ele></trkpt>
+    <trkpt lat="49.494533" lon="18.542327"><ele>860</ele></trkpt>
+    <trkpt lat="49.495228" lon="18.542463"><ele>870</ele></trkpt>
+    <trkpt lat="49.495845" lon="18.542429"><ele>875</ele></trkpt>
+    <trkpt lat="49.496314" lon="18.542573"><ele>879</ele></trkpt>
+    <trkpt lat="49.496956" lon="18.542938"><ele>884</ele></trkpt>
+    <trkpt lat="49.497949" lon="18.543972"><ele>896</ele></trkpt>
+    <trkpt lat="49.498138" lon="18.544261"><ele>900</ele></trkpt>
+    <trkpt lat="49.498237" lon="18.544031"><ele>899</ele></trkpt>
+    <trkpt lat="49.498269" lon="18.543765"><ele>896</ele></trkpt>
+    <trkpt lat="49.498454" lon="18.542929"><ele>890</ele></trkpt>
+    <trkpt lat="49.498550" lon="18.542713"><ele>889</ele></trkpt>
+    <trkpt lat="49.498490" lon="18.542616"><ele>888</ele></trkpt>
+    <trkpt lat="49.498551" lon="18.542526"><ele>888</ele></trkpt>
+    <trkpt lat="49.498708" lon="18.542472"><ele>891</ele></trkpt>
+    <trkpt lat="49.498993" lon="18.542037"><ele>893</ele></trkpt>
+  </trkseg></trk>
 </gpx>

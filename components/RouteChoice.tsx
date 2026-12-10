@@ -2,15 +2,17 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
-import type { RouteBrief } from "@/lib/tripSchema";
+import type { AlsoHere, RouteBrief } from "@/lib/tripSchema";
 import type { RouteWalk } from "@/lib/walkFacts";
 import { formatDuration } from "@/lib/format";
 import { KidsRow } from "@/components/FilterChips";
 import { NoStartNote } from "@/components/PlanStartAsk";
 import { PlanStep } from "@/components/PlanStep";
+import { Reveal } from "@/components/Reveal";
 import { RouteRows, useRouteNumbers } from "@/components/RouteRows";
 import { routeLabel } from "@/components/routeBits";
 import { ShowMore, shownRows } from "@/components/ShowMore";
+import { UiIcon } from "@/components/UiIcon";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { routeNameIn } from "@/lib/lang";
 import { useTripSettings } from "@/lib/tripSettings";
@@ -26,6 +28,8 @@ interface Props {
   walks: Record<string, RouteWalk>;
   /** The step's own map (phones), drawn above the list. */
   map: ReactNode;
+  /** Other places' trips that walk by this goal (the trip file's "also_here"). */
+  alsoHere?: AlsoHere[];
 }
 
 /**
@@ -41,7 +45,7 @@ interface Props {
  */
 const unfolded = new Set<string>();
 
-export function RoutesStep({ n, slug, routes, walks, map }: Props) {
+export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props) {
   const t = useT();
   const lang = useLang();
   const { withKids } = useTripSettings();
@@ -87,6 +91,56 @@ export function RoutesStep({ n, slug, routes, walks, map }: Props) {
           {t("Porovnať na mape")} ›
         </LangLink>
       </div>
+      <AlsoHereList trips={alsoHere} />
     </PlanStep>
+  );
+}
+
+/**
+ * Under the routes, folded: trips of other places that walk by this goal. A backup for someone who didn't find
+ * the walk they're after (the walk round the top of Kamzík is Posed's loop), so one quiet line until opened
+ * (Peter, 2026-12-09/10: "didn't find the right route? Switch to this trip"; "a dropdown, it should not take much space";
+ * picked design A, rows like the routes, inside the dropdown).
+ */
+export function AlsoHereList({ trips }: { trips: AlsoHere[] }) {
+  const t = useT();
+  const lang = useLang();
+  const [open, setOpen] = useState(false);
+  if (!trips.length) return null;
+  return (
+    <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex min-h-11 items-center justify-between gap-3 text-left text-[15px] font-bold"
+      >
+        <span>
+          {t("Tadiaľto vedú aj iné výlety")} <span className="font-normal text-[var(--muted)]">({trips.length})</span>
+        </span>
+        <span className="shrink-0 text-sm text-[var(--accent)]">{open ? `${t("Skryť")} ▴` : `${t("Ukázať")} ▾`}</span>
+      </button>
+      {/* Rolls out like the other folded parts of the plan (components/Reveal.tsx; Peter, 10 Dec: "add an animation"). */}
+      <Reveal open={open}>
+        <div className="flex flex-col gap-2 pb-1">
+          <p className="text-[13px] text-[var(--muted)]">{t("Ťuknutím otvoríte celý výlet.")}</p>
+          <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+            {trips.map((o) => (
+              <li key={o.slug}>
+                <LangLink href={`/trasa/${o.slug}`} className="flex min-h-11 items-center gap-2.5 px-3 py-2 hover:bg-[var(--segment-bg)]">
+                  <UiIcon name="pin" className="text-[var(--accent)]" />
+                  <span className="flex min-w-0 flex-col leading-snug">
+                    <span className="text-[15px] font-bold">{o.name}</span>
+                    {o.route_label ? <span className="text-[13px] text-[var(--muted)]">{routeNameIn(lang, o.route_label)}</span> : null}
+                  </span>
+                  <span className="font-data ml-auto shrink-0 text-[16px]">{formatDuration(o.duration_min)}</span>
+                  <span aria-hidden="true" className="text-[var(--muted)]">›</span>
+                </LangLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+    </div>
   );
 }

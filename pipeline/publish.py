@@ -10,7 +10,7 @@ import numpy as np
 from . import lastmod, names, search
 from .geo import LocalProjection, rdp_indices
 
-DETAIL_ONLY = ("path", "turnaround_index", "marking_runs", "parking_alternatives", "transit_alternatives", "pois", "routes")
+DETAIL_ONLY = ("path", "turnaround_index", "marking_runs", "parking_alternatives", "transit_alternatives", "pois", "routes", "also_here")
 ATTRIBUTION = ("© OpenStreetMap contributors (ODbL); elevation: Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and "
                "© Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA")
 
@@ -38,6 +38,7 @@ def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
             f.unlink()
 
     _attach_routes(trips)
+    _attach_also_here(trips)
     # One GPX file per place, the main route first, then its other routes, each track tagged with
     # its trip's slug: Cloudflare's free plan takes at most 20,000 files per deploy, and a file per
     # route (a third of them) pushed the deploy to its edge. The trip points at its own track with
@@ -112,6 +113,56 @@ def _attach_routes(trips):
         briefs = [_route_brief(t) for t in group]
         for t in group:
             t["routes"] = briefs
+
+
+ALSO_HERE_PASS_M = 200   # another place's route comes this close to the goal...
+ALSO_HERE_GOALS_M = 3000  # ...and its own goal is no further away
+ALSO_HERE_LOCAL_M = 1500  # ranked by how much of it stays this close to the goal
+ALSO_HERE_MAX = 3
+LOOP_LABEL = "Prechádzka hore"
+
+
+def _attach_also_here(trips):
+    """Trips of other places that walk by this place's goal, folded under its routes as
+    "Tadiaľto vedú aj iné výlety" (Peter, 2026-12-09: the walk round the top of Kamzík is Posed's loop).
+    One per place, the one that stays nearest round the goal, a walk round the top before a longer
+    route; trips that stop short of the goal on the way up don't count, they're not another way."""
+    proj = LocalProjection()
+    goals, paths = {}, {}
+    for t in trips:
+        pa = np.asarray([[p[0], p[1]] for p in t["path"]], float)
+        paths[t["slug"]] = proj.xy(pa[:, 1], pa[:, 0])
+        if not t.get("variant_of"):
+            g = t["destination"]["location"]
+            goals[t["slug"]] = proj.xy([g["lat"]], [g["lon"]])[0]
+    by_place = {}
+    for t in trips:
+        by_place.setdefault(t.get("variant_of") or t["slug"], []).append(t)
+    cell = ALSO_HERE_GOALS_M
+    grid = {}
+    for place, g in goals.items():
+        grid.setdefault((int(g[0] // cell), int(g[1] // cell)), []).append(place)
+    for place, g in goals.items():
+        cx, cy = int(g[0] // cell), int(g[1] // cell)
+        best = {}
+        for other in (o for i in (-1, 0, 1) for j in (-1, 0, 1) for o in grid.get((cx + i, cy + j), [])):
+            if other == place or np.hypot(*(goals[other] - g)) > ALSO_HERE_GOALS_M:
+                continue
+            for t in by_place[other]:
+                d = np.hypot(*(paths[t["slug"]] - g).T)
+                if d.min() > ALSO_HERE_PASS_M:
+                    continue
+                key = (round(float((d < ALSO_HERE_LOCAL_M).mean()), 1), t.get("route_label") == LOOP_LABEL, -t["duration_min"], t["slug"])
+                if other not in best or key > best[other][0]:
+                    best[other] = (key, t)
+        picked = sorted(best.values(), key=lambda kt: kt[0], reverse=True)[:ALSO_HERE_MAX]
+        briefs = [dict(slug=t["slug"], name=t["name"], route_label=t.get("route_label"),
+                       duration_min=t["duration_min"], distance_m=t["distance_m"]) for _, t in picked]
+        for t in by_place[place]:
+            if briefs:
+                t["also_here"] = briefs
+            else:
+                t.pop("also_here", None)
 
 
 def _route_brief(t):

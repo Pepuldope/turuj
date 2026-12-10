@@ -209,6 +209,76 @@
     <trkpt lat="48.725920" lon="19.139981"><ele>474</ele></trkpt>
     <trkpt lat="48.726041" lon="19.140064"><ele>474</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Hrad Banská Bystrica</name><desc>banska-bystrica-prechadzka</desc><trkseg>
+    <trkpt lat="48.737147" lon="19.145835"><ele>363</ele></trkpt>
+    <trkpt lat="48.737266" lon="19.146227"><ele>367</ele></trkpt>
+    <trkpt lat="48.737175" lon="19.146303"><ele>367</ele></trkpt>
+    <trkpt lat="48.737114" lon="19.146460"><ele>367</ele></trkpt>
+    <trkpt lat="48.737101" lon="19.146637"><ele>366</ele></trkpt>
+    <trkpt lat="48.737169" lon="19.147179"><ele>365</ele></trkpt>
+    <trkpt lat="48.737054" lon="19.147177"><ele>367</ele></trkpt>
+    <trkpt lat="48.737053" lon="19.147249"><ele>367</ele></trkpt>
+    <trkpt lat="48.736778" lon="19.147445"><ele>364</ele></trkpt>
+    <trkpt lat="48.737013" lon="19.148146"><ele>366</ele></trkpt>
+    <trkpt lat="48.737467" lon="19.149006"><ele>362</ele></trkpt>
+    <trkpt lat="48.737731" lon="19.149426"><ele>367</ele></trkpt>
+    <trkpt lat="48.737636" lon="19.149571"><ele>363</ele></trkpt>
+    <trkpt lat="48.737593" lon="19.149551"><ele>363</ele></trkpt>
+    <trkpt lat="48.737508" lon="19.149608"><ele>361</ele></trkpt>
+    <trkpt lat="48.737488" lon="19.149740"><ele>360</ele></trkpt>
+    <trkpt lat="48.737411" lon="19.149802"><ele>361</ele></trkpt>
+    <trkpt lat="48.737548" lon="19.150291"><ele>364</ele></trkpt>
+    <trkpt lat="48.737555" lon="19.150420"><ele>362</ele></trkpt>
+    <trkpt lat="48.737835" lon="19.151381"><ele>360</ele></trkpt>
+    <trkpt lat="48.738071" lon="19.152009"><ele>357</ele></trkpt>
+    <trkpt lat="48.738247" lon="19.152379"><ele>354</ele></trkpt>
+    <trkpt lat="48.738897" lon="19.153556"><ele>353</ele></trkpt>
+    <trkpt lat="48.739008" lon="19.153972"><ele>350</ele></trkpt>
+    <trkpt lat="48.738970" lon="19.157273"><ele>349</ele></trkpt>
+    <trkpt lat="48.738926" lon="19.157344"><ele>348</ele></trkpt>
+    <trkpt lat="48.738878" lon="19.157302"><ele>347</ele></trkpt>
+    <trkpt lat="48.738793" lon="19.157343"><ele>348</ele></trkpt>
+    <trkpt lat="48.738897" lon="19.157773"><ele>347</ele></trkpt>
+    <trkpt lat="48.738673" lon="19.157874"><ele>347</ele></trkpt>
+    <trkpt lat="48.738660" lon="19.157819"><ele>347</ele></trkpt>
+    <trkpt lat="48.738810" lon="19.157747"><ele>347</ele></trkpt>
+    <trkpt lat="48.738450" lon="19.157918"><ele>346</ele></trkpt>
+    <trkpt lat="48.738437" lon="19.157857"><ele>346</ele></trkpt>
+    <trkpt lat="48.738137" lon="19.157974"><ele>345</ele></trkpt>
+    <trkpt lat="48.738057" lon="19.157672"><ele>344</ele></trkpt>
+    <trkpt lat="48.738032" lon="19.157708"><ele>344</ele></trkpt>
+    <trkpt lat="48.738004" lon="19.157626"><ele>344</ele></trkpt>
+    <trkpt lat="48.737795" lon="19.156576"><ele>345</ele></trkpt>
+    <trkpt lat="48.737764" lon="19.156591"><ele>345</ele></trkpt>
+    <trkpt lat="48.737607" lon="19.155921"><ele>345</ele></trkpt>
+    <trkpt lat="48.737508" lon="19.155921"><ele>346</ele></trkpt>
+    <trkpt lat="48.737400" lon="19.155659"><ele>343</ele></trkpt>
+    <trkpt lat="48.737314" lon="19.155700"><ele>343</ele></trkpt>
+    <trkpt lat="48.736955" lon="19.155275"><ele>347</ele></trkpt>
+    <trkpt lat="48.736733" lon="19.155374"><ele>345</ele></trkpt>
+    <trkpt lat="48.736630" lon="19.155250"><ele>345</ele></trkpt>
+    <trkpt lat="48.736138" lon="19.152898"><ele>344</ele></trkpt>
+    <trkpt lat="48.736094" lon="19.152562"><ele>343</ele></trkpt>
+    <trkpt lat="48.735694" lon="19.151006"><ele>343</ele></trkpt>
+    <trkpt lat="48.735816" lon="19.150989"><ele>344</ele></trkpt>
+    <trkpt lat="48.735885" lon="19.150845"><ele>345</ele></trkpt>
+    <trkpt lat="48.736169" lon="19.150559"><ele>349</ele></trkpt>
+    <trkpt lat="48.736296" lon="19.150350"><ele>351</ele></trkpt>
+    <trkpt lat="48.736330" lon="19.150133"><ele>352</ele></trkpt>
+    <trkpt lat="48.736307" lon="19.150018"><ele>352</ele></trkpt>
+    <trkpt lat="48.736175" lon="19.149763"><ele>352</ele></trkpt>
+    <trkpt lat="48.736619" lon="19.149288"><ele>359</ele></trkpt>
+    <trkpt lat="48.737107" lon="19.148899"><ele>361</ele></trkpt>
+    <trkpt lat="48.736732" lon="19.147743"><ele>364</ele></trkpt>
+    <trkpt lat="48.736311" lon="19.146771"><ele>364</ele></trkpt>
+    <trkpt lat="48.736348" lon="19.146728"><ele>363</ele></trkpt>
+    <trkpt lat="48.736163" lon="19.146351"><ele>363</ele></trkpt>
+    <trkpt lat="48.736484" lon="19.146121"><ele>363</ele></trkpt>
+    <trkpt lat="48.736626" lon="19.146189"><ele>363</ele></trkpt>
+    <trkpt lat="48.736686" lon="19.146149"><ele>363</ele></trkpt>
+    <trkpt lat="48.736678" lon="19.146123"><ele>363</ele></trkpt>
+    <trkpt lat="48.737147" lon="19.145835"><ele>363</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Hrad Banská Bystrica</name><desc>banska-bystrica-radvan</desc><trkseg>
     <trkpt lat="48.726041" lon="19.140064"><ele>474</ele></trkpt>
     <trkpt lat="48.726211" lon="19.140174"><ele>475</ele></trkpt>

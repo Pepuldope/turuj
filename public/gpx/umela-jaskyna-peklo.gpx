@@ -2,7 +2,18 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Umelá jaskyňa "Peklo"</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Umelá jaskyňa "Peklo"</name><desc>umela-jaskyna-peklo</desc><trkseg>
-    <trkpt lat="48.420986" lon="18.942292"><ele>444</ele></trkpt>
+    <trkpt lat="48.421990" lon="18.941301"><ele>428</ele></trkpt>
+    <trkpt lat="48.422048" lon="18.941274"><ele>428</ele></trkpt>
+    <trkpt lat="48.421980" lon="18.941177"><ele>428</ele></trkpt>
+    <trkpt lat="48.421681" lon="18.941113"><ele>426</ele></trkpt>
+    <trkpt lat="48.421682" lon="18.941695"><ele>432</ele></trkpt>
+    <trkpt lat="48.421653" lon="18.941783"><ele>434</ele></trkpt>
+    <trkpt lat="48.421603" lon="18.941830"><ele>435</ele></trkpt>
+    <trkpt lat="48.421292" lon="18.941735"><ele>435</ele></trkpt>
+    <trkpt lat="48.420962" lon="18.942069"><ele>441</ele></trkpt>
+    <trkpt lat="48.420935" lon="18.942197"><ele>442</ele></trkpt>
+    <trkpt lat="48.420889" lon="18.942198"><ele>442</ele></trkpt>
+    <trkpt lat="48.420887" lon="18.942283"><ele>443</ele></trkpt>
     <trkpt lat="48.420563" lon="18.942221"><ele>443</ele></trkpt>
     <trkpt lat="48.420424" lon="18.942992"><ele>461</ele></trkpt>
     <trkpt lat="48.420214" lon="18.943077"><ele>465</ele></trkpt>
@@ -20,7 +31,18 @@
     <trkpt lat="48.420214" lon="18.943077"><ele>465</ele></trkpt>
     <trkpt lat="48.420424" lon="18.942992"><ele>461</ele></trkpt>
     <trkpt lat="48.420563" lon="18.942221"><ele>443</ele></trkpt>
-    <trkpt lat="48.420986" lon="18.942292"><ele>444</ele></trkpt>
+    <trkpt lat="48.420887" lon="18.942283"><ele>443</ele></trkpt>
+    <trkpt lat="48.420889" lon="18.942198"><ele>442</ele></trkpt>
+    <trkpt lat="48.420935" lon="18.942197"><ele>442</ele></trkpt>
+    <trkpt lat="48.420962" lon="18.942069"><ele>441</ele></trkpt>
+    <trkpt lat="48.421292" lon="18.941735"><ele>435</ele></trkpt>
+    <trkpt lat="48.421603" lon="18.941830"><ele>435</ele></trkpt>
+    <trkpt lat="48.421653" lon="18.941783"><ele>434</ele></trkpt>
+    <trkpt lat="48.421682" lon="18.941695"><ele>432</ele></trkpt>
+    <trkpt lat="48.421681" lon="18.941113"><ele>426</ele></trkpt>
+    <trkpt lat="48.421980" lon="18.941177"><ele>428</ele></trkpt>
+    <trkpt lat="48.422048" lon="18.941274"><ele>428</ele></trkpt>
+    <trkpt lat="48.421990" lon="18.941301"><ele>428</ele></trkpt>
   </trkseg></trk>
   <trk><name>Umelá jaskyňa "Peklo"</name><desc>umela-jaskyna-peklo-bansky-studenec-pod</desc><trkseg>
     <trkpt lat="48.444133" lon="18.978419"><ele>598</ele></trkpt>

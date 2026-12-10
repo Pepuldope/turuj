@@ -211,7 +211,7 @@
   <trk><name>Tlstý diel</name><desc>tlsty-diel-lubochna-obec-ina-cesta</desc><trkseg>
     <trkpt lat="49.120387" lon="19.167114"><ele>454</ele></trkpt>
     <trkpt lat="49.120308" lon="19.166943"><ele>454</ele></trkpt>
-    <trkpt lat="49.120228" lon="19.167040"><ele>455</ele></trkpt>
+    <trkpt lat="49.120230" lon="19.167038"><ele>455</ele></trkpt>
     <trkpt lat="49.120189" lon="19.166957"><ele>455</ele></trkpt>
     <trkpt lat="49.120095" lon="19.167041"><ele>456</ele></trkpt>
     <trkpt lat="49.120004" lon="19.166826"><ele>457</ele></trkpt>
@@ -561,7 +561,7 @@
     <trkpt lat="49.120004" lon="19.166826"><ele>457</ele></trkpt>
     <trkpt lat="49.120095" lon="19.167041"><ele>456</ele></trkpt>
     <trkpt lat="49.120189" lon="19.166957"><ele>455</ele></trkpt>
-    <trkpt lat="49.120228" lon="19.167040"><ele>455</ele></trkpt>
+    <trkpt lat="49.120230" lon="19.167038"><ele>455</ele></trkpt>
     <trkpt lat="49.120308" lon="19.166943"><ele>454</ele></trkpt>
     <trkpt lat="49.120387" lon="19.167114"><ele>454</ele></trkpt>
   </trkseg></trk>

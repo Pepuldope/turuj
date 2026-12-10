@@ -2,14 +2,25 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Ľubovniansky hrad</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Ľubovniansky hrad</name><desc>lubovniansky-hrad</desc><trkseg>
-    <trkpt lat="49.314247" lon="20.698593"><ele>631</ele></trkpt>
-    <trkpt lat="49.314327" lon="20.698377"><ele>632</ele></trkpt>
-    <trkpt lat="49.314442" lon="20.698282"><ele>634</ele></trkpt>
+    <trkpt lat="49.316720" lon="20.693372"><ele>599</ele></trkpt>
+    <trkpt lat="49.316653" lon="20.693603"><ele>600</ele></trkpt>
+    <trkpt lat="49.316768" lon="20.693671"><ele>603</ele></trkpt>
+    <trkpt lat="49.316606" lon="20.694468"><ele>608</ele></trkpt>
+    <trkpt lat="49.316645" lon="20.694532"><ele>609</ele></trkpt>
+    <trkpt lat="49.316558" lon="20.694770"><ele>613</ele></trkpt>
+    <trkpt lat="49.316376" lon="20.695018"><ele>616</ele></trkpt>
+    <trkpt lat="49.315891" lon="20.695424"><ele>616</ele></trkpt>
+    <trkpt lat="49.315208" lon="20.696382"><ele>626</ele></trkpt>
+    <trkpt lat="49.315042" lon="20.696718"><ele>631</ele></trkpt>
+    <trkpt lat="49.314866" lon="20.697298"><ele>639</ele></trkpt>
+    <trkpt lat="49.314499" lon="20.698074"><ele>635</ele></trkpt>
+    <trkpt lat="49.314447" lon="20.698255"><ele>634</ele></trkpt>
     <trkpt lat="49.314332" lon="20.698805"><ele>632</ele></trkpt>
     <trkpt lat="49.314477" lon="20.698988"><ele>636</ele></trkpt>
     <trkpt lat="49.314715" lon="20.699087"><ele>647</ele></trkpt>
     <trkpt lat="49.314838" lon="20.698497"><ele>654</ele></trkpt>
-    <trkpt lat="49.314918" lon="20.698456"><ele>656</ele></trkpt>
+    <trkpt lat="49.314892" lon="20.698440"><ele>655</ele></trkpt>
+    <trkpt lat="49.314934" lon="20.698499"><ele>657</ele></trkpt>
     <trkpt lat="49.314977" lon="20.699616"><ele>663</ele></trkpt>
     <trkpt lat="49.314907" lon="20.699935"><ele>659</ele></trkpt>
     <trkpt lat="49.315003" lon="20.700130"><ele>663</ele></trkpt>
@@ -31,14 +42,25 @@
     <trkpt lat="49.315003" lon="20.700130"><ele>663</ele></trkpt>
     <trkpt lat="49.314907" lon="20.699935"><ele>659</ele></trkpt>
     <trkpt lat="49.314977" lon="20.699616"><ele>663</ele></trkpt>
-    <trkpt lat="49.314918" lon="20.698456"><ele>656</ele></trkpt>
+    <trkpt lat="49.314934" lon="20.698499"><ele>657</ele></trkpt>
+    <trkpt lat="49.314892" lon="20.698440"><ele>655</ele></trkpt>
     <trkpt lat="49.314838" lon="20.698497"><ele>654</ele></trkpt>
     <trkpt lat="49.314715" lon="20.699087"><ele>647</ele></trkpt>
     <trkpt lat="49.314477" lon="20.698988"><ele>636</ele></trkpt>
     <trkpt lat="49.314332" lon="20.698805"><ele>632</ele></trkpt>
-    <trkpt lat="49.314442" lon="20.698282"><ele>634</ele></trkpt>
-    <trkpt lat="49.314327" lon="20.698377"><ele>632</ele></trkpt>
-    <trkpt lat="49.314247" lon="20.698593"><ele>631</ele></trkpt>
+    <trkpt lat="49.314447" lon="20.698255"><ele>634</ele></trkpt>
+    <trkpt lat="49.314499" lon="20.698074"><ele>635</ele></trkpt>
+    <trkpt lat="49.314866" lon="20.697298"><ele>639</ele></trkpt>
+    <trkpt lat="49.315042" lon="20.696718"><ele>631</ele></trkpt>
+    <trkpt lat="49.315208" lon="20.696382"><ele>626</ele></trkpt>
+    <trkpt lat="49.315891" lon="20.695424"><ele>616</ele></trkpt>
+    <trkpt lat="49.316376" lon="20.695018"><ele>616</ele></trkpt>
+    <trkpt lat="49.316558" lon="20.694770"><ele>613</ele></trkpt>
+    <trkpt lat="49.316645" lon="20.694532"><ele>609</ele></trkpt>
+    <trkpt lat="49.316606" lon="20.694468"><ele>608</ele></trkpt>
+    <trkpt lat="49.316768" lon="20.693671"><ele>603</ele></trkpt>
+    <trkpt lat="49.316653" lon="20.693603"><ele>600</ele></trkpt>
+    <trkpt lat="49.316720" lon="20.693372"><ele>599</ele></trkpt>
   </trkseg></trk>
   <trk><name>Ľubovniansky hrad</name><desc>lubovniansky-hrad-pasternik</desc><trkseg>
     <trkpt lat="49.315983" lon="20.688932"><ele>557</ele></trkpt>
@@ -197,6 +219,148 @@
     <trkpt lat="49.316409" lon="20.688657"><ele>558</ele></trkpt>
     <trkpt lat="49.315849" lon="20.688702"><ele>556</ele></trkpt>
     <trkpt lat="49.315983" lon="20.688932"><ele>557</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Ľubovniansky hrad</name><desc>lubovniansky-hrad-prechadzka</desc><trkseg>
+    <trkpt lat="49.316720" lon="20.693372"><ele>599</ele></trkpt>
+    <trkpt lat="49.316653" lon="20.693603"><ele>600</ele></trkpt>
+    <trkpt lat="49.316768" lon="20.693671"><ele>603</ele></trkpt>
+    <trkpt lat="49.316606" lon="20.694468"><ele>608</ele></trkpt>
+    <trkpt lat="49.316645" lon="20.694532"><ele>609</ele></trkpt>
+    <trkpt lat="49.316558" lon="20.694770"><ele>613</ele></trkpt>
+    <trkpt lat="49.316376" lon="20.695018"><ele>616</ele></trkpt>
+    <trkpt lat="49.315891" lon="20.695424"><ele>616</ele></trkpt>
+    <trkpt lat="49.315208" lon="20.696382"><ele>626</ele></trkpt>
+    <trkpt lat="49.315042" lon="20.696718"><ele>631</ele></trkpt>
+    <trkpt lat="49.314866" lon="20.697298"><ele>639</ele></trkpt>
+    <trkpt lat="49.314499" lon="20.698074"><ele>635</ele></trkpt>
+    <trkpt lat="49.314447" lon="20.698255"><ele>634</ele></trkpt>
+    <trkpt lat="49.314332" lon="20.698805"><ele>632</ele></trkpt>
+    <trkpt lat="49.314477" lon="20.698988"><ele>636</ele></trkpt>
+    <trkpt lat="49.314715" lon="20.699087"><ele>647</ele></trkpt>
+    <trkpt lat="49.314838" lon="20.698497"><ele>654</ele></trkpt>
+    <trkpt lat="49.314892" lon="20.698440"><ele>655</ele></trkpt>
+    <trkpt lat="49.314934" lon="20.698499"><ele>657</ele></trkpt>
+    <trkpt lat="49.314977" lon="20.699616"><ele>663</ele></trkpt>
+    <trkpt lat="49.314907" lon="20.699935"><ele>659</ele></trkpt>
+    <trkpt lat="49.315003" lon="20.700130"><ele>663</ele></trkpt>
+    <trkpt lat="49.315114" lon="20.700054"><ele>666</ele></trkpt>
+    <trkpt lat="49.315091" lon="20.699825"><ele>667</ele></trkpt>
+    <trkpt lat="49.315133" lon="20.699483"><ele>669</ele></trkpt>
+    <trkpt lat="49.315244" lon="20.699020"><ele>674</ele></trkpt>
+    <trkpt lat="49.315397" lon="20.698709"><ele>673</ele></trkpt>
+    <trkpt lat="49.315464" lon="20.698808"><ele>674</ele></trkpt>
+    <trkpt lat="49.315473" lon="20.698896"><ele>676</ele></trkpt>
+    <trkpt lat="49.315261" lon="20.699493"><ele>674</ele></trkpt>
+    <trkpt lat="49.315473" lon="20.698896"><ele>676</ele></trkpt>
+    <trkpt lat="49.315464" lon="20.698808"><ele>674</ele></trkpt>
+    <trkpt lat="49.315397" lon="20.698709"><ele>673</ele></trkpt>
+    <trkpt lat="49.315244" lon="20.699020"><ele>674</ele></trkpt>
+    <trkpt lat="49.315133" lon="20.699483"><ele>669</ele></trkpt>
+    <trkpt lat="49.315091" lon="20.699825"><ele>667</ele></trkpt>
+    <trkpt lat="49.315114" lon="20.700054"><ele>666</ele></trkpt>
+    <trkpt lat="49.315003" lon="20.700130"><ele>663</ele></trkpt>
+    <trkpt lat="49.314907" lon="20.699935"><ele>659</ele></trkpt>
+    <trkpt lat="49.314977" lon="20.699616"><ele>663</ele></trkpt>
+    <trkpt lat="49.314918" lon="20.698456"><ele>656</ele></trkpt>
+    <trkpt lat="49.314838" lon="20.698497"><ele>654</ele></trkpt>
+    <trkpt lat="49.314715" lon="20.699087"><ele>647</ele></trkpt>
+    <trkpt lat="49.314477" lon="20.698988"><ele>636</ele></trkpt>
+    <trkpt lat="49.314332" lon="20.698805"><ele>632</ele></trkpt>
+    <trkpt lat="49.314447" lon="20.698255"><ele>634</ele></trkpt>
+    <trkpt lat="49.315168" lon="20.697256"><ele>643</ele></trkpt>
+    <trkpt lat="49.315256" lon="20.697175"><ele>642</ele></trkpt>
+    <trkpt lat="49.315404" lon="20.697119"><ele>639</ele></trkpt>
+    <trkpt lat="49.315545" lon="20.697211"><ele>639</ele></trkpt>
+    <trkpt lat="49.315884" lon="20.698024"><ele>644</ele></trkpt>
+    <trkpt lat="49.316112" lon="20.698450"><ele>648</ele></trkpt>
+    <trkpt lat="49.316281" lon="20.698619"><ele>645</ele></trkpt>
+    <trkpt lat="49.316748" lon="20.698935"><ele>643</ele></trkpt>
+    <trkpt lat="49.317978" lon="20.698859"><ele>648</ele></trkpt>
+    <trkpt lat="49.318304" lon="20.698779"><ele>652</ele></trkpt>
+    <trkpt lat="49.318427" lon="20.698710"><ele>654</ele></trkpt>
+    <trkpt lat="49.318893" lon="20.698151"><ele>669</ele></trkpt>
+    <trkpt lat="49.319101" lon="20.698065"><ele>672</ele></trkpt>
+    <trkpt lat="49.319274" lon="20.698079"><ele>672</ele></trkpt>
+    <trkpt lat="49.319713" lon="20.698266"><ele>678</ele></trkpt>
+    <trkpt lat="49.320417" lon="20.698494"><ele>684</ele></trkpt>
+    <trkpt lat="49.320660" lon="20.698533"><ele>685</ele></trkpt>
+    <trkpt lat="49.321171" lon="20.698156"><ele>689</ele></trkpt>
+    <trkpt lat="49.321251" lon="20.698248"><ele>684</ele></trkpt>
+    <trkpt lat="49.321335" lon="20.698591"><ele>676</ele></trkpt>
+    <trkpt lat="49.321440" lon="20.698730"><ele>674</ele></trkpt>
+    <trkpt lat="49.321577" lon="20.698741"><ele>674</ele></trkpt>
+    <trkpt lat="49.321727" lon="20.698462"><ele>676</ele></trkpt>
+    <trkpt lat="49.321825" lon="20.698011"><ele>677</ele></trkpt>
+    <trkpt lat="49.321905" lon="20.697963"><ele>677</ele></trkpt>
+    <trkpt lat="49.322017" lon="20.698028"><ele>681</ele></trkpt>
+    <trkpt lat="49.322139" lon="20.698382"><ele>689</ele></trkpt>
+    <trkpt lat="49.322164" lon="20.698698"><ele>688</ele></trkpt>
+    <trkpt lat="49.322216" lon="20.698698"><ele>691</ele></trkpt>
+    <trkpt lat="49.322377" lon="20.698484"><ele>696</ele></trkpt>
+    <trkpt lat="49.322304" lon="20.698714"><ele>693</ele></trkpt>
+    <trkpt lat="49.322307" lon="20.698832"><ele>692</ele></trkpt>
+    <trkpt lat="49.322426" lon="20.698827"><ele>696</ele></trkpt>
+    <trkpt lat="49.322650" lon="20.698467"><ele>704</ele></trkpt>
+    <trkpt lat="49.322751" lon="20.698446"><ele>708</ele></trkpt>
+    <trkpt lat="49.322825" lon="20.698559"><ele>710</ele></trkpt>
+    <trkpt lat="49.322937" lon="20.698532"><ele>711</ele></trkpt>
+    <trkpt lat="49.322977" lon="20.698233"><ele>708</ele></trkpt>
+    <trkpt lat="49.323007" lon="20.698248"><ele>708</ele></trkpt>
+    <trkpt lat="49.323045" lon="20.698580"><ele>713</ele></trkpt>
+    <trkpt lat="49.323091" lon="20.699508"><ele>704</ele></trkpt>
+    <trkpt lat="49.323374" lon="20.699680"><ele>700</ele></trkpt>
+    <trkpt lat="49.323454" lon="20.699986"><ele>697</ele></trkpt>
+    <trkpt lat="49.323535" lon="20.699980"><ele>698</ele></trkpt>
+    <trkpt lat="49.323622" lon="20.699723"><ele>696</ele></trkpt>
+    <trkpt lat="49.323689" lon="20.699653"><ele>694</ele></trkpt>
+    <trkpt lat="49.323954" lon="20.700533"><ele>690</ele></trkpt>
+    <trkpt lat="49.323937" lon="20.700710"><ele>690</ele></trkpt>
+    <trkpt lat="49.323566" lon="20.701225"><ele>693</ele></trkpt>
+    <trkpt lat="49.323479" lon="20.701219"><ele>692</ele></trkpt>
+    <trkpt lat="49.323377" lon="20.701064"><ele>692</ele></trkpt>
+    <trkpt lat="49.322832" lon="20.699804"><ele>696</ele></trkpt>
+    <trkpt lat="49.322703" lon="20.699651"><ele>698</ele></trkpt>
+    <trkpt lat="49.322572" lon="20.699557"><ele>694</ele></trkpt>
+    <trkpt lat="49.322263" lon="20.699467"><ele>681</ele></trkpt>
+    <trkpt lat="49.321554" lon="20.699115"><ele>676</ele></trkpt>
+    <trkpt lat="49.320765" lon="20.698567"><ele>685</ele></trkpt>
+    <trkpt lat="49.320660" lon="20.698533"><ele>685</ele></trkpt>
+    <trkpt lat="49.320084" lon="20.698156"><ele>687</ele></trkpt>
+    <trkpt lat="49.319881" lon="20.697818"><ele>680</ele></trkpt>
+    <trkpt lat="49.319926" lon="20.697695"><ele>680</ele></trkpt>
+    <trkpt lat="49.320017" lon="20.697663"><ele>681</ele></trkpt>
+    <trkpt lat="49.320202" lon="20.697851"><ele>687</ele></trkpt>
+    <trkpt lat="49.320321" lon="20.697915"><ele>689</ele></trkpt>
+    <trkpt lat="49.320542" lon="20.698167"><ele>691</ele></trkpt>
+    <trkpt lat="49.320636" lon="20.698076"><ele>693</ele></trkpt>
+    <trkpt lat="49.320709" lon="20.698140"><ele>694</ele></trkpt>
+    <trkpt lat="49.320818" lon="20.698033"><ele>696</ele></trkpt>
+    <trkpt lat="49.320874" lon="20.697920"><ele>695</ele></trkpt>
+    <trkpt lat="49.320870" lon="20.697679"><ele>693</ele></trkpt>
+    <trkpt lat="49.320720" lon="20.697437"><ele>688</ele></trkpt>
+    <trkpt lat="49.320524" lon="20.697443"><ele>685</ele></trkpt>
+    <trkpt lat="49.320377" lon="20.697389"><ele>683</ele></trkpt>
+    <trkpt lat="49.319996" lon="20.696917"><ele>671</ele></trkpt>
+    <trkpt lat="49.319895" lon="20.696638"><ele>663</ele></trkpt>
+    <trkpt lat="49.319895" lon="20.696488"><ele>661</ele></trkpt>
+    <trkpt lat="49.319632" lon="20.696434"><ele>658</ele></trkpt>
+    <trkpt lat="49.319454" lon="20.696332"><ele>654</ele></trkpt>
+    <trkpt lat="49.319202" lon="20.696037"><ele>639</ele></trkpt>
+    <trkpt lat="49.318989" lon="20.695919"><ele>633</ele></trkpt>
+    <trkpt lat="49.318790" lon="20.695664"><ele>630</ele></trkpt>
+    <trkpt lat="49.318860" lon="20.695533"><ele>633</ele></trkpt>
+    <trkpt lat="49.318674" lon="20.695128"><ele>629</ele></trkpt>
+    <trkpt lat="49.318498" lon="20.694503"><ele>622</ele></trkpt>
+    <trkpt lat="49.318456" lon="20.694187"><ele>618</ele></trkpt>
+    <trkpt lat="49.318435" lon="20.693237"><ele>604</ele></trkpt>
+    <trkpt lat="49.318346" lon="20.692640"><ele>599</ele></trkpt>
+    <trkpt lat="49.317872" lon="20.692077"><ele>595</ele></trkpt>
+    <trkpt lat="49.317517" lon="20.692231"><ele>600</ele></trkpt>
+    <trkpt lat="49.317382" lon="20.692373"><ele>600</ele></trkpt>
+    <trkpt lat="49.317021" lon="20.692867"><ele>598</ele></trkpt>
+    <trkpt lat="49.316920" lon="20.693282"><ele>601</ele></trkpt>
+    <trkpt lat="49.316786" lon="20.693205"><ele>598</ele></trkpt>
+    <trkpt lat="49.316720" lon="20.693372"><ele>599</ele></trkpt>
   </trkseg></trk>
   <trk><name>Ľubovniansky hrad</name><desc>lubovniansky-hrad-udol</desc><trkseg>
     <trkpt lat="49.293026" lon="20.797908"><ele>537</ele></trkpt>
