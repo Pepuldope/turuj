@@ -28,6 +28,7 @@ import { smoothScroll } from "@/lib/motion";
 import { usePresence } from "@/lib/usePresence";
 import { useUserLocation } from "@/lib/userLocation";
 import { Reveal } from "@/components/Reveal";
+import { HomeChips } from "@/components/FilterChips";
 import { MapExpandButton } from "@/components/MapExpandButton";
 import { SeasonScene } from "@/components/SeasonScene";
 import { PullSky, SunPull } from "@/components/SunPull";
@@ -252,11 +253,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   const trails = useAllTrails(initial);
   // Back on the list: stops added on a trip page don't follow into the next one.
   useEffect(() => clearAllStops(), []);
-  const { date, today, travel, update } = useTripSettings();
-  // No kids switch on the home page any more (Peter, 28 Nov, C155): the list keeps adult times and every trip;
-  // "Idete s deťmi?" lives on the trip page, where it changes that trip's plan.
-  const withKids: boolean = false;
-  const easier: boolean = false;
+  // Kids are back on home as a chip (outside review A33, Peter 10 Dec 2026; C155 had taken the switch away and
+  // left adult times next to the cards' kids icon): kids' pace and only trips for kids, the same setting as the trip page.
+  const { date, today, travel, withKids, easier, update } = useTripSettings();
   // After a saved plan was open, the list shows its own day again, not the plan's (Peter, 26 Nov 2026).
   useOwnDay();
   const t = useT();
@@ -1087,7 +1086,10 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     <section id="vylety" tabIndex={-1} className="flex flex-col gap-3 outline-none">
       {/* Only the heading is read out when the list changes, not every card in it. */}
       <div className="flex flex-col" aria-live="polite">
-        <h2 className="text-base font-bold">{heading}</h2>
+        <h2 className="text-base font-bold">
+          {heading}
+          {withKids && words.length === 0 && <span className="font-semibold text-[var(--muted)]"> · {t("s deťmi")}</span>}
+        </h2>
         {headingSort && <p className="text-sm text-[var(--muted)]">{headingSort}</p>}
       </div>
 
@@ -1236,6 +1238,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         <div ref={searchRowRef} className="sticky top-[calc(var(--topbar,0px)+var(--startbar,0px))] z-20 -mx-4 px-4 py-2 lg:static lg:mx-0 lg:p-0">
           {tools}
         </div>
+
+        {/* Kedy + S deťmi (A33): the list's times follow the day and the kids' pace. */}
+        <HomeChips />
 
         {!isDesktop && (
           // A card with gutters: a thumb beside it still scrolls the page past the map.
