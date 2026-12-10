@@ -8,6 +8,7 @@ import { formatDuration } from "@/lib/format";
 import { KidsRow } from "@/components/FilterChips";
 import { NoStartNote } from "@/components/PlanStartAsk";
 import { PlanStep } from "@/components/PlanStep";
+import { Reveal } from "@/components/Reveal";
 import { RouteRows, useRouteNumbers } from "@/components/RouteRows";
 import { routeLabel } from "@/components/routeBits";
 import { ShowMore, shownRows } from "@/components/ShowMore";
@@ -119,24 +120,27 @@ export function AlsoHereList({ trips }: { trips: AlsoHere[] }) {
         </span>
         <span className="shrink-0 text-sm text-[var(--accent)]">{open ? `${t("Skryť")} ▴` : `${t("Ukázať")} ▾`}</span>
       </button>
-      {open && <p className="-mt-1 text-[13px] text-[var(--muted)]">{t("Ťuknutím otvoríte celý výlet.")}</p>}
-      {open && (
-        <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
-          {trips.map((o) => (
-            <li key={o.slug}>
-              <LangLink href={`/trasa/${o.slug}`} className="flex min-h-11 items-center gap-2.5 px-3 py-2 hover:bg-[var(--segment-bg)]">
-                <UiIcon name="pin" className="text-[var(--accent)]" />
-                <span className="flex min-w-0 flex-col leading-snug">
-                  <span className="text-[15px] font-bold">{o.name}</span>
-                  {o.route_label ? <span className="text-[13px] text-[var(--muted)]">{routeNameIn(lang, o.route_label)}</span> : null}
-                </span>
-                <span className="font-data ml-auto shrink-0 text-[16px]">{formatDuration(o.duration_min)}</span>
-                <span aria-hidden="true" className="text-[var(--muted)]">›</span>
-              </LangLink>
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* Rolls out like the other folded parts of the plan (components/Reveal.tsx; Peter, 10 Dec: "add an animation"). */}
+      <Reveal open={open}>
+        <div className="flex flex-col gap-2 pb-1">
+          <p className="text-[13px] text-[var(--muted)]">{t("Ťuknutím otvoríte celý výlet.")}</p>
+          <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+            {trips.map((o) => (
+              <li key={o.slug}>
+                <LangLink href={`/trasa/${o.slug}`} className="flex min-h-11 items-center gap-2.5 px-3 py-2 hover:bg-[var(--segment-bg)]">
+                  <UiIcon name="pin" className="text-[var(--accent)]" />
+                  <span className="flex min-w-0 flex-col leading-snug">
+                    <span className="text-[15px] font-bold">{o.name}</span>
+                    {o.route_label ? <span className="text-[13px] text-[var(--muted)]">{routeNameIn(lang, o.route_label)}</span> : null}
+                  </span>
+                  <span className="font-data ml-auto shrink-0 text-[16px]">{formatDuration(o.duration_min)}</span>
+                  <span aria-hidden="true" className="text-[var(--muted)]">›</span>
+                </LangLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
     </div>
   );
 }
