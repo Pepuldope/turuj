@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Zdroje a mapy",
-  description: "Odkiaľ Túruj berie mapy a údaje: OpenStreetMap, OpenFreeMap, openrouteservice, cestovný poriadok ŽSR.",
+  description: "Odkiaľ Túruj berie mapy a údaje: OpenStreetMap, OpenFreeMap, openrouteservice, MET Norway.",
   path: "/zdroje",
 });
 
@@ -48,9 +48,8 @@ export default function SourcesPage() {
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
         </li>
         <li>
-          Vlaky: cestovný poriadok <a href="https://www.zsr.sk">ŽSR</a> vo formáte GTFS z{" "}
-          <a href="https://data.slovensko.sk/datasety/ebeeedf1-aca2-451a-bdc0-35d536714888">data.slovensko.sk</a>, licencia CC BY (uvedenie autora),
-          upravené do vlastného formátu. Linky autobusov na zastávkach: údaje © OpenStreetMap.
+          Zastávky autobusov, železničné stanice a linky na nich: údaje © OpenStreetMap. Cestovné poriadky nepočítame, spoj
+          nájdete cez odkaz nižšie.
         </li>
         <li>
           Fotky miest: <a href="https://commons.wikimedia.org">Wikimedia Commons</a> cez{" "}

@@ -248,7 +248,18 @@ export async function checkLoginCode(email: string, code: string): Promise<CodeC
 /** A same-site path to come back to after signing in ("/trasa/x"), never another site. */
 export function safeNext(raw: string | null | undefined): string {
   if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) return "/";
-  return raw.slice(0, 300);
+  // Browsers drop tabs and line breaks from an address, so "/\t/example.com" became "//example.com",
+  // another site (outside review A13, 6 Dec 2026). No control characters or backslashes at all, and the
+  // parsed address must stay on this site.
+  if (/[\u0000-\u001f\u007f\\]/.test(raw)) return "/";
+  try {
+    const base = "https://turuj.invalid";
+    const u = new URL(raw, base);
+    if (u.origin !== base) return "/";
+    return (u.pathname + u.search + u.hash).slice(0, 300);
+  } catch {
+    return "/";
+  }
 }
 
 export interface AccountMonth {
@@ -329,7 +340,12 @@ export function okPassword(raw: unknown): raw is string {
 export async function setPassword(accountId: string, password: string): Promise<void> {
   const d = await accountDb();
   if (!d) throw new Error("no database");
-  await d.prepare(`UPDATE account SET pw = ?, pw_fails = 0, pw_locked = 0 WHERE id = ?`).bind(await hashPassword(password), accountId).run();
+  // A new password signs out every device (outside review A15, 6 Dec 2026): after "Zabudli ste heslo?"
+  // nobody who had the old one stays signed in. Callers start the new session afterwards.
+  await d.batch([
+    d.prepare(`UPDATE account SET pw = ?, pw_fails = 0, pw_locked = 0 WHERE id = ?`).bind(await hashPassword(password), accountId),
+    d.prepare(`DELETE FROM account_session WHERE account = ?`).bind(accountId),
+  ]);
 }
 
 export async function setName(accountId: string, name: string): Promise<void> {

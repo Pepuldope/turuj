@@ -40,6 +40,10 @@ describe("helpers", () => {
     expect(auth.safeNext("/\\evil.com")).toBe("/");
     expect(auth.safeNext("https://evil.com")).toBe("/");
     expect(auth.safeNext(null)).toBe("/");
+    // Browsers drop tabs and line breaks, so these would become //example.com (review A13).
+    expect(auth.safeNext("/\t/example.com")).toBe("/");
+    expect(auth.safeNext("/\n/example.com")).toBe("/");
+    expect(auth.safeNext("/en/trasa/krivan#plan")).toBe("/en/trasa/krivan#plan");
   });
   it("makes 6-digit codes", () => {
     for (let i = 0; i < 50; i++) expect(auth.randomCode()).toMatch(/^\d{6}$/);
@@ -119,8 +123,11 @@ describe("passwords", () => {
     for (let i = 1; i < auth.PW_TRIES; i++) expect((await auth.passwordLogin("p@b.sk", "zle-heslo"))).toEqual({ ok: false, why: "wrong" });
     expect(await auth.passwordLogin("p@b.sk", "zle-heslo")).toEqual({ ok: false, why: "locked" });
     expect(await auth.passwordLogin("p@b.sk", "spravne-heslo")).toEqual({ ok: false, why: "locked" });
-    // A new password (after an email code) lifts the wait.
+    // A new password (after an email code) lifts the wait, and signs out every device (review A15).
+    const other = await auth.startSession(a.id, "password");
+    expect(await auth.currentAccount(req(other))).toMatchObject({ id: a.id });
     await auth.setPassword(a.id, "nove-heslo-1");
+    expect(await auth.currentAccount(req(other))).toBeNull();
     expect(await auth.passwordLogin("p@b.sk", "nove-heslo-1")).toMatchObject({ ok: true });
   });
 

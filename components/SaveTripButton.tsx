@@ -97,7 +97,7 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
   const { trips, save, patch, remove } = useSavedTrips();
   const { start } = useUserLocation();
   const { travel, today } = useTripSettings();
-  const { date, time, hikeMin, driveMin, transit, fixed, withKids, loading } = tripPlan;
+  const { date, time, hikeMin, driveMin, transit, withKids, loading } = tripPlan;
   const { stops } = useTripStops(slug);
   const lang = useLang();
   const [status, setStatus] = useState<Status>("idle");
@@ -151,7 +151,8 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
         travel,
         transit,
         withKids,
-        fixed,
+        // No own train times any more (10 Dec 2026): a re-saved plan drops an old saved train ride.
+        fixed: null,
         profile,
         stops,
       });
@@ -159,7 +160,7 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       track("plan_autosave", { trail: slug });
     }, 600);
     return () => window.clearTimeout(id);
-  }, [autoKey, time, start, driveMin, hikeMin, travel, transit, withKids, fixed, profile, stops, patch, slug]);
+  }, [autoKey, time, start, driveMin, hikeMin, travel, transit, withKids, profile, stops, patch, slug]);
   // The green box says "Zmena uložená" for a few seconds after a change was saved by itself.
   useEffect(() => {
     if (!autoSaved) return;
@@ -194,7 +195,7 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       travel,
       transit,
       withKids,
-      fixed,
+      fixed: null,
       sun,
       profile,
       stops,

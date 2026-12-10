@@ -85,11 +85,11 @@ const VARY = "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Seg
 
 /** The page's file in the deploy's page cache, or null when this request isn't one for the fast path. */
 function pageFile(req: Request, url: URL): string | null {
-  if (req.method !== "GET") return null;
+  if (req.method !== "GET" && req.method !== "HEAD") return null;
   if (table.redirectHosts.includes(url.hostname)) return null;
-  // Only the data Next.js adds for its own navigation (?_rsc=...); any other query goes to Next.js.
-  const query = [...url.searchParams.keys()];
-  if (query.some((k) => k !== "_rsc")) return null;
+  // Any query string is fine (outside review A8, 6 Dec 2026): our own share links (?den=…), Facebook's
+  // fbclid and utm_* tags used to send the page through Next.js, over the 10 ms CPU limit. Built pages
+  // never read the query on the server (no middleware; the plan is applied in the browser).
   if (req.headers.has("Next-Router-Segment-Prefetch") || req.headers.has("Next-Router-Prefetch")) return null;
   const path = url.pathname;
   if (path !== "/" && path.endsWith("/")) return null;
@@ -97,7 +97,11 @@ function pageFile(req: Request, url: URL): string | null {
   if (!route) return null;
   let name: string;
   try {
-    name = decodeURIComponent(path === "/" ? "/index" : path);
+    // Segment by segment, and no segment may decode to a slash, a dot path or a query: otherwise
+    // "/trasa/zzz%2F..%2Fkrivan" matched the trip pattern and served Kriváň (outside review A24).
+    const parts = (path === "/" ? "/index" : path).split("/").map(decodeURIComponent);
+    if (parts.slice(1).some((p) => p === "" || p === "." || p === ".." || /[/\\?#]/.test(p))) return null;
+    name = parts.join("/");
   } catch {
     return null;
   }
@@ -123,7 +127,7 @@ const PAGE_KEEP_S = 86400;
 async function cachedFastPage(req: Request, env: Env, ctx: Ctx): Promise<Response | null> {
   const url = new URL(req.url);
   const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
-  const plain = cache && req.headers.get("RSC") !== "1" && pageFile(req, url) !== null && url.search === "";
+  const plain = cache && req.headers.get("RSC") !== "1" && pageFile(req, url) !== null;
   if (!plain) return fastPage(req, env);
   const key = pageKey(url);
   try {
@@ -226,8 +230,10 @@ const worker = {
       return env.ASSETS.fetch(req);
     }
     try {
-      const page = (await cachedFastPage(req, env, ctx)) ?? (await keptAnswer(req));
-      if (page) return page;
+      // HEAD (link previews) is answered as the GET it stands for, without the body.
+      const asGet = req.method === "HEAD" ? new Request(req.url, { method: "GET", headers: req.headers }) : req;
+      const page = (await cachedFastPage(asGet, env, ctx)) ?? (await keptAnswer(req));
+      if (page) return req.method === "HEAD" ? new Response(null, { status: page.status, headers: page.headers }) : page;
     } catch (err) {
       // Anything odd in the fast path: Next.js answers as before.
       console.warn("[fast] fell back to Next.js:", err);
