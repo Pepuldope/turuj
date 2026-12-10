@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Sources and maps",
-  description: "Where Túruj gets its maps and data: OpenStreetMap, OpenFreeMap, openrouteservice, the ŽSR train timetable.",
+  description: "Where Túruj gets its maps and data: OpenStreetMap, OpenFreeMap, openrouteservice, MET Norway.",
   path: "/zdroje",
   lang: "en",
 });
@@ -47,9 +47,8 @@ export default function SourcesPage() {
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
         </li>
         <li>
-          Trains: the <a href="https://www.zsr.sk">ŽSR</a> (Slovak railways) timetable in GTFS format from{" "}
-          <a href="https://data.slovensko.sk/datasety/ebeeedf1-aca2-451a-bdc0-35d536714888">data.slovensko.sk</a>, licence CC BY (attribution),
-          converted to our own format. Bus lines at stops: data © OpenStreetMap.
+          Bus stops, railway stations and the lines that stop there: data © OpenStreetMap. We don&apos;t keep timetables;
+          the link below finds the connection.
         </li>
         <li>
           Photos of places: <a href="https://commons.wikimedia.org">Wikimedia Commons</a> via{" "}

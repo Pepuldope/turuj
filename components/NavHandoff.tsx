@@ -62,7 +62,7 @@ export function NavHandoff({
 }: {
   /** The trip, so a navigation counts as a planned trip (plan_commit) once. */
   slug?: string;
-  /** Where the drive ends; null by train or bus (the timetable block hands that off). */
+  /** Where the drive ends; null by train or bus (the bus/train block links out to cp.sk and the maps). */
   drive: LatLng | null;
   start: LatLng | null;
   walkFrom: LatLng | null;

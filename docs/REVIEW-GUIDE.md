@@ -49,7 +49,7 @@ These explain many choices that may look odd. Please judge the code against them
 | Home: map + list of trips ranked by time from your start | `components/HomeExplorer.tsx`, `components/BrowseMap.tsx`, packed list `public/data/home-list.json` (packer and unpacker must stay in sync) |
 | Trip page and the plan steps (route, stops, access, "Kedy" timeline, sun dial) | `app/trasa/[slug]/`, `components/TripPlanner.tsx`, `PlanStep.tsx`, `KedyStep.tsx`, `SunArc.tsx`, `TripMap.tsx`, `lib/kedyTimeline.ts`, `lib/dayPlan.ts` |
 | Trip data: weekly pipeline from OSM into static files + D1 | `pipeline/` (Python), `docs/TRIP-DATA.md`, `.github/workflows/trips.yml`, `lib/tripDb.ts`, `lib/tripFiles.ts` |
-| Bus/train | `lib/rail.ts`, `lib/useRailTrip.ts`, `components/TransitBlock.tsx`, `.github/workflows/rail.yml` |
+| Bus/train (links out to cp.sk / Google / Apple Maps, no own timetable) | `components/TransitBlock.tsx`, `lib/useStopRides.ts`, `lib/links.ts` |
 | Drive times | `app/api/drive`, `app/api/drives`, `lib/orsBudget.ts`, `lib/routeGuard.ts` |
 | Weather | `app/api/weather`, `lib/weather.ts` (MET Norway) |
 | **Accounts** (sign-up with password + emailed code, Google, email code sign-in) | `lib/auth.ts`, `lib/authMail.ts`, `app/api/auth/*` |

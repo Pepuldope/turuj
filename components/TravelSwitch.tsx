@@ -35,7 +35,7 @@ export function TravelSwitch({
   roadMin?: number | null;
   /** Door to trail by bus or train for the picked stop (the default: the fastest), from the stop list; null without a start. */
   busTotal?: StopTotal | null;
-  /** The timetable or the route is still loading: the bus time would be a stand-in that then jumps, so none is shown yet. */
+  /** The route is still loading: the bus time would be a stand-in that then jumps, so none is shown yet. */
   busPending?: boolean;
   noCar?: boolean;
   noBus?: boolean;

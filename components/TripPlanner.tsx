@@ -157,8 +157,10 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   const stayDefault = goalKind ? goalStayDefault(goalKind, goal?.name) : null;
   const goalStay = useGoalStay(trip.slug, stayDefault?.min ?? 0);
   const stayMin = goalKind ? goalStay.min : 0;
-  const tripPlan = useTripPlan(sun, rideTo, baseHikeMin, transitAccess && stop?.mode === "vlak" ? stop.location : null, transitAccess, trip.slug, walking ? walkThere : null, stayMin);
-  const { plan, date, time, driveMin, roadMin, driveApprox, driveStatus, rail } = tripPlan;
+  const tripPlan = useTripPlan(sun, rideTo, baseHikeMin, transitAccess, trip.slug, walking ? walkThere : null, stayMin);
+  const { plan, date, time, driveMin, roadMin, driveApprox, driveStatus } = tripPlan;
+  // A railway station by the trail shows the train sign; the ride itself is an estimate either way (no own timetable).
+  const byTrain = transit && stop?.mode === "vlak";
   // The stops the group added stand on the walk where it passes them (lunch at the goal).
   const { stops, minutes: stopMin, setWay } = useTripStops(trip.slug);
   // Stops belong to this visit: opening another trip or the list forgets them (a saved trip keeps
@@ -312,7 +314,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
 
   const hasDrive = driveMin !== null;
   // The day map above the sun dial reads the same plan (lib/dayClock.ts).
-  usePublishDay({ plan, profile, fullProfile, skip, approachShare: approachMin / Math.max(1, baseHikeMin), mode: walking ? "foot" : transit ? (rail.status === "ok" ? "train" : "bus") : "car", startName: start ? (start.label.trim() ? t(start.label.split(",")[0]) : t("Vaša poloha")) : null });
+  usePublishDay({ plan, profile, fullProfile, skip, approachShare: approachMin / Math.max(1, baseHikeMin), mode: walking ? "foot" : transit ? (byTrain ? "train" : "bus") : "car", startName: start ? (start.label.trim() ? t(start.label.split(",")[0]) : t("Vaša poloha")) : null });
   // The walk starts where the ride ends: the parking (or the trail start, with no parking) or the stop.
   const walkStart = walking ? start : (walkFrom ?? destination);
   const latest = plan ? floorTo5(plan.latestStart) : null;
@@ -324,7 +326,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   const tooLong =
     plan !== null &&
     latest !== null &&
-    (plan.noTrainInLight === true || latest.getTime() < plan.sunrise.getTime() - (driveMin ?? 0) * 60_000 || hourOf(latest) < EARLIEST_DEPARTURE_HOUR);
+    (latest.getTime() < plan.sunrise.getTime() - (driveMin ?? 0) * 60_000 || hourOf(latest) < EARLIEST_DEPARTURE_HOUR);
 
   // A time picked by hand that is far off a usual day out (back only in the dark, or leaving in the
   // middle of the night) is asked about once: change it to the latest good start, or keep it.
@@ -378,7 +380,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   const lateRow = ready && (late || !!latestPassed);
   const tanapLate = ready && tanap ? outsideDaylight(plan) : null;
   const lateFor = lateRow
-    ? (latestStart: string) => lateText(plan.verdict, { latestPassed: !!latestPassed, tooLong, noTrain: !!plan.noTrainInLight, startWord: t(leg ? "Vyrazte" : "Začnite túru"), latest: latestStart }, lang)
+    ? (latestStart: string) => lateText(plan.verdict, { latestPassed: !!latestPassed, tooLong, startWord: t(leg ? "Vyrazte" : "Začnite túru"), latest: latestStart }, lang)
     : null;
   const kedyProps: KedyProps = {
     plan,
@@ -406,8 +408,6 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
     // Kadiaľ pôjdete / Ako pôjdete: no car park at this route's start (another route can fix it), no stop, no train back.
     noCar && { key: "no-car", step: routeChoice ? "route" : "access", tone: "warn", text: `${t("Autom sa sem nedá.")} ${t("Pri štarte tejto cesty nie je kde nechať auto, preto plánujeme cestu autobusom alebo vlakom. Ak chcete ísť autom, vyberte inú cestu s parkoviskom.")}` },
     ready && transit && !stop && { key: "no-stop", step: "access", tone: "warn", text: t("Pri začiatku trasy sme nenašli zastávku vlaku ani autobusu. Táto túra je lepšia autom.") },
-    ready && transit && !!stop && rail.status === "ok" && !rail.back[rail.backChoice] && { key: "no-train-back", step: "access", tone: "warn", text: t("Po túre už v tento deň nejde vlak späť. Skúste skorší odchod alebo autobus.") },
-    ready && transit && !!stop && rail.status === "no-day" && !!rail.changeDay && { key: "rail-change", step: "access", tone: "warn", text: t("Cestovný poriadok sa mení {day} Spoj si overte na cp.sk.", { day: rail.changeDay }) },
     // Kedy: the step's own warnings, in its words (departure times with a leg, else walk-start times).
     // One no time fixes (frost all day) has no step: no "Upraviť v kroku 4" for it.
     ...kedyWarnings(kedyProps, t, lang, null).map((w) => ({ key: w.key, step: w.stuck ? "none" : "when", tone: w.tone, text: w.text })),
@@ -493,7 +493,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           time={confirm}
           text={
             late || latestPassed
-              ? lateText(plan.verdict, { latestPassed: !!latestPassed, tooLong, noTrain: !!plan.noTrainInLight, startWord: t(leg ? "Vyrazte" : "Začnite túru"), latest: latestSet }, lang)
+              ? lateText(plan.verdict, { latestPassed: !!latestPassed, tooLong, startWord: t(leg ? "Vyrazte" : "Začnite túru"), latest: latestSet }, lang)
               : t("To je uprostred noci, cesta by začínala po tme. Nemysleli ste ráno?")
           }
           better={late || latestPassed ? betterSet : NIGHT_FIX}
@@ -592,7 +592,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           )}
           {accessMap}
           {transit ? <StopOptions /> : <ParkingOptions />}
-          {transit && <TransitHandoff plan={plan} rail={rail} />}
+          {transit && <TransitHandoff plan={plan} />}
         </PlanStep>
 
         <PlanStep id="when" n={whenN} title={t("Kedy")} icon="cal" warn={kedy.warn} summary={kedy.summary}>
@@ -610,11 +610,11 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
                 {/* Framed inside the card: the dial's sky would otherwise blend into the page. */}
                 <div className="overflow-hidden rounded-xl border border-[var(--border)]">
                   {dayMap}
-                  {sun && <SunArc key={date ?? ""} plan={plan} profile={profile} sun={sun} hasDrive={hasDrive} byBus={transit} byTrain={transit && rail.status === "ok"} weather={weather.below} legend={false} />}
+                  {sun && <SunArc key={date ?? ""} plan={plan} profile={profile} sun={sun} hasDrive={hasDrive} byBus={transit} byTrain={byTrain} weather={weather.below} legend={false} />}
                 </div>
                 <DayMapLegend
                   colours={dayMap && profile ? trailColours(profile, plan.hikeStart.getTime(), plan.hikeEnd.getTime(), plan.sunset.getTime()) : []}
-                  mode={walking ? "foot" : transit ? (rail.status === "ok" ? "train" : "bus") : "car"}
+                  mode={walking ? "foot" : transit ? (byTrain ? "train" : "bus") : "car"}
                   stopKinds={dayMap ? [...new Set(stops.flatMap((s) => (s.id === LUNCH.id ? ["obcerstvenie" as const] : walkProfile?.places?.find((p) => p.id === s.id)?.kind ?? [])))] : []}
                   map={!!dayMap}
                   sun={!!sun}
@@ -649,8 +649,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
             {/* The TANAP daylight rule is one of the recap's rows (same condition and words), so its separate box
                 here is gone: it showed the same text twice in a row. */}
             <PlanWarningsRecap warnings={warnings} />
-            {transit && <TransitLegs plan={plan} rail={rail} />}
-            {transit && rail.status === "ok" && <p className="text-xs text-[var(--muted)]">{t("Podľa cestovného poriadku vlakov, spoj si vyberiete nižšie.")}</p>}
+            {transit && <TransitLegs plan={plan} />}
             {driveApprox && !transit && (
               <p className="text-xs text-[var(--muted)]">{t("Cestu autom teraz odhadujeme podľa vzdialenosti (~{t}).", { t: formatDuration(driveMin!) })}</p>
             )}
@@ -755,11 +754,10 @@ function UnusualTime({ time, text, better, onBetter, onKeep }: { time: string; t
 /** One warning, in the words the trip page uses for each case. */
 function lateText(
   verdict: Verdict,
-  o: { latestPassed: boolean; tooLong: boolean; noTrain: boolean; startWord: string; latest: string },
+  o: { latestPassed: boolean; tooLong: boolean; startWord: string; latest: string },
   lang: Lang
 ): string {
   const t = (sk: string, vars?: Record<string, string>) => tr(lang, sk, vars);
-  if (o.tooLong && o.noTrain) return t("Vlakom to v tento deň za svetla nestihnete: žiadny vlak nepríde dosť skoro. Skúste autobus, kratšiu trasu alebo iný deň.");
   if (o.tooLong) return t("Na tento deň je túra pridlhá, za svetla ju nestihnete. Skúste deň s dlhším svetlom alebo kratšiu trasu.");
   if (o.latestPassed) return t("Na dnes je to už neskoro, späť by ste boli po tme. Skúste zajtra ráno.");
   const leave = t("{start} najneskôr o {time}.", { start: o.startWord, time: o.latest });

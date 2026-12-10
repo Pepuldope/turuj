@@ -105,7 +105,7 @@ interface Props {
   hasDrive: boolean;
   /** The ride there and back is by bus or train: a bus rides along instead of the car. */
   byBus?: boolean;
-  /** By bus or train, the ride is a train (planned from the rail timetable). */
+  /** By bus or train, the stop by the trail is a railway station: the ride shows as a train. */
   byTrain?: boolean;
   /** Forecast at the trail start, asked for at the start's height; drawn into the sky when given. */
   weather?: WeatherForecast | null;
