@@ -2,8 +2,21 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrad Šaštín</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Šaštín</name><desc>hrad-sastin</desc><trkseg>
-    <trkpt lat="48.637938" lon="17.143082"><ele>172</ele></trkpt>
-    <trkpt lat="48.638006" lon="17.143453"><ele>173</ele></trkpt>
+    <trkpt lat="48.636902" lon="17.154032"><ele>174</ele></trkpt>
+    <trkpt lat="48.637116" lon="17.153999"><ele>174</ele></trkpt>
+    <trkpt lat="48.637102" lon="17.153139"><ele>173</ele></trkpt>
+    <trkpt lat="48.637078" lon="17.153004"><ele>174</ele></trkpt>
+    <trkpt lat="48.637020" lon="17.152901"><ele>175</ele></trkpt>
+    <trkpt lat="48.637240" lon="17.152523"><ele>174</ele></trkpt>
+    <trkpt lat="48.637338" lon="17.151477"><ele>174</ele></trkpt>
+    <trkpt lat="48.637497" lon="17.150265"><ele>171</ele></trkpt>
+    <trkpt lat="48.637584" lon="17.149837"><ele>172</ele></trkpt>
+    <trkpt lat="48.637993" lon="17.148560"><ele>174</ele></trkpt>
+    <trkpt lat="48.637898" lon="17.144490"><ele>171</ele></trkpt>
+    <trkpt lat="48.638026" lon="17.144489"><ele>172</ele></trkpt>
+    <trkpt lat="48.638057" lon="17.144345"><ele>172</ele></trkpt>
+    <trkpt lat="48.638258" lon="17.144319"><ele>172</ele></trkpt>
+    <trkpt lat="48.638371" lon="17.143946"><ele>173</ele></trkpt>
     <trkpt lat="48.639015" lon="17.143505"><ele>174</ele></trkpt>
     <trkpt lat="48.639357" lon="17.143677"><ele>172</ele></trkpt>
     <trkpt lat="48.639374" lon="17.143795"><ele>171</ele></trkpt>
@@ -15,8 +28,21 @@
     <trkpt lat="48.639374" lon="17.143795"><ele>171</ele></trkpt>
     <trkpt lat="48.639357" lon="17.143677"><ele>172</ele></trkpt>
     <trkpt lat="48.639015" lon="17.143505"><ele>174</ele></trkpt>
-    <trkpt lat="48.638006" lon="17.143453"><ele>173</ele></trkpt>
-    <trkpt lat="48.637938" lon="17.143082"><ele>172</ele></trkpt>
+    <trkpt lat="48.638371" lon="17.143946"><ele>173</ele></trkpt>
+    <trkpt lat="48.638258" lon="17.144319"><ele>172</ele></trkpt>
+    <trkpt lat="48.638057" lon="17.144345"><ele>172</ele></trkpt>
+    <trkpt lat="48.638026" lon="17.144489"><ele>172</ele></trkpt>
+    <trkpt lat="48.637898" lon="17.144490"><ele>171</ele></trkpt>
+    <trkpt lat="48.637993" lon="17.148560"><ele>174</ele></trkpt>
+    <trkpt lat="48.637584" lon="17.149837"><ele>172</ele></trkpt>
+    <trkpt lat="48.637497" lon="17.150265"><ele>171</ele></trkpt>
+    <trkpt lat="48.637338" lon="17.151477"><ele>174</ele></trkpt>
+    <trkpt lat="48.637240" lon="17.152523"><ele>174</ele></trkpt>
+    <trkpt lat="48.637020" lon="17.152901"><ele>175</ele></trkpt>
+    <trkpt lat="48.637078" lon="17.153004"><ele>174</ele></trkpt>
+    <trkpt lat="48.637102" lon="17.153139"><ele>173</ele></trkpt>
+    <trkpt lat="48.637116" lon="17.153999"><ele>174</ele></trkpt>
+    <trkpt lat="48.636902" lon="17.154032"><ele>174</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Šaštín</name><desc>hrad-sastin-laksarska-nova-ves</desc><trkseg>
     <trkpt lat="48.582938" lon="17.180288"><ele>220</ele></trkpt>

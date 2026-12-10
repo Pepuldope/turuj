@@ -441,6 +441,43 @@
     <trkpt lat="48.858402" lon="19.150718"><ele>587</ele></trkpt>
     <trkpt lat="48.858243" lon="19.150726"><ele>587</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Vyhliadka Liptovské Revúce</name><desc>liptovske-revuce-od-auta</desc><trkseg>
+    <trkpt lat="48.907622" lon="19.164411"><ele>708</ele></trkpt>
+    <trkpt lat="48.907509" lon="19.164268"><ele>708</ele></trkpt>
+    <trkpt lat="48.907285" lon="19.164648"><ele>708</ele></trkpt>
+    <trkpt lat="48.906929" lon="19.164180"><ele>709</ele></trkpt>
+    <trkpt lat="48.906578" lon="19.163541"><ele>711</ele></trkpt>
+    <trkpt lat="48.906319" lon="19.162828"><ele>713</ele></trkpt>
+    <trkpt lat="48.906370" lon="19.162584"><ele>715</ele></trkpt>
+    <trkpt lat="48.906392" lon="19.162190"><ele>715</ele></trkpt>
+    <trkpt lat="48.906366" lon="19.161958"><ele>714</ele></trkpt>
+    <trkpt lat="48.906201" lon="19.161615"><ele>715</ele></trkpt>
+    <trkpt lat="48.906075" lon="19.161516"><ele>715</ele></trkpt>
+    <trkpt lat="48.906028" lon="19.161419"><ele>715</ele></trkpt>
+    <trkpt lat="48.905946" lon="19.160830"><ele>718</ele></trkpt>
+    <trkpt lat="48.905963" lon="19.160615"><ele>718</ele></trkpt>
+    <trkpt lat="48.906055" lon="19.160218"><ele>719</ele></trkpt>
+    <trkpt lat="48.906072" lon="19.159502"><ele>719</ele></trkpt>
+    <trkpt lat="48.906179" lon="19.158756"><ele>725</ele></trkpt>
+    <trkpt lat="48.906419" lon="19.157624"><ele>726</ele></trkpt>
+    <trkpt lat="48.906179" lon="19.158756"><ele>725</ele></trkpt>
+    <trkpt lat="48.906072" lon="19.159502"><ele>719</ele></trkpt>
+    <trkpt lat="48.906055" lon="19.160218"><ele>719</ele></trkpt>
+    <trkpt lat="48.905963" lon="19.160615"><ele>718</ele></trkpt>
+    <trkpt lat="48.905946" lon="19.160830"><ele>718</ele></trkpt>
+    <trkpt lat="48.906028" lon="19.161419"><ele>715</ele></trkpt>
+    <trkpt lat="48.906075" lon="19.161516"><ele>715</ele></trkpt>
+    <trkpt lat="48.906201" lon="19.161615"><ele>715</ele></trkpt>
+    <trkpt lat="48.906366" lon="19.161958"><ele>714</ele></trkpt>
+    <trkpt lat="48.906392" lon="19.162190"><ele>715</ele></trkpt>
+    <trkpt lat="48.906370" lon="19.162584"><ele>715</ele></trkpt>
+    <trkpt lat="48.906319" lon="19.162828"><ele>713</ele></trkpt>
+    <trkpt lat="48.906578" lon="19.163541"><ele>711</ele></trkpt>
+    <trkpt lat="48.906929" lon="19.164180"><ele>709</ele></trkpt>
+    <trkpt lat="48.907285" lon="19.164648"><ele>708</ele></trkpt>
+    <trkpt lat="48.907509" lon="19.164268"><ele>708</ele></trkpt>
+    <trkpt lat="48.907622" lon="19.164411"><ele>708</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Vyhliadka Liptovské Revúce</name><desc>liptovske-revuce-prechadzka</desc><trkseg>
     <trkpt lat="48.907622" lon="19.164411"><ele>708</ele></trkpt>
     <trkpt lat="48.907509" lon="19.164268"><ele>708</ele></trkpt>

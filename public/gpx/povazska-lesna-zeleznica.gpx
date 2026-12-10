@@ -1220,4 +1220,11 @@
     <trkpt lat="49.133564" lon="19.741555"><ele>891</ele></trkpt>
     <trkpt lat="49.133409" lon="19.741582"><ele>887</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Považská lesná železnica</name><desc>povazska-lesna-zeleznica-od-auta</desc><trkseg>
+    <trkpt lat="49.114389" lon="19.800997"><ele>815</ele></trkpt>
+    <trkpt lat="49.114529" lon="19.800775"><ele>816</ele></trkpt>
+    <trkpt lat="49.114347" lon="19.800541"><ele>817</ele></trkpt>
+    <trkpt lat="49.114529" lon="19.800775"><ele>816</ele></trkpt>
+    <trkpt lat="49.114389" lon="19.800997"><ele>815</ele></trkpt>
+  </trkseg></trk>
 </gpx>

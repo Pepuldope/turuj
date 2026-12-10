@@ -486,4 +486,17 @@
     <trkpt lat="48.603558" lon="17.419090"><ele>214</ele></trkpt>
     <trkpt lat="48.603622" lon="17.418627"><ele>211</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Rozhľadňa Rozbehy</name><desc>rozhladna-rozbehy-od-auta</desc><trkseg>
+    <trkpt lat="48.572276" lon="17.392754"><ele>437</ele></trkpt>
+    <trkpt lat="48.572585" lon="17.392142"><ele>442</ele></trkpt>
+    <trkpt lat="48.572478" lon="17.391718"><ele>445</ele></trkpt>
+    <trkpt lat="48.572222" lon="17.391084"><ele>449</ele></trkpt>
+    <trkpt lat="48.572226" lon="17.391007"><ele>450</ele></trkpt>
+    <trkpt lat="48.572277" lon="17.390934"><ele>450</ele></trkpt>
+    <trkpt lat="48.572226" lon="17.391007"><ele>450</ele></trkpt>
+    <trkpt lat="48.572222" lon="17.391084"><ele>449</ele></trkpt>
+    <trkpt lat="48.572478" lon="17.391718"><ele>445</ele></trkpt>
+    <trkpt lat="48.572585" lon="17.392142"><ele>442</ele></trkpt>
+    <trkpt lat="48.572276" lon="17.392754"><ele>437</ele></trkpt>
+  </trkseg></trk>
 </gpx>

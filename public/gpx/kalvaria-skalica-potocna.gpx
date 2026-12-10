@@ -357,6 +357,37 @@
     <trkpt lat="48.837657" lon="17.131275"><ele>165</ele></trkpt>
     <trkpt lat="48.837514" lon="17.130895"><ele>165</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Vyhliadka Kalvária</name><desc>kalvaria-skalica-potocna-od-auta-2</desc><trkseg>
+    <trkpt lat="48.844873" lon="17.225854"><ele>179</ele></trkpt>
+    <trkpt lat="48.844920" lon="17.225875"><ele>180</ele></trkpt>
+    <trkpt lat="48.845098" lon="17.225618"><ele>179</ele></trkpt>
+    <trkpt lat="48.845575" lon="17.226314"><ele>180</ele></trkpt>
+    <trkpt lat="48.845660" lon="17.226215"><ele>181</ele></trkpt>
+    <trkpt lat="48.845712" lon="17.226216"><ele>181</ele></trkpt>
+    <trkpt lat="48.845751" lon="17.226311"><ele>180</ele></trkpt>
+    <trkpt lat="48.846162" lon="17.225935"><ele>181</ele></trkpt>
+    <trkpt lat="48.846792" lon="17.225507"><ele>182</ele></trkpt>
+    <trkpt lat="48.847296" lon="17.225109"><ele>182</ele></trkpt>
+    <trkpt lat="48.847405" lon="17.225081"><ele>180</ele></trkpt>
+    <trkpt lat="48.847781" lon="17.224830"><ele>179</ele></trkpt>
+    <trkpt lat="48.847840" lon="17.224956"><ele>179</ele></trkpt>
+    <trkpt lat="48.848421" lon="17.224348"><ele>180</ele></trkpt>
+    <trkpt lat="48.848662" lon="17.225019"><ele>181</ele></trkpt>
+    <trkpt lat="48.848421" lon="17.224348"><ele>180</ele></trkpt>
+    <trkpt lat="48.847840" lon="17.224956"><ele>179</ele></trkpt>
+    <trkpt lat="48.847781" lon="17.224830"><ele>179</ele></trkpt>
+    <trkpt lat="48.847405" lon="17.225081"><ele>180</ele></trkpt>
+    <trkpt lat="48.847296" lon="17.225109"><ele>182</ele></trkpt>
+    <trkpt lat="48.846792" lon="17.225507"><ele>182</ele></trkpt>
+    <trkpt lat="48.846162" lon="17.225935"><ele>181</ele></trkpt>
+    <trkpt lat="48.845751" lon="17.226311"><ele>180</ele></trkpt>
+    <trkpt lat="48.845712" lon="17.226216"><ele>181</ele></trkpt>
+    <trkpt lat="48.845660" lon="17.226215"><ele>181</ele></trkpt>
+    <trkpt lat="48.845575" lon="17.226314"><ele>180</ele></trkpt>
+    <trkpt lat="48.845098" lon="17.225618"><ele>179</ele></trkpt>
+    <trkpt lat="48.844920" lon="17.225875"><ele>180</ele></trkpt>
+    <trkpt lat="48.844873" lon="17.225854"><ele>179</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Vyhliadka Kalvária</name><desc>kalvaria-skalica-potocna-vradiste-ina-cesta</desc><trkseg>
     <trkpt lat="48.818297" lon="17.194180"><ele>174</ele></trkpt>
     <trkpt lat="48.818317" lon="17.194107"><ele>174</ele></trkpt>

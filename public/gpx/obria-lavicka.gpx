@@ -305,6 +305,55 @@
     <trkpt lat="48.271589" lon="17.232750"><ele>171</ele></trkpt>
     <trkpt lat="48.271586" lon="17.232810"><ele>171</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Obria lavička</name><desc>obria-lavicka-od-auta</desc><trkseg>
+    <trkpt lat="48.290439" lon="17.254349"><ele>157</ele></trkpt>
+    <trkpt lat="48.290351" lon="17.253836"><ele>157</ele></trkpt>
+    <trkpt lat="48.290317" lon="17.253346"><ele>157</ele></trkpt>
+    <trkpt lat="48.290343" lon="17.251310"><ele>157</ele></trkpt>
+    <trkpt lat="48.290324" lon="17.251075"><ele>157</ele></trkpt>
+    <trkpt lat="48.290223" lon="17.250449"><ele>157</ele></trkpt>
+    <trkpt lat="48.290191" lon="17.250336"><ele>157</ele></trkpt>
+    <trkpt lat="48.290131" lon="17.250301"><ele>157</ele></trkpt>
+    <trkpt lat="48.290113" lon="17.250236"><ele>157</ele></trkpt>
+    <trkpt lat="48.290053" lon="17.249926"><ele>157</ele></trkpt>
+    <trkpt lat="48.290044" lon="17.249715"><ele>156</ele></trkpt>
+    <trkpt lat="48.290242" lon="17.248665"><ele>157</ele></trkpt>
+    <trkpt lat="48.290517" lon="17.247819"><ele>158</ele></trkpt>
+    <trkpt lat="48.290557" lon="17.247613"><ele>158</ele></trkpt>
+    <trkpt lat="48.290579" lon="17.247157"><ele>159</ele></trkpt>
+    <trkpt lat="48.290777" lon="17.246956"><ele>159</ele></trkpt>
+    <trkpt lat="48.291002" lon="17.246648"><ele>160</ele></trkpt>
+    <trkpt lat="48.291120" lon="17.246444"><ele>160</ele></trkpt>
+    <trkpt lat="48.291246" lon="17.246100"><ele>159</ele></trkpt>
+    <trkpt lat="48.291524" lon="17.245847"><ele>160</ele></trkpt>
+    <trkpt lat="48.292005" lon="17.245237"><ele>161</ele></trkpt>
+    <trkpt lat="48.294900" lon="17.242647"><ele>178</ele></trkpt>
+    <trkpt lat="48.294987" lon="17.242620"><ele>178</ele></trkpt>
+    <trkpt lat="48.296100" lon="17.241375"><ele>188</ele></trkpt>
+    <trkpt lat="48.294987" lon="17.242620"><ele>178</ele></trkpt>
+    <trkpt lat="48.294900" lon="17.242647"><ele>178</ele></trkpt>
+    <trkpt lat="48.292005" lon="17.245237"><ele>161</ele></trkpt>
+    <trkpt lat="48.291524" lon="17.245847"><ele>160</ele></trkpt>
+    <trkpt lat="48.291246" lon="17.246100"><ele>159</ele></trkpt>
+    <trkpt lat="48.291120" lon="17.246444"><ele>160</ele></trkpt>
+    <trkpt lat="48.291002" lon="17.246648"><ele>160</ele></trkpt>
+    <trkpt lat="48.290777" lon="17.246956"><ele>159</ele></trkpt>
+    <trkpt lat="48.290579" lon="17.247157"><ele>159</ele></trkpt>
+    <trkpt lat="48.290557" lon="17.247613"><ele>158</ele></trkpt>
+    <trkpt lat="48.290517" lon="17.247819"><ele>158</ele></trkpt>
+    <trkpt lat="48.290242" lon="17.248665"><ele>157</ele></trkpt>
+    <trkpt lat="48.290044" lon="17.249715"><ele>156</ele></trkpt>
+    <trkpt lat="48.290053" lon="17.249926"><ele>157</ele></trkpt>
+    <trkpt lat="48.290113" lon="17.250236"><ele>157</ele></trkpt>
+    <trkpt lat="48.290131" lon="17.250301"><ele>157</ele></trkpt>
+    <trkpt lat="48.290191" lon="17.250336"><ele>157</ele></trkpt>
+    <trkpt lat="48.290223" lon="17.250449"><ele>157</ele></trkpt>
+    <trkpt lat="48.290324" lon="17.251075"><ele>157</ele></trkpt>
+    <trkpt lat="48.290343" lon="17.251310"><ele>157</ele></trkpt>
+    <trkpt lat="48.290317" lon="17.253346"><ele>157</ele></trkpt>
+    <trkpt lat="48.290351" lon="17.253836"><ele>157</ele></trkpt>
+    <trkpt lat="48.290439" lon="17.254349"><ele>157</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Obria lavička</name><desc>obria-lavicka-solcare</desc><trkseg>
     <trkpt lat="48.330392" lon="17.273524"><ele>302</ele></trkpt>
     <trkpt lat="48.330157" lon="17.273428"><ele>299</ele></trkpt>

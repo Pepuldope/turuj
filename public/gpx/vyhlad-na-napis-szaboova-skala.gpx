@@ -2,6 +2,53 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Výhľad na nápis Szabóová skala</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Výhľad na nápis Szabóová skala</name><desc>vyhlad-na-napis-szaboova-skala</desc><trkseg>
+    <trkpt lat="48.541531" lon="18.790074"><ele>244</ele></trkpt>
+    <trkpt lat="48.541440" lon="18.790417"><ele>243</ele></trkpt>
+    <trkpt lat="48.541402" lon="18.790398"><ele>243</ele></trkpt>
+    <trkpt lat="48.541230" lon="18.791137"><ele>245</ele></trkpt>
+    <trkpt lat="48.541005" lon="18.792578"><ele>245</ele></trkpt>
+    <trkpt lat="48.540848" lon="18.793025"><ele>245</ele></trkpt>
+    <trkpt lat="48.538259" lon="18.799659"><ele>251</ele></trkpt>
+    <trkpt lat="48.537104" lon="18.802520"><ele>252</ele></trkpt>
+    <trkpt lat="48.536946" lon="18.802813"><ele>254</ele></trkpt>
+    <trkpt lat="48.536160" lon="18.803460"><ele>258</ele></trkpt>
+    <trkpt lat="48.535991" lon="18.803640"><ele>259</ele></trkpt>
+    <trkpt lat="48.535733" lon="18.803668"><ele>263</ele></trkpt>
+    <trkpt lat="48.535609" lon="18.803611"><ele>266</ele></trkpt>
+    <trkpt lat="48.535513" lon="18.803470"><ele>267</ele></trkpt>
+    <trkpt lat="48.535399" lon="18.803067"><ele>266</ele></trkpt>
+    <trkpt lat="48.535358" lon="18.803008"><ele>267</ele></trkpt>
+    <trkpt lat="48.535234" lon="18.803009"><ele>271</ele></trkpt>
+    <trkpt lat="48.535168" lon="18.803117"><ele>275</ele></trkpt>
+    <trkpt lat="48.535147" lon="18.803275"><ele>278</ele></trkpt>
+    <trkpt lat="48.535251" lon="18.803858"><ele>280</ele></trkpt>
+    <trkpt lat="48.535303" lon="18.804336"><ele>282</ele></trkpt>
+    <trkpt lat="48.535342" lon="18.805450"><ele>289</ele></trkpt>
+    <trkpt lat="48.535448" lon="18.805443"><ele>285</ele></trkpt>
+    <trkpt lat="48.535342" lon="18.805450"><ele>289</ele></trkpt>
+    <trkpt lat="48.535303" lon="18.804336"><ele>282</ele></trkpt>
+    <trkpt lat="48.535251" lon="18.803858"><ele>280</ele></trkpt>
+    <trkpt lat="48.535147" lon="18.803275"><ele>278</ele></trkpt>
+    <trkpt lat="48.535168" lon="18.803117"><ele>275</ele></trkpt>
+    <trkpt lat="48.535234" lon="18.803009"><ele>271</ele></trkpt>
+    <trkpt lat="48.535358" lon="18.803008"><ele>267</ele></trkpt>
+    <trkpt lat="48.535399" lon="18.803067"><ele>266</ele></trkpt>
+    <trkpt lat="48.535513" lon="18.803470"><ele>267</ele></trkpt>
+    <trkpt lat="48.535609" lon="18.803611"><ele>266</ele></trkpt>
+    <trkpt lat="48.535733" lon="18.803668"><ele>263</ele></trkpt>
+    <trkpt lat="48.535991" lon="18.803640"><ele>259</ele></trkpt>
+    <trkpt lat="48.536160" lon="18.803460"><ele>258</ele></trkpt>
+    <trkpt lat="48.536946" lon="18.802813"><ele>254</ele></trkpt>
+    <trkpt lat="48.537104" lon="18.802520"><ele>252</ele></trkpt>
+    <trkpt lat="48.538259" lon="18.799659"><ele>251</ele></trkpt>
+    <trkpt lat="48.540848" lon="18.793025"><ele>245</ele></trkpt>
+    <trkpt lat="48.541005" lon="18.792578"><ele>245</ele></trkpt>
+    <trkpt lat="48.541230" lon="18.791137"><ele>245</ele></trkpt>
+    <trkpt lat="48.541402" lon="18.790398"><ele>243</ele></trkpt>
+    <trkpt lat="48.541440" lon="18.790417"><ele>243</ele></trkpt>
+    <trkpt lat="48.541531" lon="18.790074"><ele>244</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Výhľad na nápis Szabóová skala</name><desc>vyhlad-na-napis-szaboova-skala-pod-kapitulskymi-bralami</desc><trkseg>
     <trkpt lat="48.538610" lon="18.848878"><ele>351</ele></trkpt>
     <trkpt lat="48.538415" lon="18.848820"><ele>353</ele></trkpt>
     <trkpt lat="48.538269" lon="18.848664"><ele>355</ele></trkpt>
