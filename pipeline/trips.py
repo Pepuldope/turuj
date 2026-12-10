@@ -155,6 +155,9 @@ class Candidate:
     included: bool = False  # hand-picked in `include:`: skips the fame and valley checks
 
 
+KX_48 = 111_195.0 * math.cos(math.radians(48.7))  # metres per degree of longitude across Slovakia
+
+
 class TripBuilder:
     def __init__(self, cfg, osm, graph, dem, closures, fees, slugs, sitelinks=None, log=print, car_ok=None):
         self.cfg = cfg
@@ -782,6 +785,39 @@ class TripBuilder:
         e = g.edges(path) if len(path) > 1 else np.zeros(0, int)
         return {(min(a, b), max(a, b)): float(L) for a, b, L in zip(path[:-1], path[1:], g.edge_len[e])}
 
+    def _walk_points(self, t):
+        """A route's walk (the way up; a loop whole) as points every 15 m, in metres."""
+        if "_walk_xy" not in t:
+            p = t["path"] if t["route"] == "okruh" else t["path"][: t["turnaround_index"] + 1]
+            lats, lons, _ = resample([q[1] for q in p], [q[0] for q in p], 15.0)
+            t["_walk_xy"] = np.column_stack([lons * KX_48, lats * 111_195.0])
+        return t["_walk_xy"]
+
+    def _along(self, a, b):
+        """Share of walk a that runs within same_walk_m of walk b."""
+        return float((cKDTree(self._walk_points(b)).query(self._walk_points(a))[0] <= self.t.get("same_walk_m", 30)).mean())
+
+    def _same_walk(self, a, b):
+        """Both walks run along the other for most of their length (same_walk_share), or a is a short visit along
+        b from a car park b offers (Rozhľadňa na Kamzíku over a path beside b's: short_on_route_share)."""
+        if a.get("_short") and a.get("parking"):
+            parks = {p.get("osm") for p in [b.get("parking"), *(b.get("parking_alternatives") or [])] if p}
+            if a["parking"].get("osm") in parks and self._along(a, b) >= self.t.get("short_on_route_share", 0.8):
+                return True
+        share = self.t.get("same_walk_share", 0.7)
+        return self._along(a, b) >= share and self._along(b, a) >= share
+
+    def _distinct(self, kept, candidates):
+        """The candidates, in order, without any that is the same walk as one kept or one before it."""
+        out = []
+        for r in candidates:
+            twin = next((k for k in kept + out if self._same_walk(r, k)), None)
+            if twin is None:
+                out.append(r)
+            else:
+                self.report.setdefault("same_walk", []).append((r["destination"]["name"], r["start"]["name"], twin["start"]["name"]))
+        return out
+
     def _on_a_route(self, path, park_osm, routes):
         """The walk runs along one of the routes (short_on_route_share of it), and that route offers this car park."""
         mine = self._edge_set(path)
@@ -1192,7 +1228,14 @@ class TripBuilder:
         # always stays, last. The walk round the top comes on top of the cap: it must not push out
         # another way up (Kamzík's from Železná studnička, Veža na Vlášku's by bus).
         alts.sort(key=lambda r: r["_alt_of"] is not main)
-        keep = (alts[:1] + starts + alts[1:])[: self.t.get("max_routes_per_destination", 5) - 1 - len(short)] + short + loop
+        # A route that walks the same paths as one kept before it is the same walk, whatever its start or car park
+        # (Peter, 10 Dec 2026: Abrazná's other way was its main route a few metres over; Trojkráľová skala's walk
+        # round the top was its main route). Dropped before the cap, so it frees its place for another way.
+        ways, short, loop = self._distinct([main], alts[:1] + starts + alts[1:]), self._distinct([main], short), self._distinct([main], loop)
+        keep = ways[: self.t.get("max_routes_per_destination", 5) - 1 - len(short)]
+        short = self._distinct([main] + keep, short)
+        loop = self._distinct([main] + keep + short, loop)
+        keep = keep + short + loop
         out = []
         for r in keep:
             if r["slug"] == PENDING:
@@ -1202,7 +1245,7 @@ class TripBuilder:
             r["region"], r["region_name"], r["protected_area"] = main["region"], main["region_name"], main["protected_area"]
             out.append(r)
         for r in [main] + others:
-            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop"):
+            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_walk_xy"):
                 r.pop(k, None)
         if out:  # one route only: no route fields at all
             main["route_label"] = "Hlavná cesta"
