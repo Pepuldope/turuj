@@ -4,7 +4,7 @@ import { REMINDER_KINDS, cancelEve, cancelReminders, cleanName, eveText, message
 import type { PlanItem, ReminderKind } from "@/lib/pushPlan";
 import { eveAtFor } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
-import { OTHER_SITE, TOO_MANY, fromOtherSite, overCallLimit } from "@/lib/routeGuard";
+import { OTHER_SITE, TOO_MANY, declaredTooBig, fromOtherSite, overCallLimit } from "@/lib/routeGuard";
 import { isPushEndpoint, sendPush, vapidPublicKey } from "@/lib/webPush";
 import type { PushSub } from "@/lib/webPush";
 
@@ -54,6 +54,7 @@ export async function POST(request: Request): Promise<Response> {
   if (await overCallLimit(request, "push")) return TOO_MANY();
   let body: Record<string, unknown>;
   try {
+    if (declaredTooBig(request, MAX_BODY * 4)) throw new Error("too long");
     const raw = await request.text();
     if (raw.length > MAX_BODY) throw new Error("too long");
     body = JSON.parse(raw);

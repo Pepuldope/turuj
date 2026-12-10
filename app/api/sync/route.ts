@@ -1,6 +1,6 @@
 import { currentAccount } from "@/lib/auth";
 import { refuseOnPreview } from "@/lib/previewGuard";
-import { OTHER_SITE, TOO_MANY, fromOtherSite, overAccountLimit } from "@/lib/routeGuard";
+import { OTHER_SITE, TOO_MANY, fromOtherSite, overAccountLimit, declaredTooBig } from "@/lib/routeGuard";
 import { MAX_REQUEST } from "@/lib/syncMerge";
 import type { SyncRequest } from "@/lib/syncMerge";
 import { syncAccount } from "@/lib/syncStore";
@@ -18,6 +18,7 @@ export async function POST(request: Request): Promise<Response> {
     if (!account) return Response.json({ ok: false, error: "signedout" }, { status: 401, headers });
     // Per account, not per address (outside review A1): the daily write budget is in lib/syncStore.ts.
     if (await overAccountLimit(account.id, "sync")) return TOO_MANY();
+    if (declaredTooBig(request, MAX_REQUEST * 4)) return Response.json({ ok: false, error: "big" }, { status: 413, headers });
     const text = await request.text();
     if (text.length > MAX_REQUEST) return Response.json({ ok: false, error: "big" }, { status: 413, headers });
     let body: unknown;

@@ -231,18 +231,23 @@ export async function newLoginCode(email: string, code: string): Promise<CodeAsk
 
 export type CodeCheck = "ok" | "wrong" | "expired";
 
-/** Checks a typed code; a right one is used up, and too many wrong ones end it. */
+/**
+ * Checks a typed code; a right one is used up, and too many wrong ones end it. Each check takes its try in
+ * one statement before comparing (outside review A14, 6 Dec 2026: read, compare, then count let parallel
+ * guesses all see 0 tries), and a right code is spent with a delete that must find it.
+ */
 export async function checkLoginCode(email: string, code: string): Promise<CodeCheck> {
   const d = await accountDb();
   if (!d) return "expired";
-  const row = await d.prepare(`SELECT code, expires, tries FROM login_code WHERE email = ?`).bind(email).first<{ code: string; expires: number; tries: number }>();
-  if (!row || row.expires < Date.now() || row.tries >= CODE_TRIES) return "expired";
-  if (row.code !== (await sha256(`${email}:${code}`))) {
-    await d.prepare(`UPDATE login_code SET tries = tries + 1 WHERE email = ?`).bind(email).run();
-    return row.tries + 1 >= CODE_TRIES ? "expired" : "wrong";
-  }
-  await d.prepare(`DELETE FROM login_code WHERE email = ?`).bind(email).run();
-  return "ok";
+  const row = await d
+    .prepare(`UPDATE login_code SET tries = tries + 1 WHERE email = ? AND expires >= ? AND tries < ? RETURNING code, tries`)
+    .bind(email, Date.now(), CODE_TRIES)
+    .first<{ code: string; tries: number }>();
+  if (!row) return "expired";
+  const hash = await sha256(`${email}:${code}`);
+  if (row.code !== hash) return row.tries >= CODE_TRIES ? "expired" : "wrong";
+  const used = await d.prepare(`DELETE FROM login_code WHERE email = ? AND code = ? RETURNING email`).bind(email, hash).first();
+  return used ? "ok" : "expired";
 }
 
 /** A same-site path to come back to after signing in ("/trasa/x"), never another site. */
@@ -354,29 +359,37 @@ export async function setName(accountId: string, name: string): Promise<void> {
   await d.prepare(`UPDATE account SET name = ? WHERE id = ?`).bind(name, accountId).run();
 }
 
-export type PasswordLogin = { ok: true; account: Account } | { ok: false; why: "wrong" | "locked" | "nopw" };
+export type PasswordLogin = { ok: true; account: Account } | { ok: false; why: "wrong" | "locked" };
+
+/** A hash of nothing, checked when there is no password to check, so every answer takes about as long. */
+let dummyHash: Promise<string> | null = null;
 
 /**
- * Checks email + password. Unknown email and wrong password answer the same ("wrong"), so the
- * form doesn't tell anyone which emails have accounts. An account with no password yet (made
- * with Google or a code) says "nopw", and after PW_TRIES wrong ones in a row it waits a while.
+ * Checks email + password. Unknown email, an account with no password yet (made with Google or a code)
+ * and a wrong password all answer "wrong", after the same hashing work, so the form doesn't tell anyone
+ * which emails have accounts (outside review A46, 6 Dec 2026); the message itself points to "Zabudli ste
+ * heslo?" and Google. After PW_TRIES wrong ones in a row it waits a while; the count goes up in one
+ * statement, so parallel guesses can't all pass (A47).
  */
 export async function passwordLogin(email: string, password: string): Promise<PasswordLogin> {
   const d = await accountDb();
   if (!d) throw new Error("no database");
   const row = await d
-    .prepare(`SELECT id, email, name, pw, pw_fails, pw_locked FROM account WHERE email = ?`)
+    .prepare(`SELECT id, email, name, pw, pw_locked FROM account WHERE email = ?`)
     .bind(email)
-    .first<Account & { pw: string | null; pw_fails: number; pw_locked: number }>();
-  if (!row) return { ok: false, why: "wrong" };
+    .first<Account & { pw: string | null; pw_locked: number }>();
+  if (!row || !row.pw) {
+    dummyHash ??= hashPassword("turuj-no-password");
+    await passwordMatches(password, await dummyHash);
+    return { ok: false, why: "wrong" };
+  }
   if (row.pw_locked > Date.now()) return { ok: false, why: "locked" };
-  if (!row.pw) return { ok: false, why: "nopw" };
   if (await passwordMatches(password, row.pw)) {
-    if (row.pw_fails) await d.prepare(`UPDATE account SET pw_fails = 0 WHERE id = ?`).bind(row.id).run();
+    await d.prepare(`UPDATE account SET pw_fails = 0 WHERE id = ? AND pw_fails > 0`).bind(row.id).run();
     return { ok: true, account: { id: row.id, email: row.email, name: row.name } };
   }
-  const fails = row.pw_fails + 1;
-  const lock = fails >= PW_TRIES ? Date.now() + PW_LOCK_MIN * 60_000 : 0;
-  await d.prepare(`UPDATE account SET pw_fails = ?, pw_locked = ? WHERE id = ?`).bind(lock ? 0 : fails, lock, row.id).run();
-  return { ok: false, why: lock ? "locked" : "wrong" };
+  const fails = await d.prepare(`UPDATE account SET pw_fails = pw_fails + 1 WHERE id = ? RETURNING pw_fails`).bind(row.id).first<{ pw_fails: number }>();
+  if ((fails?.pw_fails ?? 0) < PW_TRIES) return { ok: false, why: "wrong" };
+  await d.prepare(`UPDATE account SET pw_fails = 0, pw_locked = ? WHERE id = ?`).bind(Date.now() + PW_LOCK_MIN * 60_000, row.id).run();
+  return { ok: false, why: "locked" };
 }

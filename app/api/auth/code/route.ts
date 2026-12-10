@@ -1,6 +1,6 @@
 import { refuseOnPreview } from "@/lib/previewGuard";
 import { accountFor, checkLoginCode, cleanEmail, okPassword, sessionCookie, setName, setPassword, startSession } from "@/lib/auth";
-import { OTHER_SITE, TOO_MANY, fromOtherSite, overCallLimit } from "@/lib/routeGuard";
+import { OTHER_SITE, TOO_MANY, fromOtherSite, notJson, overCallLimit } from "@/lib/routeGuard";
 
 // Step 2 of the email code: the typed code starts a session (lib/auth.ts). Signing up and a new
 // password after "Zabudli ste heslo?" send the password (and on sign-up the name) with the code,
@@ -9,7 +9,7 @@ import { OTHER_SITE, TOO_MANY, fromOtherSite, overCallLimit } from "@/lib/routeG
 export async function POST(request: Request): Promise<Response> {
   const preview = refuseOnPreview(request);
   if (preview) return preview;
-  if (fromOtherSite(request)) return OTHER_SITE();
+  if (fromOtherSite(request) || notJson(request)) return OTHER_SITE();
   if (await overCallLimit(request, "auth")) return TOO_MANY();
   let body: { email?: unknown; code?: unknown; password?: unknown; name?: unknown } = {};
   try {
