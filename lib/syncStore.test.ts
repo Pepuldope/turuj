@@ -48,6 +48,28 @@ describe("syncAccount storing", () => {
     expect(rows(acc).map((r) => `${r.kind}:${r.key}`)).toEqual(["plan:a", "visit:m:1"]);
   });
 
+  it("stops writing for the day when the account's write budget is spent (review A1)", async () => {
+    const max = { plan: 300, visit: 3000 };
+    const caps = { writes: 3, bytes: 8_000_000 };
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1)] }, NOW, max, caps);
+    await store.syncAccount(acc, { plans: [plan("a", 2), plan("b", 2), plan("c", 2)] }, NOW, max, caps);
+    // 2 + 1 writes: "a" was updated, "b" and "c" wait for tomorrow.
+    expect(rows(acc).map((r) => `${r.key}@${r.at}`)).toEqual(["a@2", "b@1"]);
+    const tomorrow = NOW + 86_400_000;
+    await store.syncAccount(acc, { plans: [plan("a", 2), plan("b", 2), plan("c", 2)] }, tomorrow, max, caps);
+    expect(rows(acc).map((r) => `${r.key}@${r.at}`)).toEqual(["a@2", "b@2", "c@2"]);
+  });
+
+  it("refuses to grow an account past its size cap, but still takes deletions (review A2)", async () => {
+    const max = { plan: 300, visit: 3000 };
+    const one = JSON.stringify(plan("a", 1).body).length;
+    const caps = { writes: 2000, bytes: one * 2 + 5 };
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), plan("c", 1)] }, NOW, max, caps);
+    expect(rows(acc).map((r) => r.key)).toEqual(["a", "b"]);
+    await store.syncAccount(acc, { plans: [gone("a", 2), plan("c", 2)] }, NOW, max, caps);
+    expect(rows(acc).map((r) => `${r.key}:${r.gone}`)).toEqual(["a:1", "b:0", "c:0"]);
+  });
+
   it("writes only when newer", async () => {
     await store.syncAccount(acc, { plans: [plan("a", 200, { date: "2026-09-09" })] }, NOW);
     const older = await store.syncAccount(acc, { plans: [plan("a", 100, { date: "2026-01-01" })] }, NOW);
