@@ -123,8 +123,8 @@ LOOP_LABEL = "Prechádzka hore"
 
 
 def _attach_also_here(trips):
-    """Trips of other places that walk by this place's goal: "Nenašli ste správnu cestu? Prepnite na
-    iný výlet" under its routes (Peter, 2026-12-09: the walk round the top of Kamzík is Posed's loop).
+    """Trips of other places that walk by this place's goal, folded under its routes as
+    "Tadiaľto vedú aj iné výlety" (Peter, 2026-12-09: the walk round the top of Kamzík is Posed's loop).
     One per place, the one that stays nearest round the goal, a walk round the top before a longer
     route; trips that stop short of the goal on the way up don't count, they're not another way."""
     proj = LocalProjection()

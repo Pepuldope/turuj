@@ -95,31 +95,44 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
 }
 
 /**
- * Under the routes: trips of other places that walk by this goal. Someone after the walk round the top of
- * Kamzík finds it as Posed's loop, from the same car park (Peter, 2026-12-09: "didn't find the right route?
- * Switch to this trip").
+ * Under the routes, folded: trips of other places that walk by this goal. A backup for someone who didn't find
+ * the walk they're after (the walk round the top of Kamzík is Posed's loop), so one quiet line until opened
+ * (Peter, 2026-12-09/10: "didn't find the right route? Switch to this trip"; "a dropdown, it should not take much space").
  */
 export function AlsoHereList({ trips }: { trips: AlsoHere[] }) {
   const t = useT();
   const lang = useLang();
+  const [open, setOpen] = useState(false);
   if (!trips.length) return null;
   return (
-    <div className="flex flex-col gap-1.5 rounded-xl border border-dashed border-[var(--border)] p-3">
-      <p className="text-sm font-bold">{t("Nenašli ste správnu cestu?")}</p>
-      <p className="text-sm text-[var(--muted)]">{t("Tieto výlety idú okolo tiež. Prepnite na ten, ktorý hľadáte:")}</p>
-      <ul className="flex flex-col">
-        {trips.map((o) => (
-          <li key={o.slug}>
-            <LangLink href={`/trasa/${o.slug}`} className="flex min-h-10 items-center justify-between gap-3 text-sm">
-              <span className="min-w-0">
-                <span className="font-bold text-[var(--accent)]">{o.name}</span>
-                {o.route_label ? <span className="text-[var(--muted)]"> · {routeNameIn(lang, o.route_label)}</span> : null}
-              </span>
-              <span className="font-data whitespace-nowrap text-[var(--muted)]">{formatDuration(o.duration_min)} ›</span>
-            </LangLink>
-          </li>
-        ))}
-      </ul>
+    <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex min-h-11 items-center justify-between gap-3 text-left text-[15px] font-bold"
+      >
+        <span>
+          {t("Tadiaľto vedú aj iné výlety")} <span className="font-normal text-[var(--muted)]">({trips.length})</span>
+        </span>
+        <span className="shrink-0 text-sm text-[var(--accent)]">{open ? `${t("Skryť")} ▴` : `${t("Ukázať")} ▾`}</span>
+      </button>
+      {open && (
+        <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+          {trips.map((o) => (
+            <li key={o.slug}>
+              <LangLink href={`/trasa/${o.slug}`} className="flex min-h-11 items-center gap-2.5 px-3 py-2 hover:bg-[var(--segment-bg)]">
+                <span className="flex min-w-0 flex-col leading-snug">
+                  <span className="text-[15px] font-bold">{o.name}</span>
+                  {o.route_label ? <span className="text-[13px] text-[var(--muted)]">{routeNameIn(lang, o.route_label)}</span> : null}
+                </span>
+                <span className="font-data ml-auto shrink-0 text-[16px]">{formatDuration(o.duration_min)}</span>
+                <span aria-hidden="true" className="text-[var(--muted)]">›</span>
+              </LangLink>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

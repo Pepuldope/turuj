@@ -254,7 +254,7 @@ export interface TripDetail extends TripSummary {
   routes?: RouteBrief[];
   /**
    * Trips of other places that walk by this place's goal, at most 3, the same on every route of the place:
-   * "Nenašli ste správnu cestu?" under the routes (pipeline/publish.py _attach_also_here; Peter, 2026-12-09).
+   * folded "Tadiaľto vedú aj iné výlety" under the routes (pipeline/publish.py _attach_also_here; Peter, 2026-12-09).
    */
   also_here?: AlsoHere[];
 }
