@@ -26,13 +26,13 @@ const STALE_MS = 30 * 60_000;
 /** The evening-before reminder is still welcome a few hours after 19:00, so a queue of them can spread over many runs. */
 const EVE_STALE_MS = 3 * 3600_000;
 /**
- * At most this many sends per run (a Worker may make only so many outgoing calls per run; the
- * evening reminders of everyone fall at 19:00). What is left stays in the table for the next run
- * five minutes later, so nothing is lost while it is still fresh.
+ * Outgoing calls one cron run may make (the free Workers plan allows 50 subrequests, and every D1 call
+ * counts too: outside review A17, 6 Dec 2026, a run fitted about 23 reminders, not 50). A push is one
+ * call, an evening reminder two (its forecast). Six are kept for the database work around them.
  */
-export const MAX_SENDS_PER_RUN = 50;
-/** Rows looked at per run: room for stale ones to be cleared without using up the sends. */
-const LOOK_AT = 200;
+export const CALLS_PER_RUN = 44;
+/** At most this many reminders are claimed in one run; what is left waits five minutes. */
+export const MAX_SENDS_PER_RUN = 40;
 
 const staleMs = (kind: string) => (kind === EVE ? EVE_STALE_MS : STALE_MS);
 
@@ -163,25 +163,46 @@ interface Row {
   message: string;
 }
 
-/** The cron's job: send what is due, forget what is stale or whose phone unsubscribed. */
+/** "Turn back" first, then the sunset one, then the evening before: a queue never pushes the urgent ones out (A18). */
+const KIND_ORDER = `CASE kind WHEN 'turn' THEN 0 WHEN 'sunset' THEN 1 ELSE 2 END`;
+
+/**
+ * The cron's job: send what is due, forget what is stale or whose phone unsubscribed. Stale rows go in
+ * one delete and due ones are claimed in one more (A17), so the run's calls go to the pushes; a send that
+ * failed, or that the call budget did not reach, goes back in the table while it is still fresh.
+ */
 export async function sendDue(db: D1Like, now = Date.now()): Promise<{ sent: number; dropped: number }> {
   await ensure(db);
-  const { results } = await db.prepare(`SELECT * FROM push_plan WHERE at <= ? ORDER BY at LIMIT ${LOOK_AT}`).bind(now + SEND_AHEAD_MS).all<Row>();
-  if (results.length === 0) return { sent: 0, dropped: 0 };
+  const stale = await db
+    .prepare(`DELETE FROM push_plan WHERE (kind != ? AND at < ?) OR (kind = ? AND at < ?) RETURNING endpoint`)
+    .bind(EVE, now - STALE_MS, EVE, now - EVE_STALE_MS)
+    .all();
+  const dropped0 = stale.results.length;
+  const due = await db
+    .prepare(
+      `DELETE FROM push_plan WHERE (endpoint, slug, kind) IN (SELECT endpoint, slug, kind FROM push_plan WHERE at <= ? ORDER BY ${KIND_ORDER}, at LIMIT ${MAX_SENDS_PER_RUN}) RETURNING *`
+    )
+    .bind(now + SEND_AHEAD_MS)
+    .all<Row>();
+  const rows = due.results.sort((a, b) => kindRank(a.kind) - kindRank(b.kind) || a.at - b.at);
+  if (rows.length === 0) return { sent: 0, dropped: dropped0 };
   const keys = await vapidKeys(db);
   let sent = 0;
-  let dropped = 0;
-  let attempts = 0;
-  for (const r of results) {
-    const stale = r.at < now - staleMs(r.kind);
-    // Over the cap: leave it in the table for the next run (stale ones above are still cleared).
-    if (!stale && attempts >= MAX_SENDS_PER_RUN) continue;
-    await db.prepare(`DELETE FROM push_plan WHERE endpoint = ? AND slug = ? AND kind = ?`).bind(r.endpoint, r.slug, r.kind).run();
-    if (stale) {
+  let dropped = dropped0;
+  let calls = 0;
+  const back: Row[] = [];
+  const gone = new Set<string>();
+  for (const r of rows) {
+    if (gone.has(r.endpoint)) {
       dropped++;
       continue;
     }
-    attempts++;
+    const cost = r.kind === EVE ? 2 : 1;
+    if (calls + cost > CALLS_PER_RUN) {
+      back.push(r);
+      continue;
+    }
+    calls += cost;
     let text = r.message;
     if (r.kind === EVE) {
       try {
@@ -195,8 +216,22 @@ export async function sendDue(db: D1Like, now = Date.now()): Promise<{ sent: num
     if (got === "ok") {
       sent++;
       if (r.kind === EVE) console.log("[push] eve sent");
-    }
-    if (got === "gone") await db.prepare(`DELETE FROM push_plan WHERE endpoint = ?`).bind(r.endpoint).run();
+    } else if (got === "gone") gone.add(r.endpoint);
+    else if (r.at >= now - staleMs(r.kind)) back.push(r);
+    else dropped++;
   }
+  const writes = [
+    ...back.map((r) =>
+      db
+        .prepare(`INSERT OR IGNORE INTO push_plan (endpoint, slug, kind, at, sub, message) VALUES (?, ?, ?, ?, ?, ?)`)
+        .bind(r.endpoint, r.slug, r.kind, r.at, r.sub, r.message)
+    ),
+    ...[...gone].map((e) => db.prepare(`DELETE FROM push_plan WHERE endpoint = ?`).bind(e)),
+  ];
+  if (writes.length > 0) await db.batch(writes);
   return { sent, dropped };
+}
+
+function kindRank(kind: string): number {
+  return kind === "turn" ? 0 : kind === "sunset" ? 1 : 2;
 }
