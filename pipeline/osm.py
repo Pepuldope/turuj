@@ -27,7 +27,8 @@ KST_COLOURS = {"red": "red", "blue": "blue", "green": "green", "yellow": "yellow
 NO_ACCESS = {"no", "private"}
 FOOT_OK = {"yes", "designated", "permissive"}
 # way tags kept for rule selectors (way_tags in fee-rules.json and closure-rules.json)
-WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee"}
+WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee",
+              "access:conditional", "foot:conditional"}
 # A path graded as a via ferrata (any grade but 0, "protected path, no gear") needs a ferrata set:
 # no trip walks it (Peter, 2026-11-24). highway=via_ferrata is not in WALK_HIGHWAYS at all.
 NO_GEAR_FERRATA = {None, "0"}
@@ -77,6 +78,9 @@ class OsmData:
     border: object = None  # shapely geometry of the country, or None
     data_at: str | None = None
     parking_dropped: list = field(default_factory=list)  # car parks reached only over closed roads (report)
+    # Ways of a route=via_ferrata relation (Kyseľ): (lats, lons) for the goal check; no trip walks them.
+    ferrata_lines: list = field(default_factory=list)
+    ferrata_dropped: list = field(default_factory=list)  # goals on a via ferrata (report)
 
 
 def kst_colour(tags):
@@ -106,6 +110,9 @@ def clean_name(t):
 # Gorges people walk through: Jánošíkove diery, Zejmarská roklina, Prielom Hornádu, Kyseľ (tiesňava).
 GORGE_WORDS = __import__("re").compile(r"roklin|tiesňav|diery|prielom|kaňon|soutěsk", __import__("re").I)
 VALLEYS = ("valley", "gully", "gorge", "canyon")
+# A valley drawn as a short stub (Vrátna dolina: 3 nodes at Starý dvor) says nothing about its length: not a gorge
+# unless its name or tags say so (report 37 L9).
+GORGE_MIN_M = 600
 GORGE_MAX_M = 4500  # a valley this short with an article is a gorge (Suchá Belá, Sokolia dolina); longer is a valley
 ROCKS = ("rock", "stone", "cliff", "arch", "rock_formation", "bare_rock")
 NOT_SIGHTS = ("historic", "building", "amenity", "man_made", "religion", "memorial", "railway", "leisure", "shop",
@@ -121,6 +128,10 @@ def main_tag(t):
 def destination_kind(t):
     name = t.get("name", "")
     low = name.lower()
+    if "ferrat" in low:
+        # a via ferrata is a climb, not a walk ("Via Ferrata Skalka (... Jánošíkove diery)"), whatever it is
+        # tagged as: "Via ferrata Sokolie skaly" is a viewpoint in OSM (report 38 J14, 11 Dec 2026)
+        return None
     if t.get("natural") == "peak":
         return "vrchol"
     if t.get("man_made") == "tower" and t.get("tower:type") == "observation":
@@ -142,13 +153,11 @@ def destination_kind(t):
         return "pleso"
     if t.get("natural") == "cave_entrance" and (t.get("show_cave") == "yes" or t.get("tourism") == "attraction" or t.get("fee")):
         return "jaskyna"
-    if "ferrat" in low:
-        return None  # a via ferrata is a climb, not a walk ("Via Ferrata Skalka (... Jánošíkove diery)")
     known = t.get("wikipedia") or t.get("wikidata")
     gorge_word = GORGE_WORDS.search(name) or GORGE_WORDS.search(t.get("wikipedia", ""))
     cirque = any(w in low for w in ("kotlin", "kotol"))  # "Kotlina pod Prielomom" is a Tatra cirque
     if t.get("natural") in VALLEYS and not cirque and (gorge_word or t.get("natural") in ("gorge", "canyon") or (
-            known and t.get("_len_m", 0) <= GORGE_MAX_M)):
+            known and GORGE_MIN_M <= t.get("_len_m", GORGE_MIN_M) <= GORGE_MAX_M)):
         return "roklina"
     if t.get("tourism") == "attraction" and gorge_word and t.get("natural") not in ("saddle", "peak"):
         return "roklina"  # Jánošíkove diery is mapped as one point
@@ -191,6 +200,9 @@ def food_kind(t):
 
 
 def stop_mode(t):
+    # A seasonal tourist road-train stop ("vláčik na Hrad", Čachtice) is no bus stop (report 37 L31)
+    if __import__("re").search(r"vláčik|vlacik|turistick\w* vlak", t.get("name", ""), __import__("re").I):
+        return None
     if t.get("railway") in ("station", "halt") and t.get("station") not in ("subway", "funicular"):
         return "vlak"
     if t.get("railway") == "tram_stop":
@@ -250,7 +262,8 @@ def parking_ok(t):
 def says_public(t):
     """A car park that says itself it is for the public (access=yes, a fee, an operator): kept whatever
     road it sits beside, since the roads' own tags are often less exact than the car park's."""
-    return car_access(t) in ("yes", "public", "destination", "permissive") or t.get("fee") == "yes" or bool(t.get("operator"))
+    return car_access(t) in ("yes", "public", "destination", "permissive") or t.get("fee") not in (None, "no") \
+        or bool(t.get("charge")) or bool(t.get("operator"))
 
 
 def _densify(lats, lons, step_m=20.0):
@@ -283,7 +296,10 @@ def drop_behind_closed_roads(parking, roads_open, roads_closed):
     opened = cKDTree(xy(*roads_open)) if roads_open[0] else None
     kept, dropped = [], []
     for f in parking:
-        if says_public(f.tags):
+        # Someone runs it (a fee, an operator): cars get there whatever the road's tags say (Garáž Hrad,
+        # Bratislava). A bare access=yes on the lot itself is not enough: Biely kríž's lot says access=yes
+        # but every road to it is motor_vehicle=private (outside logic check L4, 11 Dec 2026).
+        if f.tags.get("fee") not in (None, "no") or f.tags.get("charge") or f.tags.get("operator"):
             kept.append(f)
             continue
         p = xy([f.lat], [f.lon])[0]
@@ -293,6 +309,27 @@ def drop_behind_closed_roads(parking, roads_open, roads_closed):
             dropped.append(f)
         else:
             kept.append(f)
+    return kept, dropped
+
+
+FERRATA_GOAL_M = 60
+
+
+def drop_on_ferrata(destinations, ferrata_lines):
+    """Goals that are a via ferrata: a goal point, or either end of a goal line (a gorge), within
+    FERRATA_GOAL_M of a via ferrata's way (Kyseľ). Returns (kept, dropped)."""
+    from scipy.spatial import cKDTree
+
+    if not ferrata_lines:
+        return destinations, []
+    k = 111320.0 * np.cos(np.radians(48.7))
+    pts = [(lo * k, la * 110540.0) for lats, lons in ferrata_lines for la, lo in zip(*_densify(lats, lons))]
+    tree = cKDTree(pts)
+    kept, dropped = [], []
+    for kind, f in destinations:
+        probe = [(f.lat, f.lon)] + list((f.tags.get("_ends") or ()) if isinstance(f.tags, dict) else ())
+        near = any(tree.query((lo * k, la * 110540.0))[0] <= FERRATA_GOAL_M for la, lo in probe)
+        (dropped if near else kept).append((kind, f))
     return kept, dropped
 
 
@@ -322,10 +359,15 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
 
     # pass 1: hiking routes
     way_routes = {}
+    ferrata_ways = set()
     rel_goals = {}  # goals mapped as a relation (a castle as a multipolygon): placed after pass 2
     for r in osmium.FileProcessor(path, osmium.osm.RELATION):
         t = r.tags
-        if t.get("type") == "route" and t.get("route") in ("hiking", "foot"):
+        if t.get("type") == "route" and t.get("route") == "via_ferrata":
+            # Kyseľ (Slovenský raj) is mapped as a via ferrata route over ways with no ferrata grade: one way
+            # upstream, helmet and ferrata set compulsory (outside logic check L3, 11 Dec 2026).
+            ferrata_ways.update(m.ref for m in r.members if m.type == "w")
+        elif t.get("type") == "route" and t.get("route") in ("hiking", "foot"):
             idx = len(data.routes)
             data.routes.append(dict(id=r.id, ref=t.get("ref"), colour=kst_colour(t), name=t.get("name")))
             for m in r.members:
@@ -365,7 +407,9 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
             return
         if t.get("tourism") == "information" and t.get("information") == "guidepost":
             data.guideposts.append(f)
-            return
+            # Stoh's summit node is a peak and a guidepost at once: still a goal (report 37 L11)
+            if not (name and destination_kind(t)):
+                return
         if t.get("highway") == "trailhead":
             data.trailheads.append(f)
         if parking_ok(t):
@@ -413,7 +457,7 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
         walk = hw in WALK_HIGHWAYS
         feature = hw is None and ("name" in t or t.get("amenity") == "parking")
         marked = o.id in way_routes
-        if not (walk or feature or marked):
+        if not (walk or feature or marked or o.id in ferrata_ways):
             continue
         try:
             lats = np.array([n.lat for n in o.nodes])
@@ -426,7 +470,7 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
         walked = False
         if walk and in_box:
             access_blocked = t.get("access") in NO_ACCESS and t.get("foot") not in FOOT_OK
-            ferrata = t.get("via_ferrata_scale") not in NO_GEAR_FERRATA
+            ferrata = t.get("via_ferrata_scale") not in NO_GEAR_FERRATA or o.id in ferrata_ways
             if not access_blocked and not ferrata and t.get("foot") != "no" and t.get("area") != "yes":
                 ow_tag = t.get("oneway:foot") or (t.get("oneway") if hw in FOOTPATHS else None)
                 oneway = 1 if ow_tag in ("yes", "1", "true") else -1 if ow_tag == "-1" else 0
@@ -442,6 +486,8 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
                     tags=frozenset(f"{k}={t.get(k)}" for k in WATCH_TAGS if k in t),
                 ))
                 walked = True
+        if o.id in ferrata_ways and len(lats) >= 2:
+            data.ferrata_lines.append((lats, lons))
         if marked and in_box and not walked:
             data.marked_lines.append((lats, lons, way_routes[o.id]))
         if feature:
@@ -455,6 +501,7 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
             add_feature(o, float(lats.mean()), float(lons.mean()), f"way/{o.id}", extra)
 
     data.parking, data.parking_dropped = drop_behind_closed_roads(data.parking, roads_open, roads_closed)
+    data.destinations, data.ferrata_dropped = drop_on_ferrata(data.destinations, data.ferrata_lines)
 
     # pass 3: where the relation goals are (the centre of their member ways, or their label node)
     if rel_goals:

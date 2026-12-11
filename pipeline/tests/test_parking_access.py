@@ -35,3 +35,13 @@ def test_a_lot_between_an_open_and_a_closed_road_stays():
     mid = lot("way/2", 48.14018, 17.1000)  # ~13 m from the closed road, ~20 m from the open one
     kept, dropped = drop_behind_closed_roads([mid], open_road, closed_road)
     assert kept == [mid] and dropped == []
+
+
+def test_a_lot_that_only_says_access_yes_behind_closed_roads_is_dropped():
+    # Biely kríž: the lot polygon says access=yes, but every road to it is motor_vehicle=private (report 37 L4)
+    open_road = ([48.1400] * 11, [17.0990 + 0.0002 * i for i in range(11)])
+    closed_road = ([48.1425] * 11, [17.0990 + 0.0002 * i for i in range(11)])
+    bare = lot("way/1109742927", 48.14265, 17.1000, access="yes")
+    run = lot("way/3", 48.14265, 17.1010, access="yes", operator="Lesy SR")
+    kept, dropped = drop_behind_closed_roads([bare, run], open_road, closed_road)
+    assert [f.osm for f in dropped] == ["way/1109742927"] and [f.osm for f in kept] == ["way/3"]

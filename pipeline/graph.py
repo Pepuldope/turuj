@@ -34,7 +34,9 @@ class Graph:
             self.lat[idx] = w.lats
             self.lon[idx] = w.lons
             marked = bool(w.routes)
-            if w.sac >= 5 or (w.sac == 4 and not marked):
+            # A marked T5 trail with chains (Veľký Rozsutec from Medziholie) is walked; unmarked T4-T5 and any T6
+            # are not (report 37 L10). Trips over T4+ are rated hard (trips.py).
+            if w.sac >= 6 or (w.sac >= 4 and not marked):
                 continue
             if marked:
                 marked_idx.append(idx)
