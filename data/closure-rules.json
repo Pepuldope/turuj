@@ -620,7 +620,7 @@
     },
     {
       "id": "ssj-belianska-demanovska",
-      "reason": "Belianska jaskyňa a Demänovská jaskyňa slobody sú zatvorené od 16. novembra do 31. decembra. Mimo toho sú v pondelok zatvorené; posledný vstup je okolo 14:00.",
+      "reason": "Belianska jaskyňa a Demänovská jaskyňa slobody sú zatvorené od 16. novembra do 31. decembra. Mimo toho sú v pondelok zatvorené; posledný vstup je okolo 14:00. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-11-16",
       "ends_on": "2026-12-31",
@@ -642,7 +642,7 @@
     },
     {
       "id": "ssj-bystrianska",
-      "reason": "Bystrianska jaskyňa je zatvorená v novembri a decembri. Mimo toho je v pondelok zatvorená.",
+      "reason": "Bystrianska jaskyňa je zatvorená v novembri a decembri. Mimo toho je v pondelok zatvorená. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-11-01",
       "ends_on": "2026-12-31",
@@ -663,7 +663,7 @@
     },
     {
       "id": "ssj-harmanecka",
-      "reason": "Harmanecká jaskyňa je zatvorená od novembra do apríla. V sezóne je v pondelok zatvorená.",
+      "reason": "Harmanecká jaskyňa je zatvorená od novembra do apríla. V sezóne je v pondelok zatvorená. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-11-01",
       "ends_on": "2027-04-30",
@@ -684,7 +684,7 @@
     },
     {
       "id": "ssj-dobsinska",
-      "reason": "Dobšinská ľadová jaskyňa je otvorená len od 15. mája do 15. septembra. V sezóne je v pondelok zatvorená.",
+      "reason": "Dobšinská ľadová jaskyňa je otvorená len od 15. mája do 15. septembra. V sezóne je v pondelok zatvorená. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-09-16",
       "ends_on": "2027-05-14",
@@ -705,7 +705,7 @@
     },
     {
       "id": "ssj-domica",
-      "reason": "Jaskyňa Domica je zatvorená v decembri a januári. V sezóne je v pondelok zatvorená.",
+      "reason": "Jaskyňa Domica je zatvorená v decembri a januári. V sezóne je v pondelok zatvorená. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-12-01",
       "ends_on": "2027-01-31",
@@ -726,7 +726,7 @@
     },
     {
       "id": "ssj-leto",
-      "reason": "Gombasecká, Jasovská, Ochtinská aragonitová jaskyňa a Driny sú otvorené od 1. apríla do 31. októbra. V sezóne sú v pondelok zatvorené.",
+      "reason": "Gombasecká, Jasovská, Ochtinská aragonitová jaskyňa a Driny sú otvorené od 1. apríla do 31. októbra. V sezóne sú v pondelok zatvorené. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-11-01",
       "ends_on": "2027-03-31",
@@ -750,7 +750,7 @@
     },
     {
       "id": "hrad-cachtice-rekonstrukcia",
-      "reason": "Čachtický hrad je od 5. októbra 2026 zatvorený pre rekonštrukciu, do odvolania.",
+      "reason": "Čachtický hrad je od 5. októbra 2026 zatvorený pre rekonštrukciu, do odvolania. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "jednorazova",
       "starts_on": "2026-10-05",
       "ends_on": "9999-12-31",
@@ -771,7 +771,7 @@
     },
     {
       "id": "hrad-strecno-zima",
-      "reason": "Hrad Strečno je zatvorený od novembra do marca.",
+      "reason": "Hrad Strečno je zatvorený od novembra do marca. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-11-01",
       "ends_on": "2027-03-31",
@@ -792,7 +792,7 @@
     },
     {
       "id": "hrad-beckov-zima",
-      "reason": "Hrad Beckov je zatvorený v decembri a januári.",
+      "reason": "Hrad Beckov je zatvorený v decembri a januári. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-12-01",
       "ends_on": "2027-01-31",
@@ -813,7 +813,7 @@
     },
     {
       "id": "hrad-spissky-zima",
-      "reason": "Spišský hrad je zatvorený od 27. novembra do 25. februára.",
+      "reason": "Spišský hrad je zatvorený od 27. novembra do 25. februára. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
       "kind": "rocna",
       "starts_on": "2026-11-27",
       "ends_on": "2027-02-25",
