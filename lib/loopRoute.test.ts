@@ -1,17 +1,35 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isRound, loopPartner, loopTrip, orderRoutes, sameWalk } from "@/lib/loopRoute";
 import type { RouteBrief, TripDetail } from "@/lib/tripSchema";
 
-const read = (slug: string) => JSON.parse(readFileSync(join(process.cwd(), "public", "data", "trips", `${slug}.json`), "utf8")) as TripDetail;
+const dir = join(process.cwd(), "public", "data", "trips");
+const read = (slug: string) => JSON.parse(readFileSync(join(dir, `${slug}.json`), "utf8")) as TripDetail;
+
+/** A place with a hike and another route back from the same start. Rozhľadňa Dúbravka first; any other
+ *  place when a rebuild routes it differently (routing weights change, Peter 11 Dec 2026). */
+function loopPair(): { place: string; hike: string; other: string } {
+  const places = ["rozhladna-dubravka", ...readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))];
+  for (const place of places) {
+    if (!existsSync(join(dir, `${place}.json`))) continue;
+    const t = read(place);
+    if (!t.routes || t.variant_of) continue;
+    for (const r of t.routes) {
+      const p = loopPartner(r.slug, t.routes);
+      if (p && p.start_name === r.start_name && existsSync(join(dir, `${p.slug}.json`)) && existsSync(join(dir, `${r.slug}.json`)))
+        return { place, hike: r.slug, other: p.slug };
+    }
+  }
+  throw new Error("no place with a loop");
+}
 
 describe("loop routes", () => {
   it("come back by another route from the same start", () => {
-    const routes = read("rozhladna-dubravka").routes!;
-    // Found by the start, not by slug: which route is the main one can change (C281 made short visits main).
-    const other = routes.find((r) => r.slug === "rozhladna-dubravka-kubra-kyselka-ina-cesta")!;
-    const hike = routes.find((r) => r !== other && r.start_name === other.start_name)!;
+    const pair = loopPair();
+    const routes = read(pair.place).routes!;
+    const other = routes.find((r) => r.slug === pair.other)!;
+    const hike = routes.find((r) => r.slug === pair.hike)!;
     expect(loopPartner(hike.slug, routes)?.slug).toBe(other.slug);
     // A route from another start is never a way back (the short visit from the upper car park was one
     // until C282 kept short visits to castles and caves; any other start checks the same thing).
@@ -22,9 +40,9 @@ describe("loop routes", () => {
   });
 
   it("go up one way and down the other, counted like the trip it starts from", () => {
-    const other = read("rozhladna-dubravka-kubra-kyselka-ina-cesta");
-    const hike = read("rozhladna-dubravka").routes!.find((r) => r.slug !== other.slug && r.start_name === other.start.name)!;
-    const own = read(hike.slug);
+    const pair = loopPair();
+    const other = read(pair.other);
+    const own = read(pair.hike);
     const loop = loopTrip(own, other);
     expect(loop.route).toBe("okruh");
     expect(loop.path).toHaveLength(own.path.length + other.path.length - 1);
