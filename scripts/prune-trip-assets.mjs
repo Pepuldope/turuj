@@ -35,12 +35,22 @@ export function loadedEnough(rows, files) {
   return Number.isInteger(rows) && rows >= files - TOLERANCE;
 }
 
-function rowsInDatabase() {
-  const out = execFileSync("npx", ["wrangler", "d1", "execute", DATABASE, "--remote", "--json", "--command", "SELECT COUNT(*) AS n FROM trip_json"], {
+/**
+ * The slugs D1 can serve (a finished body), so only those files go: a trip added since the last load
+ * keeps its static file instead of answering 404 (outside review A61, 6 Dec 2026).
+ */
+function slugsInDatabase() {
+  const out = execFileSync("npx", ["wrangler", "d1", "execute", DATABASE, "--remote", "--json", "--command", "SELECT slug FROM trip_json WHERE hash <> ''"], {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: 64 * 1024 * 1024,
   });
-  return Number(JSON.parse(out)[0].results[0].n);
+  return new Set(JSON.parse(out)[0].results.map((r) => r.slug));
+}
+
+/** The files to drop: those whose trip D1 holds. */
+export function prunable(files, held) {
+  return files.filter((f) => held.has(f.slice(0, -5)));
 }
 
 function main(argv) {
@@ -53,19 +63,33 @@ function main(argv) {
   const keepFile = arg("--keep");
   const keep = new Set(keepFile && existsSync(keepFile) ? readFileSync(keepFile, "utf8").split(/\s+/).filter(Boolean) : []);
   const files = readdirSync(dir).filter((f) => isTripFile(f) && !keep.has(f.slice(0, -5)));
-  let rows;
+  let held;
   try {
-    rows = arg("--db-count") !== undefined ? Number(arg("--db-count")) : rowsInDatabase();
+    // --db-count N (tests, by hand): N rows assumed to hold every file; --db-slugs <file>: the slugs, one per line.
+    const slugsFile = arg("--db-slugs");
+    held =
+      slugsFile !== undefined
+        ? new Set(readFileSync(slugsFile, "utf8").split(/\s+/).filter(Boolean))
+        : arg("--db-count") !== undefined
+          ? Number(arg("--db-count"))
+          : slugsInDatabase();
   } catch (err) {
-    console.error(`Not pruning: could not count trip_json rows in D1 (${String(err.message ?? err).split("\n")[0]}).`);
+    console.error(`Not pruning: could not read trip_json in D1 (${String(err.message ?? err).split("\n")[0]}).`);
     return 1;
   }
+  const rows = typeof held === "number" ? held : held.size;
   if (!loadedEnough(rows, files.length)) {
     console.error(`Not pruning: D1's trip_json has ${rows} rows, ${files.length} trip files would go (run the Trip database workflow first).`);
     return 1;
   }
-  for (const f of files) rmSync(join(dir, f));
-  console.log(`Pruned ${files.length} trip files from ${dir}; D1 holds ${rows} (they are served by the Worker).` + (keep.size ? ` Kept ${keep.size} the branch changed.` : ""));
+  const drop = typeof held === "number" ? files : prunable(files, held);
+  for (const f of drop) rmSync(join(dir, f));
+  const missing = files.length - drop.length;
+  console.log(
+    `Pruned ${drop.length} trip files from ${dir}; D1 holds ${rows} (they are served by the Worker).` +
+      (missing ? ` Kept ${missing} D1 doesn't have yet.` : "") +
+      (keep.size ? ` Kept ${keep.size} the branch changed.` : "")
+  );
   return 0;
 }
 

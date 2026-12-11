@@ -9,22 +9,26 @@ import type { TripStop } from "@/lib/tripStops";
 export type SyncKind = "plan" | "visit";
 /** One item as it travels: `body` is absent when the sender only states which version it has. */
 export interface WireItem { key: string; at: number; gone?: true; body?: unknown }
-export interface SyncRequest { partial?: boolean; plans?: WireItem[]; visits?: WireItem[] }
+/** `check`: the account's version (rev) the device last saw; a request with only that asks "anything new?" (outside review A62). */
+export interface SyncRequest { partial?: boolean; plans?: WireItem[]; visits?: WireItem[]; check?: number }
 export interface KindAnswer { send: WireItem[]; want: string[]; at: Record<string, number> }
-export interface SyncAnswer { ok: true; now: number; more: boolean; plans: KindAnswer; visits: KindAnswer }
+/** `rev`: the account's version after this exchange (absent from servers before review A62). */
+export interface SyncAnswer { ok: true; now: number; more: boolean; plans: KindAnswer; visits: KindAnswer; rev?: number }
+/** The answer to a `check` request: `same` when nothing changed since that version. */
+export interface CheckAnswer { ok: true; same: boolean; rev: number }
 /** What the server holds for one item, without the body. */
 export interface Held { at: number; gone: boolean; size: number }
 
 export const MAX_PLANS = 300;
 export const MAX_VISITS = 3000;
-/** Characters of one plan's JSON. The largest trip file is 46 kB (25 Nov 2026); a saved plan adds the height profile and stays under about 150 kB. */
-export const MAX_PLAN_BODY = 600_000;
+/** Characters of one plan's JSON. The largest trip file is 46 kB (25 Nov 2026); a saved plan adds the height profile and stays under about 150 kB. Was 600 kB before outside review A19. */
+export const MAX_PLAN_BODY = 300_000;
 /** Characters of one visit's JSON: a visit with its start place and up to 20 stops. */
 export const MAX_VISIT_BODY = 6_000;
-/** Characters of one request. */
-export const MAX_REQUEST = 2_000_000;
+/** Characters of one request: the device's budget of bodies, or one plan over it, and every item named without its body. Was 2 MB before outside review A19. */
+export const MAX_REQUEST = 800_000;
 /** Characters of bodies in one answer; the rest comes on the next round. */
-export const SEND_BUDGET = 1_000_000;
+export const SEND_BUDGET = 300_000;
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,119}$/;
 /** A plan's key: the route's slug, or for one more plan of the same route the slug, "--" and a short base-36 stamp (C235). */
@@ -73,14 +77,22 @@ export function cleanHow(raw: unknown): VisitHow | undefined {
 
 /** A normalised copy of one incoming item, or null when it is not valid. */
 export function cleanItem(kind: SyncKind, raw: unknown, now: number): WireItem | null {
+  return cleanItemText(kind, raw, now)?.item ?? null;
+}
+
+/**
+ * cleanItem with the body's JSON as it will be stored, made once (outside review A19, 6 Dec 2026):
+ * the size check and the database write share the same text.
+ */
+export function cleanItemText(kind: SyncKind, raw: unknown, now: number): { item: WireItem; text: string | null } | null {
   if (!isObject(raw)) return null;
   const { key, at } = raw;
   if (typeof key !== "string" || !(kind === "plan" ? PLAN_KEY : VISIT_KEY).test(key)) return null;
   if (typeof at !== "number" || !Number.isInteger(at) || at <= 0) return null;
   // A phone with a wrong clock must not win for ever.
   const clamped = Math.min(at, now);
-  if (raw.gone === true) return { key, at: clamped, gone: true };
-  if (raw.body === undefined) return { key, at: clamped };
+  if (raw.gone === true) return { item: { key, at: clamped, gone: true }, text: null };
+  if (raw.body === undefined) return { item: { key, at: clamped }, text: null };
   if (!isObject(raw.body)) return null;
   const b = raw.body;
   if (kind === "plan") {
@@ -89,8 +101,9 @@ export function cleanItem(kind: SyncKind, raw: unknown, now: number): WireItem |
     if (b.key === undefined ? b.slug !== key : b.key !== key || !key.startsWith(`${b.slug}--`)) return null;
     const body: Record<string, unknown> = { ...b };
     for (const f of DEVICE_ONLY) delete body[f];
-    if (JSON.stringify(body).length > MAX_PLAN_BODY) return null;
-    return { key, at: clamped, body };
+    const json = JSON.stringify(body);
+    if (json.length > MAX_PLAN_BODY) return null;
+    return { item: { key, at: clamped, body }, text: json };
   }
   const { slug, route, name, date, from } = b;
   // The place can be empty: a plan saved before visits existed does not know its place yet.
@@ -103,8 +116,9 @@ export function cleanItem(kind: SyncKind, raw: unknown, now: number): WireItem |
   // A `how` that is not fit is dropped alone; the visit itself still counts.
   const how = cleanHow(b.how);
   const body = { slug, route, name, date, from, ...(how ? { how } : {}) };
-  if (JSON.stringify(body).length > MAX_VISIT_BODY) return null;
-  return { key, at: clamped, body };
+  const json = JSON.stringify(body);
+  if (json.length > MAX_VISIT_BODY) return null;
+  return { item: { key, at: clamped, body }, text: json };
 }
 
 /**

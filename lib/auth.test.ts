@@ -61,6 +61,13 @@ describe("email code", () => {
     expect(await auth.checkLoginCode("a@b.sk", "123456")).toBe("expired");
   });
 
+  it("counts parallel guesses: no more than CODE_TRIES are checked (review A14)", async () => {
+    expect(await auth.newLoginCode("r@b.sk", "123456")).toBe("ok");
+    const answers = await Promise.all(Array.from({ length: 12 }, () => auth.checkLoginCode("r@b.sk", "000000")));
+    expect(answers.filter((a) => a === "wrong").length).toBeLessThan(auth.CODE_TRIES);
+    expect(await auth.checkLoginCode("r@b.sk", "123456")).toBe("expired");
+  });
+
   it("ends the code after too many wrong tries", async () => {
     expect(await auth.newLoginCode("c@b.sk", "123456")).toBe("ok");
     for (let i = 1; i < auth.CODE_TRIES; i++) expect(await auth.checkLoginCode("c@b.sk", "000000")).toBe("wrong");
@@ -116,7 +123,8 @@ describe("passwords", () => {
 
   it("signs in with the password, and waits after too many wrong ones", async () => {
     const a = await auth.accountFor("p@b.sk");
-    expect(await auth.passwordLogin("p@b.sk", "whatever1")).toEqual({ ok: false, why: "nopw" });
+    // No password yet answers like a wrong one: the form doesn't tell which emails have accounts (review A46).
+    expect(await auth.passwordLogin("p@b.sk", "whatever1")).toEqual({ ok: false, why: "wrong" });
     await auth.setPassword(a.id, "spravne-heslo");
     expect(await auth.passwordLogin("nikto@b.sk", "spravne-heslo")).toEqual({ ok: false, why: "wrong" });
     expect(await auth.passwordLogin("p@b.sk", "spravne-heslo")).toMatchObject({ ok: true, account: { id: a.id } });

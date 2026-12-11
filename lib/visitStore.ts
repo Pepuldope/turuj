@@ -64,9 +64,14 @@ async function prepared(db: D1Like): Promise<void> {
   return ready;
 }
 
-/** Moves finished months into visit_month and deletes their raw rows and salts. */
-async function closeOutFinishedMonths(db: D1Like, currentMonth: string): Promise<void> {
+/**
+ * Moves finished months into visit_month and deletes their raw rows and salts. Run by the hourly cron
+ * (lib/cleanup.ts), not on visits: on every cold Worker it scanned all of visit_day twice (outside review
+ * A29, 6 Dec 2026).
+ */
+export async function closeOutFinishedMonths(db: D1Like, currentMonth: string): Promise<void> {
   if (lastCloseOut === currentMonth) return;
+  await prepared(db);
   await db.batch([
     // OR IGNORE: a month is closed once. A visit that slipped in just after
     // midnight on another server must not replace the month's totals.
@@ -91,7 +96,6 @@ export async function monthSalt(month: string): Promise<string | null> {
   const db = await getDb();
   if (!db) return null;
   await prepared(db);
-  await closeOutFinishedMonths(db, month);
   // A month already closed out gets no new key (and so no new rows).
   const closed = await db.prepare(`SELECT 1 FROM visit_month WHERE month = ?1`).bind(month).first();
   if (closed) return null;

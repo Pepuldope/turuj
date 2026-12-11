@@ -27,7 +27,9 @@ concurrency:
 jobs:
   load:
     runs-on: ubuntu-latest
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # A data workflow's run only counts when it ran on this repository's own main, not for a pull request
+    # (a fork may call its branch main too): outside review A44, 6 Dec 2026.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
     env:
       # Whether the Cloudflare secrets exist; the token itself is handed only to the steps that
       # run wrangler, never to package installs (whose install scripts could read it).

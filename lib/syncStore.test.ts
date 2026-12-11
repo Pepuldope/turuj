@@ -160,12 +160,17 @@ describe("how on a stored visit", () => {
 describe("the most items an account may hold", () => {
   const small = { plan: 3, visit: 3 };
   it("refuses new keys when full but still updates and deletes existing ones", async () => {
-    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), gone("c", 1)] }, NOW, small);
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), plan("e", 1)] }, NOW, small);
     const a = await store.syncAccount(acc, { plans: [plan("d", 5), plan("a", 9, { date: "2030-01-01" }), gone("b", 9)] }, NOW, small);
-    expect(rows(acc).map((r) => r.key)).toEqual(["a", "b", "c"]);
+    expect(rows(acc).map((r) => r.key)).toEqual(["a", "b", "e"]);
     expect(JSON.parse(rows(acc)[0].body ?? "{}").date).toBe("2030-01-01");
     expect(rows(acc)[1].gone).toBe(1);
     expect(a.plans.at).toEqual({});
+  });
+  it("counts live items, not deletion marks, toward the maximum (review A50)", async () => {
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), gone("c", 1)] }, NOW, small);
+    await store.syncAccount(acc, { plans: [plan("d", 5)] }, NOW, small);
+    expect(rows(acc).map((r) => r.key)).toEqual(["a", "b", "c", "d"]);
   });
   it("ignores the items of a list past the maximum", async () => {
     await store.syncAccount(acc, { plans: ["a", "b", "c", "d", "e"].map((k) => plan(k, 1)) }, NOW, small);
@@ -175,7 +180,7 @@ describe("the most items an account may hold", () => {
 
 describe("the size of one answer", () => {
   it("stops adding bodies past the budget and says there is more", async () => {
-    const pad = "x".repeat(300_000 - 200);
+    const pad = "x".repeat(100_000 - 200);
     const items = ["a", "b", "c", "d", "e"].map((k, i) => plan(k, 10 + i, { pad }));
     await store.syncAccount(acc, { plans: items }, NOW);
     const first = await store.syncAccount(acc, { plans: [] }, NOW);
@@ -220,5 +225,17 @@ describe("deleting an account and totals", () => {
     expect(await store.syncTotals()).toBeNull();
     await expect(store.syncAccount(acc, {}, NOW)).rejects.toThrow("no database");
     db = keep;
+  });
+});
+
+describe("anything new? (review A62)", () => {
+  it("answers same until something is written, and a quiet sync keeps the version", async () => {
+    const first = await store.syncAccount(acc, { plans: [plan("a", 1)] }, NOW);
+    expect(first.rev).toBe(1);
+    expect(await store.checkAccount(acc, 1)).toEqual({ ok: true, same: true, rev: 1 });
+    const quiet = await store.syncAccount(acc, { plans: [{ key: "a", at: 1 }] }, NOW);
+    expect(quiet.rev).toBe(1);
+    await store.syncAccount(acc, { plans: [plan("b", 2)] }, NOW);
+    expect(await store.checkAccount(acc, 1)).toEqual({ ok: true, same: false, rev: 2 });
   });
 });

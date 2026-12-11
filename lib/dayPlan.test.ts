@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { outsideDaylight, approachMin, atDayMinute, COMFORT_MARGIN_MIN, hikeMinutes, planDay, SAFE_MARGIN_MIN } from "./dayPlan";
+import { clock as clockSk, wallClock, zonedDate } from "@/lib/zoned";
+// Slovak wall-clock dates whatever the machine's zone (outside review A37); months counted from 0 like Date.
+const sk = (y: number, m: number, d: number, h = 0, mi = 0) => zonedDate(y, m + 1, d, h, mi);
+
 
 const BRATISLAVA = { lat: 48.1486, lon: 17.1077 };
 const MIN = 60000;
 
 function hhmm(d: Date): string {
-  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  return clockSk(d);
 }
 
 describe("planDay", () => {
@@ -37,9 +41,10 @@ describe("planDay", () => {
     expect(planDay({ ...input, start: hhmm(late) })!.verdict).toBe("tight");
   });
 
-  it("kids walk 1.3x slower, rounded to 5 min", () => {
+  it("kids walk 1.3x slower, rounded up to 5 min (review A64)", () => {
     expect(hikeMinutes(120, false)).toBe(120);
-    expect(hikeMinutes(120, true)).toBe(155);
+    // 156 min is never shown as 155.
+    expect(hikeMinutes(120, true)).toBe(160);
     expect(hikeMinutes(100, true)).toBe(130);
   });
 
@@ -100,7 +105,7 @@ describe("planDay", () => {
     expect(hhmm(atDayMinute("2026-10-25", 13 * 60 + 5))).toBe("13:05");
     expect(hhmm(atDayMinute("2026-03-29", 2))).toBe("00:02");
     const late = atDayMinute("2026-10-25", 24 * 60 + 30);
-    expect([late.getDate(), hhmm(late)]).toEqual([26, "00:30"]);
+    expect([wallClock(late).d, hhmm(late)]).toEqual([26, "00:30"]);
   });
 
   it("rejects malformed input", () => {
@@ -121,8 +126,8 @@ describe("approachMin", () => {
 });
 
 describe("outsideDaylight", () => {
-  const sunset = new Date(2026, 9, 10, 17, 0);
-  const at = (h: number) => new Date(2026, 9, 10, h, 0);
+  const sunset = sk(2026, 9, 10, 17, 0);
+  const at = (h: number) => sk(2026, 9, 10, h, 0);
   it("is late when the hike ends after sunset, even if it also started in the dark", () => {
     expect(outsideDaylight({ hikeEnd: at(18), sunset, startsInDark: false })).toBe("late");
     expect(outsideDaylight({ hikeEnd: at(18), sunset, startsInDark: true })).toBe("late");
