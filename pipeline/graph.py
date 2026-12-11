@@ -30,6 +30,9 @@ def way_cost(w, costs=None):
 
 class Graph:
     def __init__(self, osm, costs=None):
+        # Search limits are in cost units (weighted metres). Dearer roads would shrink how far a search
+        # reaches and lose places only reached by road, so limits grow with the dearest cost (pipeline/trips.py).
+        self.cost_scale = max([1.0] + [v / ROAD for k, v in (costs or {}).items() if k != "marked_road_factor"])
         self.routes = osm.routes
         ways = osm.ways
         all_nodes = np.concatenate([w.nodes for w in ways]) if ways else np.zeros(0, np.int64)

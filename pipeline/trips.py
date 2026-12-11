@@ -731,7 +731,7 @@ class TripBuilder:
         # Routes turned down only by the 9-hour cap with the walk from the car park or stop (fit_walk_cap):
         # a castle or show cave keeps its car-park visit even when every hike to it is that long.
         self.capped_routes = []
-        dist, succ = self.g.costs_to(target, ROUTE_LIMIT)
+        dist, succ = self.g.costs_to(target, ROUTE_LIMIT * self.g.cost_scale)
         costs = dist[th_nodes]
         if not np.isfinite(costs).any():
             return [], "no trailhead within reach"
@@ -1232,7 +1232,7 @@ class TripBuilder:
             old = g.G.data[pos].copy()
             g.G.data[pos] = old * self.t.get("alt_penalty", 4.0)
             try:
-                dist, pred = g.costs_from(st.node, ROUTE_LIMIT * 2)
+                dist, pred = g.costs_from(st.node, ROUTE_LIMIT * 2 * self.g.cost_scale)
             finally:
                 g.G.data[pos] = old
             if not np.isfinite(dist[target]):
@@ -1406,7 +1406,7 @@ class TripBuilder:
             return None
         # Same preference for marked trails as every other trip: plain shortest paths cut through
         # unmarked forest tracks (Vysoká z Kuchyne ran half its length off the marked trails).
-        dist, succ = self.g.costs_to(d_node, ROUTE_LIMIT * 2)
+        dist, succ = self.g.costs_to(d_node, ROUTE_LIMIT * 2 * self.g.cost_scale)
         out_path = self.g.walk_to_target(succ, s_node, d_node) if np.isfinite(dist[s_node]) else None
         if out_path is None:
             self.report["regression"].append(dict(slug=p["slug"], error="no path"))
@@ -1494,7 +1494,7 @@ class TripBuilder:
             if back_path is None:
                 return self._reject("loop does not meet the way up")
         if back_path is None and g.has_oneway(out_path):
-            dist, pred = g.costs_from(out_path[-1], ROUTE_LIMIT * 2)
+            dist, pred = g.costs_from(out_path[-1], ROUTE_LIMIT * 2 * self.g.cost_scale)
             back_path = g.walk_from_source(pred, out_path[-1], out_path[0]) if np.isfinite(dist[out_path[0]]) else None
             if back_path is None:
                 return self._reject("one-way path without a way back")
