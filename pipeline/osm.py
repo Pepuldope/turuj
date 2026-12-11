@@ -110,6 +110,9 @@ def clean_name(t):
 # Gorges people walk through: Jánošíkove diery, Zejmarská roklina, Prielom Hornádu, Kyseľ (tiesňava).
 GORGE_WORDS = __import__("re").compile(r"roklin|tiesňav|diery|prielom|kaňon|soutěsk", __import__("re").I)
 VALLEYS = ("valley", "gully", "gorge", "canyon")
+# A valley drawn as a short stub (Vrátna dolina: 3 nodes at Starý dvor) says nothing about its length: not a gorge
+# unless its name or tags say so (report 37 L9).
+GORGE_MIN_M = 600
 GORGE_MAX_M = 4500  # a valley this short with an article is a gorge (Suchá Belá, Sokolia dolina); longer is a valley
 ROCKS = ("rock", "stone", "cliff", "arch", "rock_formation", "bare_rock")
 NOT_SIGHTS = ("historic", "building", "amenity", "man_made", "religion", "memorial", "railway", "leisure", "shop",
@@ -154,7 +157,7 @@ def destination_kind(t):
     gorge_word = GORGE_WORDS.search(name) or GORGE_WORDS.search(t.get("wikipedia", ""))
     cirque = any(w in low for w in ("kotlin", "kotol"))  # "Kotlina pod Prielomom" is a Tatra cirque
     if t.get("natural") in VALLEYS and not cirque and (gorge_word or t.get("natural") in ("gorge", "canyon") or (
-            known and t.get("_len_m", 0) <= GORGE_MAX_M)):
+            known and GORGE_MIN_M <= t.get("_len_m", GORGE_MIN_M) <= GORGE_MAX_M)):
         return "roklina"
     if t.get("tourism") == "attraction" and gorge_word and t.get("natural") not in ("saddle", "peak"):
         return "roklina"  # Jánošíkove diery is mapped as one point
@@ -197,6 +200,9 @@ def food_kind(t):
 
 
 def stop_mode(t):
+    # A seasonal tourist road-train stop ("vláčik na Hrad", Čachtice) is no bus stop (report 37 L31)
+    if __import__("re").search(r"vláčik|vlacik|turistick\w* vlak", t.get("name", ""), __import__("re").I):
+        return None
     if t.get("railway") in ("station", "halt") and t.get("station") not in ("subway", "funicular"):
         return "vlak"
     if t.get("railway") == "tram_stop":
@@ -256,7 +262,8 @@ def parking_ok(t):
 def says_public(t):
     """A car park that says itself it is for the public (access=yes, a fee, an operator): kept whatever
     road it sits beside, since the roads' own tags are often less exact than the car park's."""
-    return car_access(t) in ("yes", "public", "destination", "permissive") or t.get("fee") == "yes" or bool(t.get("operator"))
+    return car_access(t) in ("yes", "public", "destination", "permissive") or t.get("fee") not in (None, "no") \
+        or bool(t.get("charge")) or bool(t.get("operator"))
 
 
 def _densify(lats, lons, step_m=20.0):
@@ -400,7 +407,9 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
             return
         if t.get("tourism") == "information" and t.get("information") == "guidepost":
             data.guideposts.append(f)
-            return
+            # Stoh's summit node is a peak and a guidepost at once: still a goal (report 37 L11)
+            if not (name and destination_kind(t)):
+                return
         if t.get("highway") == "trailhead":
             data.trailheads.append(f)
         if parking_ok(t):

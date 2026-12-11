@@ -41,3 +41,15 @@ def test_short_visit_only_where_the_place_fills_an_hour():
     # Peter 10 Dec 2026: a 15-minute look at a waterfall or viewpoint is not a day out
     from pipeline.trips import SHORT_KINDS
     assert SHORT_KINDS == {"hrad", "jaskyna"}
+
+
+def test_a_castle_or_cave_main_is_the_visit_from_its_own_car_park():
+    # report 37 L5-L7 (Domica: 2 h 20 min from Kečovo, the car park is in front of the entrance)
+    tb = builder()
+    tb.t |= {"own_parking_main_kinds": ["hrad", "jaskyna"], "own_parking_main_min": 120}
+    hike, short = trips(140, 15)
+    assert tb._short_main(hike, dict(osm="node/1", kind="jaskyna"), 7) is short
+    hike, short = trips(100, 15)  # a hike under 2 h stays main
+    assert tb._short_main(hike, dict(osm="node/1", kind="hrad"), 7) is hike
+    hike, short = trips(390, 15)  # a waterfall still keeps its hike
+    assert tb._short_main(hike, dict(osm="node/1", kind="vodopad"), 7) is hike

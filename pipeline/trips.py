@@ -697,13 +697,18 @@ class TripBuilder:
             return main
         # A main route is a trip of its own: a 15-minute look at a waterfall is no day out (Peter, 2026-12-10), so
         # only a walk of short_main_min_min or more (in practice the walk round the top) can take the main route.
+        # A castle or a show cave fills an hour or two itself (Peter, 2026-12-10), so the visit from its own car park
+        # is the main route once the hike takes own_parking_main_min or more (report 37 L5-L7: Zborov, Domica, Driny).
+        own = dest.get("kind") in (self.t.get("own_parking_main_kinds") or ()) and \
+            main["duration_min"] >= self.t.get("own_parking_main_min", 120)
         short = [r for r in main["_others"] if (r.get("_short") or r.get("_loop"))
-                 and r["duration_min"] >= self.t.get("short_main_min_min", 60)]
+                 and (own and r.get("_short") or r["duration_min"] >= self.t.get("short_main_min_min", 60))]
         if not short:
             return main
         best = min(short, key=lambda r: r["duration_min"])
-        if main["duration_min"] < self.t.get("short_main_ratio", 3) * best["duration_min"] or \
-                main["duration_min"] - best["duration_min"] < self.t.get("short_main_gap_min", 120):
+        if not (own and best.get("_short")) and (
+                main["duration_min"] < self.t.get("short_main_ratio", 3) * best["duration_min"] or
+                main["duration_min"] - best["duration_min"] < self.t.get("short_main_gap_min", 120)):
             return main
         self.report.setdefault("short_main", []).append((main["slug"], main["duration_min"], best["duration_min"]))
         best["_others"] = [main] + [r for r in main.pop("_others") if r is not best]
@@ -1043,7 +1048,7 @@ class TripBuilder:
         no fee tag, nothing saying it is public, no name, room for fewer than 20 cars. Only ranked lower, never
         hidden: many such car parks by a buffet are fine to use (Peter, same day), and OSM can't tell which."""
         tg = f.tags
-        if tg.get("fee") in ("yes", "no") or osm_mod.says_public(tg) or _cars(f) >= 20:
+        if _paid(tg) is not None or osm_mod.says_public(tg) or _cars(f) >= 20:
             return False
         if f.name and not is_generic_parking(f.name):
             return False
@@ -1060,7 +1065,7 @@ class TripBuilder:
         a fee tag either way, open access or an operator, room for many cars, a bus stop next to it.
         A bare unnamed point by a hotel or a tower scores lowest: that is mostly staff or guests' parking."""
         tg, s = f.tags, 0
-        if tg.get("fee") in ("yes", "no"):
+        if _paid(tg) is not None:
             s += 2
         if osm_mod.says_public(tg):
             s += 2
@@ -1791,10 +1796,19 @@ def _cars(f):
     return area / 25 if area else 8
 
 
+def _paid(tags):
+    """True when a car park charges, False when it says it is free, None when OSM doesn't say. A fee with hours
+    ("fee=06:00-18:00") or a charge tag counts as paid: the Rysy car park says charge=15 EUR (report 37 L17)."""
+    fee = tags.get("fee")
+    if fee == "no" and not tags.get("charge"):
+        return False
+    if (fee and fee != "no") or tags.get("charge"):
+        return True
+    return None
+
+
 def _parking(d, f):
-    fee = f.tags.get("fee")
-    return dict(name=f.name, location=_loc(f.lat, f.lon), walk_m=int(round(d)),
-                fee=True if fee == "yes" else False if fee == "no" else None, osm=f.osm)
+    return dict(name=f.name, location=_loc(f.lat, f.lon), walk_m=int(round(d)), fee=_paid(f.tags), osm=f.osm)
 
 
 def _stop(d, f):
