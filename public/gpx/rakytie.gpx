@@ -2,15 +2,16 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Rakytie</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Rakytie</name><desc>rakytie</desc><trkseg>
-    <trkpt lat="49.177277" lon="18.862750"><ele>369</ele></trkpt>
-    <trkpt lat="49.177296" lon="18.862822"><ele>368</ele></trkpt>
-    <trkpt lat="49.177132" lon="18.862862"><ele>369</ele></trkpt>
-    <trkpt lat="49.177050" lon="18.862154"><ele>370</ele></trkpt>
-    <trkpt lat="49.176996" lon="18.861941"><ele>370</ele></trkpt>
-    <trkpt lat="49.176832" lon="18.861684"><ele>376</ele></trkpt>
-    <trkpt lat="49.176461" lon="18.861336"><ele>384</ele></trkpt>
-    <trkpt lat="49.175881" lon="18.861057"><ele>396</ele></trkpt>
+    <trkpt lat="49.177529" lon="18.862981"><ele>369</ele></trkpt>
+    <trkpt lat="49.177489" lon="18.862938"><ele>369</ele></trkpt>
+    <trkpt lat="49.177481" lon="18.862769"><ele>369</ele></trkpt>
+    <trkpt lat="49.177289" lon="18.862052"><ele>372</ele></trkpt>
+    <trkpt lat="49.177123" lon="18.861685"><ele>374</ele></trkpt>
+    <trkpt lat="49.176980" lon="18.861480"><ele>375</ele></trkpt>
+    <trkpt lat="49.176503" lon="18.861095"><ele>387</ele></trkpt>
+    <trkpt lat="49.175907" lon="18.860870"><ele>397</ele></trkpt>
     <trkpt lat="49.175567" lon="18.860858"><ele>401</ele></trkpt>
+    <trkpt lat="49.175398" lon="18.860800"><ele>402</ele></trkpt>
     <trkpt lat="49.174772" lon="18.860561"><ele>407</ele></trkpt>
     <trkpt lat="49.173933" lon="18.860148"><ele>407</ele></trkpt>
     <trkpt lat="49.173761" lon="18.860144"><ele>407</ele></trkpt>
@@ -118,15 +119,16 @@
     <trkpt lat="49.173761" lon="18.860144"><ele>407</ele></trkpt>
     <trkpt lat="49.173933" lon="18.860148"><ele>407</ele></trkpt>
     <trkpt lat="49.174772" lon="18.860561"><ele>407</ele></trkpt>
+    <trkpt lat="49.175398" lon="18.860800"><ele>402</ele></trkpt>
     <trkpt lat="49.175567" lon="18.860858"><ele>401</ele></trkpt>
-    <trkpt lat="49.175881" lon="18.861057"><ele>396</ele></trkpt>
-    <trkpt lat="49.176461" lon="18.861336"><ele>384</ele></trkpt>
-    <trkpt lat="49.176832" lon="18.861684"><ele>376</ele></trkpt>
-    <trkpt lat="49.176996" lon="18.861941"><ele>370</ele></trkpt>
-    <trkpt lat="49.177050" lon="18.862154"><ele>370</ele></trkpt>
-    <trkpt lat="49.177132" lon="18.862862"><ele>369</ele></trkpt>
-    <trkpt lat="49.177296" lon="18.862822"><ele>368</ele></trkpt>
-    <trkpt lat="49.177277" lon="18.862750"><ele>369</ele></trkpt>
+    <trkpt lat="49.175907" lon="18.860870"><ele>397</ele></trkpt>
+    <trkpt lat="49.176503" lon="18.861095"><ele>387</ele></trkpt>
+    <trkpt lat="49.176980" lon="18.861480"><ele>375</ele></trkpt>
+    <trkpt lat="49.177123" lon="18.861685"><ele>374</ele></trkpt>
+    <trkpt lat="49.177289" lon="18.862052"><ele>372</ele></trkpt>
+    <trkpt lat="49.177481" lon="18.862769"><ele>369</ele></trkpt>
+    <trkpt lat="49.177489" lon="18.862938"><ele>369</ele></trkpt>
+    <trkpt lat="49.177529" lon="18.862981"><ele>369</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rakytie</name><desc>rakytie-stranavy</desc><trkseg>
     <trkpt lat="49.171141" lon="18.820458"><ele>433</ele></trkpt>
@@ -407,10 +409,13 @@
     <trkpt lat="49.168156" lon="18.820196"><ele>447</ele></trkpt>
     <trkpt lat="49.167378" lon="18.820043"><ele>453</ele></trkpt>
     <trkpt lat="49.166438" lon="18.820186"><ele>463</ele></trkpt>
-    <trkpt lat="49.162315" lon="18.820333"><ele>508</ele></trkpt>
+    <trkpt lat="49.162403" lon="18.820325"><ele>507</ele></trkpt>
     <trkpt lat="49.162203" lon="18.820398"><ele>510</ele></trkpt>
-    <trkpt lat="49.162021" lon="18.820385"><ele>511</ele></trkpt>
-    <trkpt lat="49.161007" lon="18.820567"><ele>522</ele></trkpt>
+    <trkpt lat="49.161949" lon="18.820179"><ele>511</ele></trkpt>
+    <trkpt lat="49.161698" lon="18.820077"><ele>513</ele></trkpt>
+    <trkpt lat="49.161599" lon="18.819961"><ele>514</ele></trkpt>
+    <trkpt lat="49.161592" lon="18.820259"><ele>515</ele></trkpt>
+    <trkpt lat="49.161536" lon="18.820478"><ele>516</ele></trkpt>
     <trkpt lat="49.158934" lon="18.820851"><ele>550</ele></trkpt>
     <trkpt lat="49.158711" lon="18.820739"><ele>552</ele></trkpt>
     <trkpt lat="49.158061" lon="18.820278"><ele>559</ele></trkpt>
@@ -676,10 +681,13 @@
     <trkpt lat="49.158061" lon="18.820278"><ele>559</ele></trkpt>
     <trkpt lat="49.158711" lon="18.820739"><ele>552</ele></trkpt>
     <trkpt lat="49.158934" lon="18.820851"><ele>550</ele></trkpt>
-    <trkpt lat="49.161007" lon="18.820567"><ele>522</ele></trkpt>
-    <trkpt lat="49.162021" lon="18.820385"><ele>511</ele></trkpt>
+    <trkpt lat="49.161536" lon="18.820478"><ele>516</ele></trkpt>
+    <trkpt lat="49.161592" lon="18.820259"><ele>515</ele></trkpt>
+    <trkpt lat="49.161599" lon="18.819961"><ele>514</ele></trkpt>
+    <trkpt lat="49.161698" lon="18.820077"><ele>513</ele></trkpt>
+    <trkpt lat="49.161949" lon="18.820179"><ele>511</ele></trkpt>
     <trkpt lat="49.162203" lon="18.820398"><ele>510</ele></trkpt>
-    <trkpt lat="49.162315" lon="18.820333"><ele>508</ele></trkpt>
+    <trkpt lat="49.162403" lon="18.820325"><ele>507</ele></trkpt>
     <trkpt lat="49.166438" lon="18.820186"><ele>463</ele></trkpt>
     <trkpt lat="49.167378" lon="18.820043"><ele>453</ele></trkpt>
     <trkpt lat="49.168156" lon="18.820196"><ele>447</ele></trkpt>
@@ -690,8 +698,8 @@
     <trkpt lat="49.171161" lon="18.820546"><ele>433</ele></trkpt>
     <trkpt lat="49.171141" lon="18.820458"><ele>433</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Rakytie</name><desc>rakytie-strecno-pod-hradom-ina-cesta</desc><trkseg>
-    <trkpt lat="49.177277" lon="18.862750"><ele>369</ele></trkpt>
+  <trk><name>Rakytie</name><desc>rakytie-strecno-pod-hradom-ina-cesta-2</desc><trkseg>
+    <trkpt lat="49.177529" lon="18.862981"><ele>369</ele></trkpt>
     <trkpt lat="49.177296" lon="18.862822"><ele>368</ele></trkpt>
     <trkpt lat="49.177132" lon="18.862862"><ele>369</ele></trkpt>
     <trkpt lat="49.177079" lon="18.862816"><ele>370</ele></trkpt>
@@ -884,6 +892,6 @@
     <trkpt lat="49.177079" lon="18.862816"><ele>370</ele></trkpt>
     <trkpt lat="49.177132" lon="18.862862"><ele>369</ele></trkpt>
     <trkpt lat="49.177296" lon="18.862822"><ele>368</ele></trkpt>
-    <trkpt lat="49.177277" lon="18.862750"><ele>369</ele></trkpt>
+    <trkpt lat="49.177529" lon="18.862981"><ele>369</ele></trkpt>
   </trkseg></trk>
 </gpx>

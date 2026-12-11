@@ -3,22 +3,21 @@
   <metadata><name>Senkov</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Senkov</name><desc>senkov</desc><trkseg>
     <trkpt lat="49.346146" lon="18.936591"><ele>480</ele></trkpt>
-    <trkpt lat="49.346463" lon="18.937299"><ele>482</ele></trkpt>
+    <trkpt lat="49.346190" lon="18.936688"><ele>481</ele></trkpt>
+    <trkpt lat="49.346226" lon="18.936657"><ele>481</ele></trkpt>
+    <trkpt lat="49.346440" lon="18.937144"><ele>483</ele></trkpt>
+    <trkpt lat="49.346664" lon="18.936960"><ele>483</ele></trkpt>
     <trkpt lat="49.346732" lon="18.937061"><ele>483</ele></trkpt>
     <trkpt lat="49.347007" lon="18.936710"><ele>484</ele></trkpt>
     <trkpt lat="49.347200" lon="18.936553"><ele>484</ele></trkpt>
     <trkpt lat="49.347193" lon="18.935631"><ele>487</ele></trkpt>
-    <trkpt lat="49.347248" lon="18.935362"><ele>490</ele></trkpt>
-    <trkpt lat="49.347315" lon="18.935168"><ele>493</ele></trkpt>
+    <trkpt lat="49.347290" lon="18.935220"><ele>492</ele></trkpt>
     <trkpt lat="49.347375" lon="18.935108"><ele>495</ele></trkpt>
     <trkpt lat="49.347500" lon="18.935009"><ele>498</ele></trkpt>
-    <trkpt lat="49.347659" lon="18.934965"><ele>501</ele></trkpt>
-    <trkpt lat="49.347608" lon="18.934750"><ele>501</ele></trkpt>
-    <trkpt lat="49.348096" lon="18.934802"><ele>510</ele></trkpt>
+    <trkpt lat="49.347987" lon="18.934865"><ele>508</ele></trkpt>
     <trkpt lat="49.349246" lon="18.934166"><ele>529</ele></trkpt>
     <trkpt lat="49.349445" lon="18.934097"><ele>532</ele></trkpt>
-    <trkpt lat="49.349916" lon="18.933777"><ele>541</ele></trkpt>
-    <trkpt lat="49.350026" lon="18.933731"><ele>542</ele></trkpt>
+    <trkpt lat="49.349977" lon="18.933750"><ele>541</ele></trkpt>
     <trkpt lat="49.350238" lon="18.933748"><ele>546</ele></trkpt>
     <trkpt lat="49.350511" lon="18.933642"><ele>551</ele></trkpt>
     <trkpt lat="49.350632" lon="18.933689"><ele>554</ele></trkpt>
@@ -184,22 +183,21 @@
     <trkpt lat="49.350632" lon="18.933689"><ele>554</ele></trkpt>
     <trkpt lat="49.350511" lon="18.933642"><ele>551</ele></trkpt>
     <trkpt lat="49.350238" lon="18.933748"><ele>546</ele></trkpt>
-    <trkpt lat="49.350026" lon="18.933731"><ele>542</ele></trkpt>
-    <trkpt lat="49.349916" lon="18.933777"><ele>541</ele></trkpt>
+    <trkpt lat="49.349977" lon="18.933750"><ele>541</ele></trkpt>
     <trkpt lat="49.349445" lon="18.934097"><ele>532</ele></trkpt>
     <trkpt lat="49.349246" lon="18.934166"><ele>529</ele></trkpt>
-    <trkpt lat="49.348096" lon="18.934802"><ele>510</ele></trkpt>
-    <trkpt lat="49.347608" lon="18.934750"><ele>501</ele></trkpt>
-    <trkpt lat="49.347659" lon="18.934965"><ele>501</ele></trkpt>
+    <trkpt lat="49.347987" lon="18.934865"><ele>508</ele></trkpt>
     <trkpt lat="49.347500" lon="18.935009"><ele>498</ele></trkpt>
     <trkpt lat="49.347375" lon="18.935108"><ele>495</ele></trkpt>
-    <trkpt lat="49.347315" lon="18.935168"><ele>493</ele></trkpt>
-    <trkpt lat="49.347248" lon="18.935362"><ele>490</ele></trkpt>
+    <trkpt lat="49.347290" lon="18.935220"><ele>492</ele></trkpt>
     <trkpt lat="49.347193" lon="18.935631"><ele>487</ele></trkpt>
     <trkpt lat="49.347200" lon="18.936553"><ele>484</ele></trkpt>
     <trkpt lat="49.347007" lon="18.936710"><ele>484</ele></trkpt>
     <trkpt lat="49.346732" lon="18.937061"><ele>483</ele></trkpt>
-    <trkpt lat="49.346463" lon="18.937299"><ele>482</ele></trkpt>
+    <trkpt lat="49.346664" lon="18.936960"><ele>483</ele></trkpt>
+    <trkpt lat="49.346440" lon="18.937144"><ele>483</ele></trkpt>
+    <trkpt lat="49.346226" lon="18.936657"><ele>481</ele></trkpt>
+    <trkpt lat="49.346190" lon="18.936688"><ele>481</ele></trkpt>
     <trkpt lat="49.346146" lon="18.936591"><ele>480</ele></trkpt>
   </trkseg></trk>
   <trk><name>Senkov</name><desc>senkov-chata-cucoriedka</desc><trkseg>

@@ -128,14 +128,19 @@
   </trkseg></trk>
   <trk><name>Plašná</name><desc>plasna-cerveny-klastor-pristav</desc><trkseg>
     <trkpt lat="49.399327" lon="20.416129"><ele>462</ele></trkpt>
-    <trkpt lat="49.400335" lon="20.416998"><ele>469</ele></trkpt>
-    <trkpt lat="49.400791" lon="20.416648"><ele>462</ele></trkpt>
-    <trkpt lat="49.400919" lon="20.416620"><ele>462</ele></trkpt>
+    <trkpt lat="49.399841" lon="20.416571"><ele>463</ele></trkpt>
+    <trkpt lat="49.400235" lon="20.416263"><ele>457</ele></trkpt>
+    <trkpt lat="49.400396" lon="20.416255"><ele>457</ele></trkpt>
+    <trkpt lat="49.400619" lon="20.416313"><ele>457</ele></trkpt>
+    <trkpt lat="49.400615" lon="20.416148"><ele>457</ele></trkpt>
+    <trkpt lat="49.400723" lon="20.416027"><ele>456</ele></trkpt>
+    <trkpt lat="49.400838" lon="20.415977"><ele>455</ele></trkpt>
+    <trkpt lat="49.400992" lon="20.415996"><ele>455</ele></trkpt>
+    <trkpt lat="49.401363" lon="20.416118"><ele>455</ele></trkpt>
+    <trkpt lat="49.401513" lon="20.416223"><ele>455</ele></trkpt>
+    <trkpt lat="49.401677" lon="20.416442"><ele>456</ele></trkpt>
     <trkpt lat="49.401851" lon="20.416872"><ele>473</ele></trkpt>
-    <trkpt lat="49.402270" lon="20.416863"><ele>475</ele></trkpt>
     <trkpt lat="49.402466" lon="20.416850"><ele>474</ele></trkpt>
-    <trkpt lat="49.402777" lon="20.416740"><ele>478</ele></trkpt>
-    <trkpt lat="49.403251" lon="20.416473"><ele>476</ele></trkpt>
     <trkpt lat="49.403400" lon="20.416433"><ele>476</ele></trkpt>
     <trkpt lat="49.404515" lon="20.416426"><ele>476</ele></trkpt>
     <trkpt lat="49.404838" lon="20.416484"><ele>472</ele></trkpt>
@@ -372,14 +377,19 @@
     <trkpt lat="49.404838" lon="20.416484"><ele>472</ele></trkpt>
     <trkpt lat="49.404515" lon="20.416426"><ele>476</ele></trkpt>
     <trkpt lat="49.403400" lon="20.416433"><ele>476</ele></trkpt>
-    <trkpt lat="49.403251" lon="20.416473"><ele>476</ele></trkpt>
-    <trkpt lat="49.402777" lon="20.416740"><ele>478</ele></trkpt>
     <trkpt lat="49.402466" lon="20.416850"><ele>474</ele></trkpt>
-    <trkpt lat="49.402270" lon="20.416863"><ele>475</ele></trkpt>
     <trkpt lat="49.401851" lon="20.416872"><ele>473</ele></trkpt>
-    <trkpt lat="49.400919" lon="20.416620"><ele>462</ele></trkpt>
-    <trkpt lat="49.400791" lon="20.416648"><ele>462</ele></trkpt>
-    <trkpt lat="49.400335" lon="20.416998"><ele>469</ele></trkpt>
+    <trkpt lat="49.401677" lon="20.416442"><ele>456</ele></trkpt>
+    <trkpt lat="49.401513" lon="20.416223"><ele>455</ele></trkpt>
+    <trkpt lat="49.401363" lon="20.416118"><ele>455</ele></trkpt>
+    <trkpt lat="49.400992" lon="20.415996"><ele>455</ele></trkpt>
+    <trkpt lat="49.400838" lon="20.415977"><ele>455</ele></trkpt>
+    <trkpt lat="49.400723" lon="20.416027"><ele>456</ele></trkpt>
+    <trkpt lat="49.400615" lon="20.416148"><ele>457</ele></trkpt>
+    <trkpt lat="49.400619" lon="20.416313"><ele>457</ele></trkpt>
+    <trkpt lat="49.400396" lon="20.416255"><ele>457</ele></trkpt>
+    <trkpt lat="49.400235" lon="20.416263"><ele>457</ele></trkpt>
+    <trkpt lat="49.399841" lon="20.416571"><ele>463</ele></trkpt>
     <trkpt lat="49.399327" lon="20.416129"><ele>462</ele></trkpt>
   </trkseg></trk>
   <trk><name>Plašná</name><desc>plasna-lesnica</desc><trkseg>

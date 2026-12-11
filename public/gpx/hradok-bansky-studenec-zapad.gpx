@@ -4,10 +4,12 @@
   <trk><name>Hrádok (Kozelník)</name><desc>hradok-bansky-studenec-zapad</desc><trkseg>
     <trkpt lat="48.446140" lon="18.971383"><ele>573</ele></trkpt>
     <trkpt lat="48.446373" lon="18.971738"><ele>583</ele></trkpt>
-    <trkpt lat="48.446457" lon="18.971672"><ele>583</ele></trkpt>
-    <trkpt lat="48.446559" lon="18.971702"><ele>584</ele></trkpt>
-    <trkpt lat="48.446844" lon="18.972265"><ele>583</ele></trkpt>
-    <trkpt lat="48.447123" lon="18.972615"><ele>586</ele></trkpt>
+    <trkpt lat="48.446451" lon="18.971608"><ele>581</ele></trkpt>
+    <trkpt lat="48.446574" lon="18.971651"><ele>583</ele></trkpt>
+    <trkpt lat="48.446682" lon="18.971568"><ele>581</ele></trkpt>
+    <trkpt lat="48.446899" lon="18.972301"><ele>582</ele></trkpt>
+    <trkpt lat="48.447066" lon="18.972548"><ele>585</ele></trkpt>
+    <trkpt lat="48.447166" lon="18.972648"><ele>586</ele></trkpt>
     <trkpt lat="48.447648" lon="18.972816"><ele>592</ele></trkpt>
     <trkpt lat="48.447679" lon="18.972864"><ele>593</ele></trkpt>
     <trkpt lat="48.447567" lon="18.973372"><ele>591</ele></trkpt>
@@ -41,9 +43,12 @@
     <trkpt lat="48.452164" lon="18.976866"><ele>609</ele></trkpt>
     <trkpt lat="48.452298" lon="18.977088"><ele>612</ele></trkpt>
     <trkpt lat="48.452974" lon="18.977963"><ele>626</ele></trkpt>
-    <trkpt lat="48.453276" lon="18.978076"><ele>634</ele></trkpt>
-    <trkpt lat="48.453744" lon="18.978137"><ele>644</ele></trkpt>
-    <trkpt lat="48.454449" lon="18.978580"><ele>658</ele></trkpt>
+    <trkpt lat="48.453321" lon="18.977636"><ele>636</ele></trkpt>
+    <trkpt lat="48.453344" lon="18.977774"><ele>638</ele></trkpt>
+    <trkpt lat="48.453386" lon="18.977820"><ele>639</ele></trkpt>
+    <trkpt lat="48.453735" lon="18.977814"><ele>648</ele></trkpt>
+    <trkpt lat="48.453997" lon="18.977942"><ele>657</ele></trkpt>
+    <trkpt lat="48.454513" lon="18.978606"><ele>658</ele></trkpt>
     <trkpt lat="48.454903" lon="18.978701"><ele>662</ele></trkpt>
     <trkpt lat="48.454993" lon="18.978760"><ele>663</ele></trkpt>
     <trkpt lat="48.455165" lon="18.979005"><ele>660</ele></trkpt>
@@ -319,9 +324,12 @@
     <trkpt lat="48.455165" lon="18.979005"><ele>660</ele></trkpt>
     <trkpt lat="48.454993" lon="18.978760"><ele>663</ele></trkpt>
     <trkpt lat="48.454903" lon="18.978701"><ele>662</ele></trkpt>
-    <trkpt lat="48.454449" lon="18.978580"><ele>658</ele></trkpt>
-    <trkpt lat="48.453744" lon="18.978137"><ele>644</ele></trkpt>
-    <trkpt lat="48.453276" lon="18.978076"><ele>634</ele></trkpt>
+    <trkpt lat="48.454513" lon="18.978606"><ele>658</ele></trkpt>
+    <trkpt lat="48.453997" lon="18.977942"><ele>657</ele></trkpt>
+    <trkpt lat="48.453735" lon="18.977814"><ele>648</ele></trkpt>
+    <trkpt lat="48.453386" lon="18.977820"><ele>639</ele></trkpt>
+    <trkpt lat="48.453344" lon="18.977774"><ele>638</ele></trkpt>
+    <trkpt lat="48.453321" lon="18.977636"><ele>636</ele></trkpt>
     <trkpt lat="48.452974" lon="18.977963"><ele>626</ele></trkpt>
     <trkpt lat="48.452298" lon="18.977088"><ele>612</ele></trkpt>
     <trkpt lat="48.452164" lon="18.976866"><ele>609</ele></trkpt>
@@ -355,10 +363,12 @@
     <trkpt lat="48.447567" lon="18.973372"><ele>591</ele></trkpt>
     <trkpt lat="48.447679" lon="18.972864"><ele>593</ele></trkpt>
     <trkpt lat="48.447648" lon="18.972816"><ele>592</ele></trkpt>
-    <trkpt lat="48.447123" lon="18.972615"><ele>586</ele></trkpt>
-    <trkpt lat="48.446844" lon="18.972265"><ele>583</ele></trkpt>
-    <trkpt lat="48.446559" lon="18.971702"><ele>584</ele></trkpt>
-    <trkpt lat="48.446457" lon="18.971672"><ele>583</ele></trkpt>
+    <trkpt lat="48.447166" lon="18.972648"><ele>586</ele></trkpt>
+    <trkpt lat="48.447066" lon="18.972548"><ele>585</ele></trkpt>
+    <trkpt lat="48.446899" lon="18.972301"><ele>582</ele></trkpt>
+    <trkpt lat="48.446682" lon="18.971568"><ele>581</ele></trkpt>
+    <trkpt lat="48.446574" lon="18.971651"><ele>583</ele></trkpt>
+    <trkpt lat="48.446451" lon="18.971608"><ele>581</ele></trkpt>
     <trkpt lat="48.446373" lon="18.971738"><ele>583</ele></trkpt>
     <trkpt lat="48.446140" lon="18.971383"><ele>573</ele></trkpt>
   </trkseg></trk>

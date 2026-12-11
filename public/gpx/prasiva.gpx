@@ -2,9 +2,10 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Prašivá (Demänovská Dolina)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Prašivá (Demänovská Dolina)</name><desc>prasiva</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
@@ -99,7 +100,7 @@
     <trkpt lat="48.939490" lon="19.624161"><ele>1794</ele></trkpt>
     <trkpt lat="48.939537" lon="19.624221"><ele>1792</ele></trkpt>
     <trkpt lat="48.939513" lon="19.624330"><ele>1795</ele></trkpt>
-    <trkpt lat="48.939562" lon="19.624805"><ele>1800</ele></trkpt>
+    <trkpt lat="48.939594" lon="19.625040"><ele>1801</ele></trkpt>
     <trkpt lat="48.939720" lon="19.625582"><ele>1801</ele></trkpt>
     <trkpt lat="48.939904" lon="19.626812"><ele>1806</ele></trkpt>
     <trkpt lat="48.940142" lon="19.627534"><ele>1811</ele></trkpt>
@@ -112,8 +113,7 @@
     <trkpt lat="48.942102" lon="19.628982"><ele>1825</ele></trkpt>
     <trkpt lat="48.942383" lon="19.629082"><ele>1825</ele></trkpt>
     <trkpt lat="48.942666" lon="19.629114"><ele>1823</ele></trkpt>
-    <trkpt lat="48.942851" lon="19.629049"><ele>1822</ele></trkpt>
-    <trkpt lat="48.942951" lon="19.628961"><ele>1822</ele></trkpt>
+    <trkpt lat="48.942775" lon="19.629087"><ele>1823</ele></trkpt>
     <trkpt lat="48.943121" lon="19.628797"><ele>1821</ele></trkpt>
     <trkpt lat="48.943237" lon="19.628607"><ele>1820</ele></trkpt>
     <trkpt lat="48.943568" lon="19.628349"><ele>1813</ele></trkpt>
@@ -211,8 +211,7 @@
     <trkpt lat="48.943568" lon="19.628349"><ele>1813</ele></trkpt>
     <trkpt lat="48.943237" lon="19.628607"><ele>1820</ele></trkpt>
     <trkpt lat="48.943121" lon="19.628797"><ele>1821</ele></trkpt>
-    <trkpt lat="48.942951" lon="19.628961"><ele>1822</ele></trkpt>
-    <trkpt lat="48.942851" lon="19.629049"><ele>1822</ele></trkpt>
+    <trkpt lat="48.942775" lon="19.629087"><ele>1823</ele></trkpt>
     <trkpt lat="48.942666" lon="19.629114"><ele>1823</ele></trkpt>
     <trkpt lat="48.942383" lon="19.629082"><ele>1825</ele></trkpt>
     <trkpt lat="48.942102" lon="19.628982"><ele>1825</ele></trkpt>
@@ -225,7 +224,7 @@
     <trkpt lat="48.940142" lon="19.627534"><ele>1811</ele></trkpt>
     <trkpt lat="48.939904" lon="19.626812"><ele>1806</ele></trkpt>
     <trkpt lat="48.939720" lon="19.625582"><ele>1801</ele></trkpt>
-    <trkpt lat="48.939562" lon="19.624805"><ele>1800</ele></trkpt>
+    <trkpt lat="48.939594" lon="19.625040"><ele>1801</ele></trkpt>
     <trkpt lat="48.939513" lon="19.624330"><ele>1795</ele></trkpt>
     <trkpt lat="48.939537" lon="19.624221"><ele>1792</ele></trkpt>
     <trkpt lat="48.939490" lon="19.624161"><ele>1794</ele></trkpt>
@@ -320,9 +319,10 @@
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
   <trk><name>Prašivá (Demänovská Dolina)</name><desc>prasiva-pod-krcahovom</desc><trkseg>
     <trkpt lat="48.976054" lon="19.607461"><ele>1043</ele></trkpt>
@@ -1008,15 +1008,8 @@
     <trkpt lat="48.975990" lon="19.607610"><ele>1041</ele></trkpt>
     <trkpt lat="48.976054" lon="19.607461"><ele>1043</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Prašivá (Demänovská Dolina)</name><desc>prasiva-srdiecko-ina-cesta</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
-    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
-    <trkpt lat="48.925618" lon="19.602216"><ele>1229</ele></trkpt>
-    <trkpt lat="48.925977" lon="19.602234"><ele>1235</ele></trkpt>
+  <trk><name>Prašivá (Demänovská Dolina)</name><desc>prasiva-srdiecko-ina-cesta-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
     <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
     <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
     <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
@@ -1026,7 +1019,6 @@
     <trkpt lat="48.928340" lon="19.603126"><ele>1276</ele></trkpt>
     <trkpt lat="48.928622" lon="19.603008"><ele>1279</ele></trkpt>
     <trkpt lat="48.928972" lon="19.602927"><ele>1286</ele></trkpt>
-    <trkpt lat="48.929175" lon="19.602960"><ele>1287</ele></trkpt>
     <trkpt lat="48.929845" lon="19.603169"><ele>1293</ele></trkpt>
     <trkpt lat="48.930637" lon="19.603777"><ele>1292</ele></trkpt>
     <trkpt lat="48.930842" lon="19.604033"><ele>1286</ele></trkpt>
@@ -1520,7 +1512,6 @@
     <trkpt lat="48.930842" lon="19.604033"><ele>1286</ele></trkpt>
     <trkpt lat="48.930637" lon="19.603777"><ele>1292</ele></trkpt>
     <trkpt lat="48.929845" lon="19.603169"><ele>1293</ele></trkpt>
-    <trkpt lat="48.929175" lon="19.602960"><ele>1287</ele></trkpt>
     <trkpt lat="48.928972" lon="19.602927"><ele>1286</ele></trkpt>
     <trkpt lat="48.928622" lon="19.603008"><ele>1279</ele></trkpt>
     <trkpt lat="48.928340" lon="19.603126"><ele>1276</ele></trkpt>
@@ -1530,17 +1521,10 @@
     <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
     <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
     <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
-    <trkpt lat="48.925977" lon="19.602234"><ele>1235</ele></trkpt>
-    <trkpt lat="48.925618" lon="19.602216"><ele>1229</ele></trkpt>
-    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
-    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
-    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Prašivá (Demänovská Dolina)</name><desc>prasiva-stanisovska-jaskyna</desc><trkseg>
-    <trkpt lat="49.007857" lon="19.673364"><ele>728</ele></trkpt>
+  <trk><name>Prašivá (Demänovská Dolina)</name><desc>prasiva-ustie-stanisovskej</desc><trkseg>
+    <trkpt lat="49.007821" lon="19.673561"><ele>728</ele></trkpt>
     <trkpt lat="49.007806" lon="19.673376"><ele>728</ele></trkpt>
     <trkpt lat="49.007013" lon="19.673078"><ele>758</ele></trkpt>
     <trkpt lat="49.006669" lon="19.672659"><ele>764</ele></trkpt>
@@ -1585,10 +1569,10 @@
     <trkpt lat="48.985633" lon="19.682664"><ele>828</ele></trkpt>
     <trkpt lat="48.985229" lon="19.682683"><ele>826</ele></trkpt>
     <trkpt lat="48.985024" lon="19.682610"><ele>826</ele></trkpt>
-    <trkpt lat="48.984180" lon="19.681696"><ele>842</ele></trkpt>
+    <trkpt lat="48.984401" lon="19.681902"><ele>837</ele></trkpt>
+    <trkpt lat="48.984033" lon="19.681610"><ele>842</ele></trkpt>
     <trkpt lat="48.983865" lon="19.681543"><ele>842</ele></trkpt>
     <trkpt lat="48.982931" lon="19.681361"><ele>842</ele></trkpt>
-    <trkpt lat="48.982768" lon="19.681363"><ele>846</ele></trkpt>
     <trkpt lat="48.982625" lon="19.681387"><ele>846</ele></trkpt>
     <trkpt lat="48.982256" lon="19.681553"><ele>848</ele></trkpt>
     <trkpt lat="48.981685" lon="19.681631"><ele>851</ele></trkpt>
@@ -1598,14 +1582,14 @@
     <trkpt lat="48.980145" lon="19.681157"><ele>862</ele></trkpt>
     <trkpt lat="48.979943" lon="19.681080"><ele>862</ele></trkpt>
     <trkpt lat="48.979673" lon="19.681197"><ele>854</ele></trkpt>
-    <trkpt lat="48.979022" lon="19.681631"><ele>848</ele></trkpt>
+    <trkpt lat="48.979180" lon="19.681548"><ele>849</ele></trkpt>
+    <trkpt lat="48.978902" lon="19.681688"><ele>848</ele></trkpt>
     <trkpt lat="48.978562" lon="19.681771"><ele>857</ele></trkpt>
-    <trkpt lat="48.978111" lon="19.681771"><ele>865</ele></trkpt>
+    <trkpt lat="48.978233" lon="19.681792"><ele>863</ele></trkpt>
     <trkpt lat="48.976017" lon="19.681237"><ele>881</ele></trkpt>
     <trkpt lat="48.975724" lon="19.681240"><ele>881</ele></trkpt>
     <trkpt lat="48.974867" lon="19.681425"><ele>882</ele></trkpt>
-    <trkpt lat="48.974344" lon="19.681680"><ele>883</ele></trkpt>
-    <trkpt lat="48.974271" lon="19.681471"><ele>886</ele></trkpt>
+    <trkpt lat="48.974521" lon="19.681398"><ele>885</ele></trkpt>
     <trkpt lat="48.973829" lon="19.681137"><ele>891</ele></trkpt>
     <trkpt lat="48.973354" lon="19.680903"><ele>896</ele></trkpt>
     <trkpt lat="48.972811" lon="19.680564"><ele>901</ele></trkpt>
@@ -1925,14 +1909,14 @@
     <trkpt lat="48.972811" lon="19.680564"><ele>901</ele></trkpt>
     <trkpt lat="48.973354" lon="19.680903"><ele>896</ele></trkpt>
     <trkpt lat="48.973829" lon="19.681137"><ele>891</ele></trkpt>
-    <trkpt lat="48.974271" lon="19.681471"><ele>886</ele></trkpt>
-    <trkpt lat="48.974344" lon="19.681680"><ele>883</ele></trkpt>
+    <trkpt lat="48.974521" lon="19.681398"><ele>885</ele></trkpt>
     <trkpt lat="48.974867" lon="19.681425"><ele>882</ele></trkpt>
     <trkpt lat="48.975724" lon="19.681240"><ele>881</ele></trkpt>
     <trkpt lat="48.976017" lon="19.681237"><ele>881</ele></trkpt>
-    <trkpt lat="48.978111" lon="19.681771"><ele>865</ele></trkpt>
+    <trkpt lat="48.978233" lon="19.681792"><ele>863</ele></trkpt>
     <trkpt lat="48.978562" lon="19.681771"><ele>857</ele></trkpt>
-    <trkpt lat="48.979022" lon="19.681631"><ele>848</ele></trkpt>
+    <trkpt lat="48.978902" lon="19.681688"><ele>848</ele></trkpt>
+    <trkpt lat="48.979180" lon="19.681548"><ele>849</ele></trkpt>
     <trkpt lat="48.979673" lon="19.681197"><ele>854</ele></trkpt>
     <trkpt lat="48.979943" lon="19.681080"><ele>862</ele></trkpt>
     <trkpt lat="48.980145" lon="19.681157"><ele>862</ele></trkpt>
@@ -1942,10 +1926,10 @@
     <trkpt lat="48.981685" lon="19.681631"><ele>851</ele></trkpt>
     <trkpt lat="48.982256" lon="19.681553"><ele>848</ele></trkpt>
     <trkpt lat="48.982625" lon="19.681387"><ele>846</ele></trkpt>
-    <trkpt lat="48.982768" lon="19.681363"><ele>846</ele></trkpt>
     <trkpt lat="48.982931" lon="19.681361"><ele>842</ele></trkpt>
     <trkpt lat="48.983865" lon="19.681543"><ele>842</ele></trkpt>
-    <trkpt lat="48.984180" lon="19.681696"><ele>842</ele></trkpt>
+    <trkpt lat="48.984033" lon="19.681610"><ele>842</ele></trkpt>
+    <trkpt lat="48.984401" lon="19.681902"><ele>837</ele></trkpt>
     <trkpt lat="48.985024" lon="19.682610"><ele>826</ele></trkpt>
     <trkpt lat="48.985229" lon="19.682683"><ele>826</ele></trkpt>
     <trkpt lat="48.985633" lon="19.682664"><ele>828</ele></trkpt>
@@ -1990,6 +1974,6 @@
     <trkpt lat="49.006669" lon="19.672659"><ele>764</ele></trkpt>
     <trkpt lat="49.007013" lon="19.673078"><ele>758</ele></trkpt>
     <trkpt lat="49.007806" lon="19.673376"><ele>728</ele></trkpt>
-    <trkpt lat="49.007857" lon="19.673364"><ele>728</ele></trkpt>
+    <trkpt lat="49.007821" lon="19.673561"><ele>728</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -713,7 +713,13 @@
   <trk><name>Gajda</name><desc>gajda-vytoky-rekreacne-ina-cesta</desc><trkseg>
     <trkpt lat="48.602675" lon="17.933589"><ele>281</ele></trkpt>
     <trkpt lat="48.602572" lon="17.934860"><ele>289</ele></trkpt>
-    <trkpt lat="48.602422" lon="17.935748"><ele>294</ele></trkpt>
+    <trkpt lat="48.602458" lon="17.934821"><ele>296</ele></trkpt>
+    <trkpt lat="48.602407" lon="17.935224"><ele>299</ele></trkpt>
+    <trkpt lat="48.602187" lon="17.935972"><ele>307</ele></trkpt>
+    <trkpt lat="48.602165" lon="17.936465"><ele>301</ele></trkpt>
+    <trkpt lat="48.602066" lon="17.936930"><ele>301</ele></trkpt>
+    <trkpt lat="48.601999" lon="17.937103"><ele>301</ele></trkpt>
+    <trkpt lat="48.602055" lon="17.937431"><ele>291</ele></trkpt>
     <trkpt lat="48.602028" lon="17.937644"><ele>290</ele></trkpt>
     <trkpt lat="48.601744" lon="17.937564"><ele>302</ele></trkpt>
     <trkpt lat="48.600093" lon="17.937655"><ele>323</ele></trkpt>
@@ -813,7 +819,13 @@
     <trkpt lat="48.600093" lon="17.937655"><ele>323</ele></trkpt>
     <trkpt lat="48.601744" lon="17.937564"><ele>302</ele></trkpt>
     <trkpt lat="48.602028" lon="17.937644"><ele>290</ele></trkpt>
-    <trkpt lat="48.602422" lon="17.935748"><ele>294</ele></trkpt>
+    <trkpt lat="48.602055" lon="17.937431"><ele>291</ele></trkpt>
+    <trkpt lat="48.601999" lon="17.937103"><ele>301</ele></trkpt>
+    <trkpt lat="48.602066" lon="17.936930"><ele>301</ele></trkpt>
+    <trkpt lat="48.602165" lon="17.936465"><ele>301</ele></trkpt>
+    <trkpt lat="48.602187" lon="17.935972"><ele>307</ele></trkpt>
+    <trkpt lat="48.602407" lon="17.935224"><ele>299</ele></trkpt>
+    <trkpt lat="48.602458" lon="17.934821"><ele>296</ele></trkpt>
     <trkpt lat="48.602572" lon="17.934860"><ele>289</ele></trkpt>
     <trkpt lat="48.602675" lon="17.933589"><ele>281</ele></trkpt>
   </trkseg></trk>

@@ -3,12 +3,11 @@
   <metadata><name>Gačovská skala</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Gačovská skala</name><desc>gacovska-skala</desc><trkseg>
     <trkpt lat="48.866492" lon="20.381317"><ele>789</ele></trkpt>
-    <trkpt lat="48.866548" lon="20.381235"><ele>788</ele></trkpt>
-    <trkpt lat="48.866678" lon="20.380502"><ele>787</ele></trkpt>
-    <trkpt lat="48.866817" lon="20.379914"><ele>790</ele></trkpt>
-    <trkpt lat="48.866944" lon="20.379635"><ele>794</ele></trkpt>
-    <trkpt lat="48.867353" lon="20.379269"><ele>798</ele></trkpt>
-    <trkpt lat="48.867775" lon="20.378711"><ele>805</ele></trkpt>
+    <trkpt lat="48.866693" lon="20.381024"><ele>788</ele></trkpt>
+    <trkpt lat="48.867076" lon="20.380704"><ele>790</ele></trkpt>
+    <trkpt lat="48.868245" lon="20.380007"><ele>806</ele></trkpt>
+    <trkpt lat="48.868018" lon="20.378843"><ele>805</ele></trkpt>
+    <trkpt lat="48.867969" lon="20.378703"><ele>805</ele></trkpt>
     <trkpt lat="48.867898" lon="20.378660"><ele>805</ele></trkpt>
     <trkpt lat="48.868158" lon="20.378237"><ele>810</ele></trkpt>
     <trkpt lat="48.868491" lon="20.377992"><ele>813</ele></trkpt>
@@ -18,7 +17,7 @@
     <trkpt lat="48.868394" lon="20.376802"><ele>826</ele></trkpt>
     <trkpt lat="48.868686" lon="20.376576"><ele>830</ele></trkpt>
     <trkpt lat="48.869125" lon="20.376529"><ele>844</ele></trkpt>
-    <trkpt lat="48.869155" lon="20.376476"><ele>847</ele></trkpt>
+    <trkpt lat="48.869160" lon="20.376427"><ele>848</ele></trkpt>
     <trkpt lat="48.869123" lon="20.376287"><ele>853</ele></trkpt>
     <trkpt lat="48.868852" lon="20.375723"><ele>853</ele></trkpt>
     <trkpt lat="48.868899" lon="20.375439"><ele>865</ele></trkpt>
@@ -101,7 +100,7 @@
     <trkpt lat="48.868899" lon="20.375439"><ele>865</ele></trkpt>
     <trkpt lat="48.868852" lon="20.375723"><ele>853</ele></trkpt>
     <trkpt lat="48.869123" lon="20.376287"><ele>853</ele></trkpt>
-    <trkpt lat="48.869155" lon="20.376476"><ele>847</ele></trkpt>
+    <trkpt lat="48.869160" lon="20.376427"><ele>848</ele></trkpt>
     <trkpt lat="48.869125" lon="20.376529"><ele>844</ele></trkpt>
     <trkpt lat="48.868686" lon="20.376576"><ele>830</ele></trkpt>
     <trkpt lat="48.868394" lon="20.376802"><ele>826</ele></trkpt>
@@ -111,12 +110,11 @@
     <trkpt lat="48.868491" lon="20.377992"><ele>813</ele></trkpt>
     <trkpt lat="48.868158" lon="20.378237"><ele>810</ele></trkpt>
     <trkpt lat="48.867898" lon="20.378660"><ele>805</ele></trkpt>
-    <trkpt lat="48.867775" lon="20.378711"><ele>805</ele></trkpt>
-    <trkpt lat="48.867353" lon="20.379269"><ele>798</ele></trkpt>
-    <trkpt lat="48.866944" lon="20.379635"><ele>794</ele></trkpt>
-    <trkpt lat="48.866817" lon="20.379914"><ele>790</ele></trkpt>
-    <trkpt lat="48.866678" lon="20.380502"><ele>787</ele></trkpt>
-    <trkpt lat="48.866548" lon="20.381235"><ele>788</ele></trkpt>
+    <trkpt lat="48.867969" lon="20.378703"><ele>805</ele></trkpt>
+    <trkpt lat="48.868018" lon="20.378843"><ele>805</ele></trkpt>
+    <trkpt lat="48.868245" lon="20.380007"><ele>806</ele></trkpt>
+    <trkpt lat="48.867076" lon="20.380704"><ele>790</ele></trkpt>
+    <trkpt lat="48.866693" lon="20.381024"><ele>788</ele></trkpt>
     <trkpt lat="48.866492" lon="20.381317"><ele>789</ele></trkpt>
   </trkseg></trk>
   <trk><name>Gačovská skala</name><desc>gacovska-skala-dedinky-ina-cesta</desc><trkseg>
@@ -1111,8 +1109,9 @@
     <trkpt lat="48.868876" lon="20.375354"><ele>868</ele></trkpt>
     <trkpt lat="48.868899" lon="20.375439"><ele>865</ele></trkpt>
     <trkpt lat="48.868852" lon="20.375723"><ele>853</ele></trkpt>
-    <trkpt lat="48.869146" lon="20.376346"><ele>851</ele></trkpt>
-    <trkpt lat="48.869146" lon="20.376503"><ele>845</ele></trkpt>
+    <trkpt lat="48.869123" lon="20.376287"><ele>853</ele></trkpt>
+    <trkpt lat="48.869160" lon="20.376427"><ele>848</ele></trkpt>
+    <trkpt lat="48.869125" lon="20.376529"><ele>844</ele></trkpt>
     <trkpt lat="48.868686" lon="20.376576"><ele>830</ele></trkpt>
     <trkpt lat="48.868394" lon="20.376802"><ele>826</ele></trkpt>
     <trkpt lat="48.868319" lon="20.377058"><ele>821</ele></trkpt>
@@ -1121,30 +1120,28 @@
     <trkpt lat="48.868491" lon="20.377992"><ele>813</ele></trkpt>
     <trkpt lat="48.868158" lon="20.378237"><ele>810</ele></trkpt>
     <trkpt lat="48.867898" lon="20.378660"><ele>805</ele></trkpt>
-    <trkpt lat="48.867775" lon="20.378711"><ele>805</ele></trkpt>
-    <trkpt lat="48.867353" lon="20.379269"><ele>798</ele></trkpt>
-    <trkpt lat="48.866944" lon="20.379635"><ele>794</ele></trkpt>
-    <trkpt lat="48.866817" lon="20.379914"><ele>790</ele></trkpt>
-    <trkpt lat="48.866678" lon="20.380502"><ele>787</ele></trkpt>
-    <trkpt lat="48.866548" lon="20.381235"><ele>788</ele></trkpt>
-    <trkpt lat="48.866492" lon="20.381317"><ele>789</ele></trkpt>
-    <trkpt lat="48.865760" lon="20.381708"><ele>787</ele></trkpt>
-    <trkpt lat="48.865609" lon="20.381857"><ele>787</ele></trkpt>
-    <trkpt lat="48.865480" lon="20.382055"><ele>788</ele></trkpt>
-    <trkpt lat="48.865100" lon="20.382894"><ele>792</ele></trkpt>
-    <trkpt lat="48.864642" lon="20.384330"><ele>793</ele></trkpt>
-    <trkpt lat="48.864493" lon="20.384638"><ele>793</ele></trkpt>
-    <trkpt lat="48.864285" lon="20.384884"><ele>791</ele></trkpt>
-    <trkpt lat="48.863455" lon="20.385508"><ele>789</ele></trkpt>
-    <trkpt lat="48.863628" lon="20.386125"><ele>795</ele></trkpt>
-    <trkpt lat="48.863631" lon="20.386295"><ele>796</ele></trkpt>
-    <trkpt lat="48.863501" lon="20.386712"><ele>798</ele></trkpt>
-    <trkpt lat="48.863787" lon="20.387208"><ele>805</ele></trkpt>
-    <trkpt lat="48.864066" lon="20.387607"><ele>811</ele></trkpt>
-    <trkpt lat="48.864343" lon="20.388154"><ele>819</ele></trkpt>
-    <trkpt lat="48.864748" lon="20.388748"><ele>831</ele></trkpt>
-    <trkpt lat="48.864944" lon="20.389195"><ele>840</ele></trkpt>
-    <trkpt lat="48.865045" lon="20.389520"><ele>844</ele></trkpt>
+    <trkpt lat="48.867969" lon="20.378703"><ele>805</ele></trkpt>
+    <trkpt lat="48.868018" lon="20.378843"><ele>805</ele></trkpt>
+    <trkpt lat="48.868245" lon="20.380007"><ele>806</ele></trkpt>
+    <trkpt lat="48.867076" lon="20.380704"><ele>790</ele></trkpt>
+    <trkpt lat="48.866693" lon="20.381024"><ele>788</ele></trkpt>
+    <trkpt lat="48.866469" lon="20.381342"><ele>789</ele></trkpt>
+    <trkpt lat="48.866087" lon="20.381528"><ele>787</ele></trkpt>
+    <trkpt lat="48.866221" lon="20.382417"><ele>798</ele></trkpt>
+    <trkpt lat="48.866169" lon="20.382814"><ele>800</ele></trkpt>
+    <trkpt lat="48.866100" lon="20.383076"><ele>803</ele></trkpt>
+    <trkpt lat="48.865977" lon="20.383277"><ele>805</ele></trkpt>
+    <trkpt lat="48.865664" lon="20.383485"><ele>804</ele></trkpt>
+    <trkpt lat="48.865465" lon="20.383699"><ele>804</ele></trkpt>
+    <trkpt lat="48.864584" lon="20.384967"><ele>799</ele></trkpt>
+    <trkpt lat="48.864500" lon="20.385207"><ele>800</ele></trkpt>
+    <trkpt lat="48.864441" lon="20.385785"><ele>802</ele></trkpt>
+    <trkpt lat="48.864574" lon="20.386468"><ele>808</ele></trkpt>
+    <trkpt lat="48.864451" lon="20.386992"><ele>812</ele></trkpt>
+    <trkpt lat="48.864435" lon="20.387421"><ele>817</ele></trkpt>
+    <trkpt lat="48.864489" lon="20.387777"><ele>820</ele></trkpt>
+    <trkpt lat="48.864595" lon="20.388050"><ele>823</ele></trkpt>
+    <trkpt lat="48.864807" lon="20.388388"><ele>830</ele></trkpt>
     <trkpt lat="48.865189" lon="20.390324"><ele>858</ele></trkpt>
     <trkpt lat="48.865478" lon="20.391559"><ele>872</ele></trkpt>
     <trkpt lat="48.865666" lon="20.391797"><ele>873</ele></trkpt>

@@ -4,15 +4,17 @@
   <trk><name>Rohaľanka</name><desc>rohalanka</desc><trkseg>
     <trkpt lat="49.279426" lon="20.924193"><ele>513</ele></trkpt>
     <trkpt lat="49.278406" lon="20.924833"><ele>514</ele></trkpt>
-    <trkpt lat="49.277510" lon="20.926412"><ele>519</ele></trkpt>
-    <trkpt lat="49.277132" lon="20.927003"><ele>521</ele></trkpt>
-    <trkpt lat="49.276708" lon="20.927567"><ele>522</ele></trkpt>
-    <trkpt lat="49.275367" lon="20.928838"><ele>528</ele></trkpt>
-    <trkpt lat="49.275040" lon="20.929089"><ele>529</ele></trkpt>
-    <trkpt lat="49.274417" lon="20.929320"><ele>530</ele></trkpt>
-    <trkpt lat="49.274216" lon="20.929525"><ele>531</ele></trkpt>
-    <trkpt lat="49.273899" lon="20.929943"><ele>533</ele></trkpt>
-    <trkpt lat="49.273508" lon="20.930303"><ele>535</ele></trkpt>
+    <trkpt lat="49.277893" lon="20.925737"><ele>517</ele></trkpt>
+    <trkpt lat="49.277597" lon="20.925342"><ele>516</ele></trkpt>
+    <trkpt lat="49.277447" lon="20.925722"><ele>517</ele></trkpt>
+    <trkpt lat="49.276529" lon="20.926879"><ele>522</ele></trkpt>
+    <trkpt lat="49.275896" lon="20.927210"><ele>524</ele></trkpt>
+    <trkpt lat="49.274035" lon="20.929095"><ele>531</ele></trkpt>
+    <trkpt lat="49.273699" lon="20.929305"><ele>533</ele></trkpt>
+    <trkpt lat="49.273698" lon="20.929449"><ele>532</ele></trkpt>
+    <trkpt lat="49.273763" lon="20.929762"><ele>533</ele></trkpt>
+    <trkpt lat="49.273845" lon="20.929996"><ele>533</ele></trkpt>
+    <trkpt lat="49.273680" lon="20.930157"><ele>534</ele></trkpt>
     <trkpt lat="49.273219" lon="20.930504"><ele>536</ele></trkpt>
     <trkpt lat="49.272914" lon="20.930678"><ele>537</ele></trkpt>
     <trkpt lat="49.271831" lon="20.931148"><ele>542</ele></trkpt>
@@ -334,23 +336,26 @@
     <trkpt lat="49.271831" lon="20.931148"><ele>542</ele></trkpt>
     <trkpt lat="49.272914" lon="20.930678"><ele>537</ele></trkpt>
     <trkpt lat="49.273219" lon="20.930504"><ele>536</ele></trkpt>
-    <trkpt lat="49.273508" lon="20.930303"><ele>535</ele></trkpt>
-    <trkpt lat="49.273899" lon="20.929943"><ele>533</ele></trkpt>
-    <trkpt lat="49.274216" lon="20.929525"><ele>531</ele></trkpt>
-    <trkpt lat="49.274417" lon="20.929320"><ele>530</ele></trkpt>
-    <trkpt lat="49.275040" lon="20.929089"><ele>529</ele></trkpt>
-    <trkpt lat="49.275367" lon="20.928838"><ele>528</ele></trkpt>
-    <trkpt lat="49.276708" lon="20.927567"><ele>522</ele></trkpt>
-    <trkpt lat="49.277132" lon="20.927003"><ele>521</ele></trkpt>
-    <trkpt lat="49.277510" lon="20.926412"><ele>519</ele></trkpt>
+    <trkpt lat="49.273680" lon="20.930157"><ele>534</ele></trkpt>
+    <trkpt lat="49.273845" lon="20.929996"><ele>533</ele></trkpt>
+    <trkpt lat="49.273763" lon="20.929762"><ele>533</ele></trkpt>
+    <trkpt lat="49.273698" lon="20.929449"><ele>532</ele></trkpt>
+    <trkpt lat="49.273699" lon="20.929305"><ele>533</ele></trkpt>
+    <trkpt lat="49.274035" lon="20.929095"><ele>531</ele></trkpt>
+    <trkpt lat="49.275896" lon="20.927210"><ele>524</ele></trkpt>
+    <trkpt lat="49.276529" lon="20.926879"><ele>522</ele></trkpt>
+    <trkpt lat="49.277447" lon="20.925722"><ele>517</ele></trkpt>
+    <trkpt lat="49.277597" lon="20.925342"><ele>516</ele></trkpt>
+    <trkpt lat="49.277893" lon="20.925737"><ele>517</ele></trkpt>
     <trkpt lat="49.278406" lon="20.924833"><ele>514</ele></trkpt>
     <trkpt lat="49.279426" lon="20.924193"><ele>513</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rohaľanka</name><desc>rohalanka-livov-razcestie</desc><trkseg>
     <trkpt lat="49.254019" lon="21.092844"><ele>507</ele></trkpt>
-    <trkpt lat="49.253960" lon="21.092659"><ele>507</ele></trkpt>
+    <trkpt lat="49.254348" lon="21.093206"><ele>506</ele></trkpt>
+    <trkpt lat="49.254554" lon="21.093620"><ele>506</ele></trkpt>
+    <trkpt lat="49.254580" lon="21.092650"><ele>508</ele></trkpt>
     <trkpt lat="49.254952" lon="21.092631"><ele>511</ele></trkpt>
-    <trkpt lat="49.255220" lon="21.092673"><ele>514</ele></trkpt>
     <trkpt lat="49.255438" lon="21.092736"><ele>513</ele></trkpt>
     <trkpt lat="49.256323" lon="21.093232"><ele>507</ele></trkpt>
     <trkpt lat="49.256838" lon="21.093411"><ele>505</ele></trkpt>
@@ -680,9 +685,10 @@
     <trkpt lat="49.256838" lon="21.093411"><ele>505</ele></trkpt>
     <trkpt lat="49.256323" lon="21.093232"><ele>507</ele></trkpt>
     <trkpt lat="49.255438" lon="21.092736"><ele>513</ele></trkpt>
-    <trkpt lat="49.255220" lon="21.092673"><ele>514</ele></trkpt>
     <trkpt lat="49.254952" lon="21.092631"><ele>511</ele></trkpt>
-    <trkpt lat="49.253960" lon="21.092659"><ele>507</ele></trkpt>
+    <trkpt lat="49.254580" lon="21.092650"><ele>508</ele></trkpt>
+    <trkpt lat="49.254554" lon="21.093620"><ele>506</ele></trkpt>
+    <trkpt lat="49.254348" lon="21.093206"><ele>506</ele></trkpt>
     <trkpt lat="49.254019" lon="21.092844"><ele>507</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rohaľanka</name><desc>rohalanka-obrucne</desc><trkseg>

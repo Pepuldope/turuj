@@ -2,71 +2,6 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Rozhľadňa Zbojská</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Rozhľadňa Zbojská</name><desc>rozhladna-zbojska</desc><trkseg>
-    <trkpt lat="48.750585" lon="19.846221"><ele>801</ele></trkpt>
-    <trkpt lat="48.750471" lon="19.846161"><ele>795</ele></trkpt>
-    <trkpt lat="48.750170" lon="19.845666"><ele>776</ele></trkpt>
-    <trkpt lat="48.747969" lon="19.841803"><ele>750</ele></trkpt>
-    <trkpt lat="48.747616" lon="19.841338"><ele>742</ele></trkpt>
-    <trkpt lat="48.747417" lon="19.841014"><ele>738</ele></trkpt>
-    <trkpt lat="48.747311" lon="19.841014"><ele>736</ele></trkpt>
-    <trkpt lat="48.747102" lon="19.841295"><ele>735</ele></trkpt>
-    <trkpt lat="48.746024" lon="19.843035"><ele>737</ele></trkpt>
-    <trkpt lat="48.745798" lon="19.843245"><ele>736</ele></trkpt>
-    <trkpt lat="48.745703" lon="19.843384"><ele>736</ele></trkpt>
-    <trkpt lat="48.745507" lon="19.843757"><ele>735</ele></trkpt>
-    <trkpt lat="48.745463" lon="19.843924"><ele>735</ele></trkpt>
-    <trkpt lat="48.745433" lon="19.844384"><ele>735</ele></trkpt>
-    <trkpt lat="48.745488" lon="19.844724"><ele>733</ele></trkpt>
-    <trkpt lat="48.745578" lon="19.844990"><ele>728</ele></trkpt>
-    <trkpt lat="48.745564" lon="19.845171"><ele>727</ele></trkpt>
-    <trkpt lat="48.745414" lon="19.845501"><ele>729</ele></trkpt>
-    <trkpt lat="48.745331" lon="19.846255"><ele>731</ele></trkpt>
-    <trkpt lat="48.744851" lon="19.847236"><ele>730</ele></trkpt>
-    <trkpt lat="48.744722" lon="19.847684"><ele>733</ele></trkpt>
-    <trkpt lat="48.744538" lon="19.848162"><ele>734</ele></trkpt>
-    <trkpt lat="48.744495" lon="19.848490"><ele>734</ele></trkpt>
-    <trkpt lat="48.744476" lon="19.849228"><ele>733</ele></trkpt>
-    <trkpt lat="48.744419" lon="19.849918"><ele>733</ele></trkpt>
-    <trkpt lat="48.744154" lon="19.851027"><ele>732</ele></trkpt>
-    <trkpt lat="48.743571" lon="19.850893"><ele>733</ele></trkpt>
-    <trkpt lat="48.743020" lon="19.850967"><ele>738</ele></trkpt>
-    <trkpt lat="48.742649" lon="19.850868"><ele>743</ele></trkpt>
-    <trkpt lat="48.742038" lon="19.850600"><ele>751</ele></trkpt>
-    <trkpt lat="48.741596" lon="19.850062"><ele>757</ele></trkpt>
-    <trkpt lat="48.740774" lon="19.850307"><ele>767</ele></trkpt>
-    <trkpt lat="48.741596" lon="19.850062"><ele>757</ele></trkpt>
-    <trkpt lat="48.742038" lon="19.850600"><ele>751</ele></trkpt>
-    <trkpt lat="48.742649" lon="19.850868"><ele>743</ele></trkpt>
-    <trkpt lat="48.743020" lon="19.850967"><ele>738</ele></trkpt>
-    <trkpt lat="48.743571" lon="19.850893"><ele>733</ele></trkpt>
-    <trkpt lat="48.744154" lon="19.851027"><ele>732</ele></trkpt>
-    <trkpt lat="48.744419" lon="19.849918"><ele>733</ele></trkpt>
-    <trkpt lat="48.744476" lon="19.849228"><ele>733</ele></trkpt>
-    <trkpt lat="48.744495" lon="19.848490"><ele>734</ele></trkpt>
-    <trkpt lat="48.744538" lon="19.848162"><ele>734</ele></trkpt>
-    <trkpt lat="48.744722" lon="19.847684"><ele>733</ele></trkpt>
-    <trkpt lat="48.744851" lon="19.847236"><ele>730</ele></trkpt>
-    <trkpt lat="48.745331" lon="19.846255"><ele>731</ele></trkpt>
-    <trkpt lat="48.745414" lon="19.845501"><ele>729</ele></trkpt>
-    <trkpt lat="48.745564" lon="19.845171"><ele>727</ele></trkpt>
-    <trkpt lat="48.745578" lon="19.844990"><ele>728</ele></trkpt>
-    <trkpt lat="48.745488" lon="19.844724"><ele>733</ele></trkpt>
-    <trkpt lat="48.745433" lon="19.844384"><ele>735</ele></trkpt>
-    <trkpt lat="48.745463" lon="19.843924"><ele>735</ele></trkpt>
-    <trkpt lat="48.745507" lon="19.843757"><ele>735</ele></trkpt>
-    <trkpt lat="48.745703" lon="19.843384"><ele>736</ele></trkpt>
-    <trkpt lat="48.745798" lon="19.843245"><ele>736</ele></trkpt>
-    <trkpt lat="48.746024" lon="19.843035"><ele>737</ele></trkpt>
-    <trkpt lat="48.747102" lon="19.841295"><ele>735</ele></trkpt>
-    <trkpt lat="48.747311" lon="19.841014"><ele>736</ele></trkpt>
-    <trkpt lat="48.747417" lon="19.841014"><ele>738</ele></trkpt>
-    <trkpt lat="48.747616" lon="19.841338"><ele>742</ele></trkpt>
-    <trkpt lat="48.747969" lon="19.841803"><ele>750</ele></trkpt>
-    <trkpt lat="48.750170" lon="19.845666"><ele>776</ele></trkpt>
-    <trkpt lat="48.750471" lon="19.846161"><ele>795</ele></trkpt>
-    <trkpt lat="48.750585" lon="19.846221"><ele>801</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Rozhľadňa Zbojská</name><desc>rozhladna-zbojska-tisovec-slavca</desc><trkseg>
     <trkpt lat="48.691907" lon="19.933107"><ele>433</ele></trkpt>
     <trkpt lat="48.691666" lon="19.933028"><ele>433</ele></trkpt>
     <trkpt lat="48.694667" lon="19.929801"><ele>440</ele></trkpt>
@@ -498,5 +433,20 @@
     <trkpt lat="48.694667" lon="19.929801"><ele>440</ele></trkpt>
     <trkpt lat="48.691666" lon="19.933028"><ele>433</ele></trkpt>
     <trkpt lat="48.691907" lon="19.933107"><ele>433</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Rozhľadňa Zbojská</name><desc>rozhladna-zbojska-od-auta</desc><trkseg>
+    <trkpt lat="48.743696" lon="19.850921"><ele>732</ele></trkpt>
+    <trkpt lat="48.743519" lon="19.850891"><ele>734</ele></trkpt>
+    <trkpt lat="48.742925" lon="19.850953"><ele>739</ele></trkpt>
+    <trkpt lat="48.742217" lon="19.850704"><ele>748</ele></trkpt>
+    <trkpt lat="48.742038" lon="19.850600"><ele>751</ele></trkpt>
+    <trkpt lat="48.741596" lon="19.850062"><ele>757</ele></trkpt>
+    <trkpt lat="48.740774" lon="19.850307"><ele>767</ele></trkpt>
+    <trkpt lat="48.741596" lon="19.850062"><ele>757</ele></trkpt>
+    <trkpt lat="48.742038" lon="19.850600"><ele>751</ele></trkpt>
+    <trkpt lat="48.742217" lon="19.850704"><ele>748</ele></trkpt>
+    <trkpt lat="48.742925" lon="19.850953"><ele>739</ele></trkpt>
+    <trkpt lat="48.743519" lon="19.850891"><ele>734</ele></trkpt>
+    <trkpt lat="48.743696" lon="19.850921"><ele>732</ele></trkpt>
   </trkseg></trk>
 </gpx>

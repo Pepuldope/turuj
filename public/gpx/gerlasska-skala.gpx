@@ -3,14 +3,18 @@
   <metadata><name>Gerlašská skala</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Gerlašská skala</name><desc>gerlasska-skala</desc><trkseg>
     <trkpt lat="48.637807" lon="20.473064"><ele>305</ele></trkpt>
-    <trkpt lat="48.637677" lon="20.472839"><ele>306</ele></trkpt>
-    <trkpt lat="48.637622" lon="20.472342"><ele>308</ele></trkpt>
-    <trkpt lat="48.637711" lon="20.469553"><ele>313</ele></trkpt>
-    <trkpt lat="48.637790" lon="20.468425"><ele>313</ele></trkpt>
+    <trkpt lat="48.637973" lon="20.472329"><ele>308</ele></trkpt>
+    <trkpt lat="48.638123" lon="20.472093"><ele>309</ele></trkpt>
+    <trkpt lat="48.638114" lon="20.470826"><ele>310</ele></trkpt>
+    <trkpt lat="48.638013" lon="20.469046"><ele>314</ele></trkpt>
+    <trkpt lat="48.638043" lon="20.467971"><ele>316</ele></trkpt>
+    <trkpt lat="48.638023" lon="20.467724"><ele>316</ele></trkpt>
+    <trkpt lat="48.637973" lon="20.467641"><ele>317</ele></trkpt>
     <trkpt lat="48.637795" lon="20.467586"><ele>317</ele></trkpt>
     <trkpt lat="48.637689" lon="20.467434"><ele>318</ele></trkpt>
-    <trkpt lat="48.637561" lon="20.467355"><ele>319</ele></trkpt>
-    <trkpt lat="48.637022" lon="20.467321"><ele>325</ele></trkpt>
+    <trkpt lat="48.637463" lon="20.467311"><ele>319</ele></trkpt>
+    <trkpt lat="48.636938" lon="20.467260"><ele>326</ele></trkpt>
+    <trkpt lat="48.636103" lon="20.467080"><ele>324</ele></trkpt>
     <trkpt lat="48.636061" lon="20.467131"><ele>324</ele></trkpt>
     <trkpt lat="48.635751" lon="20.466967"><ele>324</ele></trkpt>
     <trkpt lat="48.635694" lon="20.466809"><ele>325</ele></trkpt>
@@ -216,14 +220,18 @@
     <trkpt lat="48.635694" lon="20.466809"><ele>325</ele></trkpt>
     <trkpt lat="48.635751" lon="20.466967"><ele>324</ele></trkpt>
     <trkpt lat="48.636061" lon="20.467131"><ele>324</ele></trkpt>
-    <trkpt lat="48.637022" lon="20.467321"><ele>325</ele></trkpt>
-    <trkpt lat="48.637561" lon="20.467355"><ele>319</ele></trkpt>
+    <trkpt lat="48.636103" lon="20.467080"><ele>324</ele></trkpt>
+    <trkpt lat="48.636938" lon="20.467260"><ele>326</ele></trkpt>
+    <trkpt lat="48.637463" lon="20.467311"><ele>319</ele></trkpt>
     <trkpt lat="48.637689" lon="20.467434"><ele>318</ele></trkpt>
     <trkpt lat="48.637795" lon="20.467586"><ele>317</ele></trkpt>
-    <trkpt lat="48.637790" lon="20.468425"><ele>313</ele></trkpt>
-    <trkpt lat="48.637711" lon="20.469553"><ele>313</ele></trkpt>
-    <trkpt lat="48.637622" lon="20.472342"><ele>308</ele></trkpt>
-    <trkpt lat="48.637677" lon="20.472839"><ele>306</ele></trkpt>
+    <trkpt lat="48.637973" lon="20.467641"><ele>317</ele></trkpt>
+    <trkpt lat="48.638023" lon="20.467724"><ele>316</ele></trkpt>
+    <trkpt lat="48.638043" lon="20.467971"><ele>316</ele></trkpt>
+    <trkpt lat="48.638013" lon="20.469046"><ele>314</ele></trkpt>
+    <trkpt lat="48.638114" lon="20.470826"><ele>310</ele></trkpt>
+    <trkpt lat="48.638123" lon="20.472093"><ele>309</ele></trkpt>
+    <trkpt lat="48.637973" lon="20.472329"><ele>308</ele></trkpt>
     <trkpt lat="48.637807" lon="20.473064"><ele>305</ele></trkpt>
   </trkseg></trk>
   <trk><name>Gerlašská skala</name><desc>gerlasska-skala-stitnik-kostol</desc><trkseg>

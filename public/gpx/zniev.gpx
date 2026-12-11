@@ -3,8 +3,13 @@
   <metadata><name>Hrad Zniev</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Zniev</name><desc>zniev</desc><trkseg>
     <trkpt lat="48.973447" lon="18.802612"><ele>498</ele></trkpt>
-    <trkpt lat="48.974030" lon="18.800286"><ele>502</ele></trkpt>
-    <trkpt lat="48.974119" lon="18.799591"><ele>502</ele></trkpt>
+    <trkpt lat="48.973423" lon="18.802703"><ele>498</ele></trkpt>
+    <trkpt lat="48.973575" lon="18.802800"><ele>498</ele></trkpt>
+    <trkpt lat="48.974215" lon="18.800577"><ele>501</ele></trkpt>
+    <trkpt lat="48.974330" lon="18.800371"><ele>502</ele></trkpt>
+    <trkpt lat="48.974485" lon="18.799941"><ele>502</ele></trkpt>
+    <trkpt lat="48.974545" lon="18.799641"><ele>502</ele></trkpt>
+    <trkpt lat="48.974149" lon="18.799433"><ele>503</ele></trkpt>
     <trkpt lat="48.974244" lon="18.799088"><ele>503</ele></trkpt>
     <trkpt lat="48.973192" lon="18.798737"><ele>500</ele></trkpt>
     <trkpt lat="48.972706" lon="18.798467"><ele>504</ele></trkpt>
@@ -200,25 +205,19 @@
     <trkpt lat="48.972706" lon="18.798467"><ele>504</ele></trkpt>
     <trkpt lat="48.973192" lon="18.798737"><ele>500</ele></trkpt>
     <trkpt lat="48.974244" lon="18.799088"><ele>503</ele></trkpt>
-    <trkpt lat="48.974119" lon="18.799591"><ele>502</ele></trkpt>
-    <trkpt lat="48.974030" lon="18.800286"><ele>502</ele></trkpt>
+    <trkpt lat="48.974149" lon="18.799433"><ele>503</ele></trkpt>
+    <trkpt lat="48.974545" lon="18.799641"><ele>502</ele></trkpt>
+    <trkpt lat="48.974485" lon="18.799941"><ele>502</ele></trkpt>
+    <trkpt lat="48.974330" lon="18.800371"><ele>502</ele></trkpt>
+    <trkpt lat="48.974215" lon="18.800577"><ele>501</ele></trkpt>
+    <trkpt lat="48.973575" lon="18.802800"><ele>498</ele></trkpt>
+    <trkpt lat="48.973423" lon="18.802703"><ele>498</ele></trkpt>
     <trkpt lat="48.973447" lon="18.802612"><ele>498</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Zniev</name><desc>zniev-klastor-pod-znievom-ina-cesta</desc><trkseg>
     <trkpt lat="48.973447" lon="18.802612"><ele>498</ele></trkpt>
-    <trkpt lat="48.973423" lon="18.802703"><ele>498</ele></trkpt>
-    <trkpt lat="48.973575" lon="18.802800"><ele>498</ele></trkpt>
-    <trkpt lat="48.973954" lon="18.801423"><ele>500</ele></trkpt>
-    <trkpt lat="48.974215" lon="18.800577"><ele>501</ele></trkpt>
-    <trkpt lat="48.974280" lon="18.800450"><ele>501</ele></trkpt>
-    <trkpt lat="48.974119" lon="18.800344"><ele>502</ele></trkpt>
-    <trkpt lat="48.974188" lon="18.800132"><ele>503</ele></trkpt>
-    <trkpt lat="48.974162" lon="18.799953"><ele>503</ele></trkpt>
-    <trkpt lat="48.974198" lon="18.799698"><ele>501</ele></trkpt>
-    <trkpt lat="48.974239" lon="18.799615"><ele>502</ele></trkpt>
-    <trkpt lat="48.974329" lon="18.799580"><ele>502</ele></trkpt>
-    <trkpt lat="48.974339" lon="18.799522"><ele>503</ele></trkpt>
-    <trkpt lat="48.974149" lon="18.799433"><ele>503</ele></trkpt>
+    <trkpt lat="48.974030" lon="18.800286"><ele>502</ele></trkpt>
+    <trkpt lat="48.974119" lon="18.799591"><ele>502</ele></trkpt>
     <trkpt lat="48.974244" lon="18.799088"><ele>503</ele></trkpt>
     <trkpt lat="48.974405" lon="18.798724"><ele>503</ele></trkpt>
     <trkpt lat="48.974508" lon="18.798619"><ele>503</ele></trkpt>
@@ -498,19 +497,8 @@
     <trkpt lat="48.974508" lon="18.798619"><ele>503</ele></trkpt>
     <trkpt lat="48.974405" lon="18.798724"><ele>503</ele></trkpt>
     <trkpt lat="48.974244" lon="18.799088"><ele>503</ele></trkpt>
-    <trkpt lat="48.974149" lon="18.799433"><ele>503</ele></trkpt>
-    <trkpt lat="48.974339" lon="18.799522"><ele>503</ele></trkpt>
-    <trkpt lat="48.974329" lon="18.799580"><ele>502</ele></trkpt>
-    <trkpt lat="48.974239" lon="18.799615"><ele>502</ele></trkpt>
-    <trkpt lat="48.974198" lon="18.799698"><ele>501</ele></trkpt>
-    <trkpt lat="48.974162" lon="18.799953"><ele>503</ele></trkpt>
-    <trkpt lat="48.974188" lon="18.800132"><ele>503</ele></trkpt>
-    <trkpt lat="48.974119" lon="18.800344"><ele>502</ele></trkpt>
-    <trkpt lat="48.974280" lon="18.800450"><ele>501</ele></trkpt>
-    <trkpt lat="48.974215" lon="18.800577"><ele>501</ele></trkpt>
-    <trkpt lat="48.973954" lon="18.801423"><ele>500</ele></trkpt>
-    <trkpt lat="48.973575" lon="18.802800"><ele>498</ele></trkpt>
-    <trkpt lat="48.973423" lon="18.802703"><ele>498</ele></trkpt>
+    <trkpt lat="48.974119" lon="18.799591"><ele>502</ele></trkpt>
+    <trkpt lat="48.974030" lon="18.800286"><ele>502</ele></trkpt>
     <trkpt lat="48.973447" lon="18.802612"><ele>498</ele></trkpt>
   </trkseg></trk>
 </gpx>

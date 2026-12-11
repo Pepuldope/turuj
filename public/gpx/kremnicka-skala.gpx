@@ -62,7 +62,8 @@
   </trkseg></trk>
   <trk><name>Kremnická skala</name><desc>kremnicka-skala-chata-nad-tajovom</desc><trkseg>
     <trkpt lat="48.755243" lon="19.025423"><ele>774</ele></trkpt>
-    <trkpt lat="48.754835" lon="19.025232"><ele>774</ele></trkpt>
+    <trkpt lat="48.755299" lon="19.024906"><ele>782</ele></trkpt>
+    <trkpt lat="48.755375" lon="19.024742"><ele>786</ele></trkpt>
     <trkpt lat="48.754849" lon="19.024856"><ele>778</ele></trkpt>
     <trkpt lat="48.754950" lon="19.024276"><ele>788</ele></trkpt>
     <trkpt lat="48.754857" lon="19.023592"><ele>800</ele></trkpt>
@@ -250,7 +251,8 @@
     <trkpt lat="48.754857" lon="19.023592"><ele>800</ele></trkpt>
     <trkpt lat="48.754950" lon="19.024276"><ele>788</ele></trkpt>
     <trkpt lat="48.754849" lon="19.024856"><ele>778</ele></trkpt>
-    <trkpt lat="48.754835" lon="19.025232"><ele>774</ele></trkpt>
+    <trkpt lat="48.755375" lon="19.024742"><ele>786</ele></trkpt>
+    <trkpt lat="48.755299" lon="19.024906"><ele>782</ele></trkpt>
     <trkpt lat="48.755243" lon="19.025423"><ele>774</ele></trkpt>
   </trkseg></trk>
   <trk><name>Kremnická skala</name><desc>kremnicka-skala-chata-nad-tajovom-ina-cesta</desc><trkseg>

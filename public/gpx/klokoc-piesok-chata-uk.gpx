@@ -16,15 +16,13 @@
     <trkpt lat="48.380132" lon="17.277065"><ele>441</ele></trkpt>
     <trkpt lat="48.380194" lon="17.277038"><ele>441</ele></trkpt>
     <trkpt lat="48.380740" lon="17.277170"><ele>461</ele></trkpt>
-    <trkpt lat="48.381128" lon="17.277606"><ele>460</ele></trkpt>
-    <trkpt lat="48.381242" lon="17.277696"><ele>459</ele></trkpt>
-    <trkpt lat="48.381272" lon="17.277606"><ele>458</ele></trkpt>
-    <trkpt lat="48.381340" lon="17.277776"><ele>458</ele></trkpt>
-    <trkpt lat="48.381042" lon="17.278874"><ele>458</ele></trkpt>
-    <trkpt lat="48.380996" lon="17.279454"><ele>456</ele></trkpt>
+    <trkpt lat="48.381015" lon="17.277488"><ele>463</ele></trkpt>
+    <trkpt lat="48.380968" lon="17.277775"><ele>463</ele></trkpt>
+    <trkpt lat="48.381016" lon="17.278003"><ele>460</ele></trkpt>
+    <trkpt lat="48.381106" lon="17.278153"><ele>458</ele></trkpt>
+    <trkpt lat="48.380775" lon="17.279290"><ele>455</ele></trkpt>
     <trkpt lat="48.381120" lon="17.279562"><ele>460</ele></trkpt>
     <trkpt lat="48.381360" lon="17.279885"><ele>463</ele></trkpt>
-    <trkpt lat="48.381378" lon="17.279981"><ele>461</ele></trkpt>
     <trkpt lat="48.381370" lon="17.280284"><ele>457</ele></trkpt>
     <trkpt lat="48.381479" lon="17.280694"><ele>446</ele></trkpt>
     <trkpt lat="48.381513" lon="17.281124"><ele>441</ele></trkpt>
@@ -64,15 +62,13 @@
     <trkpt lat="48.381513" lon="17.281124"><ele>441</ele></trkpt>
     <trkpt lat="48.381479" lon="17.280694"><ele>446</ele></trkpt>
     <trkpt lat="48.381370" lon="17.280284"><ele>457</ele></trkpt>
-    <trkpt lat="48.381378" lon="17.279981"><ele>461</ele></trkpt>
     <trkpt lat="48.381360" lon="17.279885"><ele>463</ele></trkpt>
     <trkpt lat="48.381120" lon="17.279562"><ele>460</ele></trkpt>
-    <trkpt lat="48.380996" lon="17.279454"><ele>456</ele></trkpt>
-    <trkpt lat="48.381042" lon="17.278874"><ele>458</ele></trkpt>
-    <trkpt lat="48.381340" lon="17.277776"><ele>458</ele></trkpt>
-    <trkpt lat="48.381272" lon="17.277606"><ele>458</ele></trkpt>
-    <trkpt lat="48.381242" lon="17.277696"><ele>459</ele></trkpt>
-    <trkpt lat="48.381128" lon="17.277606"><ele>460</ele></trkpt>
+    <trkpt lat="48.380775" lon="17.279290"><ele>455</ele></trkpt>
+    <trkpt lat="48.381106" lon="17.278153"><ele>458</ele></trkpt>
+    <trkpt lat="48.381016" lon="17.278003"><ele>460</ele></trkpt>
+    <trkpt lat="48.380968" lon="17.277775"><ele>463</ele></trkpt>
+    <trkpt lat="48.381015" lon="17.277488"><ele>463</ele></trkpt>
     <trkpt lat="48.380740" lon="17.277170"><ele>461</ele></trkpt>
     <trkpt lat="48.380194" lon="17.277038"><ele>441</ele></trkpt>
     <trkpt lat="48.380132" lon="17.277065"><ele>441</ele></trkpt>
@@ -90,12 +86,15 @@
   </trkseg></trk>
   <trk><name>Klokoč (Píla)</name><desc>klokoc-piesok-chata-uk-horna-pila</desc><trkseg>
     <trkpt lat="48.395919" lon="17.323163"><ele>287</ele></trkpt>
-    <trkpt lat="48.396594" lon="17.321859"><ele>280</ele></trkpt>
-    <trkpt lat="48.396782" lon="17.321379"><ele>285</ele></trkpt>
-    <trkpt lat="48.396886" lon="17.321002"><ele>285</ele></trkpt>
-    <trkpt lat="48.396940" lon="17.320701"><ele>284</ele></trkpt>
-    <trkpt lat="48.397039" lon="17.319708"><ele>277</ele></trkpt>
-    <trkpt lat="48.397269" lon="17.318655"><ele>279</ele></trkpt>
+    <trkpt lat="48.396027" lon="17.322971"><ele>284</ele></trkpt>
+    <trkpt lat="48.396110" lon="17.322986"><ele>285</ele></trkpt>
+    <trkpt lat="48.396646" lon="17.321829"><ele>280</ele></trkpt>
+    <trkpt lat="48.396881" lon="17.321159"><ele>286</ele></trkpt>
+    <trkpt lat="48.396988" lon="17.320549"><ele>283</ele></trkpt>
+    <trkpt lat="48.397075" lon="17.319702"><ele>279</ele></trkpt>
+    <trkpt lat="48.397273" lon="17.318824"><ele>279</ele></trkpt>
+    <trkpt lat="48.397314" lon="17.318525"><ele>281</ele></trkpt>
+    <trkpt lat="48.397372" lon="17.317302"><ele>279</ele></trkpt>
     <trkpt lat="48.397338" lon="17.317269"><ele>278</ele></trkpt>
     <trkpt lat="48.397264" lon="17.316688"><ele>274</ele></trkpt>
     <trkpt lat="48.396934" lon="17.315701"><ele>281</ele></trkpt>
@@ -211,12 +210,15 @@
     <trkpt lat="48.396934" lon="17.315701"><ele>281</ele></trkpt>
     <trkpt lat="48.397264" lon="17.316688"><ele>274</ele></trkpt>
     <trkpt lat="48.397338" lon="17.317269"><ele>278</ele></trkpt>
-    <trkpt lat="48.397269" lon="17.318655"><ele>279</ele></trkpt>
-    <trkpt lat="48.397039" lon="17.319708"><ele>277</ele></trkpt>
-    <trkpt lat="48.396940" lon="17.320701"><ele>284</ele></trkpt>
-    <trkpt lat="48.396886" lon="17.321002"><ele>285</ele></trkpt>
-    <trkpt lat="48.396782" lon="17.321379"><ele>285</ele></trkpt>
-    <trkpt lat="48.396594" lon="17.321859"><ele>280</ele></trkpt>
+    <trkpt lat="48.397372" lon="17.317302"><ele>279</ele></trkpt>
+    <trkpt lat="48.397314" lon="17.318525"><ele>281</ele></trkpt>
+    <trkpt lat="48.397273" lon="17.318824"><ele>279</ele></trkpt>
+    <trkpt lat="48.397075" lon="17.319702"><ele>279</ele></trkpt>
+    <trkpt lat="48.396988" lon="17.320549"><ele>283</ele></trkpt>
+    <trkpt lat="48.396881" lon="17.321159"><ele>286</ele></trkpt>
+    <trkpt lat="48.396646" lon="17.321829"><ele>280</ele></trkpt>
+    <trkpt lat="48.396110" lon="17.322986"><ele>285</ele></trkpt>
+    <trkpt lat="48.396027" lon="17.322971"><ele>284</ele></trkpt>
     <trkpt lat="48.395919" lon="17.323163"><ele>287</ele></trkpt>
   </trkseg></trk>
   <trk><name>Klokoč (Píla)</name><desc>klokoc-piesok-chata-uk-prechadzka</desc><trkseg>

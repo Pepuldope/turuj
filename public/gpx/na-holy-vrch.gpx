@@ -3,11 +3,13 @@
   <metadata><name>Vyhliadka na Holý vrch</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Vyhliadka na Holý vrch</name><desc>na-holy-vrch</desc><trkseg>
     <trkpt lat="48.444133" lon="18.978419"><ele>598</ele></trkpt>
-    <trkpt lat="48.443878" lon="18.978881"><ele>600</ele></trkpt>
+    <trkpt lat="48.443825" lon="18.978645"><ele>601</ele></trkpt>
+    <trkpt lat="48.443871" lon="18.978757"><ele>600</ele></trkpt>
+    <trkpt lat="48.443866" lon="18.978895"><ele>600</ele></trkpt>
     <trkpt lat="48.443427" lon="18.979400"><ele>603</ele></trkpt>
     <trkpt lat="48.443225" lon="18.979769"><ele>603</ele></trkpt>
     <trkpt lat="48.443034" lon="18.980340"><ele>604</ele></trkpt>
-    <trkpt lat="48.442769" lon="18.980790"><ele>605</ele></trkpt>
+    <trkpt lat="48.442660" lon="18.980959"><ele>607</ele></trkpt>
     <trkpt lat="48.442329" lon="18.981460"><ele>610</ele></trkpt>
     <trkpt lat="48.441800" lon="18.982098"><ele>616</ele></trkpt>
     <trkpt lat="48.441238" lon="18.983480"><ele>620</ele></trkpt>
@@ -139,11 +141,13 @@
     <trkpt lat="48.441238" lon="18.983480"><ele>620</ele></trkpt>
     <trkpt lat="48.441800" lon="18.982098"><ele>616</ele></trkpt>
     <trkpt lat="48.442329" lon="18.981460"><ele>610</ele></trkpt>
-    <trkpt lat="48.442769" lon="18.980790"><ele>605</ele></trkpt>
+    <trkpt lat="48.442660" lon="18.980959"><ele>607</ele></trkpt>
     <trkpt lat="48.443034" lon="18.980340"><ele>604</ele></trkpt>
     <trkpt lat="48.443225" lon="18.979769"><ele>603</ele></trkpt>
     <trkpt lat="48.443427" lon="18.979400"><ele>603</ele></trkpt>
-    <trkpt lat="48.443878" lon="18.978881"><ele>600</ele></trkpt>
+    <trkpt lat="48.443866" lon="18.978895"><ele>600</ele></trkpt>
+    <trkpt lat="48.443871" lon="18.978757"><ele>600</ele></trkpt>
+    <trkpt lat="48.443825" lon="18.978645"><ele>601</ele></trkpt>
     <trkpt lat="48.444133" lon="18.978419"><ele>598</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vyhliadka na Holý vrch</name><desc>na-holy-vrch-babina-ou</desc><trkseg>

@@ -154,9 +154,12 @@
   </trkseg></trk>
   <trk><name>Mačacia skalka</name><desc>macacia-skalka-nova-lehota</desc><trkseg>
     <trkpt lat="48.658522" lon="17.980052"><ele>431</ele></trkpt>
-    <trkpt lat="48.658536" lon="17.980419"><ele>429</ele></trkpt>
-    <trkpt lat="48.658426" lon="17.981259"><ele>424</ele></trkpt>
-    <trkpt lat="48.658303" lon="17.981860"><ele>419</ele></trkpt>
+    <trkpt lat="48.658541" lon="17.980307"><ele>430</ele></trkpt>
+    <trkpt lat="48.658508" lon="17.980692"><ele>427</ele></trkpt>
+    <trkpt lat="48.658235" lon="17.980587"><ele>429</ele></trkpt>
+    <trkpt lat="48.658244" lon="17.981583"><ele>421</ele></trkpt>
+    <trkpt lat="48.658194" lon="17.981769"><ele>421</ele></trkpt>
+    <trkpt lat="48.658166" lon="17.982195"><ele>419</ele></trkpt>
     <trkpt lat="48.658068" lon="17.982501"><ele>417</ele></trkpt>
     <trkpt lat="48.658112" lon="17.983992"><ele>409</ele></trkpt>
     <trkpt lat="48.658167" lon="17.984851"><ele>404</ele></trkpt>
@@ -426,9 +429,12 @@
     <trkpt lat="48.658167" lon="17.984851"><ele>404</ele></trkpt>
     <trkpt lat="48.658112" lon="17.983992"><ele>409</ele></trkpt>
     <trkpt lat="48.658068" lon="17.982501"><ele>417</ele></trkpt>
-    <trkpt lat="48.658303" lon="17.981860"><ele>419</ele></trkpt>
-    <trkpt lat="48.658426" lon="17.981259"><ele>424</ele></trkpt>
-    <trkpt lat="48.658536" lon="17.980419"><ele>429</ele></trkpt>
+    <trkpt lat="48.658166" lon="17.982195"><ele>419</ele></trkpt>
+    <trkpt lat="48.658194" lon="17.981769"><ele>421</ele></trkpt>
+    <trkpt lat="48.658244" lon="17.981583"><ele>421</ele></trkpt>
+    <trkpt lat="48.658235" lon="17.980587"><ele>429</ele></trkpt>
+    <trkpt lat="48.658508" lon="17.980692"><ele>427</ele></trkpt>
+    <trkpt lat="48.658541" lon="17.980307"><ele>430</ele></trkpt>
     <trkpt lat="48.658522" lon="17.980052"><ele>431</ele></trkpt>
   </trkseg></trk>
   <trk><name>Mačacia skalka</name><desc>macacia-skalka-stara-lehota</desc><trkseg>

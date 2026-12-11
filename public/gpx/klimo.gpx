@@ -78,9 +78,15 @@
   </trkseg></trk>
   <trk><name>Klimo</name><desc>klimo-gelnica</desc><trkseg>
     <trkpt lat="48.850254" lon="20.932834"><ele>367</ele></trkpt>
-    <trkpt lat="48.851028" lon="20.933151"><ele>371</ele></trkpt>
-    <trkpt lat="48.851621" lon="20.933467"><ele>371</ele></trkpt>
-    <trkpt lat="48.851764" lon="20.933398"><ele>370</ele></trkpt>
+    <trkpt lat="48.850220" lon="20.932810"><ele>368</ele></trkpt>
+    <trkpt lat="48.850171" lon="20.932989"><ele>367</ele></trkpt>
+    <trkpt lat="48.850532" lon="20.933338"><ele>366</ele></trkpt>
+    <trkpt lat="48.851141" lon="20.933780"><ele>364</ele></trkpt>
+    <trkpt lat="48.851180" lon="20.933620"><ele>365</ele></trkpt>
+    <trkpt lat="48.851403" lon="20.933635"><ele>367</ele></trkpt>
+    <trkpt lat="48.851507" lon="20.933507"><ele>370</ele></trkpt>
+    <trkpt lat="48.851713" lon="20.933502"><ele>371</ele></trkpt>
+    <trkpt lat="48.851863" lon="20.933344"><ele>370</ele></trkpt>
     <trkpt lat="48.851837" lon="20.933316"><ele>370</ele></trkpt>
     <trkpt lat="48.851841" lon="20.933247"><ele>371</ele></trkpt>
     <trkpt lat="48.852385" lon="20.932671"><ele>369</ele></trkpt>
@@ -156,9 +162,15 @@
     <trkpt lat="48.852385" lon="20.932671"><ele>369</ele></trkpt>
     <trkpt lat="48.851841" lon="20.933247"><ele>371</ele></trkpt>
     <trkpt lat="48.851837" lon="20.933316"><ele>370</ele></trkpt>
-    <trkpt lat="48.851764" lon="20.933398"><ele>370</ele></trkpt>
-    <trkpt lat="48.851621" lon="20.933467"><ele>371</ele></trkpt>
-    <trkpt lat="48.851028" lon="20.933151"><ele>371</ele></trkpt>
+    <trkpt lat="48.851863" lon="20.933344"><ele>370</ele></trkpt>
+    <trkpt lat="48.851713" lon="20.933502"><ele>371</ele></trkpt>
+    <trkpt lat="48.851507" lon="20.933507"><ele>370</ele></trkpt>
+    <trkpt lat="48.851403" lon="20.933635"><ele>367</ele></trkpt>
+    <trkpt lat="48.851180" lon="20.933620"><ele>365</ele></trkpt>
+    <trkpt lat="48.851141" lon="20.933780"><ele>364</ele></trkpt>
+    <trkpt lat="48.850532" lon="20.933338"><ele>366</ele></trkpt>
+    <trkpt lat="48.850171" lon="20.932989"><ele>367</ele></trkpt>
+    <trkpt lat="48.850220" lon="20.932810"><ele>368</ele></trkpt>
     <trkpt lat="48.850254" lon="20.932834"><ele>367</ele></trkpt>
   </trkseg></trk>
   <trk><name>Klimo</name><desc>klimo-slovinky-kaplnka</desc><trkseg>

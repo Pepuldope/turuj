@@ -173,19 +173,15 @@
   <trk><name>Sľubica</name><desc>slubica-richnava</desc><trkseg>
     <trkpt lat="48.926257" lon="20.920645"><ele>361</ele></trkpt>
     <trkpt lat="48.926491" lon="20.919498"><ele>364</ele></trkpt>
-    <trkpt lat="48.926661" lon="20.919058"><ele>365</ele></trkpt>
+    <trkpt lat="48.926572" lon="20.919273"><ele>365</ele></trkpt>
+    <trkpt lat="48.926764" lon="20.918875"><ele>365</ele></trkpt>
     <trkpt lat="48.927285" lon="20.918053"><ele>368</ele></trkpt>
-    <trkpt lat="48.927402" lon="20.917815"><ele>369</ele></trkpt>
-    <trkpt lat="48.927495" lon="20.917298"><ele>368</ele></trkpt>
-    <trkpt lat="48.927549" lon="20.916622"><ele>366</ele></trkpt>
-    <trkpt lat="48.927658" lon="20.916277"><ele>365</ele></trkpt>
-    <trkpt lat="48.927796" lon="20.915974"><ele>363</ele></trkpt>
-    <trkpt lat="48.927975" lon="20.915714"><ele>363</ele></trkpt>
-    <trkpt lat="48.928087" lon="20.915583"><ele>363</ele></trkpt>
-    <trkpt lat="48.928218" lon="20.915512"><ele>363</ele></trkpt>
-    <trkpt lat="48.928308" lon="20.915516"><ele>363</ele></trkpt>
-    <trkpt lat="48.928389" lon="20.915547"><ele>364</ele></trkpt>
-    <trkpt lat="48.928762" lon="20.915974"><ele>365</ele></trkpt>
+    <trkpt lat="48.927439" lon="20.917714"><ele>369</ele></trkpt>
+    <trkpt lat="48.927771" lon="20.917545"><ele>371</ele></trkpt>
+    <trkpt lat="48.928215" lon="20.917098"><ele>373</ele></trkpt>
+    <trkpt lat="48.928544" lon="20.916671"><ele>373</ele></trkpt>
+    <trkpt lat="48.928854" lon="20.916160"><ele>366</ele></trkpt>
+    <trkpt lat="48.928873" lon="20.916043"><ele>365</ele></trkpt>
     <trkpt lat="48.929197" lon="20.916174"><ele>367</ele></trkpt>
     <trkpt lat="48.930523" lon="20.916171"><ele>375</ele></trkpt>
     <trkpt lat="48.930709" lon="20.915667"><ele>379</ele></trkpt>
@@ -483,19 +479,15 @@
     <trkpt lat="48.930709" lon="20.915667"><ele>379</ele></trkpt>
     <trkpt lat="48.930523" lon="20.916171"><ele>375</ele></trkpt>
     <trkpt lat="48.929197" lon="20.916174"><ele>367</ele></trkpt>
-    <trkpt lat="48.928762" lon="20.915974"><ele>365</ele></trkpt>
-    <trkpt lat="48.928389" lon="20.915547"><ele>364</ele></trkpt>
-    <trkpt lat="48.928308" lon="20.915516"><ele>363</ele></trkpt>
-    <trkpt lat="48.928218" lon="20.915512"><ele>363</ele></trkpt>
-    <trkpt lat="48.928087" lon="20.915583"><ele>363</ele></trkpt>
-    <trkpt lat="48.927975" lon="20.915714"><ele>363</ele></trkpt>
-    <trkpt lat="48.927796" lon="20.915974"><ele>363</ele></trkpt>
-    <trkpt lat="48.927658" lon="20.916277"><ele>365</ele></trkpt>
-    <trkpt lat="48.927549" lon="20.916622"><ele>366</ele></trkpt>
-    <trkpt lat="48.927495" lon="20.917298"><ele>368</ele></trkpt>
-    <trkpt lat="48.927402" lon="20.917815"><ele>369</ele></trkpt>
+    <trkpt lat="48.928873" lon="20.916043"><ele>365</ele></trkpt>
+    <trkpt lat="48.928854" lon="20.916160"><ele>366</ele></trkpt>
+    <trkpt lat="48.928544" lon="20.916671"><ele>373</ele></trkpt>
+    <trkpt lat="48.928215" lon="20.917098"><ele>373</ele></trkpt>
+    <trkpt lat="48.927771" lon="20.917545"><ele>371</ele></trkpt>
+    <trkpt lat="48.927439" lon="20.917714"><ele>369</ele></trkpt>
     <trkpt lat="48.927285" lon="20.918053"><ele>368</ele></trkpt>
-    <trkpt lat="48.926661" lon="20.919058"><ele>365</ele></trkpt>
+    <trkpt lat="48.926764" lon="20.918875"><ele>365</ele></trkpt>
+    <trkpt lat="48.926572" lon="20.919273"><ele>365</ele></trkpt>
     <trkpt lat="48.926491" lon="20.919498"><ele>364</ele></trkpt>
     <trkpt lat="48.926257" lon="20.920645"><ele>361</ele></trkpt>
   </trkseg></trk>

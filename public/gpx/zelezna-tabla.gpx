@@ -3,14 +3,24 @@
   <metadata><name>Železná tabla</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Železná tabla</name><desc>zelezna-tabla</desc><trkseg>
     <trkpt lat="48.577102" lon="19.957237"><ele>296</ele></trkpt>
-    <trkpt lat="48.577616" lon="19.957058"><ele>296</ele></trkpt>
-    <trkpt lat="48.578377" lon="19.956660"><ele>296</ele></trkpt>
-    <trkpt lat="48.578414" lon="19.956175"><ele>293</ele></trkpt>
-    <trkpt lat="48.578513" lon="19.951294"><ele>299</ele></trkpt>
+    <trkpt lat="48.577312" lon="19.957169"><ele>296</ele></trkpt>
+    <trkpt lat="48.577368" lon="19.956783"><ele>296</ele></trkpt>
+    <trkpt lat="48.577416" lon="19.956710"><ele>296</ele></trkpt>
+    <trkpt lat="48.578242" lon="19.956365"><ele>295</ele></trkpt>
+    <trkpt lat="48.578379" lon="19.956225"><ele>293</ele></trkpt>
+    <trkpt lat="48.578405" lon="19.953602"><ele>299</ele></trkpt>
+    <trkpt lat="48.578426" lon="19.953542"><ele>299</ele></trkpt>
+    <trkpt lat="48.578515" lon="19.953547"><ele>298</ele></trkpt>
+    <trkpt lat="48.578558" lon="19.951158"><ele>299</ele></trkpt>
     <trkpt lat="48.578486" lon="19.951183"><ele>299</ele></trkpt>
     <trkpt lat="48.578425" lon="19.951145"><ele>299</ele></trkpt>
     <trkpt lat="48.578345" lon="19.950629"><ele>300</ele></trkpt>
-    <trkpt lat="48.578769" lon="19.948848"><ele>304</ele></trkpt>
+    <trkpt lat="48.578494" lon="19.949967"><ele>304</ele></trkpt>
+    <trkpt lat="48.577895" lon="19.949652"><ele>307</ele></trkpt>
+    <trkpt lat="48.577703" lon="19.949115"><ele>313</ele></trkpt>
+    <trkpt lat="48.577168" lon="19.948586"><ele>314</ele></trkpt>
+    <trkpt lat="48.577371" lon="19.947650"><ele>313</ele></trkpt>
+    <trkpt lat="48.577048" lon="19.947329"><ele>316</ele></trkpt>
     <trkpt lat="48.577101" lon="19.947233"><ele>314</ele></trkpt>
     <trkpt lat="48.577124" lon="19.947098"><ele>314</ele></trkpt>
     <trkpt lat="48.577436" lon="19.946691"><ele>312</ele></trkpt>
@@ -196,14 +206,24 @@
     <trkpt lat="48.577436" lon="19.946691"><ele>312</ele></trkpt>
     <trkpt lat="48.577124" lon="19.947098"><ele>314</ele></trkpt>
     <trkpt lat="48.577101" lon="19.947233"><ele>314</ele></trkpt>
-    <trkpt lat="48.578769" lon="19.948848"><ele>304</ele></trkpt>
+    <trkpt lat="48.577048" lon="19.947329"><ele>316</ele></trkpt>
+    <trkpt lat="48.577371" lon="19.947650"><ele>313</ele></trkpt>
+    <trkpt lat="48.577168" lon="19.948586"><ele>314</ele></trkpt>
+    <trkpt lat="48.577703" lon="19.949115"><ele>313</ele></trkpt>
+    <trkpt lat="48.577895" lon="19.949652"><ele>307</ele></trkpt>
+    <trkpt lat="48.578494" lon="19.949967"><ele>304</ele></trkpt>
     <trkpt lat="48.578345" lon="19.950629"><ele>300</ele></trkpt>
     <trkpt lat="48.578425" lon="19.951145"><ele>299</ele></trkpt>
     <trkpt lat="48.578486" lon="19.951183"><ele>299</ele></trkpt>
-    <trkpt lat="48.578513" lon="19.951294"><ele>299</ele></trkpt>
-    <trkpt lat="48.578414" lon="19.956175"><ele>293</ele></trkpt>
-    <trkpt lat="48.578377" lon="19.956660"><ele>296</ele></trkpt>
-    <trkpt lat="48.577616" lon="19.957058"><ele>296</ele></trkpt>
+    <trkpt lat="48.578558" lon="19.951158"><ele>299</ele></trkpt>
+    <trkpt lat="48.578515" lon="19.953547"><ele>298</ele></trkpt>
+    <trkpt lat="48.578426" lon="19.953542"><ele>299</ele></trkpt>
+    <trkpt lat="48.578405" lon="19.953602"><ele>299</ele></trkpt>
+    <trkpt lat="48.578379" lon="19.956225"><ele>293</ele></trkpt>
+    <trkpt lat="48.578242" lon="19.956365"><ele>295</ele></trkpt>
+    <trkpt lat="48.577416" lon="19.956710"><ele>296</ele></trkpt>
+    <trkpt lat="48.577368" lon="19.956783"><ele>296</ele></trkpt>
+    <trkpt lat="48.577312" lon="19.957169"><ele>296</ele></trkpt>
     <trkpt lat="48.577102" lon="19.957237"><ele>296</ele></trkpt>
   </trkseg></trk>
   <trk><name>Železná tabla</name><desc>zelezna-tabla-rimavska-bana</desc><trkseg>

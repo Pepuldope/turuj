@@ -2,9 +2,10 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Chopok</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Chopok</name><desc>chopok</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
@@ -212,9 +213,10 @@
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chopok</name><desc>chopok-priehyba-razcestie</desc><trkseg>
     <trkpt lat="48.961402" lon="19.591211"><ele>1357</ele></trkpt>
@@ -889,24 +891,17 @@
     <trkpt lat="48.960706" lon="19.591718"><ele>1370</ele></trkpt>
     <trkpt lat="48.961402" lon="19.591211"><ele>1357</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Chopok</name><desc>chopok-srdiecko-ina-cesta</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924717" lon="19.602307"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924713" lon="19.602399"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924757" lon="19.602464"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924697" lon="19.602511"><ele>1208</ele></trkpt>
-    <trkpt lat="48.924797" lon="19.602759"><ele>1204</ele></trkpt>
-    <trkpt lat="48.925065" lon="19.602565"><ele>1213</ele></trkpt>
-    <trkpt lat="48.925506" lon="19.602592"><ele>1220</ele></trkpt>
-    <trkpt lat="48.926687" lon="19.602757"><ele>1245</ele></trkpt>
+  <trk><name>Chopok</name><desc>chopok-srdiecko-ina-cesta-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
+    <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
+    <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
+    <trkpt lat="48.926791" lon="19.602798"><ele>1250</ele></trkpt>
     <trkpt lat="48.927215" lon="19.603000"><ele>1266</ele></trkpt>
     <trkpt lat="48.927987" lon="19.603155"><ele>1274</ele></trkpt>
     <trkpt lat="48.928340" lon="19.603126"><ele>1276</ele></trkpt>
     <trkpt lat="48.928622" lon="19.603008"><ele>1279</ele></trkpt>
     <trkpt lat="48.928972" lon="19.602927"><ele>1286</ele></trkpt>
-    <trkpt lat="48.929175" lon="19.602960"><ele>1287</ele></trkpt>
     <trkpt lat="48.929845" lon="19.603169"><ele>1293</ele></trkpt>
     <trkpt lat="48.930637" lon="19.603777"><ele>1292</ele></trkpt>
     <trkpt lat="48.930842" lon="19.604033"><ele>1286</ele></trkpt>
@@ -1258,23 +1253,16 @@
     <trkpt lat="48.930842" lon="19.604033"><ele>1286</ele></trkpt>
     <trkpt lat="48.930637" lon="19.603777"><ele>1292</ele></trkpt>
     <trkpt lat="48.929845" lon="19.603169"><ele>1293</ele></trkpt>
-    <trkpt lat="48.929175" lon="19.602960"><ele>1287</ele></trkpt>
     <trkpt lat="48.928972" lon="19.602927"><ele>1286</ele></trkpt>
     <trkpt lat="48.928622" lon="19.603008"><ele>1279</ele></trkpt>
     <trkpt lat="48.928340" lon="19.603126"><ele>1276</ele></trkpt>
     <trkpt lat="48.927987" lon="19.603155"><ele>1274</ele></trkpt>
     <trkpt lat="48.927215" lon="19.603000"><ele>1266</ele></trkpt>
-    <trkpt lat="48.926687" lon="19.602757"><ele>1245</ele></trkpt>
-    <trkpt lat="48.925506" lon="19.602592"><ele>1220</ele></trkpt>
-    <trkpt lat="48.925065" lon="19.602565"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924797" lon="19.602759"><ele>1204</ele></trkpt>
-    <trkpt lat="48.924697" lon="19.602511"><ele>1208</ele></trkpt>
-    <trkpt lat="48.924757" lon="19.602464"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924713" lon="19.602399"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924717" lon="19.602307"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.926791" lon="19.602798"><ele>1250</ele></trkpt>
+    <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
+    <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
+    <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chopok</name><desc>chopok-tri-vody</desc><trkseg>
     <trkpt lat="48.963614" lon="19.569551"><ele>1209</ele></trkpt>

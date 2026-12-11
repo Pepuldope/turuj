@@ -3,10 +3,13 @@
   <metadata><name>Ihla</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Ihla</name><desc>ihla</desc><trkseg>
     <trkpt lat="49.180555" lon="20.546405"><ele>700</ele></trkpt>
-    <trkpt lat="49.180852" lon="20.546559"><ele>698</ele></trkpt>
-    <trkpt lat="49.180811" lon="20.546744"><ele>699</ele></trkpt>
-    <trkpt lat="49.180701" lon="20.546993"><ele>701</ele></trkpt>
-    <trkpt lat="49.180739" lon="20.547033"><ele>701</ele></trkpt>
+    <trkpt lat="49.180691" lon="20.546504"><ele>699</ele></trkpt>
+    <trkpt lat="49.180721" lon="20.546411"><ele>699</ele></trkpt>
+    <trkpt lat="49.180860" lon="20.546475"><ele>698</ele></trkpt>
+    <trkpt lat="49.180965" lon="20.546408"><ele>697</ele></trkpt>
+    <trkpt lat="49.181020" lon="20.546526"><ele>697</ele></trkpt>
+    <trkpt lat="49.180861" lon="20.546740"><ele>698</ele></trkpt>
+    <trkpt lat="49.180503" lon="20.547573"><ele>701</ele></trkpt>
     <trkpt lat="49.180178" lon="20.548218"><ele>703</ele></trkpt>
     <trkpt lat="49.180143" lon="20.548179"><ele>704</ele></trkpt>
     <trkpt lat="49.180011" lon="20.548430"><ele>702</ele></trkpt>
@@ -222,10 +225,13 @@
     <trkpt lat="49.180011" lon="20.548430"><ele>702</ele></trkpt>
     <trkpt lat="49.180143" lon="20.548179"><ele>704</ele></trkpt>
     <trkpt lat="49.180178" lon="20.548218"><ele>703</ele></trkpt>
-    <trkpt lat="49.180739" lon="20.547033"><ele>701</ele></trkpt>
-    <trkpt lat="49.180701" lon="20.546993"><ele>701</ele></trkpt>
-    <trkpt lat="49.180811" lon="20.546744"><ele>699</ele></trkpt>
-    <trkpt lat="49.180852" lon="20.546559"><ele>698</ele></trkpt>
+    <trkpt lat="49.180503" lon="20.547573"><ele>701</ele></trkpt>
+    <trkpt lat="49.180861" lon="20.546740"><ele>698</ele></trkpt>
+    <trkpt lat="49.181020" lon="20.546526"><ele>697</ele></trkpt>
+    <trkpt lat="49.180965" lon="20.546408"><ele>697</ele></trkpt>
+    <trkpt lat="49.180860" lon="20.546475"><ele>698</ele></trkpt>
+    <trkpt lat="49.180721" lon="20.546411"><ele>699</ele></trkpt>
+    <trkpt lat="49.180691" lon="20.546504"><ele>699</ele></trkpt>
     <trkpt lat="49.180555" lon="20.546405"><ele>700</ele></trkpt>
   </trkseg></trk>
 </gpx>

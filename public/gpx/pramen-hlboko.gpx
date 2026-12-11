@@ -2,7 +2,7 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Prameň Hlbokô</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Prameň Hlbokô</name><desc>pramen-hlboko</desc><trkseg>
-    <trkpt lat="49.007857" lon="19.673364"><ele>728</ele></trkpt>
+    <trkpt lat="49.007821" lon="19.673561"><ele>728</ele></trkpt>
     <trkpt lat="49.007806" lon="19.673376"><ele>728</ele></trkpt>
     <trkpt lat="49.007013" lon="19.673078"><ele>758</ele></trkpt>
     <trkpt lat="49.006669" lon="19.672659"><ele>764</ele></trkpt>
@@ -56,7 +56,7 @@
     <trkpt lat="49.006669" lon="19.672659"><ele>764</ele></trkpt>
     <trkpt lat="49.007013" lon="19.673078"><ele>758</ele></trkpt>
     <trkpt lat="49.007806" lon="19.673376"><ele>728</ele></trkpt>
-    <trkpt lat="49.007857" lon="19.673364"><ele>728</ele></trkpt>
+    <trkpt lat="49.007821" lon="19.673561"><ele>728</ele></trkpt>
   </trkseg></trk>
   <trk><name>Prameň Hlbokô</name><desc>pramen-hlboko-maluzina</desc><trkseg>
     <trkpt lat="48.985526" lon="19.759829"><ele>716</ele></trkpt>

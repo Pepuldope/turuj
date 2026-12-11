@@ -50,7 +50,10 @@
   </trkseg></trk>
   <trk><name>Hrad Lednica</name><desc>lednica-cerveny-kamen</desc><trkseg>
     <trkpt lat="49.086395" lon="18.185500"><ele>358</ele></trkpt>
-    <trkpt lat="49.086205" lon="18.185936"><ele>358</ele></trkpt>
+    <trkpt lat="49.086465" lon="18.185297"><ele>359</ele></trkpt>
+    <trkpt lat="49.086421" lon="18.185260"><ele>359</ele></trkpt>
+    <trkpt lat="49.086139" lon="18.185924"><ele>358</ele></trkpt>
+    <trkpt lat="49.086034" lon="18.186005"><ele>357</ele></trkpt>
     <trkpt lat="49.086039" lon="18.186062"><ele>357</ele></trkpt>
     <trkpt lat="49.085777" lon="18.186159"><ele>356</ele></trkpt>
     <trkpt lat="49.085331" lon="18.186581"><ele>356</ele></trkpt>
@@ -308,7 +311,10 @@
     <trkpt lat="49.085331" lon="18.186581"><ele>356</ele></trkpt>
     <trkpt lat="49.085777" lon="18.186159"><ele>356</ele></trkpt>
     <trkpt lat="49.086039" lon="18.186062"><ele>357</ele></trkpt>
-    <trkpt lat="49.086205" lon="18.185936"><ele>358</ele></trkpt>
+    <trkpt lat="49.086034" lon="18.186005"><ele>357</ele></trkpt>
+    <trkpt lat="49.086139" lon="18.185924"><ele>358</ele></trkpt>
+    <trkpt lat="49.086421" lon="18.185260"><ele>359</ele></trkpt>
+    <trkpt lat="49.086465" lon="18.185297"><ele>359</ele></trkpt>
     <trkpt lat="49.086395" lon="18.185500"><ele>358</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Lednica</name><desc>lednica-prechadzka</desc><trkseg>
@@ -431,10 +437,9 @@
   </trkseg></trk>
   <trk><name>Hrad Lednica</name><desc>lednica-zubak</desc><trkseg>
     <trkpt lat="49.149382" lon="18.216886"><ele>424</ele></trkpt>
-    <trkpt lat="49.149330" lon="18.216317"><ele>424</ele></trkpt>
-    <trkpt lat="49.149171" lon="18.216254"><ele>424</ele></trkpt>
+    <trkpt lat="49.149399" lon="18.217130"><ele>425</ele></trkpt>
+    <trkpt lat="49.149179" lon="18.217139"><ele>423</ele></trkpt>
     <trkpt lat="49.149106" lon="18.216509"><ele>424</ele></trkpt>
-    <trkpt lat="49.149009" lon="18.216540"><ele>426</ele></trkpt>
     <trkpt lat="49.148754" lon="18.216542"><ele>431</ele></trkpt>
     <trkpt lat="49.148644" lon="18.216460"><ele>434</ele></trkpt>
     <trkpt lat="49.148470" lon="18.216148"><ele>440</ele></trkpt>
@@ -690,10 +695,9 @@
     <trkpt lat="49.148470" lon="18.216148"><ele>440</ele></trkpt>
     <trkpt lat="49.148644" lon="18.216460"><ele>434</ele></trkpt>
     <trkpt lat="49.148754" lon="18.216542"><ele>431</ele></trkpt>
-    <trkpt lat="49.149009" lon="18.216540"><ele>426</ele></trkpt>
     <trkpt lat="49.149106" lon="18.216509"><ele>424</ele></trkpt>
-    <trkpt lat="49.149171" lon="18.216254"><ele>424</ele></trkpt>
-    <trkpt lat="49.149330" lon="18.216317"><ele>424</ele></trkpt>
+    <trkpt lat="49.149179" lon="18.217139"><ele>423</ele></trkpt>
+    <trkpt lat="49.149399" lon="18.217130"><ele>425</ele></trkpt>
     <trkpt lat="49.149382" lon="18.216886"><ele>424</ele></trkpt>
   </trkseg></trk>
 </gpx>

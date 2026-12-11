@@ -2,9 +2,10 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Kotliská</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Kotliská</name><desc>kotliska</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
@@ -470,16 +471,22 @@
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Kotliská</name><desc>kotliska-chata-magurka</desc><trkseg>
-    <trkpt lat="48.944101" lon="19.432603"><ele>1041</ele></trkpt>
-    <trkpt lat="48.944042" lon="19.433511"><ele>1046</ele></trkpt>
-    <trkpt lat="48.943943" lon="19.434031"><ele>1047</ele></trkpt>
-    <trkpt lat="48.943846" lon="19.434361"><ele>1047</ele></trkpt>
-    <trkpt lat="48.943575" lon="19.434750"><ele>1048</ele></trkpt>
+  <trk><name>Kotliská</name><desc>kotliska-russeger-stolna-15-min</desc><trkseg>
+    <trkpt lat="48.941849" lon="19.430803"><ele>1104</ele></trkpt>
+    <trkpt lat="48.941867" lon="19.430930"><ele>1107</ele></trkpt>
+    <trkpt lat="48.942271" lon="19.431384"><ele>1113</ele></trkpt>
+    <trkpt lat="48.942641" lon="19.431606"><ele>1107</ele></trkpt>
+    <trkpt lat="48.942885" lon="19.431559"><ele>1103</ele></trkpt>
+    <trkpt lat="48.943145" lon="19.431894"><ele>1099</ele></trkpt>
+    <trkpt lat="48.943368" lon="19.432311"><ele>1083</ele></trkpt>
+    <trkpt lat="48.943601" lon="19.433676"><ele>1062</ele></trkpt>
+    <trkpt lat="48.943592" lon="19.434081"><ele>1058</ele></trkpt>
+    <trkpt lat="48.943519" lon="19.434471"><ele>1054</ele></trkpt>
     <trkpt lat="48.943237" lon="19.434968"><ele>1054</ele></trkpt>
     <trkpt lat="48.943276" lon="19.435164"><ele>1051</ele></trkpt>
     <trkpt lat="48.943636" lon="19.435406"><ele>1049</ele></trkpt>
@@ -487,18 +494,18 @@
     <trkpt lat="48.944243" lon="19.436314"><ele>1054</ele></trkpt>
     <trkpt lat="48.944590" lon="19.437121"><ele>1059</ele></trkpt>
     <trkpt lat="48.944751" lon="19.437405"><ele>1060</ele></trkpt>
+    <trkpt lat="48.944792" lon="19.437548"><ele>1062</ele></trkpt>
     <trkpt lat="48.944861" lon="19.437846"><ele>1066</ele></trkpt>
-    <trkpt lat="48.945011" lon="19.439237"><ele>1081</ele></trkpt>
+    <trkpt lat="48.944983" lon="19.438942"><ele>1079</ele></trkpt>
     <trkpt lat="48.945004" lon="19.439532"><ele>1084</ele></trkpt>
     <trkpt lat="48.944947" lon="19.440007"><ele>1100</ele></trkpt>
     <trkpt lat="48.944820" lon="19.440326"><ele>1106</ele></trkpt>
-    <trkpt lat="48.944715" lon="19.440454"><ele>1106</ele></trkpt>
+    <trkpt lat="48.944712" lon="19.440483"><ele>1107</ele></trkpt>
     <trkpt lat="48.944724" lon="19.440615"><ele>1110</ele></trkpt>
     <trkpt lat="48.944892" lon="19.440706"><ele>1118</ele></trkpt>
     <trkpt lat="48.944356" lon="19.441834"><ele>1129</ele></trkpt>
     <trkpt lat="48.944144" lon="19.442440"><ele>1137</ele></trkpt>
     <trkpt lat="48.944035" lon="19.442593"><ele>1135</ele></trkpt>
-    <trkpt lat="48.943970" lon="19.442818"><ele>1133</ele></trkpt>
     <trkpt lat="48.943896" lon="19.443218"><ele>1135</ele></trkpt>
     <trkpt lat="48.943857" lon="19.443792"><ele>1148</ele></trkpt>
     <trkpt lat="48.943596" lon="19.445160"><ele>1162</ele></trkpt>
@@ -838,18 +845,18 @@
     <trkpt lat="48.943596" lon="19.445160"><ele>1162</ele></trkpt>
     <trkpt lat="48.943857" lon="19.443792"><ele>1148</ele></trkpt>
     <trkpt lat="48.943896" lon="19.443218"><ele>1135</ele></trkpt>
-    <trkpt lat="48.943970" lon="19.442818"><ele>1133</ele></trkpt>
     <trkpt lat="48.944035" lon="19.442593"><ele>1135</ele></trkpt>
     <trkpt lat="48.944144" lon="19.442440"><ele>1137</ele></trkpt>
     <trkpt lat="48.944356" lon="19.441834"><ele>1129</ele></trkpt>
     <trkpt lat="48.944892" lon="19.440706"><ele>1118</ele></trkpt>
     <trkpt lat="48.944724" lon="19.440615"><ele>1110</ele></trkpt>
-    <trkpt lat="48.944715" lon="19.440454"><ele>1106</ele></trkpt>
+    <trkpt lat="48.944712" lon="19.440483"><ele>1107</ele></trkpt>
     <trkpt lat="48.944820" lon="19.440326"><ele>1106</ele></trkpt>
     <trkpt lat="48.944947" lon="19.440007"><ele>1100</ele></trkpt>
     <trkpt lat="48.945004" lon="19.439532"><ele>1084</ele></trkpt>
-    <trkpt lat="48.945011" lon="19.439237"><ele>1081</ele></trkpt>
+    <trkpt lat="48.944983" lon="19.438942"><ele>1079</ele></trkpt>
     <trkpt lat="48.944861" lon="19.437846"><ele>1066</ele></trkpt>
+    <trkpt lat="48.944792" lon="19.437548"><ele>1062</ele></trkpt>
     <trkpt lat="48.944751" lon="19.437405"><ele>1060</ele></trkpt>
     <trkpt lat="48.944590" lon="19.437121"><ele>1059</ele></trkpt>
     <trkpt lat="48.944243" lon="19.436314"><ele>1054</ele></trkpt>
@@ -857,31 +864,18 @@
     <trkpt lat="48.943636" lon="19.435406"><ele>1049</ele></trkpt>
     <trkpt lat="48.943276" lon="19.435164"><ele>1051</ele></trkpt>
     <trkpt lat="48.943237" lon="19.434968"><ele>1054</ele></trkpt>
-    <trkpt lat="48.943575" lon="19.434750"><ele>1048</ele></trkpt>
-    <trkpt lat="48.943846" lon="19.434361"><ele>1047</ele></trkpt>
-    <trkpt lat="48.943943" lon="19.434031"><ele>1047</ele></trkpt>
-    <trkpt lat="48.944042" lon="19.433511"><ele>1046</ele></trkpt>
-    <trkpt lat="48.944101" lon="19.432603"><ele>1041</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Kotliská</name><desc>kotliska-chata-magurka-ina-cesta</desc><trkseg>
-    <trkpt lat="48.944101" lon="19.432603"><ele>1041</ele></trkpt>
-    <trkpt lat="48.944111" lon="19.432055"><ele>1040</ele></trkpt>
-    <trkpt lat="48.944046" lon="19.431420"><ele>1041</ele></trkpt>
-    <trkpt lat="48.944024" lon="19.430681"><ele>1037</ele></trkpt>
-    <trkpt lat="48.943958" lon="19.430373"><ele>1037</ele></trkpt>
-    <trkpt lat="48.943720" lon="19.429793"><ele>1038</ele></trkpt>
-    <trkpt lat="48.943591" lon="19.429775"><ele>1042</ele></trkpt>
-    <trkpt lat="48.943439" lon="19.429820"><ele>1052</ele></trkpt>
-    <trkpt lat="48.943362" lon="19.429728"><ele>1057</ele></trkpt>
-    <trkpt lat="48.943259" lon="19.429769"><ele>1065</ele></trkpt>
-    <trkpt lat="48.943172" lon="19.430139"><ele>1074</ele></trkpt>
-    <trkpt lat="48.942800" lon="19.430493"><ele>1089</ele></trkpt>
-    <trkpt lat="48.942611" lon="19.430955"><ele>1097</ele></trkpt>
-    <trkpt lat="48.942425" lon="19.430984"><ele>1099</ele></trkpt>
-    <trkpt lat="48.942356" lon="19.431051"><ele>1103</ele></trkpt>
-    <trkpt lat="48.942287" lon="19.431177"><ele>1108</ele></trkpt>
+    <trkpt lat="48.943519" lon="19.434471"><ele>1054</ele></trkpt>
+    <trkpt lat="48.943592" lon="19.434081"><ele>1058</ele></trkpt>
+    <trkpt lat="48.943601" lon="19.433676"><ele>1062</ele></trkpt>
+    <trkpt lat="48.943368" lon="19.432311"><ele>1083</ele></trkpt>
+    <trkpt lat="48.943145" lon="19.431894"><ele>1099</ele></trkpt>
+    <trkpt lat="48.942885" lon="19.431559"><ele>1103</ele></trkpt>
+    <trkpt lat="48.942641" lon="19.431606"><ele>1107</ele></trkpt>
     <trkpt lat="48.942271" lon="19.431384"><ele>1113</ele></trkpt>
     <trkpt lat="48.941867" lon="19.430930"><ele>1107</ele></trkpt>
+    <trkpt lat="48.941849" lon="19.430803"><ele>1104</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Kotliská</name><desc>kotliska-russeger-stolna-15-min-ina-cesta</desc><trkseg>
     <trkpt lat="48.941849" lon="19.430803"><ele>1104</ele></trkpt>
     <trkpt lat="48.941738" lon="19.430780"><ele>1109</ele></trkpt>
     <trkpt lat="48.941660" lon="19.430687"><ele>1112</ele></trkpt>
@@ -901,9 +895,10 @@
     <trkpt lat="48.937270" lon="19.430740"><ele>1269</ele></trkpt>
     <trkpt lat="48.937617" lon="19.431043"><ele>1277</ele></trkpt>
     <trkpt lat="48.938038" lon="19.431582"><ele>1291</ele></trkpt>
-    <trkpt lat="48.938265" lon="19.432020"><ele>1298</ele></trkpt>
+    <trkpt lat="48.938161" lon="19.431781"><ele>1294</ele></trkpt>
+    <trkpt lat="48.938293" lon="19.432124"><ele>1299</ele></trkpt>
     <trkpt lat="48.938302" lon="19.432288"><ele>1301</ele></trkpt>
-    <trkpt lat="48.938274" lon="19.432462"><ele>1304</ele></trkpt>
+    <trkpt lat="48.938207" lon="19.432671"><ele>1308</ele></trkpt>
     <trkpt lat="48.938043" lon="19.433028"><ele>1313</ele></trkpt>
     <trkpt lat="48.937892" lon="19.433194"><ele>1318</ele></trkpt>
     <trkpt lat="48.937543" lon="19.433444"><ele>1330</ele></trkpt>
@@ -1339,9 +1334,10 @@
     <trkpt lat="48.937543" lon="19.433444"><ele>1330</ele></trkpt>
     <trkpt lat="48.937892" lon="19.433194"><ele>1318</ele></trkpt>
     <trkpt lat="48.938043" lon="19.433028"><ele>1313</ele></trkpt>
-    <trkpt lat="48.938274" lon="19.432462"><ele>1304</ele></trkpt>
+    <trkpt lat="48.938207" lon="19.432671"><ele>1308</ele></trkpt>
     <trkpt lat="48.938302" lon="19.432288"><ele>1301</ele></trkpt>
-    <trkpt lat="48.938265" lon="19.432020"><ele>1298</ele></trkpt>
+    <trkpt lat="48.938293" lon="19.432124"><ele>1299</ele></trkpt>
+    <trkpt lat="48.938161" lon="19.431781"><ele>1294</ele></trkpt>
     <trkpt lat="48.938038" lon="19.431582"><ele>1291</ele></trkpt>
     <trkpt lat="48.937617" lon="19.431043"><ele>1277</ele></trkpt>
     <trkpt lat="48.937270" lon="19.430740"><ele>1269</ele></trkpt>
@@ -1361,24 +1357,6 @@
     <trkpt lat="48.941660" lon="19.430687"><ele>1112</ele></trkpt>
     <trkpt lat="48.941738" lon="19.430780"><ele>1109</ele></trkpt>
     <trkpt lat="48.941849" lon="19.430803"><ele>1104</ele></trkpt>
-    <trkpt lat="48.941867" lon="19.430930"><ele>1107</ele></trkpt>
-    <trkpt lat="48.942271" lon="19.431384"><ele>1113</ele></trkpt>
-    <trkpt lat="48.942287" lon="19.431177"><ele>1108</ele></trkpt>
-    <trkpt lat="48.942356" lon="19.431051"><ele>1103</ele></trkpt>
-    <trkpt lat="48.942425" lon="19.430984"><ele>1099</ele></trkpt>
-    <trkpt lat="48.942611" lon="19.430955"><ele>1097</ele></trkpt>
-    <trkpt lat="48.942800" lon="19.430493"><ele>1089</ele></trkpt>
-    <trkpt lat="48.943172" lon="19.430139"><ele>1074</ele></trkpt>
-    <trkpt lat="48.943259" lon="19.429769"><ele>1065</ele></trkpt>
-    <trkpt lat="48.943362" lon="19.429728"><ele>1057</ele></trkpt>
-    <trkpt lat="48.943439" lon="19.429820"><ele>1052</ele></trkpt>
-    <trkpt lat="48.943591" lon="19.429775"><ele>1042</ele></trkpt>
-    <trkpt lat="48.943720" lon="19.429793"><ele>1038</ele></trkpt>
-    <trkpt lat="48.943958" lon="19.430373"><ele>1037</ele></trkpt>
-    <trkpt lat="48.944024" lon="19.430681"><ele>1037</ele></trkpt>
-    <trkpt lat="48.944046" lon="19.431420"><ele>1041</ele></trkpt>
-    <trkpt lat="48.944111" lon="19.432055"><ele>1040</ele></trkpt>
-    <trkpt lat="48.944101" lon="19.432603"><ele>1041</ele></trkpt>
   </trkseg></trk>
   <trk><name>Kotliská</name><desc>kotliska-tri-vody</desc><trkseg>
     <trkpt lat="48.963614" lon="19.569551"><ele>1209</ele></trkpt>

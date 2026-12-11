@@ -407,12 +407,19 @@
   </trkseg></trk>
   <trk><name>Bradlo</name><desc>bradlo-krasna-ves-ina-cesta</desc><trkseg>
     <trkpt lat="48.834841" lon="18.232341"><ele>258</ele></trkpt>
-    <trkpt lat="48.834525" lon="18.232894"><ele>258</ele></trkpt>
-    <trkpt lat="48.834401" lon="18.233022"><ele>258</ele></trkpt>
-    <trkpt lat="48.832659" lon="18.233816"><ele>257</ele></trkpt>
-    <trkpt lat="48.832040" lon="18.234232"><ele>256</ele></trkpt>
+    <trkpt lat="48.834563" lon="18.232823"><ele>258</ele></trkpt>
+    <trkpt lat="48.834476" lon="18.232796"><ele>258</ele></trkpt>
+    <trkpt lat="48.832627" lon="18.233681"><ele>257</ele></trkpt>
+    <trkpt lat="48.831763" lon="18.234240"><ele>256</ele></trkpt>
+    <trkpt lat="48.831789" lon="18.234361"><ele>256</ele></trkpt>
     <trkpt lat="48.831265" lon="18.234625"><ele>255</ele></trkpt>
-    <trkpt lat="48.829320" lon="18.235957"><ele>256</ele></trkpt>
+    <trkpt lat="48.831123" lon="18.234953"><ele>255</ele></trkpt>
+    <trkpt lat="48.831075" lon="18.235388"><ele>255</ele></trkpt>
+    <trkpt lat="48.831048" lon="18.236155"><ele>258</ele></trkpt>
+    <trkpt lat="48.830934" lon="18.236348"><ele>259</ele></trkpt>
+    <trkpt lat="48.830836" lon="18.236371"><ele>259</ele></trkpt>
+    <trkpt lat="48.829681" lon="18.236289"><ele>259</ele></trkpt>
+    <trkpt lat="48.829073" lon="18.236336"><ele>261</ele></trkpt>
     <trkpt lat="48.828608" lon="18.236275"><ele>262</ele></trkpt>
     <trkpt lat="48.827982" lon="18.236345"><ele>261</ele></trkpt>
     <trkpt lat="48.827500" lon="18.236306"><ele>258</ele></trkpt>
@@ -664,12 +671,19 @@
     <trkpt lat="48.827500" lon="18.236306"><ele>258</ele></trkpt>
     <trkpt lat="48.827982" lon="18.236345"><ele>261</ele></trkpt>
     <trkpt lat="48.828608" lon="18.236275"><ele>262</ele></trkpt>
-    <trkpt lat="48.829320" lon="18.235957"><ele>256</ele></trkpt>
+    <trkpt lat="48.829073" lon="18.236336"><ele>261</ele></trkpt>
+    <trkpt lat="48.829681" lon="18.236289"><ele>259</ele></trkpt>
+    <trkpt lat="48.830836" lon="18.236371"><ele>259</ele></trkpt>
+    <trkpt lat="48.830934" lon="18.236348"><ele>259</ele></trkpt>
+    <trkpt lat="48.831048" lon="18.236155"><ele>258</ele></trkpt>
+    <trkpt lat="48.831075" lon="18.235388"><ele>255</ele></trkpt>
+    <trkpt lat="48.831123" lon="18.234953"><ele>255</ele></trkpt>
     <trkpt lat="48.831265" lon="18.234625"><ele>255</ele></trkpt>
-    <trkpt lat="48.832040" lon="18.234232"><ele>256</ele></trkpt>
-    <trkpt lat="48.832659" lon="18.233816"><ele>257</ele></trkpt>
-    <trkpt lat="48.834401" lon="18.233022"><ele>258</ele></trkpt>
-    <trkpt lat="48.834525" lon="18.232894"><ele>258</ele></trkpt>
+    <trkpt lat="48.831789" lon="18.234361"><ele>256</ele></trkpt>
+    <trkpt lat="48.831763" lon="18.234240"><ele>256</ele></trkpt>
+    <trkpt lat="48.832627" lon="18.233681"><ele>257</ele></trkpt>
+    <trkpt lat="48.834476" lon="18.232796"><ele>258</ele></trkpt>
+    <trkpt lat="48.834563" lon="18.232823"><ele>258</ele></trkpt>
     <trkpt lat="48.834841" lon="18.232341"><ele>258</ele></trkpt>
   </trkseg></trk>
   <trk><name>Bradlo</name><desc>bradlo-uhrovec</desc><trkseg>

@@ -3,19 +3,26 @@
   <metadata><name>Holica</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Holica</name><desc>holica</desc><trkseg>
     <trkpt lat="48.855718" lon="21.224350"><ele>251</ele></trkpt>
-    <trkpt lat="48.855469" lon="21.223016"><ele>254</ele></trkpt>
-    <trkpt lat="48.855133" lon="21.222380"><ele>255</ele></trkpt>
+    <trkpt lat="48.855523" lon="21.223228"><ele>251</ele></trkpt>
+    <trkpt lat="48.855422" lon="21.222905"><ele>254</ele></trkpt>
+    <trkpt lat="48.855023" lon="21.222226"><ele>255</ele></trkpt>
     <trkpt lat="48.854905" lon="21.222094"><ele>255</ele></trkpt>
-    <trkpt lat="48.853801" lon="21.221245"><ele>252</ele></trkpt>
-    <trkpt lat="48.853426" lon="21.221039"><ele>253</ele></trkpt>
-    <trkpt lat="48.853486" lon="21.220408"><ele>255</ele></trkpt>
-    <trkpt lat="48.853620" lon="21.219677"><ele>255</ele></trkpt>
-    <trkpt lat="48.853850" lon="21.219368"><ele>256</ele></trkpt>
-    <trkpt lat="48.854063" lon="21.218765"><ele>258</ele></trkpt>
-    <trkpt lat="48.854228" lon="21.218981"><ele>260</ele></trkpt>
-    <trkpt lat="48.854356" lon="21.218880"><ele>261</ele></trkpt>
+    <trkpt lat="48.854523" lon="21.221801"><ele>253</ele></trkpt>
+    <trkpt lat="48.854611" lon="21.220739"><ele>263</ele></trkpt>
+    <trkpt lat="48.854250" lon="21.220243"><ele>264</ele></trkpt>
+    <trkpt lat="48.854165" lon="21.220032"><ele>263</ele></trkpt>
+    <trkpt lat="48.854064" lon="21.219893"><ele>261</ele></trkpt>
+    <trkpt lat="48.854053" lon="21.219677"><ele>260</ele></trkpt>
+    <trkpt lat="48.854107" lon="21.219544"><ele>261</ele></trkpt>
+    <trkpt lat="48.854275" lon="21.219399"><ele>264</ele></trkpt>
+    <trkpt lat="48.854326" lon="21.219260"><ele>265</ele></trkpt>
+    <trkpt lat="48.854306" lon="21.219172"><ele>263</ele></trkpt>
+    <trkpt lat="48.854218" lon="21.219187"><ele>261</ele></trkpt>
+    <trkpt lat="48.854205" lon="21.218970"><ele>259</ele></trkpt>
+    <trkpt lat="48.854328" lon="21.218918"><ele>261</ele></trkpt>
     <trkpt lat="48.854768" lon="21.218260"><ele>268</ele></trkpt>
-    <trkpt lat="48.855071" lon="21.217493"><ele>269</ele></trkpt>
+    <trkpt lat="48.854977" lon="21.217783"><ele>267</ele></trkpt>
+    <trkpt lat="48.855086" lon="21.217412"><ele>269</ele></trkpt>
     <trkpt lat="48.855118" lon="21.216485"><ele>270</ele></trkpt>
     <trkpt lat="48.855213" lon="21.215631"><ele>273</ele></trkpt>
     <trkpt lat="48.855224" lon="21.215210"><ele>280</ele></trkpt>
@@ -385,19 +392,26 @@
     <trkpt lat="48.855224" lon="21.215210"><ele>280</ele></trkpt>
     <trkpt lat="48.855213" lon="21.215631"><ele>273</ele></trkpt>
     <trkpt lat="48.855118" lon="21.216485"><ele>270</ele></trkpt>
-    <trkpt lat="48.855071" lon="21.217493"><ele>269</ele></trkpt>
+    <trkpt lat="48.855086" lon="21.217412"><ele>269</ele></trkpt>
+    <trkpt lat="48.854977" lon="21.217783"><ele>267</ele></trkpt>
     <trkpt lat="48.854768" lon="21.218260"><ele>268</ele></trkpt>
-    <trkpt lat="48.854356" lon="21.218880"><ele>261</ele></trkpt>
-    <trkpt lat="48.854228" lon="21.218981"><ele>260</ele></trkpt>
-    <trkpt lat="48.854063" lon="21.218765"><ele>258</ele></trkpt>
-    <trkpt lat="48.853850" lon="21.219368"><ele>256</ele></trkpt>
-    <trkpt lat="48.853620" lon="21.219677"><ele>255</ele></trkpt>
-    <trkpt lat="48.853486" lon="21.220408"><ele>255</ele></trkpt>
-    <trkpt lat="48.853426" lon="21.221039"><ele>253</ele></trkpt>
-    <trkpt lat="48.853801" lon="21.221245"><ele>252</ele></trkpt>
+    <trkpt lat="48.854328" lon="21.218918"><ele>261</ele></trkpt>
+    <trkpt lat="48.854205" lon="21.218970"><ele>259</ele></trkpt>
+    <trkpt lat="48.854218" lon="21.219187"><ele>261</ele></trkpt>
+    <trkpt lat="48.854306" lon="21.219172"><ele>263</ele></trkpt>
+    <trkpt lat="48.854326" lon="21.219260"><ele>265</ele></trkpt>
+    <trkpt lat="48.854275" lon="21.219399"><ele>264</ele></trkpt>
+    <trkpt lat="48.854107" lon="21.219544"><ele>261</ele></trkpt>
+    <trkpt lat="48.854053" lon="21.219677"><ele>260</ele></trkpt>
+    <trkpt lat="48.854064" lon="21.219893"><ele>261</ele></trkpt>
+    <trkpt lat="48.854165" lon="21.220032"><ele>263</ele></trkpt>
+    <trkpt lat="48.854250" lon="21.220243"><ele>264</ele></trkpt>
+    <trkpt lat="48.854611" lon="21.220739"><ele>263</ele></trkpt>
+    <trkpt lat="48.854523" lon="21.221801"><ele>253</ele></trkpt>
     <trkpt lat="48.854905" lon="21.222094"><ele>255</ele></trkpt>
-    <trkpt lat="48.855133" lon="21.222380"><ele>255</ele></trkpt>
-    <trkpt lat="48.855469" lon="21.223016"><ele>254</ele></trkpt>
+    <trkpt lat="48.855023" lon="21.222226"><ele>255</ele></trkpt>
+    <trkpt lat="48.855422" lon="21.222905"><ele>254</ele></trkpt>
+    <trkpt lat="48.855523" lon="21.223228"><ele>251</ele></trkpt>
     <trkpt lat="48.855718" lon="21.224350"><ele>251</ele></trkpt>
   </trkseg></trk>
   <trk><name>Holica</name><desc>holica-kavecany</desc><trkseg>

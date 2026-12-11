@@ -9,10 +9,11 @@
     <trkpt lat="48.722940" lon="17.300805"><ele>248</ele></trkpt>
     <trkpt lat="48.722926" lon="17.300666"><ele>248</ele></trkpt>
     <trkpt lat="48.723121" lon="17.300474"><ele>249</ele></trkpt>
-    <trkpt lat="48.724159" lon="17.299707"><ele>253</ele></trkpt>
-    <trkpt lat="48.724453" lon="17.298883"><ele>258</ele></trkpt>
-    <trkpt lat="48.724427" lon="17.298699"><ele>260</ele></trkpt>
-    <trkpt lat="48.724325" lon="17.298564"><ele>261</ele></trkpt>
+    <trkpt lat="48.724068" lon="17.299774"><ele>253</ele></trkpt>
+    <trkpt lat="48.724114" lon="17.299675"><ele>253</ele></trkpt>
+    <trkpt lat="48.724415" lon="17.298839"><ele>259</ele></trkpt>
+    <trkpt lat="48.724395" lon="17.298742"><ele>260</ele></trkpt>
+    <trkpt lat="48.724302" lon="17.298623"><ele>261</ele></trkpt>
     <trkpt lat="48.724523" lon="17.297955"><ele>264</ele></trkpt>
     <trkpt lat="48.724612" lon="17.297787"><ele>265</ele></trkpt>
     <trkpt lat="48.725519" lon="17.293816"><ele>285</ele></trkpt>
@@ -134,10 +135,11 @@
     <trkpt lat="48.725519" lon="17.293816"><ele>285</ele></trkpt>
     <trkpt lat="48.724612" lon="17.297787"><ele>265</ele></trkpt>
     <trkpt lat="48.724523" lon="17.297955"><ele>264</ele></trkpt>
-    <trkpt lat="48.724325" lon="17.298564"><ele>261</ele></trkpt>
-    <trkpt lat="48.724427" lon="17.298699"><ele>260</ele></trkpt>
-    <trkpt lat="48.724453" lon="17.298883"><ele>258</ele></trkpt>
-    <trkpt lat="48.724159" lon="17.299707"><ele>253</ele></trkpt>
+    <trkpt lat="48.724302" lon="17.298623"><ele>261</ele></trkpt>
+    <trkpt lat="48.724395" lon="17.298742"><ele>260</ele></trkpt>
+    <trkpt lat="48.724415" lon="17.298839"><ele>259</ele></trkpt>
+    <trkpt lat="48.724114" lon="17.299675"><ele>253</ele></trkpt>
+    <trkpt lat="48.724068" lon="17.299774"><ele>253</ele></trkpt>
     <trkpt lat="48.723121" lon="17.300474"><ele>249</ele></trkpt>
     <trkpt lat="48.722926" lon="17.300666"><ele>248</ele></trkpt>
     <trkpt lat="48.722940" lon="17.300805"><ele>248</ele></trkpt>

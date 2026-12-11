@@ -411,12 +411,16 @@
   <trk><name>Roklina Vyšná Štefanová</name><desc>vysna-stefanova-stredna-revuca</desc><trkseg>
     <trkpt lat="48.920992" lon="19.179372"><ele>685</ele></trkpt>
     <trkpt lat="48.921051" lon="19.179315"><ele>685</ele></trkpt>
-    <trkpt lat="48.921147" lon="19.179467"><ele>684</ele></trkpt>
-    <trkpt lat="48.922142" lon="19.180634"><ele>684</ele></trkpt>
-    <trkpt lat="48.922459" lon="19.180753"><ele>687</ele></trkpt>
-    <trkpt lat="48.922887" lon="19.181415"><ele>684</ele></trkpt>
-    <trkpt lat="48.923061" lon="19.181234"><ele>686</ele></trkpt>
-    <trkpt lat="48.923162" lon="19.181059"><ele>688</ele></trkpt>
+    <trkpt lat="48.921559" lon="19.179956"><ele>684</ele></trkpt>
+    <trkpt lat="48.921842" lon="19.179463"><ele>687</ele></trkpt>
+    <trkpt lat="48.922184" lon="19.179718"><ele>692</ele></trkpt>
+    <trkpt lat="48.922481" lon="19.180208"><ele>692</ele></trkpt>
+    <trkpt lat="48.922609" lon="19.180189"><ele>694</ele></trkpt>
+    <trkpt lat="48.922672" lon="19.180104"><ele>696</ele></trkpt>
+    <trkpt lat="48.922751" lon="19.180244"><ele>696</ele></trkpt>
+    <trkpt lat="48.922860" lon="19.180250"><ele>696</ele></trkpt>
+    <trkpt lat="48.923207" lon="19.180048"><ele>696</ele></trkpt>
+    <trkpt lat="48.923267" lon="19.180072"><ele>694</ele></trkpt>
     <trkpt lat="48.923290" lon="19.180135"><ele>693</ele></trkpt>
     <trkpt lat="48.923434" lon="19.179839"><ele>695</ele></trkpt>
     <trkpt lat="48.923551" lon="19.179723"><ele>694</ele></trkpt>
@@ -868,12 +872,16 @@
     <trkpt lat="48.923551" lon="19.179723"><ele>694</ele></trkpt>
     <trkpt lat="48.923434" lon="19.179839"><ele>695</ele></trkpt>
     <trkpt lat="48.923290" lon="19.180135"><ele>693</ele></trkpt>
-    <trkpt lat="48.923162" lon="19.181059"><ele>688</ele></trkpt>
-    <trkpt lat="48.923061" lon="19.181234"><ele>686</ele></trkpt>
-    <trkpt lat="48.922887" lon="19.181415"><ele>684</ele></trkpt>
-    <trkpt lat="48.922459" lon="19.180753"><ele>687</ele></trkpt>
-    <trkpt lat="48.922142" lon="19.180634"><ele>684</ele></trkpt>
-    <trkpt lat="48.921147" lon="19.179467"><ele>684</ele></trkpt>
+    <trkpt lat="48.923267" lon="19.180072"><ele>694</ele></trkpt>
+    <trkpt lat="48.923207" lon="19.180048"><ele>696</ele></trkpt>
+    <trkpt lat="48.922860" lon="19.180250"><ele>696</ele></trkpt>
+    <trkpt lat="48.922751" lon="19.180244"><ele>696</ele></trkpt>
+    <trkpt lat="48.922672" lon="19.180104"><ele>696</ele></trkpt>
+    <trkpt lat="48.922609" lon="19.180189"><ele>694</ele></trkpt>
+    <trkpt lat="48.922481" lon="19.180208"><ele>692</ele></trkpt>
+    <trkpt lat="48.922184" lon="19.179718"><ele>692</ele></trkpt>
+    <trkpt lat="48.921842" lon="19.179463"><ele>687</ele></trkpt>
+    <trkpt lat="48.921559" lon="19.179956"><ele>684</ele></trkpt>
     <trkpt lat="48.921051" lon="19.179315"><ele>685</ele></trkpt>
     <trkpt lat="48.920992" lon="19.179372"><ele>685</ele></trkpt>
   </trkseg></trk>

@@ -101,7 +101,8 @@
   <trk><name>Chrcholinec</name><desc>chrcholinec-horna-marikova-modlatin</desc><trkseg>
     <trkpt lat="49.247173" lon="18.308440"><ele>437</ele></trkpt>
     <trkpt lat="49.246870" lon="18.308656"><ele>437</ele></trkpt>
-    <trkpt lat="49.246347" lon="18.308917"><ele>440</ele></trkpt>
+    <trkpt lat="49.246885" lon="18.308718"><ele>437</ele></trkpt>
+    <trkpt lat="49.246364" lon="18.308975"><ele>440</ele></trkpt>
     <trkpt lat="49.246532" lon="18.309447"><ele>444</ele></trkpt>
     <trkpt lat="49.246447" lon="18.309955"><ele>447</ele></trkpt>
     <trkpt lat="49.246444" lon="18.310180"><ele>445</ele></trkpt>
@@ -501,7 +502,8 @@
     <trkpt lat="49.246444" lon="18.310180"><ele>445</ele></trkpt>
     <trkpt lat="49.246447" lon="18.309955"><ele>447</ele></trkpt>
     <trkpt lat="49.246532" lon="18.309447"><ele>444</ele></trkpt>
-    <trkpt lat="49.246347" lon="18.308917"><ele>440</ele></trkpt>
+    <trkpt lat="49.246364" lon="18.308975"><ele>440</ele></trkpt>
+    <trkpt lat="49.246885" lon="18.308718"><ele>437</ele></trkpt>
     <trkpt lat="49.246870" lon="18.308656"><ele>437</ele></trkpt>
     <trkpt lat="49.247173" lon="18.308440"><ele>437</ele></trkpt>
   </trkseg></trk>

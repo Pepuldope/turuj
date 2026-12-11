@@ -652,10 +652,11 @@
     <trkpt lat="48.974971" lon="19.607381"><ele>1070</ele></trkpt>
     <trkpt lat="48.976097" lon="19.607281"><ele>1050</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Konské</name><desc>konske-srdiecko</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
+  <trk><name>Konské</name><desc>konske-srdiecko-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
@@ -907,9 +908,10 @@
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
   <trk><name>Konské</name><desc>konske-trangoska-ina-cesta</desc><trkseg>
     <trkpt lat="48.925129" lon="19.610605"><ele>1130</ele></trkpt>

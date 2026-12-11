@@ -3,10 +3,11 @@
   <metadata><name>Činčurov vŕšok</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Činčurov vŕšok</name><desc>cincurov-vrsok</desc><trkseg>
     <trkpt lat="48.482530" lon="19.506728"><ele>319</ele></trkpt>
-    <trkpt lat="48.482493" lon="19.506743"><ele>320</ele></trkpt>
-    <trkpt lat="48.482430" lon="19.506427"><ele>322</ele></trkpt>
-    <trkpt lat="48.482438" lon="19.506318"><ele>322</ele></trkpt>
-    <trkpt lat="48.482512" lon="19.506114"><ele>321</ele></trkpt>
+    <trkpt lat="48.482605" lon="19.506696"><ele>320</ele></trkpt>
+    <trkpt lat="48.482535" lon="19.506293"><ele>321</ele></trkpt>
+    <trkpt lat="48.482563" lon="19.506221"><ele>322</ele></trkpt>
+    <trkpt lat="48.482510" lon="19.506155"><ele>321</ele></trkpt>
+    <trkpt lat="48.482471" lon="19.505875"><ele>322</ele></trkpt>
     <trkpt lat="48.482409" lon="19.505118"><ele>327</ele></trkpt>
     <trkpt lat="48.482453" lon="19.504534"><ele>329</ele></trkpt>
     <trkpt lat="48.482541" lon="19.504098"><ele>330</ele></trkpt>
@@ -138,10 +139,11 @@
     <trkpt lat="48.482541" lon="19.504098"><ele>330</ele></trkpt>
     <trkpt lat="48.482453" lon="19.504534"><ele>329</ele></trkpt>
     <trkpt lat="48.482409" lon="19.505118"><ele>327</ele></trkpt>
-    <trkpt lat="48.482512" lon="19.506114"><ele>321</ele></trkpt>
-    <trkpt lat="48.482438" lon="19.506318"><ele>322</ele></trkpt>
-    <trkpt lat="48.482430" lon="19.506427"><ele>322</ele></trkpt>
-    <trkpt lat="48.482493" lon="19.506743"><ele>320</ele></trkpt>
+    <trkpt lat="48.482471" lon="19.505875"><ele>322</ele></trkpt>
+    <trkpt lat="48.482510" lon="19.506155"><ele>321</ele></trkpt>
+    <trkpt lat="48.482563" lon="19.506221"><ele>322</ele></trkpt>
+    <trkpt lat="48.482535" lon="19.506293"><ele>321</ele></trkpt>
+    <trkpt lat="48.482605" lon="19.506696"><ele>320</ele></trkpt>
     <trkpt lat="48.482530" lon="19.506728"><ele>319</ele></trkpt>
   </trkseg></trk>
   <trk><name>Činčurov vŕšok</name><desc>cincurov-vrsok-divin</desc><trkseg>

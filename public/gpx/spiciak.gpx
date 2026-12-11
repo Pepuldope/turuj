@@ -4,10 +4,12 @@
   <trk><name>Špičiak</name><desc>spiciak</desc><trkseg>
     <trkpt lat="48.699822" lon="20.892525"><ele>316</ele></trkpt>
     <trkpt lat="48.699793" lon="20.892606"><ele>315</ele></trkpt>
-    <trkpt lat="48.699214" lon="20.891808"><ele>316</ele></trkpt>
-    <trkpt lat="48.699165" lon="20.891499"><ele>314</ele></trkpt>
+    <trkpt lat="48.699716" lon="20.892512"><ele>315</ele></trkpt>
+    <trkpt lat="48.699697" lon="20.892553"><ele>315</ele></trkpt>
+    <trkpt lat="48.699089" lon="20.891714"><ele>315</ele></trkpt>
+    <trkpt lat="48.699102" lon="20.891412"><ele>314</ele></trkpt>
     <trkpt lat="48.698520" lon="20.890342"><ele>317</ele></trkpt>
-    <trkpt lat="48.698047" lon="20.889296"><ele>318</ele></trkpt>
+    <trkpt lat="48.697951" lon="20.889103"><ele>319</ele></trkpt>
     <trkpt lat="48.697722" lon="20.888728"><ele>320</ele></trkpt>
     <trkpt lat="48.696807" lon="20.887596"><ele>324</ele></trkpt>
     <trkpt lat="48.695287" lon="20.885958"><ele>327</ele></trkpt>
@@ -151,10 +153,12 @@
     <trkpt lat="48.695287" lon="20.885958"><ele>327</ele></trkpt>
     <trkpt lat="48.696807" lon="20.887596"><ele>324</ele></trkpt>
     <trkpt lat="48.697722" lon="20.888728"><ele>320</ele></trkpt>
-    <trkpt lat="48.698047" lon="20.889296"><ele>318</ele></trkpt>
+    <trkpt lat="48.697951" lon="20.889103"><ele>319</ele></trkpt>
     <trkpt lat="48.698520" lon="20.890342"><ele>317</ele></trkpt>
-    <trkpt lat="48.699165" lon="20.891499"><ele>314</ele></trkpt>
-    <trkpt lat="48.699214" lon="20.891808"><ele>316</ele></trkpt>
+    <trkpt lat="48.699102" lon="20.891412"><ele>314</ele></trkpt>
+    <trkpt lat="48.699089" lon="20.891714"><ele>315</ele></trkpt>
+    <trkpt lat="48.699697" lon="20.892553"><ele>315</ele></trkpt>
+    <trkpt lat="48.699716" lon="20.892512"><ele>315</ele></trkpt>
     <trkpt lat="48.699793" lon="20.892606"><ele>315</ele></trkpt>
     <trkpt lat="48.699822" lon="20.892525"><ele>316</ele></trkpt>
   </trkseg></trk>

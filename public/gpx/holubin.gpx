@@ -3,16 +3,17 @@
   <metadata><name>Holubín</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Holubín</name><desc>holubin</desc><trkseg>
     <trkpt lat="48.464137" lon="19.953243"><ele>239</ele></trkpt>
-    <trkpt lat="48.463844" lon="19.951401"><ele>243</ele></trkpt>
-    <trkpt lat="48.463797" lon="19.951419"><ele>243</ele></trkpt>
-    <trkpt lat="48.463677" lon="19.950719"><ele>245</ele></trkpt>
-    <trkpt lat="48.463773" lon="19.950539"><ele>245</ele></trkpt>
-    <trkpt lat="48.463993" lon="19.950336"><ele>245</ele></trkpt>
-    <trkpt lat="48.464293" lon="19.950202"><ele>246</ele></trkpt>
-    <trkpt lat="48.465767" lon="19.949852"><ele>247</ele></trkpt>
-    <trkpt lat="48.466560" lon="19.949551"><ele>247</ele></trkpt>
-    <trkpt lat="48.466997" lon="19.949476"><ele>248</ele></trkpt>
-    <trkpt lat="48.466852" lon="19.948797"><ele>251</ele></trkpt>
+    <trkpt lat="48.463749" lon="19.950929"><ele>245</ele></trkpt>
+    <trkpt lat="48.463745" lon="19.950759"><ele>245</ele></trkpt>
+    <trkpt lat="48.463797" lon="19.950591"><ele>245</ele></trkpt>
+    <trkpt lat="48.463740" lon="19.950471"><ele>245</ele></trkpt>
+    <trkpt lat="48.463872" lon="19.950275"><ele>246</ele></trkpt>
+    <trkpt lat="48.463978" lon="19.950286"><ele>246</ele></trkpt>
+    <trkpt lat="48.464382" lon="19.950127"><ele>247</ele></trkpt>
+    <trkpt lat="48.465803" lon="19.949791"><ele>248</ele></trkpt>
+    <trkpt lat="48.466505" lon="19.949526"><ele>247</ele></trkpt>
+    <trkpt lat="48.466987" lon="19.949429"><ele>248</ele></trkpt>
+    <trkpt lat="48.466811" lon="19.948551"><ele>252</ele></trkpt>
     <trkpt lat="48.466802" lon="19.948315"><ele>252</ele></trkpt>
     <trkpt lat="48.466862" lon="19.947955"><ele>252</ele></trkpt>
     <trkpt lat="48.466930" lon="19.947778"><ele>253</ele></trkpt>
@@ -176,16 +177,17 @@
     <trkpt lat="48.466930" lon="19.947778"><ele>253</ele></trkpt>
     <trkpt lat="48.466862" lon="19.947955"><ele>252</ele></trkpt>
     <trkpt lat="48.466802" lon="19.948315"><ele>252</ele></trkpt>
-    <trkpt lat="48.466852" lon="19.948797"><ele>251</ele></trkpt>
-    <trkpt lat="48.466997" lon="19.949476"><ele>248</ele></trkpt>
-    <trkpt lat="48.466560" lon="19.949551"><ele>247</ele></trkpt>
-    <trkpt lat="48.465767" lon="19.949852"><ele>247</ele></trkpt>
-    <trkpt lat="48.464293" lon="19.950202"><ele>246</ele></trkpt>
-    <trkpt lat="48.463993" lon="19.950336"><ele>245</ele></trkpt>
-    <trkpt lat="48.463773" lon="19.950539"><ele>245</ele></trkpt>
-    <trkpt lat="48.463677" lon="19.950719"><ele>245</ele></trkpt>
-    <trkpt lat="48.463797" lon="19.951419"><ele>243</ele></trkpt>
-    <trkpt lat="48.463844" lon="19.951401"><ele>243</ele></trkpt>
+    <trkpt lat="48.466811" lon="19.948551"><ele>252</ele></trkpt>
+    <trkpt lat="48.466987" lon="19.949429"><ele>248</ele></trkpt>
+    <trkpt lat="48.466505" lon="19.949526"><ele>247</ele></trkpt>
+    <trkpt lat="48.465803" lon="19.949791"><ele>248</ele></trkpt>
+    <trkpt lat="48.464382" lon="19.950127"><ele>247</ele></trkpt>
+    <trkpt lat="48.463978" lon="19.950286"><ele>246</ele></trkpt>
+    <trkpt lat="48.463872" lon="19.950275"><ele>246</ele></trkpt>
+    <trkpt lat="48.463740" lon="19.950471"><ele>245</ele></trkpt>
+    <trkpt lat="48.463797" lon="19.950591"><ele>245</ele></trkpt>
+    <trkpt lat="48.463745" lon="19.950759"><ele>245</ele></trkpt>
+    <trkpt lat="48.463749" lon="19.950929"><ele>245</ele></trkpt>
     <trkpt lat="48.464137" lon="19.953243"><ele>239</ele></trkpt>
   </trkseg></trk>
   <trk><name>Holubín</name><desc>holubin-lehota-nad-rimavicou</desc><trkseg>

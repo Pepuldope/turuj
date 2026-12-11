@@ -372,6 +372,9 @@
   </trkseg></trk>
   <trk><name>Javorina (Svätý Jur)</name><desc>javorina-biely-kriz-2-pod-bielym-krizom-ina-cesta</desc><trkseg>
     <trkpt lat="48.247493" lon="17.138740"><ele>475</ele></trkpt>
+    <trkpt lat="48.247501" lon="17.138530"><ele>475</ele></trkpt>
+    <trkpt lat="48.247544" lon="17.138614"><ele>475</ele></trkpt>
+    <trkpt lat="48.247604" lon="17.138648"><ele>474</ele></trkpt>
     <trkpt lat="48.247778" lon="17.138535"><ele>473</ele></trkpt>
     <trkpt lat="48.247905" lon="17.138505"><ele>473</ele></trkpt>
     <trkpt lat="48.248604" lon="17.139200"><ele>493</ele></trkpt>
@@ -479,6 +482,9 @@
     <trkpt lat="48.248604" lon="17.139200"><ele>493</ele></trkpt>
     <trkpt lat="48.247905" lon="17.138505"><ele>473</ele></trkpt>
     <trkpt lat="48.247778" lon="17.138535"><ele>473</ele></trkpt>
+    <trkpt lat="48.247604" lon="17.138648"><ele>474</ele></trkpt>
+    <trkpt lat="48.247544" lon="17.138614"><ele>475</ele></trkpt>
+    <trkpt lat="48.247501" lon="17.138530"><ele>475</ele></trkpt>
     <trkpt lat="48.247493" lon="17.138740"><ele>475</ele></trkpt>
   </trkseg></trk>
 </gpx>

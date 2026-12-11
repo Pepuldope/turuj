@@ -3,13 +3,17 @@
   <metadata><name>Silická ľadnica</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Silická ľadnica</name><desc>silicka-ladnica</desc><trkseg>
     <trkpt lat="48.553526" lon="20.521436"><ele>518</ele></trkpt>
+    <trkpt lat="48.553568" lon="20.521265"><ele>518</ele></trkpt>
+    <trkpt lat="48.553661" lon="20.521312"><ele>517</ele></trkpt>
+    <trkpt lat="48.553635" lon="20.520988"><ele>519</ele></trkpt>
     <trkpt lat="48.553896" lon="20.519857"><ele>521</ele></trkpt>
     <trkpt lat="48.553926" lon="20.519246"><ele>522</ele></trkpt>
-    <trkpt lat="48.554009" lon="20.518500"><ele>524</ele></trkpt>
+    <trkpt lat="48.553229" lon="20.519022"><ele>526</ele></trkpt>
+    <trkpt lat="48.552857" lon="20.518983"><ele>526</ele></trkpt>
+    <trkpt lat="48.552973" lon="20.518224"><ele>526</ele></trkpt>
     <trkpt lat="48.552447" lon="20.518068"><ele>527</ele></trkpt>
-    <trkpt lat="48.552354" lon="20.518001"><ele>526</ele></trkpt>
-    <trkpt lat="48.552255" lon="20.517870"><ele>524</ele></trkpt>
-    <trkpt lat="48.552240" lon="20.517791"><ele>524</ele></trkpt>
+    <trkpt lat="48.552288" lon="20.517927"><ele>525</ele></trkpt>
+    <trkpt lat="48.552231" lon="20.517700"><ele>523</ele></trkpt>
     <trkpt lat="48.552218" lon="20.517192"><ele>521</ele></trkpt>
     <trkpt lat="48.552145" lon="20.516958"><ele>519</ele></trkpt>
     <trkpt lat="48.551975" lon="20.516599"><ele>515</ele></trkpt>
@@ -91,13 +95,17 @@
     <trkpt lat="48.551975" lon="20.516599"><ele>515</ele></trkpt>
     <trkpt lat="48.552145" lon="20.516958"><ele>519</ele></trkpt>
     <trkpt lat="48.552218" lon="20.517192"><ele>521</ele></trkpt>
-    <trkpt lat="48.552240" lon="20.517791"><ele>524</ele></trkpt>
-    <trkpt lat="48.552255" lon="20.517870"><ele>524</ele></trkpt>
-    <trkpt lat="48.552354" lon="20.518001"><ele>526</ele></trkpt>
+    <trkpt lat="48.552231" lon="20.517700"><ele>523</ele></trkpt>
+    <trkpt lat="48.552288" lon="20.517927"><ele>525</ele></trkpt>
     <trkpt lat="48.552447" lon="20.518068"><ele>527</ele></trkpt>
-    <trkpt lat="48.554009" lon="20.518500"><ele>524</ele></trkpt>
+    <trkpt lat="48.552973" lon="20.518224"><ele>526</ele></trkpt>
+    <trkpt lat="48.552857" lon="20.518983"><ele>526</ele></trkpt>
+    <trkpt lat="48.553229" lon="20.519022"><ele>526</ele></trkpt>
     <trkpt lat="48.553926" lon="20.519246"><ele>522</ele></trkpt>
     <trkpt lat="48.553896" lon="20.519857"><ele>521</ele></trkpt>
+    <trkpt lat="48.553635" lon="20.520988"><ele>519</ele></trkpt>
+    <trkpt lat="48.553661" lon="20.521312"><ele>517</ele></trkpt>
+    <trkpt lat="48.553568" lon="20.521265"><ele>518</ele></trkpt>
     <trkpt lat="48.553526" lon="20.521436"><ele>518</ele></trkpt>
   </trkseg></trk>
   <trk><name>Silická ľadnica</name><desc>silicka-ladnica-horaren-zavozna</desc><trkseg>
@@ -245,91 +253,6 @@
     <trkpt lat="48.557865" lon="20.480999"><ele>485</ele></trkpt>
     <trkpt lat="48.558308" lon="20.480914"><ele>479</ele></trkpt>
     <trkpt lat="48.558605" lon="20.480916"><ele>481</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Silická ľadnica</name><desc>silicka-ladnica-silica-ina-cesta</desc><trkseg>
-    <trkpt lat="48.553526" lon="20.521436"><ele>518</ele></trkpt>
-    <trkpt lat="48.553568" lon="20.521265"><ele>518</ele></trkpt>
-    <trkpt lat="48.553661" lon="20.521312"><ele>517</ele></trkpt>
-    <trkpt lat="48.553635" lon="20.520988"><ele>519</ele></trkpt>
-    <trkpt lat="48.553896" lon="20.519857"><ele>521</ele></trkpt>
-    <trkpt lat="48.553926" lon="20.519246"><ele>522</ele></trkpt>
-    <trkpt lat="48.554009" lon="20.518500"><ele>524</ele></trkpt>
-    <trkpt lat="48.554221" lon="20.517856"><ele>523</ele></trkpt>
-    <trkpt lat="48.554515" lon="20.517059"><ele>522</ele></trkpt>
-    <trkpt lat="48.555306" lon="20.515419"><ele>515</ele></trkpt>
-    <trkpt lat="48.555437" lon="20.515220"><ele>514</ele></trkpt>
-    <trkpt lat="48.555827" lon="20.514779"><ele>511</ele></trkpt>
-    <trkpt lat="48.555934" lon="20.514492"><ele>512</ele></trkpt>
-    <trkpt lat="48.556184" lon="20.513010"><ele>512</ele></trkpt>
-    <trkpt lat="48.556630" lon="20.509377"><ele>527</ele></trkpt>
-    <trkpt lat="48.556942" lon="20.508405"><ele>526</ele></trkpt>
-    <trkpt lat="48.557214" lon="20.507221"><ele>524</ele></trkpt>
-    <trkpt lat="48.557269" lon="20.506684"><ele>524</ele></trkpt>
-    <trkpt lat="48.557265" lon="20.505997"><ele>524</ele></trkpt>
-    <trkpt lat="48.557102" lon="20.505468"><ele>526</ele></trkpt>
-    <trkpt lat="48.556929" lon="20.504649"><ele>530</ele></trkpt>
-    <trkpt lat="48.556753" lon="20.504521"><ele>528</ele></trkpt>
-    <trkpt lat="48.556559" lon="20.504309"><ele>525</ele></trkpt>
-    <trkpt lat="48.556186" lon="20.504038"><ele>520</ele></trkpt>
-    <trkpt lat="48.555905" lon="20.504026"><ele>517</ele></trkpt>
-    <trkpt lat="48.555685" lon="20.504072"><ele>516</ele></trkpt>
-    <trkpt lat="48.554865" lon="20.503993"><ele>526</ele></trkpt>
-    <trkpt lat="48.554201" lon="20.503979"><ele>524</ele></trkpt>
-    <trkpt lat="48.553829" lon="20.504174"><ele>525</ele></trkpt>
-    <trkpt lat="48.553589" lon="20.504620"><ele>525</ele></trkpt>
-    <trkpt lat="48.553222" lon="20.504882"><ele>522</ele></trkpt>
-    <trkpt lat="48.552400" lon="20.505044"><ele>520</ele></trkpt>
-    <trkpt lat="48.551543" lon="20.505469"><ele>512</ele></trkpt>
-    <trkpt lat="48.551353" lon="20.505603"><ele>510</ele></trkpt>
-    <trkpt lat="48.551124" lon="20.505673"><ele>512</ele></trkpt>
-    <trkpt lat="48.550680" lon="20.505526"><ele>505</ele></trkpt>
-    <trkpt lat="48.550389" lon="20.505256"><ele>499</ele></trkpt>
-    <trkpt lat="48.550430" lon="20.505007"><ele>502</ele></trkpt>
-    <trkpt lat="48.550434" lon="20.504755"><ele>502</ele></trkpt>
-    <trkpt lat="48.550372" lon="20.504082"><ele>497</ele></trkpt>
-    <trkpt lat="48.550047" lon="20.504050"><ele>497</ele></trkpt>
-    <trkpt lat="48.549763" lon="20.503795"><ele>497</ele></trkpt>
-    <trkpt lat="48.550047" lon="20.504050"><ele>497</ele></trkpt>
-    <trkpt lat="48.550372" lon="20.504082"><ele>497</ele></trkpt>
-    <trkpt lat="48.550434" lon="20.504755"><ele>502</ele></trkpt>
-    <trkpt lat="48.550430" lon="20.505007"><ele>502</ele></trkpt>
-    <trkpt lat="48.550389" lon="20.505256"><ele>499</ele></trkpt>
-    <trkpt lat="48.550680" lon="20.505526"><ele>505</ele></trkpt>
-    <trkpt lat="48.551124" lon="20.505673"><ele>512</ele></trkpt>
-    <trkpt lat="48.551353" lon="20.505603"><ele>510</ele></trkpt>
-    <trkpt lat="48.551543" lon="20.505469"><ele>512</ele></trkpt>
-    <trkpt lat="48.552400" lon="20.505044"><ele>520</ele></trkpt>
-    <trkpt lat="48.553222" lon="20.504882"><ele>522</ele></trkpt>
-    <trkpt lat="48.553589" lon="20.504620"><ele>525</ele></trkpt>
-    <trkpt lat="48.553829" lon="20.504174"><ele>525</ele></trkpt>
-    <trkpt lat="48.554201" lon="20.503979"><ele>524</ele></trkpt>
-    <trkpt lat="48.554865" lon="20.503993"><ele>526</ele></trkpt>
-    <trkpt lat="48.555685" lon="20.504072"><ele>516</ele></trkpt>
-    <trkpt lat="48.555905" lon="20.504026"><ele>517</ele></trkpt>
-    <trkpt lat="48.556186" lon="20.504038"><ele>520</ele></trkpt>
-    <trkpt lat="48.556559" lon="20.504309"><ele>525</ele></trkpt>
-    <trkpt lat="48.556753" lon="20.504521"><ele>528</ele></trkpt>
-    <trkpt lat="48.556929" lon="20.504649"><ele>530</ele></trkpt>
-    <trkpt lat="48.557102" lon="20.505468"><ele>526</ele></trkpt>
-    <trkpt lat="48.557265" lon="20.505997"><ele>524</ele></trkpt>
-    <trkpt lat="48.557269" lon="20.506684"><ele>524</ele></trkpt>
-    <trkpt lat="48.557214" lon="20.507221"><ele>524</ele></trkpt>
-    <trkpt lat="48.556942" lon="20.508405"><ele>526</ele></trkpt>
-    <trkpt lat="48.556630" lon="20.509377"><ele>527</ele></trkpt>
-    <trkpt lat="48.556184" lon="20.513010"><ele>512</ele></trkpt>
-    <trkpt lat="48.555934" lon="20.514492"><ele>512</ele></trkpt>
-    <trkpt lat="48.555827" lon="20.514779"><ele>511</ele></trkpt>
-    <trkpt lat="48.555437" lon="20.515220"><ele>514</ele></trkpt>
-    <trkpt lat="48.555306" lon="20.515419"><ele>515</ele></trkpt>
-    <trkpt lat="48.554515" lon="20.517059"><ele>522</ele></trkpt>
-    <trkpt lat="48.554221" lon="20.517856"><ele>523</ele></trkpt>
-    <trkpt lat="48.554009" lon="20.518500"><ele>524</ele></trkpt>
-    <trkpt lat="48.553926" lon="20.519246"><ele>522</ele></trkpt>
-    <trkpt lat="48.553896" lon="20.519857"><ele>521</ele></trkpt>
-    <trkpt lat="48.553635" lon="20.520988"><ele>519</ele></trkpt>
-    <trkpt lat="48.553661" lon="20.521312"><ele>517</ele></trkpt>
-    <trkpt lat="48.553568" lon="20.521265"><ele>518</ele></trkpt>
-    <trkpt lat="48.553526" lon="20.521436"><ele>518</ele></trkpt>
   </trkseg></trk>
   <trk><name>Silická ľadnica</name><desc>silicka-ladnica-silicka-brezova</desc><trkseg>
     <trkpt lat="48.530525" lon="20.487286"><ele>427</ele></trkpt>

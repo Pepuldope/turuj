@@ -2,10 +2,10 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Chrasť</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Chrasť</name><desc>chrast-hermanovce</desc><trkseg>
-    <trkpt lat="49.046398" lon="21.019736"><ele>478</ele></trkpt>
-    <trkpt lat="49.046256" lon="21.019399"><ele>475</ele></trkpt>
-    <trkpt lat="49.046317" lon="21.018898"><ele>472</ele></trkpt>
-    <trkpt lat="49.046405" lon="21.018526"><ele>468</ele></trkpt>
+    <trkpt lat="49.046582" lon="21.019542"><ele>479</ele></trkpt>
+    <trkpt lat="49.046399" lon="21.019394"><ele>476</ele></trkpt>
+    <trkpt lat="49.046295" lon="21.019123"><ele>474</ele></trkpt>
+    <trkpt lat="49.046372" lon="21.018642"><ele>468</ele></trkpt>
     <trkpt lat="49.046455" lon="21.018398"><ele>468</ele></trkpt>
     <trkpt lat="49.047172" lon="21.017288"><ele>463</ele></trkpt>
     <trkpt lat="49.047321" lon="21.016574"><ele>466</ele></trkpt>
@@ -95,10 +95,10 @@
     <trkpt lat="49.047321" lon="21.016574"><ele>466</ele></trkpt>
     <trkpt lat="49.047172" lon="21.017288"><ele>463</ele></trkpt>
     <trkpt lat="49.046455" lon="21.018398"><ele>468</ele></trkpt>
-    <trkpt lat="49.046405" lon="21.018526"><ele>468</ele></trkpt>
-    <trkpt lat="49.046317" lon="21.018898"><ele>472</ele></trkpt>
-    <trkpt lat="49.046256" lon="21.019399"><ele>475</ele></trkpt>
-    <trkpt lat="49.046398" lon="21.019736"><ele>478</ele></trkpt>
+    <trkpt lat="49.046372" lon="21.018642"><ele>468</ele></trkpt>
+    <trkpt lat="49.046295" lon="21.019123"><ele>474</ele></trkpt>
+    <trkpt lat="49.046399" lon="21.019394"><ele>476</ele></trkpt>
+    <trkpt lat="49.046582" lon="21.019542"><ele>479</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chrasť</name><desc>chrast-hermanovce-buce-sedlo</desc><trkseg>
     <trkpt lat="49.074355" lon="20.951758"><ele>876</ele></trkpt>

@@ -383,38 +383,12 @@
     <trkpt lat="48.604056" lon="19.991698"><ele>676</ele></trkpt>
     <trkpt lat="48.604160" lon="19.991271"><ele>678</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Kvakov vŕšok</name><desc>kvakov-vrsok-tisovec-stanica</desc><trkseg>
-    <trkpt lat="48.690891" lon="19.935660"><ele>436</ele></trkpt>
-    <trkpt lat="48.690583" lon="19.936001"><ele>436</ele></trkpt>
-    <trkpt lat="48.690504" lon="19.936215"><ele>436</ele></trkpt>
-    <trkpt lat="48.690228" lon="19.936609"><ele>436</ele></trkpt>
-    <trkpt lat="48.690200" lon="19.936811"><ele>438</ele></trkpt>
-    <trkpt lat="48.690137" lon="19.936949"><ele>438</ele></trkpt>
-    <trkpt lat="48.689187" lon="19.938052"><ele>439</ele></trkpt>
-    <trkpt lat="48.689057" lon="19.938064"><ele>438</ele></trkpt>
-    <trkpt lat="48.688904" lon="19.938006"><ele>437</ele></trkpt>
-    <trkpt lat="48.688888" lon="19.937890"><ele>436</ele></trkpt>
-    <trkpt lat="48.688800" lon="19.937704"><ele>435</ele></trkpt>
-    <trkpt lat="48.688718" lon="19.937651"><ele>435</ele></trkpt>
-    <trkpt lat="48.688640" lon="19.937668"><ele>435</ele></trkpt>
-    <trkpt lat="48.688339" lon="19.937908"><ele>434</ele></trkpt>
-    <trkpt lat="48.688042" lon="19.937885"><ele>433</ele></trkpt>
-    <trkpt lat="48.687747" lon="19.937956"><ele>431</ele></trkpt>
-    <trkpt lat="48.687653" lon="19.937830"><ele>429</ele></trkpt>
-    <trkpt lat="48.687639" lon="19.937372"><ele>424</ele></trkpt>
-    <trkpt lat="48.687574" lon="19.937255"><ele>422</ele></trkpt>
-    <trkpt lat="48.687527" lon="19.937237"><ele>422</ele></trkpt>
-    <trkpt lat="48.687352" lon="19.937225"><ele>420</ele></trkpt>
-    <trkpt lat="48.687135" lon="19.937320"><ele>419</ele></trkpt>
-    <trkpt lat="48.687144" lon="19.937383"><ele>419</ele></trkpt>
-    <trkpt lat="48.686578" lon="19.937620"><ele>420</ele></trkpt>
-    <trkpt lat="48.686449" lon="19.937719"><ele>419</ele></trkpt>
-    <trkpt lat="48.686169" lon="19.938068"><ele>419</ele></trkpt>
-    <trkpt lat="48.685777" lon="19.938799"><ele>419</ele></trkpt>
-    <trkpt lat="48.684575" lon="19.940493"><ele>415</ele></trkpt>
-    <trkpt lat="48.684349" lon="19.940733"><ele>414</ele></trkpt>
-    <trkpt lat="48.683606" lon="19.941727"><ele>411</ele></trkpt>
-    <trkpt lat="48.682756" lon="19.942691"><ele>409</ele></trkpt>
+  <trk><name>Kvakov vŕšok</name><desc>kvakov-vrsok-tisovec-namestie</desc><trkseg>
+    <trkpt lat="48.680852" lon="19.942529"><ele>410</ele></trkpt>
+    <trkpt lat="48.680849" lon="19.942486"><ele>411</ele></trkpt>
+    <trkpt lat="48.681324" lon="19.942354"><ele>410</ele></trkpt>
+    <trkpt lat="48.682331" lon="19.941982"><ele>410</ele></trkpt>
+    <trkpt lat="48.682745" lon="19.942636"><ele>409</ele></trkpt>
     <trkpt lat="48.683009" lon="19.943421"><ele>415</ele></trkpt>
     <trkpt lat="48.683293" lon="19.943914"><ele>421</ele></trkpt>
     <trkpt lat="48.683440" lon="19.944078"><ele>423</ele></trkpt>
@@ -832,36 +806,10 @@
     <trkpt lat="48.683440" lon="19.944078"><ele>423</ele></trkpt>
     <trkpt lat="48.683293" lon="19.943914"><ele>421</ele></trkpt>
     <trkpt lat="48.683009" lon="19.943421"><ele>415</ele></trkpt>
-    <trkpt lat="48.682756" lon="19.942691"><ele>409</ele></trkpt>
-    <trkpt lat="48.683606" lon="19.941727"><ele>411</ele></trkpt>
-    <trkpt lat="48.684349" lon="19.940733"><ele>414</ele></trkpt>
-    <trkpt lat="48.684575" lon="19.940493"><ele>415</ele></trkpt>
-    <trkpt lat="48.685777" lon="19.938799"><ele>419</ele></trkpt>
-    <trkpt lat="48.686169" lon="19.938068"><ele>419</ele></trkpt>
-    <trkpt lat="48.686449" lon="19.937719"><ele>419</ele></trkpt>
-    <trkpt lat="48.686578" lon="19.937620"><ele>420</ele></trkpt>
-    <trkpt lat="48.687144" lon="19.937383"><ele>419</ele></trkpt>
-    <trkpt lat="48.687135" lon="19.937320"><ele>419</ele></trkpt>
-    <trkpt lat="48.687352" lon="19.937225"><ele>420</ele></trkpt>
-    <trkpt lat="48.687527" lon="19.937237"><ele>422</ele></trkpt>
-    <trkpt lat="48.687574" lon="19.937255"><ele>422</ele></trkpt>
-    <trkpt lat="48.687639" lon="19.937372"><ele>424</ele></trkpt>
-    <trkpt lat="48.687653" lon="19.937830"><ele>429</ele></trkpt>
-    <trkpt lat="48.687747" lon="19.937956"><ele>431</ele></trkpt>
-    <trkpt lat="48.688042" lon="19.937885"><ele>433</ele></trkpt>
-    <trkpt lat="48.688339" lon="19.937908"><ele>434</ele></trkpt>
-    <trkpt lat="48.688640" lon="19.937668"><ele>435</ele></trkpt>
-    <trkpt lat="48.688718" lon="19.937651"><ele>435</ele></trkpt>
-    <trkpt lat="48.688800" lon="19.937704"><ele>435</ele></trkpt>
-    <trkpt lat="48.688888" lon="19.937890"><ele>436</ele></trkpt>
-    <trkpt lat="48.688904" lon="19.938006"><ele>437</ele></trkpt>
-    <trkpt lat="48.689057" lon="19.938064"><ele>438</ele></trkpt>
-    <trkpt lat="48.689187" lon="19.938052"><ele>439</ele></trkpt>
-    <trkpt lat="48.690137" lon="19.936949"><ele>438</ele></trkpt>
-    <trkpt lat="48.690200" lon="19.936811"><ele>438</ele></trkpt>
-    <trkpt lat="48.690228" lon="19.936609"><ele>436</ele></trkpt>
-    <trkpt lat="48.690504" lon="19.936215"><ele>436</ele></trkpt>
-    <trkpt lat="48.690583" lon="19.936001"><ele>436</ele></trkpt>
-    <trkpt lat="48.690891" lon="19.935660"><ele>436</ele></trkpt>
+    <trkpt lat="48.682745" lon="19.942636"><ele>409</ele></trkpt>
+    <trkpt lat="48.682331" lon="19.941982"><ele>410</ele></trkpt>
+    <trkpt lat="48.681324" lon="19.942354"><ele>410</ele></trkpt>
+    <trkpt lat="48.680849" lon="19.942486"><ele>411</ele></trkpt>
+    <trkpt lat="48.680852" lon="19.942529"><ele>410</ele></trkpt>
   </trkseg></trk>
 </gpx>

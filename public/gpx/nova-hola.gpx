@@ -137,16 +137,17 @@
   </trkseg></trk>
   <trk><name>Nová hoľa</name><desc>nova-hola-donovaly-centralna-ina-cesta</desc><trkseg>
     <trkpt lat="48.878132" lon="19.224442"><ele>988</ele></trkpt>
+    <trkpt lat="48.878090" lon="19.224635"><ele>986</ele></trkpt>
     <trkpt lat="48.878079" lon="19.224834"><ele>986</ele></trkpt>
     <trkpt lat="48.878125" lon="19.224855"><ele>987</ele></trkpt>
-    <trkpt lat="48.878118" lon="19.224925"><ele>987</ele></trkpt>
-    <trkpt lat="48.878063" lon="19.224902"><ele>987</ele></trkpt>
-    <trkpt lat="48.877978" lon="19.225960"><ele>989</ele></trkpt>
-    <trkpt lat="48.878430" lon="19.226908"><ele>993</ele></trkpt>
+    <trkpt lat="48.878041" lon="19.225880"><ele>990</ele></trkpt>
+    <trkpt lat="48.878089" lon="19.226056"><ele>990</ele></trkpt>
+    <trkpt lat="48.878345" lon="19.226575"><ele>994</ele></trkpt>
+    <trkpt lat="48.878314" lon="19.226617"><ele>993</ele></trkpt>
     <trkpt lat="48.878490" lon="19.227016"><ele>993</ele></trkpt>
     <trkpt lat="48.878603" lon="19.227112"><ele>994</ele></trkpt>
-    <trkpt lat="48.878920" lon="19.227884"><ele>994</ele></trkpt>
-    <trkpt lat="48.879097" lon="19.228550"><ele>998</ele></trkpt>
+    <trkpt lat="48.878846" lon="19.227670"><ele>995</ele></trkpt>
+    <trkpt lat="48.879033" lon="19.228270"><ele>996</ele></trkpt>
     <trkpt lat="48.879128" lon="19.228853"><ele>999</ele></trkpt>
     <trkpt lat="48.879146" lon="19.229757"><ele>1004</ele></trkpt>
     <trkpt lat="48.879374" lon="19.230535"><ele>1004</ele></trkpt>
@@ -248,16 +249,17 @@
     <trkpt lat="48.879374" lon="19.230535"><ele>1004</ele></trkpt>
     <trkpt lat="48.879146" lon="19.229757"><ele>1004</ele></trkpt>
     <trkpt lat="48.879128" lon="19.228853"><ele>999</ele></trkpt>
-    <trkpt lat="48.879097" lon="19.228550"><ele>998</ele></trkpt>
-    <trkpt lat="48.878920" lon="19.227884"><ele>994</ele></trkpt>
+    <trkpt lat="48.879033" lon="19.228270"><ele>996</ele></trkpt>
+    <trkpt lat="48.878846" lon="19.227670"><ele>995</ele></trkpt>
     <trkpt lat="48.878603" lon="19.227112"><ele>994</ele></trkpt>
     <trkpt lat="48.878490" lon="19.227016"><ele>993</ele></trkpt>
-    <trkpt lat="48.878430" lon="19.226908"><ele>993</ele></trkpt>
-    <trkpt lat="48.877978" lon="19.225960"><ele>989</ele></trkpt>
-    <trkpt lat="48.878063" lon="19.224902"><ele>987</ele></trkpt>
-    <trkpt lat="48.878118" lon="19.224925"><ele>987</ele></trkpt>
+    <trkpt lat="48.878314" lon="19.226617"><ele>993</ele></trkpt>
+    <trkpt lat="48.878345" lon="19.226575"><ele>994</ele></trkpt>
+    <trkpt lat="48.878089" lon="19.226056"><ele>990</ele></trkpt>
+    <trkpt lat="48.878041" lon="19.225880"><ele>990</ele></trkpt>
     <trkpt lat="48.878125" lon="19.224855"><ele>987</ele></trkpt>
     <trkpt lat="48.878079" lon="19.224834"><ele>986</ele></trkpt>
+    <trkpt lat="48.878090" lon="19.224635"><ele>986</ele></trkpt>
     <trkpt lat="48.878132" lon="19.224442"><ele>988</ele></trkpt>
   </trkseg></trk>
   <trk><name>Nová hoľa</name><desc>nova-hola-nizna-revuca</desc><trkseg>

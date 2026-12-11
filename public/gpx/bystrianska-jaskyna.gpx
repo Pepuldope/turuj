@@ -18,6 +18,7 @@
     <trkpt lat="48.841231" lon="19.596559"><ele>555</ele></trkpt>
     <trkpt lat="48.841172" lon="19.596367"><ele>554</ele></trkpt>
     <trkpt lat="48.840989" lon="19.596370"><ele>554</ele></trkpt>
+    <trkpt lat="48.840845" lon="19.596511"><ele>554</ele></trkpt>
     <trkpt lat="48.840682" lon="19.596576"><ele>553</ele></trkpt>
     <trkpt lat="48.840563" lon="19.596583"><ele>553</ele></trkpt>
     <trkpt lat="48.840434" lon="19.596531"><ele>558</ele></trkpt>
@@ -31,6 +32,7 @@
     <trkpt lat="48.840434" lon="19.596531"><ele>558</ele></trkpt>
     <trkpt lat="48.840563" lon="19.596583"><ele>553</ele></trkpt>
     <trkpt lat="48.840682" lon="19.596576"><ele>553</ele></trkpt>
+    <trkpt lat="48.840845" lon="19.596511"><ele>554</ele></trkpt>
     <trkpt lat="48.840989" lon="19.596370"><ele>554</ele></trkpt>
     <trkpt lat="48.841172" lon="19.596367"><ele>554</ele></trkpt>
     <trkpt lat="48.841231" lon="19.596559"><ele>555</ele></trkpt>
@@ -269,10 +271,14 @@
   </trkseg></trk>
   <trk><name>Bystrianska jaskyňa</name><desc>bystrianska-jaskyna-valaska-1</desc><trkseg>
     <trkpt lat="48.812700" lon="19.575799"><ele>476</ele></trkpt>
-    <trkpt lat="48.812667" lon="19.575052"><ele>474</ele></trkpt>
-    <trkpt lat="48.812965" lon="19.574964"><ele>475</ele></trkpt>
-    <trkpt lat="48.813654" lon="19.574665"><ele>478</ele></trkpt>
-    <trkpt lat="48.814699" lon="19.574402"><ele>485</ele></trkpt>
+    <trkpt lat="48.812669" lon="19.574860"><ele>474</ele></trkpt>
+    <trkpt lat="48.812781" lon="19.574839"><ele>475</ele></trkpt>
+    <trkpt lat="48.812824" lon="19.574914"><ele>475</ele></trkpt>
+    <trkpt lat="48.813086" lon="19.574989"><ele>476</ele></trkpt>
+    <trkpt lat="48.813660" lon="19.574708"><ele>478</ele></trkpt>
+    <trkpt lat="48.814301" lon="19.574527"><ele>481</ele></trkpt>
+    <trkpt lat="48.814692" lon="19.574442"><ele>485</ele></trkpt>
+    <trkpt lat="48.815025" lon="19.574445"><ele>488</ele></trkpt>
     <trkpt lat="48.815068" lon="19.574380"><ele>489</ele></trkpt>
     <trkpt lat="48.815116" lon="19.573944"><ele>491</ele></trkpt>
     <trkpt lat="48.815295" lon="19.573928"><ele>493</ele></trkpt>
@@ -432,10 +438,14 @@
     <trkpt lat="48.815295" lon="19.573928"><ele>493</ele></trkpt>
     <trkpt lat="48.815116" lon="19.573944"><ele>491</ele></trkpt>
     <trkpt lat="48.815068" lon="19.574380"><ele>489</ele></trkpt>
-    <trkpt lat="48.814699" lon="19.574402"><ele>485</ele></trkpt>
-    <trkpt lat="48.813654" lon="19.574665"><ele>478</ele></trkpt>
-    <trkpt lat="48.812965" lon="19.574964"><ele>475</ele></trkpt>
-    <trkpt lat="48.812667" lon="19.575052"><ele>474</ele></trkpt>
+    <trkpt lat="48.815025" lon="19.574445"><ele>488</ele></trkpt>
+    <trkpt lat="48.814692" lon="19.574442"><ele>485</ele></trkpt>
+    <trkpt lat="48.814301" lon="19.574527"><ele>481</ele></trkpt>
+    <trkpt lat="48.813660" lon="19.574708"><ele>478</ele></trkpt>
+    <trkpt lat="48.813086" lon="19.574989"><ele>476</ele></trkpt>
+    <trkpt lat="48.812824" lon="19.574914"><ele>475</ele></trkpt>
+    <trkpt lat="48.812781" lon="19.574839"><ele>475</ele></trkpt>
+    <trkpt lat="48.812669" lon="19.574860"><ele>474</ele></trkpt>
     <trkpt lat="48.812700" lon="19.575799"><ele>476</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -113,6 +113,8 @@
   </trkseg></trk>
   <trk><name>Srnie</name><desc>srnie-tvarozna</desc><trkseg>
     <trkpt lat="49.085756" lon="20.476955"><ele>673</ele></trkpt>
+    <trkpt lat="49.085667" lon="20.476700"><ele>672</ele></trkpt>
+    <trkpt lat="49.085820" lon="20.476592"><ele>673</ele></trkpt>
     <trkpt lat="49.085961" lon="20.475794"><ele>674</ele></trkpt>
     <trkpt lat="49.085940" lon="20.475580"><ele>672</ele></trkpt>
     <trkpt lat="49.086513" lon="20.475141"><ele>673</ele></trkpt>
@@ -444,6 +446,8 @@
     <trkpt lat="49.086513" lon="20.475141"><ele>673</ele></trkpt>
     <trkpt lat="49.085940" lon="20.475580"><ele>672</ele></trkpt>
     <trkpt lat="49.085961" lon="20.475794"><ele>674</ele></trkpt>
+    <trkpt lat="49.085820" lon="20.476592"><ele>673</ele></trkpt>
+    <trkpt lat="49.085667" lon="20.476700"><ele>672</ele></trkpt>
     <trkpt lat="49.085756" lon="20.476955"><ele>673</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -78,7 +78,12 @@
   </trkseg></trk>
   <trk><name>Kremničiansky vodopád</name><desc>kremniciansky-vodopad-horne-prsany</desc><trkseg>
     <trkpt lat="48.700226" lon="19.084817"><ele>634</ele></trkpt>
-    <trkpt lat="48.699997" lon="19.085997"><ele>632</ele></trkpt>
+    <trkpt lat="48.700195" lon="19.084967"><ele>633</ele></trkpt>
+    <trkpt lat="48.700238" lon="19.085056"><ele>634</ele></trkpt>
+    <trkpt lat="48.700243" lon="19.085158"><ele>634</ele></trkpt>
+    <trkpt lat="48.700216" lon="19.085292"><ele>632</ele></trkpt>
+    <trkpt lat="48.700083" lon="19.085525"><ele>631</ele></trkpt>
+    <trkpt lat="48.700054" lon="19.085666"><ele>631</ele></trkpt>
     <trkpt lat="48.699781" lon="19.087349"><ele>628</ele></trkpt>
     <trkpt lat="48.699745" lon="19.087732"><ele>626</ele></trkpt>
     <trkpt lat="48.699773" lon="19.088261"><ele>625</ele></trkpt>
@@ -184,7 +189,12 @@
     <trkpt lat="48.699773" lon="19.088261"><ele>625</ele></trkpt>
     <trkpt lat="48.699745" lon="19.087732"><ele>626</ele></trkpt>
     <trkpt lat="48.699781" lon="19.087349"><ele>628</ele></trkpt>
-    <trkpt lat="48.699997" lon="19.085997"><ele>632</ele></trkpt>
+    <trkpt lat="48.700054" lon="19.085666"><ele>631</ele></trkpt>
+    <trkpt lat="48.700083" lon="19.085525"><ele>631</ele></trkpt>
+    <trkpt lat="48.700216" lon="19.085292"><ele>632</ele></trkpt>
+    <trkpt lat="48.700243" lon="19.085158"><ele>634</ele></trkpt>
+    <trkpt lat="48.700238" lon="19.085056"><ele>634</ele></trkpt>
+    <trkpt lat="48.700195" lon="19.084967"><ele>633</ele></trkpt>
     <trkpt lat="48.700226" lon="19.084817"><ele>634</ele></trkpt>
   </trkseg></trk>
 </gpx>

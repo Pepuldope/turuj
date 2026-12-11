@@ -118,26 +118,28 @@
     <trkpt lat="48.738065" lon="18.998517"><ele>1209</ele></trkpt>
     <trkpt lat="48.738189" lon="18.998042"><ele>1210</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Zlatá studňa</name><desc>zlata-studna-kremnica</desc><trkseg>
-    <trkpt lat="48.703112" lon="18.917797"><ele>547</ele></trkpt>
-    <trkpt lat="48.703068" lon="18.917854"><ele>547</ele></trkpt>
-    <trkpt lat="48.702949" lon="18.917662"><ele>545</ele></trkpt>
-    <trkpt lat="48.702897" lon="18.917707"><ele>545</ele></trkpt>
-    <trkpt lat="48.701911" lon="18.918909"><ele>550</ele></trkpt>
-    <trkpt lat="48.701807" lon="18.918961"><ele>551</ele></trkpt>
-    <trkpt lat="48.701830" lon="18.919122"><ele>552</ele></trkpt>
-    <trkpt lat="48.702110" lon="18.919463"><ele>552</ele></trkpt>
-    <trkpt lat="48.701885" lon="18.919764"><ele>558</ele></trkpt>
-    <trkpt lat="48.701674" lon="18.919863"><ele>563</ele></trkpt>
-    <trkpt lat="48.701859" lon="18.920218"><ele>564</ele></trkpt>
-    <trkpt lat="48.701373" lon="18.920762"><ele>583</ele></trkpt>
-    <trkpt lat="48.701300" lon="18.920737"><ele>584</ele></trkpt>
-    <trkpt lat="48.701192" lon="18.920949"><ele>588</ele></trkpt>
-    <trkpt lat="48.701229" lon="18.921004"><ele>588</ele></trkpt>
-    <trkpt lat="48.701186" lon="18.921077"><ele>589</ele></trkpt>
-    <trkpt lat="48.701604" lon="18.921556"><ele>592</ele></trkpt>
-    <trkpt lat="48.701995" lon="18.922241"><ele>596</ele></trkpt>
-    <trkpt lat="48.702439" lon="18.922909"><ele>600</ele></trkpt>
+  <trk><name>Zlatá studňa</name><desc>zlata-studna-kremnica-2</desc><trkseg>
+    <trkpt lat="48.703125" lon="18.917858"><ele>547</ele></trkpt>
+    <trkpt lat="48.703231" lon="18.918033"><ele>546</ele></trkpt>
+    <trkpt lat="48.703437" lon="18.918215"><ele>546</ele></trkpt>
+    <trkpt lat="48.703485" lon="18.917900"><ele>546</ele></trkpt>
+    <trkpt lat="48.703719" lon="18.918109"><ele>549</ele></trkpt>
+    <trkpt lat="48.703920" lon="18.918863"><ele>551</ele></trkpt>
+    <trkpt lat="48.704400" lon="18.919502"><ele>552</ele></trkpt>
+    <trkpt lat="48.704819" lon="18.920619"><ele>556</ele></trkpt>
+    <trkpt lat="48.704437" lon="18.920844"><ele>554</ele></trkpt>
+    <trkpt lat="48.704549" lon="18.921100"><ele>555</ele></trkpt>
+    <trkpt lat="48.704509" lon="18.921353"><ele>556</ele></trkpt>
+    <trkpt lat="48.704394" lon="18.921632"><ele>558</ele></trkpt>
+    <trkpt lat="48.704390" lon="18.921802"><ele>559</ele></trkpt>
+    <trkpt lat="48.704458" lon="18.922024"><ele>559</ele></trkpt>
+    <trkpt lat="48.704004" lon="18.922272"><ele>566</ele></trkpt>
+    <trkpt lat="48.703698" lon="18.922140"><ele>571</ele></trkpt>
+    <trkpt lat="48.703374" lon="18.922632"><ele>585</ele></trkpt>
+    <trkpt lat="48.703060" lon="18.922499"><ele>586</ele></trkpt>
+    <trkpt lat="48.702936" lon="18.922564"><ele>589</ele></trkpt>
+    <trkpt lat="48.702655" lon="18.922868"><ele>597</ele></trkpt>
+    <trkpt lat="48.702346" lon="18.922794"><ele>600</ele></trkpt>
     <trkpt lat="48.702502" lon="18.923038"><ele>599</ele></trkpt>
     <trkpt lat="48.702522" lon="18.923185"><ele>600</ele></trkpt>
     <trkpt lat="48.702485" lon="18.923365"><ele>602</ele></trkpt>
@@ -433,25 +435,27 @@
     <trkpt lat="48.702485" lon="18.923365"><ele>602</ele></trkpt>
     <trkpt lat="48.702522" lon="18.923185"><ele>600</ele></trkpt>
     <trkpt lat="48.702502" lon="18.923038"><ele>599</ele></trkpt>
-    <trkpt lat="48.702439" lon="18.922909"><ele>600</ele></trkpt>
-    <trkpt lat="48.701995" lon="18.922241"><ele>596</ele></trkpt>
-    <trkpt lat="48.701604" lon="18.921556"><ele>592</ele></trkpt>
-    <trkpt lat="48.701186" lon="18.921077"><ele>589</ele></trkpt>
-    <trkpt lat="48.701229" lon="18.921004"><ele>588</ele></trkpt>
-    <trkpt lat="48.701192" lon="18.920949"><ele>588</ele></trkpt>
-    <trkpt lat="48.701300" lon="18.920737"><ele>584</ele></trkpt>
-    <trkpt lat="48.701373" lon="18.920762"><ele>583</ele></trkpt>
-    <trkpt lat="48.701859" lon="18.920218"><ele>564</ele></trkpt>
-    <trkpt lat="48.701674" lon="18.919863"><ele>563</ele></trkpt>
-    <trkpt lat="48.701885" lon="18.919764"><ele>558</ele></trkpt>
-    <trkpt lat="48.702110" lon="18.919463"><ele>552</ele></trkpt>
-    <trkpt lat="48.701830" lon="18.919122"><ele>552</ele></trkpt>
-    <trkpt lat="48.701807" lon="18.918961"><ele>551</ele></trkpt>
-    <trkpt lat="48.701911" lon="18.918909"><ele>550</ele></trkpt>
-    <trkpt lat="48.702897" lon="18.917707"><ele>545</ele></trkpt>
-    <trkpt lat="48.702949" lon="18.917662"><ele>545</ele></trkpt>
-    <trkpt lat="48.703068" lon="18.917854"><ele>547</ele></trkpt>
-    <trkpt lat="48.703112" lon="18.917797"><ele>547</ele></trkpt>
+    <trkpt lat="48.702346" lon="18.922794"><ele>600</ele></trkpt>
+    <trkpt lat="48.702655" lon="18.922868"><ele>597</ele></trkpt>
+    <trkpt lat="48.702936" lon="18.922564"><ele>589</ele></trkpt>
+    <trkpt lat="48.703060" lon="18.922499"><ele>586</ele></trkpt>
+    <trkpt lat="48.703374" lon="18.922632"><ele>585</ele></trkpt>
+    <trkpt lat="48.703698" lon="18.922140"><ele>571</ele></trkpt>
+    <trkpt lat="48.704004" lon="18.922272"><ele>566</ele></trkpt>
+    <trkpt lat="48.704458" lon="18.922024"><ele>559</ele></trkpt>
+    <trkpt lat="48.704390" lon="18.921802"><ele>559</ele></trkpt>
+    <trkpt lat="48.704394" lon="18.921632"><ele>558</ele></trkpt>
+    <trkpt lat="48.704509" lon="18.921353"><ele>556</ele></trkpt>
+    <trkpt lat="48.704549" lon="18.921100"><ele>555</ele></trkpt>
+    <trkpt lat="48.704437" lon="18.920844"><ele>554</ele></trkpt>
+    <trkpt lat="48.704819" lon="18.920619"><ele>556</ele></trkpt>
+    <trkpt lat="48.704400" lon="18.919502"><ele>552</ele></trkpt>
+    <trkpt lat="48.703920" lon="18.918863"><ele>551</ele></trkpt>
+    <trkpt lat="48.703719" lon="18.918109"><ele>549</ele></trkpt>
+    <trkpt lat="48.703485" lon="18.917900"><ele>546</ele></trkpt>
+    <trkpt lat="48.703437" lon="18.918215"><ele>546</ele></trkpt>
+    <trkpt lat="48.703231" lon="18.918033"><ele>546</ele></trkpt>
+    <trkpt lat="48.703125" lon="18.917858"><ele>547</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zlatá studňa</name><desc>zlata-studna-kremnicka-pila</desc><trkseg>
     <trkpt lat="48.710264" lon="18.950326"><ele>672</ele></trkpt>

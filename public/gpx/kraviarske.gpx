@@ -187,11 +187,14 @@
   <trk><name>Kraviarske</name><desc>kraviarske-pod-sokolim</desc><trkseg>
     <trkpt lat="49.231560" lon="19.032920"><ele>643</ele></trkpt>
     <trkpt lat="49.231501" lon="19.033049"><ele>641</ele></trkpt>
-    <trkpt lat="49.231361" lon="19.033025"><ele>638</ele></trkpt>
-    <trkpt lat="49.231107" lon="19.033075"><ele>633</ele></trkpt>
-    <trkpt lat="49.229705" lon="19.033830"><ele>614</ele></trkpt>
-    <trkpt lat="49.229709" lon="19.033071"><ele>619</ele></trkpt>
-    <trkpt lat="49.229788" lon="19.031456"><ele>639</ele></trkpt>
+    <trkpt lat="49.231190" lon="19.033051"><ele>635</ele></trkpt>
+    <trkpt lat="49.230931" lon="19.033172"><ele>630</ele></trkpt>
+    <trkpt lat="49.230897" lon="19.031922"><ele>635</ele></trkpt>
+    <trkpt lat="49.230793" lon="19.031260"><ele>636</ele></trkpt>
+    <trkpt lat="49.230694" lon="19.030990"><ele>635</ele></trkpt>
+    <trkpt lat="49.230449" lon="19.030573"><ele>634</ele></trkpt>
+    <trkpt lat="49.230371" lon="19.030316"><ele>633</ele></trkpt>
+    <trkpt lat="49.230281" lon="19.030282"><ele>632</ele></trkpt>
     <trkpt lat="49.230101" lon="19.030343"><ele>636</ele></trkpt>
     <trkpt lat="49.230515" lon="19.029050"><ele>653</ele></trkpt>
     <trkpt lat="49.230664" lon="19.027471"><ele>653</ele></trkpt>
@@ -441,11 +444,14 @@
     <trkpt lat="49.230664" lon="19.027471"><ele>653</ele></trkpt>
     <trkpt lat="49.230515" lon="19.029050"><ele>653</ele></trkpt>
     <trkpt lat="49.230101" lon="19.030343"><ele>636</ele></trkpt>
-    <trkpt lat="49.229788" lon="19.031456"><ele>639</ele></trkpt>
-    <trkpt lat="49.229709" lon="19.033071"><ele>619</ele></trkpt>
-    <trkpt lat="49.229705" lon="19.033830"><ele>614</ele></trkpt>
-    <trkpt lat="49.231107" lon="19.033075"><ele>633</ele></trkpt>
-    <trkpt lat="49.231361" lon="19.033025"><ele>638</ele></trkpt>
+    <trkpt lat="49.230281" lon="19.030282"><ele>632</ele></trkpt>
+    <trkpt lat="49.230371" lon="19.030316"><ele>633</ele></trkpt>
+    <trkpt lat="49.230449" lon="19.030573"><ele>634</ele></trkpt>
+    <trkpt lat="49.230694" lon="19.030990"><ele>635</ele></trkpt>
+    <trkpt lat="49.230793" lon="19.031260"><ele>636</ele></trkpt>
+    <trkpt lat="49.230897" lon="19.031922"><ele>635</ele></trkpt>
+    <trkpt lat="49.230931" lon="19.033172"><ele>630</ele></trkpt>
+    <trkpt lat="49.231190" lon="19.033051"><ele>635</ele></trkpt>
     <trkpt lat="49.231501" lon="19.033049"><ele>641</ele></trkpt>
     <trkpt lat="49.231560" lon="19.032920"><ele>643</ele></trkpt>
   </trkseg></trk>

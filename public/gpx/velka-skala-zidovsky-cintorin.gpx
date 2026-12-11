@@ -615,10 +615,11 @@
   </trkseg></trk>
   <trk><name>Veľká skala (Vyšný Slavkov)</name><desc>velka-skala-zidovsky-cintorin-zidovsky-cintorin</desc><trkseg>
     <trkpt lat="49.067085" lon="20.856129"><ele>577</ele></trkpt>
-    <trkpt lat="49.067079" lon="20.856068"><ele>577</ele></trkpt>
-    <trkpt lat="49.066231" lon="20.856023"><ele>579</ele></trkpt>
-    <trkpt lat="49.066165" lon="20.856067"><ele>579</ele></trkpt>
-    <trkpt lat="49.066079" lon="20.856237"><ele>582</ele></trkpt>
+    <trkpt lat="49.067090" lon="20.856215"><ele>578</ele></trkpt>
+    <trkpt lat="49.067033" lon="20.856235"><ele>578</ele></trkpt>
+    <trkpt lat="49.066509" lon="20.856181"><ele>579</ele></trkpt>
+    <trkpt lat="49.066108" lon="20.856202"><ele>581</ele></trkpt>
+    <trkpt lat="49.066050" lon="20.856249"><ele>582</ele></trkpt>
     <trkpt lat="49.065763" lon="20.856273"><ele>583</ele></trkpt>
     <trkpt lat="49.065541" lon="20.856229"><ele>580</ele></trkpt>
     <trkpt lat="49.064833" lon="20.855949"><ele>585</ele></trkpt>
@@ -800,10 +801,11 @@
     <trkpt lat="49.064833" lon="20.855949"><ele>585</ele></trkpt>
     <trkpt lat="49.065541" lon="20.856229"><ele>580</ele></trkpt>
     <trkpt lat="49.065763" lon="20.856273"><ele>583</ele></trkpt>
-    <trkpt lat="49.066079" lon="20.856237"><ele>582</ele></trkpt>
-    <trkpt lat="49.066165" lon="20.856067"><ele>579</ele></trkpt>
-    <trkpt lat="49.066231" lon="20.856023"><ele>579</ele></trkpt>
-    <trkpt lat="49.067079" lon="20.856068"><ele>577</ele></trkpt>
+    <trkpt lat="49.066050" lon="20.856249"><ele>582</ele></trkpt>
+    <trkpt lat="49.066108" lon="20.856202"><ele>581</ele></trkpt>
+    <trkpt lat="49.066509" lon="20.856181"><ele>579</ele></trkpt>
+    <trkpt lat="49.067033" lon="20.856235"><ele>578</ele></trkpt>
+    <trkpt lat="49.067090" lon="20.856215"><ele>578</ele></trkpt>
     <trkpt lat="49.067085" lon="20.856129"><ele>577</ele></trkpt>
   </trkseg></trk>
 </gpx>

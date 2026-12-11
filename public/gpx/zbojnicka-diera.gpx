@@ -3,22 +3,25 @@
   <metadata><name>Zbojnícka diera</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Zbojnícka diera</name><desc>zbojnicka-diera</desc><trkseg>
     <trkpt lat="49.152822" lon="21.122409"><ele>650</ele></trkpt>
-    <trkpt lat="49.152650" lon="21.122279"><ele>644</ele></trkpt>
-    <trkpt lat="49.152885" lon="21.122852"><ele>645</ele></trkpt>
-    <trkpt lat="49.152973" lon="21.123208"><ele>646</ele></trkpt>
-    <trkpt lat="49.153188" lon="21.124472"><ele>654</ele></trkpt>
-    <trkpt lat="49.153302" lon="21.124923"><ele>659</ele></trkpt>
-    <trkpt lat="49.153435" lon="21.125259"><ele>664</ele></trkpt>
-    <trkpt lat="49.153613" lon="21.125563"><ele>664</ele></trkpt>
-    <trkpt lat="49.153839" lon="21.125881"><ele>669</ele></trkpt>
-    <trkpt lat="49.154331" lon="21.126423"><ele>678</ele></trkpt>
-    <trkpt lat="49.154599" lon="21.126374"><ele>693</ele></trkpt>
-    <trkpt lat="49.154757" lon="21.126282"><ele>703</ele></trkpt>
-    <trkpt lat="49.155177" lon="21.125617"><ele>729</ele></trkpt>
-    <trkpt lat="49.155382" lon="21.125389"><ele>737</ele></trkpt>
-    <trkpt lat="49.155647" lon="21.125274"><ele>744</ele></trkpt>
-    <trkpt lat="49.155918" lon="21.125231"><ele>751</ele></trkpt>
-    <trkpt lat="49.156224" lon="21.125298"><ele>765</ele></trkpt>
+    <trkpt lat="49.153819" lon="21.122267"><ele>673</ele></trkpt>
+    <trkpt lat="49.154317" lon="21.121926"><ele>674</ele></trkpt>
+    <trkpt lat="49.154767" lon="21.121743"><ele>682</ele></trkpt>
+    <trkpt lat="49.155530" lon="21.121553"><ele>694</ele></trkpt>
+    <trkpt lat="49.156443" lon="21.121256"><ele>713</ele></trkpt>
+    <trkpt lat="49.157400" lon="21.121345"><ele>739</ele></trkpt>
+    <trkpt lat="49.157975" lon="21.121582"><ele>748</ele></trkpt>
+    <trkpt lat="49.158179" lon="21.121574"><ele>754</ele></trkpt>
+    <trkpt lat="49.158288" lon="21.121499"><ele>757</ele></trkpt>
+    <trkpt lat="49.158338" lon="21.121547"><ele>758</ele></trkpt>
+    <trkpt lat="49.158433" lon="21.121902"><ele>766</ele></trkpt>
+    <trkpt lat="49.158350" lon="21.122000"><ele>764</ele></trkpt>
+    <trkpt lat="49.158065" lon="21.122169"><ele>759</ele></trkpt>
+    <trkpt lat="49.158023" lon="21.122252"><ele>760</ele></trkpt>
+    <trkpt lat="49.158045" lon="21.122535"><ele>770</ele></trkpt>
+    <trkpt lat="49.158000" lon="21.122694"><ele>777</ele></trkpt>
+    <trkpt lat="49.157589" lon="21.123057"><ele>780</ele></trkpt>
+    <trkpt lat="49.157171" lon="21.123763"><ele>772</ele></trkpt>
+    <trkpt lat="49.156843" lon="21.124515"><ele>785</ele></trkpt>
     <trkpt lat="49.156745" lon="21.125214"><ele>786</ele></trkpt>
     <trkpt lat="49.157204" lon="21.125770"><ele>795</ele></trkpt>
     <trkpt lat="49.157366" lon="21.125876"><ele>799</ele></trkpt>
@@ -106,22 +109,25 @@
     <trkpt lat="49.157366" lon="21.125876"><ele>799</ele></trkpt>
     <trkpt lat="49.157204" lon="21.125770"><ele>795</ele></trkpt>
     <trkpt lat="49.156745" lon="21.125214"><ele>786</ele></trkpt>
-    <trkpt lat="49.156224" lon="21.125298"><ele>765</ele></trkpt>
-    <trkpt lat="49.155918" lon="21.125231"><ele>751</ele></trkpt>
-    <trkpt lat="49.155647" lon="21.125274"><ele>744</ele></trkpt>
-    <trkpt lat="49.155382" lon="21.125389"><ele>737</ele></trkpt>
-    <trkpt lat="49.155177" lon="21.125617"><ele>729</ele></trkpt>
-    <trkpt lat="49.154757" lon="21.126282"><ele>703</ele></trkpt>
-    <trkpt lat="49.154599" lon="21.126374"><ele>693</ele></trkpt>
-    <trkpt lat="49.154331" lon="21.126423"><ele>678</ele></trkpt>
-    <trkpt lat="49.153839" lon="21.125881"><ele>669</ele></trkpt>
-    <trkpt lat="49.153613" lon="21.125563"><ele>664</ele></trkpt>
-    <trkpt lat="49.153435" lon="21.125259"><ele>664</ele></trkpt>
-    <trkpt lat="49.153302" lon="21.124923"><ele>659</ele></trkpt>
-    <trkpt lat="49.153188" lon="21.124472"><ele>654</ele></trkpt>
-    <trkpt lat="49.152973" lon="21.123208"><ele>646</ele></trkpt>
-    <trkpt lat="49.152885" lon="21.122852"><ele>645</ele></trkpt>
-    <trkpt lat="49.152650" lon="21.122279"><ele>644</ele></trkpt>
+    <trkpt lat="49.156843" lon="21.124515"><ele>785</ele></trkpt>
+    <trkpt lat="49.157171" lon="21.123763"><ele>772</ele></trkpt>
+    <trkpt lat="49.157589" lon="21.123057"><ele>780</ele></trkpt>
+    <trkpt lat="49.158000" lon="21.122694"><ele>777</ele></trkpt>
+    <trkpt lat="49.158045" lon="21.122535"><ele>770</ele></trkpt>
+    <trkpt lat="49.158023" lon="21.122252"><ele>760</ele></trkpt>
+    <trkpt lat="49.158065" lon="21.122169"><ele>759</ele></trkpt>
+    <trkpt lat="49.158350" lon="21.122000"><ele>764</ele></trkpt>
+    <trkpt lat="49.158433" lon="21.121902"><ele>766</ele></trkpt>
+    <trkpt lat="49.158338" lon="21.121547"><ele>758</ele></trkpt>
+    <trkpt lat="49.158288" lon="21.121499"><ele>757</ele></trkpt>
+    <trkpt lat="49.158179" lon="21.121574"><ele>754</ele></trkpt>
+    <trkpt lat="49.157975" lon="21.121582"><ele>748</ele></trkpt>
+    <trkpt lat="49.157400" lon="21.121345"><ele>739</ele></trkpt>
+    <trkpt lat="49.156443" lon="21.121256"><ele>713</ele></trkpt>
+    <trkpt lat="49.155530" lon="21.121553"><ele>694</ele></trkpt>
+    <trkpt lat="49.154767" lon="21.121743"><ele>682</ele></trkpt>
+    <trkpt lat="49.154317" lon="21.121926"><ele>674</ele></trkpt>
+    <trkpt lat="49.153819" lon="21.122267"><ele>673</ele></trkpt>
     <trkpt lat="49.152822" lon="21.122409"><ele>650</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zbojnícka diera</name><desc>zbojnicka-diera-pod-bogusom</desc><trkseg>

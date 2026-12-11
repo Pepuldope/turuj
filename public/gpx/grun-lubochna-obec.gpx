@@ -214,32 +214,38 @@
   </trkseg></trk>
   <trk><name>Grúň (Ľubochňa)</name><desc>grun-lubochna-obec-lubochna-ina-cesta</desc><trkseg>
     <trkpt lat="49.122293" lon="19.169667"><ele>446</ele></trkpt>
-    <trkpt lat="49.122413" lon="19.169875"><ele>445</ele></trkpt>
-    <trkpt lat="49.122524" lon="19.169688"><ele>445</ele></trkpt>
-    <trkpt lat="49.122568" lon="19.169673"><ele>445</ele></trkpt>
-    <trkpt lat="49.122591" lon="19.169566"><ele>445</ele></trkpt>
-    <trkpt lat="49.122738" lon="19.169276"><ele>446</ele></trkpt>
-    <trkpt lat="49.122757" lon="19.169062"><ele>447</ele></trkpt>
-    <trkpt lat="49.121157" lon="19.166645"><ele>452</ele></trkpt>
-    <trkpt lat="49.121341" lon="19.166381"><ele>459</ele></trkpt>
-    <trkpt lat="49.119979" lon="19.164808"><ele>456</ele></trkpt>
-    <trkpt lat="49.119740" lon="19.164458"><ele>451</ele></trkpt>
-    <trkpt lat="49.119481" lon="19.163924"><ele>450</ele></trkpt>
-    <trkpt lat="49.119155" lon="19.163003"><ele>466</ele></trkpt>
-    <trkpt lat="49.119009" lon="19.162677"><ele>473</ele></trkpt>
-    <trkpt lat="49.118883" lon="19.162482"><ele>475</ele></trkpt>
-    <trkpt lat="49.118554" lon="19.162125"><ele>477</ele></trkpt>
-    <trkpt lat="49.117762" lon="19.161408"><ele>467</ele></trkpt>
+    <trkpt lat="49.122337" lon="19.169724"><ele>446</ele></trkpt>
+    <trkpt lat="49.122369" lon="19.169664"><ele>446</ele></trkpt>
+    <trkpt lat="49.120620" lon="19.167572"><ele>452</ele></trkpt>
+    <trkpt lat="49.120598" lon="19.167618"><ele>453</ele></trkpt>
+    <trkpt lat="49.120461" lon="19.167462"><ele>452</ele></trkpt>
+    <trkpt lat="49.120397" lon="19.167551"><ele>452</ele></trkpt>
+    <trkpt lat="49.120242" lon="19.167352"><ele>453</ele></trkpt>
+    <trkpt lat="49.119721" lon="19.166161"><ele>461</ele></trkpt>
+    <trkpt lat="49.119483" lon="19.165773"><ele>461</ele></trkpt>
+    <trkpt lat="49.119246" lon="19.165602"><ele>461</ele></trkpt>
+    <trkpt lat="49.118563" lon="19.165432"><ele>463</ele></trkpt>
+    <trkpt lat="49.117727" lon="19.165017"><ele>463</ele></trkpt>
+    <trkpt lat="49.117492" lon="19.164876"><ele>460</ele></trkpt>
+    <trkpt lat="49.117438" lon="19.164781"><ele>459</ele></trkpt>
+    <trkpt lat="49.117409" lon="19.164573"><ele>459</ele></trkpt>
+    <trkpt lat="49.117249" lon="19.164457"><ele>460</ele></trkpt>
+    <trkpt lat="49.117339" lon="19.164127"><ele>460</ele></trkpt>
+    <trkpt lat="49.117293" lon="19.164061"><ele>460</ele></trkpt>
+    <trkpt lat="49.117278" lon="19.163957"><ele>459</ele></trkpt>
+    <trkpt lat="49.117318" lon="19.163842"><ele>459</ele></trkpt>
+    <trkpt lat="49.117174" lon="19.162435"><ele>459</ele></trkpt>
+    <trkpt lat="49.116948" lon="19.161259"><ele>460</ele></trkpt>
+    <trkpt lat="49.117073" lon="19.160689"><ele>457</ele></trkpt>
     <trkpt lat="49.116458" lon="19.160019"><ele>456</ele></trkpt>
     <trkpt lat="49.115694" lon="19.158954"><ele>465</ele></trkpt>
     <trkpt lat="49.115671" lon="19.158785"><ele>472</ele></trkpt>
-    <trkpt lat="49.115512" lon="19.158385"><ele>487</ele></trkpt>
+    <trkpt lat="49.115573" lon="19.158505"><ele>483</ele></trkpt>
     <trkpt lat="49.115234" lon="19.157990"><ele>487</ele></trkpt>
     <trkpt lat="49.115153" lon="19.157803"><ele>487</ele></trkpt>
     <trkpt lat="49.115069" lon="19.157839"><ele>479</ele></trkpt>
-    <trkpt lat="49.114979" lon="19.157659"><ele>476</ele></trkpt>
     <trkpt lat="49.114847" lon="19.157278"><ele>473</ele></trkpt>
-    <trkpt lat="49.114821" lon="19.156899"><ele>474</ele></trkpt>
+    <trkpt lat="49.114833" lon="19.156739"><ele>475</ele></trkpt>
     <trkpt lat="49.114957" lon="19.156014"><ele>480</ele></trkpt>
     <trkpt lat="49.114920" lon="19.155997"><ele>477</ele></trkpt>
     <trkpt lat="49.115146" lon="19.154716"><ele>474</ele></trkpt>
@@ -520,32 +526,38 @@
     <trkpt lat="49.115146" lon="19.154716"><ele>474</ele></trkpt>
     <trkpt lat="49.114920" lon="19.155997"><ele>477</ele></trkpt>
     <trkpt lat="49.114957" lon="19.156014"><ele>480</ele></trkpt>
-    <trkpt lat="49.114821" lon="19.156899"><ele>474</ele></trkpt>
+    <trkpt lat="49.114833" lon="19.156739"><ele>475</ele></trkpt>
     <trkpt lat="49.114847" lon="19.157278"><ele>473</ele></trkpt>
-    <trkpt lat="49.114979" lon="19.157659"><ele>476</ele></trkpt>
     <trkpt lat="49.115069" lon="19.157839"><ele>479</ele></trkpt>
     <trkpt lat="49.115153" lon="19.157803"><ele>487</ele></trkpt>
     <trkpt lat="49.115234" lon="19.157990"><ele>487</ele></trkpt>
-    <trkpt lat="49.115512" lon="19.158385"><ele>487</ele></trkpt>
+    <trkpt lat="49.115573" lon="19.158505"><ele>483</ele></trkpt>
     <trkpt lat="49.115671" lon="19.158785"><ele>472</ele></trkpt>
     <trkpt lat="49.115694" lon="19.158954"><ele>465</ele></trkpt>
     <trkpt lat="49.116458" lon="19.160019"><ele>456</ele></trkpt>
-    <trkpt lat="49.117762" lon="19.161408"><ele>467</ele></trkpt>
-    <trkpt lat="49.118554" lon="19.162125"><ele>477</ele></trkpt>
-    <trkpt lat="49.118883" lon="19.162482"><ele>475</ele></trkpt>
-    <trkpt lat="49.119009" lon="19.162677"><ele>473</ele></trkpt>
-    <trkpt lat="49.119155" lon="19.163003"><ele>466</ele></trkpt>
-    <trkpt lat="49.119481" lon="19.163924"><ele>450</ele></trkpt>
-    <trkpt lat="49.119740" lon="19.164458"><ele>451</ele></trkpt>
-    <trkpt lat="49.119979" lon="19.164808"><ele>456</ele></trkpt>
-    <trkpt lat="49.121341" lon="19.166381"><ele>459</ele></trkpt>
-    <trkpt lat="49.121157" lon="19.166645"><ele>452</ele></trkpt>
-    <trkpt lat="49.122757" lon="19.169062"><ele>447</ele></trkpt>
-    <trkpt lat="49.122738" lon="19.169276"><ele>446</ele></trkpt>
-    <trkpt lat="49.122591" lon="19.169566"><ele>445</ele></trkpt>
-    <trkpt lat="49.122568" lon="19.169673"><ele>445</ele></trkpt>
-    <trkpt lat="49.122524" lon="19.169688"><ele>445</ele></trkpt>
-    <trkpt lat="49.122413" lon="19.169875"><ele>445</ele></trkpt>
+    <trkpt lat="49.117073" lon="19.160689"><ele>457</ele></trkpt>
+    <trkpt lat="49.116948" lon="19.161259"><ele>460</ele></trkpt>
+    <trkpt lat="49.117174" lon="19.162435"><ele>459</ele></trkpt>
+    <trkpt lat="49.117318" lon="19.163842"><ele>459</ele></trkpt>
+    <trkpt lat="49.117278" lon="19.163957"><ele>459</ele></trkpt>
+    <trkpt lat="49.117293" lon="19.164061"><ele>460</ele></trkpt>
+    <trkpt lat="49.117339" lon="19.164127"><ele>460</ele></trkpt>
+    <trkpt lat="49.117249" lon="19.164457"><ele>460</ele></trkpt>
+    <trkpt lat="49.117409" lon="19.164573"><ele>459</ele></trkpt>
+    <trkpt lat="49.117438" lon="19.164781"><ele>459</ele></trkpt>
+    <trkpt lat="49.117492" lon="19.164876"><ele>460</ele></trkpt>
+    <trkpt lat="49.117727" lon="19.165017"><ele>463</ele></trkpt>
+    <trkpt lat="49.118563" lon="19.165432"><ele>463</ele></trkpt>
+    <trkpt lat="49.119246" lon="19.165602"><ele>461</ele></trkpt>
+    <trkpt lat="49.119483" lon="19.165773"><ele>461</ele></trkpt>
+    <trkpt lat="49.119721" lon="19.166161"><ele>461</ele></trkpt>
+    <trkpt lat="49.120242" lon="19.167352"><ele>453</ele></trkpt>
+    <trkpt lat="49.120397" lon="19.167551"><ele>452</ele></trkpt>
+    <trkpt lat="49.120461" lon="19.167462"><ele>452</ele></trkpt>
+    <trkpt lat="49.120598" lon="19.167618"><ele>453</ele></trkpt>
+    <trkpt lat="49.120620" lon="19.167572"><ele>452</ele></trkpt>
+    <trkpt lat="49.122369" lon="19.169664"><ele>446</ele></trkpt>
+    <trkpt lat="49.122337" lon="19.169724"><ele>446</ele></trkpt>
     <trkpt lat="49.122293" lon="19.169667"><ele>446</ele></trkpt>
   </trkseg></trk>
   <trk><name>Grúň (Ľubochňa)</name><desc>grun-lubochna-obec-nad-nolcovom-pristresok</desc><trkseg>

@@ -166,8 +166,12 @@
   </trkseg></trk>
   <trk><name>Salášky (Hrachovište)</name><desc>salasky-sipkove</desc><trkseg>
     <trkpt lat="48.657243" lon="17.718340"><ele>216</ele></trkpt>
-    <trkpt lat="48.658950" lon="17.718907"><ele>218</ele></trkpt>
-    <trkpt lat="48.659171" lon="17.718922"><ele>218</ele></trkpt>
+    <trkpt lat="48.657492" lon="17.718423"><ele>217</ele></trkpt>
+    <trkpt lat="48.657593" lon="17.718335"><ele>218</ele></trkpt>
+    <trkpt lat="48.658441" lon="17.718713"><ele>218</ele></trkpt>
+    <trkpt lat="48.658954" lon="17.718880"><ele>218</ele></trkpt>
+    <trkpt lat="48.659176" lon="17.718893"><ele>218</ele></trkpt>
+    <trkpt lat="48.659395" lon="17.718829"><ele>218</ele></trkpt>
     <trkpt lat="48.659477" lon="17.718853"><ele>218</ele></trkpt>
     <trkpt lat="48.659867" lon="17.718641"><ele>219</ele></trkpt>
     <trkpt lat="48.661153" lon="17.718153"><ele>224</ele></trkpt>
@@ -331,8 +335,12 @@
     <trkpt lat="48.661153" lon="17.718153"><ele>224</ele></trkpt>
     <trkpt lat="48.659867" lon="17.718641"><ele>219</ele></trkpt>
     <trkpt lat="48.659477" lon="17.718853"><ele>218</ele></trkpt>
-    <trkpt lat="48.659171" lon="17.718922"><ele>218</ele></trkpt>
-    <trkpt lat="48.658950" lon="17.718907"><ele>218</ele></trkpt>
+    <trkpt lat="48.659395" lon="17.718829"><ele>218</ele></trkpt>
+    <trkpt lat="48.659176" lon="17.718893"><ele>218</ele></trkpt>
+    <trkpt lat="48.658954" lon="17.718880"><ele>218</ele></trkpt>
+    <trkpt lat="48.658441" lon="17.718713"><ele>218</ele></trkpt>
+    <trkpt lat="48.657593" lon="17.718335"><ele>218</ele></trkpt>
+    <trkpt lat="48.657492" lon="17.718423"><ele>217</ele></trkpt>
     <trkpt lat="48.657243" lon="17.718340"><ele>216</ele></trkpt>
   </trkseg></trk>
 </gpx>

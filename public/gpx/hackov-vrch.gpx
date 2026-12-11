@@ -319,15 +319,18 @@
     <trkpt lat="49.412503" lon="18.925832"><ele>784</ele></trkpt>
     <trkpt lat="49.412422" lon="18.925624"><ele>787</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Hackov vrch</name><desc>hackov-vrch-oscadnica-namestie</desc><trkseg>
-    <trkpt lat="49.436147" lon="18.882701"><ele>462</ele></trkpt>
-    <trkpt lat="49.436211" lon="18.882741"><ele>463</ele></trkpt>
-    <trkpt lat="49.436236" lon="18.882692"><ele>463</ele></trkpt>
-    <trkpt lat="49.435179" lon="18.881515"><ele>461</ele></trkpt>
-    <trkpt lat="49.434638" lon="18.880652"><ele>462</ele></trkpt>
+  <trk><name>Hackov vrch</name><desc>hackov-vrch-oscadnica-kozov-most</desc><trkseg>
+    <trkpt lat="49.432988" lon="18.878355"><ele>452</ele></trkpt>
+    <trkpt lat="49.433286" lon="18.879017"><ele>455</ele></trkpt>
+    <trkpt lat="49.433353" lon="18.878949"><ele>455</ele></trkpt>
+    <trkpt lat="49.433705" lon="18.879760"><ele>458</ele></trkpt>
+    <trkpt lat="49.433884" lon="18.879963"><ele>460</ele></trkpt>
+    <trkpt lat="49.434102" lon="18.880120"><ele>460</ele></trkpt>
+    <trkpt lat="49.434074" lon="18.880175"><ele>460</ele></trkpt>
     <trkpt lat="49.434114" lon="18.880206"><ele>460</ele></trkpt>
     <trkpt lat="49.433422" lon="18.881180"><ele>462</ele></trkpt>
     <trkpt lat="49.433224" lon="18.881665"><ele>466</ele></trkpt>
+    <trkpt lat="49.432878" lon="18.882126"><ele>480</ele></trkpt>
     <trkpt lat="49.431692" lon="18.883596"><ele>521</ele></trkpt>
     <trkpt lat="49.431516" lon="18.883744"><ele>525</ele></trkpt>
     <trkpt lat="49.431194" lon="18.883913"><ele>532</ele></trkpt>
@@ -457,13 +460,16 @@
     <trkpt lat="49.431194" lon="18.883913"><ele>532</ele></trkpt>
     <trkpt lat="49.431516" lon="18.883744"><ele>525</ele></trkpt>
     <trkpt lat="49.431692" lon="18.883596"><ele>521</ele></trkpt>
+    <trkpt lat="49.432878" lon="18.882126"><ele>480</ele></trkpt>
     <trkpt lat="49.433224" lon="18.881665"><ele>466</ele></trkpt>
     <trkpt lat="49.433422" lon="18.881180"><ele>462</ele></trkpt>
     <trkpt lat="49.434114" lon="18.880206"><ele>460</ele></trkpt>
-    <trkpt lat="49.434638" lon="18.880652"><ele>462</ele></trkpt>
-    <trkpt lat="49.435179" lon="18.881515"><ele>461</ele></trkpt>
-    <trkpt lat="49.436236" lon="18.882692"><ele>463</ele></trkpt>
-    <trkpt lat="49.436211" lon="18.882741"><ele>463</ele></trkpt>
-    <trkpt lat="49.436147" lon="18.882701"><ele>462</ele></trkpt>
+    <trkpt lat="49.434074" lon="18.880175"><ele>460</ele></trkpt>
+    <trkpt lat="49.434102" lon="18.880120"><ele>460</ele></trkpt>
+    <trkpt lat="49.433884" lon="18.879963"><ele>460</ele></trkpt>
+    <trkpt lat="49.433705" lon="18.879760"><ele>458</ele></trkpt>
+    <trkpt lat="49.433353" lon="18.878949"><ele>455</ele></trkpt>
+    <trkpt lat="49.433286" lon="18.879017"><ele>455</ele></trkpt>
+    <trkpt lat="49.432988" lon="18.878355"><ele>452</ele></trkpt>
   </trkseg></trk>
 </gpx>

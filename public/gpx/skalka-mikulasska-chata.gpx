@@ -2,9 +2,10 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Skalka</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Skalka</name><desc>skalka-mikulasska-chata</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
@@ -311,7 +312,7 @@
     <trkpt lat="48.938285" lon="19.517645"><ele>1920</ele></trkpt>
     <trkpt lat="48.938629" lon="19.518002"><ele>1913</ele></trkpt>
     <trkpt lat="48.938851" lon="19.518080"><ele>1910</ele></trkpt>
-    <trkpt lat="48.938905" lon="19.518139"><ele>1908</ele></trkpt>
+    <trkpt lat="48.938980" lon="19.518248"><ele>1906</ele></trkpt>
     <trkpt lat="48.939339" lon="19.518855"><ele>1889</ele></trkpt>
     <trkpt lat="48.939385" lon="19.519076"><ele>1883</ele></trkpt>
     <trkpt lat="48.939598" lon="19.519530"><ele>1873</ele></trkpt>
@@ -371,12 +372,10 @@
     <trkpt lat="48.942229" lon="19.537962"><ele>1667</ele></trkpt>
     <trkpt lat="48.941940" lon="19.537822"><ele>1656</ele></trkpt>
     <trkpt lat="48.941401" lon="19.538069"><ele>1653</ele></trkpt>
-    <trkpt lat="48.940919" lon="19.537999"><ele>1648</ele></trkpt>
     <trkpt lat="48.940793" lon="19.538002"><ele>1648</ele></trkpt>
     <trkpt lat="48.940703" lon="19.538055"><ele>1648</ele></trkpt>
-    <trkpt lat="48.940598" lon="19.538224"><ele>1650</ele></trkpt>
+    <trkpt lat="48.940554" lon="19.538267"><ele>1650</ele></trkpt>
     <trkpt lat="48.940404" lon="19.538369"><ele>1646</ele></trkpt>
-    <trkpt lat="48.940216" lon="19.538616"><ele>1643</ele></trkpt>
     <trkpt lat="48.940126" lon="19.538747"><ele>1641</ele></trkpt>
     <trkpt lat="48.940055" lon="19.538938"><ele>1641</ele></trkpt>
     <trkpt lat="48.939930" lon="19.539093"><ele>1637</ele></trkpt>
@@ -400,10 +399,8 @@
     <trkpt lat="48.937005" lon="19.543412"><ele>1597</ele></trkpt>
     <trkpt lat="48.936854" lon="19.543693"><ele>1599</ele></trkpt>
     <trkpt lat="48.936490" lon="19.544032"><ele>1595</ele></trkpt>
-    <trkpt lat="48.936375" lon="19.544254"><ele>1595</ele></trkpt>
-    <trkpt lat="48.936102" lon="19.545010"><ele>1595</ele></trkpt>
+    <trkpt lat="48.936165" lon="19.544796"><ele>1596</ele></trkpt>
     <trkpt lat="48.936015" lon="19.545442"><ele>1592</ele></trkpt>
-    <trkpt lat="48.936019" lon="19.545802"><ele>1590</ele></trkpt>
     <trkpt lat="48.936054" lon="19.546132"><ele>1586</ele></trkpt>
     <trkpt lat="48.936685" lon="19.547306"><ele>1583</ele></trkpt>
     <trkpt lat="48.936704" lon="19.548068"><ele>1577</ele></trkpt>
@@ -413,6 +410,7 @@
     <trkpt lat="48.936473" lon="19.549401"><ele>1575</ele></trkpt>
     <trkpt lat="48.936260" lon="19.549914"><ele>1570</ele></trkpt>
     <trkpt lat="48.935749" lon="19.551372"><ele>1572</ele></trkpt>
+    <trkpt lat="48.935651" lon="19.551759"><ele>1568</ele></trkpt>
     <trkpt lat="48.935626" lon="19.551955"><ele>1565</ele></trkpt>
     <trkpt lat="48.935658" lon="19.552330"><ele>1559</ele></trkpt>
     <trkpt lat="48.935781" lon="19.552842"><ele>1557</ele></trkpt>
@@ -463,7 +461,7 @@
     <trkpt lat="48.931175" lon="19.569660"><ele>1509</ele></trkpt>
     <trkpt lat="48.931026" lon="19.570401"><ele>1509</ele></trkpt>
     <trkpt lat="48.930949" lon="19.570631"><ele>1508</ele></trkpt>
-    <trkpt lat="48.930817" lon="19.571402"><ele>1515</ele></trkpt>
+    <trkpt lat="48.930863" lon="19.571202"><ele>1514</ele></trkpt>
     <trkpt lat="48.930730" lon="19.571664"><ele>1517</ele></trkpt>
     <trkpt lat="48.930241" lon="19.572723"><ele>1523</ele></trkpt>
     <trkpt lat="48.929880" lon="19.573286"><ele>1524</ele></trkpt>
@@ -538,15 +536,18 @@
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Skalka</name><desc>skalka-mikulasska-chata-chata-magurka</desc><trkseg>
-    <trkpt lat="48.944101" lon="19.432603"><ele>1041</ele></trkpt>
+  <trk><name>Skalka</name><desc>skalka-mikulasska-chata-chata-magurka-2</desc><trkseg>
+    <trkpt lat="48.944108" lon="19.432292"><ele>1040</ele></trkpt>
     <trkpt lat="48.944042" lon="19.433511"><ele>1046</ele></trkpt>
     <trkpt lat="48.943943" lon="19.434031"><ele>1047</ele></trkpt>
     <trkpt lat="48.943846" lon="19.434361"><ele>1047</ele></trkpt>
+    <trkpt lat="48.944003" lon="19.434444"><ele>1043</ele></trkpt>
+    <trkpt lat="48.943940" lon="19.434579"><ele>1043</ele></trkpt>
     <trkpt lat="48.943575" lon="19.434750"><ele>1048</ele></trkpt>
     <trkpt lat="48.943237" lon="19.434968"><ele>1054</ele></trkpt>
     <trkpt lat="48.943276" lon="19.435164"><ele>1051</ele></trkpt>
@@ -1006,10 +1007,12 @@
     <trkpt lat="48.943276" lon="19.435164"><ele>1051</ele></trkpt>
     <trkpt lat="48.943237" lon="19.434968"><ele>1054</ele></trkpt>
     <trkpt lat="48.943575" lon="19.434750"><ele>1048</ele></trkpt>
+    <trkpt lat="48.943940" lon="19.434579"><ele>1043</ele></trkpt>
+    <trkpt lat="48.944003" lon="19.434444"><ele>1043</ele></trkpt>
     <trkpt lat="48.943846" lon="19.434361"><ele>1047</ele></trkpt>
     <trkpt lat="48.943943" lon="19.434031"><ele>1047</ele></trkpt>
     <trkpt lat="48.944042" lon="19.433511"><ele>1046</ele></trkpt>
-    <trkpt lat="48.944101" lon="19.432603"><ele>1041</ele></trkpt>
+    <trkpt lat="48.944108" lon="19.432292"><ele>1040</ele></trkpt>
   </trkseg></trk>
   <trk><name>Skalka</name><desc>skalka-mikulasska-chata-tri-vody</desc><trkseg>
     <trkpt lat="48.963614" lon="19.569551"><ele>1209</ele></trkpt>

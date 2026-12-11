@@ -6,10 +6,12 @@
     <trkpt lat="48.367427" lon="19.572758"><ele>255</ele></trkpt>
     <trkpt lat="48.368627" lon="19.571381"><ele>255</ele></trkpt>
     <trkpt lat="48.368705" lon="19.571376"><ele>255</ele></trkpt>
-    <trkpt lat="48.368930" lon="19.571187"><ele>255</ele></trkpt>
-    <trkpt lat="48.369687" lon="19.570316"><ele>257</ele></trkpt>
-    <trkpt lat="48.370312" lon="19.569789"><ele>260</ele></trkpt>
-    <trkpt lat="48.370909" lon="19.569404"><ele>264</ele></trkpt>
+    <trkpt lat="48.368904" lon="19.571210"><ele>255</ele></trkpt>
+    <trkpt lat="48.368905" lon="19.571154"><ele>255</ele></trkpt>
+    <trkpt lat="48.369633" lon="19.570312"><ele>256</ele></trkpt>
+    <trkpt lat="48.370365" lon="19.569684"><ele>261</ele></trkpt>
+    <trkpt lat="48.370685" lon="19.569472"><ele>263</ele></trkpt>
+    <trkpt lat="48.370763" lon="19.569490"><ele>263</ele></trkpt>
     <trkpt lat="48.371506" lon="19.569096"><ele>267</ele></trkpt>
     <trkpt lat="48.372031" lon="19.568901"><ele>269</ele></trkpt>
     <trkpt lat="48.372745" lon="19.568735"><ele>271</ele></trkpt>
@@ -185,10 +187,12 @@
     <trkpt lat="48.372745" lon="19.568735"><ele>271</ele></trkpt>
     <trkpt lat="48.372031" lon="19.568901"><ele>269</ele></trkpt>
     <trkpt lat="48.371506" lon="19.569096"><ele>267</ele></trkpt>
-    <trkpt lat="48.370909" lon="19.569404"><ele>264</ele></trkpt>
-    <trkpt lat="48.370312" lon="19.569789"><ele>260</ele></trkpt>
-    <trkpt lat="48.369687" lon="19.570316"><ele>257</ele></trkpt>
-    <trkpt lat="48.368930" lon="19.571187"><ele>255</ele></trkpt>
+    <trkpt lat="48.370763" lon="19.569490"><ele>263</ele></trkpt>
+    <trkpt lat="48.370685" lon="19.569472"><ele>263</ele></trkpt>
+    <trkpt lat="48.370365" lon="19.569684"><ele>261</ele></trkpt>
+    <trkpt lat="48.369633" lon="19.570312"><ele>256</ele></trkpt>
+    <trkpt lat="48.368905" lon="19.571154"><ele>255</ele></trkpt>
+    <trkpt lat="48.368904" lon="19.571210"><ele>255</ele></trkpt>
     <trkpt lat="48.368705" lon="19.571376"><ele>255</ele></trkpt>
     <trkpt lat="48.368627" lon="19.571381"><ele>255</ele></trkpt>
     <trkpt lat="48.367427" lon="19.572758"><ele>255</ele></trkpt>

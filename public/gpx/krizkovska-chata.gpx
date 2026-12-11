@@ -159,13 +159,9 @@
   <trk><name>Križkovská chata</name><desc>krizkovska-chata-handlova</desc><trkseg>
     <trkpt lat="48.728080" lon="18.759552"><ele>430</ele></trkpt>
     <trkpt lat="48.728138" lon="18.759094"><ele>429</ele></trkpt>
-    <trkpt lat="48.728151" lon="18.758632"><ele>429</ele></trkpt>
-    <trkpt lat="48.728114" lon="18.758630"><ele>429</ele></trkpt>
-    <trkpt lat="48.728117" lon="18.758492"><ele>430</ele></trkpt>
-    <trkpt lat="48.728194" lon="18.755457"><ele>443</ele></trkpt>
-    <trkpt lat="48.728235" lon="18.755211"><ele>445</ele></trkpt>
-    <trkpt lat="48.728274" lon="18.755128"><ele>445</ele></trkpt>
-    <trkpt lat="48.728401" lon="18.755057"><ele>446</ele></trkpt>
+    <trkpt lat="48.728230" lon="18.755462"><ele>443</ele></trkpt>
+    <trkpt lat="48.728604" lon="18.755493"><ele>444</ele></trkpt>
+    <trkpt lat="48.728848" lon="18.755241"><ele>449</ele></trkpt>
     <trkpt lat="48.728850" lon="18.755088"><ele>449</ele></trkpt>
     <trkpt lat="48.729150" lon="18.755011"><ele>446</ele></trkpt>
     <trkpt lat="48.729410" lon="18.754706"><ele>443</ele></trkpt>
@@ -457,26 +453,27 @@
     <trkpt lat="48.729410" lon="18.754706"><ele>443</ele></trkpt>
     <trkpt lat="48.729150" lon="18.755011"><ele>446</ele></trkpt>
     <trkpt lat="48.728850" lon="18.755088"><ele>449</ele></trkpt>
-    <trkpt lat="48.728401" lon="18.755057"><ele>446</ele></trkpt>
-    <trkpt lat="48.728274" lon="18.755128"><ele>445</ele></trkpt>
-    <trkpt lat="48.728235" lon="18.755211"><ele>445</ele></trkpt>
-    <trkpt lat="48.728194" lon="18.755457"><ele>443</ele></trkpt>
-    <trkpt lat="48.728117" lon="18.758492"><ele>430</ele></trkpt>
-    <trkpt lat="48.728114" lon="18.758630"><ele>429</ele></trkpt>
-    <trkpt lat="48.728151" lon="18.758632"><ele>429</ele></trkpt>
+    <trkpt lat="48.728848" lon="18.755241"><ele>449</ele></trkpt>
+    <trkpt lat="48.728604" lon="18.755493"><ele>444</ele></trkpt>
+    <trkpt lat="48.728230" lon="18.755462"><ele>443</ele></trkpt>
     <trkpt lat="48.728138" lon="18.759094"><ele>429</ele></trkpt>
     <trkpt lat="48.728080" lon="18.759552"><ele>430</ele></trkpt>
   </trkseg></trk>
   <trk><name>Križkovská chata</name><desc>krizkovska-chata-handlova-ina-cesta</desc><trkseg>
     <trkpt lat="48.728080" lon="18.759552"><ele>430</ele></trkpt>
     <trkpt lat="48.728052" lon="18.759674"><ele>430</ele></trkpt>
-    <trkpt lat="48.728012" lon="18.759648"><ele>430</ele></trkpt>
-    <trkpt lat="48.728090" lon="18.759216"><ele>430</ele></trkpt>
-    <trkpt lat="48.728114" lon="18.758630"><ele>429</ele></trkpt>
-    <trkpt lat="48.728151" lon="18.758632"><ele>429</ele></trkpt>
-    <trkpt lat="48.728230" lon="18.755462"><ele>443</ele></trkpt>
-    <trkpt lat="48.728604" lon="18.755493"><ele>444</ele></trkpt>
-    <trkpt lat="48.728848" lon="18.755241"><ele>449</ele></trkpt>
+    <trkpt lat="48.727933" lon="18.759600"><ele>430</ele></trkpt>
+    <trkpt lat="48.728029" lon="18.759210"><ele>430</ele></trkpt>
+    <trkpt lat="48.727983" lon="18.759206"><ele>431</ele></trkpt>
+    <trkpt lat="48.728039" lon="18.759014"><ele>430</ele></trkpt>
+    <trkpt lat="48.728076" lon="18.758489"><ele>430</ele></trkpt>
+    <trkpt lat="48.728117" lon="18.758492"><ele>430</ele></trkpt>
+    <trkpt lat="48.728129" lon="18.758100"><ele>431</ele></trkpt>
+    <trkpt lat="48.728081" lon="18.758085"><ele>432</ele></trkpt>
+    <trkpt lat="48.728159" lon="18.755292"><ele>444</ele></trkpt>
+    <trkpt lat="48.728214" lon="18.755299"><ele>444</ele></trkpt>
+    <trkpt lat="48.728274" lon="18.755128"><ele>445</ele></trkpt>
+    <trkpt lat="48.728337" lon="18.755075"><ele>445</ele></trkpt>
     <trkpt lat="48.728850" lon="18.755088"><ele>449</ele></trkpt>
     <trkpt lat="48.729150" lon="18.755011"><ele>446</ele></trkpt>
     <trkpt lat="48.729363" lon="18.754892"><ele>444</ele></trkpt>
@@ -854,13 +851,18 @@
     <trkpt lat="48.729363" lon="18.754892"><ele>444</ele></trkpt>
     <trkpt lat="48.729150" lon="18.755011"><ele>446</ele></trkpt>
     <trkpt lat="48.728850" lon="18.755088"><ele>449</ele></trkpt>
-    <trkpt lat="48.728848" lon="18.755241"><ele>449</ele></trkpt>
-    <trkpt lat="48.728604" lon="18.755493"><ele>444</ele></trkpt>
-    <trkpt lat="48.728230" lon="18.755462"><ele>443</ele></trkpt>
-    <trkpt lat="48.728151" lon="18.758632"><ele>429</ele></trkpt>
-    <trkpt lat="48.728114" lon="18.758630"><ele>429</ele></trkpt>
-    <trkpt lat="48.728090" lon="18.759216"><ele>430</ele></trkpt>
-    <trkpt lat="48.728012" lon="18.759648"><ele>430</ele></trkpt>
+    <trkpt lat="48.728337" lon="18.755075"><ele>445</ele></trkpt>
+    <trkpt lat="48.728274" lon="18.755128"><ele>445</ele></trkpt>
+    <trkpt lat="48.728214" lon="18.755299"><ele>444</ele></trkpt>
+    <trkpt lat="48.728159" lon="18.755292"><ele>444</ele></trkpt>
+    <trkpt lat="48.728081" lon="18.758085"><ele>432</ele></trkpt>
+    <trkpt lat="48.728129" lon="18.758100"><ele>431</ele></trkpt>
+    <trkpt lat="48.728117" lon="18.758492"><ele>430</ele></trkpt>
+    <trkpt lat="48.728076" lon="18.758489"><ele>430</ele></trkpt>
+    <trkpt lat="48.728039" lon="18.759014"><ele>430</ele></trkpt>
+    <trkpt lat="48.727983" lon="18.759206"><ele>431</ele></trkpt>
+    <trkpt lat="48.728029" lon="18.759210"><ele>430</ele></trkpt>
+    <trkpt lat="48.727933" lon="18.759600"><ele>430</ele></trkpt>
     <trkpt lat="48.728052" lon="18.759674"><ele>430</ele></trkpt>
     <trkpt lat="48.728080" lon="18.759552"><ele>430</ele></trkpt>
   </trkseg></trk>

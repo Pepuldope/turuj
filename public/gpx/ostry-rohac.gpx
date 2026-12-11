@@ -3,13 +3,9 @@
   <metadata><name>Ostrý Roháč</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Ostrý Roháč</name><desc>ostry-rohac</desc><trkseg>
     <trkpt lat="49.248342" lon="19.711313"><ele>1029</ele></trkpt>
-    <trkpt lat="49.248415" lon="19.711375"><ele>1031</ele></trkpt>
-    <trkpt lat="49.248191" lon="19.712181"><ele>1033</ele></trkpt>
-    <trkpt lat="49.248111" lon="19.712408"><ele>1033</ele></trkpt>
-    <trkpt lat="49.247982" lon="19.712581"><ele>1033</ele></trkpt>
-    <trkpt lat="49.247844" lon="19.712676"><ele>1034</ele></trkpt>
-    <trkpt lat="49.247691" lon="19.712714"><ele>1032</ele></trkpt>
-    <trkpt lat="49.247419" lon="19.712567"><ele>1027</ele></trkpt>
+    <trkpt lat="49.248048" lon="19.711067"><ele>1023</ele></trkpt>
+    <trkpt lat="49.247265" lon="19.711984"><ele>1023</ele></trkpt>
+    <trkpt lat="49.246996" lon="19.712246"><ele>1028</ele></trkpt>
     <trkpt lat="49.247053" lon="19.712287"><ele>1027</ele></trkpt>
     <trkpt lat="49.247052" lon="19.712534"><ele>1030</ele></trkpt>
     <trkpt lat="49.246981" lon="19.713130"><ele>1034</ele></trkpt>
@@ -479,13 +475,9 @@
     <trkpt lat="49.246981" lon="19.713130"><ele>1034</ele></trkpt>
     <trkpt lat="49.247052" lon="19.712534"><ele>1030</ele></trkpt>
     <trkpt lat="49.247053" lon="19.712287"><ele>1027</ele></trkpt>
-    <trkpt lat="49.247419" lon="19.712567"><ele>1027</ele></trkpt>
-    <trkpt lat="49.247691" lon="19.712714"><ele>1032</ele></trkpt>
-    <trkpt lat="49.247844" lon="19.712676"><ele>1034</ele></trkpt>
-    <trkpt lat="49.247982" lon="19.712581"><ele>1033</ele></trkpt>
-    <trkpt lat="49.248111" lon="19.712408"><ele>1033</ele></trkpt>
-    <trkpt lat="49.248191" lon="19.712181"><ele>1033</ele></trkpt>
-    <trkpt lat="49.248415" lon="19.711375"><ele>1031</ele></trkpt>
+    <trkpt lat="49.246996" lon="19.712246"><ele>1028</ele></trkpt>
+    <trkpt lat="49.247265" lon="19.711984"><ele>1023</ele></trkpt>
+    <trkpt lat="49.248048" lon="19.711067"><ele>1023</ele></trkpt>
     <trkpt lat="49.248342" lon="19.711313"><ele>1029</ele></trkpt>
   </trkseg></trk>
   <trk><name>Ostrý Roháč</name><desc>ostry-rohac-uzka-dolina-ustie</desc><trkseg>

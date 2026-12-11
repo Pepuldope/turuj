@@ -4,7 +4,10 @@
   <trk><name>Holý hŕbok</name><desc>holy-hrbok</desc><trkseg>
     <trkpt lat="48.893899" lon="21.014642"><ele>340</ele></trkpt>
     <trkpt lat="48.893887" lon="21.014556"><ele>341</ele></trkpt>
-    <trkpt lat="48.893946" lon="21.014388"><ele>341</ele></trkpt>
+    <trkpt lat="48.893935" lon="21.014443"><ele>342</ele></trkpt>
+    <trkpt lat="48.893791" lon="21.014253"><ele>340</ele></trkpt>
+    <trkpt lat="48.893866" lon="21.013650"><ele>339</ele></trkpt>
+    <trkpt lat="48.894021" lon="21.013875"><ele>339</ele></trkpt>
     <trkpt lat="48.894049" lon="21.013729"><ele>340</ele></trkpt>
     <trkpt lat="48.894227" lon="21.013867"><ele>340</ele></trkpt>
     <trkpt lat="48.894340" lon="21.013455"><ele>341</ele></trkpt>
@@ -104,7 +107,10 @@
     <trkpt lat="48.894340" lon="21.013455"><ele>341</ele></trkpt>
     <trkpt lat="48.894227" lon="21.013867"><ele>340</ele></trkpt>
     <trkpt lat="48.894049" lon="21.013729"><ele>340</ele></trkpt>
-    <trkpt lat="48.893946" lon="21.014388"><ele>341</ele></trkpt>
+    <trkpt lat="48.894021" lon="21.013875"><ele>339</ele></trkpt>
+    <trkpt lat="48.893866" lon="21.013650"><ele>339</ele></trkpt>
+    <trkpt lat="48.893791" lon="21.014253"><ele>340</ele></trkpt>
+    <trkpt lat="48.893935" lon="21.014443"><ele>342</ele></trkpt>
     <trkpt lat="48.893887" lon="21.014556"><ele>341</ele></trkpt>
     <trkpt lat="48.893899" lon="21.014642"><ele>340</ele></trkpt>
   </trkseg></trk>

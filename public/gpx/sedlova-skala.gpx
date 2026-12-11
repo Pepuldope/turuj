@@ -3,11 +3,21 @@
   <metadata><name>Sedlová skala</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Sedlová skala</name><desc>sedlova-skala</desc><trkseg>
     <trkpt lat="48.424024" lon="18.640152"><ele>242</ele></trkpt>
-    <trkpt lat="48.424236" lon="18.639853"><ele>243</ele></trkpt>
-    <trkpt lat="48.424351" lon="18.639623"><ele>242</ele></trkpt>
-    <trkpt lat="48.425330" lon="18.637201"><ele>248</ele></trkpt>
-    <trkpt lat="48.425724" lon="18.635934"><ele>255</ele></trkpt>
-    <trkpt lat="48.426336" lon="18.635149"><ele>260</ele></trkpt>
+    <trkpt lat="48.424065" lon="18.640101"><ele>242</ele></trkpt>
+    <trkpt lat="48.424031" lon="18.640038"><ele>242</ele></trkpt>
+    <trkpt lat="48.424284" lon="18.639641"><ele>242</ele></trkpt>
+    <trkpt lat="48.424172" lon="18.639469"><ele>241</ele></trkpt>
+    <trkpt lat="48.424441" lon="18.639175"><ele>241</ele></trkpt>
+    <trkpt lat="48.424405" lon="18.639101"><ele>241</ele></trkpt>
+    <trkpt lat="48.424433" lon="18.639056"><ele>242</ele></trkpt>
+    <trkpt lat="48.424391" lon="18.638981"><ele>242</ele></trkpt>
+    <trkpt lat="48.424715" lon="18.638464"><ele>245</ele></trkpt>
+    <trkpt lat="48.424979" lon="18.637843"><ele>246</ele></trkpt>
+    <trkpt lat="48.425385" lon="18.636568"><ele>250</ele></trkpt>
+    <trkpt lat="48.425694" lon="18.635896"><ele>254</ele></trkpt>
+    <trkpt lat="48.426321" lon="18.635091"><ele>260</ele></trkpt>
+    <trkpt lat="48.426644" lon="18.634521"><ele>265</ele></trkpt>
+    <trkpt lat="48.426673" lon="18.634560"><ele>265</ele></trkpt>
     <trkpt lat="48.426822" lon="18.634300"><ele>267</ele></trkpt>
     <trkpt lat="48.427024" lon="18.634327"><ele>268</ele></trkpt>
     <trkpt lat="48.427235" lon="18.634148"><ele>270</ele></trkpt>
@@ -193,11 +203,21 @@
     <trkpt lat="48.427235" lon="18.634148"><ele>270</ele></trkpt>
     <trkpt lat="48.427024" lon="18.634327"><ele>268</ele></trkpt>
     <trkpt lat="48.426822" lon="18.634300"><ele>267</ele></trkpt>
-    <trkpt lat="48.426336" lon="18.635149"><ele>260</ele></trkpt>
-    <trkpt lat="48.425724" lon="18.635934"><ele>255</ele></trkpt>
-    <trkpt lat="48.425330" lon="18.637201"><ele>248</ele></trkpt>
-    <trkpt lat="48.424351" lon="18.639623"><ele>242</ele></trkpt>
-    <trkpt lat="48.424236" lon="18.639853"><ele>243</ele></trkpt>
+    <trkpt lat="48.426673" lon="18.634560"><ele>265</ele></trkpt>
+    <trkpt lat="48.426644" lon="18.634521"><ele>265</ele></trkpt>
+    <trkpt lat="48.426321" lon="18.635091"><ele>260</ele></trkpt>
+    <trkpt lat="48.425694" lon="18.635896"><ele>254</ele></trkpt>
+    <trkpt lat="48.425385" lon="18.636568"><ele>250</ele></trkpt>
+    <trkpt lat="48.424979" lon="18.637843"><ele>246</ele></trkpt>
+    <trkpt lat="48.424715" lon="18.638464"><ele>245</ele></trkpt>
+    <trkpt lat="48.424391" lon="18.638981"><ele>242</ele></trkpt>
+    <trkpt lat="48.424433" lon="18.639056"><ele>242</ele></trkpt>
+    <trkpt lat="48.424405" lon="18.639101"><ele>241</ele></trkpt>
+    <trkpt lat="48.424441" lon="18.639175"><ele>241</ele></trkpt>
+    <trkpt lat="48.424172" lon="18.639469"><ele>241</ele></trkpt>
+    <trkpt lat="48.424284" lon="18.639641"><ele>242</ele></trkpt>
+    <trkpt lat="48.424031" lon="18.640038"><ele>242</ele></trkpt>
+    <trkpt lat="48.424065" lon="18.640101"><ele>242</ele></trkpt>
     <trkpt lat="48.424024" lon="18.640152"><ele>242</ele></trkpt>
   </trkseg></trk>
   <trk><name>Sedlová skala</name><desc>sedlova-skala-stara-huta</desc><trkseg>

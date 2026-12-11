@@ -3,11 +3,16 @@
   <metadata><name>Rusinov</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Rusinov</name><desc>rusinov</desc><trkseg>
     <trkpt lat="49.352875" lon="21.707574"><ele>364</ele></trkpt>
-    <trkpt lat="49.353266" lon="21.708502"><ele>359</ele></trkpt>
-    <trkpt lat="49.353589" lon="21.709069"><ele>361</ele></trkpt>
-    <trkpt lat="49.353830" lon="21.709251"><ele>361</ele></trkpt>
-    <trkpt lat="49.354791" lon="21.709747"><ele>362</ele></trkpt>
-    <trkpt lat="49.355050" lon="21.709966"><ele>363</ele></trkpt>
+    <trkpt lat="49.353194" lon="21.708336"><ele>360</ele></trkpt>
+    <trkpt lat="49.353290" lon="21.708277"><ele>359</ele></trkpt>
+    <trkpt lat="49.353435" lon="21.708098"><ele>358</ele></trkpt>
+    <trkpt lat="49.353682" lon="21.707981"><ele>357</ele></trkpt>
+    <trkpt lat="49.353782" lon="21.707973"><ele>357</ele></trkpt>
+    <trkpt lat="49.354003" lon="21.708106"><ele>360</ele></trkpt>
+    <trkpt lat="49.354118" lon="21.708264"><ele>361</ele></trkpt>
+    <trkpt lat="49.354548" lon="21.709119"><ele>364</ele></trkpt>
+    <trkpt lat="49.354940" lon="21.709780"><ele>362</ele></trkpt>
+    <trkpt lat="49.354947" lon="21.709870"><ele>362</ele></trkpt>
     <trkpt lat="49.355354" lon="21.710353"><ele>364</ele></trkpt>
     <trkpt lat="49.356004" lon="21.711343"><ele>370</ele></trkpt>
     <trkpt lat="49.356194" lon="21.711559"><ele>371</ele></trkpt>
@@ -38,6 +43,9 @@
     <trkpt lat="49.361277" lon="21.736454"><ele>427</ele></trkpt>
     <trkpt lat="49.361602" lon="21.736915"><ele>427</ele></trkpt>
     <trkpt lat="49.361683" lon="21.737098"><ele>428</ele></trkpt>
+    <trkpt lat="49.361691" lon="21.737450"><ele>428</ele></trkpt>
+    <trkpt lat="49.361434" lon="21.737982"><ele>436</ele></trkpt>
+    <trkpt lat="49.361582" lon="21.737908"><ele>433</ele></trkpt>
     <trkpt lat="49.361686" lon="21.737923"><ele>432</ele></trkpt>
     <trkpt lat="49.361821" lon="21.739544"><ele>436</ele></trkpt>
     <trkpt lat="49.361732" lon="21.739516"><ele>436</ele></trkpt>
@@ -135,6 +143,9 @@
     <trkpt lat="49.361732" lon="21.739516"><ele>436</ele></trkpt>
     <trkpt lat="49.361821" lon="21.739544"><ele>436</ele></trkpt>
     <trkpt lat="49.361686" lon="21.737923"><ele>432</ele></trkpt>
+    <trkpt lat="49.361582" lon="21.737908"><ele>433</ele></trkpt>
+    <trkpt lat="49.361434" lon="21.737982"><ele>436</ele></trkpt>
+    <trkpt lat="49.361691" lon="21.737450"><ele>428</ele></trkpt>
     <trkpt lat="49.361683" lon="21.737098"><ele>428</ele></trkpt>
     <trkpt lat="49.361602" lon="21.736915"><ele>427</ele></trkpt>
     <trkpt lat="49.361277" lon="21.736454"><ele>427</ele></trkpt>
@@ -165,11 +176,16 @@
     <trkpt lat="49.356194" lon="21.711559"><ele>371</ele></trkpt>
     <trkpt lat="49.356004" lon="21.711343"><ele>370</ele></trkpt>
     <trkpt lat="49.355354" lon="21.710353"><ele>364</ele></trkpt>
-    <trkpt lat="49.355050" lon="21.709966"><ele>363</ele></trkpt>
-    <trkpt lat="49.354791" lon="21.709747"><ele>362</ele></trkpt>
-    <trkpt lat="49.353830" lon="21.709251"><ele>361</ele></trkpt>
-    <trkpt lat="49.353589" lon="21.709069"><ele>361</ele></trkpt>
-    <trkpt lat="49.353266" lon="21.708502"><ele>359</ele></trkpt>
+    <trkpt lat="49.354947" lon="21.709870"><ele>362</ele></trkpt>
+    <trkpt lat="49.354940" lon="21.709780"><ele>362</ele></trkpt>
+    <trkpt lat="49.354548" lon="21.709119"><ele>364</ele></trkpt>
+    <trkpt lat="49.354118" lon="21.708264"><ele>361</ele></trkpt>
+    <trkpt lat="49.354003" lon="21.708106"><ele>360</ele></trkpt>
+    <trkpt lat="49.353782" lon="21.707973"><ele>357</ele></trkpt>
+    <trkpt lat="49.353682" lon="21.707981"><ele>357</ele></trkpt>
+    <trkpt lat="49.353435" lon="21.708098"><ele>358</ele></trkpt>
+    <trkpt lat="49.353290" lon="21.708277"><ele>359</ele></trkpt>
+    <trkpt lat="49.353194" lon="21.708336"><ele>360</ele></trkpt>
     <trkpt lat="49.352875" lon="21.707574"><ele>364</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rusinov</name><desc>rusinov-nizny-komarnik</desc><trkseg>

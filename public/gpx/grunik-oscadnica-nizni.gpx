@@ -635,9 +635,9 @@
   </trkseg></trk>
   <trk><name>Grúnik (Rovne)</name><desc>grunik-oscadnica-nizni-oscadnica-svancarovci</desc><trkseg>
     <trkpt lat="49.466939" lon="18.914527"><ele>679</ele></trkpt>
-    <trkpt lat="49.466978" lon="18.912682"><ele>666</ele></trkpt>
-    <trkpt lat="49.467305" lon="18.911781"><ele>671</ele></trkpt>
-    <trkpt lat="49.467779" lon="18.910781"><ele>673</ele></trkpt>
+    <trkpt lat="49.467251" lon="18.913436"><ele>678</ele></trkpt>
+    <trkpt lat="49.467720" lon="18.910936"><ele>673</ele></trkpt>
+    <trkpt lat="49.467835" lon="18.910598"><ele>671</ele></trkpt>
     <trkpt lat="49.467976" lon="18.909973"><ele>668</ele></trkpt>
     <trkpt lat="49.468523" lon="18.908790"><ele>659</ele></trkpt>
     <trkpt lat="49.468570" lon="18.907219"><ele>650</ele></trkpt>
@@ -793,9 +793,9 @@
     <trkpt lat="49.468570" lon="18.907219"><ele>650</ele></trkpt>
     <trkpt lat="49.468523" lon="18.908790"><ele>659</ele></trkpt>
     <trkpt lat="49.467976" lon="18.909973"><ele>668</ele></trkpt>
-    <trkpt lat="49.467779" lon="18.910781"><ele>673</ele></trkpt>
-    <trkpt lat="49.467305" lon="18.911781"><ele>671</ele></trkpt>
-    <trkpt lat="49.466978" lon="18.912682"><ele>666</ele></trkpt>
+    <trkpt lat="49.467835" lon="18.910598"><ele>671</ele></trkpt>
+    <trkpt lat="49.467720" lon="18.910936"><ele>673</ele></trkpt>
+    <trkpt lat="49.467251" lon="18.913436"><ele>678</ele></trkpt>
     <trkpt lat="49.466939" lon="18.914527"><ele>679</ele></trkpt>
   </trkseg></trk>
 </gpx>

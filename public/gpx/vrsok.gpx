@@ -403,11 +403,12 @@
   </trkseg></trk>
   <trk><name>Vŕšok</name><desc>vrsok-jasenova-areal-martina-ina-cesta</desc><trkseg>
     <trkpt lat="49.175964" lon="19.294976"><ele>538</ele></trkpt>
-    <trkpt lat="49.175669" lon="19.295305"><ele>540</ele></trkpt>
-    <trkpt lat="49.175361" lon="19.295843"><ele>541</ele></trkpt>
-    <trkpt lat="49.175105" lon="19.296065"><ele>542</ele></trkpt>
-    <trkpt lat="49.174577" lon="19.296949"><ele>543</ele></trkpt>
-    <trkpt lat="49.175600" lon="19.298307"><ele>548</ele></trkpt>
+    <trkpt lat="49.175846" lon="19.295099"><ele>539</ele></trkpt>
+    <trkpt lat="49.176426" lon="19.295944"><ele>541</ele></trkpt>
+    <trkpt lat="49.176513" lon="19.295812"><ele>540</ele></trkpt>
+    <trkpt lat="49.177088" lon="19.296662"><ele>540</ele></trkpt>
+    <trkpt lat="49.177091" lon="19.296707"><ele>540</ele></trkpt>
+    <trkpt lat="49.176318" lon="19.297740"><ele>544</ele></trkpt>
     <trkpt lat="49.175842" lon="19.298708"><ele>548</ele></trkpt>
     <trkpt lat="49.175922" lon="19.299064"><ele>550</ele></trkpt>
     <trkpt lat="49.175845" lon="19.299312"><ele>551</ele></trkpt>
@@ -583,11 +584,12 @@
     <trkpt lat="49.175845" lon="19.299312"><ele>551</ele></trkpt>
     <trkpt lat="49.175922" lon="19.299064"><ele>550</ele></trkpt>
     <trkpt lat="49.175842" lon="19.298708"><ele>548</ele></trkpt>
-    <trkpt lat="49.175600" lon="19.298307"><ele>548</ele></trkpt>
-    <trkpt lat="49.174577" lon="19.296949"><ele>543</ele></trkpt>
-    <trkpt lat="49.175105" lon="19.296065"><ele>542</ele></trkpt>
-    <trkpt lat="49.175361" lon="19.295843"><ele>541</ele></trkpt>
-    <trkpt lat="49.175669" lon="19.295305"><ele>540</ele></trkpt>
+    <trkpt lat="49.176318" lon="19.297740"><ele>544</ele></trkpt>
+    <trkpt lat="49.177091" lon="19.296707"><ele>540</ele></trkpt>
+    <trkpt lat="49.177088" lon="19.296662"><ele>540</ele></trkpt>
+    <trkpt lat="49.176513" lon="19.295812"><ele>540</ele></trkpt>
+    <trkpt lat="49.176426" lon="19.295944"><ele>541</ele></trkpt>
+    <trkpt lat="49.175846" lon="19.295099"><ele>539</ele></trkpt>
     <trkpt lat="49.175964" lon="19.294976"><ele>538</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vŕšok</name><desc>vrsok-vysny-kubin</desc><trkseg>

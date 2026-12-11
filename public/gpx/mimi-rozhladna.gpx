@@ -3,10 +3,12 @@
   <metadata><name>Mimi-rozhľadňa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Mimi-rozhľadňa</name><desc>mimi-rozhladna</desc><trkseg>
     <trkpt lat="48.807356" lon="21.772785"><ele>121</ele></trkpt>
-    <trkpt lat="48.807661" lon="21.774703"><ele>132</ele></trkpt>
-    <trkpt lat="48.807709" lon="21.775251"><ele>136</ele></trkpt>
+    <trkpt lat="48.807505" lon="21.773732"><ele>126</ele></trkpt>
+    <trkpt lat="48.807318" lon="21.773799"><ele>125</ele></trkpt>
+    <trkpt lat="48.807377" lon="21.775375"><ele>136</ele></trkpt>
+    <trkpt lat="48.807470" lon="21.776165"><ele>139</ele></trkpt>
     <trkpt lat="48.807591" lon="21.776358"><ele>141</ele></trkpt>
-    <trkpt lat="48.807414" lon="21.778609"><ele>153</ele></trkpt>
+    <trkpt lat="48.807414" lon="21.778801"><ele>151</ele></trkpt>
     <trkpt lat="48.807428" lon="21.778970"><ele>151</ele></trkpt>
     <trkpt lat="48.807536" lon="21.779403"><ele>153</ele></trkpt>
     <trkpt lat="48.807631" lon="21.779654"><ele>154</ele></trkpt>
@@ -174,10 +176,12 @@
     <trkpt lat="48.807631" lon="21.779654"><ele>154</ele></trkpt>
     <trkpt lat="48.807536" lon="21.779403"><ele>153</ele></trkpt>
     <trkpt lat="48.807428" lon="21.778970"><ele>151</ele></trkpt>
-    <trkpt lat="48.807414" lon="21.778609"><ele>153</ele></trkpt>
+    <trkpt lat="48.807414" lon="21.778801"><ele>151</ele></trkpt>
     <trkpt lat="48.807591" lon="21.776358"><ele>141</ele></trkpt>
-    <trkpt lat="48.807709" lon="21.775251"><ele>136</ele></trkpt>
-    <trkpt lat="48.807661" lon="21.774703"><ele>132</ele></trkpt>
+    <trkpt lat="48.807470" lon="21.776165"><ele>139</ele></trkpt>
+    <trkpt lat="48.807377" lon="21.775375"><ele>136</ele></trkpt>
+    <trkpt lat="48.807318" lon="21.773799"><ele>125</ele></trkpt>
+    <trkpt lat="48.807505" lon="21.773732"><ele>126</ele></trkpt>
     <trkpt lat="48.807356" lon="21.772785"><ele>121</ele></trkpt>
   </trkseg></trk>
   <trk><name>Mimi-rozhľadňa</name><desc>mimi-rozhladna-lesne</desc><trkseg>

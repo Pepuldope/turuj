@@ -64,10 +64,14 @@
   </trkseg></trk>
   <trk><name>Starohutský vodopád</name><desc>starohutsky-vodopad-nova-bana-nam-slobody</desc><trkseg>
     <trkpt lat="48.424024" lon="18.640152"><ele>242</ele></trkpt>
-    <trkpt lat="48.424236" lon="18.639853"><ele>243</ele></trkpt>
-    <trkpt lat="48.424351" lon="18.639623"><ele>242</ele></trkpt>
-    <trkpt lat="48.424675" lon="18.638808"><ele>243</ele></trkpt>
-    <trkpt lat="48.424576" lon="18.638702"><ele>243</ele></trkpt>
+    <trkpt lat="48.424065" lon="18.640101"><ele>242</ele></trkpt>
+    <trkpt lat="48.424031" lon="18.640038"><ele>242</ele></trkpt>
+    <trkpt lat="48.424284" lon="18.639641"><ele>242</ele></trkpt>
+    <trkpt lat="48.424172" lon="18.639469"><ele>241</ele></trkpt>
+    <trkpt lat="48.424441" lon="18.639175"><ele>241</ele></trkpt>
+    <trkpt lat="48.424405" lon="18.639101"><ele>241</ele></trkpt>
+    <trkpt lat="48.424433" lon="18.639056"><ele>242</ele></trkpt>
+    <trkpt lat="48.424391" lon="18.638981"><ele>242</ele></trkpt>
     <trkpt lat="48.424715" lon="18.638464"><ele>245</ele></trkpt>
     <trkpt lat="48.424188" lon="18.637675"><ele>232</ele></trkpt>
     <trkpt lat="48.424205" lon="18.637586"><ele>232</ele></trkpt>
@@ -367,10 +371,14 @@
     <trkpt lat="48.424205" lon="18.637586"><ele>232</ele></trkpt>
     <trkpt lat="48.424188" lon="18.637675"><ele>232</ele></trkpt>
     <trkpt lat="48.424715" lon="18.638464"><ele>245</ele></trkpt>
-    <trkpt lat="48.424576" lon="18.638702"><ele>243</ele></trkpt>
-    <trkpt lat="48.424675" lon="18.638808"><ele>243</ele></trkpt>
-    <trkpt lat="48.424351" lon="18.639623"><ele>242</ele></trkpt>
-    <trkpt lat="48.424236" lon="18.639853"><ele>243</ele></trkpt>
+    <trkpt lat="48.424391" lon="18.638981"><ele>242</ele></trkpt>
+    <trkpt lat="48.424433" lon="18.639056"><ele>242</ele></trkpt>
+    <trkpt lat="48.424405" lon="18.639101"><ele>241</ele></trkpt>
+    <trkpt lat="48.424441" lon="18.639175"><ele>241</ele></trkpt>
+    <trkpt lat="48.424172" lon="18.639469"><ele>241</ele></trkpt>
+    <trkpt lat="48.424284" lon="18.639641"><ele>242</ele></trkpt>
+    <trkpt lat="48.424031" lon="18.640038"><ele>242</ele></trkpt>
+    <trkpt lat="48.424065" lon="18.640101"><ele>242</ele></trkpt>
     <trkpt lat="48.424024" lon="18.640152"><ele>242</ele></trkpt>
   </trkseg></trk>
   <trk><name>Starohutský vodopád</name><desc>starohutsky-vodopad-velka-lehota</desc><trkseg>

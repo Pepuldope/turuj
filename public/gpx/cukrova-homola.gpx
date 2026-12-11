@@ -3,11 +3,15 @@
   <metadata><name>Cukrová Homoľa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Cukrová Homoľa</name><desc>cukrova-homola</desc><trkseg>
     <trkpt lat="48.613804" lon="20.832819"><ele>245</ele></trkpt>
-    <trkpt lat="48.614883" lon="20.832710"><ele>248</ele></trkpt>
-    <trkpt lat="48.615451" lon="20.832716"><ele>251</ele></trkpt>
-    <trkpt lat="48.615874" lon="20.832642"><ele>254</ele></trkpt>
-    <trkpt lat="48.616786" lon="20.832579"><ele>257</ele></trkpt>
-    <trkpt lat="48.617185" lon="20.832480"><ele>260</ele></trkpt>
+    <trkpt lat="48.613696" lon="20.832421"><ele>245</ele></trkpt>
+    <trkpt lat="48.614646" lon="20.832035"><ele>249</ele></trkpt>
+    <trkpt lat="48.614818" lon="20.831999"><ele>249</ele></trkpt>
+    <trkpt lat="48.614838" lon="20.832265"><ele>248</ele></trkpt>
+    <trkpt lat="48.615020" lon="20.832402"><ele>249</ele></trkpt>
+    <trkpt lat="48.615050" lon="20.832470"><ele>249</ele></trkpt>
+    <trkpt lat="48.615045" lon="20.832703"><ele>249</ele></trkpt>
+    <trkpt lat="48.615347" lon="20.832724"><ele>250</ele></trkpt>
+    <trkpt lat="48.616980" lon="20.832544"><ele>258</ele></trkpt>
     <trkpt lat="48.617804" lon="20.832237"><ele>262</ele></trkpt>
     <trkpt lat="48.618221" lon="20.832162"><ele>266</ele></trkpt>
     <trkpt lat="48.618449" lon="20.832170"><ele>268</ele></trkpt>
@@ -61,11 +65,15 @@
     <trkpt lat="48.618449" lon="20.832170"><ele>268</ele></trkpt>
     <trkpt lat="48.618221" lon="20.832162"><ele>266</ele></trkpt>
     <trkpt lat="48.617804" lon="20.832237"><ele>262</ele></trkpt>
-    <trkpt lat="48.617185" lon="20.832480"><ele>260</ele></trkpt>
-    <trkpt lat="48.616786" lon="20.832579"><ele>257</ele></trkpt>
-    <trkpt lat="48.615874" lon="20.832642"><ele>254</ele></trkpt>
-    <trkpt lat="48.615451" lon="20.832716"><ele>251</ele></trkpt>
-    <trkpt lat="48.614883" lon="20.832710"><ele>248</ele></trkpt>
+    <trkpt lat="48.616980" lon="20.832544"><ele>258</ele></trkpt>
+    <trkpt lat="48.615347" lon="20.832724"><ele>250</ele></trkpt>
+    <trkpt lat="48.615045" lon="20.832703"><ele>249</ele></trkpt>
+    <trkpt lat="48.615050" lon="20.832470"><ele>249</ele></trkpt>
+    <trkpt lat="48.615020" lon="20.832402"><ele>249</ele></trkpt>
+    <trkpt lat="48.614838" lon="20.832265"><ele>248</ele></trkpt>
+    <trkpt lat="48.614818" lon="20.831999"><ele>249</ele></trkpt>
+    <trkpt lat="48.614646" lon="20.832035"><ele>249</ele></trkpt>
+    <trkpt lat="48.613696" lon="20.832421"><ele>245</ele></trkpt>
     <trkpt lat="48.613804" lon="20.832819"><ele>245</ele></trkpt>
   </trkseg></trk>
   <trk><name>Cukrová Homoľa</name><desc>cukrova-homola-zadielska-dolina-horaren</desc><trkseg>

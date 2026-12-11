@@ -102,9 +102,9 @@
     <trkpt lat="49.123275" lon="20.185356"><ele>995</ele></trkpt>
     <trkpt lat="49.123259" lon="20.185244"><ele>995</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Veľký Krížny kopec</name><desc>velky-krizny-kopec-nizne-hagy</desc><trkseg>
-    <trkpt lat="49.102606" lon="20.137993"><ele>910</ele></trkpt>
-    <trkpt lat="49.102528" lon="20.137975"><ele>909</ele></trkpt>
+  <trk><name>Veľký Krížny kopec</name><desc>velky-krizny-kopec-nizne-hagy-2</desc><trkseg>
+    <trkpt lat="49.102665" lon="20.138036"><ele>911</ele></trkpt>
+    <trkpt lat="49.102573" lon="20.138221"><ele>910</ele></trkpt>
     <trkpt lat="49.102466" lon="20.138339"><ele>909</ele></trkpt>
     <trkpt lat="49.102075" lon="20.139900"><ele>906</ele></trkpt>
     <trkpt lat="49.102063" lon="20.140076"><ele>906</ele></trkpt>
@@ -364,7 +364,7 @@
     <trkpt lat="49.102063" lon="20.140076"><ele>906</ele></trkpt>
     <trkpt lat="49.102075" lon="20.139900"><ele>906</ele></trkpt>
     <trkpt lat="49.102466" lon="20.138339"><ele>909</ele></trkpt>
-    <trkpt lat="49.102528" lon="20.137975"><ele>909</ele></trkpt>
-    <trkpt lat="49.102606" lon="20.137993"><ele>910</ele></trkpt>
+    <trkpt lat="49.102573" lon="20.138221"><ele>910</ele></trkpt>
+    <trkpt lat="49.102665" lon="20.138036"><ele>911</ele></trkpt>
   </trkseg></trk>
 </gpx>

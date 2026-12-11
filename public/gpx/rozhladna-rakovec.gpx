@@ -102,25 +102,28 @@
     <trkpt lat="48.765055" lon="21.835777"><ele>134</ele></trkpt>
     <trkpt lat="48.765578" lon="21.838424"><ele>126</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Rozhľadňa Rakovec</name><desc>rozhladna-rakovec-lesne</desc><trkseg>
-    <trkpt lat="48.798780" lon="21.815831"><ele>139</ele></trkpt>
-    <trkpt lat="48.798647" lon="21.815774"><ele>139</ele></trkpt>
-    <trkpt lat="48.798427" lon="21.815575"><ele>140</ele></trkpt>
-    <trkpt lat="48.796679" lon="21.813322"><ele>143</ele></trkpt>
-    <trkpt lat="48.796144" lon="21.812949"><ele>147</ele></trkpt>
-    <trkpt lat="48.795735" lon="21.812546"><ele>148</ele></trkpt>
-    <trkpt lat="48.795489" lon="21.812364"><ele>149</ele></trkpt>
-    <trkpt lat="48.794573" lon="21.812053"><ele>154</ele></trkpt>
-    <trkpt lat="48.794037" lon="21.811795"><ele>158</ele></trkpt>
-    <trkpt lat="48.794007" lon="21.811577"><ele>159</ele></trkpt>
-    <trkpt lat="48.793823" lon="21.811349"><ele>161</ele></trkpt>
-    <trkpt lat="48.793479" lon="21.810701"><ele>167</ele></trkpt>
-    <trkpt lat="48.793385" lon="21.810661"><ele>169</ele></trkpt>
-    <trkpt lat="48.793241" lon="21.810696"><ele>172</ele></trkpt>
-    <trkpt lat="48.793042" lon="21.810662"><ele>176</ele></trkpt>
-    <trkpt lat="48.792950" lon="21.810432"><ele>180</ele></trkpt>
-    <trkpt lat="48.792935" lon="21.810203"><ele>181</ele></trkpt>
-    <trkpt lat="48.792556" lon="21.809443"><ele>189</ele></trkpt>
+  <trk><name>Rozhľadňa Rakovec</name><desc>rozhladna-rakovec-lesne-2</desc><trkseg>
+    <trkpt lat="48.798942" lon="21.815900"><ele>139</ele></trkpt>
+    <trkpt lat="48.799459" lon="21.813657"><ele>149</ele></trkpt>
+    <trkpt lat="48.799518" lon="21.813274"><ele>151</ele></trkpt>
+    <trkpt lat="48.799500" lon="21.812920"><ele>152</ele></trkpt>
+    <trkpt lat="48.799306" lon="21.811627"><ele>158</ele></trkpt>
+    <trkpt lat="48.798970" lon="21.810531"><ele>160</ele></trkpt>
+    <trkpt lat="48.798726" lon="21.810485"><ele>159</ele></trkpt>
+    <trkpt lat="48.797942" lon="21.810694"><ele>154</ele></trkpt>
+    <trkpt lat="48.797589" lon="21.810699"><ele>150</ele></trkpt>
+    <trkpt lat="48.797196" lon="21.810431"><ele>150</ele></trkpt>
+    <trkpt lat="48.796938" lon="21.810458"><ele>152</ele></trkpt>
+    <trkpt lat="48.796332" lon="21.810336"><ele>151</ele></trkpt>
+    <trkpt lat="48.795926" lon="21.809668"><ele>157</ele></trkpt>
+    <trkpt lat="48.795530" lon="21.809127"><ele>164</ele></trkpt>
+    <trkpt lat="48.795293" lon="21.808900"><ele>171</ele></trkpt>
+    <trkpt lat="48.795038" lon="21.808941"><ele>169</ele></trkpt>
+    <trkpt lat="48.794535" lon="21.808655"><ele>179</ele></trkpt>
+    <trkpt lat="48.793353" lon="21.808234"><ele>193</ele></trkpt>
+    <trkpt lat="48.792938" lon="21.807847"><ele>204</ele></trkpt>
+    <trkpt lat="48.792684" lon="21.807900"><ele>205</ele></trkpt>
+    <trkpt lat="48.792197" lon="21.808923"><ele>196</ele></trkpt>
     <trkpt lat="48.791384" lon="21.807857"><ele>204</ele></trkpt>
     <trkpt lat="48.790960" lon="21.807035"><ele>211</ele></trkpt>
     <trkpt lat="48.790801" lon="21.806306"><ele>219</ele></trkpt>
@@ -198,27 +201,29 @@
     <trkpt lat="48.790801" lon="21.806306"><ele>219</ele></trkpt>
     <trkpt lat="48.790960" lon="21.807035"><ele>211</ele></trkpt>
     <trkpt lat="48.791384" lon="21.807857"><ele>204</ele></trkpt>
-    <trkpt lat="48.792556" lon="21.809443"><ele>189</ele></trkpt>
-    <trkpt lat="48.792935" lon="21.810203"><ele>181</ele></trkpt>
-    <trkpt lat="48.792950" lon="21.810432"><ele>180</ele></trkpt>
-    <trkpt lat="48.793042" lon="21.810662"><ele>176</ele></trkpt>
-    <trkpt lat="48.793241" lon="21.810696"><ele>172</ele></trkpt>
-    <trkpt lat="48.793385" lon="21.810661"><ele>169</ele></trkpt>
-    <trkpt lat="48.793479" lon="21.810701"><ele>167</ele></trkpt>
-    <trkpt lat="48.793823" lon="21.811349"><ele>161</ele></trkpt>
-    <trkpt lat="48.794007" lon="21.811577"><ele>159</ele></trkpt>
-    <trkpt lat="48.794037" lon="21.811795"><ele>158</ele></trkpt>
-    <trkpt lat="48.794573" lon="21.812053"><ele>154</ele></trkpt>
-    <trkpt lat="48.795489" lon="21.812364"><ele>149</ele></trkpt>
-    <trkpt lat="48.795735" lon="21.812546"><ele>148</ele></trkpt>
-    <trkpt lat="48.796144" lon="21.812949"><ele>147</ele></trkpt>
-    <trkpt lat="48.796679" lon="21.813322"><ele>143</ele></trkpt>
-    <trkpt lat="48.798427" lon="21.815575"><ele>140</ele></trkpt>
-    <trkpt lat="48.798647" lon="21.815774"><ele>139</ele></trkpt>
-    <trkpt lat="48.798780" lon="21.815831"><ele>139</ele></trkpt>
+    <trkpt lat="48.792197" lon="21.808923"><ele>196</ele></trkpt>
+    <trkpt lat="48.792684" lon="21.807900"><ele>205</ele></trkpt>
+    <trkpt lat="48.792938" lon="21.807847"><ele>204</ele></trkpt>
+    <trkpt lat="48.793353" lon="21.808234"><ele>193</ele></trkpt>
+    <trkpt lat="48.794535" lon="21.808655"><ele>179</ele></trkpt>
+    <trkpt lat="48.795038" lon="21.808941"><ele>169</ele></trkpt>
+    <trkpt lat="48.795293" lon="21.808900"><ele>171</ele></trkpt>
+    <trkpt lat="48.795530" lon="21.809127"><ele>164</ele></trkpt>
+    <trkpt lat="48.795926" lon="21.809668"><ele>157</ele></trkpt>
+    <trkpt lat="48.796332" lon="21.810336"><ele>151</ele></trkpt>
+    <trkpt lat="48.796938" lon="21.810458"><ele>152</ele></trkpt>
+    <trkpt lat="48.797196" lon="21.810431"><ele>150</ele></trkpt>
+    <trkpt lat="48.797589" lon="21.810699"><ele>150</ele></trkpt>
+    <trkpt lat="48.797942" lon="21.810694"><ele>154</ele></trkpt>
+    <trkpt lat="48.798726" lon="21.810485"><ele>159</ele></trkpt>
+    <trkpt lat="48.798970" lon="21.810531"><ele>160</ele></trkpt>
+    <trkpt lat="48.799306" lon="21.811627"><ele>158</ele></trkpt>
+    <trkpt lat="48.799500" lon="21.812920"><ele>152</ele></trkpt>
+    <trkpt lat="48.799518" lon="21.813274"><ele>151</ele></trkpt>
+    <trkpt lat="48.799459" lon="21.813657"><ele>149</ele></trkpt>
+    <trkpt lat="48.798942" lon="21.815900"><ele>139</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Rozhľadňa Rakovec</name><desc>rozhladna-rakovec-lesne-ina-cesta</desc><trkseg>
-    <trkpt lat="48.798780" lon="21.815831"><ele>139</ele></trkpt>
+  <trk><name>Rozhľadňa Rakovec</name><desc>rozhladna-rakovec-lesne-ina-cesta-2</desc><trkseg>
     <trkpt lat="48.798942" lon="21.815900"><ele>139</ele></trkpt>
     <trkpt lat="48.799459" lon="21.813657"><ele>149</ele></trkpt>
     <trkpt lat="48.799518" lon="21.813274"><ele>151</ele></trkpt>
@@ -382,13 +387,12 @@
     <trkpt lat="48.799518" lon="21.813274"><ele>151</ele></trkpt>
     <trkpt lat="48.799459" lon="21.813657"><ele>149</ele></trkpt>
     <trkpt lat="48.798942" lon="21.815900"><ele>139</ele></trkpt>
-    <trkpt lat="48.798780" lon="21.815831"><ele>139</ele></trkpt>
   </trkseg></trk>
   <trk><name>Rozhľadňa Rakovec</name><desc>rozhladna-rakovec-pozdisovce</desc><trkseg>
     <trkpt lat="48.725471" lon="21.855184"><ele>114</ele></trkpt>
-    <trkpt lat="48.725452" lon="21.855208"><ele>114</ele></trkpt>
-    <trkpt lat="48.725485" lon="21.855254"><ele>114</ele></trkpt>
-    <trkpt lat="48.725553" lon="21.855073"><ele>114</ele></trkpt>
+    <trkpt lat="48.725519" lon="21.855055"><ele>114</ele></trkpt>
+    <trkpt lat="48.725587" lon="21.854239"><ele>115</ele></trkpt>
+    <trkpt lat="48.725629" lon="21.854201"><ele>115</ele></trkpt>
     <trkpt lat="48.725681" lon="21.853267"><ele>116</ele></trkpt>
     <trkpt lat="48.725952" lon="21.853001"><ele>115</ele></trkpt>
     <trkpt lat="48.727325" lon="21.851938"><ele>117</ele></trkpt>
@@ -574,9 +578,9 @@
     <trkpt lat="48.727325" lon="21.851938"><ele>117</ele></trkpt>
     <trkpt lat="48.725952" lon="21.853001"><ele>115</ele></trkpt>
     <trkpt lat="48.725681" lon="21.853267"><ele>116</ele></trkpt>
-    <trkpt lat="48.725553" lon="21.855073"><ele>114</ele></trkpt>
-    <trkpt lat="48.725485" lon="21.855254"><ele>114</ele></trkpt>
-    <trkpt lat="48.725452" lon="21.855208"><ele>114</ele></trkpt>
+    <trkpt lat="48.725629" lon="21.854201"><ele>115</ele></trkpt>
+    <trkpt lat="48.725587" lon="21.854239"><ele>115</ele></trkpt>
+    <trkpt lat="48.725519" lon="21.855055"><ele>114</ele></trkpt>
     <trkpt lat="48.725471" lon="21.855184"><ele>114</ele></trkpt>
   </trkseg></trk>
 </gpx>

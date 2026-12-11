@@ -334,10 +334,11 @@
     <trkpt lat="48.960706" lon="19.591718"><ele>1370</ele></trkpt>
     <trkpt lat="48.961402" lon="19.591211"><ele>1357</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Zadný dereš</name><desc>zadny-deres-srdiecko</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
+  <trk><name>Zadný dereš</name><desc>zadny-deres-srdiecko-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
@@ -651,18 +652,13 @@
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Zadný dereš</name><desc>zadny-deres-srdiecko-ina-cesta</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
-    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
-    <trkpt lat="48.925618" lon="19.602216"><ele>1229</ele></trkpt>
+  <trk><name>Zadný dereš</name><desc>zadny-deres-srdiecko-ina-cesta-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
     <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
     <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
     <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
@@ -729,11 +725,12 @@
     <trkpt lat="48.928267" lon="19.578339"><ele>1524</ele></trkpt>
     <trkpt lat="48.927778" lon="19.576912"><ele>1518</ele></trkpt>
     <trkpt lat="48.927714" lon="19.576537"><ele>1518</ele></trkpt>
+    <trkpt lat="48.927754" lon="19.576366"><ele>1519</ele></trkpt>
     <trkpt lat="48.927805" lon="19.576233"><ele>1520</ele></trkpt>
     <trkpt lat="48.928399" lon="19.576709"><ele>1541</ele></trkpt>
-    <trkpt lat="48.929291" lon="19.576926"><ele>1574</ele></trkpt>
-    <trkpt lat="48.929603" lon="19.576939"><ele>1585</ele></trkpt>
-    <trkpt lat="48.929806" lon="19.576996"><ele>1592</ele></trkpt>
+    <trkpt lat="48.928616" lon="19.576768"><ele>1549</ele></trkpt>
+    <trkpt lat="48.929714" lon="19.576988"><ele>1589</ele></trkpt>
+    <trkpt lat="48.929871" lon="19.576996"><ele>1594</ele></trkpt>
     <trkpt lat="48.929978" lon="19.576939"><ele>1598</ele></trkpt>
     <trkpt lat="48.930082" lon="19.577106"><ele>1601</ele></trkpt>
     <trkpt lat="48.930165" lon="19.577159"><ele>1604</ele></trkpt>
@@ -767,7 +764,6 @@
     <trkpt lat="48.934255" lon="19.577071"><ele>1750</ele></trkpt>
     <trkpt lat="48.934327" lon="19.577018"><ele>1752</ele></trkpt>
     <trkpt lat="48.934424" lon="19.577146"><ele>1755</ele></trkpt>
-    <trkpt lat="48.934623" lon="19.577103"><ele>1763</ele></trkpt>
     <trkpt lat="48.934683" lon="19.577078"><ele>1765</ele></trkpt>
     <trkpt lat="48.934722" lon="19.576974"><ele>1767</ele></trkpt>
     <trkpt lat="48.934807" lon="19.576947"><ele>1771</ele></trkpt>
@@ -778,6 +774,7 @@
     <trkpt lat="48.935696" lon="19.576344"><ele>1811</ele></trkpt>
     <trkpt lat="48.935744" lon="19.576381"><ele>1813</ele></trkpt>
     <trkpt lat="48.935851" lon="19.576631"><ele>1816</ele></trkpt>
+    <trkpt lat="48.936005" lon="19.576599"><ele>1823</ele></trkpt>
     <trkpt lat="48.936138" lon="19.576521"><ele>1828</ele></trkpt>
     <trkpt lat="48.936258" lon="19.576365"><ele>1833</ele></trkpt>
     <trkpt lat="48.936306" lon="19.576162"><ele>1835</ele></trkpt>
@@ -881,6 +878,7 @@
     <trkpt lat="48.936306" lon="19.576162"><ele>1835</ele></trkpt>
     <trkpt lat="48.936258" lon="19.576365"><ele>1833</ele></trkpt>
     <trkpt lat="48.936138" lon="19.576521"><ele>1828</ele></trkpt>
+    <trkpt lat="48.936005" lon="19.576599"><ele>1823</ele></trkpt>
     <trkpt lat="48.935851" lon="19.576631"><ele>1816</ele></trkpt>
     <trkpt lat="48.935744" lon="19.576381"><ele>1813</ele></trkpt>
     <trkpt lat="48.935696" lon="19.576344"><ele>1811</ele></trkpt>
@@ -891,7 +889,6 @@
     <trkpt lat="48.934807" lon="19.576947"><ele>1771</ele></trkpt>
     <trkpt lat="48.934722" lon="19.576974"><ele>1767</ele></trkpt>
     <trkpt lat="48.934683" lon="19.577078"><ele>1765</ele></trkpt>
-    <trkpt lat="48.934623" lon="19.577103"><ele>1763</ele></trkpt>
     <trkpt lat="48.934424" lon="19.577146"><ele>1755</ele></trkpt>
     <trkpt lat="48.934327" lon="19.577018"><ele>1752</ele></trkpt>
     <trkpt lat="48.934255" lon="19.577071"><ele>1750</ele></trkpt>
@@ -925,11 +922,12 @@
     <trkpt lat="48.930165" lon="19.577159"><ele>1604</ele></trkpt>
     <trkpt lat="48.930082" lon="19.577106"><ele>1601</ele></trkpt>
     <trkpt lat="48.929978" lon="19.576939"><ele>1598</ele></trkpt>
-    <trkpt lat="48.929806" lon="19.576996"><ele>1592</ele></trkpt>
-    <trkpt lat="48.929603" lon="19.576939"><ele>1585</ele></trkpt>
-    <trkpt lat="48.929291" lon="19.576926"><ele>1574</ele></trkpt>
+    <trkpt lat="48.929871" lon="19.576996"><ele>1594</ele></trkpt>
+    <trkpt lat="48.929714" lon="19.576988"><ele>1589</ele></trkpt>
+    <trkpt lat="48.928616" lon="19.576768"><ele>1549</ele></trkpt>
     <trkpt lat="48.928399" lon="19.576709"><ele>1541</ele></trkpt>
     <trkpt lat="48.927805" lon="19.576233"><ele>1520</ele></trkpt>
+    <trkpt lat="48.927754" lon="19.576366"><ele>1519</ele></trkpt>
     <trkpt lat="48.927714" lon="19.576537"><ele>1518</ele></trkpt>
     <trkpt lat="48.927778" lon="19.576912"><ele>1518</ele></trkpt>
     <trkpt lat="48.928267" lon="19.578339"><ele>1524</ele></trkpt>
@@ -996,13 +994,7 @@
     <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
     <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
     <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
-    <trkpt lat="48.925618" lon="19.602216"><ele>1229</ele></trkpt>
-    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
-    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
-    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zadný dereš</name><desc>zadny-deres-tri-vody</desc><trkseg>
     <trkpt lat="48.963614" lon="19.569551"><ele>1209</ele></trkpt>

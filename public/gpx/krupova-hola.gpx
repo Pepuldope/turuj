@@ -628,10 +628,11 @@
     <trkpt lat="48.974971" lon="19.607381"><ele>1070</ele></trkpt>
     <trkpt lat="48.976097" lon="19.607281"><ele>1050</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Krúpova hoľa</name><desc>krupova-hola-srdiecko</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
+  <trk><name>Krúpova hoľa</name><desc>krupova-hola-srdiecko-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
@@ -857,19 +858,13 @@
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Krúpova hoľa</name><desc>krupova-hola-srdiecko-ina-cesta</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
     <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
     <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
-    <trkpt lat="48.925618" lon="19.602216"><ele>1229</ele></trkpt>
-    <trkpt lat="48.925977" lon="19.602234"><ele>1235</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Krúpova hoľa</name><desc>krupova-hola-srdiecko-ina-cesta-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
     <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
     <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
     <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
@@ -879,7 +874,6 @@
     <trkpt lat="48.928340" lon="19.603126"><ele>1276</ele></trkpt>
     <trkpt lat="48.928622" lon="19.603008"><ele>1279</ele></trkpt>
     <trkpt lat="48.928972" lon="19.602927"><ele>1286</ele></trkpt>
-    <trkpt lat="48.929175" lon="19.602960"><ele>1287</ele></trkpt>
     <trkpt lat="48.929845" lon="19.603169"><ele>1293</ele></trkpt>
     <trkpt lat="48.930637" lon="19.603777"><ele>1292</ele></trkpt>
     <trkpt lat="48.930842" lon="19.604033"><ele>1286</ele></trkpt>
@@ -1226,7 +1220,6 @@
     <trkpt lat="48.930842" lon="19.604033"><ele>1286</ele></trkpt>
     <trkpt lat="48.930637" lon="19.603777"><ele>1292</ele></trkpt>
     <trkpt lat="48.929845" lon="19.603169"><ele>1293</ele></trkpt>
-    <trkpt lat="48.929175" lon="19.602960"><ele>1287</ele></trkpt>
     <trkpt lat="48.928972" lon="19.602927"><ele>1286</ele></trkpt>
     <trkpt lat="48.928622" lon="19.603008"><ele>1279</ele></trkpt>
     <trkpt lat="48.928340" lon="19.603126"><ele>1276</ele></trkpt>
@@ -1236,14 +1229,7 @@
     <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
     <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
     <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
-    <trkpt lat="48.925977" lon="19.602234"><ele>1235</ele></trkpt>
-    <trkpt lat="48.925618" lon="19.602216"><ele>1229</ele></trkpt>
-    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
-    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
-    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
   <trk><name>Krúpova hoľa</name><desc>krupova-hola-trangoska-ina-cesta</desc><trkseg>
     <trkpt lat="48.925129" lon="19.610605"><ele>1130</ele></trkpt>

@@ -577,12 +577,10 @@
     <trkpt lat="49.386215" lon="19.468798"><ele>652</ele></trkpt>
     <trkpt lat="49.385788" lon="19.468875"><ele>653</ele></trkpt>
     <trkpt lat="49.384916" lon="19.469431"><ele>658</ele></trkpt>
+    <trkpt lat="49.384723" lon="19.469499"><ele>659</ele></trkpt>
     <trkpt lat="49.384567" lon="19.469524"><ele>661</ele></trkpt>
-    <trkpt lat="49.384571" lon="19.469717"><ele>661</ele></trkpt>
-    <trkpt lat="49.383721" lon="19.469368"><ele>668</ele></trkpt>
-    <trkpt lat="49.383766" lon="19.469150"><ele>665</ele></trkpt>
-    <trkpt lat="49.383433" lon="19.469075"><ele>668</ele></trkpt>
-    <trkpt lat="49.382990" lon="19.469055"><ele>671</ele></trkpt>
+    <trkpt lat="49.383936" lon="19.469215"><ele>665</ele></trkpt>
+    <trkpt lat="49.383632" lon="19.469112"><ele>667</ele></trkpt>
     <trkpt lat="49.382450" lon="19.469043"><ele>676</ele></trkpt>
     <trkpt lat="49.382291" lon="19.469081"><ele>678</ele></trkpt>
     <trkpt lat="49.381988" lon="19.469323"><ele>683</ele></trkpt>
@@ -918,12 +916,10 @@
     <trkpt lat="49.381988" lon="19.469323"><ele>683</ele></trkpt>
     <trkpt lat="49.382291" lon="19.469081"><ele>678</ele></trkpt>
     <trkpt lat="49.382450" lon="19.469043"><ele>676</ele></trkpt>
-    <trkpt lat="49.382990" lon="19.469055"><ele>671</ele></trkpt>
-    <trkpt lat="49.383433" lon="19.469075"><ele>668</ele></trkpt>
-    <trkpt lat="49.383766" lon="19.469150"><ele>665</ele></trkpt>
-    <trkpt lat="49.383721" lon="19.469368"><ele>668</ele></trkpt>
-    <trkpt lat="49.384571" lon="19.469717"><ele>661</ele></trkpt>
+    <trkpt lat="49.383632" lon="19.469112"><ele>667</ele></trkpt>
+    <trkpt lat="49.383936" lon="19.469215"><ele>665</ele></trkpt>
     <trkpt lat="49.384567" lon="19.469524"><ele>661</ele></trkpt>
+    <trkpt lat="49.384723" lon="19.469499"><ele>659</ele></trkpt>
     <trkpt lat="49.384916" lon="19.469431"><ele>658</ele></trkpt>
     <trkpt lat="49.385788" lon="19.468875"><ele>653</ele></trkpt>
     <trkpt lat="49.386215" lon="19.468798"><ele>652</ele></trkpt>

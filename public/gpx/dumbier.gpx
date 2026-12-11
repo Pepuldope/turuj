@@ -738,10 +738,11 @@
     <trkpt lat="48.974971" lon="19.607381"><ele>1070</ele></trkpt>
     <trkpt lat="48.976097" lon="19.607281"><ele>1050</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Ďumbier</name><desc>dumbier-srdiecko</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
+  <trk><name>Ďumbier</name><desc>dumbier-srdiecko-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
@@ -1018,19 +1019,13 @@
     <trkpt lat="48.925102" lon="19.601968"><ele>1222</ele></trkpt>
     <trkpt lat="48.924973" lon="19.602070"><ele>1218</ele></trkpt>
     <trkpt lat="48.924827" lon="19.602265"><ele>1213</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
+    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
+    <trkpt lat="48.925266" lon="19.602129"><ele>1223</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Ďumbier</name><desc>dumbier-srdiecko-ina-cesta</desc><trkseg>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
-    <trkpt lat="48.925170" lon="19.602155"><ele>1221</ele></trkpt>
-    <trkpt lat="48.925339" lon="19.602129"><ele>1225</ele></trkpt>
-    <trkpt lat="48.925618" lon="19.602216"><ele>1229</ele></trkpt>
+  <trk><name>Ďumbier</name><desc>dumbier-srdiecko-ina-cesta-2</desc><trkseg>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
     <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
     <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
     <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
@@ -1040,13 +1035,11 @@
     <trkpt lat="48.928340" lon="19.603126"><ele>1276</ele></trkpt>
     <trkpt lat="48.928622" lon="19.603008"><ele>1279</ele></trkpt>
     <trkpt lat="48.928972" lon="19.602927"><ele>1286</ele></trkpt>
-    <trkpt lat="48.929478" lon="19.603045"><ele>1291</ele></trkpt>
     <trkpt lat="48.929845" lon="19.603169"><ele>1293</ele></trkpt>
     <trkpt lat="48.930637" lon="19.603777"><ele>1292</ele></trkpt>
     <trkpt lat="48.930842" lon="19.604033"><ele>1286</ele></trkpt>
     <trkpt lat="48.930919" lon="19.604231"><ele>1283</ele></trkpt>
     <trkpt lat="48.931253" lon="19.604708"><ele>1288</ele></trkpt>
-    <trkpt lat="48.931367" lon="19.604950"><ele>1291</ele></trkpt>
     <trkpt lat="48.931383" lon="19.605043"><ele>1292</ele></trkpt>
     <trkpt lat="48.931285" lon="19.605135"><ele>1292</ele></trkpt>
     <trkpt lat="48.931151" lon="19.605173"><ele>1292</ele></trkpt>
@@ -1072,7 +1065,6 @@
     <trkpt lat="48.928767" lon="19.608642"><ele>1340</ele></trkpt>
     <trkpt lat="48.929182" lon="19.608521"><ele>1352</ele></trkpt>
     <trkpt lat="48.929608" lon="19.608250"><ele>1365</ele></trkpt>
-    <trkpt lat="48.930354" lon="19.608025"><ele>1389</ele></trkpt>
     <trkpt lat="48.930467" lon="19.608017"><ele>1392</ele></trkpt>
     <trkpt lat="48.930646" lon="19.608112"><ele>1398</ele></trkpt>
     <trkpt lat="48.930509" lon="19.608578"><ele>1407</ele></trkpt>
@@ -1409,7 +1401,6 @@
     <trkpt lat="48.930509" lon="19.608578"><ele>1407</ele></trkpt>
     <trkpt lat="48.930646" lon="19.608112"><ele>1398</ele></trkpt>
     <trkpt lat="48.930467" lon="19.608017"><ele>1392</ele></trkpt>
-    <trkpt lat="48.930354" lon="19.608025"><ele>1389</ele></trkpt>
     <trkpt lat="48.929608" lon="19.608250"><ele>1365</ele></trkpt>
     <trkpt lat="48.929182" lon="19.608521"><ele>1352</ele></trkpt>
     <trkpt lat="48.928767" lon="19.608642"><ele>1340</ele></trkpt>
@@ -1435,13 +1426,11 @@
     <trkpt lat="48.931151" lon="19.605173"><ele>1292</ele></trkpt>
     <trkpt lat="48.931285" lon="19.605135"><ele>1292</ele></trkpt>
     <trkpt lat="48.931383" lon="19.605043"><ele>1292</ele></trkpt>
-    <trkpt lat="48.931367" lon="19.604950"><ele>1291</ele></trkpt>
     <trkpt lat="48.931253" lon="19.604708"><ele>1288</ele></trkpt>
     <trkpt lat="48.930919" lon="19.604231"><ele>1283</ele></trkpt>
     <trkpt lat="48.930842" lon="19.604033"><ele>1286</ele></trkpt>
     <trkpt lat="48.930637" lon="19.603777"><ele>1292</ele></trkpt>
     <trkpt lat="48.929845" lon="19.603169"><ele>1293</ele></trkpt>
-    <trkpt lat="48.929478" lon="19.603045"><ele>1291</ele></trkpt>
     <trkpt lat="48.928972" lon="19.602927"><ele>1286</ele></trkpt>
     <trkpt lat="48.928622" lon="19.603008"><ele>1279</ele></trkpt>
     <trkpt lat="48.928340" lon="19.603126"><ele>1276</ele></trkpt>
@@ -1451,13 +1440,6 @@
     <trkpt lat="48.926870" lon="19.602792"><ele>1254</ele></trkpt>
     <trkpt lat="48.926606" lon="19.602633"><ele>1243</ele></trkpt>
     <trkpt lat="48.926161" lon="19.602271"><ele>1238</ele></trkpt>
-    <trkpt lat="48.925618" lon="19.602216"><ele>1229</ele></trkpt>
-    <trkpt lat="48.925339" lon="19.602129"><ele>1225</ele></trkpt>
-    <trkpt lat="48.925170" lon="19.602155"><ele>1221</ele></trkpt>
-    <trkpt lat="48.924912" lon="19.602292"><ele>1214</ele></trkpt>
-    <trkpt lat="48.924676" lon="19.602310"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924178" lon="19.602466"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924087" lon="19.602554"><ele>1210</ele></trkpt>
-    <trkpt lat="48.924067" lon="19.602686"><ele>1209</ele></trkpt>
+    <trkpt lat="48.925520" lon="19.602196"><ele>1227</ele></trkpt>
   </trkseg></trk>
 </gpx>

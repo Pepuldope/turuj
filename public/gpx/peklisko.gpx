@@ -4,10 +4,12 @@
   <trk><name>Peklisko</name><desc>peklisko</desc><trkseg>
     <trkpt lat="48.786158" lon="20.597979"><ele>632</ele></trkpt>
     <trkpt lat="48.786099" lon="20.597900"><ele>633</ele></trkpt>
-    <trkpt lat="48.786052" lon="20.597705"><ele>633</ele></trkpt>
-    <trkpt lat="48.785882" lon="20.596574"><ele>637</ele></trkpt>
-    <trkpt lat="48.786536" lon="20.594526"><ele>646</ele></trkpt>
-    <trkpt lat="48.786595" lon="20.594203"><ele>648</ele></trkpt>
+    <trkpt lat="48.786128" lon="20.597866"><ele>632</ele></trkpt>
+    <trkpt lat="48.785924" lon="20.596774"><ele>636</ele></trkpt>
+    <trkpt lat="48.785913" lon="20.596524"><ele>638</ele></trkpt>
+    <trkpt lat="48.786257" lon="20.595522"><ele>642</ele></trkpt>
+    <trkpt lat="48.786253" lon="20.595448"><ele>643</ele></trkpt>
+    <trkpt lat="48.786564" lon="20.594407"><ele>646</ele></trkpt>
     <trkpt lat="48.786738" lon="20.592910"><ele>657</ele></trkpt>
     <trkpt lat="48.786873" lon="20.592335"><ele>658</ele></trkpt>
     <trkpt lat="48.786945" lon="20.591726"><ele>662</ele></trkpt>
@@ -345,10 +347,12 @@
     <trkpt lat="48.786945" lon="20.591726"><ele>662</ele></trkpt>
     <trkpt lat="48.786873" lon="20.592335"><ele>658</ele></trkpt>
     <trkpt lat="48.786738" lon="20.592910"><ele>657</ele></trkpt>
-    <trkpt lat="48.786595" lon="20.594203"><ele>648</ele></trkpt>
-    <trkpt lat="48.786536" lon="20.594526"><ele>646</ele></trkpt>
-    <trkpt lat="48.785882" lon="20.596574"><ele>637</ele></trkpt>
-    <trkpt lat="48.786052" lon="20.597705"><ele>633</ele></trkpt>
+    <trkpt lat="48.786564" lon="20.594407"><ele>646</ele></trkpt>
+    <trkpt lat="48.786253" lon="20.595448"><ele>643</ele></trkpt>
+    <trkpt lat="48.786257" lon="20.595522"><ele>642</ele></trkpt>
+    <trkpt lat="48.785913" lon="20.596524"><ele>638</ele></trkpt>
+    <trkpt lat="48.785924" lon="20.596774"><ele>636</ele></trkpt>
+    <trkpt lat="48.786128" lon="20.597866"><ele>632</ele></trkpt>
     <trkpt lat="48.786099" lon="20.597900"><ele>633</ele></trkpt>
     <trkpt lat="48.786158" lon="20.597979"><ele>632</ele></trkpt>
   </trkseg></trk>

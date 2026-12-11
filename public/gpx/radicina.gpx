@@ -3,18 +3,19 @@
   <metadata><name>Radičiná</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Radičiná</name><desc>radicina</desc><trkseg>
     <trkpt lat="49.086455" lon="19.281221"><ele>475</ele></trkpt>
-    <trkpt lat="49.086506" lon="19.280744"><ele>472</ele></trkpt>
-    <trkpt lat="49.086866" lon="19.279758"><ele>473</ele></trkpt>
-    <trkpt lat="49.086840" lon="19.279737"><ele>473</ele></trkpt>
-    <trkpt lat="49.087238" lon="19.278671"><ele>473</ele></trkpt>
-    <trkpt lat="49.088253" lon="19.276224"><ele>472</ele></trkpt>
+    <trkpt lat="49.086526" lon="19.280677"><ele>472</ele></trkpt>
+    <trkpt lat="49.087232" lon="19.278779"><ele>473</ele></trkpt>
+    <trkpt lat="49.088240" lon="19.276346"><ele>471</ele></trkpt>
+    <trkpt lat="49.088304" lon="19.276216"><ele>472</ele></trkpt>
     <trkpt lat="49.088679" lon="19.276221"><ele>474</ele></trkpt>
-    <trkpt lat="49.088777" lon="19.276133"><ele>474</ele></trkpt>
-    <trkpt lat="49.088853" lon="19.275981"><ele>475</ele></trkpt>
-    <trkpt lat="49.088946" lon="19.275645"><ele>476</ele></trkpt>
-    <trkpt lat="49.088994" lon="19.275303"><ele>478</ele></trkpt>
-    <trkpt lat="49.089015" lon="19.274153"><ele>481</ele></trkpt>
-    <trkpt lat="49.089050" lon="19.273901"><ele>478</ele></trkpt>
+    <trkpt lat="49.088827" lon="19.276042"><ele>475</ele></trkpt>
+    <trkpt lat="49.088963" lon="19.275546"><ele>477</ele></trkpt>
+    <trkpt lat="49.089016" lon="19.274795"><ele>481</ele></trkpt>
+    <trkpt lat="49.089260" lon="19.274721"><ele>487</ele></trkpt>
+    <trkpt lat="49.089533" lon="19.274836"><ele>492</ele></trkpt>
+    <trkpt lat="49.089601" lon="19.274517"><ele>491</ele></trkpt>
+    <trkpt lat="49.089778" lon="19.273945"><ele>486</ele></trkpt>
+    <trkpt lat="49.089772" lon="19.273847"><ele>485</ele></trkpt>
     <trkpt lat="49.089723" lon="19.273758"><ele>484</ele></trkpt>
     <trkpt lat="49.090631" lon="19.272873"><ele>493</ele></trkpt>
     <trkpt lat="49.090823" lon="19.272367"><ele>491</ele></trkpt>
@@ -206,18 +207,19 @@
     <trkpt lat="49.090823" lon="19.272367"><ele>491</ele></trkpt>
     <trkpt lat="49.090631" lon="19.272873"><ele>493</ele></trkpt>
     <trkpt lat="49.089723" lon="19.273758"><ele>484</ele></trkpt>
-    <trkpt lat="49.089050" lon="19.273901"><ele>478</ele></trkpt>
-    <trkpt lat="49.089015" lon="19.274153"><ele>481</ele></trkpt>
-    <trkpt lat="49.088994" lon="19.275303"><ele>478</ele></trkpt>
-    <trkpt lat="49.088946" lon="19.275645"><ele>476</ele></trkpt>
-    <trkpt lat="49.088853" lon="19.275981"><ele>475</ele></trkpt>
-    <trkpt lat="49.088777" lon="19.276133"><ele>474</ele></trkpt>
+    <trkpt lat="49.089772" lon="19.273847"><ele>485</ele></trkpt>
+    <trkpt lat="49.089778" lon="19.273945"><ele>486</ele></trkpt>
+    <trkpt lat="49.089601" lon="19.274517"><ele>491</ele></trkpt>
+    <trkpt lat="49.089533" lon="19.274836"><ele>492</ele></trkpt>
+    <trkpt lat="49.089260" lon="19.274721"><ele>487</ele></trkpt>
+    <trkpt lat="49.089016" lon="19.274795"><ele>481</ele></trkpt>
+    <trkpt lat="49.088963" lon="19.275546"><ele>477</ele></trkpt>
+    <trkpt lat="49.088827" lon="19.276042"><ele>475</ele></trkpt>
     <trkpt lat="49.088679" lon="19.276221"><ele>474</ele></trkpt>
-    <trkpt lat="49.088253" lon="19.276224"><ele>472</ele></trkpt>
-    <trkpt lat="49.087238" lon="19.278671"><ele>473</ele></trkpt>
-    <trkpt lat="49.086840" lon="19.279737"><ele>473</ele></trkpt>
-    <trkpt lat="49.086866" lon="19.279758"><ele>473</ele></trkpt>
-    <trkpt lat="49.086506" lon="19.280744"><ele>472</ele></trkpt>
+    <trkpt lat="49.088304" lon="19.276216"><ele>472</ele></trkpt>
+    <trkpt lat="49.088240" lon="19.276346"><ele>471</ele></trkpt>
+    <trkpt lat="49.087232" lon="19.278779"><ele>473</ele></trkpt>
+    <trkpt lat="49.086526" lon="19.280677"><ele>472</ele></trkpt>
     <trkpt lat="49.086455" lon="19.281221"><ele>475</ele></trkpt>
   </trkseg></trk>
 </gpx>

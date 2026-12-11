@@ -179,13 +179,9 @@
   <trk><name>Vojtov vrch</name><desc>vojtov-vrch-cadca-pod-zarcom</desc><trkseg>
     <trkpt lat="49.436223" lon="18.789786"><ele>429</ele></trkpt>
     <trkpt lat="49.436229" lon="18.789833"><ele>429</ele></trkpt>
-    <trkpt lat="49.435669" lon="18.789957"><ele>437</ele></trkpt>
-    <trkpt lat="49.435654" lon="18.790011"><ele>438</ele></trkpt>
-    <trkpt lat="49.434984" lon="18.789906"><ele>439</ele></trkpt>
-    <trkpt lat="49.434845" lon="18.789970"><ele>439</ele></trkpt>
-    <trkpt lat="49.434828" lon="18.789919"><ele>439</ele></trkpt>
-    <trkpt lat="49.434641" lon="18.790021"><ele>440</ele></trkpt>
-    <trkpt lat="49.434604" lon="18.789948"><ele>441</ele></trkpt>
+    <trkpt lat="49.435764" lon="18.789962"><ele>436</ele></trkpt>
+    <trkpt lat="49.434830" lon="18.789788"><ele>440</ele></trkpt>
+    <trkpt lat="49.434577" lon="18.789950"><ele>441</ele></trkpt>
     <trkpt lat="49.434267" lon="18.789804"><ele>450</ele></trkpt>
     <trkpt lat="49.433975" lon="18.789767"><ele>454</ele></trkpt>
     <trkpt lat="49.430418" lon="18.790282"><ele>478</ele></trkpt>
@@ -433,13 +429,9 @@
     <trkpt lat="49.430418" lon="18.790282"><ele>478</ele></trkpt>
     <trkpt lat="49.433975" lon="18.789767"><ele>454</ele></trkpt>
     <trkpt lat="49.434267" lon="18.789804"><ele>450</ele></trkpt>
-    <trkpt lat="49.434604" lon="18.789948"><ele>441</ele></trkpt>
-    <trkpt lat="49.434641" lon="18.790021"><ele>440</ele></trkpt>
-    <trkpt lat="49.434828" lon="18.789919"><ele>439</ele></trkpt>
-    <trkpt lat="49.434845" lon="18.789970"><ele>439</ele></trkpt>
-    <trkpt lat="49.434984" lon="18.789906"><ele>439</ele></trkpt>
-    <trkpt lat="49.435654" lon="18.790011"><ele>438</ele></trkpt>
-    <trkpt lat="49.435669" lon="18.789957"><ele>437</ele></trkpt>
+    <trkpt lat="49.434577" lon="18.789950"><ele>441</ele></trkpt>
+    <trkpt lat="49.434830" lon="18.789788"><ele>440</ele></trkpt>
+    <trkpt lat="49.435764" lon="18.789962"><ele>436</ele></trkpt>
     <trkpt lat="49.436229" lon="18.789833"><ele>429</ele></trkpt>
     <trkpt lat="49.436223" lon="18.789786"><ele>429</ele></trkpt>
   </trkseg></trk>
@@ -682,15 +674,11 @@
   </trkseg></trk>
   <trk><name>Vojtov vrch</name><desc>vojtov-vrch-zeleznicna-stanica-ina-cesta</desc><trkseg>
     <trkpt lat="49.381359" lon="18.835414"><ele>383</ele></trkpt>
-    <trkpt lat="49.381388" lon="18.835677"><ele>383</ele></trkpt>
-    <trkpt lat="49.381544" lon="18.835616"><ele>383</ele></trkpt>
-    <trkpt lat="49.382252" lon="18.835263"><ele>383</ele></trkpt>
-    <trkpt lat="49.384292" lon="18.833971"><ele>384</ele></trkpt>
-    <trkpt lat="49.384645" lon="18.833868"><ele>385</ele></trkpt>
-    <trkpt lat="49.385048" lon="18.833923"><ele>385</ele></trkpt>
-    <trkpt lat="49.385171" lon="18.833641"><ele>383</ele></trkpt>
-    <trkpt lat="49.385170" lon="18.833562"><ele>383</ele></trkpt>
-    <trkpt lat="49.385000" lon="18.833273"><ele>384</ele></trkpt>
+    <trkpt lat="49.381290" lon="18.834930"><ele>385</ele></trkpt>
+    <trkpt lat="49.381410" lon="18.834823"><ele>385</ele></trkpt>
+    <trkpt lat="49.381794" lon="18.834662"><ele>385</ele></trkpt>
+    <trkpt lat="49.382281" lon="18.834375"><ele>383</ele></trkpt>
+    <trkpt lat="49.384201" lon="18.833148"><ele>386</ele></trkpt>
     <trkpt lat="49.384797" lon="18.832677"><ele>384</ele></trkpt>
     <trkpt lat="49.385543" lon="18.831998"><ele>387</ele></trkpt>
     <trkpt lat="49.385863" lon="18.831843"><ele>389</ele></trkpt>
@@ -894,15 +882,11 @@
     <trkpt lat="49.385863" lon="18.831843"><ele>389</ele></trkpt>
     <trkpt lat="49.385543" lon="18.831998"><ele>387</ele></trkpt>
     <trkpt lat="49.384797" lon="18.832677"><ele>384</ele></trkpt>
-    <trkpt lat="49.385000" lon="18.833273"><ele>384</ele></trkpt>
-    <trkpt lat="49.385170" lon="18.833562"><ele>383</ele></trkpt>
-    <trkpt lat="49.385171" lon="18.833641"><ele>383</ele></trkpt>
-    <trkpt lat="49.385048" lon="18.833923"><ele>385</ele></trkpt>
-    <trkpt lat="49.384645" lon="18.833868"><ele>385</ele></trkpt>
-    <trkpt lat="49.384292" lon="18.833971"><ele>384</ele></trkpt>
-    <trkpt lat="49.382252" lon="18.835263"><ele>383</ele></trkpt>
-    <trkpt lat="49.381544" lon="18.835616"><ele>383</ele></trkpt>
-    <trkpt lat="49.381388" lon="18.835677"><ele>383</ele></trkpt>
+    <trkpt lat="49.384201" lon="18.833148"><ele>386</ele></trkpt>
+    <trkpt lat="49.382281" lon="18.834375"><ele>383</ele></trkpt>
+    <trkpt lat="49.381794" lon="18.834662"><ele>385</ele></trkpt>
+    <trkpt lat="49.381410" lon="18.834823"><ele>385</ele></trkpt>
+    <trkpt lat="49.381290" lon="18.834930"><ele>385</ele></trkpt>
     <trkpt lat="49.381359" lon="18.835414"><ele>383</ele></trkpt>
   </trkseg></trk>
 </gpx>

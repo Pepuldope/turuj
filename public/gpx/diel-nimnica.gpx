@@ -93,19 +93,13 @@
   <trk><name>Diel (Nimnica)</name><desc>diel-nimnica-nimnica-kupele-ina-cesta</desc><trkseg>
     <trkpt lat="49.129248" lon="18.372672"><ele>295</ele></trkpt>
     <trkpt lat="49.129370" lon="18.372640"><ele>296</ele></trkpt>
-    <trkpt lat="49.129683" lon="18.373139"><ele>300</ele></trkpt>
-    <trkpt lat="49.129687" lon="18.373210"><ele>300</ele></trkpt>
-    <trkpt lat="49.129777" lon="18.373358"><ele>301</ele></trkpt>
     <trkpt lat="49.129904" lon="18.373540"><ele>299</ele></trkpt>
     <trkpt lat="49.130124" lon="18.373739"><ele>300</ele></trkpt>
     <trkpt lat="49.130260" lon="18.373775"><ele>303</ele></trkpt>
-    <trkpt lat="49.130303" lon="18.373837"><ele>302</ele></trkpt>
-    <trkpt lat="49.130532" lon="18.373810"><ele>307</ele></trkpt>
-    <trkpt lat="49.130576" lon="18.373736"><ele>308</ele></trkpt>
-    <trkpt lat="49.130970" lon="18.373874"><ele>313</ele></trkpt>
-    <trkpt lat="49.131597" lon="18.374557"><ele>316</ele></trkpt>
-    <trkpt lat="49.132130" lon="18.374919"><ele>320</ele></trkpt>
-    <trkpt lat="49.132293" lon="18.374969"><ele>322</ele></trkpt>
+    <trkpt lat="49.130699" lon="18.374322"><ele>304</ele></trkpt>
+    <trkpt lat="49.132067" lon="18.375230"><ele>311</ele></trkpt>
+    <trkpt lat="49.132357" lon="18.375342"><ele>314</ele></trkpt>
+    <trkpt lat="49.132511" lon="18.375339"><ele>317</ele></trkpt>
     <trkpt lat="49.132939" lon="18.374800"><ele>340</ele></trkpt>
     <trkpt lat="49.133274" lon="18.374583"><ele>344</ele></trkpt>
     <trkpt lat="49.133594" lon="18.374458"><ele>346</ele></trkpt>
@@ -171,31 +165,26 @@
     <trkpt lat="49.133594" lon="18.374458"><ele>346</ele></trkpt>
     <trkpt lat="49.133274" lon="18.374583"><ele>344</ele></trkpt>
     <trkpt lat="49.132939" lon="18.374800"><ele>340</ele></trkpt>
-    <trkpt lat="49.132293" lon="18.374969"><ele>322</ele></trkpt>
-    <trkpt lat="49.132130" lon="18.374919"><ele>320</ele></trkpt>
-    <trkpt lat="49.131597" lon="18.374557"><ele>316</ele></trkpt>
-    <trkpt lat="49.130970" lon="18.373874"><ele>313</ele></trkpt>
-    <trkpt lat="49.130576" lon="18.373736"><ele>308</ele></trkpt>
-    <trkpt lat="49.130532" lon="18.373810"><ele>307</ele></trkpt>
-    <trkpt lat="49.130303" lon="18.373837"><ele>302</ele></trkpt>
+    <trkpt lat="49.132511" lon="18.375339"><ele>317</ele></trkpt>
+    <trkpt lat="49.132357" lon="18.375342"><ele>314</ele></trkpt>
+    <trkpt lat="49.132067" lon="18.375230"><ele>311</ele></trkpt>
+    <trkpt lat="49.130699" lon="18.374322"><ele>304</ele></trkpt>
     <trkpt lat="49.130260" lon="18.373775"><ele>303</ele></trkpt>
     <trkpt lat="49.130124" lon="18.373739"><ele>300</ele></trkpt>
     <trkpt lat="49.129904" lon="18.373540"><ele>299</ele></trkpt>
-    <trkpt lat="49.129777" lon="18.373358"><ele>301</ele></trkpt>
-    <trkpt lat="49.129687" lon="18.373210"><ele>300</ele></trkpt>
-    <trkpt lat="49.129683" lon="18.373139"><ele>300</ele></trkpt>
     <trkpt lat="49.129370" lon="18.372640"><ele>296</ele></trkpt>
     <trkpt lat="49.129248" lon="18.372672"><ele>295</ele></trkpt>
   </trkseg></trk>
   <trk><name>Diel (Nimnica)</name><desc>diel-nimnica-udica</desc><trkseg>
     <trkpt lat="49.165850" lon="18.402030"><ele>288</ele></trkpt>
-    <trkpt lat="49.165895" lon="18.401902"><ele>287</ele></trkpt>
-    <trkpt lat="49.165666" lon="18.401627"><ele>287</ele></trkpt>
-    <trkpt lat="49.165534" lon="18.401394"><ele>286</ele></trkpt>
-    <trkpt lat="49.165480" lon="18.401157"><ele>286</ele></trkpt>
-    <trkpt lat="49.165400" lon="18.400481"><ele>286</ele></trkpt>
-    <trkpt lat="49.165260" lon="18.400198"><ele>286</ele></trkpt>
-    <trkpt lat="49.165142" lon="18.400043"><ele>287</ele></trkpt>
+    <trkpt lat="49.165504" lon="18.401422"><ele>286</ele></trkpt>
+    <trkpt lat="49.165463" lon="18.401268"><ele>286</ele></trkpt>
+    <trkpt lat="49.165382" lon="18.400588"><ele>286</ele></trkpt>
+    <trkpt lat="49.165443" lon="18.400555"><ele>285</ele></trkpt>
+    <trkpt lat="49.165442" lon="18.400410"><ele>285</ele></trkpt>
+    <trkpt lat="49.165361" lon="18.400292"><ele>286</ele></trkpt>
+    <trkpt lat="49.165170" lon="18.399816"><ele>285</ele></trkpt>
+    <trkpt lat="49.165095" lon="18.399830"><ele>285</ele></trkpt>
     <trkpt lat="49.164992" lon="18.399307"><ele>285</ele></trkpt>
     <trkpt lat="49.164907" lon="18.399095"><ele>286</ele></trkpt>
     <trkpt lat="49.164634" lon="18.398709"><ele>288</ele></trkpt>
@@ -441,13 +430,14 @@
     <trkpt lat="49.164634" lon="18.398709"><ele>288</ele></trkpt>
     <trkpt lat="49.164907" lon="18.399095"><ele>286</ele></trkpt>
     <trkpt lat="49.164992" lon="18.399307"><ele>285</ele></trkpt>
-    <trkpt lat="49.165142" lon="18.400043"><ele>287</ele></trkpt>
-    <trkpt lat="49.165260" lon="18.400198"><ele>286</ele></trkpt>
-    <trkpt lat="49.165400" lon="18.400481"><ele>286</ele></trkpt>
-    <trkpt lat="49.165480" lon="18.401157"><ele>286</ele></trkpt>
-    <trkpt lat="49.165534" lon="18.401394"><ele>286</ele></trkpt>
-    <trkpt lat="49.165666" lon="18.401627"><ele>287</ele></trkpt>
-    <trkpt lat="49.165895" lon="18.401902"><ele>287</ele></trkpt>
+    <trkpt lat="49.165095" lon="18.399830"><ele>285</ele></trkpt>
+    <trkpt lat="49.165170" lon="18.399816"><ele>285</ele></trkpt>
+    <trkpt lat="49.165361" lon="18.400292"><ele>286</ele></trkpt>
+    <trkpt lat="49.165442" lon="18.400410"><ele>285</ele></trkpt>
+    <trkpt lat="49.165443" lon="18.400555"><ele>285</ele></trkpt>
+    <trkpt lat="49.165382" lon="18.400588"><ele>286</ele></trkpt>
+    <trkpt lat="49.165463" lon="18.401268"><ele>286</ele></trkpt>
+    <trkpt lat="49.165504" lon="18.401422"><ele>286</ele></trkpt>
     <trkpt lat="49.165850" lon="18.402030"><ele>288</ele></trkpt>
   </trkseg></trk>
 </gpx>

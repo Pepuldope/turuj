@@ -70,12 +70,23 @@
     <trkpt lat="48.345527" lon="17.098205"><ele>234</ele></trkpt>
     <trkpt lat="48.348019" lon="17.098185"><ele>231</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Lozornianske breziny</name><desc>lozornianske-breziny-kosarisko</desc><trkseg>
-    <trkpt lat="48.288671" lon="17.125378"><ele>410</ele></trkpt>
-    <trkpt lat="48.291037" lon="17.126304"><ele>429</ele></trkpt>
-    <trkpt lat="48.292642" lon="17.126530"><ele>429</ele></trkpt>
-    <trkpt lat="48.293165" lon="17.126439"><ele>421</ele></trkpt>
-    <trkpt lat="48.293641" lon="17.126452"><ele>433</ele></trkpt>
+  <trk><name>Lozornianske breziny</name><desc>lozornianske-breziny-kosarisko-2</desc><trkseg>
+    <trkpt lat="48.288384" lon="17.125926"><ele>408</ele></trkpt>
+    <trkpt lat="48.288378" lon="17.126102"><ele>410</ele></trkpt>
+    <trkpt lat="48.288128" lon="17.126907"><ele>421</ele></trkpt>
+    <trkpt lat="48.288200" lon="17.127196"><ele>432</ele></trkpt>
+    <trkpt lat="48.288200" lon="17.127346"><ele>436</ele></trkpt>
+    <trkpt lat="48.288666" lon="17.127054"><ele>441</ele></trkpt>
+    <trkpt lat="48.289383" lon="17.126892"><ele>441</ele></trkpt>
+    <trkpt lat="48.290261" lon="17.126981"><ele>441</ele></trkpt>
+    <trkpt lat="48.290640" lon="17.127125"><ele>441</ele></trkpt>
+    <trkpt lat="48.291206" lon="17.126972"><ele>437</ele></trkpt>
+    <trkpt lat="48.291798" lon="17.127001"><ele>440</ele></trkpt>
+    <trkpt lat="48.292279" lon="17.127112"><ele>442</ele></trkpt>
+    <trkpt lat="48.292945" lon="17.127119"><ele>443</ele></trkpt>
+    <trkpt lat="48.293374" lon="17.126966"><ele>444</ele></trkpt>
+    <trkpt lat="48.293663" lon="17.126939"><ele>448</ele></trkpt>
+    <trkpt lat="48.293705" lon="17.126483"><ele>434</ele></trkpt>
     <trkpt lat="48.294080" lon="17.126720"><ele>439</ele></trkpt>
     <trkpt lat="48.294332" lon="17.126957"><ele>442</ele></trkpt>
     <trkpt lat="48.294857" lon="17.127117"><ele>445</ele></trkpt>
@@ -345,11 +356,22 @@
     <trkpt lat="48.294857" lon="17.127117"><ele>445</ele></trkpt>
     <trkpt lat="48.294332" lon="17.126957"><ele>442</ele></trkpt>
     <trkpt lat="48.294080" lon="17.126720"><ele>439</ele></trkpt>
-    <trkpt lat="48.293641" lon="17.126452"><ele>433</ele></trkpt>
-    <trkpt lat="48.293165" lon="17.126439"><ele>421</ele></trkpt>
-    <trkpt lat="48.292642" lon="17.126530"><ele>429</ele></trkpt>
-    <trkpt lat="48.291037" lon="17.126304"><ele>429</ele></trkpt>
-    <trkpt lat="48.288671" lon="17.125378"><ele>410</ele></trkpt>
+    <trkpt lat="48.293705" lon="17.126483"><ele>434</ele></trkpt>
+    <trkpt lat="48.293663" lon="17.126939"><ele>448</ele></trkpt>
+    <trkpt lat="48.293374" lon="17.126966"><ele>444</ele></trkpt>
+    <trkpt lat="48.292945" lon="17.127119"><ele>443</ele></trkpt>
+    <trkpt lat="48.292279" lon="17.127112"><ele>442</ele></trkpt>
+    <trkpt lat="48.291798" lon="17.127001"><ele>440</ele></trkpt>
+    <trkpt lat="48.291206" lon="17.126972"><ele>437</ele></trkpt>
+    <trkpt lat="48.290640" lon="17.127125"><ele>441</ele></trkpt>
+    <trkpt lat="48.290261" lon="17.126981"><ele>441</ele></trkpt>
+    <trkpt lat="48.289383" lon="17.126892"><ele>441</ele></trkpt>
+    <trkpt lat="48.288666" lon="17.127054"><ele>441</ele></trkpt>
+    <trkpt lat="48.288200" lon="17.127346"><ele>436</ele></trkpt>
+    <trkpt lat="48.288200" lon="17.127196"><ele>432</ele></trkpt>
+    <trkpt lat="48.288128" lon="17.126907"><ele>421</ele></trkpt>
+    <trkpt lat="48.288378" lon="17.126102"><ele>410</ele></trkpt>
+    <trkpt lat="48.288384" lon="17.125926"><ele>408</ele></trkpt>
   </trkseg></trk>
   <trk><name>Lozornianske breziny</name><desc>lozornianske-breziny-rusniaky</desc><trkseg>
     <trkpt lat="48.324927" lon="17.072630"><ele>232</ele></trkpt>

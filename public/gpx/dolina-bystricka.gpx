@@ -3,8 +3,9 @@
   <metadata><name>Dolina Bystrička</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Dolina Bystrička</name><desc>dolina-bystricka</desc><trkseg>
     <trkpt lat="49.176303" lon="19.133457"><ele>451</ele></trkpt>
-    <trkpt lat="49.176624" lon="19.133370"><ele>457</ele></trkpt>
-    <trkpt lat="49.176808" lon="19.133153"><ele>457</ele></trkpt>
+    <trkpt lat="49.176586" lon="19.133287"><ele>455</ele></trkpt>
+    <trkpt lat="49.176712" lon="19.133119"><ele>456</ele></trkpt>
+    <trkpt lat="49.176845" lon="19.133028"><ele>456</ele></trkpt>
     <trkpt lat="49.176917" lon="19.132749"><ele>456</ele></trkpt>
     <trkpt lat="49.177004" lon="19.132041"><ele>464</ele></trkpt>
     <trkpt lat="49.177115" lon="19.131447"><ele>472</ele></trkpt>
@@ -174,8 +175,9 @@
     <trkpt lat="49.177115" lon="19.131447"><ele>472</ele></trkpt>
     <trkpt lat="49.177004" lon="19.132041"><ele>464</ele></trkpt>
     <trkpt lat="49.176917" lon="19.132749"><ele>456</ele></trkpt>
-    <trkpt lat="49.176808" lon="19.133153"><ele>457</ele></trkpt>
-    <trkpt lat="49.176624" lon="19.133370"><ele>457</ele></trkpt>
+    <trkpt lat="49.176845" lon="19.133028"><ele>456</ele></trkpt>
+    <trkpt lat="49.176712" lon="19.133119"><ele>456</ele></trkpt>
+    <trkpt lat="49.176586" lon="19.133287"><ele>455</ele></trkpt>
     <trkpt lat="49.176303" lon="19.133457"><ele>451</ele></trkpt>
   </trkseg></trk>
   <trk><name>Dolina Bystrička</name><desc>dolina-bystricka-petrova-janosikov-dvor</desc><trkseg>

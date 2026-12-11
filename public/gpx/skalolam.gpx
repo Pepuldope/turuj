@@ -3,10 +3,12 @@
   <metadata><name>Skalolam</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Skalolam</name><desc>skalolam</desc><trkseg>
     <trkpt lat="48.763189" lon="19.275626"><ele>373</ele></trkpt>
-    <trkpt lat="48.763389" lon="19.275815"><ele>374</ele></trkpt>
-    <trkpt lat="48.763471" lon="19.275952"><ele>373</ele></trkpt>
-    <trkpt lat="48.763887" lon="19.276830"><ele>373</ele></trkpt>
-    <trkpt lat="48.764316" lon="19.277844"><ele>374</ele></trkpt>
+    <trkpt lat="48.763423" lon="19.275862"><ele>374</ele></trkpt>
+    <trkpt lat="48.763393" lon="19.275891"><ele>373</ele></trkpt>
+    <trkpt lat="48.763852" lon="19.276838"><ele>373</ele></trkpt>
+    <trkpt lat="48.764229" lon="19.277732"><ele>374</ele></trkpt>
+    <trkpt lat="48.764066" lon="19.277850"><ele>374</ele></trkpt>
+    <trkpt lat="48.764037" lon="19.278008"><ele>375</ele></trkpt>
     <trkpt lat="48.763838" lon="19.278132"><ele>374</ele></trkpt>
     <trkpt lat="48.763250" lon="19.278655"><ele>373</ele></trkpt>
     <trkpt lat="48.763045" lon="19.278891"><ele>373</ele></trkpt>
@@ -176,15 +178,23 @@
     <trkpt lat="48.763045" lon="19.278891"><ele>373</ele></trkpt>
     <trkpt lat="48.763250" lon="19.278655"><ele>373</ele></trkpt>
     <trkpt lat="48.763838" lon="19.278132"><ele>374</ele></trkpt>
-    <trkpt lat="48.764316" lon="19.277844"><ele>374</ele></trkpt>
-    <trkpt lat="48.763887" lon="19.276830"><ele>373</ele></trkpt>
-    <trkpt lat="48.763471" lon="19.275952"><ele>373</ele></trkpt>
-    <trkpt lat="48.763389" lon="19.275815"><ele>374</ele></trkpt>
+    <trkpt lat="48.764037" lon="19.278008"><ele>375</ele></trkpt>
+    <trkpt lat="48.764066" lon="19.277850"><ele>374</ele></trkpt>
+    <trkpt lat="48.764229" lon="19.277732"><ele>374</ele></trkpt>
+    <trkpt lat="48.763852" lon="19.276838"><ele>373</ele></trkpt>
+    <trkpt lat="48.763393" lon="19.275891"><ele>373</ele></trkpt>
+    <trkpt lat="48.763423" lon="19.275862"><ele>374</ele></trkpt>
     <trkpt lat="48.763189" lon="19.275626"><ele>373</ele></trkpt>
   </trkseg></trk>
   <trk><name>Skalolam</name><desc>skalolam-lubietova</desc><trkseg>
     <trkpt lat="48.746172" lon="19.362557"><ele>473</ele></trkpt>
-    <trkpt lat="48.746396" lon="19.361391"><ele>471</ele></trkpt>
+    <trkpt lat="48.746191" lon="19.362461"><ele>473</ele></trkpt>
+    <trkpt lat="48.746149" lon="19.362440"><ele>472</ele></trkpt>
+    <trkpt lat="48.746196" lon="19.362198"><ele>473</ele></trkpt>
+    <trkpt lat="48.745960" lon="19.362072"><ele>470</ele></trkpt>
+    <trkpt lat="48.746084" lon="19.361320"><ele>471</ele></trkpt>
+    <trkpt lat="48.745982" lon="19.361091"><ele>470</ele></trkpt>
+    <trkpt lat="48.746061" lon="19.360924"><ele>470</ele></trkpt>
     <trkpt lat="48.745461" lon="19.360014"><ele>469</ele></trkpt>
     <trkpt lat="48.745054" lon="19.359984"><ele>470</ele></trkpt>
     <trkpt lat="48.744877" lon="19.359823"><ele>469</ele></trkpt>
@@ -220,13 +230,19 @@
     <trkpt lat="48.746131" lon="19.343843"><ele>601</ele></trkpt>
     <trkpt lat="48.745688" lon="19.342741"><ele>604</ele></trkpt>
     <trkpt lat="48.745018" lon="19.341711"><ele>613</ele></trkpt>
-    <trkpt lat="48.745674" lon="19.340330"><ele>622</ele></trkpt>
-    <trkpt lat="48.746112" lon="19.338614"><ele>627</ele></trkpt>
-    <trkpt lat="48.746483" lon="19.337917"><ele>630</ele></trkpt>
-    <trkpt lat="48.746744" lon="19.337656"><ele>629</ele></trkpt>
-    <trkpt lat="48.746905" lon="19.337551"><ele>630</ele></trkpt>
-    <trkpt lat="48.747482" lon="19.337276"><ele>633</ele></trkpt>
-    <trkpt lat="48.747965" lon="19.337414"><ele>637</ele></trkpt>
+    <trkpt lat="48.745176" lon="19.341333"><ele>613</ele></trkpt>
+    <trkpt lat="48.745582" lon="19.340531"><ele>620</ele></trkpt>
+    <trkpt lat="48.745940" lon="19.340377"><ele>627</ele></trkpt>
+    <trkpt lat="48.746287" lon="19.340154"><ele>636</ele></trkpt>
+    <trkpt lat="48.746491" lon="19.339866"><ele>640</ele></trkpt>
+    <trkpt lat="48.746659" lon="19.339482"><ele>646</ele></trkpt>
+    <trkpt lat="48.746992" lon="19.339113"><ele>647</ele></trkpt>
+    <trkpt lat="48.747507" lon="19.338675"><ele>648</ele></trkpt>
+    <trkpt lat="48.747687" lon="19.338587"><ele>648</ele></trkpt>
+    <trkpt lat="48.747861" lon="19.338425"><ele>646</ele></trkpt>
+    <trkpt lat="48.748067" lon="19.338375"><ele>646</ele></trkpt>
+    <trkpt lat="48.748279" lon="19.338108"><ele>643</ele></trkpt>
+    <trkpt lat="48.748375" lon="19.337869"><ele>642</ele></trkpt>
     <trkpt lat="48.748368" lon="19.337669"><ele>641</ele></trkpt>
     <trkpt lat="48.748680" lon="19.337754"><ele>641</ele></trkpt>
     <trkpt lat="48.749040" lon="19.337731"><ele>638</ele></trkpt>
@@ -264,13 +280,19 @@
     <trkpt lat="48.749040" lon="19.337731"><ele>638</ele></trkpt>
     <trkpt lat="48.748680" lon="19.337754"><ele>641</ele></trkpt>
     <trkpt lat="48.748368" lon="19.337669"><ele>641</ele></trkpt>
-    <trkpt lat="48.747965" lon="19.337414"><ele>637</ele></trkpt>
-    <trkpt lat="48.747482" lon="19.337276"><ele>633</ele></trkpt>
-    <trkpt lat="48.746905" lon="19.337551"><ele>630</ele></trkpt>
-    <trkpt lat="48.746744" lon="19.337656"><ele>629</ele></trkpt>
-    <trkpt lat="48.746483" lon="19.337917"><ele>630</ele></trkpt>
-    <trkpt lat="48.746112" lon="19.338614"><ele>627</ele></trkpt>
-    <trkpt lat="48.745674" lon="19.340330"><ele>622</ele></trkpt>
+    <trkpt lat="48.748375" lon="19.337869"><ele>642</ele></trkpt>
+    <trkpt lat="48.748279" lon="19.338108"><ele>643</ele></trkpt>
+    <trkpt lat="48.748067" lon="19.338375"><ele>646</ele></trkpt>
+    <trkpt lat="48.747861" lon="19.338425"><ele>646</ele></trkpt>
+    <trkpt lat="48.747687" lon="19.338587"><ele>648</ele></trkpt>
+    <trkpt lat="48.747507" lon="19.338675"><ele>648</ele></trkpt>
+    <trkpt lat="48.746992" lon="19.339113"><ele>647</ele></trkpt>
+    <trkpt lat="48.746659" lon="19.339482"><ele>646</ele></trkpt>
+    <trkpt lat="48.746491" lon="19.339866"><ele>640</ele></trkpt>
+    <trkpt lat="48.746287" lon="19.340154"><ele>636</ele></trkpt>
+    <trkpt lat="48.745940" lon="19.340377"><ele>627</ele></trkpt>
+    <trkpt lat="48.745582" lon="19.340531"><ele>620</ele></trkpt>
+    <trkpt lat="48.745176" lon="19.341333"><ele>613</ele></trkpt>
     <trkpt lat="48.745018" lon="19.341711"><ele>613</ele></trkpt>
     <trkpt lat="48.745688" lon="19.342741"><ele>604</ele></trkpt>
     <trkpt lat="48.746131" lon="19.343843"><ele>601</ele></trkpt>
@@ -306,7 +328,13 @@
     <trkpt lat="48.744877" lon="19.359823"><ele>469</ele></trkpt>
     <trkpt lat="48.745054" lon="19.359984"><ele>470</ele></trkpt>
     <trkpt lat="48.745461" lon="19.360014"><ele>469</ele></trkpt>
-    <trkpt lat="48.746396" lon="19.361391"><ele>471</ele></trkpt>
+    <trkpt lat="48.746061" lon="19.360924"><ele>470</ele></trkpt>
+    <trkpt lat="48.745982" lon="19.361091"><ele>470</ele></trkpt>
+    <trkpt lat="48.746084" lon="19.361320"><ele>471</ele></trkpt>
+    <trkpt lat="48.745960" lon="19.362072"><ele>470</ele></trkpt>
+    <trkpt lat="48.746196" lon="19.362198"><ele>473</ele></trkpt>
+    <trkpt lat="48.746149" lon="19.362440"><ele>472</ele></trkpt>
+    <trkpt lat="48.746191" lon="19.362461"><ele>473</ele></trkpt>
     <trkpt lat="48.746172" lon="19.362557"><ele>473</ele></trkpt>
   </trkseg></trk>
 </gpx>

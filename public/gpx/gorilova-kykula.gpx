@@ -285,9 +285,13 @@
   </trkseg></trk>
   <trk><name>Gorilova Kykula</name><desc>gorilova-kykula-oscadnica-kozov-most</desc><trkseg>
     <trkpt lat="49.432988" lon="18.878355"><ele>452</ele></trkpt>
-    <trkpt lat="49.433619" lon="18.879766"><ele>458</ele></trkpt>
-    <trkpt lat="49.433763" lon="18.879965"><ele>459</ele></trkpt>
-    <trkpt lat="49.434100" lon="18.880242"><ele>460</ele></trkpt>
+    <trkpt lat="49.433286" lon="18.879017"><ele>455</ele></trkpt>
+    <trkpt lat="49.433353" lon="18.878949"><ele>455</ele></trkpt>
+    <trkpt lat="49.433705" lon="18.879760"><ele>458</ele></trkpt>
+    <trkpt lat="49.433884" lon="18.879963"><ele>460</ele></trkpt>
+    <trkpt lat="49.434102" lon="18.880120"><ele>460</ele></trkpt>
+    <trkpt lat="49.434074" lon="18.880175"><ele>460</ele></trkpt>
+    <trkpt lat="49.434114" lon="18.880206"><ele>460</ele></trkpt>
     <trkpt lat="49.433422" lon="18.881180"><ele>462</ele></trkpt>
     <trkpt lat="49.433224" lon="18.881665"><ele>466</ele></trkpt>
     <trkpt lat="49.432878" lon="18.882126"><ele>480</ele></trkpt>
@@ -537,9 +541,13 @@
     <trkpt lat="49.432878" lon="18.882126"><ele>480</ele></trkpt>
     <trkpt lat="49.433224" lon="18.881665"><ele>466</ele></trkpt>
     <trkpt lat="49.433422" lon="18.881180"><ele>462</ele></trkpt>
-    <trkpt lat="49.434100" lon="18.880242"><ele>460</ele></trkpt>
-    <trkpt lat="49.433763" lon="18.879965"><ele>459</ele></trkpt>
-    <trkpt lat="49.433619" lon="18.879766"><ele>458</ele></trkpt>
+    <trkpt lat="49.434114" lon="18.880206"><ele>460</ele></trkpt>
+    <trkpt lat="49.434074" lon="18.880175"><ele>460</ele></trkpt>
+    <trkpt lat="49.434102" lon="18.880120"><ele>460</ele></trkpt>
+    <trkpt lat="49.433884" lon="18.879963"><ele>460</ele></trkpt>
+    <trkpt lat="49.433705" lon="18.879760"><ele>458</ele></trkpt>
+    <trkpt lat="49.433353" lon="18.878949"><ele>455</ele></trkpt>
+    <trkpt lat="49.433286" lon="18.879017"><ele>455</ele></trkpt>
     <trkpt lat="49.432988" lon="18.878355"><ele>452</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -4,8 +4,10 @@
   <trk><name>Kamenná Hora</name><desc>kamenna-hora</desc><trkseg>
     <trkpt lat="49.329893" lon="21.268435"><ele>340</ele></trkpt>
     <trkpt lat="49.329380" lon="21.269052"><ele>332</ele></trkpt>
-    <trkpt lat="49.328776" lon="21.270044"><ele>330</ele></trkpt>
-    <trkpt lat="49.328731" lon="21.270028"><ele>331</ele></trkpt>
+    <trkpt lat="49.328738" lon="21.270109"><ele>330</ele></trkpt>
+    <trkpt lat="49.328646" lon="21.270287"><ele>331</ele></trkpt>
+    <trkpt lat="49.328732" lon="21.270465"><ele>330</ele></trkpt>
+    <trkpt lat="49.328659" lon="21.270534"><ele>330</ele></trkpt>
     <trkpt lat="49.328261" lon="21.270827"><ele>329</ele></trkpt>
     <trkpt lat="49.328228" lon="21.270791"><ele>330</ele></trkpt>
     <trkpt lat="49.327683" lon="21.270957"><ele>341</ele></trkpt>
@@ -61,15 +63,19 @@
     <trkpt lat="49.327683" lon="21.270957"><ele>341</ele></trkpt>
     <trkpt lat="49.328228" lon="21.270791"><ele>330</ele></trkpt>
     <trkpt lat="49.328261" lon="21.270827"><ele>329</ele></trkpt>
-    <trkpt lat="49.328731" lon="21.270028"><ele>331</ele></trkpt>
-    <trkpt lat="49.328776" lon="21.270044"><ele>330</ele></trkpt>
+    <trkpt lat="49.328659" lon="21.270534"><ele>330</ele></trkpt>
+    <trkpt lat="49.328732" lon="21.270465"><ele>330</ele></trkpt>
+    <trkpt lat="49.328646" lon="21.270287"><ele>331</ele></trkpt>
+    <trkpt lat="49.328738" lon="21.270109"><ele>330</ele></trkpt>
     <trkpt lat="49.329380" lon="21.269052"><ele>332</ele></trkpt>
     <trkpt lat="49.329893" lon="21.268435"><ele>340</ele></trkpt>
   </trkseg></trk>
   <trk><name>Kamenná Hora</name><desc>kamenna-hora-bardejov</desc><trkseg>
     <trkpt lat="49.297164" lon="21.280635"><ele>270</ele></trkpt>
-    <trkpt lat="49.297577" lon="21.280702"><ele>269</ele></trkpt>
-    <trkpt lat="49.298473" lon="21.280735"><ele>269</ele></trkpt>
+    <trkpt lat="49.297523" lon="21.280728"><ele>270</ele></trkpt>
+    <trkpt lat="49.298361" lon="21.280842"><ele>269</ele></trkpt>
+    <trkpt lat="49.298418" lon="21.280845"><ele>268</ele></trkpt>
+    <trkpt lat="49.298493" lon="21.280775"><ele>269</ele></trkpt>
     <trkpt lat="49.298575" lon="21.280946"><ele>268</ele></trkpt>
     <trkpt lat="49.298765" lon="21.280967"><ele>268</ele></trkpt>
     <trkpt lat="49.298802" lon="21.280960"><ele>267</ele></trkpt>
@@ -195,8 +201,10 @@
     <trkpt lat="49.298802" lon="21.280960"><ele>267</ele></trkpt>
     <trkpt lat="49.298765" lon="21.280967"><ele>268</ele></trkpt>
     <trkpt lat="49.298575" lon="21.280946"><ele>268</ele></trkpt>
-    <trkpt lat="49.298473" lon="21.280735"><ele>269</ele></trkpt>
-    <trkpt lat="49.297577" lon="21.280702"><ele>269</ele></trkpt>
+    <trkpt lat="49.298493" lon="21.280775"><ele>269</ele></trkpt>
+    <trkpt lat="49.298418" lon="21.280845"><ele>268</ele></trkpt>
+    <trkpt lat="49.298361" lon="21.280842"><ele>269</ele></trkpt>
+    <trkpt lat="49.297523" lon="21.280728"><ele>270</ele></trkpt>
     <trkpt lat="49.297164" lon="21.280635"><ele>270</ele></trkpt>
   </trkseg></trk>
   <trk><name>Kamenná Hora</name><desc>kamenna-hora-sedlo-ceresna-2</desc><trkseg>

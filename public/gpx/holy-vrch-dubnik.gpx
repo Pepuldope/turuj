@@ -2,89 +2,13 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Holý vrch (Kostolné)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Holý vrch (Kostolné)</name><desc>holy-vrch-dubnik</desc><trkseg>
-    <trkpt lat="48.774311" lon="17.693105"><ele>276</ele></trkpt>
-    <trkpt lat="48.774245" lon="17.692956"><ele>277</ele></trkpt>
-    <trkpt lat="48.774451" lon="17.692891"><ele>277</ele></trkpt>
-    <trkpt lat="48.774447" lon="17.692763"><ele>277</ele></trkpt>
-    <trkpt lat="48.774094" lon="17.692872"><ele>278</ele></trkpt>
-    <trkpt lat="48.772568" lon="17.693918"><ele>278</ele></trkpt>
-    <trkpt lat="48.772069" lon="17.694206"><ele>277</ele></trkpt>
-    <trkpt lat="48.770901" lon="17.694604"><ele>280</ele></trkpt>
-    <trkpt lat="48.769283" lon="17.695249"><ele>282</ele></trkpt>
-    <trkpt lat="48.769304" lon="17.695375"><ele>280</ele></trkpt>
-    <trkpt lat="48.768192" lon="17.695833"><ele>280</ele></trkpt>
-    <trkpt lat="48.768139" lon="17.695850"><ele>280</ele></trkpt>
-    <trkpt lat="48.768131" lon="17.695803"><ele>280</ele></trkpt>
-    <trkpt lat="48.763636" lon="17.697676"><ele>291</ele></trkpt>
-    <trkpt lat="48.762407" lon="17.698163"><ele>299</ele></trkpt>
-    <trkpt lat="48.761389" lon="17.698406"><ele>288</ele></trkpt>
-    <trkpt lat="48.760664" lon="17.698850"><ele>286</ele></trkpt>
-    <trkpt lat="48.760204" lon="17.699017"><ele>284</ele></trkpt>
-    <trkpt lat="48.759128" lon="17.699147"><ele>270</ele></trkpt>
-    <trkpt lat="48.759023" lon="17.699389"><ele>276</ele></trkpt>
-    <trkpt lat="48.758113" lon="17.700015"><ele>279</ele></trkpt>
-    <trkpt lat="48.757872" lon="17.700220"><ele>278</ele></trkpt>
-    <trkpt lat="48.757444" lon="17.700769"><ele>287</ele></trkpt>
-    <trkpt lat="48.757202" lon="17.701294"><ele>295</ele></trkpt>
-    <trkpt lat="48.756512" lon="17.701933"><ele>301</ele></trkpt>
-    <trkpt lat="48.755674" lon="17.702628"><ele>291</ele></trkpt>
-    <trkpt lat="48.754616" lon="17.703354"><ele>297</ele></trkpt>
-    <trkpt lat="48.753795" lon="17.704069"><ele>307</ele></trkpt>
-    <trkpt lat="48.753500" lon="17.704238"><ele>309</ele></trkpt>
-    <trkpt lat="48.753069" lon="17.704559"><ele>311</ele></trkpt>
-    <trkpt lat="48.752612" lon="17.705056"><ele>317</ele></trkpt>
-    <trkpt lat="48.752181" lon="17.705394"><ele>320</ele></trkpt>
-    <trkpt lat="48.751965" lon="17.705472"><ele>320</ele></trkpt>
-    <trkpt lat="48.751485" lon="17.705555"><ele>323</ele></trkpt>
-    <trkpt lat="48.750996" lon="17.705427"><ele>328</ele></trkpt>
-    <trkpt lat="48.750701" lon="17.705413"><ele>332</ele></trkpt>
-    <trkpt lat="48.750308" lon="17.705582"><ele>335</ele></trkpt>
-    <trkpt lat="48.750701" lon="17.705413"><ele>332</ele></trkpt>
-    <trkpt lat="48.750996" lon="17.705427"><ele>328</ele></trkpt>
-    <trkpt lat="48.751485" lon="17.705555"><ele>323</ele></trkpt>
-    <trkpt lat="48.751965" lon="17.705472"><ele>320</ele></trkpt>
-    <trkpt lat="48.752181" lon="17.705394"><ele>320</ele></trkpt>
-    <trkpt lat="48.752612" lon="17.705056"><ele>317</ele></trkpt>
-    <trkpt lat="48.753069" lon="17.704559"><ele>311</ele></trkpt>
-    <trkpt lat="48.753500" lon="17.704238"><ele>309</ele></trkpt>
-    <trkpt lat="48.753795" lon="17.704069"><ele>307</ele></trkpt>
-    <trkpt lat="48.754616" lon="17.703354"><ele>297</ele></trkpt>
-    <trkpt lat="48.755674" lon="17.702628"><ele>291</ele></trkpt>
-    <trkpt lat="48.756512" lon="17.701933"><ele>301</ele></trkpt>
-    <trkpt lat="48.757202" lon="17.701294"><ele>295</ele></trkpt>
-    <trkpt lat="48.757444" lon="17.700769"><ele>287</ele></trkpt>
-    <trkpt lat="48.757872" lon="17.700220"><ele>278</ele></trkpt>
-    <trkpt lat="48.758113" lon="17.700015"><ele>279</ele></trkpt>
-    <trkpt lat="48.759023" lon="17.699389"><ele>276</ele></trkpt>
-    <trkpt lat="48.759128" lon="17.699147"><ele>270</ele></trkpt>
-    <trkpt lat="48.760204" lon="17.699017"><ele>284</ele></trkpt>
-    <trkpt lat="48.760664" lon="17.698850"><ele>286</ele></trkpt>
-    <trkpt lat="48.761389" lon="17.698406"><ele>288</ele></trkpt>
-    <trkpt lat="48.762407" lon="17.698163"><ele>299</ele></trkpt>
-    <trkpt lat="48.763636" lon="17.697676"><ele>291</ele></trkpt>
-    <trkpt lat="48.768131" lon="17.695803"><ele>280</ele></trkpt>
-    <trkpt lat="48.768139" lon="17.695850"><ele>280</ele></trkpt>
-    <trkpt lat="48.768192" lon="17.695833"><ele>280</ele></trkpt>
-    <trkpt lat="48.769304" lon="17.695375"><ele>280</ele></trkpt>
-    <trkpt lat="48.769283" lon="17.695249"><ele>282</ele></trkpt>
-    <trkpt lat="48.770901" lon="17.694604"><ele>280</ele></trkpt>
-    <trkpt lat="48.772069" lon="17.694206"><ele>277</ele></trkpt>
-    <trkpt lat="48.772568" lon="17.693918"><ele>278</ele></trkpt>
-    <trkpt lat="48.774094" lon="17.692872"><ele>278</ele></trkpt>
-    <trkpt lat="48.774447" lon="17.692763"><ele>277</ele></trkpt>
-    <trkpt lat="48.774451" lon="17.692891"><ele>277</ele></trkpt>
-    <trkpt lat="48.774245" lon="17.692956"><ele>277</ele></trkpt>
-    <trkpt lat="48.774311" lon="17.693105"><ele>276</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Holý vrch (Kostolné)</name><desc>holy-vrch-dubnik-vadovce-bus</desc><trkseg>
     <trkpt lat="48.737974" lon="17.722386"><ele>229</ele></trkpt>
     <trkpt lat="48.738056" lon="17.722223"><ele>229</ele></trkpt>
     <trkpt lat="48.738130" lon="17.721721"><ele>229</ele></trkpt>
     <trkpt lat="48.738095" lon="17.721283"><ele>228</ele></trkpt>
-    <trkpt lat="48.738024" lon="17.720978"><ele>229</ele></trkpt>
-    <trkpt lat="48.738315" lon="17.720665"><ele>230</ele></trkpt>
-    <trkpt lat="48.738996" lon="17.720503"><ele>232</ele></trkpt>
-    <trkpt lat="48.739449" lon="17.720322"><ele>231</ele></trkpt>
+    <trkpt lat="48.738308" lon="17.721111"><ele>230</ele></trkpt>
+    <trkpt lat="48.739300" lon="17.720697"><ele>231</ele></trkpt>
+    <trkpt lat="48.739487" lon="17.720439"><ele>232</ele></trkpt>
     <trkpt lat="48.739512" lon="17.720335"><ele>232</ele></trkpt>
     <trkpt lat="48.739829" lon="17.720206"><ele>233</ele></trkpt>
     <trkpt lat="48.739994" lon="17.720062"><ele>233</ele></trkpt>
@@ -154,10 +78,9 @@
     <trkpt lat="48.739994" lon="17.720062"><ele>233</ele></trkpt>
     <trkpt lat="48.739829" lon="17.720206"><ele>233</ele></trkpt>
     <trkpt lat="48.739512" lon="17.720335"><ele>232</ele></trkpt>
-    <trkpt lat="48.739449" lon="17.720322"><ele>231</ele></trkpt>
-    <trkpt lat="48.738996" lon="17.720503"><ele>232</ele></trkpt>
-    <trkpt lat="48.738315" lon="17.720665"><ele>230</ele></trkpt>
-    <trkpt lat="48.738024" lon="17.720978"><ele>229</ele></trkpt>
+    <trkpt lat="48.739487" lon="17.720439"><ele>232</ele></trkpt>
+    <trkpt lat="48.739300" lon="17.720697"><ele>231</ele></trkpt>
+    <trkpt lat="48.738308" lon="17.721111"><ele>230</ele></trkpt>
     <trkpt lat="48.738095" lon="17.721283"><ele>228</ele></trkpt>
     <trkpt lat="48.738130" lon="17.721721"><ele>229</ele></trkpt>
     <trkpt lat="48.738056" lon="17.722223"><ele>229</ele></trkpt>

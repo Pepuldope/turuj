@@ -347,22 +347,32 @@
   </trkseg></trk>
   <trk><name>Slemä</name><desc>slema-liptovska-porubka</desc><trkseg>
     <trkpt lat="49.025371" lon="19.726477"><ele>674</ele></trkpt>
-    <trkpt lat="49.025427" lon="19.726469"><ele>673</ele></trkpt>
-    <trkpt lat="49.025029" lon="19.725775"><ele>678</ele></trkpt>
-    <trkpt lat="49.024057" lon="19.724736"><ele>689</ele></trkpt>
-    <trkpt lat="49.023660" lon="19.724158"><ele>691</ele></trkpt>
-    <trkpt lat="49.023352" lon="19.723783"><ele>694</ele></trkpt>
-    <trkpt lat="49.023213" lon="19.723551"><ele>697</ele></trkpt>
-    <trkpt lat="49.023104" lon="19.723279"><ele>699</ele></trkpt>
-    <trkpt lat="49.022752" lon="19.721971"><ele>705</ele></trkpt>
-    <trkpt lat="49.022567" lon="19.721443"><ele>706</ele></trkpt>
-    <trkpt lat="49.022242" lon="19.720562"><ele>711</ele></trkpt>
-    <trkpt lat="49.021832" lon="19.719608"><ele>717</ele></trkpt>
-    <trkpt lat="49.021562" lon="19.718828"><ele>720</ele></trkpt>
-    <trkpt lat="49.021342" lon="19.718544"><ele>722</ele></trkpt>
-    <trkpt lat="49.021122" lon="19.718348"><ele>721</ele></trkpt>
-    <trkpt lat="49.020545" lon="19.717947"><ele>722</ele></trkpt>
-    <trkpt lat="49.020202" lon="19.717581"><ele>721</ele></trkpt>
+    <trkpt lat="49.025287" lon="19.726553"><ele>674</ele></trkpt>
+    <trkpt lat="49.024155" lon="19.726383"><ele>677</ele></trkpt>
+    <trkpt lat="49.023860" lon="19.726300"><ele>678</ele></trkpt>
+    <trkpt lat="49.023643" lon="19.726119"><ele>680</ele></trkpt>
+    <trkpt lat="49.023072" lon="19.725505"><ele>686</ele></trkpt>
+    <trkpt lat="49.022682" lon="19.724962"><ele>689</ele></trkpt>
+    <trkpt lat="49.022383" lon="19.724715"><ele>692</ele></trkpt>
+    <trkpt lat="49.021691" lon="19.724280"><ele>696</ele></trkpt>
+    <trkpt lat="49.021519" lon="19.723992"><ele>697</ele></trkpt>
+    <trkpt lat="49.021344" lon="19.723809"><ele>698</ele></trkpt>
+    <trkpt lat="49.021173" lon="19.723376"><ele>698</ele></trkpt>
+    <trkpt lat="49.020930" lon="19.722935"><ele>700</ele></trkpt>
+    <trkpt lat="49.020925" lon="19.722699"><ele>699</ele></trkpt>
+    <trkpt lat="49.020852" lon="19.722563"><ele>698</ele></trkpt>
+    <trkpt lat="49.020906" lon="19.722537"><ele>698</ele></trkpt>
+    <trkpt lat="49.020939" lon="19.722403"><ele>698</ele></trkpt>
+    <trkpt lat="49.020798" lon="19.721976"><ele>700</ele></trkpt>
+    <trkpt lat="49.020839" lon="19.721851"><ele>699</ele></trkpt>
+    <trkpt lat="49.020931" lon="19.721713"><ele>700</ele></trkpt>
+    <trkpt lat="49.020949" lon="19.721577"><ele>700</ele></trkpt>
+    <trkpt lat="49.020888" lon="19.721358"><ele>700</ele></trkpt>
+    <trkpt lat="49.020826" lon="19.720676"><ele>703</ele></trkpt>
+    <trkpt lat="49.020562" lon="19.719318"><ele>710</ele></trkpt>
+    <trkpt lat="49.020132" lon="19.717719"><ele>720</ele></trkpt>
+    <trkpt lat="49.020125" lon="19.717637"><ele>720</ele></trkpt>
+    <trkpt lat="49.020163" lon="19.717570"><ele>721</ele></trkpt>
     <trkpt lat="49.020091" lon="19.717576"><ele>720</ele></trkpt>
     <trkpt lat="49.019896" lon="19.717830"><ele>724</ele></trkpt>
     <trkpt lat="49.019724" lon="19.717911"><ele>731</ele></trkpt>
@@ -644,22 +654,32 @@
     <trkpt lat="49.019724" lon="19.717911"><ele>731</ele></trkpt>
     <trkpt lat="49.019896" lon="19.717830"><ele>724</ele></trkpt>
     <trkpt lat="49.020091" lon="19.717576"><ele>720</ele></trkpt>
-    <trkpt lat="49.020202" lon="19.717581"><ele>721</ele></trkpt>
-    <trkpt lat="49.020545" lon="19.717947"><ele>722</ele></trkpt>
-    <trkpt lat="49.021122" lon="19.718348"><ele>721</ele></trkpt>
-    <trkpt lat="49.021342" lon="19.718544"><ele>722</ele></trkpt>
-    <trkpt lat="49.021562" lon="19.718828"><ele>720</ele></trkpt>
-    <trkpt lat="49.021832" lon="19.719608"><ele>717</ele></trkpt>
-    <trkpt lat="49.022242" lon="19.720562"><ele>711</ele></trkpt>
-    <trkpt lat="49.022567" lon="19.721443"><ele>706</ele></trkpt>
-    <trkpt lat="49.022752" lon="19.721971"><ele>705</ele></trkpt>
-    <trkpt lat="49.023104" lon="19.723279"><ele>699</ele></trkpt>
-    <trkpt lat="49.023213" lon="19.723551"><ele>697</ele></trkpt>
-    <trkpt lat="49.023352" lon="19.723783"><ele>694</ele></trkpt>
-    <trkpt lat="49.023660" lon="19.724158"><ele>691</ele></trkpt>
-    <trkpt lat="49.024057" lon="19.724736"><ele>689</ele></trkpt>
-    <trkpt lat="49.025029" lon="19.725775"><ele>678</ele></trkpt>
-    <trkpt lat="49.025427" lon="19.726469"><ele>673</ele></trkpt>
+    <trkpt lat="49.020163" lon="19.717570"><ele>721</ele></trkpt>
+    <trkpt lat="49.020125" lon="19.717637"><ele>720</ele></trkpt>
+    <trkpt lat="49.020132" lon="19.717719"><ele>720</ele></trkpt>
+    <trkpt lat="49.020562" lon="19.719318"><ele>710</ele></trkpt>
+    <trkpt lat="49.020826" lon="19.720676"><ele>703</ele></trkpt>
+    <trkpt lat="49.020888" lon="19.721358"><ele>700</ele></trkpt>
+    <trkpt lat="49.020949" lon="19.721577"><ele>700</ele></trkpt>
+    <trkpt lat="49.020931" lon="19.721713"><ele>700</ele></trkpt>
+    <trkpt lat="49.020839" lon="19.721851"><ele>699</ele></trkpt>
+    <trkpt lat="49.020798" lon="19.721976"><ele>700</ele></trkpt>
+    <trkpt lat="49.020939" lon="19.722403"><ele>698</ele></trkpt>
+    <trkpt lat="49.020906" lon="19.722537"><ele>698</ele></trkpt>
+    <trkpt lat="49.020852" lon="19.722563"><ele>698</ele></trkpt>
+    <trkpt lat="49.020925" lon="19.722699"><ele>699</ele></trkpt>
+    <trkpt lat="49.020930" lon="19.722935"><ele>700</ele></trkpt>
+    <trkpt lat="49.021173" lon="19.723376"><ele>698</ele></trkpt>
+    <trkpt lat="49.021344" lon="19.723809"><ele>698</ele></trkpt>
+    <trkpt lat="49.021519" lon="19.723992"><ele>697</ele></trkpt>
+    <trkpt lat="49.021691" lon="19.724280"><ele>696</ele></trkpt>
+    <trkpt lat="49.022383" lon="19.724715"><ele>692</ele></trkpt>
+    <trkpt lat="49.022682" lon="19.724962"><ele>689</ele></trkpt>
+    <trkpt lat="49.023072" lon="19.725505"><ele>686</ele></trkpt>
+    <trkpt lat="49.023643" lon="19.726119"><ele>680</ele></trkpt>
+    <trkpt lat="49.023860" lon="19.726300"><ele>678</ele></trkpt>
+    <trkpt lat="49.024155" lon="19.726383"><ele>677</ele></trkpt>
+    <trkpt lat="49.025287" lon="19.726553"><ele>674</ele></trkpt>
     <trkpt lat="49.025371" lon="19.726477"><ele>674</ele></trkpt>
   </trkseg></trk>
   <trk><name>Slemä</name><desc>slema-michalovo</desc><trkseg>

@@ -160,14 +160,11 @@
   </trkseg></trk>
   <trk><name>Bučky</name><desc>bucky-petkovce</desc><trkseg>
     <trkpt lat="49.003378" lon="21.597724"><ele>211</ele></trkpt>
-    <trkpt lat="49.003346" lon="21.598512"><ele>214</ele></trkpt>
-    <trkpt lat="49.003384" lon="21.599082"><ele>218</ele></trkpt>
-    <trkpt lat="49.003730" lon="21.600844"><ele>235</ele></trkpt>
-    <trkpt lat="49.003759" lon="21.600902"><ele>235</ele></trkpt>
-    <trkpt lat="49.003854" lon="21.600912"><ele>234</ele></trkpt>
-    <trkpt lat="49.004121" lon="21.600867"><ele>235</ele></trkpt>
-    <trkpt lat="49.004519" lon="21.600730"><ele>236</ele></trkpt>
-    <trkpt lat="49.004584" lon="21.600757"><ele>237</ele></trkpt>
+    <trkpt lat="49.003731" lon="21.597934"><ele>213</ele></trkpt>
+    <trkpt lat="49.004158" lon="21.598083"><ele>214</ele></trkpt>
+    <trkpt lat="49.004188" lon="21.598217"><ele>214</ele></trkpt>
+    <trkpt lat="49.004256" lon="21.599438"><ele>223</ele></trkpt>
+    <trkpt lat="49.004664" lon="21.601097"><ele>240</ele></trkpt>
     <trkpt lat="49.004757" lon="21.601364"><ele>243</ele></trkpt>
     <trkpt lat="49.004824" lon="21.601802"><ele>251</ele></trkpt>
     <trkpt lat="49.004827" lon="21.602182"><ele>259</ele></trkpt>
@@ -251,14 +248,11 @@
     <trkpt lat="49.004827" lon="21.602182"><ele>259</ele></trkpt>
     <trkpt lat="49.004824" lon="21.601802"><ele>251</ele></trkpt>
     <trkpt lat="49.004757" lon="21.601364"><ele>243</ele></trkpt>
-    <trkpt lat="49.004584" lon="21.600757"><ele>237</ele></trkpt>
-    <trkpt lat="49.004519" lon="21.600730"><ele>236</ele></trkpt>
-    <trkpt lat="49.004121" lon="21.600867"><ele>235</ele></trkpt>
-    <trkpt lat="49.003854" lon="21.600912"><ele>234</ele></trkpt>
-    <trkpt lat="49.003759" lon="21.600902"><ele>235</ele></trkpt>
-    <trkpt lat="49.003730" lon="21.600844"><ele>235</ele></trkpt>
-    <trkpt lat="49.003384" lon="21.599082"><ele>218</ele></trkpt>
-    <trkpt lat="49.003346" lon="21.598512"><ele>214</ele></trkpt>
+    <trkpt lat="49.004664" lon="21.601097"><ele>240</ele></trkpt>
+    <trkpt lat="49.004256" lon="21.599438"><ele>223</ele></trkpt>
+    <trkpt lat="49.004188" lon="21.598217"><ele>214</ele></trkpt>
+    <trkpt lat="49.004158" lon="21.598083"><ele>214</ele></trkpt>
+    <trkpt lat="49.003731" lon="21.597934"><ele>213</ele></trkpt>
     <trkpt lat="49.003378" lon="21.597724"><ele>211</ele></trkpt>
   </trkseg></trk>
 </gpx>

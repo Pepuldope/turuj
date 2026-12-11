@@ -221,23 +221,16 @@
   <trk><name>Chata Fatranka</name><desc>chata-fatranka-strecno-zel-stanica</desc><trkseg>
     <trkpt lat="49.182576" lon="18.869521"><ele>361</ele></trkpt>
     <trkpt lat="49.182615" lon="18.869359"><ele>359</ele></trkpt>
-    <trkpt lat="49.183450" lon="18.870067"><ele>358</ele></trkpt>
-    <trkpt lat="49.183972" lon="18.870335"><ele>357</ele></trkpt>
-    <trkpt lat="49.184360" lon="18.870471"><ele>357</ele></trkpt>
-    <trkpt lat="49.184400" lon="18.870575"><ele>358</ele></trkpt>
-    <trkpt lat="49.184360" lon="18.870834"><ele>359</ele></trkpt>
-    <trkpt lat="49.184371" lon="18.870954"><ele>359</ele></trkpt>
-    <trkpt lat="49.184417" lon="18.871012"><ele>359</ele></trkpt>
-    <trkpt lat="49.184744" lon="18.871062"><ele>361</ele></trkpt>
-    <trkpt lat="49.184740" lon="18.871186"><ele>362</ele></trkpt>
-    <trkpt lat="49.184654" lon="18.871508"><ele>366</ele></trkpt>
-    <trkpt lat="49.184583" lon="18.871658"><ele>368</ele></trkpt>
-    <trkpt lat="49.184280" lon="18.872000"><ele>369</ele></trkpt>
-    <trkpt lat="49.184164" lon="18.872207"><ele>369</ele></trkpt>
-    <trkpt lat="49.184130" lon="18.872336"><ele>370</ele></trkpt>
-    <trkpt lat="49.184057" lon="18.873104"><ele>376</ele></trkpt>
-    <trkpt lat="49.183998" lon="18.873219"><ele>376</ele></trkpt>
-    <trkpt lat="49.183909" lon="18.873275"><ele>376</ele></trkpt>
+    <trkpt lat="49.182165" lon="18.868927"><ele>359</ele></trkpt>
+    <trkpt lat="49.181962" lon="18.869386"><ele>361</ele></trkpt>
+    <trkpt lat="49.181942" lon="18.869556"><ele>361</ele></trkpt>
+    <trkpt lat="49.182004" lon="18.869592"><ele>361</ele></trkpt>
+    <trkpt lat="49.181971" lon="18.869733"><ele>362</ele></trkpt>
+    <trkpt lat="49.182543" lon="18.870825"><ele>366</ele></trkpt>
+    <trkpt lat="49.183106" lon="18.871437"><ele>369</ele></trkpt>
+    <trkpt lat="49.183449" lon="18.871918"><ele>373</ele></trkpt>
+    <trkpt lat="49.183577" lon="18.872545"><ele>373</ele></trkpt>
+    <trkpt lat="49.183566" lon="18.873174"><ele>374</ele></trkpt>
     <trkpt lat="49.183595" lon="18.873188"><ele>374</ele></trkpt>
     <trkpt lat="49.183569" lon="18.873313"><ele>374</ele></trkpt>
     <trkpt lat="49.183416" lon="18.873553"><ele>378</ele></trkpt>
@@ -351,23 +344,16 @@
     <trkpt lat="49.183416" lon="18.873553"><ele>378</ele></trkpt>
     <trkpt lat="49.183569" lon="18.873313"><ele>374</ele></trkpt>
     <trkpt lat="49.183595" lon="18.873188"><ele>374</ele></trkpt>
-    <trkpt lat="49.183909" lon="18.873275"><ele>376</ele></trkpt>
-    <trkpt lat="49.183998" lon="18.873219"><ele>376</ele></trkpt>
-    <trkpt lat="49.184057" lon="18.873104"><ele>376</ele></trkpt>
-    <trkpt lat="49.184130" lon="18.872336"><ele>370</ele></trkpt>
-    <trkpt lat="49.184164" lon="18.872207"><ele>369</ele></trkpt>
-    <trkpt lat="49.184280" lon="18.872000"><ele>369</ele></trkpt>
-    <trkpt lat="49.184583" lon="18.871658"><ele>368</ele></trkpt>
-    <trkpt lat="49.184654" lon="18.871508"><ele>366</ele></trkpt>
-    <trkpt lat="49.184740" lon="18.871186"><ele>362</ele></trkpt>
-    <trkpt lat="49.184744" lon="18.871062"><ele>361</ele></trkpt>
-    <trkpt lat="49.184417" lon="18.871012"><ele>359</ele></trkpt>
-    <trkpt lat="49.184371" lon="18.870954"><ele>359</ele></trkpt>
-    <trkpt lat="49.184360" lon="18.870834"><ele>359</ele></trkpt>
-    <trkpt lat="49.184400" lon="18.870575"><ele>358</ele></trkpt>
-    <trkpt lat="49.184360" lon="18.870471"><ele>357</ele></trkpt>
-    <trkpt lat="49.183972" lon="18.870335"><ele>357</ele></trkpt>
-    <trkpt lat="49.183450" lon="18.870067"><ele>358</ele></trkpt>
+    <trkpt lat="49.183566" lon="18.873174"><ele>374</ele></trkpt>
+    <trkpt lat="49.183577" lon="18.872545"><ele>373</ele></trkpt>
+    <trkpt lat="49.183449" lon="18.871918"><ele>373</ele></trkpt>
+    <trkpt lat="49.183106" lon="18.871437"><ele>369</ele></trkpt>
+    <trkpt lat="49.182543" lon="18.870825"><ele>366</ele></trkpt>
+    <trkpt lat="49.181971" lon="18.869733"><ele>362</ele></trkpt>
+    <trkpt lat="49.182004" lon="18.869592"><ele>361</ele></trkpt>
+    <trkpt lat="49.181942" lon="18.869556"><ele>361</ele></trkpt>
+    <trkpt lat="49.181962" lon="18.869386"><ele>361</ele></trkpt>
+    <trkpt lat="49.182165" lon="18.868927"><ele>359</ele></trkpt>
     <trkpt lat="49.182615" lon="18.869359"><ele>359</ele></trkpt>
     <trkpt lat="49.182576" lon="18.869521"><ele>361</ele></trkpt>
   </trkseg></trk>

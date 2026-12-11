@@ -34,10 +34,13 @@
   </trkseg></trk>
   <trk><name>Turniansky hrad</name><desc>turniansky-hrad-haj</desc><trkseg>
     <trkpt lat="48.630837" lon="20.851060"><ele>285</ele></trkpt>
-    <trkpt lat="48.630816" lon="20.850990"><ele>286</ele></trkpt>
-    <trkpt lat="48.629794" lon="20.851926"><ele>281</ele></trkpt>
-    <trkpt lat="48.628973" lon="20.853120"><ele>277</ele></trkpt>
-    <trkpt lat="48.628725" lon="20.853699"><ele>274</ele></trkpt>
+    <trkpt lat="48.630900" lon="20.851191"><ele>286</ele></trkpt>
+    <trkpt lat="48.630513" lon="20.851723"><ele>284</ele></trkpt>
+    <trkpt lat="48.629900" lon="20.852149"><ele>281</ele></trkpt>
+    <trkpt lat="48.629448" lon="20.852795"><ele>277</ele></trkpt>
+    <trkpt lat="48.629106" lon="20.853415"><ele>275</ele></trkpt>
+    <trkpt lat="48.628998" lon="20.853310"><ele>276</ele></trkpt>
+    <trkpt lat="48.628828" lon="20.853471"><ele>276</ele></trkpt>
     <trkpt lat="48.628450" lon="20.854236"><ele>273</ele></trkpt>
     <trkpt lat="48.628312" lon="20.854257"><ele>272</ele></trkpt>
     <trkpt lat="48.627946" lon="20.854702"><ele>270</ele></trkpt>
@@ -185,35 +188,25 @@
     <trkpt lat="48.627946" lon="20.854702"><ele>270</ele></trkpt>
     <trkpt lat="48.628312" lon="20.854257"><ele>272</ele></trkpt>
     <trkpt lat="48.628450" lon="20.854236"><ele>273</ele></trkpt>
-    <trkpt lat="48.628725" lon="20.853699"><ele>274</ele></trkpt>
-    <trkpt lat="48.628973" lon="20.853120"><ele>277</ele></trkpt>
-    <trkpt lat="48.629794" lon="20.851926"><ele>281</ele></trkpt>
-    <trkpt lat="48.630816" lon="20.850990"><ele>286</ele></trkpt>
+    <trkpt lat="48.628828" lon="20.853471"><ele>276</ele></trkpt>
+    <trkpt lat="48.628998" lon="20.853310"><ele>276</ele></trkpt>
+    <trkpt lat="48.629106" lon="20.853415"><ele>275</ele></trkpt>
+    <trkpt lat="48.629448" lon="20.852795"><ele>277</ele></trkpt>
+    <trkpt lat="48.629900" lon="20.852149"><ele>281</ele></trkpt>
+    <trkpt lat="48.630513" lon="20.851723"><ele>284</ele></trkpt>
+    <trkpt lat="48.630900" lon="20.851191"><ele>286</ele></trkpt>
     <trkpt lat="48.630837" lon="20.851060"><ele>285</ele></trkpt>
   </trkseg></trk>
   <trk><name>Turniansky hrad</name><desc>turniansky-hrad-haj-ina-cesta</desc><trkseg>
     <trkpt lat="48.630837" lon="20.851060"><ele>285</ele></trkpt>
-    <trkpt lat="48.631192" lon="20.851664"><ele>292</ele></trkpt>
-    <trkpt lat="48.631373" lon="20.851697"><ele>296</ele></trkpt>
-    <trkpt lat="48.631485" lon="20.851773"><ele>299</ele></trkpt>
-    <trkpt lat="48.631576" lon="20.852041"><ele>304</ele></trkpt>
-    <trkpt lat="48.631568" lon="20.852158"><ele>304</ele></trkpt>
-    <trkpt lat="48.631202" lon="20.852750"><ele>301</ele></trkpt>
-    <trkpt lat="48.630983" lon="20.853274"><ele>302</ele></trkpt>
-    <trkpt lat="48.630664" lon="20.854312"><ele>303</ele></trkpt>
-    <trkpt lat="48.630447" lon="20.855356"><ele>308</ele></trkpt>
-    <trkpt lat="48.630386" lon="20.855728"><ele>310</ele></trkpt>
-    <trkpt lat="48.630395" lon="20.855816"><ele>311</ele></trkpt>
-    <trkpt lat="48.630261" lon="20.856061"><ele>310</ele></trkpt>
-    <trkpt lat="48.630083" lon="20.856097"><ele>306</ele></trkpt>
-    <trkpt lat="48.629869" lon="20.856210"><ele>302</ele></trkpt>
-    <trkpt lat="48.629360" lon="20.856723"><ele>291</ele></trkpt>
-    <trkpt lat="48.629106" lon="20.856743"><ele>286</ele></trkpt>
-    <trkpt lat="48.628924" lon="20.856624"><ele>282</ele></trkpt>
-    <trkpt lat="48.628751" lon="20.856394"><ele>277</ele></trkpt>
-    <trkpt lat="48.628381" lon="20.855395"><ele>270</ele></trkpt>
-    <trkpt lat="48.628461" lon="20.855150"><ele>270</ele></trkpt>
-    <trkpt lat="48.628491" lon="20.854939"><ele>271</ele></trkpt>
+    <trkpt lat="48.630816" lon="20.850990"><ele>286</ele></trkpt>
+    <trkpt lat="48.629794" lon="20.851926"><ele>281</ele></trkpt>
+    <trkpt lat="48.628973" lon="20.853120"><ele>277</ele></trkpt>
+    <trkpt lat="48.628998" lon="20.853310"><ele>276</ele></trkpt>
+    <trkpt lat="48.629106" lon="20.853415"><ele>275</ele></trkpt>
+    <trkpt lat="48.628893" lon="20.853940"><ele>273</ele></trkpt>
+    <trkpt lat="48.628565" lon="20.854584"><ele>271</ele></trkpt>
+    <trkpt lat="48.628489" lon="20.854692"><ele>271</ele></trkpt>
     <trkpt lat="48.628450" lon="20.854236"><ele>273</ele></trkpt>
     <trkpt lat="48.628312" lon="20.854257"><ele>272</ele></trkpt>
     <trkpt lat="48.627946" lon="20.854702"><ele>270</ele></trkpt>
@@ -327,27 +320,14 @@
     <trkpt lat="48.627946" lon="20.854702"><ele>270</ele></trkpt>
     <trkpt lat="48.628312" lon="20.854257"><ele>272</ele></trkpt>
     <trkpt lat="48.628450" lon="20.854236"><ele>273</ele></trkpt>
-    <trkpt lat="48.628491" lon="20.854939"><ele>271</ele></trkpt>
-    <trkpt lat="48.628461" lon="20.855150"><ele>270</ele></trkpt>
-    <trkpt lat="48.628381" lon="20.855395"><ele>270</ele></trkpt>
-    <trkpt lat="48.628751" lon="20.856394"><ele>277</ele></trkpt>
-    <trkpt lat="48.628924" lon="20.856624"><ele>282</ele></trkpt>
-    <trkpt lat="48.629106" lon="20.856743"><ele>286</ele></trkpt>
-    <trkpt lat="48.629360" lon="20.856723"><ele>291</ele></trkpt>
-    <trkpt lat="48.629869" lon="20.856210"><ele>302</ele></trkpt>
-    <trkpt lat="48.630083" lon="20.856097"><ele>306</ele></trkpt>
-    <trkpt lat="48.630261" lon="20.856061"><ele>310</ele></trkpt>
-    <trkpt lat="48.630395" lon="20.855816"><ele>311</ele></trkpt>
-    <trkpt lat="48.630386" lon="20.855728"><ele>310</ele></trkpt>
-    <trkpt lat="48.630447" lon="20.855356"><ele>308</ele></trkpt>
-    <trkpt lat="48.630664" lon="20.854312"><ele>303</ele></trkpt>
-    <trkpt lat="48.630983" lon="20.853274"><ele>302</ele></trkpt>
-    <trkpt lat="48.631202" lon="20.852750"><ele>301</ele></trkpt>
-    <trkpt lat="48.631568" lon="20.852158"><ele>304</ele></trkpt>
-    <trkpt lat="48.631576" lon="20.852041"><ele>304</ele></trkpt>
-    <trkpt lat="48.631485" lon="20.851773"><ele>299</ele></trkpt>
-    <trkpt lat="48.631373" lon="20.851697"><ele>296</ele></trkpt>
-    <trkpt lat="48.631192" lon="20.851664"><ele>292</ele></trkpt>
+    <trkpt lat="48.628489" lon="20.854692"><ele>271</ele></trkpt>
+    <trkpt lat="48.628565" lon="20.854584"><ele>271</ele></trkpt>
+    <trkpt lat="48.628893" lon="20.853940"><ele>273</ele></trkpt>
+    <trkpt lat="48.629106" lon="20.853415"><ele>275</ele></trkpt>
+    <trkpt lat="48.628998" lon="20.853310"><ele>276</ele></trkpt>
+    <trkpt lat="48.628973" lon="20.853120"><ele>277</ele></trkpt>
+    <trkpt lat="48.629794" lon="20.851926"><ele>281</ele></trkpt>
+    <trkpt lat="48.630816" lon="20.850990"><ele>286</ele></trkpt>
     <trkpt lat="48.630837" lon="20.851060"><ele>285</ele></trkpt>
   </trkseg></trk>
   <trk><name>Turniansky hrad</name><desc>turniansky-hrad-turna-nad-bodvou</desc><trkseg>

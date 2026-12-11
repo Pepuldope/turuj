@@ -2,15 +2,13 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Drábovka</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Drábovka</name><desc>drabovka</desc><trkseg>
-    <trkpt lat="48.624504" lon="19.464641"><ele>1259</ele></trkpt>
-    <trkpt lat="48.624406" lon="19.464178"><ele>1262</ele></trkpt>
-    <trkpt lat="48.624592" lon="19.464096"><ele>1264</ele></trkpt>
-    <trkpt lat="48.624634" lon="19.463847"><ele>1264</ele></trkpt>
-    <trkpt lat="48.624611" lon="19.463639"><ele>1264</ele></trkpt>
-    <trkpt lat="48.624526" lon="19.463470"><ele>1264</ele></trkpt>
-    <trkpt lat="48.624318" lon="19.462703"><ele>1261</ele></trkpt>
-    <trkpt lat="48.624315" lon="19.462602"><ele>1260</ele></trkpt>
-    <trkpt lat="48.624416" lon="19.462288"><ele>1262</ele></trkpt>
+    <trkpt lat="48.623115" lon="19.463013"><ele>1256</ele></trkpt>
+    <trkpt lat="48.623133" lon="19.463064"><ele>1255</ele></trkpt>
+    <trkpt lat="48.623320" lon="19.462956"><ele>1252</ele></trkpt>
+    <trkpt lat="48.623793" lon="19.462811"><ele>1255</ele></trkpt>
+    <trkpt lat="48.623990" lon="19.462613"><ele>1256</ele></trkpt>
+    <trkpt lat="48.624289" lon="19.462172"><ele>1260</ele></trkpt>
+    <trkpt lat="48.624344" lon="19.462145"><ele>1261</ele></trkpt>
     <trkpt lat="48.624401" lon="19.462189"><ele>1262</ele></trkpt>
     <trkpt lat="48.624577" lon="19.461945"><ele>1270</ele></trkpt>
     <trkpt lat="48.624687" lon="19.461492"><ele>1271</ele></trkpt>
@@ -37,7 +35,6 @@
     <trkpt lat="48.628883" lon="19.449814"><ele>1268</ele></trkpt>
     <trkpt lat="48.629805" lon="19.448759"><ele>1273</ele></trkpt>
     <trkpt lat="48.630386" lon="19.448282"><ele>1286</ele></trkpt>
-    <trkpt lat="48.630482" lon="19.448145"><ele>1289</ele></trkpt>
     <trkpt lat="48.630551" lon="19.447995"><ele>1291</ele></trkpt>
     <trkpt lat="48.630627" lon="19.447362"><ele>1291</ele></trkpt>
     <trkpt lat="48.631037" lon="19.446587"><ele>1286</ele></trkpt>
@@ -49,11 +46,15 @@
     <trkpt lat="48.632210" lon="19.444041"><ele>1257</ele></trkpt>
     <trkpt lat="48.632260" lon="19.443548"><ele>1253</ele></trkpt>
     <trkpt lat="48.632458" lon="19.442861"><ele>1250</ele></trkpt>
+    <trkpt lat="48.632455" lon="19.442738"><ele>1249</ele></trkpt>
+    <trkpt lat="48.632348" lon="19.442308"><ele>1245</ele></trkpt>
     <trkpt lat="48.632296" lon="19.441901"><ele>1241</ele></trkpt>
     <trkpt lat="48.632264" lon="19.440882"><ele>1237</ele></trkpt>
     <trkpt lat="48.631658" lon="19.439042"><ele>1235</ele></trkpt>
     <trkpt lat="48.632264" lon="19.440882"><ele>1237</ele></trkpt>
     <trkpt lat="48.632296" lon="19.441901"><ele>1241</ele></trkpt>
+    <trkpt lat="48.632348" lon="19.442308"><ele>1245</ele></trkpt>
+    <trkpt lat="48.632455" lon="19.442738"><ele>1249</ele></trkpt>
     <trkpt lat="48.632458" lon="19.442861"><ele>1250</ele></trkpt>
     <trkpt lat="48.632260" lon="19.443548"><ele>1253</ele></trkpt>
     <trkpt lat="48.632210" lon="19.444041"><ele>1257</ele></trkpt>
@@ -65,7 +66,6 @@
     <trkpt lat="48.631037" lon="19.446587"><ele>1286</ele></trkpt>
     <trkpt lat="48.630627" lon="19.447362"><ele>1291</ele></trkpt>
     <trkpt lat="48.630551" lon="19.447995"><ele>1291</ele></trkpt>
-    <trkpt lat="48.630482" lon="19.448145"><ele>1289</ele></trkpt>
     <trkpt lat="48.630386" lon="19.448282"><ele>1286</ele></trkpt>
     <trkpt lat="48.629805" lon="19.448759"><ele>1273</ele></trkpt>
     <trkpt lat="48.628883" lon="19.449814"><ele>1268</ele></trkpt>
@@ -92,15 +92,13 @@
     <trkpt lat="48.624687" lon="19.461492"><ele>1271</ele></trkpt>
     <trkpt lat="48.624577" lon="19.461945"><ele>1270</ele></trkpt>
     <trkpt lat="48.624401" lon="19.462189"><ele>1262</ele></trkpt>
-    <trkpt lat="48.624416" lon="19.462288"><ele>1262</ele></trkpt>
-    <trkpt lat="48.624315" lon="19.462602"><ele>1260</ele></trkpt>
-    <trkpt lat="48.624318" lon="19.462703"><ele>1261</ele></trkpt>
-    <trkpt lat="48.624526" lon="19.463470"><ele>1264</ele></trkpt>
-    <trkpt lat="48.624611" lon="19.463639"><ele>1264</ele></trkpt>
-    <trkpt lat="48.624634" lon="19.463847"><ele>1264</ele></trkpt>
-    <trkpt lat="48.624592" lon="19.464096"><ele>1264</ele></trkpt>
-    <trkpt lat="48.624406" lon="19.464178"><ele>1262</ele></trkpt>
-    <trkpt lat="48.624504" lon="19.464641"><ele>1259</ele></trkpt>
+    <trkpt lat="48.624344" lon="19.462145"><ele>1261</ele></trkpt>
+    <trkpt lat="48.624289" lon="19.462172"><ele>1260</ele></trkpt>
+    <trkpt lat="48.623990" lon="19.462613"><ele>1256</ele></trkpt>
+    <trkpt lat="48.623793" lon="19.462811"><ele>1255</ele></trkpt>
+    <trkpt lat="48.623320" lon="19.462956"><ele>1252</ele></trkpt>
+    <trkpt lat="48.623133" lon="19.463064"><ele>1255</ele></trkpt>
+    <trkpt lat="48.623115" lon="19.463013"><ele>1256</ele></trkpt>
   </trkseg></trk>
   <trk><name>Drábovka</name><desc>drabovka-iviny</desc><trkseg>
     <trkpt lat="48.617161" lon="19.393397"><ele>602</ele></trkpt>

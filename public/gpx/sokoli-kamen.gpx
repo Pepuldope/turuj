@@ -180,8 +180,8 @@
   </trkseg></trk>
   <trk><name>Sokolí kameň (Drietoma)</name><desc>sokoli-kamen-chocholna</desc><trkseg>
     <trkpt lat="48.868018" lon="17.943997"><ele>226</ele></trkpt>
-    <trkpt lat="48.868194" lon="17.944167"><ele>226</ele></trkpt>
-    <trkpt lat="48.868222" lon="17.944070"><ele>227</ele></trkpt>
+    <trkpt lat="48.868244" lon="17.944216"><ele>227</ele></trkpt>
+    <trkpt lat="48.868280" lon="17.944094"><ele>227</ele></trkpt>
     <trkpt lat="48.868489" lon="17.944111"><ele>228</ele></trkpt>
     <trkpt lat="48.870120" lon="17.944504"><ele>227</ele></trkpt>
     <trkpt lat="48.870579" lon="17.944518"><ele>227</ele></trkpt>
@@ -471,8 +471,8 @@
     <trkpt lat="48.870579" lon="17.944518"><ele>227</ele></trkpt>
     <trkpt lat="48.870120" lon="17.944504"><ele>227</ele></trkpt>
     <trkpt lat="48.868489" lon="17.944111"><ele>228</ele></trkpt>
-    <trkpt lat="48.868222" lon="17.944070"><ele>227</ele></trkpt>
-    <trkpt lat="48.868194" lon="17.944167"><ele>226</ele></trkpt>
+    <trkpt lat="48.868280" lon="17.944094"><ele>227</ele></trkpt>
+    <trkpt lat="48.868244" lon="17.944216"><ele>227</ele></trkpt>
     <trkpt lat="48.868018" lon="17.943997"><ele>226</ele></trkpt>
   </trkseg></trk>
   <trk><name>Sokolí kameň (Drietoma)</name><desc>sokoli-kamen-drietoma</desc><trkseg>

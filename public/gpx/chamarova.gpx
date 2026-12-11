@@ -3,12 +3,13 @@
   <metadata><name>Chamarová</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Chamarová</name><desc>chamarova</desc><trkseg>
     <trkpt lat="48.811873" lon="19.574049"><ele>478</ele></trkpt>
-    <trkpt lat="48.811892" lon="19.574134"><ele>478</ele></trkpt>
-    <trkpt lat="48.811768" lon="19.574243"><ele>482</ele></trkpt>
-    <trkpt lat="48.811735" lon="19.574416"><ele>483</ele></trkpt>
-    <trkpt lat="48.811897" lon="19.574855"><ele>484</ele></trkpt>
-    <trkpt lat="48.811725" lon="19.574610"><ele>486</ele></trkpt>
-    <trkpt lat="48.811467" lon="19.574495"><ele>489</ele></trkpt>
+    <trkpt lat="48.812083" lon="19.574921"><ele>480</ele></trkpt>
+    <trkpt lat="48.812057" lon="19.574940"><ele>481</ele></trkpt>
+    <trkpt lat="48.812100" lon="19.575108"><ele>481</ele></trkpt>
+    <trkpt lat="48.811923" lon="19.574839"><ele>483</ele></trkpt>
+    <trkpt lat="48.811855" lon="19.574823"><ele>485</ele></trkpt>
+    <trkpt lat="48.811758" lon="19.574643"><ele>486</ele></trkpt>
+    <trkpt lat="48.811517" lon="19.574501"><ele>488</ele></trkpt>
     <trkpt lat="48.811436" lon="19.574533"><ele>489</ele></trkpt>
     <trkpt lat="48.811487" lon="19.574648"><ele>490</ele></trkpt>
     <trkpt lat="48.811380" lon="19.574648"><ele>491</ele></trkpt>
@@ -212,12 +213,13 @@
     <trkpt lat="48.811380" lon="19.574648"><ele>491</ele></trkpt>
     <trkpt lat="48.811487" lon="19.574648"><ele>490</ele></trkpt>
     <trkpt lat="48.811436" lon="19.574533"><ele>489</ele></trkpt>
-    <trkpt lat="48.811467" lon="19.574495"><ele>489</ele></trkpt>
-    <trkpt lat="48.811725" lon="19.574610"><ele>486</ele></trkpt>
-    <trkpt lat="48.811897" lon="19.574855"><ele>484</ele></trkpt>
-    <trkpt lat="48.811735" lon="19.574416"><ele>483</ele></trkpt>
-    <trkpt lat="48.811768" lon="19.574243"><ele>482</ele></trkpt>
-    <trkpt lat="48.811892" lon="19.574134"><ele>478</ele></trkpt>
+    <trkpt lat="48.811517" lon="19.574501"><ele>488</ele></trkpt>
+    <trkpt lat="48.811758" lon="19.574643"><ele>486</ele></trkpt>
+    <trkpt lat="48.811855" lon="19.574823"><ele>485</ele></trkpt>
+    <trkpt lat="48.811923" lon="19.574839"><ele>483</ele></trkpt>
+    <trkpt lat="48.812100" lon="19.575108"><ele>481</ele></trkpt>
+    <trkpt lat="48.812057" lon="19.574940"><ele>481</ele></trkpt>
+    <trkpt lat="48.812083" lon="19.574921"><ele>480</ele></trkpt>
     <trkpt lat="48.811873" lon="19.574049"><ele>478</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chamarová</name><desc>chamarova-vrchdolinka</desc><trkseg>
