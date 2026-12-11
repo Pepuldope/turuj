@@ -180,6 +180,8 @@ def main(argv=None):
         log("  unused trail: " + " | ".join(str(x) for x in u))
     tb.report["rule_sections"] = cm.sections
     log(f"{len(trips)} trips")
+    plain = tb.report.get("plain_cost", [])
+    log(f"places routed with the old costs (no path-first route): {len(plain)}: {', '.join(plain[:60])}")
     log("left out: " + ", ".join(f"{k} {v}" for k, v in sorted(tb.report["rejected"].items())))
     # A rule that finds no place or covers no trip is a rule that silently stopped working
     # (tanap-juranova-dolina covered nothing for weeks, 2026-10-17): stop before publishing.

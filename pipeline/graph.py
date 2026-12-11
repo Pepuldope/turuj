@@ -30,9 +30,6 @@ def way_cost(w, costs=None):
 
 class Graph:
     def __init__(self, osm, costs=None):
-        # Search limits are in cost units (weighted metres). Dearer roads would shrink how far a search
-        # reaches and lose places only reached by road, so limits grow with the dearest cost (pipeline/trips.py).
-        self.cost_scale = max([1.0] + [v / ROAD for k, v in (costs or {}).items() if k != "marked_road_factor"])
         self.routes = osm.routes
         ways = osm.ways
         all_nodes = np.concatenate([w.nodes for w in ways]) if ways else np.zeros(0, np.int64)
@@ -42,6 +39,7 @@ class Graph:
         self.lon = np.zeros(n)
 
         src, dst, length, cost, way_idx = [], [], [], [], []
+        cost0 = []  # the old costs (no walk_cost), for places the path-first costs leave without a route
         marked_idx = []
         pos = 0
         for wi, w in enumerate(ways):
@@ -58,12 +56,15 @@ class Graph:
             if marked:
                 marked_idx.append(idx)
             f = way_cost(w, costs)
+            f0 = way_cost(w, None)
             seg = haversine(w.lats[:-1], w.lons[:-1], w.lats[1:], w.lons[1:])
             a, b = idx[:-1], idx[1:]
             if w.oneway >= 0:
                 src.append(a), dst.append(b), length.append(seg), cost.append(seg * f), way_idx.append(np.full(k - 1, wi))
+                cost0.append(seg * f0)
             if w.oneway <= 0:
                 src.append(b), dst.append(a), length.append(seg), cost.append(seg * f), way_idx.append(np.full(k - 1, wi))
+                cost0.append(seg * f0)
 
         cat = lambda xs, dt: np.concatenate(xs).astype(dt) if xs else np.zeros(0, dt)
         src, dst = cat(src, np.int64), cat(dst, np.int64)
@@ -81,6 +82,12 @@ class Graph:
         self.G = csr_matrix((cost[sel], (src[sel], dst[sel])), shape=(n, n))
         self.G.sort_indices()  # data_pos() searches each row
         self.GT = self.G.T.tocsr()
+        # The old costs on the same edges: a place that only roads reach gets no sensible path-first route
+        # (Vlkolínec, 11 Dec 2026), so it falls back to these (pipeline/trips.py routes_to plain=True).
+        self.GT0 = None
+        if costs:
+            c0 = np.maximum(cat(cost0, float), 0.01)
+            self.GT0 = csr_matrix((c0[sel], (src[sel], dst[sel])), shape=(n, n)).T.tocsr()
         # Plain metres, for how far a side trip really is (G weighs marked trails cheaper).
         self.L = csr_matrix((np.maximum(self.edge_len, 0.01), (key // n, key % n)), shape=(n, n)) if n else self.G
         self.ways = ways
@@ -109,9 +116,10 @@ class Graph:
         return None if not np.isfinite(d) else int(ids[i])
 
     # ------------------------------------------------------------- routing --
-    def costs_to(self, target, limit):
-        """Cost from every node to `target`, plus a successor array to walk the path."""
-        dist, pred = dijkstra(self.GT, directed=True, indices=target, limit=limit, return_predecessors=True)
+    def costs_to(self, target, limit, plain=False):
+        """Cost from every node to `target`, plus a successor array to walk the path. plain: the old costs."""
+        gt = self.GT0 if plain and self.GT0 is not None else self.GT
+        dist, pred = dijkstra(gt, directed=True, indices=target, limit=limit, return_predecessors=True)
         return dist, pred
 
     def costs_from(self, source, limit):

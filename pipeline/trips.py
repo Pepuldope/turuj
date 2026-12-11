@@ -657,10 +657,11 @@ class TripBuilder:
             self.report.setdefault("town", []).append((dest["name"], c.kind, "in town", "", 0))
             return self._reject("sight in a town")
         routes, why = self.routes_to(c.node, dest, c.region, ths, th_nodes, limits=c.limits)
-        if not routes and self.g.cost_scale > 1:
-            # Only roads lead there (Vlkolínec): dearer roads cost more than the plain limit reaches, so look
-            # further, only then (a wider search for every place made the build five times slower).
-            routes, why = self.routes_to(c.node, dest, c.region, ths, th_nodes, limits=c.limits, wide=True)
+        if not routes and self.g.GT0 is not None:
+            # Only roads lead there (Vlkolínec): path-first costs send the walk on long detours that fail the
+            # time limits, so this place keeps the old costs (pipeline/config.yaml walk_cost).
+            self.report.setdefault("plain_cost", []).append(dest["name"])
+            routes, why = self.routes_to(c.node, dest, c.region, ths, th_nodes, limits=c.limits, plain=True)
         visit_only = False
         if not routes and c.kind in SHORT_MAIN_KINDS and self.capped_routes:
             # Every hike is over the 9-hour cap, but the visit from the car park by the castle or cave is a
@@ -723,7 +724,7 @@ class TripBuilder:
         best.pop("_loop", None)
         return best
 
-    def routes_to(self, target, dest, region, ths, th_nodes, known=(), limits=None, wide=False):
+    def routes_to(self, target, dest, region, ths, th_nodes, known=(), limits=None, plain=False):
         """Good routes to `target` from different trailheads, cheapest first.
 
         Routes that share more than route_overlap_max of their length count as one
@@ -735,7 +736,7 @@ class TripBuilder:
         # Routes turned down only by the 9-hour cap with the walk from the car park or stop (fit_walk_cap):
         # a castle or show cave keeps its car-park visit even when every hike to it is that long.
         self.capped_routes = []
-        dist, succ = self.g.costs_to(target, ROUTE_LIMIT * (self.g.cost_scale if wide else 1))
+        dist, succ = self.g.costs_to(target, ROUTE_LIMIT, plain=plain)
         costs = dist[th_nodes]
         if not np.isfinite(costs).any():
             return [], "no trailhead within reach"
