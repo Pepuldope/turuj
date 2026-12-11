@@ -180,7 +180,7 @@ describe("the most items an account may hold", () => {
 
 describe("the size of one answer", () => {
   it("stops adding bodies past the budget and says there is more", async () => {
-    const pad = "x".repeat(300_000 - 200);
+    const pad = "x".repeat(100_000 - 200);
     const items = ["a", "b", "c", "d", "e"].map((k, i) => plan(k, 10 + i, { pad }));
     await store.syncAccount(acc, { plans: items }, NOW);
     const first = await store.syncAccount(acc, { plans: [] }, NOW);

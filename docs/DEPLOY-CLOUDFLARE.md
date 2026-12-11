@@ -119,7 +119,11 @@ If a trip must come down at once (a closure or a wrong route found), no data run
 ## Ship batch timer (since 25 Nov 2026)
 
 `ship-batch.yml` ships the open pull request to `main` that carries the label `ship-next-morning`
-(checks first, then merge, deploy, database load, a result comment on the pull request). It has no
+(checks first, then merge, deploy, database load, a result comment on the pull request). Since
+outside review A25 the pull request also needs a comment `/ship <commit>` by the owner or a
+collaborator naming its newest commit; only that commit is merged (`--match-head-commit`), never
+one pushed later, and never a pull request from a fork. The CI jobs `check` and `pipeline` must
+have passed on that commit. It has no
 timer of its own: GitHub started this repository's timed jobs hours late or not at all. The site's
 Worker starts it instead, every day at 06:30 Slovak time (`lib/shipTimer.ts`, called from the
 5-minute cron in `worker.ts`). With no labelled pull request the run ends in a few seconds.

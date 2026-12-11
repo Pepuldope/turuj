@@ -44,6 +44,8 @@ import pulledTrips from "./data/pulled-trips.json";
 import { sendDue } from "./lib/pushPlan";
 import { shipTimer } from "./lib/shipTimer";
 import { fromOtherSite } from "./lib/routeGuard";
+import { writesAllowed } from "./lib/previewGuard";
+import { readOnlyDb } from "./lib/readOnlyDb";
 
 interface Env {
   ASSETS: { fetch(req: Request | string): Promise<Response> };
@@ -231,6 +233,8 @@ async function keptAnswer(req: Request): Promise<Response | null> {
 
 const worker = {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
+    // A preview shares the live database: it may read it, never change it (outside review A26).
+    if (env.VISITS_DB && !writesAllowed(new URL(req.url).host)) env = { ...env, VISITS_DB: readOnlyDb(env.VISITS_DB) };
     return withBaseHeaders(await answer(req, env, ctx));
   },
   async scheduled(event: unknown, env: Env, ctx: Ctx) {

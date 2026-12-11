@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { describe, expect, it, vi } from "vitest";
 import type { D1Like, D1Statement } from "@/lib/d1";
 import type { DeviceLists } from "@/lib/accountSyncState";
-import { fromDevice, toDevice } from "@/lib/accountSyncState";
+import { fromDevice, leaveAccount, toDevice } from "@/lib/accountSyncState";
 import type { SavedTrip } from "@/lib/savedTrips";
 import { runSync } from "@/lib/syncCore";
 import type { DeviceState } from "@/lib/syncCore";
@@ -194,5 +194,30 @@ describe("two devices through the real store", () => {
     await sync(phone);
     expect(phone.lists.trips.map((t) => t.slug)).toEqual(["b"]);
     expect(phone.lists.visits.map((v) => v.id)).toEqual(["p:a:2026-08-01"]);
+  });
+});
+
+describe("leaveAccount (review A16)", () => {
+  it("removes what the previous account holds and keeps what this device never synced", () => {
+    const before = lists({
+      trips: [trip("a"), trip("b"), trip("b", { key: "b--x1" }), trip("c")],
+      savedGone: { d: 5, e: 6 },
+      visits: [visit("p:a", 1), visit("m:b", 2)],
+      visitsGone: { "p:z": 3 },
+    });
+    const previous = { plans: { a: 1, b: 1, d: 5 }, visits: { "p:a": 1, "p:z": 3 } };
+    const { lists: out, removedSlugs } = leaveAccount(before, previous);
+    expect(out.trips.map((t) => t.key ?? t.slug)).toEqual(["b--x1", "c"]);
+    expect(out.savedGone).toEqual({ e: 6 });
+    expect(out.visits.map((v) => v.id)).toEqual(["m:b"]);
+    expect(out.visitsGone).toEqual({});
+    // "b" still has a plan here, so its offline copy stays.
+    expect(removedSlugs).toEqual(["a"]);
+  });
+
+  it("the new account gets none of the previous account's items", () => {
+    const synced = { plans: { a: 1_700_000_000_000 }, visits: {} };
+    const { lists: left } = leaveAccount(lists({ trips: [trip("a"), trip("mine")] }), synced);
+    expect(toDevice(left, noSynced()).plans.map((p) => p.key)).toEqual(["mine"]);
   });
 });
