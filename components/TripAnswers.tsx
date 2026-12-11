@@ -478,7 +478,7 @@ export function TripAnswers({ lang, name, kind, startName, lines, loop, parking,
         </Row>
       )}
 
-      <Row title={tr(lang, "Pred odchodom")} teaser={hzs ? `${packTeaser(pack)} · ${tr(lang, "HZS 18 300")}` : packTeaser(pack)}>
+      <Row title={tr(lang, "Pred odchodom ({month})", { month: monthName(lang, month) })} teaser={hzs ? `${packTeaser(pack)} · ${tr(lang, "HZS 18 300")}` : packTeaser(pack)}>
         <p className="font-semibold text-[var(--foreground)]">{tr(lang, "Čo si zbaliť")}</p>
         <p>{tr(lang, "Na túto túru sa hodí:")}</p>
         <ul className="flex flex-col gap-1">

@@ -440,7 +440,7 @@ export function TripCard({ item, dayWord, transit, active, onClose, onActive, re
             title={t("Najneskôr, kedy treba vyraziť, aby ste boli späť za svetla")}
             className={`flex w-[64px] shrink-0 flex-col items-center rounded-lg px-1 py-1 text-center ${PILL_CLASS[pill.tone]}`}
           >
-            <span className="text-[10.5px] leading-tight font-semibold">{pill.text}</span>
+            <span className="text-[12px] leading-tight font-semibold">{pill.text}</span>
             <span className="font-data text-[17px] leading-tight font-bold">{pill.time}</span>
           </span>
         )}

@@ -118,6 +118,13 @@ export function longDay(iso: string, lang: Lang = "sk"): string {
   return `${WEEKDAY[parseIso(iso).getUTCDay()]} ${shortDate(iso)}`;
 }
 
+/** The day in a shared message: longDay, plus the year when the day is more than two months away (report 38, J5:
+ * "piatok 14. 5." sent in December read as this spring). */
+export function shareDay(iso: string, todayIso: string, lang: Lang = "sk"): string {
+  const far = parseIso(iso).getTime() - parseIso(todayIso).getTime() > 60 * 86400000;
+  return far ? `${longDay(iso, lang)} ${iso.slice(0, 4)}` : longDay(iso, lang);
+}
+
 /** After "na": "nedeľu 18. 10." ("Uložené na nedeľu 18. 10."). */
 export function dayAfterNa(iso: string, lang: Lang = "sk"): string {
   if (lang === "en") return longDay(iso, lang);
