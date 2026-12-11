@@ -35,7 +35,11 @@ describe("loop routes", () => {
     // until C282 kept short visits to castles and caves; any other start checks the same thing).
     for (const r of routes) {
       const p = loopPartner(r.slug, routes);
-      if (p) expect(p.start_name).toBe(r.start_name);
+      if (!p) continue;
+      // within 300 m of the same start (lib/loopRoute.ts SAME_START_M)
+      const [a, b] = [r.up[0], p.up[0]];
+      const m = Math.hypot((a[0] - b[0]) * 111320 * Math.cos((a[1] * Math.PI) / 180), (a[1] - b[1]) * 110540);
+      expect(m).toBeLessThanOrEqual(300);
     }
     // A second path that runs mostly along the first is not a loop (was Trenčiansky hrad from Brezina,
     // until a rebuild routed it apart: built here so the rule holds whatever the data says).
