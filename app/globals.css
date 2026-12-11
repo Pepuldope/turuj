@@ -1265,3 +1265,9 @@ textarea::placeholder {
     animation: reveal-fade 150ms ease-out;
   }
 }
+
+/* Focus the page moved itself (StartChip quietFocus): no Tab-style box until the visitor tabs away. */
+[data-quiet-focus]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}

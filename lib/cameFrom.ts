@@ -13,6 +13,8 @@ export interface Visit {
   label: string;
   /** How many entries the browser's history held when the visitor first arrived here (not known in older trails). */
   len?: number;
+  /** The visitor came back to this page (the browser's back, or our back link) instead of opening it anew. */
+  back?: boolean;
 }
 
 /** An address on this site: one slash at the start, never "//other.site". */
@@ -40,21 +42,33 @@ export function arrive(trail: readonly Visit[], here: Visit, back: boolean, swap
     const rest = trail.slice(0, -1);
     // Swapped back to the page under it (route A, B, then A again): that one page, never a back link to itself.
     if (swap && rest.length && bare(rest[rest.length - 1].path) === bare(here.path)) rest.pop();
-    return [...rest, top.len === undefined ? here : { ...here, len: top.len }];
+    const same = top.len === undefined ? here : { ...here, len: top.len };
+    return [...rest, top.back && !swap ? { ...same, back: true } : same];
   }
   if (back) {
     for (let i = trail.length - 2; i >= 0; i--) {
-      if (trail[i].path === here.path) return [...trail.slice(0, i), here];
+      if (trail[i].path === here.path) return [...trail.slice(0, i), { ...here, back: true }];
     }
   }
   return [...trail, here].slice(-MAX);
 }
 
-/** The page the visitor came from; null when this page is not the trail's last one or it is the first. */
+/**
+ * The page the back link leads to; null when this page is not the trail's last one or it is the first.
+ * Normally the page the visitor came from. On a page they came BACK to, it skips the trips opened from one another
+ * and goes to the last list (home, a region, a town, Moje výlety) under it, so a long chain of trips is never
+ * walked back one by one (Peter, 11 Dec 2026: "I'm pressing the button top left and not getting back to all trips").
+ * Trip → trip → trip: the first back is to the trip just before, the second one is to the list.
+ */
 export function cameFrom(trail: readonly Visit[], path: string): Visit | null {
   const top = trail[trail.length - 1];
   if (!top || top.path !== path) return null;
-  return trail[trail.length - 2] ?? null;
+  const prev = trail[trail.length - 2] ?? null;
+  if (!top.back || !prev) return prev;
+  for (let i = trail.length - 2; i >= 0; i--) {
+    if (!tripSlug(trail[i].path)) return trail[i];
+  }
+  return prev;
 }
 
 /**
