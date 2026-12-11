@@ -277,7 +277,7 @@ export function useSavedTrips() {
 }
 
 /** Tells the server to drop this plan's evening reminder for this phone. */
-async function cancelEveFor(key: string): Promise<void> {
+export async function cancelEveFor(key: string): Promise<void> {
   try {
     if (!("serviceWorker" in navigator)) return;
     const { currentSub, post } = await import("@/components/TrailReminders");

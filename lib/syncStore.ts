@@ -1,7 +1,7 @@
 import { accountDb } from "@/lib/auth";
 import { ACCOUNT_BYTES, SYNC_WRITES, budgetLeft, spendBudget } from "@/lib/dayBudget";
-import { MAX_PLANS, MAX_VISITS, SEND_BUDGET, cleanItem, decide } from "@/lib/syncMerge";
-import type { Held, KindAnswer, SyncAnswer, SyncKind, SyncRequest, WireItem } from "@/lib/syncMerge";
+import { MAX_PLANS, MAX_VISITS, SEND_BUDGET, cleanItemText, decide } from "@/lib/syncMerge";
+import type { CheckAnswer, Held, KindAnswer, SyncAnswer, SyncKind, SyncRequest, WireItem } from "@/lib/syncMerge";
 
 // Account sync on the server (see lib/syncMerge.ts for the rule): one call carries what a device
 // has, stores what is newer than the server's copy and answers with what the device is missing.
@@ -29,12 +29,14 @@ async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, 
   // Items past the cap are ignored, not an error: the rest of the list still counts.
   const items: WireItem[] = [];
   const sentAt = new Map<WireItem, number>();
+  const texts = new Map<WireItem, string | null>();
   if (Array.isArray(raw)) {
     for (const r of raw) {
-      const item = cleanItem(kind, r, now);
-      if (!item) continue;
-      items.push(item);
-      sentAt.set(item, (r as { at: number }).at);
+      const clean = cleanItemText(kind, r, now);
+      if (!clean) continue;
+      items.push(clean.item);
+      sentAt.set(clean.item, (r as { at: number }).at);
+      texts.set(clean.item, clean.text);
     }
   }
   const list = items.slice(0, max);
@@ -55,7 +57,7 @@ async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, 
     // account can't spend the site's free 100k row writes or fill the database. What doesn't fit is
     // refused like an item past the cap, and the device sends it again on a later sync.
     if (room.writes <= 0) break;
-    const body = item.gone ? null : JSON.stringify(item.body);
+    const body = item.gone ? null : (texts.get(item) ?? JSON.stringify(item.body));
     const grow = (body?.length ?? 0) - (held.get(item.key)?.size ?? 0);
     if (grow > 0 && room.bytes + grow > room.maxBytes) continue;
     if (!item.gone && !wasLive) count++;
@@ -79,13 +81,24 @@ async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, 
 }
 
 /** Takes what a device has and answers with what it is missing (bodies in rounds of at most SEND_BUDGET characters). */
-export async function syncAccount(
+export async function syncAccount(...args: Parameters<typeof syncAccountText>): Promise<SyncAnswer> {
+  return JSON.parse(await syncAccountText(...args)) as SyncAnswer;
+}
+
+/** A body in the answer that is filled in from its stored text, never parsed and written out again. */
+const STORED = "\u0000";
+
+/**
+ * syncAccount's answer as JSON text, for /api/sync (outside review A19, 6 Dec 2026): bodies go out
+ * as the database holds them, so up to SEND_BUDGET characters are not parsed and serialised again.
+ */
+export async function syncAccountText(
   accountId: string,
   req: SyncRequest,
   now = Date.now(),
   max: Record<SyncKind, number> = { plan: MAX_PLANS, visit: MAX_VISITS },
   caps: { writes: number; bytes: number } = { writes: SYNC_WRITES, bytes: ACCOUNT_BYTES },
-): Promise<SyncAnswer> {
+): Promise<string> {
   const d = await accountDb();
   if (!d) throw new Error("no database");
   const partial = req.partial === true;
@@ -97,6 +110,10 @@ export async function syncAccount(
   const visits = await mergeKind(d, accountId, "visit", req.visits, partial, now, max.visit, room);
   const spent = startWrites - room.writes;
   if (spent > 0) await spendBudget(d, scope, spent, now);
+  // Anything written: the account's version moves on, so other devices' "anything new?" says yes.
+  const rev = spent > 0
+    ? ((await d.prepare(`INSERT INTO account_rev (account, rev) VALUES (?, 1) ON CONFLICT (account) DO UPDATE SET rev = rev + 1 RETURNING rev`).bind(accountId).first<{ rev: number }>())?.rev ?? 0)
+    : await readRev(d, accountId);
 
   // Pick what fits the budget from the sizes already known, then read just those bodies.
   let used = 0;
@@ -114,6 +131,7 @@ export async function syncAccount(
     }
     picked.push({ kind, keys });
   }
+  const stored: string[] = [];
   for (const { kind, keys } of picked) {
     const out = kind === "plan" ? plans.answer : visits.answer;
     const got = new Map<string, Row>();
@@ -128,10 +146,28 @@ export async function syncAccount(
     for (const key of keys) {
       const r = got.get(key);
       if (!r) continue;
-      out.send.push(r.gone === 1 || r.body === null ? { key, at: r.at, gone: true } : { key, at: r.at, body: JSON.parse(r.body) });
+      if (r.gone === 1 || r.body === null) out.send.push({ key, at: r.at, gone: true });
+      else out.send.push({ key, at: r.at, body: `${STORED}${stored.push(r.body) - 1}` });
     }
   }
-  return { ok: true, now, more, plans: plans.answer, visits: visits.answer };
+  const answer: SyncAnswer = { ok: true, now, more, plans: plans.answer, visits: visits.answer, rev };
+  // Keys and the rest are checked text without a backslash, so only a placeholder can read "\u0000<n>".
+  return JSON.stringify(answer).replace(/"\\u0000(\d+)"/g, (_, i: string) => stored[Number(i)]);
+}
+
+async function readRev(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, accountId: string): Promise<number> {
+  return (await d.prepare(`SELECT rev FROM account_rev WHERE account = ?`).bind(accountId).first<{ rev: number }>())?.rev ?? 0;
+}
+
+/**
+ * "Anything new since version `rev`?" for a device with nothing to send (outside review A62): one row
+ * read instead of every item of the account, which Moje výlety asked for every 20 s.
+ */
+export async function checkAccount(accountId: string, rev: number): Promise<CheckAnswer> {
+  const d = await accountDb();
+  if (!d) throw new Error("no database");
+  const now = await readRev(d, accountId);
+  return { ok: true, same: now === rev, rev: now };
 }
 
 /** Totals for /statistiky: accounts with something saved, live plans and live visits. Nothing per account. */

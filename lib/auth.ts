@@ -37,6 +37,8 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS tester_day (account TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (account, day)) WITHOUT ROWID`,
   // Synced saved trips and visits (lib/syncStore.ts); a normal rowid table on purpose, because bodies are tens of kB.
   `CREATE TABLE IF NOT EXISTS account_item (account TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, at INTEGER NOT NULL, gone INTEGER NOT NULL DEFAULT 0, body TEXT, PRIMARY KEY (account, kind, key))`,
+  // Goes up by one whenever a sync writes to the account, so an idle device can ask "anything new?" with one row read (outside review A62).
+  `CREATE TABLE IF NOT EXISTS account_rev (account TEXT PRIMARY KEY, rev INTEGER NOT NULL) WITHOUT ROWID`,
 ];
 // Columns added after the first tables; "duplicate column" on later runs is fine.
 const ADD = [`ALTER TABLE account ADD COLUMN pw TEXT`, `ALTER TABLE account ADD COLUMN pw_fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN pw_locked INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN team INTEGER NOT NULL DEFAULT 0`];
@@ -149,6 +151,7 @@ export async function deleteAccount(account: Account): Promise<void> {
     d.prepare(`DELETE FROM tester_day WHERE account = ?`).bind(account.id),
     d.prepare(`DELETE FROM tester WHERE account = ?`).bind(account.id),
     d.prepare(`DELETE FROM account_item WHERE account = ?`).bind(account.id),
+    d.prepare(`DELETE FROM account_rev WHERE account = ?`).bind(account.id),
     d.prepare(`DELETE FROM account WHERE id = ?`).bind(account.id),
   ]);
 }

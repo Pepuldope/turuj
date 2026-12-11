@@ -180,7 +180,7 @@ describe("the most items an account may hold", () => {
 
 describe("the size of one answer", () => {
   it("stops adding bodies past the budget and says there is more", async () => {
-    const pad = "x".repeat(300_000 - 200);
+    const pad = "x".repeat(100_000 - 200);
     const items = ["a", "b", "c", "d", "e"].map((k, i) => plan(k, 10 + i, { pad }));
     await store.syncAccount(acc, { plans: items }, NOW);
     const first = await store.syncAccount(acc, { plans: [] }, NOW);
@@ -225,5 +225,17 @@ describe("deleting an account and totals", () => {
     expect(await store.syncTotals()).toBeNull();
     await expect(store.syncAccount(acc, {}, NOW)).rejects.toThrow("no database");
     db = keep;
+  });
+});
+
+describe("anything new? (review A62)", () => {
+  it("answers same until something is written, and a quiet sync keeps the version", async () => {
+    const first = await store.syncAccount(acc, { plans: [plan("a", 1)] }, NOW);
+    expect(first.rev).toBe(1);
+    expect(await store.checkAccount(acc, 1)).toEqual({ ok: true, same: true, rev: 1 });
+    const quiet = await store.syncAccount(acc, { plans: [{ key: "a", at: 1 }] }, NOW);
+    expect(quiet.rev).toBe(1);
+    await store.syncAccount(acc, { plans: [plan("b", 2)] }, NOW);
+    expect(await store.checkAccount(acc, 1)).toEqual({ ok: true, same: false, rev: 2 });
   });
 });

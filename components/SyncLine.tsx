@@ -42,7 +42,7 @@ export function SyncLine() {
     return (
       <p className={cls}>
         {t("Nepodarilo sa uložiť do účtu.")}{" "}
-        <button type="button" onClick={() => void syncNow(account.email)} className={LINK}>
+        <button type="button" onClick={() => void syncNow(account.email, true)} className={LINK}>
           {t("Skúsiť znova")}
         </button>{" "}
         {offline}

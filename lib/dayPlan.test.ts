@@ -41,9 +41,10 @@ describe("planDay", () => {
     expect(planDay({ ...input, start: hhmm(late) })!.verdict).toBe("tight");
   });
 
-  it("kids walk 1.3x slower, rounded to 5 min", () => {
+  it("kids walk 1.3x slower, rounded up to 5 min (review A64)", () => {
     expect(hikeMinutes(120, false)).toBe(120);
-    expect(hikeMinutes(120, true)).toBe(155);
+    // 156 min is never shown as 155.
+    expect(hikeMinutes(120, true)).toBe(160);
     expect(hikeMinutes(100, true)).toBe(130);
   });
 
