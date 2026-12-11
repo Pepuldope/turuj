@@ -1,6 +1,6 @@
 # Trip pipeline report
 
-Run: 2026-12-11T20:04:24+00:00 · OSM data: 2026-12-10T21:21:06Z
+Run: 2026-12-11T22:03:51+00:00 · OSM data: 2026-12-10T21:21:06Z
 
 **6114 trips**
 
@@ -144,11 +144,16 @@ Flag ⚠ when off by more than 15 %.
 
 ## Town filter
 
-8 goals in city centres and 7 sights in towns left out; 20 routes left out as city walks; 39 goals in nature start out of town instead of walking village or town streets, 20 keep such a start (none out of town is about as quick).
+8 goals in city centres and 7 sights in towns left out; 30 routes left out as city walks; 39 goals in nature start out of town instead of walking village or town streets, 20 keep such a start (none out of town is about as quick).
 
 | Goal | Kind | Why | Start | Town metres |
 |---|---|---|---|---|
 | Mestská veža | vyhliadka | in town |  | 0 |
+| Kalvária | vyhliadka | city walk | Nad Zlatníckou dolinou | 1831 |
+| Kalvária | vyhliadka | city walk | Mlýnky, okolie | 1831 |
+| Kalvária | vyhliadka | city walk | Zlatnícka dolina, rekr. stred. | 1831 |
+| Kalvária | vyhliadka | city walk | Mlýnky, okolie | 1831 |
+| Kalvária | vyhliadka | city walk | Zlatnícka dolina | 1831 |
 | Kalvária | vyhliadka | city walk | Nad Zlatníckou dolinou | 1831 |
 | Kalvária | vyhliadka | city walk | Mlýnky, okolie | 1831 |
 | Kalvária | vyhliadka | city walk | Zlatnícka dolina, rekr. stred. | 1831 |
@@ -162,6 +167,11 @@ Flag ⚠ when off by more than 15 %.
 | Slavín | vrchol | city centre |  | 0 |
 | Bôrik | vrchol | city centre |  | 0 |
 | Napoleonov vŕšok | vrchol | city centre |  | 0 |
+| Kalvária | vrchol | city walk | Nad Zlatníckou dolinou | 1831 |
+| Kalvária | vrchol | city walk | Mlýnky, okolie | 1831 |
+| Kalvária | vrchol | city walk | Zlatnícka dolina, rekr. stred. | 1831 |
+| Kalvária | vrchol | city walk | Mlýnky, okolie | 1831 |
+| Kalvária | vrchol | city walk | Zlatnícka dolina | 1831 |
 | Kalvária | vrchol | city walk | Nad Zlatníckou dolinou | 1831 |
 | Kalvária | vrchol | city walk | Mlýnky, okolie | 1831 |
 | Kalvária | vrchol | city walk | Zlatnícka dolina, rekr. stred. | 1831 |
@@ -1156,8 +1166,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Kobylí potok, Rázcestie | Habovka, okolie | node/6315019354 |
 | Prameň Bielej Oravy, odb. | Havrania, okolie | node/13873463817 |
 | Hertník, rázcestie | Hertník, okolie | node/1418413767 |
-| Vrchdetva, rázc. | Horský hotel Poľana | node/293567036 |
 | Pod hotelom, rázc. | Horský hotel Poľana | node/293204074 |
+| Vrchdetva, rázc. | Horský hotel Poľana | node/293567036 |
 | Za Kalváriou, rázc. | Hrabovo | node/8075807270 |
 | Hradište pod Vrátnom, rázc. | Hradište pod Vrátnom | node/303820707 |
 | Jaklovce, rázcestie | Jaklovce, Nová ul. č. 315 | node/847169500 |
@@ -1189,8 +1199,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Plavecký Mikuláš, odb. Jahodník | Plavecký Mikuláš, Nový dvor | node/11833808754 |
 | Rázcestie Červená skala | Podbiel | node/4938962989 |
 | Rázcestie nad Ťapkovým potokom | Podhradie | node/14140035783 |
-| Rázcestie pri tablici | Podspády, okolie | node/1501799151 |
 | Rázcestie pri Tablici | Podspády, okolie | node/1818296311 |
+| Rázcestie pri tablici | Podspády, okolie | node/1501799151 |
 | Podsuchá rázc. | Podsuchá | node/13856010730 |
 | Polianky, rázcestie | Polianky | node/66928785 |
 | Odbočka do Liet. Svinnej | Porúbka | node/478773784 |
@@ -1215,28 +1225,27 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Vyšný Klátov, rázcestie | Vyšný Klátov | node/255733617 |
 | Rázcestie pod Jahodnou | Vyšný Klátov, okolie | node/173407586 |
 | Rázcestie Prte | Zuberec, okolie | node/243453531 |
-| Rázcestie Šindľovec | Zverovka | node/1888793050 |
 | Rázcestie Zverovka | Zverovka | node/244881275 |
+| Rázcestie Šindľovec | Zverovka | node/1888793050 |
 | Odbočka na Hradisko | Záturčie, okolie | node/312934226 |
 | Šiatorská Bukovinka - odbočka na hrad Šomoška | Šiatorská Bukovinka, okolie | node/5155419775 |
-| Rázcestie pred Heliosom | Štrbské Pleso | node/281108101 |
 | Odbočka pri Heliose | Štrbské Pleso | node/306246045 |
+| Rázcestie pred Heliosom | Štrbské Pleso | node/281108101 |
 | Odbočka na Baranec a Plačlivé | Žiar, okolie | node/496004526 |
 
 ## Rejected candidates
 
 - almost the same walk as another trip: 110
+- could not build: 3
 - loop does not meet the way up: 45
-- mostly unmarked: 48
-- no trailhead within reach: 26
-- one-way path without a way back: 3
+- mostly unmarked: 24
+- no trailhead within reach: 9
+- one-way path without a way back: 25
 - sight in a city centre: 8
 - sight in a town: 7
 - start already has enough trips: 39
-- too flat (city walk): 9
-- too long: 63
-- too long with the walk from the car park: 1
-- trailheads too close: 1
+- too flat (city walk): 3
+- too long: 109
 
 ## Closure rules
 
