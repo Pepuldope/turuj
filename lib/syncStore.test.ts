@@ -227,3 +227,15 @@ describe("deleting an account and totals", () => {
     db = keep;
   });
 });
+
+describe("anything new? (review A62)", () => {
+  it("answers same until something is written, and a quiet sync keeps the version", async () => {
+    const first = await store.syncAccount(acc, { plans: [plan("a", 1)] }, NOW);
+    expect(first.rev).toBe(1);
+    expect(await store.checkAccount(acc, 1)).toEqual({ ok: true, same: true, rev: 1 });
+    const quiet = await store.syncAccount(acc, { plans: [{ key: "a", at: 1 }] }, NOW);
+    expect(quiet.rev).toBe(1);
+    await store.syncAccount(acc, { plans: [plan("b", 2)] }, NOW);
+    expect(await store.checkAccount(acc, 1)).toEqual({ ok: true, same: false, rev: 2 });
+  });
+});

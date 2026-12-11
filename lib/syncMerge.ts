@@ -9,9 +9,13 @@ import type { TripStop } from "@/lib/tripStops";
 export type SyncKind = "plan" | "visit";
 /** One item as it travels: `body` is absent when the sender only states which version it has. */
 export interface WireItem { key: string; at: number; gone?: true; body?: unknown }
-export interface SyncRequest { partial?: boolean; plans?: WireItem[]; visits?: WireItem[] }
+/** `check`: the account's version (rev) the device last saw; a request with only that asks "anything new?" (outside review A62). */
+export interface SyncRequest { partial?: boolean; plans?: WireItem[]; visits?: WireItem[]; check?: number }
 export interface KindAnswer { send: WireItem[]; want: string[]; at: Record<string, number> }
-export interface SyncAnswer { ok: true; now: number; more: boolean; plans: KindAnswer; visits: KindAnswer }
+/** `rev`: the account's version after this exchange (absent from servers before review A62). */
+export interface SyncAnswer { ok: true; now: number; more: boolean; plans: KindAnswer; visits: KindAnswer; rev?: number }
+/** The answer to a `check` request: `same` when nothing changed since that version. */
+export interface CheckAnswer { ok: true; same: boolean; rev: number }
 /** What the server holds for one item, without the body. */
 export interface Held { at: number; gone: boolean; size: number }
 

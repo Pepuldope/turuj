@@ -6,7 +6,7 @@ import type { DeviceLists } from "@/lib/accountSyncState";
 import { cancelEveFor, planKey, readSavedGone, readSavedTrips, tripCacheName, writeSavedGone, writeSavedTrips } from "@/lib/savedTrips";
 import { runSync } from "@/lib/syncCore";
 import type { DeviceState } from "@/lib/syncCore";
-import type { SyncAnswer, SyncRequest } from "@/lib/syncMerge";
+import type { CheckAnswer, SyncAnswer, SyncRequest } from "@/lib/syncMerge";
 import { readVisits, readVisitsGone, writeVisits, writeVisitsGone } from "@/lib/visits";
 
 // Account sync in the browser: reads the device's lists, exchanges them with /api/sync and writes
@@ -14,7 +14,8 @@ import { readVisits, readVisitsGone, writeVisits, writeVisitsGone } from "@/lib/
 
 const KEY = "turuj-sync";
 
-interface Memory { account: string; synced: DeviceState["synced"]; at: number | null }
+/** `rev`: the account's version after the last full exchange, for the quick "anything new?" (outside review A62). */
+interface Memory { account: string; synced: DeviceState["synced"]; at: number | null; rev?: number }
 export interface SyncStatus { state: "off" | "ok" | "failed"; busy: boolean; at: number | null }
 
 const emptySynced = (): DeviceState["synced"] => ({ plans: {}, visits: {} });
@@ -46,6 +47,11 @@ function differs(state: DeviceState["plans"], synced: Record<string, number>): b
   return state.some((i) => synced[i.key] !== i.at);
 }
 
+function needsSyncWith(synced: DeviceState["synced"], lists: DeviceLists): boolean {
+  const state = toDevice(lists, synced);
+  return differs(state.plans, synced.plans) || differs(state.visits, synced.visits);
+}
+
 /** True when something on this device is not yet known to the account (or another account was the last one here). */
 export function needsSync(account: string): boolean {
   let m: Memory | null = null;
@@ -55,8 +61,7 @@ export function needsSync(account: string): boolean {
     m = null;
   }
   if (!m || m.account !== account || !m.synced?.plans || !m.synced?.visits) return true;
-  const state = toDevice(readLists(), m.synced);
-  return differs(state.plans, m.synced.plans) || differs(state.visits, m.synced.visits);
+  return needsSyncWith(m.synced, readLists());
 }
 
 /** When the last exchange of this account finished, or null. */
@@ -140,12 +145,31 @@ async function leavePrevious(account: string) {
   }
 }
 
+/** Nothing to send and the account's version known: ask "anything new?" first. True when nothing is. */
+async function nothingNew(account: string, memory: Memory): Promise<boolean> {
+  if (typeof memory.rev !== "number" || needsSync(account)) return false;
+  const r = await fetch("/api/sync", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ check: memory.rev }) });
+  if (!r.ok) throw new HttpError(r.status);
+  const a = (await r.json()) as Partial<CheckAnswer>;
+  return a.same === true;
+}
+
 async function exchange(account: string) {
   await leavePrevious(account);
   const memory = readMemory(account);
+  if (await nothingNew(account, memory)) {
+    const at = Date.now();
+    writeMemory({ ...memory, at });
+    return at;
+  }
   const startLists = readLists();
   const before = toDevice(startLists, memory.synced);
-  const result = await runSync(before, post);
+  let rev: number | undefined;
+  const result = await runSync(before, async (req) => {
+    const a = await post(req);
+    rev = typeof a.rev === "number" ? a.rev : undefined;
+    return a;
+  });
   const now = readLists();
   const out = fromDevice(result, before, now);
   // Only what changed is written, so a quiet sync fires no events.
@@ -154,7 +178,9 @@ async function exchange(account: string) {
   if (!same(out.lists.visits, now.visits)) writeVisits(out.lists.visits);
   if (!same(out.lists.visitsGone, now.visitsGone)) writeVisitsGone(out.lists.visitsGone);
   const at = Date.now();
-  writeMemory({ account, synced: out.synced, at });
+  // A change made here while the exchange ran is not in that version: then no shortcut next time.
+  const settled = !needsSyncWith(out.synced, readLists());
+  writeMemory({ account, synced: out.synced, at, ...(settled && rev !== undefined ? { rev } : {}) });
   for (const slug of out.removed) {
     try {
       await caches.delete(tripCacheName(slug));
