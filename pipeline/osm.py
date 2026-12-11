@@ -28,7 +28,8 @@ NO_ACCESS = {"no", "private"}
 FOOT_OK = {"yes", "designated", "permissive"}
 # way tags kept for rule selectors (way_tags in fee-rules.json and closure-rules.json)
 WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee",
-              "access:conditional", "foot:conditional", "surface", "tracktype"}
+              "access:conditional", "foot:conditional", "surface", "tracktype", "motor_vehicle", "vehicle",
+              "motorcar"}
 PAVED = {"asphalt", "paved", "concrete", "concrete:plates", "paving_stones", "sett", "chipseal"}
 
 
@@ -37,6 +38,15 @@ def road_class(way):
     villages), 'minor' (unclassified / road), 'street' (residential / living_street), 'service', 'paved' (an
     asphalt track or path, often a forestry road), or None (a footpath, a forest track)."""
     hw = way.highway
+    tags = way.tags
+    if hw in CAR_ROADS:
+        # a road closed to cars (a forestry or valley road behind a barrier) walks like a track: 'closed'
+        for key in ("motorcar", "motor_vehicle", "vehicle", "access"):
+            v = next((t.split("=", 1)[1] for t in tags if t.startswith(key + "=")), None)
+            if v is not None:
+                if v in CAR_CLOSED:
+                    return "closed"
+                break
     if hw == "tertiary":
         return "tertiary"
     if hw in ("unclassified", "road"):
@@ -45,7 +55,6 @@ def road_class(way):
         return "street"
     if hw == "service":
         return "service"
-    tags = way.tags
     if any(f"surface={v}" in tags for v in PAVED) or "tracktype=grade1" in tags:
         return "paved"
     return None

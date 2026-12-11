@@ -33,3 +33,9 @@ def test_marked_road_keeps_road_cost():
     assert way_cost(way("path", routes=[0]), costs) == 1.0
     assert way_cost(way("unclassified"), costs) == 3.0
     assert way_cost(way("service"), costs) == ROAD  # a kind left out keeps the old road cost
+
+
+def test_road_closed_to_cars():
+    assert road_class(way("service", tags={"access=no"})) == "closed"
+    assert road_class(way("unclassified", tags={"motor_vehicle=forestry"})) == "closed"
+    assert road_class(way("tertiary", tags={"motor_vehicle=yes", "access=no"})) == "tertiary"  # most specific wins

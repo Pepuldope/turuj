@@ -217,7 +217,7 @@ def _gpx(name, tracks, dem):
     return "\n".join(out)
 
 
-ROAD_KINDS = ("tertiary", "minor", "street", "service", "paved")
+ROAD_KINDS = ("tertiary", "minor", "street", "service", "paved", "closed")
 
 
 def _road_section(trips, road):
@@ -225,11 +225,11 @@ def _road_section(trips, road):
     rows = [(t, road[t["slug"]]) for t in trips if t["slug"] in road]
     if not rows:
         return []
-    on = lambda r: sum(r.get(k, 0) for k in ROAD_KINDS if k != "paved")
+    on = lambda r: sum(r.get(k, 0) for k in ROAD_KINDS if k not in ("paved", "closed"))
     share = lambda r: on(r) / r["total"] if r["total"] else 0.0
     mains = [(t, r) for t, r in rows if r["main"]]
     L = ["", "## Walking on car roads", "",
-         "Car road = tertiary, unclassified, residential, service. Paved = an asphalt track or path.", "",
+         "Car road = tertiary, unclassified, residential, service open to cars. Paved = an asphalt track or path. Closed = a road closed to cars (not counted as car road).", "",
          f"- routes: {len(rows)}, main routes: {len(mains)}",
          f"- routes with 1 km+ on car roads: {sum(1 for _, r in rows if on(r) >= 1000)}"
          f" (main {sum(1 for _, r in mains if on(r) >= 1000)})",
@@ -240,7 +240,7 @@ def _road_section(trips, road):
          "- km on each kind, all routes: " + ", ".join(
              f"{k} {sum(r.get(k, 0) for _, r in rows) / 1000:.0f}" for k in ROAD_KINDS),
          "", "Main routes with the most on car roads:", "",
-         "| Trip | km | on roads | share | tertiary | minor | street | service | paved |", "|---|---|---|---|---|---|---|---|---|"]
+         "| Trip | km | on roads | share | tertiary | minor | street | service | paved | closed |", "|---|---|---|---|---|---|---|---|---|---|"]
     for t, r in sorted(mains, key=lambda x: -share(x[1]))[:60]:
         L.append(f"| {t['slug']} | {r['total'] / 1000:.1f} | {on(r) / 1000:.1f} | {share(r):.0%} | "
                  + " | ".join(f"{r.get(k, 0) / 1000:.1f}" for k in ROAD_KINDS) + " |")
