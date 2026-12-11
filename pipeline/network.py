@@ -394,6 +394,7 @@ def main(argv=None):
     ap.add_argument("--pageviews", action="store_true", help="fetch Wikipedia page views (needs network)")
     ap.add_argument("--osm-timestamp", default=None)
     ap.add_argument("--border-relation", type=int, default=14296)
+    ap.add_argument("--force", action="store_true", help="write even if the trail length dropped a lot")
     a = ap.parse_args(argv)
     root = Path(a.root)
 
@@ -406,6 +407,14 @@ def main(argv=None):
     if not runs:
         log("no trails found")
         return 1
+    # Outside review A59: far less trail than last week (a cut OSM file) stops here, not only none.
+    last = root / "public" / "data" / "trails" / "meta.json"
+    if last.exists() and not a.force:
+        before = json.loads(last.read_text()).get("km") or 0
+        now_km = stats["km"]
+        if before >= 1000 and now_km < 0.7 * before:
+            log(f"trail length fell from {before} km to {now_km} km: refusing to write (use --force)")
+            return 1
     meta = write(root, ways, runs, stats, a.osm_timestamp)
     log(f"{meta['km']} km of trails in {len(runs)} runs, {len(meta['cells'])} cells, km per level {meta['level_km']}")
     return 0

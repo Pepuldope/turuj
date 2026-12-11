@@ -134,12 +134,20 @@ def main(argv=None):
     ap.add_argument("--pbf", required=True)
     ap.add_argument("--root", default=".")
     ap.add_argument("--osm-timestamp", default=None)
+    ap.add_argument("--force", action="store_true", help="write even if the stop count dropped a lot")
     a = ap.parse_args(argv)
     log("reading stops")
     stops = dedupe(read(a.pbf))
     if not stops:
         log("no stops found")
         return 1
+    # Outside review A59: a broken OSM file can still hold some stops; far fewer than last week stops here.
+    last = Path(a.root) / "public" / "data" / "stops" / "meta.json"
+    if last.exists() and not a.force:
+        before = sum(v for k, v in (json.loads(last.read_text()).get("counts") or {}).items() if k != "with_lines")
+        if before >= 100 and len(stops) < 0.7 * before:
+            log(f"stops fell from {before} to {len(stops)}: refusing to write (use --force)")
+            return 1
     meta = write(a.root, stops, a.osm_timestamp)
     log(f"{len(stops)} stops in {len(meta['cells'])} cells: {meta['counts']}")
     return 0

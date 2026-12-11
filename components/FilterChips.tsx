@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { BAD_SKY_LABEL, badSkySvg } from "@/lib/weatherIcons";
 import type { BadSky } from "@/lib/weather";
 import { addDaysIso, dayStrip, isoDate, shortDate, shortDay } from "@/lib/days";
-import { useTripSettings } from "@/lib/tripSettings";
+import { markHomeDay, useTripSettings } from "@/lib/tripSettings";
 import { Reveal } from "@/components/Reveal";
 import { UiIcon } from "@/components/UiIcon";
 import { track } from "@/lib/analytics";
@@ -68,6 +68,7 @@ export function FilterChips({ variant = "home", activeDate, dayWeather, onPicked
     setStripOpen(false);
     if (iso !== date) track("day_pick", { day });
     update({ date: iso });
+    markHomeDay(iso);
     onPicked?.();
   }
 
@@ -78,6 +79,7 @@ export function FilterChips({ variant = "home", activeDate, dayWeather, onPicked
       const next = days.strip.find((d) => d.iso !== days.today && d.iso !== days.tomorrow);
       if (next) {
         update({ date: next.iso });
+        markHomeDay(next.iso);
         track("day_pick", { day: "iny" });
       }
       setStripOpen(true);
@@ -142,6 +144,7 @@ export function FilterChips({ variant = "home", activeDate, dayWeather, onPicked
                   if (!e.target.value) return;
                   track("day_pick", { day: "iny" });
                   update({ date: e.target.value });
+                  markHomeDay(e.target.value);
                 }}
                 // 16 px: an iPhone zooms the page into a smaller-text field when it is tapped (the field itself is invisible).
                 className="absolute inset-0 h-full w-full min-w-0 cursor-pointer appearance-none text-base opacity-0"
@@ -160,6 +163,7 @@ export function FilterChips({ variant = "home", activeDate, dayWeather, onPicked
                   onClick={() => {
                     if (d.iso !== current) track("day_pick", { day: d.iso === days.today ? "dnes" : d.iso === days.tomorrow ? "zajtra" : "iny" });
                     update({ date: d.iso });
+                    markHomeDay(d.iso);
                   }}
                   className={`flex w-[42px] shrink-0 flex-col items-center gap-px rounded-[11px] border py-1.5 ${
                     on

@@ -19,6 +19,9 @@ WALK_HIGHWAYS = {
     "residential", "unclassified", "service", "living_street", "tertiary", "road",
 }
 FOOTPATHS = {"path", "footway", "track", "steps", "bridleway", "pedestrian", "cycleway", "ladder"}
+# A plain `oneway` binds walkers only on ways made for walking (outside review A60, 6 Dec 2026): on a
+# cycleway, track or bridleway it is meant for bikes, carts and horses; `oneway:foot` always counts.
+ONEWAY_FOR_WALKERS = {"path", "footway", "steps"}
 SAC = {
     "hiking": 1, "mountain_hiking": 2, "demanding_mountain_hiking": 3,
     "alpine_hiking": 4, "demanding_alpine_hiking": 5, "difficult_alpine_hiking": 6,
@@ -472,7 +475,7 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
             access_blocked = t.get("access") in NO_ACCESS and t.get("foot") not in FOOT_OK
             ferrata = t.get("via_ferrata_scale") not in NO_GEAR_FERRATA or o.id in ferrata_ways
             if not access_blocked and not ferrata and t.get("foot") != "no" and t.get("area") != "yes":
-                ow_tag = t.get("oneway:foot") or (t.get("oneway") if hw in FOOTPATHS else None)
+                ow_tag = t.get("oneway:foot") or (t.get("oneway") if hw in ONEWAY_FOR_WALKERS else None)
                 oneway = 1 if ow_tag in ("yes", "1", "true") else -1 if ow_tag == "-1" else 0
                 data.ways.append(Way(
                     id=o.id,
