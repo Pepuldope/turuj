@@ -154,3 +154,17 @@ export function fromDevice(result: DeviceState, before: DeviceState, now: Device
     arrived: plans.arrived,
   };
 }
+
+/**
+ * Another account signs in on this device (outside review A16, 6 Dec 2026): what the previous
+ * account already holds leaves the device, so it never uploads into the new one. Its owner still
+ * has it in their account. Items this device never synced stay and join the new account.
+ */
+export function leaveAccount(lists: DeviceLists, previous: DeviceState["synced"]): { lists: DeviceLists; removedSlugs: string[] } {
+  const trips = lists.trips.filter((t) => !(planKey(t) in previous.plans));
+  const visits = lists.visits.filter((v) => !(v.id in previous.visits));
+  const keep = (gone: Record<string, number>, synced: Record<string, number>) => Object.fromEntries(Object.entries(gone).filter(([k]) => !(k in synced)));
+  const still = new Set(trips.map((t) => t.slug));
+  const removedSlugs = [...new Set(lists.trips.filter((t) => !trips.includes(t) && !still.has(t.slug)).map((t) => t.slug))];
+  return { lists: { trips, savedGone: keep(lists.savedGone, previous.plans), visits, visitsGone: keep(lists.visitsGone, previous.visits) }, removedSlugs };
+}
