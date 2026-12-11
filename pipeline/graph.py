@@ -6,7 +6,7 @@ from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 
 from .geo import LocalProjection, haversine
-from .osm import FOOTPATHS
+from .osm import FOOTPATHS, road_class
 
 # cost multipliers: prefer marked trails, then footpaths, then roads
 MARKED = 1.0
@@ -14,8 +14,22 @@ FOOTPATH = 1.25
 ROAD = 1.6
 
 
+def way_cost(w, costs=None):
+    """Cost multiplier of walking a way. With no costs (or empty): the old rule, any marked way 1.0. With
+    pipeline/config.yaml walk_cost (Peter 11 Dec 2026, routes on car roads): a road keeps its road cost even
+    where a marked trail follows it, times `marked` (a discount, e.g. 0.8) when marked."""
+    marked = bool(w.routes)
+    if not costs:
+        return MARKED if marked else FOOTPATH if w.highway in FOOTPATHS else ROAD
+    cls = road_class(w)
+    if cls is None:
+        return costs.get("marked_path", MARKED) if marked else costs.get("path", FOOTPATH)
+    f = costs.get(cls, ROAD)
+    return f * costs.get("marked_road_factor", 1.0) if marked else f
+
+
 class Graph:
-    def __init__(self, osm):
+    def __init__(self, osm, costs=None):
         self.routes = osm.routes
         ways = osm.ways
         all_nodes = np.concatenate([w.nodes for w in ways]) if ways else np.zeros(0, np.int64)
@@ -40,7 +54,7 @@ class Graph:
                 continue
             if marked:
                 marked_idx.append(idx)
-            f = MARKED if marked else FOOTPATH if w.highway in FOOTPATHS else ROAD
+            f = way_cost(w, costs)
             seg = haversine(w.lats[:-1], w.lons[:-1], w.lats[1:], w.lons[1:])
             a, b = idx[:-1], idx[1:]
             if w.oneway >= 0:

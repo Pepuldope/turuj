@@ -1314,6 +1314,9 @@ class TripBuilder:
             out.append(r)
         self._unused_trails(main, out)
         for r in [main] + others:
+            road = r.pop("_road", None)
+            if road is not None:  # metres on car roads, kept for the report only (Peter 11 Dec 2026)
+                self.report.setdefault("road", {})[r["slug"]] = dict(road, total=r["distance_m"], main=r is main)
             for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_walk_xy"):
                 r.pop(k, None)
         if out:  # one route only: no route fields at all
@@ -1507,6 +1510,13 @@ class TripBuilder:
         e_colour = self.marked_lines.fill(lat, lon, [self._colour(w) for w in e_way])
         total = float(e_len.sum())
         marked_len = float(sum(L for L, w in zip(e_len, e_way) if w.routes))
+        # Metres walked on car roads by kind, there and back (the report's "Walking on car roads").
+        road = {}
+        for L, w in zip(e_len, e_way):
+            cls = osm_mod.road_class(w)
+            if cls:
+                road[cls] = road.get(cls, 0.0) + float(L) * (1 if back_path else 2)
+        road = {k: int(round(v)) for k, v in road.items()}
         # The last steps to the goal (to_goal) are off the marked trail by nature: they don't count
         # against the marked share, so a route isn't dropped for walking up to the castle gate.
         tail_len = float(e_len[len(out_path) - 1 - tail_n: len(out_path) - 1].sum()) if tail_n else 0.0
@@ -1644,6 +1654,7 @@ class TripBuilder:
             _st=st,
             _path=trail_path,
             _full=full,
+            _road=road,
         )
         return trip
 

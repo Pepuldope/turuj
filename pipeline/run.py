@@ -133,7 +133,7 @@ def main(argv=None):
         log("border not in the OSM file: using last week's public/data/map/border.json")
         osm.border = last
         osm.towns = [f for f in osm.towns if last.contains(Point(f.lon, f.lat))]
-    graph = Graph(osm)
+    graph = Graph(osm, cfg["trips"].get("walk_cost"))
     log(f"graph: {graph.n} nodes, {len(graph.edge_key)} edges")
     dem = Dem(a.dem) if a.dem else None
     if dem and not dem.available:

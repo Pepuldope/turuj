@@ -28,7 +28,27 @@ NO_ACCESS = {"no", "private"}
 FOOT_OK = {"yes", "designated", "permissive"}
 # way tags kept for rule selectors (way_tags in fee-rules.json and closure-rules.json)
 WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee",
-              "access:conditional", "foot:conditional"}
+              "access:conditional", "foot:conditional", "surface", "tracktype"}
+PAVED = {"asphalt", "paved", "concrete", "concrete:plates", "paving_stones", "sett", "chipseal"}
+
+
+def road_class(way):
+    """What a walker treads (Peter 11 Dec 2026: routes should keep off car roads): 'tertiary' (a road between
+    villages), 'minor' (unclassified / road), 'street' (residential / living_street), 'service', 'paved' (an
+    asphalt track or path, often a forestry road), or None (a footpath, a forest track)."""
+    hw = way.highway
+    if hw == "tertiary":
+        return "tertiary"
+    if hw in ("unclassified", "road"):
+        return "minor"
+    if hw in ("residential", "living_street"):
+        return "street"
+    if hw == "service":
+        return "service"
+    tags = way.tags
+    if any(f"surface={v}" in tags for v in PAVED) or "tracktype=grade1" in tags:
+        return "paved"
+    return None
 # A path graded as a via ferrata (any grade but 0, "protected path, no gear") needs a ferrata set:
 # no trip walks it (Peter, 2026-11-24). highway=via_ferrata is not in WALK_HIGHWAYS at all.
 NO_GEAR_FERRATA = {None, "0"}
