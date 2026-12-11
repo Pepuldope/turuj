@@ -1,4 +1,4 @@
-"""Old trip addresses that still lead somewhere: data/slug-redirects.json, `{"version": 1, "redirects": {old: new}}`.
+"""Old trip addresses that still lead somewhere: data/slug-redirects.json, `{"version": 1, "redirects": {old: new}, "near": [old, ...]}`.
 
 A slug changes (a typo fixed, a collision suffix redone) or is retired (a variant that is no longer
 a route of its place); the page of the old address answers with a permanent redirect to the new one
@@ -12,6 +12,8 @@ a route of its place); the page of the old address answers with a permanent redi
 - a retired place with no new slug and no parent (its OSM object was removed or renamed past
   recognition) goes to the nearest live main trip within NEAR_KM (else FAR_KM) of where it was, so Google and old
   links land on a trip in the same spot instead of a 404 (252 such 404s in Search Console, 30 Nov 2026).
+  Such a guess is listed under "near" and answered with a temporary redirect (307), so search engines
+  don't move the old page's standing to a different place for good (outside review A9, 6 Dec 2026).
 """
 
 import json
@@ -78,6 +80,12 @@ def load(root):
     return json.loads(f.read_text()).get("redirects", {}) if f.exists() else {}
 
 
+def load_near(root):
+    """The old slugs whose redirect is only a guess at the nearest place."""
+    f = Path(root) / FILE
+    return set(json.loads(f.read_text()).get("near", [])) if f.exists() else set()
+
+
 def parents_from_slugs(slugs):
     """{route slug: its place's slug} from the slug table (pipeline/slugs.json): a route's key is
     `v|<place key>|<start key>[|alt]`, its place's key is `<place key>`. The table keeps every slug ever
@@ -90,11 +98,13 @@ def parents_from_slugs(slugs):
     return out
 
 
-def update(table, prev, live, renames, prev_where=None, live_mains=None, parents=None):
+def update(table, prev, live, renames, prev_where=None, live_mains=None, parents=None, near=None):
     """New redirect table. `table` is the old one, `prev` the slugs published last time ({slug: variant_of}),
     `live` the slugs of this build, `renames` {old slug: new slug} for slugs this build changed.
     `prev_where` ({slug: (lat, lon)} of last time) and `live_mains` ({slug: (lat, lon)} of this build's
     main trips) add the nearest-place fallback for a retired place with nowhere else to go.
+    `near` (a set, changed in place) holds the old slugs whose redirect is such a guess: last week's,
+    and the ones made now; on return it lists exactly the table's guesses (any hop of the chain).
     `parents` ({route slug: place slug}, parents_from_slugs) sends any known route that is not live,
     published last time or not, to its place."""
     out = dict(table)
@@ -118,10 +128,13 @@ def update(table, prev, live, renames, prev_where=None, live_mains=None, parents
             if t in live:
                 continue
             p = prev_where.get(old)  # its place is gone too: the nearest trip in the same spot
-            near = (nearest(p, live_mains) or nearest(p, live_mains, FAR_KM)) if p else None
-            if near:
-                out[old] = near
+            guess = (nearest(p, live_mains) or nearest(p, live_mains, FAR_KM)) if p else None
+            if guess:
+                out[old] = guess
+                if near is not None:
+                    near.add(old)
     final = {}
+    guessed = set()
     for old, target in out.items():
         if old in live:
             continue
@@ -131,13 +144,18 @@ def update(table, prev, live, renames, prev_where=None, live_mains=None, parents
             target = out[target]
         if target in live:
             final[old] = target
+            if near is not None and seen & near:
+                guessed.add(old)
+    if near is not None:
+        near.clear()
+        near.update(guessed)
     return dict(sorted(final.items()))
 
 
-def write(root, table):
+def write(root, table, near=()):
     f = Path(root) / FILE
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(dict(version=1, redirects=table), ensure_ascii=False, indent=1) + "\n")
+    f.write_text(json.dumps(dict(version=1, redirects=table, near=sorted(near)), ensure_ascii=False, indent=1) + "\n")
 
 
 def apply_renames(slugs, renames):

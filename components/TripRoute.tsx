@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { cache } from "react";
 import { routeWalk, trailDetailFrom } from "@/lib/data";
 import { pickWalk } from "@/lib/walkFacts";
@@ -11,7 +11,7 @@ import { TripSheet } from "@/components/TripSheet";
 import { pageMetadata } from "@/lib/seo";
 import { metaDescription } from "@/lib/describeSk";
 import { langPath, tr } from "@/lib/lang";
-import { redirectTarget } from "@/lib/slugRedirects";
+import { isNearGuess, redirectTarget } from "@/lib/slugRedirects";
 import { getAllTrips } from "@/lib/tripFiles";
 import { isIndexedVariant, variantHeading } from "@/lib/variantTitles";
 import { hikeDirection } from "@/lib/tripAnswers";
@@ -112,7 +112,7 @@ export async function TripRoute({ slug, lang }: { slug: string; lang: Lang }) {
   if (!loaded) {
     // A renamed or retired trip (data/slug-redirects.json): only to a trip that exists, never to a 404.
     const moved = redirectTarget(slug);
-    if (moved && (await loadTrip(moved))) permanentRedirect(langPath(lang, `/trasa/${moved}`));
+    if (moved && (await loadTrip(moved))) (isNearGuess(slug) ? redirect : permanentRedirect)(langPath(lang, `/trasa/${moved}`));
     // A typed or pasted name ("Kriváň", "velky choc") still finds the trip.
     const plain = plainSlug(slug);
     if (plain !== slug && (await loadTrip(plain))) permanentRedirect(langPath(lang, `/trasa/${plain}`));
