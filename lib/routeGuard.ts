@@ -1,4 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { getDb } from "@/lib/d1";
+import { spendBudget } from "@/lib/dayBudget";
 
 // The routing APIs spend the free OpenRouteService quota (2,000 routes a day),
 // so a script asking for random places could use it up for everyone. Two cheap
@@ -14,10 +16,29 @@ interface RateLimiter {
 /** Wait this long after hitting the limit (the limiter counts per minute). */
 const LIMIT_RETRY_S = 60;
 
-/** A request from another site's page (the browser says so); scripts and our own pages pass. */
+/**
+ * A request from another site's page (the browser says so); scripts and our own pages pass. Browsers
+ * without Sec-Fetch-Site (older Safari) still send Origin on a POST: a foreign one counts too
+ * (outside review A48, 6 Dec 2026).
+ */
 export function fromOtherSite(req: Request): boolean {
   const site = req.headers.get("Sec-Fetch-Site");
-  return site !== null && site !== "same-origin" && site !== "none";
+  if (site !== null) return site !== "same-origin" && site !== "none";
+  const origin = req.headers.get("Origin");
+  if (!origin || origin === "null") return origin === "null";
+  try {
+    return new URL(origin).host !== new URL(req.url).host;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Sign-in forms post JSON, which another site's plain HTML form can't send without the browser asking
+ * first; anything else is refused (A48: login CSRF).
+ */
+export function notJson(req: Request): boolean {
+  return !(req.headers.get("Content-Type") ?? "").toLowerCase().startsWith("application/json");
 }
 
 type Binding = "ROUTE_LIMIT" | "COUNT_LIMIT" | "READ_LIMIT" | "WRITE_CEILING";
@@ -60,8 +81,31 @@ async function overLimit(req: Request, binding: Binding, prefix: string): Promis
 
 /** A 429 answer when this visitor asked for too many new routes this minute, else null. */
 export async function overRouteLimit(req: Request): Promise<Response | null> {
-  if (!(await overLimit(req, "ROUTE_LIMIT", ""))) return null;
+  if (!(await overLimit(req, "ROUTE_LIMIT", "")) && !(await overRouteDay(req))) return null;
   return Response.json({ error: "Príliš veľa trás naraz, skúste o chvíľu." }, { status: 429, headers: { "Retry-After": String(LIMIT_RETRY_S) } });
+}
+
+/**
+ * New routes one visitor (address, or IPv6 /64) may ask for in a UTC day. The minute limit alone let one
+ * script spend the site's 1,800 daily router calls in 45 minutes (outside review A27, 6 Dec 2026); now it
+ * takes six addresses all day. A whole class behind one school address still fits: answers already in the
+ * edge cache are never counted.
+ */
+export const ROUTES_A_DAY = 300;
+
+async function overRouteDay(req: Request): Promise<boolean> {
+  return overDay(req, "ors", ROUTES_A_DAY);
+}
+
+/** Counts one costly call for this visitor today; true past `cap`. A failing count never costs the call. */
+async function overDay(req: Request, what: string, cap: number): Promise<boolean> {
+  try {
+    const db = await getDb();
+    if (!db) return false;
+    return (await spendBudget(db, `${what}:${clientKey(req.headers.get("CF-Connecting-IP"))}`, 1)) > cap;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -112,10 +156,20 @@ export async function overAccountLimit(accountId: string, use: "sync"): Promise<
  * trips: at 60 a minute most of them saw no weather.
  */
 export async function overReadLimit(req: Request, use: "weather" | "reviews"): Promise<boolean> {
-  return overLimit(req, "READ_LIMIT", `${use}:`);
+  if (await overLimit(req, "READ_LIMIT", `${use}:`)) return true;
+  return use === "weather" && (await overDay(req, "met", FORECASTS_A_DAY));
 }
+
+/** New forecasts (calls to MET Norway in our name) one visitor may cause in a UTC day (A28). */
+export const FORECASTS_A_DAY = 600;
 
 export const TOO_MANY = () =>
   Response.json({ error: "Príliš veľa požiadaviek naraz, skúste o chvíľu." }, { status: 429, headers: { "Retry-After": String(LIMIT_RETRY_S) } });
 
 export const OTHER_SITE = () => Response.json({ error: "only for turuj pages" }, { status: 403 });
+
+/** The body says it is longer than `max` bytes: refused before reading it (outside review A53, 6 Dec 2026). */
+export function declaredTooBig(req: Request, max: number): boolean {
+  const n = Number(req.headers.get("Content-Length"));
+  return Number.isFinite(n) && n > max;
+}

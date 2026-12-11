@@ -27,6 +27,11 @@ regions:
     name: Veľká Fatra
     protected_area: NP Veľká Fatra
     bboxes: [[18.85, 48.75, 19.35, 49.12]]
+  # Before Nízke Tatry: Muráň and Stolica lie in the overlap and are not NAPANT (report 37 L20, 11 Dec 2026)
+  - id: polana-muran
+    name: Poľana a Muránska planina
+    protected_area: null
+    bboxes: [[19.15, 48.50, 20.20, 48.75], [19.85, 48.75, 20.20, 48.86]]
   - id: nizke-tatry
     name: Nízke Tatry
     protected_area: NAPANT
@@ -39,14 +44,15 @@ regions:
     name: Pieniny
     protected_area: PIENAP
     bboxes: [[20.25, 49.33, 20.60, 49.45]]
+  # Before Kysuce: Súľovské skaly and Lietava (just north of 49.15) belong here (report 37 L20)
+  - id: strazovske-vrchy
+    name: Strážovské vrchy a Súľovské skaly
+    protected_area: CHKO Strážovské vrchy
+    bboxes: [[18.25, 48.85, 18.75, 49.15], [18.50, 49.15, 18.72, 49.22]]
   - id: kysuce-javorniky
     name: Kysuce a Javorníky
     protected_area: null
     bboxes: [[18.20, 49.15, 19.00, 49.55]]
-  - id: strazovske-vrchy
-    name: Strážovské vrchy a Súľovské skaly
-    protected_area: CHKO Strážovské vrchy
-    bboxes: [[18.25, 48.85, 18.75, 49.15]]
   - id: biele-karpaty
     name: Biele Karpaty
     protected_area: CHKO Biele Karpaty
@@ -59,10 +65,6 @@ regions:
     name: Štiavnické a Kremnické vrchy
     protected_area: CHKO Štiavnické vrchy
     bboxes: [[18.70, 48.30, 19.15, 48.85]]
-  - id: polana-muran
-    name: Poľana a Muránska planina
-    protected_area: null
-    bboxes: [[19.15, 48.50, 20.20, 48.75], [19.85, 48.75, 20.20, 48.86]]
   - id: slovensky-kras
     name: Slovenský kras a Volovské vrchy
     protected_area: NP Slovenský kras
@@ -155,6 +157,10 @@ trips:
   short_main_ratio: 3
   short_main_gap_min: 120
   short_main_min_min: 60
+  # Castles and show caves (report 37 L5-L7, 11 Dec 2026): the visit from the place's own car park is the main
+  # route when the hike takes own_parking_main_min or more. Empty the list to turn it off.
+  own_parking_main_kinds: [hrad, jaskyna]
+  own_parking_main_min: 120
   twin_route_m: 30
   twin_route_share: 0.7
   # park near the top and walk round it ("Prechádzka hore", C269): a loop from a car park at most
@@ -248,6 +254,15 @@ slug_renames:
 # Well-known places people expect to find. Every weekly report says what became of each one
 # (a trip, merged, or why it was left out), so a missing favourite is noticed and fixed.
 watch:
+  # added 11 Dec 2026 from the outside logic check (report 37 L11, L12, L9)
+  - Stoh
+  - Demänovská ľadová jaskyňa
+  - Važecká jaskyňa
+  - Kvačianska dolina
+  - Gaderská dolina
+  - Sokolia dolina
+  - Suchá Belá
+  - Vrátna dolina
   - Rysy
   - Kriváň
   - Slavkovský štít

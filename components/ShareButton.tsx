@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { UiIcon } from "@/components/UiIcon";
 import { useLeave } from "@/lib/usePresence";
 import { useScrollLock } from "@/lib/useScrollLock";
-import { longDay } from "@/lib/days";
+import { shareDay } from "@/lib/days";
 import { sharePath, shareText } from "@/lib/links";
 import type { WalkFacts } from "@/lib/links";
 import type { DayPlan } from "@/lib/dayPlan";
@@ -16,6 +16,7 @@ import { useTripAccess } from "@/components/TripAccess";
 import { sinceArrival, track } from "@/lib/analytics";
 import { activeClosures } from "@/lib/closures";
 import { clock } from "@/lib/zoned";
+import { walkMinutes } from "@/lib/walkFacts";
 import { useLang, useT } from "@/lib/i18n";
 
 export interface ShareInfo {
@@ -47,10 +48,10 @@ interface Props extends ShareInfo {
  * starts (car park or stop, with a map pin), never a made-up time or the sender's start; each friend's page works out their own departure.
  */
 export function ShareButton({ plan, date, time, hasDrive, closures = [], label = "Zdieľať výlet", className, onShared, ...trip }: Props) {
-  const { withKids } = useTripSettings();
+  const { withKids, today } = useTripSettings();
   const t = useT();
   const lang = useLang();
-  const { transit, choice, stopPick, stop } = useTripAccess();
+  const { transit, choice, stopPick, stop, walk } = useTripAccess();
   const sender = useShareSend();
 
   async function share() {
@@ -63,10 +64,12 @@ export function ShareButton({ plan, date, time, hasDrive, closures = [], label =
     ).toString();
     const text = shareText({
       name: trip.name,
-      dayLabel: longDay(date, lang),
+      dayLabel: shareDay(date, today ?? date, lang),
       withKids,
       closedOnDay: activeClosures(closures, date).length > 0,
-      facts: trip.facts,
+      // The walk the page shows (the chosen car park or stop, kids' pace when on), not the route's bare numbers (report 38, J5:
+      // the message said 1 h 15 next to "(s deťmi)" while the plan said 1 h 40).
+      facts: walk.m > 0 ? { distanceM: walk.m, walkMin: walkMinutes(walk, withKids), ascentM: walk.ascentM } : trip.facts,
       url,
     }, lang);
     sender.send({ text, url, slug: trip.slug, onShared });

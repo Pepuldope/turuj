@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { searchPlaces } from "@/lib/geocode";
 import { getTowns } from "@/lib/trips";
-import { suggestTowns } from "@/lib/townSuggest";
+import { foldName, suggestTowns } from "@/lib/townSuggest";
 import type { StartHow } from "@/lib/analytics";
 import type { Place } from "@/lib/geocode";
 import { useUserLocation } from "@/lib/userLocation";
@@ -49,6 +49,16 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
   const activeId = listOpen && active >= 0 && active < suggestions.length ? `${listId}-${active}` : undefined;
   const n = suggestions.length;
   // Errors ("nothing found", "didn't load", location problems) are role="alert" lines below, so they are not repeated here.
+  // Focus follows the picker (outside review A42, 6 Dec 2026): "Zmeniť" puts it in the field, a chosen start
+  // puts it back on "Zmeniť", and the chosen place is read out.
+  const changeRef = useRef<HTMLButtonElement>(null);
+  const [chosen, setChosen] = useState("");
+  const focusNext = useRef<"input" | "change" | null>(null);
+  useEffect(() => {
+    if (focusNext.current === "input") document.getElementById(inputId)?.focus();
+    if (focusNext.current === "change") changeRef.current?.focus();
+    focusNext.current = null;
+  });
   const liveText = !listOpen && search !== "searching"
     ? ""
     : search === "searching"
@@ -85,6 +95,8 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
 
   function choose(place: Place, how: StartHow) {
     setManualStart(place, how);
+    setChosen(`${t("Vyrážate z")} ${t(place.label.split(",")[0])}`);
+    if (!onDone) focusNext.current = "change";
     setResults([]);
     setSearch("idle");
     setQuery("");
@@ -105,10 +117,11 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       setListShut(false);
       const step = e.key === "ArrowDown" ? 1 : -1;
       setActive((a) => (a < 0 ? (step > 0 ? 0 : n - 1) : (a + step + n) % n));
-    } else if (e.key === "Enter" && listOpen && active >= 0) {
-      // A picked suggestion; with none picked, Enter still runs the Nominatim search.
+    } else if (e.key === "Enter" && listOpen) {
+      // The picked suggestion, or with none picked the top one the visitor sees (report 38, J24: "Rožň" showed
+      // Rožňava, but Enter searched the web and found a Czech river).
       e.preventDefault();
-      chooseTown(active);
+      chooseTown(active >= 0 ? active : 0);
     } else if (e.key === "Escape" && listOpen) {
       // Closes the list only, not the panel around it.
       e.stopPropagation();
@@ -123,6 +136,9 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       data-start-chip={onDone ? undefined : ""}
       className={onDone ? "flex flex-col gap-2" : "flex flex-col gap-2 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)]"}
     >
+      <p role="status" className="sr-only">
+        {chosen}
+      </p>
       {(start || autoLoading) && !open ? (
         <div className={`flex items-center gap-3 rounded-xl ${flash ? "start-flash" : ""}`}>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -135,7 +151,17 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
             </span>
             <strong className="block truncate text-lg leading-tight">{start ? t(start.label.split(",")[0]) : t("Hľadáme vašu polohu…")}</strong>
           </div>
-          <button type="button" onClick={() => setOpen(true)} aria-expanded={false} className="p-2 font-bold text-[var(--accent)]">
+          <button
+            ref={changeRef}
+            type="button"
+            onClick={() => {
+              focusNext.current = "input";
+              setChosen("");
+              setOpen(true);
+            }}
+            aria-expanded={false}
+            className="p-2 font-bold text-[var(--accent)]"
+          >
             {t("Zmeniť")}
           </button>
         </div>
@@ -159,7 +185,15 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
             className="flex h-12 items-center gap-2 rounded-xl border-2 border-[var(--accent)] bg-[var(--card-bg)] px-3 shadow-[0_2px_8px_rgba(23,105,209,0.12)] has-[input:focus]:ring-1 has-[input:focus]:ring-[var(--accent)]"
             onSubmit={(e) => {
               e.preventDefault();
-              runSearch();
+              // The phone's search key submits the form (Android sends no usable Enter keydown), often before the list
+              // has shown. The text in the box decides: a town we know goes straight in, the top match as the list
+              // would show it; only text no town matches goes to the wider web search (Peter, 11 Dec 2026, J24).
+              const typed = (e.currentTarget.elements.namedItem("start-q") as HTMLInputElement | null)?.value ?? query;
+              const q = foldName(typed.trim());
+              // Only a real match, never the typo-forgiving guess: "Liptovská Teplička" must not become another village.
+              const top = suggestTowns(typed, allTowns, 1).find((x) => foldName(x.name).startsWith(q) || foldName(x.name).includes(` ${q}`));
+              if (top) choose({ lat: top.location.lat, lon: top.location.lon, label: top.name }, "suggestion");
+              else runSearch();
             }}
           >
             <span className="text-[var(--accent)]">
@@ -170,6 +204,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
             </label>
             <input
               id={inputId}
+              name="start-q"
               data-start-search=""
               type="search"
               enterKeyHint="search"

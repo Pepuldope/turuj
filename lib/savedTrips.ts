@@ -255,6 +255,9 @@ export function useSavedTrips() {
     if (trip) writeSavedGone({ ...readSavedGone(), [key]: Math.max(Date.now(), planAt(trip) + 1) });
     const rest = list.filter((t) => planKey(t) !== key);
     write(rest);
+    // Its evening-before reminder goes with it (outside review A51, 6 Dec 2026): a removed plan must not
+    // write at 19:00. In the background; no push support or no network only leaves the reminder to expire.
+    if (trip?.eve === true) void cancelEveFor(key);
     const slug = trip?.slug ?? keySlug(key);
     if (rest.some((t) => t.slug === slug)) return;
     try {
@@ -271,4 +274,16 @@ export function useSavedTrips() {
   }, []);
 
   return { trips, save, patch, patchRoute, remove };
+}
+
+/** Tells the server to drop this plan's evening reminder for this phone. */
+export async function cancelEveFor(key: string): Promise<void> {
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    const { currentSub, post } = await import("@/components/TrailReminders");
+    const sub = await currentSub();
+    if (sub) await post({ action: "eve-cancel", sub: sub.toJSON(), slug: key });
+  } catch {
+    // Nothing to cancel here.
+  }
 }

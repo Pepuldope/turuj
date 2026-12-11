@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { TOLERANCE, isTripFile, loadedEnough } from "../scripts/prune-trip-assets.mjs";
+import { TOLERANCE, isTripFile, loadedEnough, prunable } from "../scripts/prune-trip-assets.mjs";
 
 describe("prune trip assets (scripts/prune-trip-assets.mjs)", () => {
   it("keeps index.json, list.json and anything that is not a trip file", () => {
@@ -40,5 +40,18 @@ describe("prune trip assets (scripts/prune-trip-assets.mjs)", () => {
     expect(readdirSync(trips)).toHaveLength(slugs.length + 2);
     expect(run(String(slugs.length))).toBe(0);
     expect(readdirSync(trips).sort()).toEqual(["index.json", "list.json"]);
+  });
+
+  it("drops only the files of trips D1 holds: a new trip keeps its file (review A61)", () => {
+    expect(prunable(["a.json", "b.json", "new.json"], new Set(["a", "b"]))).toEqual(["a.json", "b.json"]);
+    const root = mkdtempSync(join(tmpdir(), "prune-"));
+    const trips = join(root, "data", "trips");
+    mkdirSync(trips, { recursive: true });
+    const slugs = Array.from({ length: 5 }, (_, i) => `trip-${i}`);
+    for (const f of ["index.json", "list.json", ...slugs.map((x) => `${x}.json`), "brand-new.json"]) writeFileSync(join(trips, f), "{}");
+    const held = join(root, "held.txt");
+    writeFileSync(held, slugs.join("\n"));
+    execFileSync("node", ["scripts/prune-trip-assets.mjs", "--dir", root, "--db-slugs", held], { stdio: "pipe" });
+    expect(readdirSync(trips).sort()).toEqual(["brand-new.json", "index.json", "list.json"]);
   });
 });

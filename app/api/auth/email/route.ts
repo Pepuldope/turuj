@@ -2,14 +2,14 @@ import { refuseOnPreview } from "@/lib/previewGuard";
 import { CODE_MIN, accountDb, cleanEmail, newLoginCode, randomCode } from "@/lib/auth";
 import { spendMail } from "@/lib/dayBudget";
 import { sendCodeMail } from "@/lib/authMail";
-import { OTHER_SITE, TOO_MANY, clientKey, fromOtherSite, overCallLimit } from "@/lib/routeGuard";
+import { OTHER_SITE, TOO_MANY, clientKey, fromOtherSite, notJson, overCallLimit } from "@/lib/routeGuard";
 
 // Step 1 of the email sign-in: a 6-digit code to the given address (lib/auth.ts).
 
 export async function POST(request: Request): Promise<Response> {
   const preview = refuseOnPreview(request);
   if (preview) return preview;
-  if (fromOtherSite(request)) return OTHER_SITE();
+  if (fromOtherSite(request) || notJson(request)) return OTHER_SITE();
   if (await overCallLimit(request, "auth")) return TOO_MANY();
   let body: { email?: unknown; lang?: unknown } = {};
   try {

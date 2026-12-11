@@ -145,7 +145,7 @@ function MoveSheet({ trip, from, onClose }: { trip: SavedTrip; from: AnswerFrom;
           (closed ? (
             <p className="flex items-start gap-1.5 text-[13.5px] font-semibold text-[var(--danger)]">
               <UiIcon name="warn" size={16} className="mt-0.5 shrink-0" />
-              <span>{t("Chodník je v deň výletu ({date}) uzavretý", { date: shortDate(day, lang) })}</span>
+              <span>{t("V deň výletu ({date}) je tu zatvorené", { date: shortDate(day, lang) })}</span>
             </p>
           ) : (
             <p className="text-[13.5px] text-[var(--muted)]">

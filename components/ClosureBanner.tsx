@@ -79,7 +79,7 @@ export function ClosureBanner({ closures, region = null, nearbyHref = "/" }: Pro
             <path d="M12 3 22 20H2z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
             <path d="M12 9.5v4.5M12 16.8v.4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
-          <span>{t("Chodník je v deň výletu ({date}) uzavretý", { date: formatDateSk(checkDate, lang) })}</span>
+          <span>{t("V deň výletu ({date}) je tu zatvorené", { date: formatDateSk(checkDate, lang) })}</span>
         </p>
         {active.map((c) => (
           <div key={c.id} className="flex flex-col gap-1 text-sm">

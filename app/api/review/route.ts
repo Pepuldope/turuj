@@ -27,6 +27,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!review) return Response.json({ error: "Hodnotenie sa nedá uložiť." }, { status: 400 });
   try {
     const saved = await saveReview(review, new Date());
+    if (saved === "unknown") return Response.json({ error: "Hodnotenie sa nedá uložiť." }, { status: 400 });
     return Response.json({ saved });
   } catch (err) {
     console.warn("[review] not saved:", err);

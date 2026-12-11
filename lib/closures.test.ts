@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeClosures, closureRulesStale, isClosureActive } from "./closures";
+import { activeClosures, closurePeriod, closureRulesStale, closureSpan, isClosureActive } from "./closures";
 import type { Closure } from "./types";
 
 function closure(kind: Closure["kind"], starts_on: string, ends_on: string, id = "c1"): Closure {
@@ -86,5 +86,15 @@ describe("stale closure rules (review A54)", () => {
     expect(closureRulesStale("2026-10-31", "2027-12-01")).toBe(true);
     expect(closureRulesStale("2026-12-15", "2028-01-15")).toBe(false);
     expect(closureRulesStale("2026-12-15", "2028-01-16")).toBe(true);
+  });
+});
+
+describe("closure with no end date (Čachtický hrad, report 37 L2)", () => {
+  const c = { id: "hrad-x", trail_id: "", kind: "jednorazova" as const, starts_on: "2026-10-05", ends_on: "9999-12-31", reason: "", source_url: "", verified_on: "" };
+  it("reads as until further notice and stays active", () => {
+    expect(closurePeriod(c)).toBe("5. 10. 2026 do odvolania");
+    expect(closureSpan(c, "en")).toBe("from 5 Oct 2026 until further notice");
+    expect(isClosureActive(c, "2027-06-01")).toBe(true);
+    expect(isClosureActive(c, "2026-10-04")).toBe(false);
   });
 });

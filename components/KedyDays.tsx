@@ -98,7 +98,7 @@ export function KedyDays({ tiles, current }: { tiles: DayTile[]; current: string
                   ) : x.state === "closed" ? (
                     <span className="text-[11.5px] leading-tight text-[var(--muted)]">{t("uzávera")}</span>
                   ) : x.state === "gone" ? (
-                    <span className="text-[11.5px] leading-tight text-[var(--muted)]">{t("dnes neskoro")}</span>
+                    <span className="text-[11.5px] leading-tight text-[var(--muted)]">{t("už nestihnete")}</span>
                   ) : null}
                 </span>
               </button>

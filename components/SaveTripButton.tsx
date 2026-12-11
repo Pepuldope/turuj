@@ -298,7 +298,11 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
         <button type="button" onClick={() => onSave()} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${closedDay ? `${secondary} min-h-11 w-full` : primary}`}>
           {status !== "saving" && <UiIcon name="bookmark" size={19} />}
           {status === "saving"
-            ? t(installed ? "Ukladám aj na cestu bez signálu... ({done}/{total})" : "Ukladám... ({done}/{total})", { done: progress.done, total: progress.total || "?" })
+            ? // The raw counter "(0/?)" looked like an error next to "Uložené" (report 38, J21): only the installed app, which keeps the
+              // map for offline use, shows how far it got, and only once the total is known.
+              installed && progress.total
+                ? t("Ukladám mapu na cestu bez signálu… ({done}/{total})", { done: progress.done, total: progress.total })
+                : t("Ukladám…")
             : saved
               ? t("Uložiť zmeny")
               : saving.movable && date
@@ -447,7 +451,9 @@ export function SharedSave({ saving, plan, sun, closures = [], where = null }: {
   if (status === "saving")
     return (
       <p role="status" className="font-semibold">
-        {t(installed ? "Ukladám aj na cestu bez signálu... ({done}/{total})" : "Ukladám... ({done}/{total})", { done: progress.done, total: progress.total || "?" })}
+        {installed && progress.total
+          ? t("Ukladám mapu na cestu bez signálu… ({done}/{total})", { done: progress.done, total: progress.total })
+          : t("Ukladám…")}
       </p>
     );
   if (saved && !changed)

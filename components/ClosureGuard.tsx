@@ -18,7 +18,7 @@ export function ClosureGuard({ closures, date }: { closures: Closure[]; date: st
     <p className="flex items-start gap-1.5 rounded-xl bg-[var(--danger-bg)] p-3 text-sm font-semibold text-[var(--danger)]">
       <UiIcon name="warn" size={16} className="mt-0.5 shrink-0" />
       <span>
-        {t("Chodník je v deň výletu ({date}) uzavretý", { date: formatDateSk(date, lang) })}. {t("Vyberte iný deň alebo iný výlet.")}
+        {t("V deň výletu ({date}) je tu zatvorené", { date: formatDateSk(date, lang) })}. {t("Vyberte iný deň alebo iný výlet.")}
       </span>
     </p>
   );

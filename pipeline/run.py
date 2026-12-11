@@ -123,6 +123,8 @@ def main(argv=None):
         f"stops {len(osm.stops)}, destinations {len(osm.destinations)}, towns {len(osm.towns)}, border {'yes' if osm.border is not None else 'no'}")
     log(f"parking behind roads closed to the public, dropped: {len(osm.parking_dropped)} "
         f"({', '.join(f.osm for f in osm.parking_dropped[:20])}{' …' if len(osm.parking_dropped) > 20 else ''})")
+    log(f"goals on a via ferrata, dropped: {len(osm.ferrata_dropped)} "
+        f"({', '.join(f'{f.name} {f.osm}' for _, f in osm.ferrata_dropped)}); ferrata ways: {len(osm.ferrata_lines)}")
     if osm.border is None and (last := border.read(root)) is not None:
         # The border relation didn't come through (a broken download, an edit mid-way): without it,
         # trips abroad and foreign towns would slip in, so keep last week's outline.
@@ -167,6 +169,10 @@ def main(argv=None):
     tb.report["unresolved"] = unresolved
     log(f"bare car parks by a restaurant or cafe, ranked lower: {len(tb.report.get('guest_parking', []))}")
     log(f"routes dropped as the same walk as another route of the place: {len(tb.report.get('same_walk', []))}")
+    seasonal = sorted({(n, tuple(t)) for n, t in tb.report.get("seasonal_ways", [])})
+    log(f"routes over ways closed part of the year in OSM, with no closure rule: {len(seasonal)}")
+    for n, t in seasonal[:40]:
+        log(f"  seasonal way: {n}: {'; '.join(t)}")
     log(f"places whose short visit or walk round the top became the main route: {len(tb.report.get('short_main', []))}")
     unused = tb.report.get("unused_trails", [])
     log(f"marked trails reaching a goal that no route of the place walks: {len(unused)} in {len({u[0] for u in unused})} places")

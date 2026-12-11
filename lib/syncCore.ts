@@ -8,8 +8,8 @@ export interface LocalList { items: WireItem[] }
 export interface Synced { [key: string]: number }
 export interface DeviceState { plans: WireItem[]; visits: WireItem[]; synced: { plans: Synced; visits: Synced } }
 
-/** Characters of bodies in one request; the server answers "want" for what did not fit. */
-const BUDGET = 400_000;
+/** Characters of bodies in one request; the server answers "want" for what did not fit. 400 kB took 13-15 ms to read on the server (outside review A19), so less goes per round. */
+const BUDGET = 150_000;
 
 type Lists = "plans" | "visits";
 const LISTS: Lists[] = ["plans", "visits"];

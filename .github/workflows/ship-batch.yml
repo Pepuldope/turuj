@@ -5,8 +5,12 @@ name: Ship batch
 # the pull request. Made for batches whose data reload has to be the day's first (a full reload writes
 # about 89,000 of D1's 100,000 free rows a day, reset 00:00 UTC), but works for any batch.
 #
-# How to use: put the label "ship-next-morning" on the open pull request to main. Nothing else.
+# How to use: put the label "ship-next-morning" on the open pull request to main AND comment
+# "/ship <commit>" on it, naming its newest commit (at least the first 7 characters of the SHA).
 # No labelled pull request = the run ends in a few seconds and changes nothing.
+#
+# Outside review A25 (6 Dec 2026): only that commit is merged. A push after the comment, a comment
+# by someone without write access, or a pull request from a fork stops the run before the merge.
 #
 # Started every day at 06:30 Slovak time by the site's own Cloudflare Worker (lib/shipTimer.ts, from
 # worker.ts's 5-minute cron), as a real run (dry_run false). There is no "schedule" here on purpose:
@@ -29,6 +33,7 @@ permissions:
   contents: write
   pull-requests: write
   actions: write
+  checks: read
 
 concurrency:
   group: ship-batch
@@ -60,11 +65,16 @@ jobs:
           fi
           echo "number=$prs" >> "$GITHUB_OUTPUT"
           echo "Pull request #$prs: $(gh pr view "$prs" --json title --jq .title)"
+          # The commit to ship is fixed here: later checks and the merge use this SHA only.
+          sha=$(gh pr view "$prs" --json headRefOid --jq .headRefOid)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Head commit: $sha"
 
       - name: Checks before the merge
         if: steps.pr.outputs.number != ''
         env:
           PR: ${{ steps.pr.outputs.number }}
+          SHA: ${{ steps.pr.outputs.sha }}
         run: |
           bad=0
           ok() { echo "ok:   $1"; }
@@ -78,9 +88,27 @@ jobs:
             sleep 10
           done
           if [ "$(echo "$j" | jq -r .isDraft)" = false ]; then ok "not a draft"; else fail "pull request #$PR is a draft"; fi
+
+          # Outside review A25: never a fork, and only the commit someone with write access named.
+          if [ "$(gh pr view "$PR" --json isCrossRepository --jq .isCrossRepository)" = false ]; then ok "branch is in this repository"; else fail "pull request #$PR comes from a fork"; fi
+          if [ "$(gh pr view "$PR" --json headRefOid --jq .headRefOid)" = "$SHA" ]; then ok "head is still $SHA"; else fail "the pull request changed while this run checked it"; fi
+          named=""
+          while IFS=$'\t' read -r who role body; do
+            want=$(printf '%s' "$body" | sed -n -E 's#^/ship[[:space:]]+([0-9a-f]{7,40})[[:space:]]*$#\1#p' | head -1)
+            [ -n "$want" ] || continue
+            # Only people who can push here (the owner and collaborators) may name a commit.
+            case "$role" in OWNER|MEMBER|COLLABORATOR) ;; *) continue ;; esac
+            case "$SHA" in "$want"*) named="$who" ;; *) named="" ;; esac
+          done < <(gh api "repos/$GH_REPO/issues/$PR/comments?per_page=100" --jq '.[] | [.user.login, .author_association, (.body | split("\n")[0] | gsub("\r"; ""))] | @tsv')
+          if [ -n "$named" ]; then ok "\"/ship\" for $SHA by $named"; else fail "no \"/ship <commit>\" comment by a writer names the newest commit $SHA (the last one counts)"; fi
           if [ "$m" = MERGEABLE ]; then ok "no conflicts with main"; else fail "pull request #$PR cannot be merged ($m)"; fi
           red=$(echo "$j" | jq -r '[.statusCheckRollup[] | select(((.conclusion // .state // "") | IN("SUCCESS", "SKIPPED", "NEUTRAL")) | not) | (.name // .context)] | join(", ")')
           if [ -z "$red" ]; then ok "all checks on the pull request passed"; else fail "checks not passed: $red"; fi
+          # The named CI jobs must have run on this very commit and passed (an empty list would pass the line above).
+          for c in check pipeline; do
+            got=$(gh api "repos/$GH_REPO/commits/$SHA/check-runs?check_name=$c" --jq '[.check_runs[] | select(.app.slug == "github-actions") | .conclusion] | first // "missing"')
+            if [ "$got" = success ]; then ok "CI job \"$c\" passed on $SHA"; else fail "CI job \"$c\" on $SHA: $got"; fi
+          done
 
           busy=$(for w in deploy.yml db.yml; do gh run list -w "$w" --limit 20 --json status,databaseId --jq '.[] | select(.status != "completed") | .databaseId'; done)
           if [ -z "$busy" ]; then ok "no deploy or database load is running"; else fail "a deploy or database load is still running: $(echo $busy)"; fi
@@ -117,8 +145,10 @@ jobs:
         if: steps.pr.outputs.number != '' && env.DRY_RUN != 'true'
         env:
           PR: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ steps.pr.outputs.sha }}
         run: |
-          gh pr merge "$PR" --squash
+          # --match-head-commit: GitHub refuses the merge if anything was pushed since the checks.
+          gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"
           sha=$(gh pr view "$PR" --json mergeCommit --jq .mergeCommit.oid)
           echo "merged as $sha"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"

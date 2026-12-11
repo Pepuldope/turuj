@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Črchľa (Látky)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Črchľa (Látky)</name><desc>crchla-sedlo-prasiva</desc><trkseg>
+  <metadata><name>Črchľa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Črchľa</name><desc>crchla-sedlo-prasiva</desc><trkseg>
     <trkpt lat="48.601670" lon="19.660656"><ele>965</ele></trkpt>
     <trkpt lat="48.601312" lon="19.660845"><ele>968</ele></trkpt>
     <trkpt lat="48.600716" lon="19.661445"><ele>987</ele></trkpt>
@@ -204,7 +204,7 @@
     <trkpt lat="48.601312" lon="19.660845"><ele>968</ele></trkpt>
     <trkpt lat="48.601670" lon="19.660656"><ele>965</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Črchľa (Látky)</name><desc>crchla-sedlo-prasiva-naucny-chodnik-mikulasa</desc><trkseg>
+  <trk><name>Črchľa</name><desc>crchla-sedlo-prasiva-naucny-chodnik-mikulasa</desc><trkseg>
     <trkpt lat="48.568675" lon="19.590889"><ele>797</ele></trkpt>
     <trkpt lat="48.568792" lon="19.590946"><ele>795</ele></trkpt>
     <trkpt lat="48.568608" lon="19.591631"><ele>800</ele></trkpt>
@@ -513,7 +513,7 @@
     <trkpt lat="48.568792" lon="19.590946"><ele>795</ele></trkpt>
     <trkpt lat="48.568675" lon="19.590889"><ele>797</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Črchľa (Látky)</name><desc>crchla-sedlo-prasiva-naucny-chodnik-mikulasa-ina-cesta</desc><trkseg>
+  <trk><name>Črchľa</name><desc>crchla-sedlo-prasiva-naucny-chodnik-mikulasa-ina-cesta</desc><trkseg>
     <trkpt lat="48.568675" lon="19.590889"><ele>797</ele></trkpt>
     <trkpt lat="48.568519" lon="19.590688"><ele>797</ele></trkpt>
     <trkpt lat="48.568275" lon="19.590250"><ele>795</ele></trkpt>
@@ -860,7 +860,7 @@
     <trkpt lat="48.568519" lon="19.590688"><ele>797</ele></trkpt>
     <trkpt lat="48.568675" lon="19.590889"><ele>797</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Črchľa (Látky)</name><desc>crchla-sedlo-prasiva-vrchdobroc</desc><trkseg>
+  <trk><name>Črchľa</name><desc>crchla-sedlo-prasiva-vrchdobroc</desc><trkseg>
     <trkpt lat="48.539152" lon="19.567447"><ele>874</ele></trkpt>
     <trkpt lat="48.538841" lon="19.567574"><ele>877</ele></trkpt>
     <trkpt lat="48.538675" lon="19.567723"><ele>879</ele></trkpt>
