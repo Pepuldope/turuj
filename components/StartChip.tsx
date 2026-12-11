@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { searchPlaces } from "@/lib/geocode";
 import { getTowns } from "@/lib/trips";
 import { suggestTowns } from "@/lib/townSuggest";
@@ -35,6 +35,13 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
   const open = onDone ? true : openState;
   const setOpen = (v: boolean) => (onDone ? !v && onDone() : setOpenState(v));
   const inputId = useId();
+  // "Zmeniť" opens the box with the cursor already in it (report 38, J24: one more tap before typing).
+  const focusNext = useRef(false);
+  useEffect(() => {
+    if (!openState || !focusNext.current) return;
+    focusNext.current = false;
+    (document.getElementById(inputId) as HTMLInputElement | null)?.focus({ preventScroll: true });
+  }, [openState]); // eslint-disable-line react-hooks/exhaustive-deps
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState<SearchState>("idle");
   const [results, setResults] = useState<Place[]>([]);
@@ -105,10 +112,11 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       setListShut(false);
       const step = e.key === "ArrowDown" ? 1 : -1;
       setActive((a) => (a < 0 ? (step > 0 ? 0 : n - 1) : (a + step + n) % n));
-    } else if (e.key === "Enter" && listOpen && active >= 0) {
-      // A picked suggestion; with none picked, Enter still runs the Nominatim search.
+    } else if (e.key === "Enter" && listOpen) {
+      // The picked suggestion, or with none picked the top one the visitor sees (report 38, J24: "Rožň" showed
+      // Rožňava, but Enter searched the web and found a Czech river). "Hľadať" still runs the wider search.
       e.preventDefault();
-      chooseTown(active);
+      chooseTown(active >= 0 ? active : 0);
     } else if (e.key === "Escape" && listOpen) {
       // Closes the list only, not the panel around it.
       e.stopPropagation();
@@ -135,7 +143,13 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
             </span>
             <strong className="block truncate text-lg leading-tight">{start ? t(start.label.split(",")[0]) : t("Hľadáme vašu polohu…")}</strong>
           </div>
-          <button type="button" onClick={() => setOpen(true)} aria-expanded={false} className="p-2 font-bold text-[var(--accent)]">
+          <button
+            type="button"
+            onClick={() => {
+              focusNext.current = true;
+              setOpen(true);
+            }}
+            aria-expanded={false} className="p-2 font-bold text-[var(--accent)]">
             {t("Zmeniť")}
           </button>
         </div>

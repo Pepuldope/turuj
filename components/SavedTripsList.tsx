@@ -14,7 +14,7 @@ import { useRouter } from "next/navigation";
 import { activeClosures } from "@/lib/closures";
 import { planDay } from "@/lib/dayPlan";
 import { UiIcon } from "@/components/UiIcon";
-import { isoDate, longDay } from "@/lib/days";
+import { isoDate, shareDay } from "@/lib/days";
 import { sharePath, shareText } from "@/lib/links";
 import { clock } from "@/lib/zoned";
 import { useShareSend } from "@/components/ShareButton";
@@ -343,7 +343,7 @@ function TripCard({
     if (!plan) return;
     const byStop = transit && trip.driveMin !== null;
     const url = new URL(sharePath(trip.slug, { date: trip.date, meet: clock(plan.hikeStart), transit: byStop, withKids: !!trip.withKids, pick: 0 }, lang), window.location.origin).toString();
-    const text = shareText({ name: trip.name, dayLabel: longDay(trip.date, lang), withKids: !!trip.withKids, closedOnDay: activeClosures(trip.closures ?? [], trip.date).length > 0, url }, lang);
+    const text = shareText({ name: trip.name, dayLabel: shareDay(trip.date, today, lang), withKids: !!trip.withKids, closedOnDay: activeClosures(trip.closures ?? [], trip.date).length > 0, url }, lang);
     sender.send({ text, url, slug: trip.slug });
   };
   return (
@@ -435,16 +435,20 @@ function TripCard({
                   onClick={send}
                   className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]"
                 >
-                  {t("Poslať")}
+                  {t("Zdieľať")}
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => went(trip)}
-                className={`rounded-xl px-4 py-2.5 text-sm font-bold ${past ? "bg-[var(--ok)] text-white" : "border border-[var(--border)] bg-[var(--card-bg)] hover:border-[var(--accent)]"}`}
-              >
-                {t("Už sme tu boli")} ✓
-              </button>
+              {/* Only on the trip day itself (report 38, J15): on a future plan "Už sme tu boli ✓" read as already ticked,
+                  and one tap took the plan away. Past days have their own answers above. */}
+              {trip.date === today && (
+                <button
+                  type="button"
+                  onClick={() => went(trip)}
+                  className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-bold hover:border-[var(--accent)]"
+                >
+                  {t("Boli sme tu? Zapísať")}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => remove(planKey(trip))}

@@ -122,7 +122,7 @@ export function NavHandoff({
       {canWalk && (
         <p className="text-xs text-[var(--muted)]">
           {google
-            ? t("Google vie po trase len 3 body a cestu medzi nimi si volí sám. Mapy.com idú po značených chodníkoch.")
+            ? t("Google si cestu po trase volí sám a nemusí ísť po značke. Po značenom chodníku vás vedie Mapy.com.")
             : t(walk.loop ? (drive ? "Po trase ide po značených chodníkoch celým okruhom k autu." : "Po trase ide po značených chodníkoch celým okruhom k zastávke.") : drive ? "Po trase ide po značených chodníkoch hore aj späť k autu." : "Po trase ide po značených chodníkoch hore aj späť k zastávke.")}
         </p>
       )}
