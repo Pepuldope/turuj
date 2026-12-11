@@ -43,13 +43,14 @@ async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, 
   const { store, sendKeys, want } = decide(list, held, partial);
   answer.want = want;
 
-  let count = held.size;
+  // Live items count toward the cap, not deletion marks (outside review A50, 6 Dec 2026); marks go after 90 days (lib/cleanup.ts).
+  let count = [...held.values()].filter((h) => !h.gone).length;
   const writes: { item: WireItem; body: string | null }[] = [];
   for (const item of store) {
-    if (!held.has(item.key)) {
-      // A full account takes no new keys; existing ones still update.
-      if (count >= max) continue;
-    }
+    const had = held.get(item.key);
+    const wasLive = !!had && !had.gone;
+    // A full account takes no new live items; existing ones still update, and deletions always go through.
+    if (!item.gone && !wasLive && count >= max) continue;
     // Outside review A1, A2 (6 Dec 2026): a day's writes and the account's size are capped, so one
     // account can't spend the site's free 100k row writes or fill the database. What doesn't fit is
     // refused like an item past the cap, and the device sends it again on a later sync.
@@ -57,7 +58,8 @@ async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, 
     const body = item.gone ? null : JSON.stringify(item.body);
     const grow = (body?.length ?? 0) - (held.get(item.key)?.size ?? 0);
     if (grow > 0 && room.bytes + grow > room.maxBytes) continue;
-    if (!held.has(item.key)) count++;
+    if (!item.gone && !wasLive) count++;
+    else if (item.gone && wasLive) count--;
     room.writes--;
     room.bytes += grow;
     writes.push({ item, body });

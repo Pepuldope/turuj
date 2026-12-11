@@ -160,12 +160,17 @@ describe("how on a stored visit", () => {
 describe("the most items an account may hold", () => {
   const small = { plan: 3, visit: 3 };
   it("refuses new keys when full but still updates and deletes existing ones", async () => {
-    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), gone("c", 1)] }, NOW, small);
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), plan("e", 1)] }, NOW, small);
     const a = await store.syncAccount(acc, { plans: [plan("d", 5), plan("a", 9, { date: "2030-01-01" }), gone("b", 9)] }, NOW, small);
-    expect(rows(acc).map((r) => r.key)).toEqual(["a", "b", "c"]);
+    expect(rows(acc).map((r) => r.key)).toEqual(["a", "b", "e"]);
     expect(JSON.parse(rows(acc)[0].body ?? "{}").date).toBe("2030-01-01");
     expect(rows(acc)[1].gone).toBe(1);
     expect(a.plans.at).toEqual({});
+  });
+  it("counts live items, not deletion marks, toward the maximum (review A50)", async () => {
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), gone("c", 1)] }, NOW, small);
+    await store.syncAccount(acc, { plans: [plan("d", 5)] }, NOW, small);
+    expect(rows(acc).map((r) => r.key)).toEqual(["a", "b", "c", "d"]);
   });
   it("ignores the items of a list past the maximum", async () => {
     await store.syncAccount(acc, { plans: ["a", "b", "c", "d", "e"].map((k) => plan(k, 1)) }, NOW, small);
