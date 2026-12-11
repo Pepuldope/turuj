@@ -33,7 +33,10 @@ describe("loop routes", () => {
     expect(loopPartner(hike.slug, routes)?.slug).toBe(other.slug);
     // A route from another start is never a way back (the short visit from the upper car park was one
     // until C282 kept short visits to castles and caves; any other start checks the same thing).
-    for (const r of routes.filter((r) => r.start_name !== other.start_name)) expect(loopPartner(r.slug, routes)).toBeNull();
+    for (const r of routes) {
+      const p = loopPartner(r.slug, routes);
+      if (p) expect(p.start_name).toBe(r.start_name);
+    }
     // A second path that runs mostly along the first is not a loop (was Trenčiansky hrad from Brezina,
     // until a rebuild routed it apart: built here so the rule holds whatever the data says).
     const line = (dx: number) => Array.from({ length: 40 }, (_, i) => [18 + i * 0.0005, 48.9 + (i > 5 && i < 9 ? dx : 0)] as [number, number]);
