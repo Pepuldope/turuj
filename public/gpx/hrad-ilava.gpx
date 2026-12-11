@@ -2,21 +2,8 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrad Ilava</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Ilava</name><desc>hrad-ilava</desc><trkseg>
-    <trkpt lat="49.000788" lon="18.235436"><ele>240</ele></trkpt>
-    <trkpt lat="49.000649" lon="18.235235"><ele>240</ele></trkpt>
-    <trkpt lat="49.000595" lon="18.235342"><ele>241</ele></trkpt>
-    <trkpt lat="49.000437" lon="18.235384"><ele>242</ele></trkpt>
-    <trkpt lat="49.000374" lon="18.235436"><ele>242</ele></trkpt>
-    <trkpt lat="49.000363" lon="18.235573"><ele>241</ele></trkpt>
-    <trkpt lat="49.000240" lon="18.235798"><ele>242</ele></trkpt>
-    <trkpt lat="49.000274" lon="18.236118"><ele>246</ele></trkpt>
-    <trkpt lat="49.000213" lon="18.236087"><ele>246</ele></trkpt>
-    <trkpt lat="49.000119" lon="18.236141"><ele>246</ele></trkpt>
-    <trkpt lat="48.999677" lon="18.236189"><ele>257</ele></trkpt>
-    <trkpt lat="48.999653" lon="18.236259"><ele>258</ele></trkpt>
-    <trkpt lat="48.999489" lon="18.236440"><ele>258</ele></trkpt>
-    <trkpt lat="48.999434" lon="18.236280"><ele>258</ele></trkpt>
-    <trkpt lat="48.998661" lon="18.234818"><ele>259</ele></trkpt>
+    <trkpt lat="48.997509" lon="18.235087"><ele>262</ele></trkpt>
+    <trkpt lat="48.998209" lon="18.234208"><ele>260</ele></trkpt>
     <trkpt lat="48.997611" lon="18.233394"><ele>259</ele></trkpt>
     <trkpt lat="48.997520" lon="18.233314"><ele>259</ele></trkpt>
     <trkpt lat="48.997533" lon="18.233146"><ele>259</ele></trkpt>
@@ -46,21 +33,8 @@
     <trkpt lat="48.997533" lon="18.233146"><ele>259</ele></trkpt>
     <trkpt lat="48.997520" lon="18.233314"><ele>259</ele></trkpt>
     <trkpt lat="48.997611" lon="18.233394"><ele>259</ele></trkpt>
-    <trkpt lat="48.998661" lon="18.234818"><ele>259</ele></trkpt>
-    <trkpt lat="48.999434" lon="18.236280"><ele>258</ele></trkpt>
-    <trkpt lat="48.999489" lon="18.236440"><ele>258</ele></trkpt>
-    <trkpt lat="48.999653" lon="18.236259"><ele>258</ele></trkpt>
-    <trkpt lat="48.999677" lon="18.236189"><ele>257</ele></trkpt>
-    <trkpt lat="49.000119" lon="18.236141"><ele>246</ele></trkpt>
-    <trkpt lat="49.000213" lon="18.236087"><ele>246</ele></trkpt>
-    <trkpt lat="49.000274" lon="18.236118"><ele>246</ele></trkpt>
-    <trkpt lat="49.000240" lon="18.235798"><ele>242</ele></trkpt>
-    <trkpt lat="49.000363" lon="18.235573"><ele>241</ele></trkpt>
-    <trkpt lat="49.000374" lon="18.235436"><ele>242</ele></trkpt>
-    <trkpt lat="49.000437" lon="18.235384"><ele>242</ele></trkpt>
-    <trkpt lat="49.000595" lon="18.235342"><ele>241</ele></trkpt>
-    <trkpt lat="49.000649" lon="18.235235"><ele>240</ele></trkpt>
-    <trkpt lat="49.000788" lon="18.235436"><ele>240</ele></trkpt>
+    <trkpt lat="48.998209" lon="18.234208"><ele>260</ele></trkpt>
+    <trkpt lat="48.997509" lon="18.235087"><ele>262</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Ilava</name><desc>hrad-ilava-iliavka</desc><trkseg>
     <trkpt lat="48.956622" lon="18.265705"><ele>422</ele></trkpt>
