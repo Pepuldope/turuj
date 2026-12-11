@@ -82,6 +82,9 @@ class RuleMatcher:
                 exceptions=exceptions,
                 route_refs=set(sel.get("route_refs", [])),
                 way_tags=set(sel.get("way_tags", [])),
+                # The place itself is closed (a show cave in winter, a castle under repair): the rule covers
+                # the trips whose goal has one of these names inside the bbox, not trips passing by.
+                goal_names={plain(x) for x in sel.get("goal_names", [])},
                 rule=r,
             ))
 
@@ -115,6 +118,8 @@ class RuleMatcher:
                     hit = sec["tree"].query(gxy)[0] <= GOAL_ON_M and not any(
                         g == gname and self._walks(xy, via, EXCEPTION_MIN_M) for g, via in r["exceptions"])
             hit = hit or bool(r["route_refs"] & route_refs) or bool(r["way_tags"] & way_tags)
+            if not hit and gname and gname in r["goal_names"] and goal and w <= goal[1] <= e and s <= goal[0] <= n:
+                hit = True
             if hit:
                 out.append(r["id"])
         return out

@@ -4,8 +4,8 @@
   "rules": [
     {
       "id": "slovensky-raj-rebriky",
-      "text": "Poplatok za rebríky, cena podľa vstupu, overte na mieste.",
-      "amount_eur": 3,
+      "text": "Poplatok za rebríky: presnú cenu nevieme, zdroj nie je oficiálny. Overte na mieste.",
+      "amount_eur": null,
       "source_url": "https://www.noviny.sk/slovensko/1095591-slovensky-raj-je-spoplatneny-brigadnicky-vyberaju-poplatky-pri-rebrikoch-a-stupackach",
       "verified_on": "2026-10-10",
       "applies_to": "Trasy v NP Slovenský raj, ktoré idú cez rokliny s rebríkmi a stúpačkami. Zdroj je správa z 14. 8. 2025; overiť na stránke správy NP pred sezónou.",
