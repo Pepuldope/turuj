@@ -1,7 +1,7 @@
 "use client";
 
 import { useModalFocus } from "@/lib/dialogFocus";
-import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { startTransition, useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Difficulty, LatLng, TrailDetail } from "@/lib/types";
 import { driveDestination, longerFit, nearestStop, realMatchesFirst, primaryTrailhead, routeWalk, sunLocation, trailDetailFrom } from "@/lib/data";
 import { formatKm, pickWalk, walkMinutes } from "@/lib/walkFacts";
@@ -267,6 +267,8 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   const [farFilter, setFarFilter] = useState<number | null>(null);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  const listId = useId();
+  const [activeOpt, setActiveOpt] = useState(-1);
   const [placeIndex, setPlaceIndex] = useState<PlaceSearch | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const transit = travel === "transit";
@@ -887,6 +889,15 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     </div>
   );
 
+  // The search's results as a real combobox (outside review A41, 6 Dec 2026): arrow keys move through them,
+  // Enter takes the one picked, and a screen reader hears which. Rows are numbered in the order they show.
+  const optCount = (sr ? sr.ranges.length + sr.trips.length + sr.places.length : 0) + (tm ? 1 : 0);
+  const optId = (n: number) => `${listId}-${n}`;
+  let optN = 0;
+  const nextOpt = () => {
+    const n = optN++;
+    return { id: optId(n), selected: n === activeOpt };
+  };
   const tools = (
     <div ref={toolsRef} className="relative flex flex-col gap-2">
       {/* 16 px text: iPhone Safari zooms the whole page into any field with smaller text. On phones under
@@ -904,10 +915,32 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
               setQuery(e.target.value);
               setSearchOpen(true);
               setFiltersOpen(false);
+              setActiveOpt(-1);
             }}
             onFocus={() => setSearchOpen(true)}
+            role="combobox"
+            aria-expanded={searchOpenNow}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={searchOpenNow && activeOpt >= 0 && activeOpt < optCount ? optId(activeOpt) : undefined}
             onKeyDown={(e) => {
-              if (e.key === "Escape") setSearchOpen(false);
+              if (e.key === "Escape") {
+                setSearchOpen(false);
+                setActiveOpt(-1);
+              }
+              if ((e.key === "ArrowDown" || e.key === "ArrowUp") && optCount > 0) {
+                e.preventDefault();
+                setSearchOpen(true);
+                const step = e.key === "ArrowDown" ? 1 : -1;
+                setActiveOpt((i) => (i < 0 ? (step > 0 ? 0 : optCount - 1) : (i + step + optCount) % optCount));
+                return;
+              }
+              if (e.key === "Enter" && searchOpenNow && activeOpt >= 0 && activeOpt < optCount) {
+                e.preventDefault();
+                document.getElementById(optId(activeOpt))?.click();
+                setActiveOpt(-1);
+                return;
+              }
               if (e.key === "Enter" && results) {
                 noteSearch(results.ranges.length + results.trips.length + results.places.length > 0);
                 const r = results.ranges[0];
@@ -949,9 +982,10 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
 
 
       {searchPresence.mounted && sr && (
-        <div role="listbox" data-state={searchPresence.state} aria-label={t("Výsledky hľadania")} className="pres pres-fade absolute top-12 right-0 left-0 z-30 max-h-[60vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-2 shadow-[var(--shadow-float)]">
+        <div id={listId} role="listbox" data-state={searchPresence.state} aria-label={t("Výsledky hľadania")} className="pres pres-fade absolute top-12 right-0 left-0 z-30 max-h-[60vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-2 shadow-[var(--shadow-float)]">
           {tm && (
             <MenuRow
+              {...nextOpt()}
               onClick={() => {
                 setManualStart({ lat: tm.location.lat, lon: tm.location.lon, label: tm.name }, "suggestion");
                 noteSearch(true);
@@ -965,11 +999,12 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
           )}
           {sr.ranges.length > 0 && <MenuTitle>{t("Pohoria")}</MenuTitle>}
           {sr.ranges.map((a) => (
-            <MenuRow key={a.name} onClick={() => showOnMap({ kind: "box", bbox: a.bbox, maxZoom: 11 })} icon={<UiIcon name="up" size={16} />} title={a.name} note={t("Ukázať výlety v pohorí na mape")} />
+            <MenuRow key={a.name} {...nextOpt()} onClick={() => showOnMap({ kind: "box", bbox: a.bbox, maxZoom: 11 })} icon={<UiIcon name="up" size={16} />} title={a.name} note={t("Ukázať výlety v pohorí na mape")} />
           ))}
           {sr.trips.length > 0 && <MenuTitle>{t("Výlety")}</MenuTitle>}
           {sr.trips.map(({ detail, hikeMin }) => (
             <MenuRow
+              {...nextOpt()}
               key={detail.trail.slug}
               onClick={() => {
                 noteSearch(true);
@@ -984,7 +1019,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
           ))}
           {sr.places.length > 0 && <MenuTitle>{t("Obce a mestá")}</MenuTitle>}
           {sr.places.map((town) => (
-            <MenuRow key={town.id} onClick={() => showOnMap({ kind: "point", location: town.location, zoom: 10.5 })} icon={<UiIcon name="pin" size={16} />} title={town.name} note={t("Ukázať výlety okolo na mape")} />
+            <MenuRow key={town.id} {...nextOpt()} onClick={() => showOnMap({ kind: "point", location: town.location, zoom: 10.5 })} icon={<UiIcon name="pin" size={16} />} title={town.name} note={t("Ukázať výlety okolo na mape")} />
           ))}
           {sr.ranges.length + sr.trips.length + sr.places.length === 0 && !tm && (
             <p className="p-2 text-sm text-[var(--muted)]">{t("Nič sa nenašlo. Skúste názov vrchu, chaty, pohoria alebo obce.")}</p>
@@ -1286,9 +1321,17 @@ function MenuTitle({ children }: { children: React.ReactNode }) {
   return <h4 className="mx-2 mt-2 mb-1 text-[11px] font-bold tracking-wide text-[var(--muted)] uppercase">{children}</h4>;
 }
 
-function MenuRow({ icon, title, note, onClick }: { icon: React.ReactNode; title: string; note: string; onClick: () => void }) {
+function MenuRow({ id, selected = false, icon, title, note, onClick }: { id?: string; selected?: boolean; icon: React.ReactNode; title: string; note: string; onClick: () => void }) {
   return (
-    <button type="button" role="option" aria-selected={false} onClick={onClick} className="flex w-full items-center gap-2.5 rounded-lg p-2 text-left hover:bg-[var(--segment-bg)]">
+    <button
+      type="button"
+      id={id}
+      role="option"
+      aria-selected={selected}
+      tabIndex={-1}
+      onClick={onClick}
+      className={`flex w-full items-center gap-2.5 rounded-lg p-2 text-left hover:bg-[var(--segment-bg)] ${selected ? "bg-[var(--segment-bg)] ring-1 ring-[var(--accent)]" : ""}`}
+    >
       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[var(--segment-bg)] text-[var(--muted)]">{icon}</span>
       <span className="min-w-0">
         <span className="block truncate font-semibold">{title}</span>
