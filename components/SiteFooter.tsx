@@ -1,6 +1,6 @@
 "use client";
 
-import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, TESTER_FORM_URL } from "@/lib/site";
+import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, SUPPORT_ON, TESTER_FORM_URL } from "@/lib/site";
 import { useAccount } from "@/lib/account";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { UiIcon } from "@/components/UiIcon";
@@ -37,6 +37,8 @@ const GROUPS: { title: string; links: FooterLink[]; cls?: string }[] = [
     links: [
       { href: "/ako-to-funguje", label: "Ako to funguje", icon: "help" },
       { href: "/o-nas", label: "O nás", icon: "person" },
+      // Linked once money is switched on (lib/support.ts); until then only the address works.
+      ...(SUPPORT_ON ? [{ href: "/podporte-nas", label: "Podporte nás", icon: "star" as const }] : []),
       { href: "/sukromie", label: "Súkromie", icon: "lock" },
       { href: "/pristupnost", label: "Prístupnosť", icon: "access" },
       { href: "/podmienky", label: "Podmienky", icon: "doc" },

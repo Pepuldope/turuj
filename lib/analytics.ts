@@ -37,6 +37,8 @@ export type AnalyticsEvent =
   | "ics_download" // "Pridať do kalendára" tapped
   | "day_pick" // a day chosen in the day picker: dnes / zajtra / so / ne / iny
   | "trip_search" // a search on the home page was run: hit (something found) or miss
+  | "support_pay" // /podporte-nas: bank app link, QR saved or downloaded, a payment detail copied, or Buy Me a Coffee
+  | "support_share" // /podporte-nas: "Zdieľať Túruj", a chat app, e-mail or a copied link
   | "trip_search_town"; // a known town was typed into the trip search (the "Vyrážam z …" row showed)
 
 type EventData = Record<string, string | number | boolean>;

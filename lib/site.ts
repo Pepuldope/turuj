@@ -70,6 +70,12 @@ export const OG_IMAGE = {
   alt: "Túruj – kam na výlet, kde zaparkovať a kedy najneskôr vyraziť, aby ste boli späť za svetla",
 };
 
+/**
+ * "Podporte nás" (/podporte-nas, lib/support.ts): links the page from the footer and sitemap, lets
+ * search engines in and shows the gift card on turuj.sk. Off until Peter has asked the teacher (11 Nov).
+ */
+export const SUPPORT_ON = process.env.NEXT_PUBLIC_SUPPORT_ON === "1";
+
 /** The same picture with the English text for the /en pages. */
 export const OG_IMAGE_EN = { ...OG_IMAGE, url: `/og/${OG_SEASON}-en.png`, alt: "Túruj – where to go for a day trip, where to park and when to leave to be back before dark" };
 
