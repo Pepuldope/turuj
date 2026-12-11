@@ -1,7 +1,7 @@
 import { accountDb } from "@/lib/auth";
 import { ACCOUNT_BYTES, SYNC_WRITES, budgetLeft, spendBudget } from "@/lib/dayBudget";
 import { MAX_PLANS, MAX_VISITS, SEND_BUDGET, cleanItemText, decide } from "@/lib/syncMerge";
-import type { Held, KindAnswer, SyncAnswer, SyncKind, SyncRequest, WireItem } from "@/lib/syncMerge";
+import type { CheckAnswer, Held, KindAnswer, SyncAnswer, SyncKind, SyncRequest, WireItem } from "@/lib/syncMerge";
 
 // Account sync on the server (see lib/syncMerge.ts for the rule): one call carries what a device
 // has, stores what is newer than the server's copy and answers with what the device is missing.
@@ -110,6 +110,10 @@ export async function syncAccountText(
   const visits = await mergeKind(d, accountId, "visit", req.visits, partial, now, max.visit, room);
   const spent = startWrites - room.writes;
   if (spent > 0) await spendBudget(d, scope, spent, now);
+  // Anything written: the account's version moves on, so other devices' "anything new?" says yes.
+  const rev = spent > 0
+    ? ((await d.prepare(`INSERT INTO account_rev (account, rev) VALUES (?, 1) ON CONFLICT (account) DO UPDATE SET rev = rev + 1 RETURNING rev`).bind(accountId).first<{ rev: number }>())?.rev ?? 0)
+    : await readRev(d, accountId);
 
   // Pick what fits the budget from the sizes already known, then read just those bodies.
   let used = 0;
@@ -146,9 +150,24 @@ export async function syncAccountText(
       else out.send.push({ key, at: r.at, body: `${STORED}${stored.push(r.body) - 1}` });
     }
   }
-  const answer: SyncAnswer = { ok: true, now, more, plans: plans.answer, visits: visits.answer };
+  const answer: SyncAnswer = { ok: true, now, more, plans: plans.answer, visits: visits.answer, rev };
   // Keys and the rest are checked text without a backslash, so only a placeholder can read "\u0000<n>".
   return JSON.stringify(answer).replace(/"\\u0000(\d+)"/g, (_, i: string) => stored[Number(i)]);
+}
+
+async function readRev(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, accountId: string): Promise<number> {
+  return (await d.prepare(`SELECT rev FROM account_rev WHERE account = ?`).bind(accountId).first<{ rev: number }>())?.rev ?? 0;
+}
+
+/**
+ * "Anything new since version `rev`?" for a device with nothing to send (outside review A62): one row
+ * read instead of every item of the account, which Moje výlety asked for every 20 s.
+ */
+export async function checkAccount(accountId: string, rev: number): Promise<CheckAnswer> {
+  const d = await accountDb();
+  if (!d) throw new Error("no database");
+  const now = await readRev(d, accountId);
+  return { ok: true, same: now === rev, rev: now };
 }
 
 /** Totals for /statistiky: accounts with something saved, live plans and live visits. Nothing per account. */

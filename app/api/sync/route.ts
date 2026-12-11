@@ -3,7 +3,7 @@ import { refuseOnPreview } from "@/lib/previewGuard";
 import { OTHER_SITE, TOO_MANY, fromOtherSite, overAccountLimit, declaredTooBig } from "@/lib/routeGuard";
 import { MAX_REQUEST } from "@/lib/syncMerge";
 import type { SyncRequest } from "@/lib/syncMerge";
-import { syncAccountText } from "@/lib/syncStore";
+import { checkAccount, syncAccountText } from "@/lib/syncStore";
 
 // Account sync: one POST carries a device's saved trips and visits and answers with what it is
 // missing (lib/syncStore.ts). Only for a signed-in account, and only on the live site.
@@ -28,6 +28,9 @@ export async function POST(request: Request): Promise<Response> {
       body = null;
     }
     if (typeof body !== "object" || body === null || Array.isArray(body)) return Response.json({ ok: false, error: "bad" }, { status: 400, headers });
+    // Only "anything new?" (outside review A62): one row read.
+    const req = body as SyncRequest;
+    if (typeof req.check === "number" && req.plans === undefined && req.visits === undefined) return Response.json(await checkAccount(account.id, req.check), { headers });
     // The answer is built from the stored text (outside review A19).
     return new Response(await syncAccountText(account.id, body as SyncRequest), { headers: { ...headers, "Content-Type": "application/json" } });
   } catch (err) {

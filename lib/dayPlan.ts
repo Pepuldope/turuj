@@ -90,9 +90,9 @@ export const COMFORT_MARGIN_MIN = 60;
 /** With kids, walking takes this much longer (PD4; tune after tests). */
 export const KIDS_PACE = 1.3;
 
-/** Walking time for this group, rounded to 5 min. */
+/** Walking time for this group, rounded UP to 5 min: a kids' walk is never shown shorter than it is (outside review A64). */
 export function hikeMinutes(baseMin: number, withKids: boolean): number {
-  return withKids ? Math.round((baseMin * KIDS_PACE) / 5) * 5 : baseMin;
+  return withKids ? Math.ceil((baseMin * KIDS_PACE) / 5 - 1e-9) * 5 : baseMin;
 }
 
 /** Walking pace for the stretch from the car to the trail start: 4 km/h on paths ~1.25x the straight line. */
