@@ -180,6 +180,7 @@ def main(argv=None):
         log("  unused trail: " + " | ".join(str(x) for x in u))
     tb.report["rule_sections"] = cm.sections
     log(f"{len(trips)} trips")
+    log("left out: " + ", ".join(f"{k} {v}" for k, v in sorted(tb.report["rejected"].items())))
     # A rule that finds no place or covers no trip is a rule that silently stopped working
     # (tanap-juranova-dolina covered nothing for weeks, 2026-10-17): stop before publishing.
     used = {i for t in trips for i in t["closure_rule_ids"]} | {f["rule_id"] for t in trips for f in t["fees"]}
