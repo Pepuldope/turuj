@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Vyhliadka Kalvaria</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Vyhliadka Kalvaria</name><desc>kalvaria-kremnica</desc><trkseg>
+  <metadata><name>Vyhliadka Kalvaria (Kremnica)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Vyhliadka Kalvaria (Kremnica)</name><desc>kalvaria-kremnica</desc><trkseg>
     <trkpt lat="48.703112" lon="18.917797"><ele>547</ele></trkpt>
     <trkpt lat="48.703022" lon="18.917914"><ele>547</ele></trkpt>
     <trkpt lat="48.702603" lon="18.917233"><ele>540</ele></trkpt>
