@@ -386,7 +386,7 @@ function TripCard({
             {!past && trip.closures && activeClosures(trip.closures, trip.date).length > 0 && (
               <p className="flex items-start gap-1.5 text-[13px] font-semibold text-[var(--danger)]">
                 <UiIcon name="warn" size={16} className="mt-0.5 shrink-0" />
-                <span>{t("Chodník je v deň výletu ({date}) uzavretý", { date: formatDateSk(trip.date, lang) })}</span>
+                <span>{t("V deň výletu ({date}) je tu zatvorené", { date: formatDateSk(trip.date, lang) })}</span>
               </p>
             )}
             {plan && (

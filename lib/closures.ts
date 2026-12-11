@@ -69,11 +69,18 @@ export function closurePeriod(c: Closure, lang: Lang = "sk"): string {
     if (lang === "en") return c.kind === "jednorazova" ? `${d} ${MONTH_SHORT_EN[m - 1]} ${y}` : `${d} ${MONTH_SHORT_EN[m - 1]}`;
     return c.kind === "jednorazova" ? `${d}. ${m}. ${y}` : `${d}. ${m}.`;
   };
+  if (openEnded(c)) return `${short(c.starts_on)} ${lang === "en" ? "until further notice" : "do odvolania"}`;
   return `${short(c.starts_on)} ${lang === "en" ? "to" : "do"} ${short(c.ends_on)}`;
+}
+
+/** A one-off closure with no end date ("do odvolania", Čachtický hrad under repair): the rule's ends_on is 9999-12-31. */
+export function openEnded(c: Closure): boolean {
+  return c.kind === "jednorazova" && c.ends_on >= "9999";
 }
 
 /** "1. 11.–31. 5." as a short span; English "1 Nov–31 May". */
 export function closureSpan(c: Closure, lang: Lang = "sk"): string {
+  if (openEnded(c)) return `${lang === "en" ? "from" : "od"} ${closurePeriod(c, lang)}`;
   return closurePeriod(c, lang).replace(lang === "en" ? " to " : " do ", "–");
 }
 
@@ -88,5 +95,7 @@ export function seasonDateIn(lang: Lang, iso: string): string {
 export function closureManager(c: Closure, lang: Lang = "sk"): string {
   if (c.id.startsWith("tanap-")) return "TANAP";
   if (c.id.startsWith("malafatra-")) return "NP Malá Fatra";
+  if (c.id.startsWith("ssj-")) return tr(lang, "Správa slovenských jaskýň");
+  if (c.id.startsWith("hrad-")) return tr(lang, "správca hradu");
   return tr(lang, "správca územia");
 }

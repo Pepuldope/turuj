@@ -1551,6 +1551,11 @@ class TripBuilder:
         refs = {g.routes[i]["ref"] for w in e_way for i in w.routes if g.routes[i]["ref"]}
         tags = set().union(*(w.tags for w in e_way)) if e_way else set()
         closure_ids = self.closures.match(rl, ro, refs, tags, (dest["lat"], dest["lon"]), dest.get("name"))
+        # A way closed part of the year in OSM ("access:conditional=no @ (Nov 01-Jun 14)") that no hand-kept
+        # rule covers: listed in the build log so a rule with a source gets written (outside logic check L3).
+        seasonal = sorted(x for x in tags if x.startswith(("access:conditional=no", "foot:conditional=no")))
+        if seasonal and not closure_ids:
+            self.report.setdefault("seasonal_ways", []).append((dest["name"], seasonal))
         fee_rule_ids = self.fees.match(rl, ro, refs, tags)
         fees = self._fees(dest, fee_rule_ids)
         # The last steps to the goal cross ground for paying visitors (a castle's courtyards behind the ticket
