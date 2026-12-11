@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { searchPlaces } from "@/lib/geocode";
 import { getTowns } from "@/lib/trips";
-import { suggestTowns } from "@/lib/townSuggest";
+import { foldName, suggestTowns } from "@/lib/townSuggest";
 import type { StartHow } from "@/lib/analytics";
 import type { Place } from "@/lib/geocode";
 import { useUserLocation } from "@/lib/userLocation";
@@ -114,7 +114,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       setActive((a) => (a < 0 ? (step > 0 ? 0 : n - 1) : (a + step + n) % n));
     } else if (e.key === "Enter" && listOpen) {
       // The picked suggestion, or with none picked the top one the visitor sees (report 38, J24: "Rožň" showed
-      // Rožňava, but Enter searched the web and found a Czech river). "Hľadať" still runs the wider search.
+      // Rožňava, but Enter searched the web and found a Czech river).
       e.preventDefault();
       chooseTown(active >= 0 ? active : 0);
     } else if (e.key === "Escape" && listOpen) {
@@ -173,7 +173,15 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
             className="flex h-12 items-center gap-2 rounded-xl border-2 border-[var(--accent)] bg-[var(--card-bg)] px-3 shadow-[0_2px_8px_rgba(23,105,209,0.12)] has-[input:focus]:ring-1 has-[input:focus]:ring-[var(--accent)]"
             onSubmit={(e) => {
               e.preventDefault();
-              runSearch();
+              // The phone's search key submits the form (Android sends no usable Enter keydown), often before the list
+              // has shown. The text in the box decides: a town we know goes straight in, the top match as the list
+              // would show it; only text no town matches goes to the wider web search (Peter, 11 Dec 2026, J24).
+              const typed = (e.currentTarget.elements.namedItem("start-q") as HTMLInputElement | null)?.value ?? query;
+              const q = foldName(typed.trim());
+              // Only a real match, never the typo-forgiving guess: "Liptovská Teplička" must not become another village.
+              const top = suggestTowns(typed, allTowns, 1).find((x) => foldName(x.name).startsWith(q) || foldName(x.name).includes(` ${q}`));
+              if (top) choose({ lat: top.location.lat, lon: top.location.lon, label: top.name }, "suggestion");
+              else runSearch();
             }}
           >
             <span className="text-[var(--accent)]">
@@ -184,6 +192,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
             </label>
             <input
               id={inputId}
+              name="start-q"
               data-start-search=""
               type="search"
               enterKeyHint="search"
