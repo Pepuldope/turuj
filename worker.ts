@@ -126,7 +126,28 @@ const PAGE_KEEP_S = 86400;
  * got ~3,000 "503 exceeded CPU" answers a day, most on the home page; a kept copy costs no parse.
  * Only plain HTML loads: the RSC data a tap fetches varies by headers and stays on the fast path.
  */
+/**
+ * A page built ahead is the same until the next deploy: its tag is the build id, and a browser that already
+ * has this build's copy gets "304 Not Modified" instead of the whole page again (outside review A57, 6 Dec 2026).
+ */
 async function cachedFastPage(req: Request, env: Env, ctx: Ctx): Promise<Response | null> {
+  const res = await cachedFastPageBody(req, env, ctx);
+  if (!res || res.status !== 200) return res;
+  const tag = `W/"${table.buildId}-${req.headers.get("RSC") === "1" ? "r" : "h"}"`;
+  const asked = req.headers.get("If-None-Match");
+  if (asked && asked.split(",").some((t) => t.trim() === tag)) {
+    await res.body?.cancel();
+    const headers = new Headers(res.headers);
+    headers.delete("Content-Length");
+    headers.set("ETag", tag);
+    return new Response(null, { status: 304, headers });
+  }
+  const out = new Response(res.body, res);
+  out.headers.set("ETag", tag);
+  return out;
+}
+
+async function cachedFastPageBody(req: Request, env: Env, ctx: Ctx): Promise<Response | null> {
   const url = new URL(req.url);
   const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
   const plain = cache && req.headers.get("RSC") !== "1" && pageFile(req, url) !== null;
