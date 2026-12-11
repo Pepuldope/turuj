@@ -32,10 +32,18 @@ def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", file=sys.stderr, flush=True)
 
 
-def sitelinks(qids):
-    """Wikipedia article counts per Wikidata id (used for ranking only; failures are ignored)."""
+SITELINKS_CACHE = Path("data") / "wikidata-sitelinks.json"
+# More failed batches than this share and the build stops (outside review A10, 6 Dec 2026): sitelink
+# counts decide which places are famous enough to exist, so an outage must not drop them silently.
+MAX_FAILED_SHARE = 0.10
+
+
+def sitelinks(qids, stats=None):
+    """Wikipedia article counts per Wikidata id. A failed batch is retried, then skipped; `stats`
+    (a dict) gets the counts of batches and failed batches and the ids that were not answered."""
     out = {}
     failed = 0
+    missed = []
     # Only well-formed ids: one "Q1;Q2" or typo in OSM makes Wikidata refuse the whole batch.
     qids = sorted({q.strip() for v in qids for q in str(v).split(";") if re.fullmatch(r"Q\d+", q.strip())})
     for i in range(0, len(qids), 50):
@@ -59,8 +67,54 @@ def sitelinks(qids):
                 log(f"wikidata (batch {i // 50 + 1}, retry in a moment): {e}")
         else:
             failed += 1
+            missed += qids[i : i + 50]
     log(f"wikidata: {len(out)} of {len(qids)} ids, {failed} batches failed")
+    if stats is not None:
+        stats.update(batches=(len(qids) + 49) // 50, failed=failed, missed=missed)
     return out
+
+
+def sitelinks_with_cache(qids, root, force=False):
+    """sitelinks() with last week's answers for the ids Wikidata did not answer (outside review A10).
+    Returns (links, ok): ok is False when too many batches failed even so (the caller stops)."""
+    f = Path(root) / SITELINKS_CACHE
+    cache = json.loads(f.read_text()) if f.exists() else {}
+    stats = {}
+    links = sitelinks(qids, stats)
+    filled = {q: cache[q] for q in stats.get("missed", []) if q in cache}
+    if filled:
+        log(f"wikidata: {len(filled)} ids filled from last week's answers ({SITELINKS_CACHE})")
+    links = {**filled, **links}
+    # Only fresh answers are kept for next week; ids no longer in OSM fall out.
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({q: links[q] for q in sorted(links)}, separators=(",", ":")) + "\n")
+    unfilled = [q for q in stats.get("missed", []) if q not in cache]
+    batches = stats.get("batches", 0)
+    if batches and stats.get("failed", 0) > MAX_FAILED_SHARE * batches and len(unfilled) > MAX_FAILED_SHARE * len(set(qids)) and not force:
+        log(f"wikidata: {stats['failed']} of {batches} batches failed and {len(unfilled)} ids have no earlier answer: "
+            "refusing to build on missing fame (run again later, or --force)")
+        return links, False
+    return links, True
+
+
+def lost_watched(prev_trips, new_trips, watch):
+    """Well-known places (config `watch`) that had a trip last week and have none now (outside review
+    A9): one OSM edit must not make Rysy vanish with only the 70% place-count guard in the way."""
+    from . import names
+
+    keys = {names.fold(n): n for n in watch}
+
+    def seen(trips):
+        out = set()
+        for t in trips:
+            if t.get("variant_of"):
+                continue
+            for n in (t.get("name"), (t.get("destination") or {}).get("name")):
+                if n and names.fold(n) in keys:
+                    out.add(names.fold(n))
+        return out
+
+    return sorted(keys[k] for k in seen(prev_trips) - seen(new_trips))
 
 
 def replay_closures(cm, closures, trips_dir=Path("public/data/trips")):
@@ -142,7 +196,9 @@ def main(argv=None):
 
     qids = [f.tags["wikidata"] for _, f in osm.destinations if f.tags.get("wikidata")]
     qids += [f.tags["wikidata"] for f in osm.others if f.tags.get("wikidata")]
-    links = sitelinks(qids) if a.wikidata else {}
+    links, fame_ok = sitelinks_with_cache(qids, root, a.force) if a.wikidata else ({}, True)
+    if not fame_ok:
+        return 1
     cm, fm = (RuleMatcher(rs, osm.probes, graph, osm.named, osm.guideposts) for rs in (closures, fees))
     unresolved = {**cm.unresolved, **fm.unresolved}
     if a.rules_only:
@@ -202,6 +258,11 @@ def main(argv=None):
         if n_prev >= 20 and n_new < 0.7 * n_prev:
             log(f"place count fell from {n_prev} to {n_new}: refusing to publish (use --force)")
             return 1
+        lost = lost_watched(json.loads(prev.read_text())["trips"], trips, cfg.get("watch") or [])
+        if lost:
+            log(f"well-known places lost their trip since last week: {', '.join(lost)}; refusing to publish "
+                "(see their lines under 'Well-known places' in the report; fix, add to overrides, or --force)")
+            return 1
 
     drive = None
     if a.osrm:
@@ -219,8 +280,10 @@ def main(argv=None):
     # Slugs this build changed (a key's slug differs from last week's), and the old addresses that still lead somewhere.
     renames = {v: slugs[k] for k, v in slugs_before.items() if k in slugs and slugs[k] != v}
     live_mains = {t["slug"]: p for t in trips if not t.get("variant_of") and (p := redirects.where(t))}
-    table = redirects.update(redirects.load(root), published, {t["slug"] for t in trips}, renames, published_where, live_mains, redirects.parents_from_slugs(slugs))
-    redirects.write(root, table)
+    near = redirects.load_near(root)
+    table = redirects.update(redirects.load(root), published, {t["slug"] for t in trips}, renames, published_where, live_mains, redirects.parents_from_slugs(slugs), near)
+    redirects.write(root, table, near)
+    log(f"slug redirects that are only a guess at the nearest place (307): {len(near)}")
     log(f"slug redirects: {len(table)}")
     log("map lines: %d trips in %d cells" % maplines.write(root))
     if osm.border is not None:
