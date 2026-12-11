@@ -7,3 +7,33 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Túruj project rules (read before changing code)
+
+Outside review A38 (6 Dec 2026). Each rule names the test or check that holds it.
+
+## Time and safety
+- All dates and times are **Slovak wall-clock time**, whatever the machine's zone. Use `lib/zoned.ts` (`wallClock`, `zonedDate`, `clock`, `hourOf`). Never use local `Date` getters or setters (`getHours`, `getDate`, `setHours`…) in app code: lint refuses them (`eslint.config.mjs`), and CI runs the tests a second time with `TEST_TZ=America/New_York` (`.github/workflows/ci.yml`).
+- Every "be back by", "latest start" or "be at the goal by" time keeps `SAFE_MARGIN_MIN` (30 min) before sunset (`lib/dayPlan.ts`; `lib/dayPlan.test.ts`, `lib/onTrail.test.ts`, `lib/tripAnswers.test.ts`).
+- Never offer a time that puts the walk into the dark (`lib/kedyTimeline.test.ts`, `lib/kedyWarnings.test.ts`).
+- Missing closure data never reads as "open". Rules not checked for 13 months show as unverified (`lib/closures.test.ts`, `lib/eve.test.ts`).
+- Sunset warnings are one line, never blockers. No green "stihnete" verdicts on saved plans.
+
+## Language
+- Site text is Slovak. Every string shown through `t()` needs its English line in `lib/en.ts` (`lib/en.test.ts`).
+- Every page has an `/en` twin.
+
+## Budgets (free Cloudflare plan)
+- At most 5 deploys a day. Workflow-only and docs-only changes don't deploy (`deploy.yml` paths-ignore). Batch fixes.
+- Workers: 10 ms CPU and 50 subrequests a request. D1: 100k row writes a day, at most one full trip load a day. Email: 100 a day. Sync, code emails and anonymous writes have daily caps (`lib/dayBudget.ts`; `lib/dayBudget.test.ts`). The cron's pushes fit the subrequest budget (`lib/pushPlan.test.ts`).
+- Free tools by default. Paid options are marked as extras.
+
+## Data and privacy
+- Trip data comes from the weekly pipeline (`pipeline/`). Home loads `public/data/home-list.json`, packed from `trips/list.json`: keep the packer, the unpacker and their test in sync.
+- Never scrape cp.sk and never call a Google transit API from the app.
+- No personal data in URLs, logs or analytics events. Never commit secrets (ORS_API_KEY, Cloudflare tokens, Mapillary).
+- New outside services must be added to the CSP in `next.config.ts`.
+
+## Process
+- Tests: `npm test` (Vitest, `lib/**/*.test.ts`), `npm run typecheck`, `npm run lint`. Pipeline: `python -m pytest -q pipeline/tests`.
+- Show visual changes to Peter as a clickable prototype before building them.

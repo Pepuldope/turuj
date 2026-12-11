@@ -35,13 +35,6 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
   const open = onDone ? true : openState;
   const setOpen = (v: boolean) => (onDone ? !v && onDone() : setOpenState(v));
   const inputId = useId();
-  // "Zmeniť" opens the box with the cursor already in it (report 38, J24: one more tap before typing).
-  const focusNext = useRef(false);
-  useEffect(() => {
-    if (!openState || !focusNext.current) return;
-    focusNext.current = false;
-    (document.getElementById(inputId) as HTMLInputElement | null)?.focus({ preventScroll: true });
-  }, [openState]); // eslint-disable-line react-hooks/exhaustive-deps
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState<SearchState>("idle");
   const [results, setResults] = useState<Place[]>([]);
@@ -56,6 +49,16 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
   const activeId = listOpen && active >= 0 && active < suggestions.length ? `${listId}-${active}` : undefined;
   const n = suggestions.length;
   // Errors ("nothing found", "didn't load", location problems) are role="alert" lines below, so they are not repeated here.
+  // Focus follows the picker (outside review A42, 6 Dec 2026): "Zmeniť" puts it in the field, a chosen start
+  // puts it back on "Zmeniť", and the chosen place is read out.
+  const changeRef = useRef<HTMLButtonElement>(null);
+  const [chosen, setChosen] = useState("");
+  const focusNext = useRef<"input" | "change" | null>(null);
+  useEffect(() => {
+    if (focusNext.current === "input") document.getElementById(inputId)?.focus();
+    if (focusNext.current === "change") changeRef.current?.focus();
+    focusNext.current = null;
+  });
   const liveText = !listOpen && search !== "searching"
     ? ""
     : search === "searching"
@@ -92,6 +95,8 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
 
   function choose(place: Place, how: StartHow) {
     setManualStart(place, how);
+    setChosen(`${t("Vyrážate z")} ${t(place.label.split(",")[0])}`);
+    if (!onDone) focusNext.current = "change";
     setResults([]);
     setSearch("idle");
     setQuery("");
@@ -131,6 +136,9 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       data-start-chip={onDone ? undefined : ""}
       className={onDone ? "flex flex-col gap-2" : "flex flex-col gap-2 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)]"}
     >
+      <p role="status" className="sr-only">
+        {chosen}
+      </p>
       {(start || autoLoading) && !open ? (
         <div className={`flex items-center gap-3 rounded-xl ${flash ? "start-flash" : ""}`}>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -144,12 +152,16 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
             <strong className="block truncate text-lg leading-tight">{start ? t(start.label.split(",")[0]) : t("Hľadáme vašu polohu…")}</strong>
           </div>
           <button
+            ref={changeRef}
             type="button"
             onClick={() => {
-              focusNext.current = true;
+              focusNext.current = "input";
+              setChosen("");
               setOpen(true);
             }}
-            aria-expanded={false} className="p-2 font-bold text-[var(--accent)]">
+            aria-expanded={false}
+            className="p-2 font-bold text-[var(--accent)]"
+          >
             {t("Zmeniť")}
           </button>
         </div>

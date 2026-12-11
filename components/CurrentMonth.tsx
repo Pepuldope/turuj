@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { wallClock } from "@/lib/zoned";
 
 /**
  * Marks today's month in the server-rendered month list: it finds the row whose data-months (space-separated, a merged closed row lists all its months) has it inside its
@@ -10,7 +11,7 @@ import { useEffect, useRef } from "react";
 export function CurrentMonth() {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const month = new Date().getMonth() + 1;
+    const month = wallClock(new Date()).mo;
     const row = ref.current?.parentElement?.querySelector<HTMLElement>(`[data-months~="${month}"]`);
     row?.setAttribute("data-now", "true");
     row?.setAttribute("aria-current", "date");

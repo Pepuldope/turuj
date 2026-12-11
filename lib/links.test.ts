@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { cpSkUrl, googleWalkUrl, mapyUrl, mapyWalkUrl, parkingPlace, pinLink, readSharedPlan, sharePath, shareText, startTown, walkStops } from "./links";
 import { dayAfterNa, dayChips, dayFit, dayInSentence, longDay } from "./days";
+import { zonedDate } from "@/lib/zoned";
+// Slovak wall-clock dates whatever the machine's zone (outside review A37); months counted from 0 like Date.
+const sk = (y: number, m: number, d: number, h = 0, mi = 0) => zonedDate(y, m + 1, d, h, mi);
+
 
 const BRATISLAVA = { lat: 48.1486, lon: 17.1077 };
 
@@ -117,9 +121,9 @@ describe("hand-off links", () => {
 describe("days", () => {
   it("offers Dnes, Zajtra and the weekend without duplicates", () => {
     // Friday 16 Oct 2026: tomorrow is Saturday.
-    expect(dayChips(new Date(2026, 9, 16, 10)).map((c) => c.label)).toEqual(["Dnes", "Zajtra", "Ne"]);
+    expect(dayChips(sk(2026, 9, 16, 10)).map((c) => c.label)).toEqual(["Dnes", "Zajtra", "Ne"]);
     // Tuesday 13 Oct 2026.
-    expect(dayChips(new Date(2026, 9, 13, 10)).map((c) => c.iso)).toEqual([
+    expect(dayChips(sk(2026, 9, 13, 10)).map((c) => c.iso)).toEqual([
       "2026-10-13",
       "2026-10-14",
       "2026-10-17",
@@ -128,7 +132,7 @@ describe("days", () => {
   });
 
   it("names days the way people say them", () => {
-    const now = new Date(2026, 9, 13, 10);
+    const now = sk(2026, 9, 13, 10);
     expect(dayInSentence("2026-10-13", now)).toBe("dnes");
     expect(dayInSentence("2026-10-14", now)).toBe("zajtra");
     expect(dayInSentence("2026-10-17", now)).toBe("v sobotu");
@@ -138,20 +142,20 @@ describe("days", () => {
 
   it("is strict today and lenient on other days", () => {
     const base = { date: "2026-10-13", driveMin: 60, hikeMin: 240, location: BRATISLAVA };
-    expect(dayFit({ ...base, now: new Date(2026, 9, 13, 8) })!.status).toBe("fits");
-    expect(dayFit({ ...base, now: new Date(2026, 9, 13, 14) })!.status).toBe("too-late");
+    expect(dayFit({ ...base, now: sk(2026, 9, 13, 8) })!.status).toBe("fits");
+    expect(dayFit({ ...base, now: sk(2026, 9, 13, 14) })!.status).toBe("too-late");
     // Same trip planned for tomorrow from this afternoon still fits.
-    expect(dayFit({ ...base, date: "2026-10-14", now: new Date(2026, 9, 13, 14) })!.status).toBe("fits");
+    expect(dayFit({ ...base, date: "2026-10-14", now: sk(2026, 9, 13, 14) })!.status).toBe("fits");
   });
 
   it("drops trips that would mean leaving before 5:00", () => {
-    const fit = dayFit({ date: "2026-10-14", now: new Date(2026, 9, 13, 14), driveMin: 360, hikeMin: 450, location: BRATISLAVA })!;
+    const fit = dayFit({ date: "2026-10-14", now: sk(2026, 9, 13, 14), driveMin: 360, hikeMin: 450, location: BRATISLAVA })!;
     expect(fit.status).toBe("too-early");
-    expect(dayFit({ date: "2026-10-14", now: new Date(2026, 9, 13, 14), driveMin: 120, hikeMin: 450, location: BRATISLAVA })!.status).toBe("fits");
+    expect(dayFit({ date: "2026-10-14", now: sk(2026, 9, 13, 14), driveMin: 120, hikeMin: 450, location: BRATISLAVA })!.status).toBe("fits");
   });
 
   it("drops trips longer than the day's daylight", () => {
-    const fit = dayFit({ date: "2026-12-21", now: new Date(2026, 11, 1), driveMin: 120, hikeMin: 480, location: BRATISLAVA })!;
+    const fit = dayFit({ date: "2026-12-21", now: sk(2026, 11, 1), driveMin: 120, hikeMin: 480, location: BRATISLAVA })!;
     expect(fit.status).toBe("too-long");
   });
 });

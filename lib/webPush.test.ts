@@ -56,5 +56,9 @@ describe("webPush", () => {
     expect(isPushEndpoint("https://updates.push.services.mozilla.com/wpush/v2/x")).toBe(true);
     expect(isPushEndpoint("https://evil.example/googleapis.com")).toBe(false);
     expect(isPushEndpoint("http://fcm.googleapis.com/x")).toBe(false);
+    // Exact hosts (review A52): any other Google or Mozilla host is refused.
+    expect(isPushEndpoint("https://storage.googleapis.com/x")).toBe(false);
+    expect(isPushEndpoint("https://attacker.mozilla.com/x")).toBe(false);
+    expect(isPushEndpoint("https://wns2-db5p.notify.windows.com/w/?token=x")).toBe(true);
   });
 });
