@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Črchľa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Črchľa</name><desc>crchla</desc><trkseg>
+  <metadata><name>Črchľa (Janščovci)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Črchľa (Janščovci)</name><desc>crchla</desc><trkseg>
     <trkpt lat="49.394987" lon="18.829468"><ele>387</ele></trkpt>
     <trkpt lat="49.395613" lon="18.829418"><ele>386</ele></trkpt>
     <trkpt lat="49.395873" lon="18.829462"><ele>387</ele></trkpt>
@@ -220,7 +220,7 @@
     <trkpt lat="49.395613" lon="18.829418"><ele>386</ele></trkpt>
     <trkpt lat="49.394987" lon="18.829468"><ele>387</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Črchľa</name><desc>crchla-k-rieke-kysuca</desc><trkseg>
+  <trk><name>Črchľa (Janščovci)</name><desc>crchla-k-rieke-kysuca</desc><trkseg>
     <trkpt lat="49.418828" lon="18.836623"><ele>401</ele></trkpt>
     <trkpt lat="49.419012" lon="18.834529"><ele>399</ele></trkpt>
     <trkpt lat="49.419045" lon="18.834410"><ele>399</ele></trkpt>
@@ -475,7 +475,7 @@
     <trkpt lat="49.419012" lon="18.834529"><ele>399</ele></trkpt>
     <trkpt lat="49.418828" lon="18.836623"><ele>401</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Črchľa</name><desc>crchla-zeleznicna-stanica</desc><trkseg>
+  <trk><name>Črchľa (Janščovci)</name><desc>crchla-zeleznicna-stanica</desc><trkseg>
     <trkpt lat="49.381359" lon="18.835414"><ele>383</ele></trkpt>
     <trkpt lat="49.381290" lon="18.834930"><ele>385</ele></trkpt>
     <trkpt lat="49.381410" lon="18.834823"><ele>385</ele></trkpt>
