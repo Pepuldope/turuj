@@ -104,7 +104,14 @@ jobs:
           for part in build/parts/part-*.sql; do
             echo "loading $part ($(wc -c < "$part") bytes)"
             for attempt in 1 2 3; do
-              npx wrangler d1 execute "$DB" --remote --file "$part" -y && break
+              if npx wrangler d1 execute "$DB" --remote --file "$part" -y 2>&1 | tee "$RUNNER_TEMP/part.log"; [ "${PIPESTATUS[0]}" = 0 ]; then break; fi
+              # 11 Dec 2026: wrangler said "Not currently importing anything" although the part had gone in;
+              # the retries then failed on UNIQUE. A part is all-or-nothing, so on a RETRY that error means
+              # it is already in. On the first attempt the same error is real (duplicate rows) and stops the load.
+              if [ "$attempt" -gt 1 ] && grep -q "UNIQUE constraint failed" "$RUNNER_TEMP/part.log"; then
+                echo "::warning::$part was already in the database (an earlier attempt went through); going on."
+                break
+              fi
               [ "$attempt" = 3 ] && exit 1
               sleep $((attempt * 20))
             done

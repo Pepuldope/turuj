@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { cache } from "react";
 import { getRouteWalks, getTrip, withLoopRoutes } from "@/lib/tripFiles";
 import { UiIcon } from "@/components/UiIcon";
 import { RouteCompare } from "@/components/RouteCompare";
 import { langPath, tr } from "@/lib/lang";
-import { redirectTarget } from "@/lib/slugRedirects";
+import { isNearGuess, redirectTarget } from "@/lib/slugRedirects";
 import type { Lang } from "@/lib/lang";
 
 const loadTrip = cache((slug: string) => getTrip(slug));
@@ -26,7 +26,7 @@ export async function RoutesCompareView({ slug, lang }: { slug: string; lang: La
   if (!trip) {
     // A retired trip (data/slug-redirects.json): its target's trip page, not a comparison.
     const moved = redirectTarget(slug);
-    if (moved && (await loadTrip(moved))) permanentRedirect(langPath(lang, `/trasa/${moved}`));
+    if (moved && (await loadTrip(moved))) (isNearGuess(slug) ? redirect : permanentRedirect)(langPath(lang, `/trasa/${moved}`));
     notFound();
   }
   const base = trip.routes ?? [];

@@ -15,3 +15,14 @@ export function redirectTarget(slug: string, redirects: Record<string, string> =
   }
   return t && t !== slug ? t : null;
 }
+
+const NEAR = new Set<string>((table as { near?: string[] }).near ?? []);
+
+/**
+ * True when the old address leads only to the nearest place, a guess (the place itself is gone):
+ * that redirect is temporary (307), so search engines don't hand its standing to another place for
+ * good (outside review A9, 6 Dec 2026). Renames and retired routes stay permanent (308).
+ */
+export function isNearGuess(slug: string, near: Set<string> = NEAR): boolean {
+  return near.has(slug);
+}

@@ -56,7 +56,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
   const focusNext = useRef<"input" | "change" | null>(null);
   useEffect(() => {
     if (focusNext.current === "input") document.getElementById(inputId)?.focus();
-    if (focusNext.current === "change") changeRef.current?.focus();
+    if (focusNext.current === "change") quietFocus(changeRef.current);
     focusNext.current = null;
   });
   const liveText = !listOpen && search !== "searching"
@@ -331,4 +331,15 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       )}
     </section>
   );
+}
+
+/**
+ * Focus moved by the page (a start was chosen), not by Tab: no focus box around "Zmeniť" (Peter, 11 Dec 2026: after
+ * Enter in the start search a Tab-style box appeared). The box comes back as soon as the visitor uses Tab.
+ */
+function quietFocus(el: HTMLElement | null): void {
+  if (!el) return;
+  el.setAttribute("data-quiet-focus", "");
+  el.addEventListener("blur", () => el.removeAttribute("data-quiet-focus"), { once: true });
+  el.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
 }

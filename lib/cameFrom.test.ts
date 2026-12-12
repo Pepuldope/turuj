@@ -45,7 +45,7 @@ describe("where the visitor came from", () => {
 
   it("going forward to a page that is not in the trail adds it", () => {
     const trail = walk([[PLESO], [TOWN], [PLESO, true], [TOWN, true]]);
-    expect(cameFrom(trail, TOWN.path)).toEqual(PLESO);
+    expect(cameFrom(trail, TOWN.path)?.path).toBe(PLESO.path);
   });
 
   it("treats a reload, a new query string and the language switch as the same page", () => {
@@ -148,5 +148,36 @@ describe("trying other routes of the same trip (Peter, 1 Dec 2026)", () => {
   it("never names the page itself when the route under it is picked again", () => {
     const trail = swapTo(walk([[HOME], [PLESO], [ROUTE2]]), PLESO);
     expect(trail.map((t) => t.path)).toEqual([HOME.path, PLESO.path]);
+  });
+});
+
+describe("never walking back a long chain of trips (Peter, 11 Dec 2026)", () => {
+  const A = v("/trasa/a", "A");
+  const B = v("/trasa/b", "B");
+  const C = v("/trasa/c", "C");
+  const D = v("/trasa/d", "D");
+
+  it("goes to the trip just before, then straight to the list", () => {
+    let trail = walk([[HOME], [A], [B], [C], [D]]);
+    expect(cameFrom(trail, D.path)).toEqual(C);
+    trail = arrive(trail, C, true);
+    expect(cameFrom(trail, C.path)).toEqual(HOME);
+  });
+
+  it("goes to the town list a trip chain started from", () => {
+    const trail = walk([[HOME], [PLESO], [TOWN], [A], [B], [A, true]]);
+    expect(cameFrom(trail, A.path)).toEqual(TOWN);
+  });
+
+  it("still names the trip on a town page reached from it, until the visitor comes back to that page", () => {
+    let trail = walk([[HOME], [PLESO], [TOWN]]);
+    expect(cameFrom(trail, TOWN.path)).toEqual(PLESO);
+    trail = walk([[HOME], [PLESO], [TOWN], [A], [TOWN, true]]);
+    expect(cameFrom(trail, TOWN.path)).toEqual(HOME);
+  });
+
+  it("keeps the old step back when there is no list under the trips", () => {
+    const trail = walk([[A], [B], [C], [B, true]]);
+    expect(cameFrom(trail, B.path)).toEqual(A);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayToGiveBack, defaultDay, defaultDeparture, timeGone } from "./tripSettings";
+import { dayToGiveBack, defaultDay, defaultDeparture, homeDayFix, timeGone } from "./tripSettings";
 import { zonedDate } from "@/lib/zoned";
 // Slovak wall-clock dates whatever the machine's zone (outside review A37); months counted from 0 like Date.
 const sk = (y: number, m: number, d: number, h = 0, mi = 0) => zonedDate(y, m + 1, d, h, mi);
@@ -61,5 +61,22 @@ describe("dayToGiveBack", () => {
   it("drops a departure that has gone by today", () => {
     expect(dayToGiveBack({ date: "2026-11-26", time: "09:00" }, now)).toEqual({ date: "2026-11-26", time: null });
     expect(dayToGiveBack({ date: "2026-11-26", time: "19:00" }, now)).toEqual({ date: "2026-11-26", time: "19:00" });
+  });
+});
+
+describe("homeDayFix: the home list opens on Zajtra (Peter, 11 Dec 2026)", () => {
+  const now = new Date("2026-12-11T10:00:00Z");
+  it("leaves tomorrow alone", () => {
+    expect(homeDayFix("2026-12-12", null, now)).toBeNull();
+  });
+  it("puts back tomorrow when today or a far day came from a trip page", () => {
+    expect(homeDayFix("2026-12-11", null, now)).toBe("2026-12-12");
+    expect(homeDayFix("2027-06-12", "2026-12-13", now)).toBe("2026-12-12");
+    expect(homeDayFix(null, null, now)).toBe("2026-12-12");
+  });
+  it("keeps a day picked on the home page itself, unless it has passed", () => {
+    expect(homeDayFix("2026-12-11", "2026-12-11", now)).toBeNull();
+    expect(homeDayFix("2026-12-19", "2026-12-19", now)).toBeNull();
+    expect(homeDayFix("2026-12-10", "2026-12-10", now)).toBe("2026-12-12");
   });
 });

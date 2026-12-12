@@ -85,6 +85,38 @@ function readStored(): Partial<TripSettings> | null {
   }
 }
 
+const HOME_DAY_KEY = "turuj-home-day";
+
+/** The day the visitor picked on the home page itself (its Kedy chip), in this tab. */
+export function markHomeDay(iso: string): void {
+  try {
+    sessionStorage.setItem(HOME_DAY_KEY, iso);
+  } catch {
+    // Storage blocked: home just opens on Zajtra each time.
+  }
+}
+
+export function homeDay(): string | null {
+  try {
+    return sessionStorage.getItem(HOME_DAY_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The day the home list should show: Zajtra, unless the visitor picked another day on the home page itself.
+ * A day picked on a trip page (Dnes in its Kedy step, a shared plan's day, a June date for the Tatras) no longer
+ * carries over to the list unseen (Peter, 11 Dec 2026: "the default on the homepage for some reason is today";
+ * report 38, J8: a June list shown in December). Null when the current day can stay.
+ */
+export function homeDayFix(current: string | null, picked: string | null, now = new Date()): string | null {
+  const tomorrow = defaultDay(now);
+  if (current === tomorrow) return null;
+  if (current && picked === current && current >= isoDate(now)) return null;
+  return tomorrow;
+}
+
 function store(s: TripSettings) {
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
@@ -231,11 +263,18 @@ export function TripSettingsProvider({ children }: { children: ReactNode }) {
   // Works on the stored copy first: on a full page load this runs before the settings are read from storage above.
   const giveDayBack = useCallback(() => {
     const lent = readLent();
-    if (!lent) return;
-    storeLent(null);
-    const back: Partial<TripSettings> = { ...(lent.day ? dayToGiveBack(lent.day) : {}), ...(lent.travel ? { travel: lent.travel } : {}) };
-    store({ ...DEFAULTS, ...readStored(), ...back });
-    setSettings((prev) => ({ ...prev, ...back }));
+    if (lent) {
+      storeLent(null);
+      const back: Partial<TripSettings> = { ...(lent.day ? dayToGiveBack(lent.day) : {}), ...(lent.travel ? { travel: lent.travel } : {}) };
+      store({ ...DEFAULTS, ...readStored(), ...back });
+      setSettings((prev) => ({ ...prev, ...back }));
+    }
+    // The list opens on Zajtra unless its day was picked on the list itself (homeDayFix).
+    const fix = homeDayFix(readStored()?.date ?? null, homeDay());
+    if (fix) {
+      store({ ...DEFAULTS, ...readStored(), date: fix, time: null });
+      setSettings((prev) => ({ ...prev, date: fix, time: null }));
+    }
   }, []);
 
   const value = useMemo(() => ({ ...settings, today, update, openPlan, giveDayBack }), [settings, today, update, openPlan, giveDayBack]);

@@ -1022,6 +1022,16 @@ export const EN: Record<string, string> = {
   "Strážca výletu": "Trip watch",
   "Uložený výlet strážime. Keď sa zhorší počasie, pribudne uzávera alebo by ste nestihli návrat za svetla, dáme vám vedieť.": "We watch your saved trip and tell you if the weather turns, a closure comes up, or you'd no longer be back before dark.",
   "Vlastné výlety": "Your own trips",
+  "Vlastné tempo": "Your own pace",
+  "Povedzte nám, ako rýchlo chodíte, a všetky časy výletov, odchody aj návrat za svetla prepočítame podľa vás.": "Tell us how fast you walk, and we recalculate every trip time, departure and return before dark for you.",
+  "Vaša sezóna": "Your season",
+  "Prehľad všetkých vašich výletov: kilometre, nastúpané metre a miesta, kde ste boli. Výlety pošlete aj do Stravy alebo aplikácie Zdravie.": "An overview of all your trips: kilometres, metres climbed and the places you've been. Send trips to Strava or the Health app too.",
+  "Výlety na viac dní": "Trips over several days",
+  "Spojte dva či tri dni do jedného plánu s nocľahom na chate alebo v útulni, s časmi a parkovaním pre každý deň.": "Join two or three days into one plan with a night in a mountain hut or shelter, with times and parking for each day.",
+  "7,99 €": "€7.99",
+  "na sezónu": "a season",
+  "Apríl až október, bez automatického predĺženia. Menej ako jeden deň parkovania v Tatrách.": "April to October, no automatic renewal. Less than a day's parking in the Tatras.",
+  "Túruj+ zatiaľ len pripravujeme a funkcie sa ešte môžu zmeniť. Poradie výletov sa nedá kúpiť, ani s Túruj+, a reklamy v Túruji nie sú pre nikoho.": "Túruj+ is still in the works and the features may still change. The order of trips can't be bought, not even with Túruj+, and Túruj has no ads for anyone.",
   "Poskladajte si vlastnú trasu s vlastným štartom a zastávkami. Čas, návrat za svetla aj uzávery prepočítame ako pri ostatných výletoch.": "Put together your own route with your own start and stops. We work out the time, getting back before dark and closures, just like for every other trip.",
 
   // Footer and info pages

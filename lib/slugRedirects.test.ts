@@ -31,3 +31,11 @@ describe("the shipped redirect table", () => {
     }
   });
 });
+
+describe("isNearGuess (review A9)", () => {
+  it("only the listed guesses are temporary", async () => {
+    const { isNearGuess } = await import("./slugRedirects");
+    expect(isNearGuess("gone-peak", new Set(["gone-peak"]))).toBe(true);
+    expect(isNearGuess("volovec-woowiec", new Set(["gone-peak"]))).toBe(false);
+  });
+});
