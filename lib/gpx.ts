@@ -124,6 +124,22 @@ export function fetchTrack(gpxUrl: string): Promise<LatLng[]> {
 }
 
 /** "/gpx/<file>" URL for a trail's gpx_path, or null. */
-export function gpxUrlFor(gpxPath: string | null): string | null {
-  return gpxPath ? `/gpx/${gpxPath.split("/").pop()}` : null;
+export function gpxUrlFor(gpxPath: string | null, version?: readonly (string | number)[]): string | null {
+  if (!gpxPath) return null;
+  const url = `/gpx/${gpxPath.split("/").pop()}`;
+  return version?.length ? `${url}?v=${gpxVersion(version)}` : url;
+}
+
+/**
+ * A short tag of the routes a place's GPX holds (their slugs and numbers). The file keeps its name when its routes
+ * change, and browsers keep it a day (public/_headers): with the tag in the address a changed file is a new address,
+ * so the map never draws yesterday's line under today's page (Kamzík on the road preview, Peter 12 Dec 2026).
+ */
+export function gpxVersion(parts: readonly (string | number)[]): string {
+  let h = 2166136261;
+  for (const ch of parts.join("|")) {
+    h ^= ch.codePointAt(0)!;
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h.toString(36);
 }

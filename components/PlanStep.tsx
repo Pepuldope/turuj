@@ -188,6 +188,20 @@ export function PlanStepsProvider({ steps, resultId, children }: { steps: StepDe
   const pending = useRef<{ to: string; from: string; forward: boolean } | null>(landing ? { to: landing.to, from: landing.to, forward: false } : null);
   // Steps that open or fold without their roll, because they do it off the screen (Peter, 17 Nov).
   const [still, setStill] = useState<Record<string, boolean>>({});
+  // EXPERIMENT (car park first, app/vyber): arriving with #kedy, the route and the car park are already chosen there,
+  // so those steps are ticked and the day step opens.
+  useEffect(() => {
+    if (location.hash !== "#kedy" || !steps.some((s) => s.id === "when")) return;
+    const before = steps.filter((s) => s.id !== "when").map((s) => s.id);
+    const frame = requestAnimationFrame(() => {
+      setDone((d) => ({ ...d, ...Object.fromEntries(before.map((id) => [id, true])) }));
+      pending.current = { to: "when", from: "when", forward: false };
+      setStill((x) => ({ ...x, when: false }));
+      setOpen((o) => ({ ...o, ...Object.fromEntries(before.map((id) => [id, false])), when: true }));
+    });
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // The step header to keep in place while a step off the screen changes size, until `until`.
   const anchor = useRef<{ el: Element; top: number; until: number } | null>(null);
   const anchorEl = (el: Element | null | undefined) => {

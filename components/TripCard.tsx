@@ -1,5 +1,6 @@
 "use client";
 
+import { tripEntryHref } from "@/lib/parkFirstLink";
 import { transitMinutes } from "@/lib/drive";
 import { useEffect, useMemo, useState } from "react";
 import { EARLIEST_DEPARTURE_HOUR } from "@/lib/days";
@@ -266,7 +267,7 @@ export function TripCard({ item, dayWord, transit, active, onClose, onActive, re
   return (
     <LangLink
       ref={(el) => registerItem(trail.slug, el)}
-      href={`/trasa/${trail.slug}`}
+      href={tripEntryHref(trail.slug, lang)}
       onMouseEnter={() => onActive(trail.slug)}
       onFocus={() => onActive(trail.slug)}
       style={enter !== undefined ? ({ "--in": Math.min(enter, 8) } as CSSProperties) : undefined}

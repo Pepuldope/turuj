@@ -163,7 +163,6 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
   const { trail, parkingLots, transitStops, closures, fees } = detail;
   const trailStart = primaryTrailhead(detail)?.location ?? null;
   const profile = buildProfile(trip);
-  const gpxUrl = gpxUrlFor(trail.gpx_path);
   const sun = sunLocation(detail);
   const goal = trail.goal ?? "ine";
   const also = secondGoal(detail);
@@ -178,6 +177,8 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
   // Loops (up one route, down another from the same start) are routes of their own in the list
   // and on the comparison map (lib/loopRoute.ts, Peter 2026-10-24).
   const routes = baseRoutes.length > 1 ? await withLoopRoutes(baseRoutes) : baseRoutes;
+  // The address names the routes the file holds: a changed file is never read from yesterday's browser copy.
+  const gpxUrl = gpxUrlFor(trail.gpx_path, (baseRoutes.length ? baseRoutes : [{ slug: trail.slug, distance_m: trail.distance_m, duration_min: trail.duration_min }]).flatMap((r) => [r.slug, r.distance_m, r.duration_min]));
   const current = loopBack ? `${trail.slug}${LOOP_SUFFIX}` : trail.slug;
   const walks = routes.length > 1 ? await getRouteWalks(routes.map((r) => r.slug)) : {};
   // The place's photo from Wikimedia Commons, when there is one (Peter, 2026-10-22: photos on the planner).
