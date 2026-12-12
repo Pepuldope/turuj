@@ -2,8 +2,7 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Bačov stolec</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Bačov stolec</name><desc>bacov-stolec</desc><trkseg>
-    <trkpt lat="49.206509" lon="19.363245"><ele>751</ele></trkpt>
-    <trkpt lat="49.206008" lon="19.364691"><ele>741</ele></trkpt>
+    <trkpt lat="49.206805" lon="19.364404"><ele>755</ele></trkpt>
     <trkpt lat="49.205468" lon="19.365887"><ele>733</ele></trkpt>
     <trkpt lat="49.205263" lon="19.366174"><ele>733</ele></trkpt>
     <trkpt lat="49.204930" lon="19.366748"><ele>727</ele></trkpt>
@@ -16,10 +15,11 @@
     <trkpt lat="49.202941" lon="19.373735"><ele>737</ele></trkpt>
     <trkpt lat="49.202882" lon="19.374070"><ele>738</ele></trkpt>
     <trkpt lat="49.202808" lon="19.375331"><ele>738</ele></trkpt>
-    <trkpt lat="49.202799" lon="19.377247"><ele>749</ele></trkpt>
-    <trkpt lat="49.202823" lon="19.377468"><ele>751</ele></trkpt>
+    <trkpt lat="49.202812" lon="19.377603"><ele>752</ele></trkpt>
+    <trkpt lat="49.202730" lon="19.377946"><ele>751</ele></trkpt>
     <trkpt lat="49.202685" lon="19.378342"><ele>751</ele></trkpt>
-    <trkpt lat="49.202523" lon="19.378893"><ele>746</ele></trkpt>
+    <trkpt lat="49.202564" lon="19.378796"><ele>748</ele></trkpt>
+    <trkpt lat="49.202412" lon="19.379046"><ele>746</ele></trkpt>
     <trkpt lat="49.202303" lon="19.379148"><ele>746</ele></trkpt>
     <trkpt lat="49.201360" lon="19.379687"><ele>732</ele></trkpt>
     <trkpt lat="49.200714" lon="19.380725"><ele>735</ele></trkpt>
@@ -33,14 +33,13 @@
     <trkpt lat="49.196092" lon="19.382089"><ele>767</ele></trkpt>
     <trkpt lat="49.195035" lon="19.381203"><ele>783</ele></trkpt>
     <trkpt lat="49.194714" lon="19.380988"><ele>782</ele></trkpt>
-    <trkpt lat="49.194590" lon="19.380948"><ele>784</ele></trkpt>
     <trkpt lat="49.194411" lon="19.380945"><ele>786</ele></trkpt>
-    <trkpt lat="49.194281" lon="19.381028"><ele>785</ele></trkpt>
+    <trkpt lat="49.194180" lon="19.381130"><ele>784</ele></trkpt>
     <trkpt lat="49.193635" lon="19.381744"><ele>797</ele></trkpt>
     <trkpt lat="49.193105" lon="19.382460"><ele>799</ele></trkpt>
     <trkpt lat="49.192544" lon="19.383322"><ele>797</ele></trkpt>
     <trkpt lat="49.192443" lon="19.383563"><ele>791</ele></trkpt>
-    <trkpt lat="49.192355" lon="19.384089"><ele>781</ele></trkpt>
+    <trkpt lat="49.192380" lon="19.383836"><ele>785</ele></trkpt>
     <trkpt lat="49.192316" lon="19.385065"><ele>762</ele></trkpt>
     <trkpt lat="49.192262" lon="19.385454"><ele>756</ele></trkpt>
     <trkpt lat="49.192217" lon="19.385631"><ele>755</ele></trkpt>
@@ -82,14 +81,13 @@
     <trkpt lat="49.192217" lon="19.385631"><ele>755</ele></trkpt>
     <trkpt lat="49.192262" lon="19.385454"><ele>756</ele></trkpt>
     <trkpt lat="49.192316" lon="19.385065"><ele>762</ele></trkpt>
-    <trkpt lat="49.192355" lon="19.384089"><ele>781</ele></trkpt>
+    <trkpt lat="49.192380" lon="19.383836"><ele>785</ele></trkpt>
     <trkpt lat="49.192443" lon="19.383563"><ele>791</ele></trkpt>
     <trkpt lat="49.192544" lon="19.383322"><ele>797</ele></trkpt>
     <trkpt lat="49.193105" lon="19.382460"><ele>799</ele></trkpt>
     <trkpt lat="49.193635" lon="19.381744"><ele>797</ele></trkpt>
-    <trkpt lat="49.194281" lon="19.381028"><ele>785</ele></trkpt>
+    <trkpt lat="49.194180" lon="19.381130"><ele>784</ele></trkpt>
     <trkpt lat="49.194411" lon="19.380945"><ele>786</ele></trkpt>
-    <trkpt lat="49.194590" lon="19.380948"><ele>784</ele></trkpt>
     <trkpt lat="49.194714" lon="19.380988"><ele>782</ele></trkpt>
     <trkpt lat="49.195035" lon="19.381203"><ele>783</ele></trkpt>
     <trkpt lat="49.196092" lon="19.382089"><ele>767</ele></trkpt>
@@ -103,10 +101,11 @@
     <trkpt lat="49.200714" lon="19.380725"><ele>735</ele></trkpt>
     <trkpt lat="49.201360" lon="19.379687"><ele>732</ele></trkpt>
     <trkpt lat="49.202303" lon="19.379148"><ele>746</ele></trkpt>
-    <trkpt lat="49.202523" lon="19.378893"><ele>746</ele></trkpt>
+    <trkpt lat="49.202412" lon="19.379046"><ele>746</ele></trkpt>
+    <trkpt lat="49.202564" lon="19.378796"><ele>748</ele></trkpt>
     <trkpt lat="49.202685" lon="19.378342"><ele>751</ele></trkpt>
-    <trkpt lat="49.202823" lon="19.377468"><ele>751</ele></trkpt>
-    <trkpt lat="49.202799" lon="19.377247"><ele>749</ele></trkpt>
+    <trkpt lat="49.202730" lon="19.377946"><ele>751</ele></trkpt>
+    <trkpt lat="49.202812" lon="19.377603"><ele>752</ele></trkpt>
     <trkpt lat="49.202808" lon="19.375331"><ele>738</ele></trkpt>
     <trkpt lat="49.202882" lon="19.374070"><ele>738</ele></trkpt>
     <trkpt lat="49.202941" lon="19.373735"><ele>737</ele></trkpt>
@@ -119,8 +118,7 @@
     <trkpt lat="49.204930" lon="19.366748"><ele>727</ele></trkpt>
     <trkpt lat="49.205263" lon="19.366174"><ele>733</ele></trkpt>
     <trkpt lat="49.205468" lon="19.365887"><ele>733</ele></trkpt>
-    <trkpt lat="49.206008" lon="19.364691"><ele>741</ele></trkpt>
-    <trkpt lat="49.206509" lon="19.363245"><ele>751</ele></trkpt>
+    <trkpt lat="49.206805" lon="19.364404"><ele>755</ele></trkpt>
   </trkseg></trk>
   <trk><name>Bačov stolec</name><desc>bacov-stolec-pod-mostkami</desc><trkseg>
     <trkpt lat="49.190395" lon="19.437830"><ele>852</ele></trkpt>

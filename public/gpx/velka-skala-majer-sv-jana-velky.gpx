@@ -3,23 +3,17 @@
   <metadata><name>Veľká skala (Horné Lefantovce)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Veľká skala (Horné Lefantovce)</name><desc>velka-skala-majer-sv-jana-velky</desc><trkseg>
     <trkpt lat="48.424179" lon="18.167241"><ele>232</ele></trkpt>
-    <trkpt lat="48.424284" lon="18.167093"><ele>234</ele></trkpt>
-    <trkpt lat="48.424520" lon="18.166430"><ele>240</ele></trkpt>
-    <trkpt lat="48.424678" lon="18.166237"><ele>243</ele></trkpt>
-    <trkpt lat="48.424822" lon="18.166104"><ele>244</ele></trkpt>
-    <trkpt lat="48.425135" lon="18.165924"><ele>249</ele></trkpt>
-    <trkpt lat="48.425456" lon="18.165865"><ele>249</ele></trkpt>
-    <trkpt lat="48.425652" lon="18.165953"><ele>249</ele></trkpt>
-    <trkpt lat="48.425831" lon="18.166463"><ele>250</ele></trkpt>
-    <trkpt lat="48.425990" lon="18.166563"><ele>253</ele></trkpt>
-    <trkpt lat="48.426254" lon="18.166552"><ele>257</ele></trkpt>
-    <trkpt lat="48.426432" lon="18.166638"><ele>259</ele></trkpt>
-    <trkpt lat="48.426667" lon="18.166831"><ele>257</ele></trkpt>
-    <trkpt lat="48.427464" lon="18.167839"><ele>264</ele></trkpt>
-    <trkpt lat="48.428098" lon="18.168515"><ele>265</ele></trkpt>
-    <trkpt lat="48.428297" lon="18.168805"><ele>265</ele></trkpt>
-    <trkpt lat="48.428466" lon="18.168836"><ele>260</ele></trkpt>
-    <trkpt lat="48.428691" lon="18.169037"><ele>258</ele></trkpt>
+    <trkpt lat="48.424265" lon="18.167687"><ele>235</ele></trkpt>
+    <trkpt lat="48.424342" lon="18.167873"><ele>236</ele></trkpt>
+    <trkpt lat="48.424488" lon="18.168083"><ele>237</ele></trkpt>
+    <trkpt lat="48.424917" lon="18.169091"><ele>235</ele></trkpt>
+    <trkpt lat="48.425539" lon="18.170158"><ele>238</ele></trkpt>
+    <trkpt lat="48.425902" lon="18.170676"><ele>245</ele></trkpt>
+    <trkpt lat="48.426656" lon="18.170607"><ele>251</ele></trkpt>
+    <trkpt lat="48.427303" lon="18.170090"><ele>259</ele></trkpt>
+    <trkpt lat="48.427839" lon="18.169995"><ele>260</ele></trkpt>
+    <trkpt lat="48.428317" lon="18.169835"><ele>264</ele></trkpt>
+    <trkpt lat="48.428742" lon="18.169333"><ele>264</ele></trkpt>
     <trkpt lat="48.428925" lon="18.169050"><ele>261</ele></trkpt>
     <trkpt lat="48.429237" lon="18.168978"><ele>260</ele></trkpt>
     <trkpt lat="48.430235" lon="18.168973"><ele>271</ele></trkpt>
@@ -28,7 +22,7 @@
     <trkpt lat="48.431969" lon="18.168259"><ele>283</ele></trkpt>
     <trkpt lat="48.432513" lon="18.168445"><ele>286</ele></trkpt>
     <trkpt lat="48.433204" lon="18.168960"><ele>296</ele></trkpt>
-    <trkpt lat="48.433806" lon="18.169485"><ele>305</ele></trkpt>
+    <trkpt lat="48.434390" lon="18.170039"><ele>314</ele></trkpt>
     <trkpt lat="48.434986" lon="18.170632"><ele>323</ele></trkpt>
     <trkpt lat="48.435418" lon="18.171243"><ele>329</ele></trkpt>
     <trkpt lat="48.435672" lon="18.171836"><ele>337</ele></trkpt>
@@ -92,7 +86,7 @@
     <trkpt lat="48.435672" lon="18.171836"><ele>337</ele></trkpt>
     <trkpt lat="48.435418" lon="18.171243"><ele>329</ele></trkpt>
     <trkpt lat="48.434986" lon="18.170632"><ele>323</ele></trkpt>
-    <trkpt lat="48.433806" lon="18.169485"><ele>305</ele></trkpt>
+    <trkpt lat="48.434390" lon="18.170039"><ele>314</ele></trkpt>
     <trkpt lat="48.433204" lon="18.168960"><ele>296</ele></trkpt>
     <trkpt lat="48.432513" lon="18.168445"><ele>286</ele></trkpt>
     <trkpt lat="48.431969" lon="18.168259"><ele>283</ele></trkpt>
@@ -101,23 +95,17 @@
     <trkpt lat="48.430235" lon="18.168973"><ele>271</ele></trkpt>
     <trkpt lat="48.429237" lon="18.168978"><ele>260</ele></trkpt>
     <trkpt lat="48.428925" lon="18.169050"><ele>261</ele></trkpt>
-    <trkpt lat="48.428691" lon="18.169037"><ele>258</ele></trkpt>
-    <trkpt lat="48.428466" lon="18.168836"><ele>260</ele></trkpt>
-    <trkpt lat="48.428297" lon="18.168805"><ele>265</ele></trkpt>
-    <trkpt lat="48.428098" lon="18.168515"><ele>265</ele></trkpt>
-    <trkpt lat="48.427464" lon="18.167839"><ele>264</ele></trkpt>
-    <trkpt lat="48.426667" lon="18.166831"><ele>257</ele></trkpt>
-    <trkpt lat="48.426432" lon="18.166638"><ele>259</ele></trkpt>
-    <trkpt lat="48.426254" lon="18.166552"><ele>257</ele></trkpt>
-    <trkpt lat="48.425990" lon="18.166563"><ele>253</ele></trkpt>
-    <trkpt lat="48.425831" lon="18.166463"><ele>250</ele></trkpt>
-    <trkpt lat="48.425652" lon="18.165953"><ele>249</ele></trkpt>
-    <trkpt lat="48.425456" lon="18.165865"><ele>249</ele></trkpt>
-    <trkpt lat="48.425135" lon="18.165924"><ele>249</ele></trkpt>
-    <trkpt lat="48.424822" lon="18.166104"><ele>244</ele></trkpt>
-    <trkpt lat="48.424678" lon="18.166237"><ele>243</ele></trkpt>
-    <trkpt lat="48.424520" lon="18.166430"><ele>240</ele></trkpt>
-    <trkpt lat="48.424284" lon="18.167093"><ele>234</ele></trkpt>
+    <trkpt lat="48.428742" lon="18.169333"><ele>264</ele></trkpt>
+    <trkpt lat="48.428317" lon="18.169835"><ele>264</ele></trkpt>
+    <trkpt lat="48.427839" lon="18.169995"><ele>260</ele></trkpt>
+    <trkpt lat="48.427303" lon="18.170090"><ele>259</ele></trkpt>
+    <trkpt lat="48.426656" lon="18.170607"><ele>251</ele></trkpt>
+    <trkpt lat="48.425902" lon="18.170676"><ele>245</ele></trkpt>
+    <trkpt lat="48.425539" lon="18.170158"><ele>238</ele></trkpt>
+    <trkpt lat="48.424917" lon="18.169091"><ele>235</ele></trkpt>
+    <trkpt lat="48.424488" lon="18.168083"><ele>237</ele></trkpt>
+    <trkpt lat="48.424342" lon="18.167873"><ele>236</ele></trkpt>
+    <trkpt lat="48.424265" lon="18.167687"><ele>235</ele></trkpt>
     <trkpt lat="48.424179" lon="18.167241"><ele>232</ele></trkpt>
   </trkseg></trk>
   <trk><name>Veľká skala (Horné Lefantovce)</name><desc>velka-skala-majer-sv-jana-velky-kostolany-pod-tribecom</desc><trkseg>

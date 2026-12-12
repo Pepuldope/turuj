@@ -4,8 +4,9 @@
   <trk><name>Žobrák</name><desc>zobrak</desc><trkseg>
     <trkpt lat="49.151996" lon="19.129774"><ele>433</ele></trkpt>
     <trkpt lat="49.152393" lon="19.129778"><ele>435</ele></trkpt>
-    <trkpt lat="49.152482" lon="19.130071"><ele>435</ele></trkpt>
-    <trkpt lat="49.152761" lon="19.130011"><ele>437</ele></trkpt>
+    <trkpt lat="49.152409" lon="19.129393"><ele>435</ele></trkpt>
+    <trkpt lat="49.152494" lon="19.129220"><ele>434</ele></trkpt>
+    <trkpt lat="49.152526" lon="19.129048"><ele>434</ele></trkpt>
     <trkpt lat="49.152670" lon="19.128913"><ele>434</ele></trkpt>
     <trkpt lat="49.152658" lon="19.128402"><ele>432</ele></trkpt>
     <trkpt lat="49.152740" lon="19.128442"><ele>433</ele></trkpt>
@@ -53,9 +54,12 @@
     <trkpt lat="49.163377" lon="19.123300"><ele>760</ele></trkpt>
     <trkpt lat="49.163487" lon="19.122965"><ele>766</ele></trkpt>
     <trkpt lat="49.163738" lon="19.122407"><ele>782</ele></trkpt>
-    <trkpt lat="49.164019" lon="19.121964"><ele>792</ele></trkpt>
-    <trkpt lat="49.164321" lon="19.121332"><ele>805</ele></trkpt>
-    <trkpt lat="49.164834" lon="19.120716"><ele>817</ele></trkpt>
+    <trkpt lat="49.164099" lon="19.121815"><ele>794</ele></trkpt>
+    <trkpt lat="49.164119" lon="19.121734"><ele>795</ele></trkpt>
+    <trkpt lat="49.164082" lon="19.121367"><ele>797</ele></trkpt>
+    <trkpt lat="49.164116" lon="19.121054"><ele>799</ele></trkpt>
+    <trkpt lat="49.164170" lon="19.120929"><ele>801</ele></trkpt>
+    <trkpt lat="49.164568" lon="19.120776"><ele>812</ele></trkpt>
     <trkpt lat="49.165268" lon="19.120366"><ele>829</ele></trkpt>
     <trkpt lat="49.166320" lon="19.120113"><ele>861</ele></trkpt>
     <trkpt lat="49.166422" lon="19.120032"><ele>863</ele></trkpt>
@@ -225,9 +229,12 @@
     <trkpt lat="49.166422" lon="19.120032"><ele>863</ele></trkpt>
     <trkpt lat="49.166320" lon="19.120113"><ele>861</ele></trkpt>
     <trkpt lat="49.165268" lon="19.120366"><ele>829</ele></trkpt>
-    <trkpt lat="49.164834" lon="19.120716"><ele>817</ele></trkpt>
-    <trkpt lat="49.164321" lon="19.121332"><ele>805</ele></trkpt>
-    <trkpt lat="49.164019" lon="19.121964"><ele>792</ele></trkpt>
+    <trkpt lat="49.164568" lon="19.120776"><ele>812</ele></trkpt>
+    <trkpt lat="49.164170" lon="19.120929"><ele>801</ele></trkpt>
+    <trkpt lat="49.164116" lon="19.121054"><ele>799</ele></trkpt>
+    <trkpt lat="49.164082" lon="19.121367"><ele>797</ele></trkpt>
+    <trkpt lat="49.164119" lon="19.121734"><ele>795</ele></trkpt>
+    <trkpt lat="49.164099" lon="19.121815"><ele>794</ele></trkpt>
     <trkpt lat="49.163738" lon="19.122407"><ele>782</ele></trkpt>
     <trkpt lat="49.163487" lon="19.122965"><ele>766</ele></trkpt>
     <trkpt lat="49.163377" lon="19.123300"><ele>760</ele></trkpt>
@@ -275,8 +282,9 @@
     <trkpt lat="49.152740" lon="19.128442"><ele>433</ele></trkpt>
     <trkpt lat="49.152658" lon="19.128402"><ele>432</ele></trkpt>
     <trkpt lat="49.152670" lon="19.128913"><ele>434</ele></trkpt>
-    <trkpt lat="49.152761" lon="19.130011"><ele>437</ele></trkpt>
-    <trkpt lat="49.152482" lon="19.130071"><ele>435</ele></trkpt>
+    <trkpt lat="49.152526" lon="19.129048"><ele>434</ele></trkpt>
+    <trkpt lat="49.152494" lon="19.129220"><ele>434</ele></trkpt>
+    <trkpt lat="49.152409" lon="19.129393"><ele>435</ele></trkpt>
     <trkpt lat="49.152393" lon="19.129778"><ele>435</ele></trkpt>
     <trkpt lat="49.151996" lon="19.129774"><ele>433</ele></trkpt>
   </trkseg></trk>

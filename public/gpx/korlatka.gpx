@@ -3,11 +3,12 @@
   <metadata><name>Hrad Korlátka</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Korlátka</name><desc>korlatka</desc><trkseg>
     <trkpt lat="48.572276" lon="17.392754"><ele>437</ele></trkpt>
-    <trkpt lat="48.572250" lon="17.392844"><ele>436</ele></trkpt>
-    <trkpt lat="48.572152" lon="17.392726"><ele>437</ele></trkpt>
-    <trkpt lat="48.571439" lon="17.390567"><ele>453</ele></trkpt>
-    <trkpt lat="48.571271" lon="17.389884"><ele>456</ele></trkpt>
-    <trkpt lat="48.571377" lon="17.389808"><ele>458</ele></trkpt>
+    <trkpt lat="48.572304" lon="17.392675"><ele>437</ele></trkpt>
+    <trkpt lat="48.572136" lon="17.392137"><ele>441</ele></trkpt>
+    <trkpt lat="48.572044" lon="17.391352"><ele>447</ele></trkpt>
+    <trkpt lat="48.572026" lon="17.390960"><ele>450</ele></trkpt>
+    <trkpt lat="48.571486" lon="17.390250"><ele>455</ele></trkpt>
+    <trkpt lat="48.571428" lon="17.390094"><ele>456</ele></trkpt>
     <trkpt lat="48.571343" lon="17.389680"><ele>458</ele></trkpt>
     <trkpt lat="48.571890" lon="17.389639"><ele>457</ele></trkpt>
     <trkpt lat="48.572333" lon="17.389511"><ele>450</ele></trkpt>
@@ -35,11 +36,12 @@
     <trkpt lat="48.572333" lon="17.389511"><ele>450</ele></trkpt>
     <trkpt lat="48.571890" lon="17.389639"><ele>457</ele></trkpt>
     <trkpt lat="48.571343" lon="17.389680"><ele>458</ele></trkpt>
-    <trkpt lat="48.571377" lon="17.389808"><ele>458</ele></trkpt>
-    <trkpt lat="48.571271" lon="17.389884"><ele>456</ele></trkpt>
-    <trkpt lat="48.571439" lon="17.390567"><ele>453</ele></trkpt>
-    <trkpt lat="48.572152" lon="17.392726"><ele>437</ele></trkpt>
-    <trkpt lat="48.572250" lon="17.392844"><ele>436</ele></trkpt>
+    <trkpt lat="48.571428" lon="17.390094"><ele>456</ele></trkpt>
+    <trkpt lat="48.571486" lon="17.390250"><ele>455</ele></trkpt>
+    <trkpt lat="48.572026" lon="17.390960"><ele>450</ele></trkpt>
+    <trkpt lat="48.572044" lon="17.391352"><ele>447</ele></trkpt>
+    <trkpt lat="48.572136" lon="17.392137"><ele>441</ele></trkpt>
+    <trkpt lat="48.572304" lon="17.392675"><ele>437</ele></trkpt>
     <trkpt lat="48.572276" lon="17.392754"><ele>437</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Korlátka</name><desc>korlatka-jablonica-bus</desc><trkseg>
@@ -307,11 +309,12 @@
   </trkseg></trk>
   <trk><name>Hrad Korlátka</name><desc>korlatka-prechadzka</desc><trkseg>
     <trkpt lat="48.572276" lon="17.392754"><ele>437</ele></trkpt>
-    <trkpt lat="48.572250" lon="17.392844"><ele>436</ele></trkpt>
-    <trkpt lat="48.572152" lon="17.392726"><ele>437</ele></trkpt>
-    <trkpt lat="48.571439" lon="17.390567"><ele>453</ele></trkpt>
-    <trkpt lat="48.571271" lon="17.389884"><ele>456</ele></trkpt>
-    <trkpt lat="48.571377" lon="17.389808"><ele>458</ele></trkpt>
+    <trkpt lat="48.572304" lon="17.392675"><ele>437</ele></trkpt>
+    <trkpt lat="48.572136" lon="17.392137"><ele>441</ele></trkpt>
+    <trkpt lat="48.572044" lon="17.391352"><ele>447</ele></trkpt>
+    <trkpt lat="48.572026" lon="17.390960"><ele>450</ele></trkpt>
+    <trkpt lat="48.571486" lon="17.390250"><ele>455</ele></trkpt>
+    <trkpt lat="48.571428" lon="17.390094"><ele>456</ele></trkpt>
     <trkpt lat="48.571343" lon="17.389680"><ele>458</ele></trkpt>
     <trkpt lat="48.571890" lon="17.389639"><ele>457</ele></trkpt>
     <trkpt lat="48.572333" lon="17.389511"><ele>450</ele></trkpt>
@@ -372,15 +375,12 @@
     <trkpt lat="48.569968" lon="17.382635"><ele>480</ele></trkpt>
     <trkpt lat="48.569747" lon="17.382888"><ele>474</ele></trkpt>
     <trkpt lat="48.569551" lon="17.383197"><ele>464</ele></trkpt>
-    <trkpt lat="48.570687" lon="17.387496"><ele>473</ele></trkpt>
-    <trkpt lat="48.571198" lon="17.389361"><ele>459</ele></trkpt>
-    <trkpt lat="48.571343" lon="17.389680"><ele>458</ele></trkpt>
-    <trkpt lat="48.571428" lon="17.390094"><ele>456</ele></trkpt>
-    <trkpt lat="48.571531" lon="17.390320"><ele>454</ele></trkpt>
-    <trkpt lat="48.572026" lon="17.390960"><ele>450</ele></trkpt>
-    <trkpt lat="48.572044" lon="17.391352"><ele>447</ele></trkpt>
-    <trkpt lat="48.572136" lon="17.392137"><ele>441</ele></trkpt>
-    <trkpt lat="48.572304" lon="17.392675"><ele>437</ele></trkpt>
+    <trkpt lat="48.570042" lon="17.385114"><ele>468</ele></trkpt>
+    <trkpt lat="48.571166" lon="17.389228"><ele>460</ele></trkpt>
+    <trkpt lat="48.571271" lon="17.389884"><ele>456</ele></trkpt>
+    <trkpt lat="48.571387" lon="17.390393"><ele>454</ele></trkpt>
+    <trkpt lat="48.572152" lon="17.392726"><ele>437</ele></trkpt>
+    <trkpt lat="48.572250" lon="17.392844"><ele>436</ele></trkpt>
     <trkpt lat="48.572276" lon="17.392754"><ele>437</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Korlátka</name><desc>korlatka-prievaly</desc><trkseg>

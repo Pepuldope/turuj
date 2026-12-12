@@ -3,10 +3,10 @@
   <metadata><name>Hojdov</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hojdov</name><desc>hojdov</desc><trkseg>
     <trkpt lat="49.287945" lon="22.015671"><ele>679</ele></trkpt>
-    <trkpt lat="49.287862" lon="22.016346"><ele>682</ele></trkpt>
-    <trkpt lat="49.287741" lon="22.016728"><ele>683</ele></trkpt>
-    <trkpt lat="49.287700" lon="22.017026"><ele>683</ele></trkpt>
-    <trkpt lat="49.287725" lon="22.017228"><ele>683</ele></trkpt>
+    <trkpt lat="49.287907" lon="22.015936"><ele>680</ele></trkpt>
+    <trkpt lat="49.287683" lon="22.016391"><ele>684</ele></trkpt>
+    <trkpt lat="49.287618" lon="22.016682"><ele>684</ele></trkpt>
+    <trkpt lat="49.287627" lon="22.016871"><ele>683</ele></trkpt>
     <trkpt lat="49.287824" lon="22.017588"><ele>680</ele></trkpt>
     <trkpt lat="49.287812" lon="22.017765"><ele>679</ele></trkpt>
     <trkpt lat="49.287769" lon="22.017892"><ele>678</ele></trkpt>
@@ -484,10 +484,10 @@
     <trkpt lat="49.287769" lon="22.017892"><ele>678</ele></trkpt>
     <trkpt lat="49.287812" lon="22.017765"><ele>679</ele></trkpt>
     <trkpt lat="49.287824" lon="22.017588"><ele>680</ele></trkpt>
-    <trkpt lat="49.287725" lon="22.017228"><ele>683</ele></trkpt>
-    <trkpt lat="49.287700" lon="22.017026"><ele>683</ele></trkpt>
-    <trkpt lat="49.287741" lon="22.016728"><ele>683</ele></trkpt>
-    <trkpt lat="49.287862" lon="22.016346"><ele>682</ele></trkpt>
+    <trkpt lat="49.287627" lon="22.016871"><ele>683</ele></trkpt>
+    <trkpt lat="49.287618" lon="22.016682"><ele>684</ele></trkpt>
+    <trkpt lat="49.287683" lon="22.016391"><ele>684</ele></trkpt>
+    <trkpt lat="49.287907" lon="22.015936"><ele>680</ele></trkpt>
     <trkpt lat="49.287945" lon="22.015671"><ele>679</ele></trkpt>
   </trkseg></trk>
 </gpx>

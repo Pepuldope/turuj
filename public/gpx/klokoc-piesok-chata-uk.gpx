@@ -3,14 +3,8 @@
   <metadata><name>Klokoč (Píla)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Klokoč (Píla)</name><desc>klokoc-piesok-chata-uk</desc><trkseg>
     <trkpt lat="48.376854" lon="17.275874"><ele>487</ele></trkpt>
-    <trkpt lat="48.377059" lon="17.275821"><ele>483</ele></trkpt>
-    <trkpt lat="48.377353" lon="17.275542"><ele>481</ele></trkpt>
-    <trkpt lat="48.377541" lon="17.275188"><ele>476</ele></trkpt>
-    <trkpt lat="48.378841" lon="17.275430"><ele>466</ele></trkpt>
-    <trkpt lat="48.379021" lon="17.275544"><ele>463</ele></trkpt>
-    <trkpt lat="48.379074" lon="17.275686"><ele>461</ele></trkpt>
-    <trkpt lat="48.379220" lon="17.276413"><ele>448</ele></trkpt>
-    <trkpt lat="48.379382" lon="17.276781"><ele>446</ele></trkpt>
+    <trkpt lat="48.377122" lon="17.276041"><ele>480</ele></trkpt>
+    <trkpt lat="48.378440" lon="17.276616"><ele>454</ele></trkpt>
     <trkpt lat="48.379487" lon="17.276915"><ele>444</ele></trkpt>
     <trkpt lat="48.379787" lon="17.276953"><ele>443</ele></trkpt>
     <trkpt lat="48.379505" lon="17.277189"><ele>442</ele></trkpt>
@@ -90,14 +84,8 @@
     <trkpt lat="48.379505" lon="17.277189"><ele>442</ele></trkpt>
     <trkpt lat="48.379787" lon="17.276953"><ele>443</ele></trkpt>
     <trkpt lat="48.379487" lon="17.276915"><ele>444</ele></trkpt>
-    <trkpt lat="48.379382" lon="17.276781"><ele>446</ele></trkpt>
-    <trkpt lat="48.379220" lon="17.276413"><ele>448</ele></trkpt>
-    <trkpt lat="48.379074" lon="17.275686"><ele>461</ele></trkpt>
-    <trkpt lat="48.379021" lon="17.275544"><ele>463</ele></trkpt>
-    <trkpt lat="48.378841" lon="17.275430"><ele>466</ele></trkpt>
-    <trkpt lat="48.377541" lon="17.275188"><ele>476</ele></trkpt>
-    <trkpt lat="48.377353" lon="17.275542"><ele>481</ele></trkpt>
-    <trkpt lat="48.377059" lon="17.275821"><ele>483</ele></trkpt>
+    <trkpt lat="48.378440" lon="17.276616"><ele>454</ele></trkpt>
+    <trkpt lat="48.377122" lon="17.276041"><ele>480</ele></trkpt>
     <trkpt lat="48.376854" lon="17.275874"><ele>487</ele></trkpt>
   </trkseg></trk>
   <trk><name>Klokoč (Píla)</name><desc>klokoc-piesok-chata-uk-prechadzka</desc><trkseg>

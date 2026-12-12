@@ -84,18 +84,18 @@
   </trkseg></trk>
   <trk><name>Hrad Skároš</name><desc>skaros-izra-jazero</desc><trkseg>
     <trkpt lat="48.570682" lon="21.493372"><ele>444</ele></trkpt>
-    <trkpt lat="48.570885" lon="21.493290"><ele>447</ele></trkpt>
-    <trkpt lat="48.571006" lon="21.493384"><ele>452</ele></trkpt>
-    <trkpt lat="48.571464" lon="21.493428"><ele>460</ele></trkpt>
-    <trkpt lat="48.571640" lon="21.493384"><ele>462</ele></trkpt>
-    <trkpt lat="48.571882" lon="21.493098"><ele>465</ele></trkpt>
-    <trkpt lat="48.572232" lon="21.492373"><ele>467</ele></trkpt>
-    <trkpt lat="48.572518" lon="21.492015"><ele>461</ele></trkpt>
-    <trkpt lat="48.572314" lon="21.491496"><ele>459</ele></trkpt>
-    <trkpt lat="48.572192" lon="21.491020"><ele>456</ele></trkpt>
-    <trkpt lat="48.572146" lon="21.490934"><ele>455</ele></trkpt>
-    <trkpt lat="48.572114" lon="21.490213"><ele>466</ele></trkpt>
+    <trkpt lat="48.570754" lon="21.493275"><ele>444</ele></trkpt>
+    <trkpt lat="48.570951" lon="21.492754"><ele>447</ele></trkpt>
+    <trkpt lat="48.571058" lon="21.492322"><ele>450</ele></trkpt>
+    <trkpt lat="48.571289" lon="21.492040"><ele>448</ele></trkpt>
+    <trkpt lat="48.571207" lon="21.491367"><ele>468</ele></trkpt>
+    <trkpt lat="48.571221" lon="21.491222"><ele>473</ele></trkpt>
+    <trkpt lat="48.571704" lon="21.490756"><ele>473</ele></trkpt>
+    <trkpt lat="48.571834" lon="21.490343"><ele>477</ele></trkpt>
+    <trkpt lat="48.572038" lon="21.489909"><ele>480</ele></trkpt>
+    <trkpt lat="48.572120" lon="21.489849"><ele>477</ele></trkpt>
     <trkpt lat="48.572142" lon="21.489470"><ele>484</ele></trkpt>
+    <trkpt lat="48.572256" lon="21.489204"><ele>485</ele></trkpt>
     <trkpt lat="48.572364" lon="21.488971"><ele>487</ele></trkpt>
     <trkpt lat="48.572659" lon="21.488651"><ele>485</ele></trkpt>
     <trkpt lat="48.572736" lon="21.488477"><ele>484</ele></trkpt>
@@ -200,11 +200,9 @@
     <trkpt lat="48.575564" lon="21.456901"><ele>882</ele></trkpt>
     <trkpt lat="48.575499" lon="21.456256"><ele>863</ele></trkpt>
     <trkpt lat="48.575310" lon="21.455863"><ele>861</ele></trkpt>
-    <trkpt lat="48.574857" lon="21.455381"><ele>868</ele></trkpt>
-    <trkpt lat="48.574571" lon="21.454506"><ele>870</ele></trkpt>
-    <trkpt lat="48.574638" lon="21.454058"><ele>870</ele></trkpt>
-    <trkpt lat="48.574518" lon="21.453431"><ele>866</ele></trkpt>
-    <trkpt lat="48.574554" lon="21.453267"><ele>866</ele></trkpt>
+    <trkpt lat="48.575311" lon="21.455307"><ele>861</ele></trkpt>
+    <trkpt lat="48.575205" lon="21.454956"><ele>870</ele></trkpt>
+    <trkpt lat="48.575009" lon="21.453686"><ele>870</ele></trkpt>
     <trkpt lat="48.574727" lon="21.452907"><ele>868</ele></trkpt>
     <trkpt lat="48.574826" lon="21.452466"><ele>868</ele></trkpt>
     <trkpt lat="48.574929" lon="21.451397"><ele>882</ele></trkpt>
@@ -426,11 +424,9 @@
     <trkpt lat="48.574929" lon="21.451397"><ele>882</ele></trkpt>
     <trkpt lat="48.574826" lon="21.452466"><ele>868</ele></trkpt>
     <trkpt lat="48.574727" lon="21.452907"><ele>868</ele></trkpt>
-    <trkpt lat="48.574554" lon="21.453267"><ele>866</ele></trkpt>
-    <trkpt lat="48.574518" lon="21.453431"><ele>866</ele></trkpt>
-    <trkpt lat="48.574638" lon="21.454058"><ele>870</ele></trkpt>
-    <trkpt lat="48.574571" lon="21.454506"><ele>870</ele></trkpt>
-    <trkpt lat="48.574857" lon="21.455381"><ele>868</ele></trkpt>
+    <trkpt lat="48.575009" lon="21.453686"><ele>870</ele></trkpt>
+    <trkpt lat="48.575205" lon="21.454956"><ele>870</ele></trkpt>
+    <trkpt lat="48.575311" lon="21.455307"><ele>861</ele></trkpt>
     <trkpt lat="48.575310" lon="21.455863"><ele>861</ele></trkpt>
     <trkpt lat="48.575499" lon="21.456256"><ele>863</ele></trkpt>
     <trkpt lat="48.575564" lon="21.456901"><ele>882</ele></trkpt>
@@ -535,18 +531,18 @@
     <trkpt lat="48.572736" lon="21.488477"><ele>484</ele></trkpt>
     <trkpt lat="48.572659" lon="21.488651"><ele>485</ele></trkpt>
     <trkpt lat="48.572364" lon="21.488971"><ele>487</ele></trkpt>
+    <trkpt lat="48.572256" lon="21.489204"><ele>485</ele></trkpt>
     <trkpt lat="48.572142" lon="21.489470"><ele>484</ele></trkpt>
-    <trkpt lat="48.572114" lon="21.490213"><ele>466</ele></trkpt>
-    <trkpt lat="48.572146" lon="21.490934"><ele>455</ele></trkpt>
-    <trkpt lat="48.572192" lon="21.491020"><ele>456</ele></trkpt>
-    <trkpt lat="48.572314" lon="21.491496"><ele>459</ele></trkpt>
-    <trkpt lat="48.572518" lon="21.492015"><ele>461</ele></trkpt>
-    <trkpt lat="48.572232" lon="21.492373"><ele>467</ele></trkpt>
-    <trkpt lat="48.571882" lon="21.493098"><ele>465</ele></trkpt>
-    <trkpt lat="48.571640" lon="21.493384"><ele>462</ele></trkpt>
-    <trkpt lat="48.571464" lon="21.493428"><ele>460</ele></trkpt>
-    <trkpt lat="48.571006" lon="21.493384"><ele>452</ele></trkpt>
-    <trkpt lat="48.570885" lon="21.493290"><ele>447</ele></trkpt>
+    <trkpt lat="48.572120" lon="21.489849"><ele>477</ele></trkpt>
+    <trkpt lat="48.572038" lon="21.489909"><ele>480</ele></trkpt>
+    <trkpt lat="48.571834" lon="21.490343"><ele>477</ele></trkpt>
+    <trkpt lat="48.571704" lon="21.490756"><ele>473</ele></trkpt>
+    <trkpt lat="48.571221" lon="21.491222"><ele>473</ele></trkpt>
+    <trkpt lat="48.571207" lon="21.491367"><ele>468</ele></trkpt>
+    <trkpt lat="48.571289" lon="21.492040"><ele>448</ele></trkpt>
+    <trkpt lat="48.571058" lon="21.492322"><ele>450</ele></trkpt>
+    <trkpt lat="48.570951" lon="21.492754"><ele>447</ele></trkpt>
+    <trkpt lat="48.570754" lon="21.493275"><ele>444</ele></trkpt>
     <trkpt lat="48.570682" lon="21.493372"><ele>444</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Skároš</name><desc>skaros-slanska-huta</desc><trkseg>

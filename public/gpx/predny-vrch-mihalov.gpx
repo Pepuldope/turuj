@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Predný vrch (Richvald)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Predný vrch (Richvald)</name><desc>predny-vrch-mihalov</desc><trkseg>
+  <metadata><name>Predný vrch</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Predný vrch</name><desc>predny-vrch-mihalov</desc><trkseg>
     <trkpt lat="49.257396" lon="21.236548"><ele>319</ele></trkpt>
     <trkpt lat="49.257531" lon="21.235031"><ele>324</ele></trkpt>
     <trkpt lat="49.257659" lon="21.234579"><ele>325</ele></trkpt>
@@ -168,7 +168,7 @@
     <trkpt lat="49.257531" lon="21.235031"><ele>324</ele></trkpt>
     <trkpt lat="49.257396" lon="21.236548"><ele>319</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Predný vrch (Richvald)</name><desc>predny-vrch-mihalov-kruzlov</desc><trkseg>
+  <trk><name>Predný vrch</name><desc>predny-vrch-mihalov-kruzlov</desc><trkseg>
     <trkpt lat="49.318378" lon="21.129338"><ele>344</ele></trkpt>
     <trkpt lat="49.318153" lon="21.129266"><ele>344</ele></trkpt>
     <trkpt lat="49.318009" lon="21.129266"><ele>344</ele></trkpt>
