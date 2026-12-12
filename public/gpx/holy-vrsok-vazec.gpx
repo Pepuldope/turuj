@@ -4,11 +4,11 @@
   <trk><name>Holý vŕšok (Važec)</name><desc>holy-vrsok-vazec</desc><trkseg>
     <trkpt lat="49.059089" lon="19.979485"><ele>785</ele></trkpt>
     <trkpt lat="49.059066" lon="19.979450"><ele>785</ele></trkpt>
-    <trkpt lat="49.058893" lon="19.979836"><ele>787</ele></trkpt>
-    <trkpt lat="49.058530" lon="19.979363"><ele>787</ele></trkpt>
-    <trkpt lat="49.057592" lon="19.977842"><ele>786</ele></trkpt>
+    <trkpt lat="49.058925" lon="19.979773"><ele>787</ele></trkpt>
+    <trkpt lat="49.058721" lon="19.979561"><ele>787</ele></trkpt>
+    <trkpt lat="49.058101" lon="19.978649"><ele>786</ele></trkpt>
+    <trkpt lat="49.057682" lon="19.977912"><ele>786</ele></trkpt>
     <trkpt lat="49.057617" lon="19.977721"><ele>786</ele></trkpt>
-    <trkpt lat="49.057624" lon="19.977288"><ele>785</ele></trkpt>
     <trkpt lat="49.057607" lon="19.976888"><ele>785</ele></trkpt>
     <trkpt lat="49.055675" lon="19.977775"><ele>795</ele></trkpt>
     <trkpt lat="49.055103" lon="19.977914"><ele>803</ele></trkpt>
@@ -42,11 +42,11 @@
     <trkpt lat="49.055103" lon="19.977914"><ele>803</ele></trkpt>
     <trkpt lat="49.055675" lon="19.977775"><ele>795</ele></trkpt>
     <trkpt lat="49.057607" lon="19.976888"><ele>785</ele></trkpt>
-    <trkpt lat="49.057624" lon="19.977288"><ele>785</ele></trkpt>
     <trkpt lat="49.057617" lon="19.977721"><ele>786</ele></trkpt>
-    <trkpt lat="49.057592" lon="19.977842"><ele>786</ele></trkpt>
-    <trkpt lat="49.058530" lon="19.979363"><ele>787</ele></trkpt>
-    <trkpt lat="49.058893" lon="19.979836"><ele>787</ele></trkpt>
+    <trkpt lat="49.057682" lon="19.977912"><ele>786</ele></trkpt>
+    <trkpt lat="49.058101" lon="19.978649"><ele>786</ele></trkpt>
+    <trkpt lat="49.058721" lon="19.979561"><ele>787</ele></trkpt>
+    <trkpt lat="49.058925" lon="19.979773"><ele>787</ele></trkpt>
     <trkpt lat="49.059066" lon="19.979450"><ele>785</ele></trkpt>
     <trkpt lat="49.059089" lon="19.979485"><ele>785</ele></trkpt>
   </trkseg></trk>

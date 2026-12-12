@@ -3,12 +3,10 @@
   <metadata><name>Nižné Bystré pleso</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Nižné Bystré pleso</name><desc>nizne-bystre-pleso</desc><trkseg>
     <trkpt lat="49.120976" lon="19.859272"><ele>853</ele></trkpt>
-    <trkpt lat="49.120917" lon="19.859238"><ele>852</ele></trkpt>
-    <trkpt lat="49.120942" lon="19.859103"><ele>854</ele></trkpt>
-    <trkpt lat="49.121233" lon="19.858551"><ele>858</ele></trkpt>
-    <trkpt lat="49.121350" lon="19.858438"><ele>858</ele></trkpt>
-    <trkpt lat="49.121743" lon="19.858361"><ele>863</ele></trkpt>
-    <trkpt lat="49.121902" lon="19.858216"><ele>866</ele></trkpt>
+    <trkpt lat="49.121261" lon="19.858768"><ele>858</ele></trkpt>
+    <trkpt lat="49.121417" lon="19.858615"><ele>858</ele></trkpt>
+    <trkpt lat="49.121564" lon="19.858390"><ele>860</ele></trkpt>
+    <trkpt lat="49.121780" lon="19.858339"><ele>864</ele></trkpt>
     <trkpt lat="49.122128" lon="19.857937"><ele>866</ele></trkpt>
     <trkpt lat="49.122433" lon="19.857365"><ele>867</ele></trkpt>
     <trkpt lat="49.122673" lon="19.857049"><ele>871</ele></trkpt>
@@ -382,12 +380,10 @@
     <trkpt lat="49.122673" lon="19.857049"><ele>871</ele></trkpt>
     <trkpt lat="49.122433" lon="19.857365"><ele>867</ele></trkpt>
     <trkpt lat="49.122128" lon="19.857937"><ele>866</ele></trkpt>
-    <trkpt lat="49.121902" lon="19.858216"><ele>866</ele></trkpt>
-    <trkpt lat="49.121743" lon="19.858361"><ele>863</ele></trkpt>
-    <trkpt lat="49.121350" lon="19.858438"><ele>858</ele></trkpt>
-    <trkpt lat="49.121233" lon="19.858551"><ele>858</ele></trkpt>
-    <trkpt lat="49.120942" lon="19.859103"><ele>854</ele></trkpt>
-    <trkpt lat="49.120917" lon="19.859238"><ele>852</ele></trkpt>
+    <trkpt lat="49.121780" lon="19.858339"><ele>864</ele></trkpt>
+    <trkpt lat="49.121564" lon="19.858390"><ele>860</ele></trkpt>
+    <trkpt lat="49.121417" lon="19.858615"><ele>858</ele></trkpt>
+    <trkpt lat="49.121261" lon="19.858768"><ele>858</ele></trkpt>
     <trkpt lat="49.120976" lon="19.859272"><ele>853</ele></trkpt>
   </trkseg></trk>
 </gpx>

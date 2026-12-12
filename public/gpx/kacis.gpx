@@ -3,8 +3,15 @@
   <metadata><name>Kačiš</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Kačiš</name><desc>kacis</desc><trkseg>
     <trkpt lat="48.724006" lon="17.761962"><ele>363</ele></trkpt>
-    <trkpt lat="48.723162" lon="17.762549"><ele>363</ele></trkpt>
-    <trkpt lat="48.722427" lon="17.763306"><ele>358</ele></trkpt>
+    <trkpt lat="48.723883" lon="17.761917"><ele>363</ele></trkpt>
+    <trkpt lat="48.723829" lon="17.761853"><ele>362</ele></trkpt>
+    <trkpt lat="48.723666" lon="17.761889"><ele>363</ele></trkpt>
+    <trkpt lat="48.723554" lon="17.761990"><ele>365</ele></trkpt>
+    <trkpt lat="48.722663" lon="17.762481"><ele>368</ele></trkpt>
+    <trkpt lat="48.722495" lon="17.762503"><ele>369</ele></trkpt>
+    <trkpt lat="48.722109" lon="17.762395"><ele>370</ele></trkpt>
+    <trkpt lat="48.722102" lon="17.762825"><ele>364</ele></trkpt>
+    <trkpt lat="48.721935" lon="17.763607"><ele>351</ele></trkpt>
     <trkpt lat="48.721709" lon="17.763758"><ele>349</ele></trkpt>
     <trkpt lat="48.721262" lon="17.764273"><ele>341</ele></trkpt>
     <trkpt lat="48.721107" lon="17.764528"><ele>337</ele></trkpt>
@@ -70,8 +77,15 @@
     <trkpt lat="48.721107" lon="17.764528"><ele>337</ele></trkpt>
     <trkpt lat="48.721262" lon="17.764273"><ele>341</ele></trkpt>
     <trkpt lat="48.721709" lon="17.763758"><ele>349</ele></trkpt>
-    <trkpt lat="48.722427" lon="17.763306"><ele>358</ele></trkpt>
-    <trkpt lat="48.723162" lon="17.762549"><ele>363</ele></trkpt>
+    <trkpt lat="48.721935" lon="17.763607"><ele>351</ele></trkpt>
+    <trkpt lat="48.722102" lon="17.762825"><ele>364</ele></trkpt>
+    <trkpt lat="48.722109" lon="17.762395"><ele>370</ele></trkpt>
+    <trkpt lat="48.722495" lon="17.762503"><ele>369</ele></trkpt>
+    <trkpt lat="48.722663" lon="17.762481"><ele>368</ele></trkpt>
+    <trkpt lat="48.723554" lon="17.761990"><ele>365</ele></trkpt>
+    <trkpt lat="48.723666" lon="17.761889"><ele>363</ele></trkpt>
+    <trkpt lat="48.723829" lon="17.761853"><ele>362</ele></trkpt>
+    <trkpt lat="48.723883" lon="17.761917"><ele>363</ele></trkpt>
     <trkpt lat="48.724006" lon="17.761962"><ele>363</ele></trkpt>
   </trkseg></trk>
 </gpx>

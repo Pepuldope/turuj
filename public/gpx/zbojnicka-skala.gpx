@@ -3,8 +3,8 @@
   <metadata><name>Zbojnícka skala</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Zbojnícka skala</name><desc>zbojnicka-skala</desc><trkseg>
     <trkpt lat="48.699822" lon="20.892525"><ele>316</ele></trkpt>
-    <trkpt lat="48.699953" lon="20.891921"><ele>315</ele></trkpt>
-    <trkpt lat="48.699839" lon="20.891847"><ele>315</ele></trkpt>
+    <trkpt lat="48.699793" lon="20.892606"><ele>315</ele></trkpt>
+    <trkpt lat="48.699716" lon="20.892512"><ele>315</ele></trkpt>
     <trkpt lat="48.699900" lon="20.891588"><ele>315</ele></trkpt>
     <trkpt lat="48.700183" lon="20.890697"><ele>317</ele></trkpt>
     <trkpt lat="48.700249" lon="20.890588"><ele>317</ele></trkpt>
@@ -450,8 +450,8 @@
     <trkpt lat="48.700249" lon="20.890588"><ele>317</ele></trkpt>
     <trkpt lat="48.700183" lon="20.890697"><ele>317</ele></trkpt>
     <trkpt lat="48.699900" lon="20.891588"><ele>315</ele></trkpt>
-    <trkpt lat="48.699839" lon="20.891847"><ele>315</ele></trkpt>
-    <trkpt lat="48.699953" lon="20.891921"><ele>315</ele></trkpt>
+    <trkpt lat="48.699716" lon="20.892512"><ele>315</ele></trkpt>
+    <trkpt lat="48.699793" lon="20.892606"><ele>315</ele></trkpt>
     <trkpt lat="48.699822" lon="20.892525"><ele>316</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zbojnícka skala</name><desc>zbojnicka-skala-mnisek-nad-hnilcom</desc><trkseg>
@@ -508,13 +508,8 @@
     <trkpt lat="48.799825" lon="20.819125"><ele>560</ele></trkpt>
     <trkpt lat="48.799810" lon="20.819483"><ele>564</ele></trkpt>
     <trkpt lat="48.799654" lon="20.820075"><ele>571</ele></trkpt>
-    <trkpt lat="48.799570" lon="20.820590"><ele>579</ele></trkpt>
-    <trkpt lat="48.799441" lon="20.820465"><ele>580</ele></trkpt>
-    <trkpt lat="48.799392" lon="20.821138"><ele>590</ele></trkpt>
-    <trkpt lat="48.799315" lon="20.821507"><ele>596</ele></trkpt>
-    <trkpt lat="48.799043" lon="20.822084"><ele>607</ele></trkpt>
-    <trkpt lat="48.798889" lon="20.822321"><ele>613</ele></trkpt>
-    <trkpt lat="48.798707" lon="20.822976"><ele>621</ele></trkpt>
+    <trkpt lat="48.799478" lon="20.821150"><ele>588</ele></trkpt>
+    <trkpt lat="48.798901" lon="20.823066"><ele>622</ele></trkpt>
     <trkpt lat="48.798709" lon="20.824001"><ele>638</ele></trkpt>
     <trkpt lat="48.798674" lon="20.824734"><ele>645</ele></trkpt>
     <trkpt lat="48.798498" lon="20.825275"><ele>648</ele></trkpt>
@@ -864,13 +859,8 @@
     <trkpt lat="48.798498" lon="20.825275"><ele>648</ele></trkpt>
     <trkpt lat="48.798674" lon="20.824734"><ele>645</ele></trkpt>
     <trkpt lat="48.798709" lon="20.824001"><ele>638</ele></trkpt>
-    <trkpt lat="48.798707" lon="20.822976"><ele>621</ele></trkpt>
-    <trkpt lat="48.798889" lon="20.822321"><ele>613</ele></trkpt>
-    <trkpt lat="48.799043" lon="20.822084"><ele>607</ele></trkpt>
-    <trkpt lat="48.799315" lon="20.821507"><ele>596</ele></trkpt>
-    <trkpt lat="48.799392" lon="20.821138"><ele>590</ele></trkpt>
-    <trkpt lat="48.799441" lon="20.820465"><ele>580</ele></trkpt>
-    <trkpt lat="48.799570" lon="20.820590"><ele>579</ele></trkpt>
+    <trkpt lat="48.798901" lon="20.823066"><ele>622</ele></trkpt>
+    <trkpt lat="48.799478" lon="20.821150"><ele>588</ele></trkpt>
     <trkpt lat="48.799654" lon="20.820075"><ele>571</ele></trkpt>
     <trkpt lat="48.799810" lon="20.819483"><ele>564</ele></trkpt>
     <trkpt lat="48.799825" lon="20.819125"><ele>560</ele></trkpt>
