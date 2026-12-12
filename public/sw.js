@@ -251,6 +251,17 @@ self.addEventListener("fetch", (event) => {
         );
         return cached;
       }
+      // A trip's GPX address carries a version (?v=, lib/gpx.ts). Not saved under this one: the network's file,
+      // and offline a copy saved under another version, or from before versions, is still that trip's file.
+      if (url.origin === self.location.origin && url.pathname.startsWith("/gpx/") && url.search) {
+        try {
+          return await fetch(req);
+        } catch (err) {
+          const old = await caches.match(key, { ignoreSearch: true });
+          if (old) return old;
+          throw err;
+        }
+      }
       return fetch(req);
     })()
   );

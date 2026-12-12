@@ -38,5 +38,5 @@ export function withQuery(path: string, query: string): string {
 
 /** The first GPX file address in a page's HTML, or null. */
 export function gpxIn(html: string): string | null {
-  return html.match(/\/gpx\/[^"'\\\s<>)/?]+\.gpx/)?.[0] ?? null;
+  return html.match(/\/gpx\/[^"'\\\s<>)/?]+\.gpx(?:\?v=[a-z0-9]+)?/)?.[0] ?? null;
 }
