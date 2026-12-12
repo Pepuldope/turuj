@@ -301,20 +301,27 @@
   </trkseg></trk>
   <trk><name>Panský diel</name><desc>pansky-diel-pieninska-ina-cesta</desc><trkseg>
     <trkpt lat="48.763123" lon="19.160135"><ele>466</ele></trkpt>
-    <trkpt lat="48.763474" lon="19.160547"><ele>469</ele></trkpt>
-    <trkpt lat="48.763840" lon="19.161214"><ele>463</ele></trkpt>
-    <trkpt lat="48.763984" lon="19.161751"><ele>458</ele></trkpt>
-    <trkpt lat="48.764041" lon="19.162159"><ele>455</ele></trkpt>
-    <trkpt lat="48.764450" lon="19.162194"><ele>454</ele></trkpt>
-    <trkpt lat="48.764468" lon="19.162256"><ele>453</ele></trkpt>
-    <trkpt lat="48.764606" lon="19.162264"><ele>454</ele></trkpt>
-    <trkpt lat="48.764658" lon="19.162753"><ele>454</ele></trkpt>
+    <trkpt lat="48.762789" lon="19.159853"><ele>466</ele></trkpt>
+    <trkpt lat="48.762753" lon="19.159892"><ele>466</ele></trkpt>
+    <trkpt lat="48.762777" lon="19.160207"><ele>465</ele></trkpt>
+    <trkpt lat="48.763104" lon="19.160191"><ele>465</ele></trkpt>
+    <trkpt lat="48.763437" lon="19.160565"><ele>468</ele></trkpt>
+    <trkpt lat="48.763571" lon="19.160811"><ele>466</ele></trkpt>
+    <trkpt lat="48.763864" lon="19.161562"><ele>460</ele></trkpt>
+    <trkpt lat="48.763962" lon="19.162368"><ele>455</ele></trkpt>
+    <trkpt lat="48.763951" lon="19.162895"><ele>450</ele></trkpt>
+    <trkpt lat="48.764184" lon="19.162969"><ele>451</ele></trkpt>
+    <trkpt lat="48.764173" lon="19.163177"><ele>450</ele></trkpt>
+    <trkpt lat="48.764066" lon="19.163646"><ele>447</ele></trkpt>
+    <trkpt lat="48.764331" lon="19.163795"><ele>450</ele></trkpt>
+    <trkpt lat="48.764373" lon="19.163630"><ele>451</ele></trkpt>
+    <trkpt lat="48.764547" lon="19.163716"><ele>452</ele></trkpt>
     <trkpt lat="48.764612" lon="19.163404"><ele>453</ele></trkpt>
     <trkpt lat="48.765153" lon="19.163375"><ele>458</ele></trkpt>
     <trkpt lat="48.765487" lon="19.163291"><ele>463</ele></trkpt>
     <trkpt lat="48.765994" lon="19.163486"><ele>473</ele></trkpt>
     <trkpt lat="48.766287" lon="19.163493"><ele>480</ele></trkpt>
-    <trkpt lat="48.766420" lon="19.163416"><ele>485</ele></trkpt>
+    <trkpt lat="48.766528" lon="19.163330"><ele>488</ele></trkpt>
     <trkpt lat="48.766567" lon="19.163276"><ele>490</ele></trkpt>
     <trkpt lat="48.766545" lon="19.163166"><ele>490</ele></trkpt>
     <trkpt lat="48.766632" lon="19.162995"><ele>493</ele></trkpt>
@@ -620,20 +627,27 @@
     <trkpt lat="48.766632" lon="19.162995"><ele>493</ele></trkpt>
     <trkpt lat="48.766545" lon="19.163166"><ele>490</ele></trkpt>
     <trkpt lat="48.766567" lon="19.163276"><ele>490</ele></trkpt>
-    <trkpt lat="48.766420" lon="19.163416"><ele>485</ele></trkpt>
+    <trkpt lat="48.766528" lon="19.163330"><ele>488</ele></trkpt>
     <trkpt lat="48.766287" lon="19.163493"><ele>480</ele></trkpt>
     <trkpt lat="48.765994" lon="19.163486"><ele>473</ele></trkpt>
     <trkpt lat="48.765487" lon="19.163291"><ele>463</ele></trkpt>
     <trkpt lat="48.765153" lon="19.163375"><ele>458</ele></trkpt>
     <trkpt lat="48.764612" lon="19.163404"><ele>453</ele></trkpt>
-    <trkpt lat="48.764658" lon="19.162753"><ele>454</ele></trkpt>
-    <trkpt lat="48.764606" lon="19.162264"><ele>454</ele></trkpt>
-    <trkpt lat="48.764468" lon="19.162256"><ele>453</ele></trkpt>
-    <trkpt lat="48.764450" lon="19.162194"><ele>454</ele></trkpt>
-    <trkpt lat="48.764041" lon="19.162159"><ele>455</ele></trkpt>
-    <trkpt lat="48.763984" lon="19.161751"><ele>458</ele></trkpt>
-    <trkpt lat="48.763840" lon="19.161214"><ele>463</ele></trkpt>
-    <trkpt lat="48.763474" lon="19.160547"><ele>469</ele></trkpt>
+    <trkpt lat="48.764547" lon="19.163716"><ele>452</ele></trkpt>
+    <trkpt lat="48.764373" lon="19.163630"><ele>451</ele></trkpt>
+    <trkpt lat="48.764331" lon="19.163795"><ele>450</ele></trkpt>
+    <trkpt lat="48.764066" lon="19.163646"><ele>447</ele></trkpt>
+    <trkpt lat="48.764173" lon="19.163177"><ele>450</ele></trkpt>
+    <trkpt lat="48.764184" lon="19.162969"><ele>451</ele></trkpt>
+    <trkpt lat="48.763951" lon="19.162895"><ele>450</ele></trkpt>
+    <trkpt lat="48.763962" lon="19.162368"><ele>455</ele></trkpt>
+    <trkpt lat="48.763864" lon="19.161562"><ele>460</ele></trkpt>
+    <trkpt lat="48.763571" lon="19.160811"><ele>466</ele></trkpt>
+    <trkpt lat="48.763437" lon="19.160565"><ele>468</ele></trkpt>
+    <trkpt lat="48.763104" lon="19.160191"><ele>465</ele></trkpt>
+    <trkpt lat="48.762777" lon="19.160207"><ele>465</ele></trkpt>
+    <trkpt lat="48.762753" lon="19.159892"><ele>466</ele></trkpt>
+    <trkpt lat="48.762789" lon="19.159853"><ele>466</ele></trkpt>
     <trkpt lat="48.763123" lon="19.160135"><ele>466</ele></trkpt>
   </trkseg></trk>
   <trk><name>Panský diel</name><desc>pansky-diel-schodiky-nad-haldou-ina-cesta</desc><trkseg>
@@ -870,7 +884,12 @@
   </trkseg></trk>
   <trk><name>Panský diel</name><desc>pansky-diel-stare-hory-pri-kostole</desc><trkseg>
     <trkpt lat="48.834202" lon="19.112208"><ele>474</ele></trkpt>
-    <trkpt lat="48.834186" lon="19.112092"><ele>474</ele></trkpt>
+    <trkpt lat="48.834245" lon="19.112446"><ele>475</ele></trkpt>
+    <trkpt lat="48.834136" lon="19.112388"><ele>476</ele></trkpt>
+    <trkpt lat="48.833982" lon="19.112585"><ele>478</ele></trkpt>
+    <trkpt lat="48.833872" lon="19.112591"><ele>478</ele></trkpt>
+    <trkpt lat="48.833734" lon="19.112806"><ele>477</ele></trkpt>
+    <trkpt lat="48.833731" lon="19.112869"><ele>477</ele></trkpt>
     <trkpt lat="48.833611" lon="19.112848"><ele>476</ele></trkpt>
     <trkpt lat="48.832713" lon="19.113368"><ele>480</ele></trkpt>
     <trkpt lat="48.832420" lon="19.113647"><ele>485</ele></trkpt>
@@ -1200,7 +1219,12 @@
     <trkpt lat="48.832420" lon="19.113647"><ele>485</ele></trkpt>
     <trkpt lat="48.832713" lon="19.113368"><ele>480</ele></trkpt>
     <trkpt lat="48.833611" lon="19.112848"><ele>476</ele></trkpt>
-    <trkpt lat="48.834186" lon="19.112092"><ele>474</ele></trkpt>
+    <trkpt lat="48.833731" lon="19.112869"><ele>477</ele></trkpt>
+    <trkpt lat="48.833734" lon="19.112806"><ele>477</ele></trkpt>
+    <trkpt lat="48.833872" lon="19.112591"><ele>478</ele></trkpt>
+    <trkpt lat="48.833982" lon="19.112585"><ele>478</ele></trkpt>
+    <trkpt lat="48.834136" lon="19.112388"><ele>476</ele></trkpt>
+    <trkpt lat="48.834245" lon="19.112446"><ele>475</ele></trkpt>
     <trkpt lat="48.834202" lon="19.112208"><ele>474</ele></trkpt>
   </trkseg></trk>
 </gpx>

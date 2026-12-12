@@ -293,7 +293,11 @@
   </trkseg></trk>
   <trk><name>Spariská</name><desc>spariska-marianka-svata-studna-ina-cesta</desc><trkseg>
     <trkpt lat="48.247412" lon="17.068470"><ele>255</ele></trkpt>
-    <trkpt lat="48.247433" lon="17.067464"><ele>252</ele></trkpt>
+    <trkpt lat="48.247372" lon="17.068622"><ele>258</ele></trkpt>
+    <trkpt lat="48.247310" lon="17.068473"><ele>261</ele></trkpt>
+    <trkpt lat="48.247248" lon="17.068079"><ele>260</ele></trkpt>
+    <trkpt lat="48.247273" lon="17.067642"><ele>257</ele></trkpt>
+    <trkpt lat="48.247182" lon="17.067581"><ele>260</ele></trkpt>
     <trkpt lat="48.247207" lon="17.067364"><ele>261</ele></trkpt>
     <trkpt lat="48.247281" lon="17.067174"><ele>259</ele></trkpt>
     <trkpt lat="48.247193" lon="17.067005"><ele>263</ele></trkpt>
@@ -303,15 +307,18 @@
     <trkpt lat="48.247057" lon="17.065435"><ele>266</ele></trkpt>
     <trkpt lat="48.246686" lon="17.065861"><ele>275</ele></trkpt>
     <trkpt lat="48.246115" lon="17.066986"><ele>290</ele></trkpt>
-    <trkpt lat="48.246084" lon="17.066885"><ele>289</ele></trkpt>
-    <trkpt lat="48.245919" lon="17.066676"><ele>283</ele></trkpt>
-    <trkpt lat="48.245827" lon="17.066980"><ele>287</ele></trkpt>
-    <trkpt lat="48.245678" lon="17.067318"><ele>287</ele></trkpt>
-    <trkpt lat="48.245343" lon="17.067706"><ele>283</ele></trkpt>
-    <trkpt lat="48.244788" lon="17.068658"><ele>288</ele></trkpt>
+    <trkpt lat="48.246105" lon="17.067241"><ele>291</ele></trkpt>
+    <trkpt lat="48.245888" lon="17.068119"><ele>296</ele></trkpt>
+    <trkpt lat="48.245875" lon="17.068858"><ele>301</ele></trkpt>
+    <trkpt lat="48.245895" lon="17.068997"><ele>302</ele></trkpt>
+    <trkpt lat="48.245685" lon="17.069157"><ele>297</ele></trkpt>
+    <trkpt lat="48.245659" lon="17.068939"><ele>296</ele></trkpt>
+    <trkpt lat="48.245451" lon="17.068127"><ele>290</ele></trkpt>
+    <trkpt lat="48.245382" lon="17.067934"><ele>286</ele></trkpt>
+    <trkpt lat="48.245285" lon="17.067808"><ele>283</ele></trkpt>
     <trkpt lat="48.243980" lon="17.070148"><ele>301</ele></trkpt>
     <trkpt lat="48.243863" lon="17.070453"><ele>303</ele></trkpt>
-    <trkpt lat="48.243311" lon="17.071516"><ele>314</ele></trkpt>
+    <trkpt lat="48.243367" lon="17.071436"><ele>313</ele></trkpt>
     <trkpt lat="48.242825" lon="17.072049"><ele>314</ele></trkpt>
     <trkpt lat="48.242281" lon="17.072738"><ele>322</ele></trkpt>
     <trkpt lat="48.241361" lon="17.073564"><ele>323</ele></trkpt>
@@ -534,15 +541,18 @@
     <trkpt lat="48.241361" lon="17.073564"><ele>323</ele></trkpt>
     <trkpt lat="48.242281" lon="17.072738"><ele>322</ele></trkpt>
     <trkpt lat="48.242825" lon="17.072049"><ele>314</ele></trkpt>
-    <trkpt lat="48.243311" lon="17.071516"><ele>314</ele></trkpt>
+    <trkpt lat="48.243367" lon="17.071436"><ele>313</ele></trkpt>
     <trkpt lat="48.243863" lon="17.070453"><ele>303</ele></trkpt>
     <trkpt lat="48.243980" lon="17.070148"><ele>301</ele></trkpt>
-    <trkpt lat="48.244788" lon="17.068658"><ele>288</ele></trkpt>
-    <trkpt lat="48.245343" lon="17.067706"><ele>283</ele></trkpt>
-    <trkpt lat="48.245678" lon="17.067318"><ele>287</ele></trkpt>
-    <trkpt lat="48.245827" lon="17.066980"><ele>287</ele></trkpt>
-    <trkpt lat="48.245919" lon="17.066676"><ele>283</ele></trkpt>
-    <trkpt lat="48.246084" lon="17.066885"><ele>289</ele></trkpt>
+    <trkpt lat="48.245285" lon="17.067808"><ele>283</ele></trkpt>
+    <trkpt lat="48.245382" lon="17.067934"><ele>286</ele></trkpt>
+    <trkpt lat="48.245451" lon="17.068127"><ele>290</ele></trkpt>
+    <trkpt lat="48.245659" lon="17.068939"><ele>296</ele></trkpt>
+    <trkpt lat="48.245685" lon="17.069157"><ele>297</ele></trkpt>
+    <trkpt lat="48.245895" lon="17.068997"><ele>302</ele></trkpt>
+    <trkpt lat="48.245875" lon="17.068858"><ele>301</ele></trkpt>
+    <trkpt lat="48.245888" lon="17.068119"><ele>296</ele></trkpt>
+    <trkpt lat="48.246105" lon="17.067241"><ele>291</ele></trkpt>
     <trkpt lat="48.246115" lon="17.066986"><ele>290</ele></trkpt>
     <trkpt lat="48.246686" lon="17.065861"><ele>275</ele></trkpt>
     <trkpt lat="48.247057" lon="17.065435"><ele>266</ele></trkpt>
@@ -552,7 +562,11 @@
     <trkpt lat="48.247193" lon="17.067005"><ele>263</ele></trkpt>
     <trkpt lat="48.247281" lon="17.067174"><ele>259</ele></trkpt>
     <trkpt lat="48.247207" lon="17.067364"><ele>261</ele></trkpt>
-    <trkpt lat="48.247433" lon="17.067464"><ele>252</ele></trkpt>
+    <trkpt lat="48.247182" lon="17.067581"><ele>260</ele></trkpt>
+    <trkpt lat="48.247273" lon="17.067642"><ele>257</ele></trkpt>
+    <trkpt lat="48.247248" lon="17.068079"><ele>260</ele></trkpt>
+    <trkpt lat="48.247310" lon="17.068473"><ele>261</ele></trkpt>
+    <trkpt lat="48.247372" lon="17.068622"><ele>258</ele></trkpt>
     <trkpt lat="48.247412" lon="17.068470"><ele>255</ele></trkpt>
   </trkseg></trk>
   <trk><name>Spariská</name><desc>spariska-nad-horarnou-krasnany</desc><trkseg>

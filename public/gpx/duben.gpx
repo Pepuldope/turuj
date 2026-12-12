@@ -156,9 +156,15 @@
   </trkseg></trk>
   <trk><name>Dubeň</name><desc>duben-zadubnie-pripojna</desc><trkseg>
     <trkpt lat="49.238861" lon="18.775950"><ele>454</ele></trkpt>
-    <trkpt lat="49.238943" lon="18.775152"><ele>449</ele></trkpt>
-    <trkpt lat="49.239043" lon="18.774509"><ele>445</ele></trkpt>
-    <trkpt lat="49.239367" lon="18.772997"><ele>437</ele></trkpt>
+    <trkpt lat="49.238869" lon="18.775827"><ele>454</ele></trkpt>
+    <trkpt lat="49.239667" lon="18.775808"><ele>442</ele></trkpt>
+    <trkpt lat="49.240019" lon="18.775700"><ele>436</ele></trkpt>
+    <trkpt lat="49.239992" lon="18.775120"><ele>435</ele></trkpt>
+    <trkpt lat="49.240031" lon="18.774010"><ele>432</ele></trkpt>
+    <trkpt lat="49.240078" lon="18.773594"><ele>430</ele></trkpt>
+    <trkpt lat="49.240007" lon="18.773618"><ele>430</ele></trkpt>
+    <trkpt lat="49.239944" lon="18.773575"><ele>431</ele></trkpt>
+    <trkpt lat="49.239612" lon="18.773252"><ele>435</ele></trkpt>
     <trkpt lat="49.239214" lon="18.772829"><ele>440</ele></trkpt>
     <trkpt lat="49.239182" lon="18.772715"><ele>439</ele></trkpt>
     <trkpt lat="49.239042" lon="18.772549"><ele>440</ele></trkpt>
@@ -222,9 +228,15 @@
     <trkpt lat="49.239042" lon="18.772549"><ele>440</ele></trkpt>
     <trkpt lat="49.239182" lon="18.772715"><ele>439</ele></trkpt>
     <trkpt lat="49.239214" lon="18.772829"><ele>440</ele></trkpt>
-    <trkpt lat="49.239367" lon="18.772997"><ele>437</ele></trkpt>
-    <trkpt lat="49.239043" lon="18.774509"><ele>445</ele></trkpt>
-    <trkpt lat="49.238943" lon="18.775152"><ele>449</ele></trkpt>
+    <trkpt lat="49.239612" lon="18.773252"><ele>435</ele></trkpt>
+    <trkpt lat="49.239944" lon="18.773575"><ele>431</ele></trkpt>
+    <trkpt lat="49.240007" lon="18.773618"><ele>430</ele></trkpt>
+    <trkpt lat="49.240078" lon="18.773594"><ele>430</ele></trkpt>
+    <trkpt lat="49.240031" lon="18.774010"><ele>432</ele></trkpt>
+    <trkpt lat="49.239992" lon="18.775120"><ele>435</ele></trkpt>
+    <trkpt lat="49.240019" lon="18.775700"><ele>436</ele></trkpt>
+    <trkpt lat="49.239667" lon="18.775808"><ele>442</ele></trkpt>
+    <trkpt lat="49.238869" lon="18.775827"><ele>454</ele></trkpt>
     <trkpt lat="49.238861" lon="18.775950"><ele>454</ele></trkpt>
   </trkseg></trk>
   <trk><name>Dubeň</name><desc>duben-zastranie-odbocka-na</desc><trkseg>

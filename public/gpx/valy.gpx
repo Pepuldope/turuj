@@ -105,12 +105,12 @@
   <trk><name>Valy</name><desc>valy-cierne-cadecka</desc><trkseg>
     <trkpt lat="49.515858" lon="18.875660"><ele>500</ele></trkpt>
     <trkpt lat="49.515788" lon="18.875657"><ele>499</ele></trkpt>
-    <trkpt lat="49.515663" lon="18.875512"><ele>502</ele></trkpt>
-    <trkpt lat="49.515782" lon="18.875342"><ele>505</ele></trkpt>
-    <trkpt lat="49.515816" lon="18.875114"><ele>509</ele></trkpt>
-    <trkpt lat="49.515748" lon="18.874803"><ele>512</ele></trkpt>
-    <trkpt lat="49.515498" lon="18.874278"><ele>511</ele></trkpt>
-    <trkpt lat="49.515450" lon="18.874069"><ele>508</ele></trkpt>
+    <trkpt lat="49.515925" lon="18.875256"><ele>506</ele></trkpt>
+    <trkpt lat="49.515940" lon="18.875128"><ele>507</ele></trkpt>
+    <trkpt lat="49.515831" lon="18.874683"><ele>514</ele></trkpt>
+    <trkpt lat="49.515729" lon="18.874523"><ele>514</ele></trkpt>
+    <trkpt lat="49.515593" lon="18.874493"><ele>514</ele></trkpt>
+    <trkpt lat="49.515471" lon="18.874175"><ele>509</ele></trkpt>
     <trkpt lat="49.515422" lon="18.873781"><ele>506</ele></trkpt>
     <trkpt lat="49.515436" lon="18.873157"><ele>508</ele></trkpt>
     <trkpt lat="49.515637" lon="18.872501"><ele>513</ele></trkpt>
@@ -164,12 +164,12 @@
     <trkpt lat="49.515637" lon="18.872501"><ele>513</ele></trkpt>
     <trkpt lat="49.515436" lon="18.873157"><ele>508</ele></trkpt>
     <trkpt lat="49.515422" lon="18.873781"><ele>506</ele></trkpt>
-    <trkpt lat="49.515450" lon="18.874069"><ele>508</ele></trkpt>
-    <trkpt lat="49.515498" lon="18.874278"><ele>511</ele></trkpt>
-    <trkpt lat="49.515748" lon="18.874803"><ele>512</ele></trkpt>
-    <trkpt lat="49.515816" lon="18.875114"><ele>509</ele></trkpt>
-    <trkpt lat="49.515782" lon="18.875342"><ele>505</ele></trkpt>
-    <trkpt lat="49.515663" lon="18.875512"><ele>502</ele></trkpt>
+    <trkpt lat="49.515471" lon="18.874175"><ele>509</ele></trkpt>
+    <trkpt lat="49.515593" lon="18.874493"><ele>514</ele></trkpt>
+    <trkpt lat="49.515729" lon="18.874523"><ele>514</ele></trkpt>
+    <trkpt lat="49.515831" lon="18.874683"><ele>514</ele></trkpt>
+    <trkpt lat="49.515940" lon="18.875128"><ele>507</ele></trkpt>
+    <trkpt lat="49.515925" lon="18.875256"><ele>506</ele></trkpt>
     <trkpt lat="49.515788" lon="18.875657"><ele>499</ele></trkpt>
     <trkpt lat="49.515858" lon="18.875660"><ele>500</ele></trkpt>
   </trkseg></trk>

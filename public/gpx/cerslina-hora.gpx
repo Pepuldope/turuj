@@ -232,8 +232,9 @@
   </trkseg></trk>
   <trk><name>Čeršlina Hora</name><desc>cerslina-hora-herlany-gejzir</desc><trkseg>
     <trkpt lat="48.800287" lon="21.476848"><ele>377</ele></trkpt>
-    <trkpt lat="48.801089" lon="21.478061"><ele>375</ele></trkpt>
-    <trkpt lat="48.800972" lon="21.478204"><ele>379</ele></trkpt>
+    <trkpt lat="48.800685" lon="21.477444"><ele>380</ele></trkpt>
+    <trkpt lat="48.800530" lon="21.477681"><ele>382</ele></trkpt>
+    <trkpt lat="48.800814" lon="21.477969"><ele>380</ele></trkpt>
     <trkpt lat="48.801183" lon="21.478617"><ele>382</ele></trkpt>
     <trkpt lat="48.801091" lon="21.479638"><ele>392</ele></trkpt>
     <trkpt lat="48.801007" lon="21.479899"><ele>397</ele></trkpt>
@@ -541,8 +542,9 @@
     <trkpt lat="48.801007" lon="21.479899"><ele>397</ele></trkpt>
     <trkpt lat="48.801091" lon="21.479638"><ele>392</ele></trkpt>
     <trkpt lat="48.801183" lon="21.478617"><ele>382</ele></trkpt>
-    <trkpt lat="48.800972" lon="21.478204"><ele>379</ele></trkpt>
-    <trkpt lat="48.801089" lon="21.478061"><ele>375</ele></trkpt>
+    <trkpt lat="48.800814" lon="21.477969"><ele>380</ele></trkpt>
+    <trkpt lat="48.800530" lon="21.477681"><ele>382</ele></trkpt>
+    <trkpt lat="48.800685" lon="21.477444"><ele>380</ele></trkpt>
     <trkpt lat="48.800287" lon="21.476848"><ele>377</ele></trkpt>
   </trkseg></trk>
   <trk><name>Čeršlina Hora</name><desc>cerslina-hora-juskova-vola</desc><trkseg>

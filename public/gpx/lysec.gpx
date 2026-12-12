@@ -233,7 +233,8 @@
   <trk><name>Lysec</name><desc>lysec-chata-lysec</desc><trkseg>
     <trkpt lat="49.012053" lon="19.030696"><ele>590</ele></trkpt>
     <trkpt lat="49.012096" lon="19.032158"><ele>601</ele></trkpt>
-    <trkpt lat="49.012160" lon="19.032683"><ele>601</ele></trkpt>
+    <trkpt lat="49.012151" lon="19.032785"><ele>600</ele></trkpt>
+    <trkpt lat="49.012200" lon="19.032889"><ele>599</ele></trkpt>
     <trkpt lat="49.012417" lon="19.033863"><ele>603</ele></trkpt>
     <trkpt lat="49.012648" lon="19.034623"><ele>604</ele></trkpt>
     <trkpt lat="49.013073" lon="19.035832"><ele>601</ele></trkpt>
@@ -377,7 +378,8 @@
     <trkpt lat="49.013073" lon="19.035832"><ele>601</ele></trkpt>
     <trkpt lat="49.012648" lon="19.034623"><ele>604</ele></trkpt>
     <trkpt lat="49.012417" lon="19.033863"><ele>603</ele></trkpt>
-    <trkpt lat="49.012160" lon="19.032683"><ele>601</ele></trkpt>
+    <trkpt lat="49.012200" lon="19.032889"><ele>599</ele></trkpt>
+    <trkpt lat="49.012151" lon="19.032785"><ele>600</ele></trkpt>
     <trkpt lat="49.012096" lon="19.032158"><ele>601</ele></trkpt>
     <trkpt lat="49.012053" lon="19.030696"><ele>590</ele></trkpt>
   </trkseg></trk>

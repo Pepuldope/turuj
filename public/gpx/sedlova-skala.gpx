@@ -16,11 +16,17 @@
     <trkpt lat="48.425385" lon="18.636568"><ele>250</ele></trkpt>
     <trkpt lat="48.425694" lon="18.635896"><ele>254</ele></trkpt>
     <trkpt lat="48.426321" lon="18.635091"><ele>260</ele></trkpt>
-    <trkpt lat="48.426644" lon="18.634521"><ele>265</ele></trkpt>
-    <trkpt lat="48.426673" lon="18.634560"><ele>265</ele></trkpt>
-    <trkpt lat="48.426822" lon="18.634300"><ele>267</ele></trkpt>
-    <trkpt lat="48.427024" lon="18.634327"><ele>268</ele></trkpt>
-    <trkpt lat="48.427235" lon="18.634148"><ele>270</ele></trkpt>
+    <trkpt lat="48.426743" lon="18.634347"><ele>266</ele></trkpt>
+    <trkpt lat="48.426829" lon="18.634061"><ele>267</ele></trkpt>
+    <trkpt lat="48.426920" lon="18.634098"><ele>267</ele></trkpt>
+    <trkpt lat="48.426912" lon="18.634159"><ele>267</ele></trkpt>
+    <trkpt lat="48.427026" lon="18.634257"><ele>268</ele></trkpt>
+    <trkpt lat="48.427090" lon="18.634245"><ele>268</ele></trkpt>
+    <trkpt lat="48.427207" lon="18.634107"><ele>270</ele></trkpt>
+    <trkpt lat="48.428346" lon="18.631911"><ele>288</ele></trkpt>
+    <trkpt lat="48.428648" lon="18.631402"><ele>292</ele></trkpt>
+    <trkpt lat="48.428640" lon="18.631310"><ele>292</ele></trkpt>
+    <trkpt lat="48.428679" lon="18.631271"><ele>292</ele></trkpt>
     <trkpt lat="48.428717" lon="18.631343"><ele>292</ele></trkpt>
     <trkpt lat="48.429528" lon="18.629932"><ele>304</ele></trkpt>
     <trkpt lat="48.429945" lon="18.629348"><ele>307</ele></trkpt>
@@ -200,11 +206,17 @@
     <trkpt lat="48.429945" lon="18.629348"><ele>307</ele></trkpt>
     <trkpt lat="48.429528" lon="18.629932"><ele>304</ele></trkpt>
     <trkpt lat="48.428717" lon="18.631343"><ele>292</ele></trkpt>
-    <trkpt lat="48.427235" lon="18.634148"><ele>270</ele></trkpt>
-    <trkpt lat="48.427024" lon="18.634327"><ele>268</ele></trkpt>
-    <trkpt lat="48.426822" lon="18.634300"><ele>267</ele></trkpt>
-    <trkpt lat="48.426673" lon="18.634560"><ele>265</ele></trkpt>
-    <trkpt lat="48.426644" lon="18.634521"><ele>265</ele></trkpt>
+    <trkpt lat="48.428679" lon="18.631271"><ele>292</ele></trkpt>
+    <trkpt lat="48.428640" lon="18.631310"><ele>292</ele></trkpt>
+    <trkpt lat="48.428648" lon="18.631402"><ele>292</ele></trkpt>
+    <trkpt lat="48.428346" lon="18.631911"><ele>288</ele></trkpt>
+    <trkpt lat="48.427207" lon="18.634107"><ele>270</ele></trkpt>
+    <trkpt lat="48.427090" lon="18.634245"><ele>268</ele></trkpt>
+    <trkpt lat="48.427026" lon="18.634257"><ele>268</ele></trkpt>
+    <trkpt lat="48.426912" lon="18.634159"><ele>267</ele></trkpt>
+    <trkpt lat="48.426920" lon="18.634098"><ele>267</ele></trkpt>
+    <trkpt lat="48.426829" lon="18.634061"><ele>267</ele></trkpt>
+    <trkpt lat="48.426743" lon="18.634347"><ele>266</ele></trkpt>
     <trkpt lat="48.426321" lon="18.635091"><ele>260</ele></trkpt>
     <trkpt lat="48.425694" lon="18.635896"><ele>254</ele></trkpt>
     <trkpt lat="48.425385" lon="18.636568"><ele>250</ele></trkpt>
@@ -222,8 +234,14 @@
   </trkseg></trk>
   <trk><name>Sedlová skala</name><desc>sedlova-skala-stara-huta</desc><trkseg>
     <trkpt lat="48.424819" lon="18.576190"><ele>454</ele></trkpt>
-    <trkpt lat="48.425391" lon="18.574872"><ele>462</ele></trkpt>
-    <trkpt lat="48.425433" lon="18.574587"><ele>462</ele></trkpt>
+    <trkpt lat="48.425245" lon="18.575209"><ele>462</ele></trkpt>
+    <trkpt lat="48.425189" lon="18.575547"><ele>462</ele></trkpt>
+    <trkpt lat="48.425282" lon="18.575588"><ele>461</ele></trkpt>
+    <trkpt lat="48.425480" lon="18.575784"><ele>472</ele></trkpt>
+    <trkpt lat="48.425523" lon="18.575456"><ele>473</ele></trkpt>
+    <trkpt lat="48.425623" lon="18.575148"><ele>473</ele></trkpt>
+    <trkpt lat="48.425641" lon="18.574980"><ele>472</ele></trkpt>
+    <trkpt lat="48.425612" lon="18.574638"><ele>464</ele></trkpt>
     <trkpt lat="48.425530" lon="18.574552"><ele>462</ele></trkpt>
     <trkpt lat="48.425750" lon="18.574273"><ele>468</ele></trkpt>
     <trkpt lat="48.425854" lon="18.574254"><ele>472</ele></trkpt>
@@ -417,8 +435,14 @@
     <trkpt lat="48.425854" lon="18.574254"><ele>472</ele></trkpt>
     <trkpt lat="48.425750" lon="18.574273"><ele>468</ele></trkpt>
     <trkpt lat="48.425530" lon="18.574552"><ele>462</ele></trkpt>
-    <trkpt lat="48.425433" lon="18.574587"><ele>462</ele></trkpt>
-    <trkpt lat="48.425391" lon="18.574872"><ele>462</ele></trkpt>
+    <trkpt lat="48.425612" lon="18.574638"><ele>464</ele></trkpt>
+    <trkpt lat="48.425641" lon="18.574980"><ele>472</ele></trkpt>
+    <trkpt lat="48.425623" lon="18.575148"><ele>473</ele></trkpt>
+    <trkpt lat="48.425523" lon="18.575456"><ele>473</ele></trkpt>
+    <trkpt lat="48.425480" lon="18.575784"><ele>472</ele></trkpt>
+    <trkpt lat="48.425282" lon="18.575588"><ele>461</ele></trkpt>
+    <trkpt lat="48.425189" lon="18.575547"><ele>462</ele></trkpt>
+    <trkpt lat="48.425245" lon="18.575209"><ele>462</ele></trkpt>
     <trkpt lat="48.424819" lon="18.576190"><ele>454</ele></trkpt>
   </trkseg></trk>
   <trk><name>Sedlová skala</name><desc>sedlova-skala-velka-lehota</desc><trkseg>

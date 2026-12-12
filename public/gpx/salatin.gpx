@@ -464,17 +464,16 @@
   </trkseg></trk>
   <trk><name>Salatín</name><desc>salatin-pod-spalenou-ina-cesta</desc><trkseg>
     <trkpt lat="49.238660" lon="19.713286"><ele>1036</ele></trkpt>
-    <trkpt lat="49.238726" lon="19.714056"><ele>1031</ele></trkpt>
-    <trkpt lat="49.238155" lon="19.714166"><ele>1033</ele></trkpt>
-    <trkpt lat="49.237916" lon="19.714168"><ele>1035</ele></trkpt>
-    <trkpt lat="49.237889" lon="19.713824"><ele>1034</ele></trkpt>
-    <trkpt lat="49.237743" lon="19.713715"><ele>1035</ele></trkpt>
-    <trkpt lat="49.237681" lon="19.713611"><ele>1036</ele></trkpt>
-    <trkpt lat="49.237544" lon="19.713479"><ele>1037</ele></trkpt>
-    <trkpt lat="49.237212" lon="19.713470"><ele>1043</ele></trkpt>
-    <trkpt lat="49.237012" lon="19.713556"><ele>1044</ele></trkpt>
-    <trkpt lat="49.236865" lon="19.713687"><ele>1045</ele></trkpt>
-    <trkpt lat="49.236756" lon="19.713701"><ele>1046</ele></trkpt>
+    <trkpt lat="49.238611" lon="19.713142"><ele>1044</ele></trkpt>
+    <trkpt lat="49.238548" lon="19.713107"><ele>1047</ele></trkpt>
+    <trkpt lat="49.238116" lon="19.713166"><ele>1050</ele></trkpt>
+    <trkpt lat="49.238025" lon="19.713079"><ele>1055</ele></trkpt>
+    <trkpt lat="49.237755" lon="19.713013"><ele>1057</ele></trkpt>
+    <trkpt lat="49.237569" lon="19.713061"><ele>1056</ele></trkpt>
+    <trkpt lat="49.237362" lon="19.713241"><ele>1048</ele></trkpt>
+    <trkpt lat="49.236463" lon="19.713480"><ele>1062</ele></trkpt>
+    <trkpt lat="49.236208" lon="19.713601"><ele>1064</ele></trkpt>
+    <trkpt lat="49.236273" lon="19.713914"><ele>1054</ele></trkpt>
     <trkpt lat="49.236058" lon="19.714018"><ele>1057</ele></trkpt>
     <trkpt lat="49.235977" lon="19.713902"><ele>1059</ele></trkpt>
     <trkpt lat="49.235451" lon="19.713725"><ele>1072</ele></trkpt>
@@ -852,17 +851,16 @@
     <trkpt lat="49.235451" lon="19.713725"><ele>1072</ele></trkpt>
     <trkpt lat="49.235977" lon="19.713902"><ele>1059</ele></trkpt>
     <trkpt lat="49.236058" lon="19.714018"><ele>1057</ele></trkpt>
-    <trkpt lat="49.236756" lon="19.713701"><ele>1046</ele></trkpt>
-    <trkpt lat="49.236865" lon="19.713687"><ele>1045</ele></trkpt>
-    <trkpt lat="49.237012" lon="19.713556"><ele>1044</ele></trkpt>
-    <trkpt lat="49.237212" lon="19.713470"><ele>1043</ele></trkpt>
-    <trkpt lat="49.237544" lon="19.713479"><ele>1037</ele></trkpt>
-    <trkpt lat="49.237681" lon="19.713611"><ele>1036</ele></trkpt>
-    <trkpt lat="49.237743" lon="19.713715"><ele>1035</ele></trkpt>
-    <trkpt lat="49.237889" lon="19.713824"><ele>1034</ele></trkpt>
-    <trkpt lat="49.237916" lon="19.714168"><ele>1035</ele></trkpt>
-    <trkpt lat="49.238155" lon="19.714166"><ele>1033</ele></trkpt>
-    <trkpt lat="49.238726" lon="19.714056"><ele>1031</ele></trkpt>
+    <trkpt lat="49.236273" lon="19.713914"><ele>1054</ele></trkpt>
+    <trkpt lat="49.236208" lon="19.713601"><ele>1064</ele></trkpt>
+    <trkpt lat="49.236463" lon="19.713480"><ele>1062</ele></trkpt>
+    <trkpt lat="49.237362" lon="19.713241"><ele>1048</ele></trkpt>
+    <trkpt lat="49.237569" lon="19.713061"><ele>1056</ele></trkpt>
+    <trkpt lat="49.237755" lon="19.713013"><ele>1057</ele></trkpt>
+    <trkpt lat="49.238025" lon="19.713079"><ele>1055</ele></trkpt>
+    <trkpt lat="49.238116" lon="19.713166"><ele>1050</ele></trkpt>
+    <trkpt lat="49.238548" lon="19.713107"><ele>1047</ele></trkpt>
+    <trkpt lat="49.238611" lon="19.713142"><ele>1044</ele></trkpt>
     <trkpt lat="49.238660" lon="19.713286"><ele>1036</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -84,10 +84,17 @@
   </trkseg></trk>
   <trk><name>Rozhľadňa Lipky</name><desc>rozhladna-lipky-smrdaky-nam</desc><trkseg>
     <trkpt lat="48.721619" lon="17.303247"><ele>237</ele></trkpt>
-    <trkpt lat="48.722110" lon="17.302673"><ele>241</ele></trkpt>
-    <trkpt lat="48.722400" lon="17.301893"><ele>244</ele></trkpt>
-    <trkpt lat="48.722885" lon="17.300995"><ele>247</ele></trkpt>
-    <trkpt lat="48.722940" lon="17.300805"><ele>248</ele></trkpt>
+    <trkpt lat="48.721574" lon="17.303267"><ele>237</ele></trkpt>
+    <trkpt lat="48.721560" lon="17.303349"><ele>237</ele></trkpt>
+    <trkpt lat="48.721641" lon="17.303336"><ele>237</ele></trkpt>
+    <trkpt lat="48.721845" lon="17.303057"><ele>239</ele></trkpt>
+    <trkpt lat="48.722253" lon="17.302697"><ele>241</ele></trkpt>
+    <trkpt lat="48.722327" lon="17.302580"><ele>241</ele></trkpt>
+    <trkpt lat="48.722371" lon="17.302493"><ele>241</ele></trkpt>
+    <trkpt lat="48.722328" lon="17.302349"><ele>242</ele></trkpt>
+    <trkpt lat="48.722382" lon="17.302058"><ele>243</ele></trkpt>
+    <trkpt lat="48.722914" lon="17.301037"><ele>247</ele></trkpt>
+    <trkpt lat="48.722972" lon="17.300722"><ele>248</ele></trkpt>
     <trkpt lat="48.722926" lon="17.300666"><ele>248</ele></trkpt>
     <trkpt lat="48.723121" lon="17.300474"><ele>249</ele></trkpt>
     <trkpt lat="48.724068" lon="17.299774"><ele>253</ele></trkpt>
@@ -219,10 +226,17 @@
     <trkpt lat="48.724068" lon="17.299774"><ele>253</ele></trkpt>
     <trkpt lat="48.723121" lon="17.300474"><ele>249</ele></trkpt>
     <trkpt lat="48.722926" lon="17.300666"><ele>248</ele></trkpt>
-    <trkpt lat="48.722940" lon="17.300805"><ele>248</ele></trkpt>
-    <trkpt lat="48.722885" lon="17.300995"><ele>247</ele></trkpt>
-    <trkpt lat="48.722400" lon="17.301893"><ele>244</ele></trkpt>
-    <trkpt lat="48.722110" lon="17.302673"><ele>241</ele></trkpt>
+    <trkpt lat="48.722972" lon="17.300722"><ele>248</ele></trkpt>
+    <trkpt lat="48.722914" lon="17.301037"><ele>247</ele></trkpt>
+    <trkpt lat="48.722382" lon="17.302058"><ele>243</ele></trkpt>
+    <trkpt lat="48.722328" lon="17.302349"><ele>242</ele></trkpt>
+    <trkpt lat="48.722371" lon="17.302493"><ele>241</ele></trkpt>
+    <trkpt lat="48.722327" lon="17.302580"><ele>241</ele></trkpt>
+    <trkpt lat="48.722253" lon="17.302697"><ele>241</ele></trkpt>
+    <trkpt lat="48.721845" lon="17.303057"><ele>239</ele></trkpt>
+    <trkpt lat="48.721641" lon="17.303336"><ele>237</ele></trkpt>
+    <trkpt lat="48.721560" lon="17.303349"><ele>237</ele></trkpt>
+    <trkpt lat="48.721574" lon="17.303267"><ele>237</ele></trkpt>
     <trkpt lat="48.721619" lon="17.303247"><ele>237</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -155,13 +155,18 @@
   <trk><name>Nízka hora</name><desc>nizka-hora-forbasy-stanica</desc><trkseg>
     <trkpt lat="49.295888" lon="20.620625"><ele>545</ele></trkpt>
     <trkpt lat="49.295841" lon="20.620688"><ele>545</ele></trkpt>
-    <trkpt lat="49.295930" lon="20.621615"><ele>544</ele></trkpt>
-    <trkpt lat="49.295922" lon="20.621945"><ele>543</ele></trkpt>
-    <trkpt lat="49.296011" lon="20.622790"><ele>543</ele></trkpt>
-    <trkpt lat="49.296234" lon="20.624178"><ele>542</ele></trkpt>
-    <trkpt lat="49.296229" lon="20.624503"><ele>542</ele></trkpt>
-    <trkpt lat="49.296105" lon="20.624508"><ele>542</ele></trkpt>
-    <trkpt lat="49.295660" lon="20.624692"><ele>546</ele></trkpt>
+    <trkpt lat="49.295657" lon="20.618909"><ele>543</ele></trkpt>
+    <trkpt lat="49.295719" lon="20.618451"><ele>543</ele></trkpt>
+    <trkpt lat="49.295697" lon="20.618311"><ele>542</ele></trkpt>
+    <trkpt lat="49.295575" lon="20.618190"><ele>543</ele></trkpt>
+    <trkpt lat="49.295232" lon="20.618230"><ele>546</ele></trkpt>
+    <trkpt lat="49.295496" lon="20.620241"><ele>546</ele></trkpt>
+    <trkpt lat="49.295596" lon="20.621493"><ele>546</ele></trkpt>
+    <trkpt lat="49.295720" lon="20.622295"><ele>546</ele></trkpt>
+    <trkpt lat="49.295844" lon="20.623701"><ele>544</ele></trkpt>
+    <trkpt lat="49.295859" lon="20.624017"><ele>543</ele></trkpt>
+    <trkpt lat="49.295831" lon="20.624599"><ele>544</ele></trkpt>
+    <trkpt lat="49.295498" lon="20.624799"><ele>547</ele></trkpt>
     <trkpt lat="49.294785" lon="20.625329"><ele>553</ele></trkpt>
     <trkpt lat="49.294575" lon="20.625424"><ele>556</ele></trkpt>
     <trkpt lat="49.293728" lon="20.626102"><ele>565</ele></trkpt>
@@ -309,13 +314,18 @@
     <trkpt lat="49.293728" lon="20.626102"><ele>565</ele></trkpt>
     <trkpt lat="49.294575" lon="20.625424"><ele>556</ele></trkpt>
     <trkpt lat="49.294785" lon="20.625329"><ele>553</ele></trkpt>
-    <trkpt lat="49.295660" lon="20.624692"><ele>546</ele></trkpt>
-    <trkpt lat="49.296105" lon="20.624508"><ele>542</ele></trkpt>
-    <trkpt lat="49.296229" lon="20.624503"><ele>542</ele></trkpt>
-    <trkpt lat="49.296234" lon="20.624178"><ele>542</ele></trkpt>
-    <trkpt lat="49.296011" lon="20.622790"><ele>543</ele></trkpt>
-    <trkpt lat="49.295922" lon="20.621945"><ele>543</ele></trkpt>
-    <trkpt lat="49.295930" lon="20.621615"><ele>544</ele></trkpt>
+    <trkpt lat="49.295498" lon="20.624799"><ele>547</ele></trkpt>
+    <trkpt lat="49.295831" lon="20.624599"><ele>544</ele></trkpt>
+    <trkpt lat="49.295859" lon="20.624017"><ele>543</ele></trkpt>
+    <trkpt lat="49.295844" lon="20.623701"><ele>544</ele></trkpt>
+    <trkpt lat="49.295720" lon="20.622295"><ele>546</ele></trkpt>
+    <trkpt lat="49.295596" lon="20.621493"><ele>546</ele></trkpt>
+    <trkpt lat="49.295496" lon="20.620241"><ele>546</ele></trkpt>
+    <trkpt lat="49.295232" lon="20.618230"><ele>546</ele></trkpt>
+    <trkpt lat="49.295575" lon="20.618190"><ele>543</ele></trkpt>
+    <trkpt lat="49.295697" lon="20.618311"><ele>542</ele></trkpt>
+    <trkpt lat="49.295719" lon="20.618451"><ele>543</ele></trkpt>
+    <trkpt lat="49.295657" lon="20.618909"><ele>543</ele></trkpt>
     <trkpt lat="49.295841" lon="20.620688"><ele>545</ele></trkpt>
     <trkpt lat="49.295888" lon="20.620625"><ele>545</ele></trkpt>
   </trkseg></trk>

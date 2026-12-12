@@ -3,11 +3,22 @@
   <metadata><name>Malá Chochuľa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Malá Chochuľa</name><desc>mala-chochula</desc><trkseg>
     <trkpt lat="48.889919" lon="19.283276"><ele>820</ele></trkpt>
-    <trkpt lat="48.889711" lon="19.283541"><ele>827</ele></trkpt>
-    <trkpt lat="48.889404" lon="19.284070"><ele>833</ele></trkpt>
-    <trkpt lat="48.888598" lon="19.285059"><ele>837</ele></trkpt>
-    <trkpt lat="48.887307" lon="19.285485"><ele>859</ele></trkpt>
-    <trkpt lat="48.886934" lon="19.285701"><ele>861</ele></trkpt>
+    <trkpt lat="48.889507" lon="19.283863"><ele>832</ele></trkpt>
+    <trkpt lat="48.889346" lon="19.283775"><ele>839</ele></trkpt>
+    <trkpt lat="48.889345" lon="19.283715"><ele>840</ele></trkpt>
+    <trkpt lat="48.889221" lon="19.283821"><ele>844</ele></trkpt>
+    <trkpt lat="48.889278" lon="19.283655"><ele>844</ele></trkpt>
+    <trkpt lat="48.889251" lon="19.283313"><ele>854</ele></trkpt>
+    <trkpt lat="48.889208" lon="19.283391"><ele>855</ele></trkpt>
+    <trkpt lat="48.889108" lon="19.282938"><ele>866</ele></trkpt>
+    <trkpt lat="48.889069" lon="19.283090"><ele>869</ele></trkpt>
+    <trkpt lat="48.888853" lon="19.283563"><ele>878</ele></trkpt>
+    <trkpt lat="48.888786" lon="19.283858"><ele>877</ele></trkpt>
+    <trkpt lat="48.888538" lon="19.284372"><ele>876</ele></trkpt>
+    <trkpt lat="48.888248" lon="19.284647"><ele>875</ele></trkpt>
+    <trkpt lat="48.887082" lon="19.285379"><ele>865</ele></trkpt>
+    <trkpt lat="48.886787" lon="19.285674"><ele>865</ele></trkpt>
+    <trkpt lat="48.886764" lon="19.285823"><ele>862</ele></trkpt>
     <trkpt lat="48.886106" lon="19.286276"><ele>862</ele></trkpt>
     <trkpt lat="48.885815" lon="19.286191"><ele>866</ele></trkpt>
     <trkpt lat="48.885522" lon="19.286201"><ele>879</ele></trkpt>
@@ -509,11 +520,22 @@
     <trkpt lat="48.885522" lon="19.286201"><ele>879</ele></trkpt>
     <trkpt lat="48.885815" lon="19.286191"><ele>866</ele></trkpt>
     <trkpt lat="48.886106" lon="19.286276"><ele>862</ele></trkpt>
-    <trkpt lat="48.886934" lon="19.285701"><ele>861</ele></trkpt>
-    <trkpt lat="48.887307" lon="19.285485"><ele>859</ele></trkpt>
-    <trkpt lat="48.888598" lon="19.285059"><ele>837</ele></trkpt>
-    <trkpt lat="48.889404" lon="19.284070"><ele>833</ele></trkpt>
-    <trkpt lat="48.889711" lon="19.283541"><ele>827</ele></trkpt>
+    <trkpt lat="48.886764" lon="19.285823"><ele>862</ele></trkpt>
+    <trkpt lat="48.886787" lon="19.285674"><ele>865</ele></trkpt>
+    <trkpt lat="48.887082" lon="19.285379"><ele>865</ele></trkpt>
+    <trkpt lat="48.888248" lon="19.284647"><ele>875</ele></trkpt>
+    <trkpt lat="48.888538" lon="19.284372"><ele>876</ele></trkpt>
+    <trkpt lat="48.888786" lon="19.283858"><ele>877</ele></trkpt>
+    <trkpt lat="48.888853" lon="19.283563"><ele>878</ele></trkpt>
+    <trkpt lat="48.889069" lon="19.283090"><ele>869</ele></trkpt>
+    <trkpt lat="48.889108" lon="19.282938"><ele>866</ele></trkpt>
+    <trkpt lat="48.889208" lon="19.283391"><ele>855</ele></trkpt>
+    <trkpt lat="48.889251" lon="19.283313"><ele>854</ele></trkpt>
+    <trkpt lat="48.889278" lon="19.283655"><ele>844</ele></trkpt>
+    <trkpt lat="48.889221" lon="19.283821"><ele>844</ele></trkpt>
+    <trkpt lat="48.889345" lon="19.283715"><ele>840</ele></trkpt>
+    <trkpt lat="48.889346" lon="19.283775"><ele>839</ele></trkpt>
+    <trkpt lat="48.889507" lon="19.283863"><ele>832</ele></trkpt>
     <trkpt lat="48.889919" lon="19.283276"><ele>820</ele></trkpt>
   </trkseg></trk>
   <trk><name>Malá Chochuľa</name><desc>mala-chochula-liptovska-luzna-penzion</desc><trkseg>

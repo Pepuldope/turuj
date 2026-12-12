@@ -3,9 +3,19 @@
   <metadata><name>Horný diel</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Horný diel</name><desc>horny-diel</desc><trkseg>
     <trkpt lat="48.807353" lon="19.133659"><ele>703</ele></trkpt>
-    <trkpt lat="48.807342" lon="19.133605"><ele>703</ele></trkpt>
-    <trkpt lat="48.807251" lon="19.133654"><ele>702</ele></trkpt>
+    <trkpt lat="48.807416" lon="19.133626"><ele>703</ele></trkpt>
+    <trkpt lat="48.807426" lon="19.133539"><ele>703</ele></trkpt>
+    <trkpt lat="48.807490" lon="19.133498"><ele>704</ele></trkpt>
+    <trkpt lat="48.807439" lon="19.133317"><ele>703</ele></trkpt>
+    <trkpt lat="48.807395" lon="19.133342"><ele>703</ele></trkpt>
+    <trkpt lat="48.807361" lon="19.133133"><ele>702</ele></trkpt>
+    <trkpt lat="48.807204" lon="19.133105"><ele>702</ele></trkpt>
+    <trkpt lat="48.807164" lon="19.133037"><ele>701</ele></trkpt>
+    <trkpt lat="48.807124" lon="19.133078"><ele>702</ele></trkpt>
+    <trkpt lat="48.806943" lon="19.132868"><ele>697</ele></trkpt>
+    <trkpt lat="48.806914" lon="19.132876"><ele>699</ele></trkpt>
     <trkpt lat="48.807012" lon="19.133102"><ele>702</ele></trkpt>
+    <trkpt lat="48.806982" lon="19.133084"><ele>702</ele></trkpt>
     <trkpt lat="48.806610" lon="19.132506"><ele>701</ele></trkpt>
     <trkpt lat="48.805931" lon="19.131821"><ele>722</ele></trkpt>
     <trkpt lat="48.805789" lon="19.131768"><ele>726</ele></trkpt>
@@ -97,9 +107,19 @@
     <trkpt lat="48.805789" lon="19.131768"><ele>726</ele></trkpt>
     <trkpt lat="48.805931" lon="19.131821"><ele>722</ele></trkpt>
     <trkpt lat="48.806610" lon="19.132506"><ele>701</ele></trkpt>
+    <trkpt lat="48.806982" lon="19.133084"><ele>702</ele></trkpt>
     <trkpt lat="48.807012" lon="19.133102"><ele>702</ele></trkpt>
-    <trkpt lat="48.807251" lon="19.133654"><ele>702</ele></trkpt>
-    <trkpt lat="48.807342" lon="19.133605"><ele>703</ele></trkpt>
+    <trkpt lat="48.806914" lon="19.132876"><ele>699</ele></trkpt>
+    <trkpt lat="48.806943" lon="19.132868"><ele>697</ele></trkpt>
+    <trkpt lat="48.807124" lon="19.133078"><ele>702</ele></trkpt>
+    <trkpt lat="48.807164" lon="19.133037"><ele>701</ele></trkpt>
+    <trkpt lat="48.807204" lon="19.133105"><ele>702</ele></trkpt>
+    <trkpt lat="48.807361" lon="19.133133"><ele>702</ele></trkpt>
+    <trkpt lat="48.807395" lon="19.133342"><ele>703</ele></trkpt>
+    <trkpt lat="48.807439" lon="19.133317"><ele>703</ele></trkpt>
+    <trkpt lat="48.807490" lon="19.133498"><ele>704</ele></trkpt>
+    <trkpt lat="48.807426" lon="19.133539"><ele>703</ele></trkpt>
+    <trkpt lat="48.807416" lon="19.133626"><ele>703</ele></trkpt>
     <trkpt lat="48.807353" lon="19.133659"><ele>703</ele></trkpt>
   </trkseg></trk>
   <trk><name>Horný diel</name><desc>horny-diel-pansky-diel</desc><trkseg>
@@ -422,10 +442,13 @@
   </trkseg></trk>
   <trk><name>Horný diel</name><desc>horny-diel-spania-dolina-ina-cesta</desc><trkseg>
     <trkpt lat="48.807353" lon="19.133659"><ele>703</ele></trkpt>
-    <trkpt lat="48.807332" lon="19.133552"><ele>703</ele></trkpt>
-    <trkpt lat="48.807567" lon="19.133452"><ele>703</ele></trkpt>
-    <trkpt lat="48.807685" lon="19.133320"><ele>703</ele></trkpt>
+    <trkpt lat="48.807416" lon="19.133626"><ele>703</ele></trkpt>
+    <trkpt lat="48.807463" lon="19.133653"><ele>703</ele></trkpt>
+    <trkpt lat="48.807612" lon="19.133570"><ele>703</ele></trkpt>
+    <trkpt lat="48.807629" lon="19.133649"><ele>703</ele></trkpt>
+    <trkpt lat="48.807696" lon="19.133605"><ele>702</ele></trkpt>
     <trkpt lat="48.807729" lon="19.133503"><ele>702</ele></trkpt>
+    <trkpt lat="48.807773" lon="19.133501"><ele>702</ele></trkpt>
     <trkpt lat="48.807920" lon="19.133570"><ele>704</ele></trkpt>
     <trkpt lat="48.807967" lon="19.133708"><ele>706</ele></trkpt>
     <trkpt lat="48.807933" lon="19.133781"><ele>707</ele></trkpt>
@@ -655,10 +678,13 @@
     <trkpt lat="48.807933" lon="19.133781"><ele>707</ele></trkpt>
     <trkpt lat="48.807967" lon="19.133708"><ele>706</ele></trkpt>
     <trkpt lat="48.807920" lon="19.133570"><ele>704</ele></trkpt>
+    <trkpt lat="48.807773" lon="19.133501"><ele>702</ele></trkpt>
     <trkpt lat="48.807729" lon="19.133503"><ele>702</ele></trkpt>
-    <trkpt lat="48.807685" lon="19.133320"><ele>703</ele></trkpt>
-    <trkpt lat="48.807567" lon="19.133452"><ele>703</ele></trkpt>
-    <trkpt lat="48.807332" lon="19.133552"><ele>703</ele></trkpt>
+    <trkpt lat="48.807696" lon="19.133605"><ele>702</ele></trkpt>
+    <trkpt lat="48.807629" lon="19.133649"><ele>703</ele></trkpt>
+    <trkpt lat="48.807612" lon="19.133570"><ele>703</ele></trkpt>
+    <trkpt lat="48.807463" lon="19.133653"><ele>703</ele></trkpt>
+    <trkpt lat="48.807416" lon="19.133626"><ele>703</ele></trkpt>
     <trkpt lat="48.807353" lon="19.133659"><ele>703</ele></trkpt>
   </trkseg></trk>
 </gpx>

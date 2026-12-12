@@ -3,9 +3,15 @@
   <metadata><name>Svíbik</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Svíbik</name><desc>svibik</desc><trkseg>
     <trkpt lat="48.926257" lon="20.920645"><ele>361</ele></trkpt>
-    <trkpt lat="48.926491" lon="20.919498"><ele>364</ele></trkpt>
-    <trkpt lat="48.926572" lon="20.919273"><ele>365</ele></trkpt>
-    <trkpt lat="48.926764" lon="20.918875"><ele>365</ele></trkpt>
+    <trkpt lat="48.926134" lon="20.921400"><ele>363</ele></trkpt>
+    <trkpt lat="48.926506" lon="20.921538"><ele>367</ele></trkpt>
+    <trkpt lat="48.927210" lon="20.921342"><ele>376</ele></trkpt>
+    <trkpt lat="48.927282" lon="20.920367"><ele>373</ele></trkpt>
+    <trkpt lat="48.927292" lon="20.919742"><ele>372</ele></trkpt>
+    <trkpt lat="48.927360" lon="20.919050"><ele>371</ele></trkpt>
+    <trkpt lat="48.927410" lon="20.918856"><ele>371</ele></trkpt>
+    <trkpt lat="48.927430" lon="20.918295"><ele>369</ele></trkpt>
+    <trkpt lat="48.927399" lon="20.918174"><ele>369</ele></trkpt>
     <trkpt lat="48.927285" lon="20.918053"><ele>368</ele></trkpt>
     <trkpt lat="48.927439" lon="20.917714"><ele>369</ele></trkpt>
     <trkpt lat="48.927771" lon="20.917545"><ele>371</ele></trkpt>
@@ -119,9 +125,15 @@
     <trkpt lat="48.927771" lon="20.917545"><ele>371</ele></trkpt>
     <trkpt lat="48.927439" lon="20.917714"><ele>369</ele></trkpt>
     <trkpt lat="48.927285" lon="20.918053"><ele>368</ele></trkpt>
-    <trkpt lat="48.926764" lon="20.918875"><ele>365</ele></trkpt>
-    <trkpt lat="48.926572" lon="20.919273"><ele>365</ele></trkpt>
-    <trkpt lat="48.926491" lon="20.919498"><ele>364</ele></trkpt>
+    <trkpt lat="48.927399" lon="20.918174"><ele>369</ele></trkpt>
+    <trkpt lat="48.927430" lon="20.918295"><ele>369</ele></trkpt>
+    <trkpt lat="48.927410" lon="20.918856"><ele>371</ele></trkpt>
+    <trkpt lat="48.927360" lon="20.919050"><ele>371</ele></trkpt>
+    <trkpt lat="48.927292" lon="20.919742"><ele>372</ele></trkpt>
+    <trkpt lat="48.927282" lon="20.920367"><ele>373</ele></trkpt>
+    <trkpt lat="48.927210" lon="20.921342"><ele>376</ele></trkpt>
+    <trkpt lat="48.926506" lon="20.921538"><ele>367</ele></trkpt>
+    <trkpt lat="48.926134" lon="20.921400"><ele>363</ele></trkpt>
     <trkpt lat="48.926257" lon="20.920645"><ele>361</ele></trkpt>
   </trkseg></trk>
   <trk><name>Svíbik</name><desc>svibik-vojkovce</desc><trkseg>

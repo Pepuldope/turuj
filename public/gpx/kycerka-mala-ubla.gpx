@@ -2,23 +2,27 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Kýčerka (Ulič)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Kýčerka (Ulič)</name><desc>kycerka-mala-ubla</desc><trkseg>
-    <trkpt lat="48.965256" lon="22.420167"><ele>265</ele></trkpt>
-    <trkpt lat="48.965173" lon="22.420332"><ele>267</ele></trkpt>
-    <trkpt lat="48.964691" lon="22.420413"><ele>259</ele></trkpt>
-    <trkpt lat="48.964517" lon="22.421320"><ele>264</ele></trkpt>
-    <trkpt lat="48.964623" lon="22.421428"><ele>268</ele></trkpt>
-    <trkpt lat="48.963091" lon="22.424418"><ele>256</ele></trkpt>
-    <trkpt lat="48.962734" lon="22.425207"><ele>254</ele></trkpt>
-    <trkpt lat="48.962271" lon="22.425944"><ele>251</ele></trkpt>
-    <trkpt lat="48.962249" lon="22.426046"><ele>250</ele></trkpt>
-    <trkpt lat="48.962268" lon="22.426183"><ele>250</ele></trkpt>
+    <trkpt lat="48.965285" lon="22.419858"><ele>260</ele></trkpt>
+    <trkpt lat="48.964775" lon="22.420255"><ele>260</ele></trkpt>
+    <trkpt lat="48.964569" lon="22.420658"><ele>260</ele></trkpt>
+    <trkpt lat="48.964476" lon="22.420728"><ele>260</ele></trkpt>
+    <trkpt lat="48.964343" lon="22.420590"><ele>257</ele></trkpt>
+    <trkpt lat="48.964200" lon="22.420931"><ele>258</ele></trkpt>
+    <trkpt lat="48.963717" lon="22.420545"><ele>251</ele></trkpt>
+    <trkpt lat="48.962969" lon="22.420085"><ele>250</ele></trkpt>
+    <trkpt lat="48.962935" lon="22.420258"><ele>250</ele></trkpt>
+    <trkpt lat="48.962499" lon="22.421558"><ele>247</ele></trkpt>
+    <trkpt lat="48.960832" lon="22.424439"><ele>244</ele></trkpt>
+    <trkpt lat="48.961166" lon="22.425238"><ele>248</ele></trkpt>
+    <trkpt lat="48.961432" lon="22.425724"><ele>249</ele></trkpt>
+    <trkpt lat="48.961509" lon="22.425835"><ele>249</ele></trkpt>
     <trkpt lat="48.962097" lon="22.426340"><ele>249</ele></trkpt>
     <trkpt lat="48.962048" lon="22.426686"><ele>246</ele></trkpt>
     <trkpt lat="48.961939" lon="22.426940"><ele>246</ele></trkpt>
-    <trkpt lat="48.961196" lon="22.427830"><ele>245</ele></trkpt>
+    <trkpt lat="48.961296" lon="22.427718"><ele>246</ele></trkpt>
     <trkpt lat="48.960754" lon="22.428250"><ele>245</ele></trkpt>
-    <trkpt lat="48.960506" lon="22.428655"><ele>245</ele></trkpt>
-    <trkpt lat="48.960408" lon="22.428904"><ele>243</ele></trkpt>
+    <trkpt lat="48.960452" lon="22.428777"><ele>244</ele></trkpt>
+    <trkpt lat="48.960374" lon="22.429070"><ele>243</ele></trkpt>
     <trkpt lat="48.960333" lon="22.429423"><ele>242</ele></trkpt>
     <trkpt lat="48.960333" lon="22.430489"><ele>243</ele></trkpt>
     <trkpt lat="48.960294" lon="22.430908"><ele>243</ele></trkpt>
@@ -416,22 +420,26 @@
     <trkpt lat="48.960294" lon="22.430908"><ele>243</ele></trkpt>
     <trkpt lat="48.960333" lon="22.430489"><ele>243</ele></trkpt>
     <trkpt lat="48.960333" lon="22.429423"><ele>242</ele></trkpt>
-    <trkpt lat="48.960408" lon="22.428904"><ele>243</ele></trkpt>
-    <trkpt lat="48.960506" lon="22.428655"><ele>245</ele></trkpt>
+    <trkpt lat="48.960374" lon="22.429070"><ele>243</ele></trkpt>
+    <trkpt lat="48.960452" lon="22.428777"><ele>244</ele></trkpt>
     <trkpt lat="48.960754" lon="22.428250"><ele>245</ele></trkpt>
-    <trkpt lat="48.961196" lon="22.427830"><ele>245</ele></trkpt>
+    <trkpt lat="48.961296" lon="22.427718"><ele>246</ele></trkpt>
     <trkpt lat="48.961939" lon="22.426940"><ele>246</ele></trkpt>
     <trkpt lat="48.962048" lon="22.426686"><ele>246</ele></trkpt>
     <trkpt lat="48.962097" lon="22.426340"><ele>249</ele></trkpt>
-    <trkpt lat="48.962268" lon="22.426183"><ele>250</ele></trkpt>
-    <trkpt lat="48.962249" lon="22.426046"><ele>250</ele></trkpt>
-    <trkpt lat="48.962271" lon="22.425944"><ele>251</ele></trkpt>
-    <trkpt lat="48.962734" lon="22.425207"><ele>254</ele></trkpt>
-    <trkpt lat="48.963091" lon="22.424418"><ele>256</ele></trkpt>
-    <trkpt lat="48.964623" lon="22.421428"><ele>268</ele></trkpt>
-    <trkpt lat="48.964517" lon="22.421320"><ele>264</ele></trkpt>
-    <trkpt lat="48.964691" lon="22.420413"><ele>259</ele></trkpt>
-    <trkpt lat="48.965173" lon="22.420332"><ele>267</ele></trkpt>
-    <trkpt lat="48.965256" lon="22.420167"><ele>265</ele></trkpt>
+    <trkpt lat="48.961509" lon="22.425835"><ele>249</ele></trkpt>
+    <trkpt lat="48.961432" lon="22.425724"><ele>249</ele></trkpt>
+    <trkpt lat="48.961166" lon="22.425238"><ele>248</ele></trkpt>
+    <trkpt lat="48.960832" lon="22.424439"><ele>244</ele></trkpt>
+    <trkpt lat="48.962499" lon="22.421558"><ele>247</ele></trkpt>
+    <trkpt lat="48.962935" lon="22.420258"><ele>250</ele></trkpt>
+    <trkpt lat="48.962969" lon="22.420085"><ele>250</ele></trkpt>
+    <trkpt lat="48.963717" lon="22.420545"><ele>251</ele></trkpt>
+    <trkpt lat="48.964200" lon="22.420931"><ele>258</ele></trkpt>
+    <trkpt lat="48.964343" lon="22.420590"><ele>257</ele></trkpt>
+    <trkpt lat="48.964476" lon="22.420728"><ele>260</ele></trkpt>
+    <trkpt lat="48.964569" lon="22.420658"><ele>260</ele></trkpt>
+    <trkpt lat="48.964775" lon="22.420255"><ele>260</ele></trkpt>
+    <trkpt lat="48.965285" lon="22.419858"><ele>260</ele></trkpt>
   </trkseg></trk>
 </gpx>

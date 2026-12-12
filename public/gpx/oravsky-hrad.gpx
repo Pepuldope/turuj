@@ -30,6 +30,62 @@
     <trkpt lat="49.262382" lon="19.356606"><ele>522</ele></trkpt>
     <trkpt lat="49.262629" lon="19.356551"><ele>518</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Oravský hrad</name><desc>oravsky-hrad-prechadzka</desc><trkseg>
+    <trkpt lat="49.262629" lon="19.356551"><ele>518</ele></trkpt>
+    <trkpt lat="49.262382" lon="19.356606"><ele>522</ele></trkpt>
+    <trkpt lat="49.262351" lon="19.356451"><ele>524</ele></trkpt>
+    <trkpt lat="49.261814" lon="19.356666"><ele>519</ele></trkpt>
+    <trkpt lat="49.261255" lon="19.356789"><ele>517</ele></trkpt>
+    <trkpt lat="49.261181" lon="19.356833"><ele>517</ele></trkpt>
+    <trkpt lat="49.261024" lon="19.357104"><ele>515</ele></trkpt>
+    <trkpt lat="49.261022" lon="19.357297"><ele>515</ele></trkpt>
+    <trkpt lat="49.261196" lon="19.357685"><ele>513</ele></trkpt>
+    <trkpt lat="49.261284" lon="19.357732"><ele>513</ele></trkpt>
+    <trkpt lat="49.261320" lon="19.357826"><ele>514</ele></trkpt>
+    <trkpt lat="49.261269" lon="19.357928"><ele>515</ele></trkpt>
+    <trkpt lat="49.261211" lon="19.357931"><ele>514</ele></trkpt>
+    <trkpt lat="49.261146" lon="19.358236"><ele>519</ele></trkpt>
+    <trkpt lat="49.260810" lon="19.358885"><ele>512</ele></trkpt>
+    <trkpt lat="49.260714" lon="19.359189"><ele>511</ele></trkpt>
+    <trkpt lat="49.260678" lon="19.359419"><ele>510</ele></trkpt>
+    <trkpt lat="49.260603" lon="19.359434"><ele>508</ele></trkpt>
+    <trkpt lat="49.260601" lon="19.359497"><ele>508</ele></trkpt>
+    <trkpt lat="49.260640" lon="19.359542"><ele>509</ele></trkpt>
+    <trkpt lat="49.260604" lon="19.361059"><ele>507</ele></trkpt>
+    <trkpt lat="49.260638" lon="19.361061"><ele>507</ele></trkpt>
+    <trkpt lat="49.260658" lon="19.361304"><ele>507</ele></trkpt>
+    <trkpt lat="49.260743" lon="19.361574"><ele>506</ele></trkpt>
+    <trkpt lat="49.261376" lon="19.362566"><ele>505</ele></trkpt>
+    <trkpt lat="49.261341" lon="19.362716"><ele>506</ele></trkpt>
+    <trkpt lat="49.261292" lon="19.362651"><ele>505</ele></trkpt>
+    <trkpt lat="49.261259" lon="19.362447"><ele>504</ele></trkpt>
+    <trkpt lat="49.260695" lon="19.361566"><ele>506</ele></trkpt>
+    <trkpt lat="49.260608" lon="19.361240"><ele>507</ele></trkpt>
+    <trkpt lat="49.260604" lon="19.361059"><ele>507</ele></trkpt>
+    <trkpt lat="49.260638" lon="19.361061"><ele>507</ele></trkpt>
+    <trkpt lat="49.260678" lon="19.359419"><ele>510</ele></trkpt>
+    <trkpt lat="49.260603" lon="19.359434"><ele>508</ele></trkpt>
+    <trkpt lat="49.260606" lon="19.359332"><ele>508</ele></trkpt>
+    <trkpt lat="49.260641" lon="19.359292"><ele>509</ele></trkpt>
+    <trkpt lat="49.260730" lon="19.358933"><ele>511</ele></trkpt>
+    <trkpt lat="49.261101" lon="19.358203"><ele>516</ele></trkpt>
+    <trkpt lat="49.261135" lon="19.357935"><ele>513</ele></trkpt>
+    <trkpt lat="49.261211" lon="19.357931"><ele>514</ele></trkpt>
+    <trkpt lat="49.261194" lon="19.357784"><ele>513</ele></trkpt>
+    <trkpt lat="49.261124" lon="19.357586"><ele>513</ele></trkpt>
+    <trkpt lat="49.260899" lon="19.357163"><ele>515</ele></trkpt>
+    <trkpt lat="49.260874" lon="19.357208"><ele>514</ele></trkpt>
+    <trkpt lat="49.260612" lon="19.356792"><ele>517</ele></trkpt>
+    <trkpt lat="49.261065" lon="19.356782"><ele>517</ele></trkpt>
+    <trkpt lat="49.261168" lon="19.356850"><ele>516</ele></trkpt>
+    <trkpt lat="49.261323" lon="19.356769"><ele>517</ele></trkpt>
+    <trkpt lat="49.261814" lon="19.356666"><ele>519</ele></trkpt>
+    <trkpt lat="49.262351" lon="19.356451"><ele>524</ele></trkpt>
+    <trkpt lat="49.262422" lon="19.356841"><ele>518</ele></trkpt>
+    <trkpt lat="49.262718" lon="19.356758"><ele>516</ele></trkpt>
+    <trkpt lat="49.262694" lon="19.356557"><ele>517</ele></trkpt>
+    <trkpt lat="49.262629" lon="19.356551"><ele>518</ele></trkpt>
+  </trkseg></trk>
   <trk><name>Oravský hrad</name><desc>oravsky-hrad-prislop</desc><trkseg>
     <trkpt lat="49.303397" lon="19.353850"><ele>809</ele></trkpt>
     <trkpt lat="49.303412" lon="19.354547"><ele>808</ele></trkpt>

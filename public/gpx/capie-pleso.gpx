@@ -9,8 +9,18 @@
     <trkpt lat="49.124545" lon="20.062839"><ele>1356</ele></trkpt>
     <trkpt lat="49.127168" lon="20.061531"><ele>1364</ele></trkpt>
     <trkpt lat="49.129272" lon="20.060398"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129392" lon="20.060468"><ele>1380</ele></trkpt>
+    <trkpt lat="49.129480" lon="20.060708"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129735" lon="20.060982"><ele>1378</ele></trkpt>
+    <trkpt lat="49.129771" lon="20.061380"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129793" lon="20.061440"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129853" lon="20.061455"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129989" lon="20.060959"><ele>1386</ele></trkpt>
+    <trkpt lat="49.130157" lon="20.060678"><ele>1390</ele></trkpt>
+    <trkpt lat="49.130122" lon="20.059972"><ele>1388</ele></trkpt>
     <trkpt lat="49.131056" lon="20.059511"><ele>1400</ele></trkpt>
     <trkpt lat="49.131223" lon="20.059376"><ele>1401</ele></trkpt>
+    <trkpt lat="49.131954" lon="20.058523"><ele>1412</ele></trkpt>
     <trkpt lat="49.132510" lon="20.057838"><ele>1420</ele></trkpt>
     <trkpt lat="49.132745" lon="20.056968"><ele>1427</ele></trkpt>
     <trkpt lat="49.133381" lon="20.055947"><ele>1432</ele></trkpt>
@@ -386,8 +396,18 @@
     <trkpt lat="49.133381" lon="20.055947"><ele>1432</ele></trkpt>
     <trkpt lat="49.132745" lon="20.056968"><ele>1427</ele></trkpt>
     <trkpt lat="49.132510" lon="20.057838"><ele>1420</ele></trkpt>
+    <trkpt lat="49.131954" lon="20.058523"><ele>1412</ele></trkpt>
     <trkpt lat="49.131223" lon="20.059376"><ele>1401</ele></trkpt>
     <trkpt lat="49.131056" lon="20.059511"><ele>1400</ele></trkpt>
+    <trkpt lat="49.130122" lon="20.059972"><ele>1388</ele></trkpt>
+    <trkpt lat="49.130157" lon="20.060678"><ele>1390</ele></trkpt>
+    <trkpt lat="49.129989" lon="20.060959"><ele>1386</ele></trkpt>
+    <trkpt lat="49.129853" lon="20.061455"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129793" lon="20.061440"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129771" lon="20.061380"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129735" lon="20.060982"><ele>1378</ele></trkpt>
+    <trkpt lat="49.129480" lon="20.060708"><ele>1379</ele></trkpt>
+    <trkpt lat="49.129392" lon="20.060468"><ele>1380</ele></trkpt>
     <trkpt lat="49.129272" lon="20.060398"><ele>1379</ele></trkpt>
     <trkpt lat="49.127168" lon="20.061531"><ele>1364</ele></trkpt>
     <trkpt lat="49.124545" lon="20.062839"><ele>1356</ele></trkpt>

@@ -492,18 +492,27 @@
     <trkpt lat="48.880069" lon="20.843091"><ele>436</ele></trkpt>
     <trkpt lat="48.879728" lon="20.844314"><ele>443</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Orlí vrch</name><desc>orli-vrch-porac-2</desc><trkseg>
-    <trkpt lat="48.883943" lon="20.726094"><ele>766</ele></trkpt>
-    <trkpt lat="48.883902" lon="20.726014"><ele>765</ele></trkpt>
-    <trkpt lat="48.883770" lon="20.726110"><ele>765</ele></trkpt>
-    <trkpt lat="48.882483" lon="20.726389"><ele>761</ele></trkpt>
+  <trk><name>Orlí vrch</name><desc>orli-vrch-porac-3</desc><trkseg>
+    <trkpt lat="48.883937" lon="20.723550"><ele>773</ele></trkpt>
+    <trkpt lat="48.883141" lon="20.723578"><ele>774</ele></trkpt>
+    <trkpt lat="48.882864" lon="20.723526"><ele>776</ele></trkpt>
+    <trkpt lat="48.882380" lon="20.723852"><ele>780</ele></trkpt>
+    <trkpt lat="48.882173" lon="20.723947"><ele>781</ele></trkpt>
+    <trkpt lat="48.882190" lon="20.724828"><ele>778</ele></trkpt>
+    <trkpt lat="48.882252" lon="20.725370"><ele>773</ele></trkpt>
+    <trkpt lat="48.882229" lon="20.725478"><ele>772</ele></trkpt>
+    <trkpt lat="48.882080" lon="20.725703"><ele>771</ele></trkpt>
+    <trkpt lat="48.881944" lon="20.725838"><ele>769</ele></trkpt>
+    <trkpt lat="48.881586" lon="20.725914"><ele>768</ele></trkpt>
+    <trkpt lat="48.881507" lon="20.726098"><ele>765</ele></trkpt>
     <trkpt lat="48.881498" lon="20.726336"><ele>762</ele></trkpt>
     <trkpt lat="48.881385" lon="20.726222"><ele>763</ele></trkpt>
     <trkpt lat="48.880954" lon="20.726201"><ele>766</ele></trkpt>
     <trkpt lat="48.880303" lon="20.726073"><ele>767</ele></trkpt>
-    <trkpt lat="48.880098" lon="20.725953"><ele>769</ele></trkpt>
+    <trkpt lat="48.879946" lon="20.725834"><ele>770</ele></trkpt>
     <trkpt lat="48.879756" lon="20.725653"><ele>771</ele></trkpt>
-    <trkpt lat="48.877593" lon="20.722723"><ele>789</ele></trkpt>
+    <trkpt lat="48.877749" lon="20.722956"><ele>788</ele></trkpt>
+    <trkpt lat="48.877438" lon="20.722472"><ele>790</ele></trkpt>
     <trkpt lat="48.877285" lon="20.722147"><ele>792</ele></trkpt>
     <trkpt lat="48.877231" lon="20.722111"><ele>792</ele></trkpt>
     <trkpt lat="48.877141" lon="20.721704"><ele>793</ele></trkpt>
@@ -1001,17 +1010,26 @@
     <trkpt lat="48.877141" lon="20.721704"><ele>793</ele></trkpt>
     <trkpt lat="48.877231" lon="20.722111"><ele>792</ele></trkpt>
     <trkpt lat="48.877285" lon="20.722147"><ele>792</ele></trkpt>
-    <trkpt lat="48.877593" lon="20.722723"><ele>789</ele></trkpt>
+    <trkpt lat="48.877438" lon="20.722472"><ele>790</ele></trkpt>
+    <trkpt lat="48.877749" lon="20.722956"><ele>788</ele></trkpt>
     <trkpt lat="48.879756" lon="20.725653"><ele>771</ele></trkpt>
-    <trkpt lat="48.880098" lon="20.725953"><ele>769</ele></trkpt>
+    <trkpt lat="48.879946" lon="20.725834"><ele>770</ele></trkpt>
     <trkpt lat="48.880303" lon="20.726073"><ele>767</ele></trkpt>
     <trkpt lat="48.880954" lon="20.726201"><ele>766</ele></trkpt>
     <trkpt lat="48.881385" lon="20.726222"><ele>763</ele></trkpt>
     <trkpt lat="48.881498" lon="20.726336"><ele>762</ele></trkpt>
-    <trkpt lat="48.882483" lon="20.726389"><ele>761</ele></trkpt>
-    <trkpt lat="48.883770" lon="20.726110"><ele>765</ele></trkpt>
-    <trkpt lat="48.883902" lon="20.726014"><ele>765</ele></trkpt>
-    <trkpt lat="48.883943" lon="20.726094"><ele>766</ele></trkpt>
+    <trkpt lat="48.881507" lon="20.726098"><ele>765</ele></trkpt>
+    <trkpt lat="48.881586" lon="20.725914"><ele>768</ele></trkpt>
+    <trkpt lat="48.881944" lon="20.725838"><ele>769</ele></trkpt>
+    <trkpt lat="48.882080" lon="20.725703"><ele>771</ele></trkpt>
+    <trkpt lat="48.882229" lon="20.725478"><ele>772</ele></trkpt>
+    <trkpt lat="48.882252" lon="20.725370"><ele>773</ele></trkpt>
+    <trkpt lat="48.882190" lon="20.724828"><ele>778</ele></trkpt>
+    <trkpt lat="48.882173" lon="20.723947"><ele>781</ele></trkpt>
+    <trkpt lat="48.882380" lon="20.723852"><ele>780</ele></trkpt>
+    <trkpt lat="48.882864" lon="20.723526"><ele>776</ele></trkpt>
+    <trkpt lat="48.883141" lon="20.723578"><ele>774</ele></trkpt>
+    <trkpt lat="48.883937" lon="20.723550"><ele>773</ele></trkpt>
   </trkseg></trk>
   <trk><name>Orlí vrch</name><desc>orli-vrch-turzov</desc><trkseg>
     <trkpt lat="48.861095" lon="20.905194"><ele>483</ele></trkpt>

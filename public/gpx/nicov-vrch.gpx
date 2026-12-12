@@ -593,11 +593,11 @@
   </trkseg></trk>
   <trk><name>Nicov vrch</name><desc>nicov-vrch-pukanec</desc><trkseg>
     <trkpt lat="48.352705" lon="18.720945"><ele>360</ele></trkpt>
-    <trkpt lat="48.352607" lon="18.720848"><ele>360</ele></trkpt>
-    <trkpt lat="48.352517" lon="18.720687"><ele>361</ele></trkpt>
-    <trkpt lat="48.352576" lon="18.720500"><ele>363</ele></trkpt>
-    <trkpt lat="48.352873" lon="18.719941"><ele>368</ele></trkpt>
-    <trkpt lat="48.353277" lon="18.719524"><ele>370</ele></trkpt>
+    <trkpt lat="48.352711" lon="18.720981"><ele>360</ele></trkpt>
+    <trkpt lat="48.352876" lon="18.721078"><ele>359</ele></trkpt>
+    <trkpt lat="48.353018" lon="18.720513"><ele>364</ele></trkpt>
+    <trkpt lat="48.353375" lon="18.719428"><ele>371</ele></trkpt>
+    <trkpt lat="48.353317" lon="18.719402"><ele>371</ele></trkpt>
     <trkpt lat="48.353582" lon="18.718521"><ele>378</ele></trkpt>
     <trkpt lat="48.353633" lon="18.718473"><ele>379</ele></trkpt>
     <trkpt lat="48.353903" lon="18.718305"><ele>381</ele></trkpt>
@@ -1047,11 +1047,11 @@
     <trkpt lat="48.353903" lon="18.718305"><ele>381</ele></trkpt>
     <trkpt lat="48.353633" lon="18.718473"><ele>379</ele></trkpt>
     <trkpt lat="48.353582" lon="18.718521"><ele>378</ele></trkpt>
-    <trkpt lat="48.353277" lon="18.719524"><ele>370</ele></trkpt>
-    <trkpt lat="48.352873" lon="18.719941"><ele>368</ele></trkpt>
-    <trkpt lat="48.352576" lon="18.720500"><ele>363</ele></trkpt>
-    <trkpt lat="48.352517" lon="18.720687"><ele>361</ele></trkpt>
-    <trkpt lat="48.352607" lon="18.720848"><ele>360</ele></trkpt>
+    <trkpt lat="48.353317" lon="18.719402"><ele>371</ele></trkpt>
+    <trkpt lat="48.353375" lon="18.719428"><ele>371</ele></trkpt>
+    <trkpt lat="48.353018" lon="18.720513"><ele>364</ele></trkpt>
+    <trkpt lat="48.352876" lon="18.721078"><ele>359</ele></trkpt>
+    <trkpt lat="48.352711" lon="18.720981"><ele>360</ele></trkpt>
     <trkpt lat="48.352705" lon="18.720945"><ele>360</ele></trkpt>
   </trkseg></trk>
 </gpx>

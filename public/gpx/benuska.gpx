@@ -3,14 +3,16 @@
   <metadata><name>Beňuška</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Beňuška</name><desc>benuska</desc><trkseg>
     <trkpt lat="48.905159" lon="19.736222"><ele>1235</ele></trkpt>
-    <trkpt lat="48.905002" lon="19.736201"><ele>1235</ele></trkpt>
-    <trkpt lat="48.904905" lon="19.736030"><ele>1237</ele></trkpt>
+    <trkpt lat="48.905024" lon="19.736211"><ele>1235</ele></trkpt>
+    <trkpt lat="48.904918" lon="19.736678"><ele>1232</ele></trkpt>
+    <trkpt lat="48.904848" lon="19.736281"><ele>1236</ele></trkpt>
     <trkpt lat="48.904662" lon="19.735877"><ele>1237</ele></trkpt>
     <trkpt lat="48.904406" lon="19.735927"><ele>1238</ele></trkpt>
     <trkpt lat="48.904197" lon="19.736074"><ele>1242</ele></trkpt>
     <trkpt lat="48.904030" lon="19.736046"><ele>1247</ele></trkpt>
-    <trkpt lat="48.903253" lon="19.735031"><ele>1256</ele></trkpt>
-    <trkpt lat="48.903019" lon="19.734842"><ele>1258</ele></trkpt>
+    <trkpt lat="48.903942" lon="19.735966"><ele>1248</ele></trkpt>
+    <trkpt lat="48.903583" lon="19.735441"><ele>1252</ele></trkpt>
+    <trkpt lat="48.903094" lon="19.734883"><ele>1257</ele></trkpt>
     <trkpt lat="48.902551" lon="19.734720"><ele>1267</ele></trkpt>
     <trkpt lat="48.902125" lon="19.734695"><ele>1277</ele></trkpt>
     <trkpt lat="48.901864" lon="19.734461"><ele>1276</ele></trkpt>
@@ -158,14 +160,16 @@
     <trkpt lat="48.901864" lon="19.734461"><ele>1276</ele></trkpt>
     <trkpt lat="48.902125" lon="19.734695"><ele>1277</ele></trkpt>
     <trkpt lat="48.902551" lon="19.734720"><ele>1267</ele></trkpt>
-    <trkpt lat="48.903019" lon="19.734842"><ele>1258</ele></trkpt>
-    <trkpt lat="48.903253" lon="19.735031"><ele>1256</ele></trkpt>
+    <trkpt lat="48.903094" lon="19.734883"><ele>1257</ele></trkpt>
+    <trkpt lat="48.903583" lon="19.735441"><ele>1252</ele></trkpt>
+    <trkpt lat="48.903942" lon="19.735966"><ele>1248</ele></trkpt>
     <trkpt lat="48.904030" lon="19.736046"><ele>1247</ele></trkpt>
     <trkpt lat="48.904197" lon="19.736074"><ele>1242</ele></trkpt>
     <trkpt lat="48.904406" lon="19.735927"><ele>1238</ele></trkpt>
     <trkpt lat="48.904662" lon="19.735877"><ele>1237</ele></trkpt>
-    <trkpt lat="48.904905" lon="19.736030"><ele>1237</ele></trkpt>
-    <trkpt lat="48.905002" lon="19.736201"><ele>1235</ele></trkpt>
+    <trkpt lat="48.904848" lon="19.736281"><ele>1236</ele></trkpt>
+    <trkpt lat="48.904918" lon="19.736678"><ele>1232</ele></trkpt>
+    <trkpt lat="48.905024" lon="19.736211"><ele>1235</ele></trkpt>
     <trkpt lat="48.905159" lon="19.736222"><ele>1235</ele></trkpt>
   </trkseg></trk>
   <trk><name>Beňuška</name><desc>benuska-bravacovo</desc><trkseg>

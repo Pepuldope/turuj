@@ -59,15 +59,10 @@
   <trk><name>Jaskyňa Abrázna</name><desc>abrazna-devinska-nova-ves</desc><trkseg>
     <trkpt lat="48.210317" lon="16.972978"><ele>151</ele></trkpt>
     <trkpt lat="48.210323" lon="16.972904"><ele>151</ele></trkpt>
-    <trkpt lat="48.210144" lon="16.972861"><ele>152</ele></trkpt>
-    <trkpt lat="48.210118" lon="16.973114"><ele>152</ele></trkpt>
-    <trkpt lat="48.209017" lon="16.972867"><ele>153</ele></trkpt>
-    <trkpt lat="48.208710" lon="16.972761"><ele>151</ele></trkpt>
-    <trkpt lat="48.207576" lon="16.972607"><ele>151</ele></trkpt>
-    <trkpt lat="48.207563" lon="16.972682"><ele>151</ele></trkpt>
-    <trkpt lat="48.207126" lon="16.972544"><ele>151</ele></trkpt>
-    <trkpt lat="48.206908" lon="16.972534"><ele>152</ele></trkpt>
-    <trkpt lat="48.206812" lon="16.972475"><ele>152</ele></trkpt>
+    <trkpt lat="48.209875" lon="16.972765"><ele>152</ele></trkpt>
+    <trkpt lat="48.208665" lon="16.972464"><ele>151</ele></trkpt>
+    <trkpt lat="48.207252" lon="16.972308"><ele>150</ele></trkpt>
+    <trkpt lat="48.206921" lon="16.972172"><ele>152</ele></trkpt>
     <trkpt lat="48.206732" lon="16.972647"><ele>152</ele></trkpt>
     <trkpt lat="48.206619" lon="16.972783"><ele>152</ele></trkpt>
     <trkpt lat="48.206566" lon="16.972759"><ele>153</ele></trkpt>
@@ -87,23 +82,17 @@
     <trkpt lat="48.206566" lon="16.972759"><ele>153</ele></trkpt>
     <trkpt lat="48.206619" lon="16.972783"><ele>152</ele></trkpt>
     <trkpt lat="48.206732" lon="16.972647"><ele>152</ele></trkpt>
-    <trkpt lat="48.206812" lon="16.972475"><ele>152</ele></trkpt>
-    <trkpt lat="48.206908" lon="16.972534"><ele>152</ele></trkpt>
-    <trkpt lat="48.207126" lon="16.972544"><ele>151</ele></trkpt>
-    <trkpt lat="48.207563" lon="16.972682"><ele>151</ele></trkpt>
-    <trkpt lat="48.207576" lon="16.972607"><ele>151</ele></trkpt>
-    <trkpt lat="48.208710" lon="16.972761"><ele>151</ele></trkpt>
-    <trkpt lat="48.209017" lon="16.972867"><ele>153</ele></trkpt>
-    <trkpt lat="48.210118" lon="16.973114"><ele>152</ele></trkpt>
-    <trkpt lat="48.210144" lon="16.972861"><ele>152</ele></trkpt>
+    <trkpt lat="48.206921" lon="16.972172"><ele>152</ele></trkpt>
+    <trkpt lat="48.207252" lon="16.972308"><ele>150</ele></trkpt>
+    <trkpt lat="48.208665" lon="16.972464"><ele>151</ele></trkpt>
+    <trkpt lat="48.209875" lon="16.972765"><ele>152</ele></trkpt>
     <trkpt lat="48.210323" lon="16.972904"><ele>151</ele></trkpt>
     <trkpt lat="48.210317" lon="16.972978"><ele>151</ele></trkpt>
   </trkseg></trk>
   <trk><name>Jaskyňa Abrázna</name><desc>abrazna-devinska-nova-ves-ina-cesta-2</desc><trkseg>
     <trkpt lat="48.205715" lon="16.978789"><ele>158</ele></trkpt>
-    <trkpt lat="48.205715" lon="16.978718"><ele>157</ele></trkpt>
-    <trkpt lat="48.205947" lon="16.978700"><ele>157</ele></trkpt>
-    <trkpt lat="48.205946" lon="16.978641"><ele>157</ele></trkpt>
+    <trkpt lat="48.205714" lon="16.978638"><ele>157</ele></trkpt>
+    <trkpt lat="48.205744" lon="16.978555"><ele>157</ele></trkpt>
     <trkpt lat="48.205874" lon="16.978547"><ele>157</ele></trkpt>
     <trkpt lat="48.205843" lon="16.977408"><ele>157</ele></trkpt>
     <trkpt lat="48.205896" lon="16.977029"><ele>157</ele></trkpt>
@@ -159,9 +148,8 @@
     <trkpt lat="48.205896" lon="16.977029"><ele>157</ele></trkpt>
     <trkpt lat="48.205843" lon="16.977408"><ele>157</ele></trkpt>
     <trkpt lat="48.205874" lon="16.978547"><ele>157</ele></trkpt>
-    <trkpt lat="48.205946" lon="16.978641"><ele>157</ele></trkpt>
-    <trkpt lat="48.205947" lon="16.978700"><ele>157</ele></trkpt>
-    <trkpt lat="48.205715" lon="16.978718"><ele>157</ele></trkpt>
+    <trkpt lat="48.205744" lon="16.978555"><ele>157</ele></trkpt>
+    <trkpt lat="48.205714" lon="16.978638"><ele>157</ele></trkpt>
     <trkpt lat="48.205715" lon="16.978789"><ele>158</ele></trkpt>
   </trkseg></trk>
   <trk><name>Jaskyňa Abrázna</name><desc>abrazna-dubravska-hlavica</desc><trkseg>

@@ -439,12 +439,13 @@
   </trkseg></trk>
   <trk><name>Malý Radzim</name><desc>maly-radzim-kobeliarovo</desc><trkseg>
     <trkpt lat="48.744223" lon="20.372110"><ele>460</ele></trkpt>
-    <trkpt lat="48.744437" lon="20.371757"><ele>461</ele></trkpt>
-    <trkpt lat="48.744638" lon="20.371526"><ele>462</ele></trkpt>
-    <trkpt lat="48.744816" lon="20.371412"><ele>462</ele></trkpt>
+    <trkpt lat="48.744283" lon="20.371989"><ele>460</ele></trkpt>
+    <trkpt lat="48.744199" lon="20.371894"><ele>459</ele></trkpt>
+    <trkpt lat="48.744489" lon="20.371019"><ele>460</ele></trkpt>
+    <trkpt lat="48.744623" lon="20.370935"><ele>461</ele></trkpt>
+    <trkpt lat="48.744750" lon="20.371450"><ele>462</ele></trkpt>
     <trkpt lat="48.745283" lon="20.370938"><ele>464</ele></trkpt>
     <trkpt lat="48.746262" lon="20.370331"><ele>469</ele></trkpt>
-    <trkpt lat="48.746776" lon="20.369746"><ele>470</ele></trkpt>
     <trkpt lat="48.747441" lon="20.368924"><ele>471</ele></trkpt>
     <trkpt lat="48.748611" lon="20.367003"><ele>482</ele></trkpt>
     <trkpt lat="48.749403" lon="20.365987"><ele>483</ele></trkpt>
@@ -732,12 +733,13 @@
     <trkpt lat="48.749403" lon="20.365987"><ele>483</ele></trkpt>
     <trkpt lat="48.748611" lon="20.367003"><ele>482</ele></trkpt>
     <trkpt lat="48.747441" lon="20.368924"><ele>471</ele></trkpt>
-    <trkpt lat="48.746776" lon="20.369746"><ele>470</ele></trkpt>
     <trkpt lat="48.746262" lon="20.370331"><ele>469</ele></trkpt>
     <trkpt lat="48.745283" lon="20.370938"><ele>464</ele></trkpt>
-    <trkpt lat="48.744816" lon="20.371412"><ele>462</ele></trkpt>
-    <trkpt lat="48.744638" lon="20.371526"><ele>462</ele></trkpt>
-    <trkpt lat="48.744437" lon="20.371757"><ele>461</ele></trkpt>
+    <trkpt lat="48.744750" lon="20.371450"><ele>462</ele></trkpt>
+    <trkpt lat="48.744623" lon="20.370935"><ele>461</ele></trkpt>
+    <trkpt lat="48.744489" lon="20.371019"><ele>460</ele></trkpt>
+    <trkpt lat="48.744199" lon="20.371894"><ele>459</ele></trkpt>
+    <trkpt lat="48.744283" lon="20.371989"><ele>460</ele></trkpt>
     <trkpt lat="48.744223" lon="20.372110"><ele>460</ele></trkpt>
   </trkseg></trk>
 </gpx>

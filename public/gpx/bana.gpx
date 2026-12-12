@@ -3,17 +3,15 @@
   <metadata><name>Baňa</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Baňa</name><desc>bana</desc><trkseg>
     <trkpt lat="49.222075" lon="21.636993"><ele>196</ele></trkpt>
-    <trkpt lat="49.221726" lon="21.636032"><ele>196</ele></trkpt>
-    <trkpt lat="49.221980" lon="21.635736"><ele>194</ele></trkpt>
-    <trkpt lat="49.222020" lon="21.635426"><ele>193</ele></trkpt>
-    <trkpt lat="49.221744" lon="21.634705"><ele>191</ele></trkpt>
-    <trkpt lat="49.221557" lon="21.634328"><ele>192</ele></trkpt>
-    <trkpt lat="49.221529" lon="21.634186"><ele>192</ele></trkpt>
-    <trkpt lat="49.221547" lon="21.634012"><ele>192</ele></trkpt>
-    <trkpt lat="49.221624" lon="21.633753"><ele>191</ele></trkpt>
-    <trkpt lat="49.221819" lon="21.633375"><ele>190</ele></trkpt>
-    <trkpt lat="49.222254" lon="21.632814"><ele>190</ele></trkpt>
-    <trkpt lat="49.222664" lon="21.632141"><ele>191</ele></trkpt>
+    <trkpt lat="49.222022" lon="21.636888"><ele>195</ele></trkpt>
+    <trkpt lat="49.223366" lon="21.635394"><ele>195</ele></trkpt>
+    <trkpt lat="49.225207" lon="21.633813"><ele>194</ele></trkpt>
+    <trkpt lat="49.224932" lon="21.632847"><ele>193</ele></trkpt>
+    <trkpt lat="49.224933" lon="21.632331"><ele>192</ele></trkpt>
+    <trkpt lat="49.224755" lon="21.631723"><ele>191</ele></trkpt>
+    <trkpt lat="49.224685" lon="21.631697"><ele>191</ele></trkpt>
+    <trkpt lat="49.224390" lon="21.631877"><ele>191</ele></trkpt>
+    <trkpt lat="49.223676" lon="21.631750"><ele>191</ele></trkpt>
     <trkpt lat="49.223051" lon="21.631736"><ele>191</ele></trkpt>
     <trkpt lat="49.222997" lon="21.631573"><ele>191</ele></trkpt>
     <trkpt lat="49.222988" lon="21.631337"><ele>192</ele></trkpt>
@@ -353,17 +351,15 @@
     <trkpt lat="49.222988" lon="21.631337"><ele>192</ele></trkpt>
     <trkpt lat="49.222997" lon="21.631573"><ele>191</ele></trkpt>
     <trkpt lat="49.223051" lon="21.631736"><ele>191</ele></trkpt>
-    <trkpt lat="49.222664" lon="21.632141"><ele>191</ele></trkpt>
-    <trkpt lat="49.222254" lon="21.632814"><ele>190</ele></trkpt>
-    <trkpt lat="49.221819" lon="21.633375"><ele>190</ele></trkpt>
-    <trkpt lat="49.221624" lon="21.633753"><ele>191</ele></trkpt>
-    <trkpt lat="49.221547" lon="21.634012"><ele>192</ele></trkpt>
-    <trkpt lat="49.221529" lon="21.634186"><ele>192</ele></trkpt>
-    <trkpt lat="49.221557" lon="21.634328"><ele>192</ele></trkpt>
-    <trkpt lat="49.221744" lon="21.634705"><ele>191</ele></trkpt>
-    <trkpt lat="49.222020" lon="21.635426"><ele>193</ele></trkpt>
-    <trkpt lat="49.221980" lon="21.635736"><ele>194</ele></trkpt>
-    <trkpt lat="49.221726" lon="21.636032"><ele>196</ele></trkpt>
+    <trkpt lat="49.223676" lon="21.631750"><ele>191</ele></trkpt>
+    <trkpt lat="49.224390" lon="21.631877"><ele>191</ele></trkpt>
+    <trkpt lat="49.224685" lon="21.631697"><ele>191</ele></trkpt>
+    <trkpt lat="49.224755" lon="21.631723"><ele>191</ele></trkpt>
+    <trkpt lat="49.224933" lon="21.632331"><ele>192</ele></trkpt>
+    <trkpt lat="49.224932" lon="21.632847"><ele>193</ele></trkpt>
+    <trkpt lat="49.225207" lon="21.633813"><ele>194</ele></trkpt>
+    <trkpt lat="49.223366" lon="21.635394"><ele>195</ele></trkpt>
+    <trkpt lat="49.222022" lon="21.636888"><ele>195</ele></trkpt>
     <trkpt lat="49.222075" lon="21.636993"><ele>196</ele></trkpt>
   </trkseg></trk>
   <trk><name>Baňa</name><desc>bana-hradisko</desc><trkseg>

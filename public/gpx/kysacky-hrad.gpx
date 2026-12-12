@@ -4,12 +4,11 @@
   <trk><name>Kysacký hrad</name><desc>kysacky-hrad</desc><trkseg>
     <trkpt lat="48.855718" lon="21.224350"><ele>251</ele></trkpt>
     <trkpt lat="48.855496" lon="21.223112"><ele>253</ele></trkpt>
-    <trkpt lat="48.858064" lon="21.222458"><ele>263</ele></trkpt>
-    <trkpt lat="48.858352" lon="21.222317"><ele>263</ele></trkpt>
-    <trkpt lat="48.858556" lon="21.222159"><ele>263</ele></trkpt>
-    <trkpt lat="48.859151" lon="21.221677"><ele>266</ele></trkpt>
-    <trkpt lat="48.859219" lon="21.221538"><ele>266</ele></trkpt>
-    <trkpt lat="48.859110" lon="21.219210"><ele>275</ele></trkpt>
+    <trkpt lat="48.856740" lon="21.222798"><ele>261</ele></trkpt>
+    <trkpt lat="48.856795" lon="21.221040"><ele>269</ele></trkpt>
+    <trkpt lat="48.857590" lon="21.218362"><ele>279</ele></trkpt>
+    <trkpt lat="48.858720" lon="21.218446"><ele>280</ele></trkpt>
+    <trkpt lat="48.858871" lon="21.218490"><ele>280</ele></trkpt>
     <trkpt lat="48.859049" lon="21.218681"><ele>278</ele></trkpt>
     <trkpt lat="48.859061" lon="21.218395"><ele>280</ele></trkpt>
     <trkpt lat="48.858984" lon="21.217047"><ele>291</ele></trkpt>
@@ -87,12 +86,11 @@
     <trkpt lat="48.858984" lon="21.217047"><ele>291</ele></trkpt>
     <trkpt lat="48.859061" lon="21.218395"><ele>280</ele></trkpt>
     <trkpt lat="48.859049" lon="21.218681"><ele>278</ele></trkpt>
-    <trkpt lat="48.859110" lon="21.219210"><ele>275</ele></trkpt>
-    <trkpt lat="48.859219" lon="21.221538"><ele>266</ele></trkpt>
-    <trkpt lat="48.859151" lon="21.221677"><ele>266</ele></trkpt>
-    <trkpt lat="48.858556" lon="21.222159"><ele>263</ele></trkpt>
-    <trkpt lat="48.858352" lon="21.222317"><ele>263</ele></trkpt>
-    <trkpt lat="48.858064" lon="21.222458"><ele>263</ele></trkpt>
+    <trkpt lat="48.858871" lon="21.218490"><ele>280</ele></trkpt>
+    <trkpt lat="48.858720" lon="21.218446"><ele>280</ele></trkpt>
+    <trkpt lat="48.857590" lon="21.218362"><ele>279</ele></trkpt>
+    <trkpt lat="48.856795" lon="21.221040"><ele>269</ele></trkpt>
+    <trkpt lat="48.856740" lon="21.222798"><ele>261</ele></trkpt>
     <trkpt lat="48.855496" lon="21.223112"><ele>253</ele></trkpt>
     <trkpt lat="48.855718" lon="21.224350"><ele>251</ele></trkpt>
   </trkseg></trk>

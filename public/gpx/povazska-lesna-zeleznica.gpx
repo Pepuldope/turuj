@@ -522,13 +522,14 @@
     <trkpt lat="49.120917" lon="19.859238"><ele>852</ele></trkpt>
     <trkpt lat="49.120976" lon="19.859272"><ele>853</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Považská lesná železnica</name><desc>povazska-lesna-zeleznica-uzka-dolina-ustie</desc><trkseg>
-    <trkpt lat="49.134668" lon="19.791609"><ele>907</ele></trkpt>
-    <trkpt lat="49.134592" lon="19.791669"><ele>906</ele></trkpt>
-    <trkpt lat="49.134389" lon="19.791515"><ele>908</ele></trkpt>
-    <trkpt lat="49.134014" lon="19.791433"><ele>904</ele></trkpt>
-    <trkpt lat="49.133842" lon="19.791349"><ele>902</ele></trkpt>
-    <trkpt lat="49.133723" lon="19.791195"><ele>898</ele></trkpt>
+  <trk><name>Považská lesná železnica</name><desc>povazska-lesna-zeleznica-pribylina-okolie</desc><trkseg>
+    <trkpt lat="49.133146" lon="19.789485"><ele>907</ele></trkpt>
+    <trkpt lat="49.133456" lon="19.788853"><ele>926</ele></trkpt>
+    <trkpt lat="49.133493" lon="19.788982"><ele>923</ele></trkpt>
+    <trkpt lat="49.133479" lon="19.789382"><ele>919</ele></trkpt>
+    <trkpt lat="49.133564" lon="19.789983"><ele>908</ele></trkpt>
+    <trkpt lat="49.133626" lon="19.790222"><ele>903</ele></trkpt>
+    <trkpt lat="49.133632" lon="19.790806"><ele>897</ele></trkpt>
     <trkpt lat="49.133677" lon="19.791047"><ele>897</ele></trkpt>
     <trkpt lat="49.133334" lon="19.790607"><ele>901</ele></trkpt>
     <trkpt lat="49.132850" lon="19.790428"><ele>897</ele></trkpt>
@@ -624,11 +625,12 @@
     <trkpt lat="49.132850" lon="19.790428"><ele>897</ele></trkpt>
     <trkpt lat="49.133334" lon="19.790607"><ele>901</ele></trkpt>
     <trkpt lat="49.133677" lon="19.791047"><ele>897</ele></trkpt>
-    <trkpt lat="49.133723" lon="19.791195"><ele>898</ele></trkpt>
-    <trkpt lat="49.133842" lon="19.791349"><ele>902</ele></trkpt>
-    <trkpt lat="49.134014" lon="19.791433"><ele>904</ele></trkpt>
-    <trkpt lat="49.134389" lon="19.791515"><ele>908</ele></trkpt>
-    <trkpt lat="49.134592" lon="19.791669"><ele>906</ele></trkpt>
-    <trkpt lat="49.134668" lon="19.791609"><ele>907</ele></trkpt>
+    <trkpt lat="49.133632" lon="19.790806"><ele>897</ele></trkpt>
+    <trkpt lat="49.133626" lon="19.790222"><ele>903</ele></trkpt>
+    <trkpt lat="49.133564" lon="19.789983"><ele>908</ele></trkpt>
+    <trkpt lat="49.133479" lon="19.789382"><ele>919</ele></trkpt>
+    <trkpt lat="49.133493" lon="19.788982"><ele>923</ele></trkpt>
+    <trkpt lat="49.133456" lon="19.788853"><ele>926</ele></trkpt>
+    <trkpt lat="49.133146" lon="19.789485"><ele>907</ele></trkpt>
   </trkseg></trk>
 </gpx>

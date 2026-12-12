@@ -3,25 +3,30 @@
   <metadata><name>Dlhý grúň</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Dlhý grúň</name><desc>dlhy-grun</desc><trkseg>
     <trkpt lat="48.732886" lon="19.703050"><ele>569</ele></trkpt>
-    <trkpt lat="48.732698" lon="19.702106"><ele>569</ele></trkpt>
-    <trkpt lat="48.732670" lon="19.700791"><ele>569</ele></trkpt>
-    <trkpt lat="48.732501" lon="19.700026"><ele>567</ele></trkpt>
-    <trkpt lat="48.732248" lon="19.699256"><ele>567</ele></trkpt>
-    <trkpt lat="48.732192" lon="19.698945"><ele>567</ele></trkpt>
+    <trkpt lat="48.732895" lon="19.703249"><ele>569</ele></trkpt>
+    <trkpt lat="48.733278" lon="19.703274"><ele>567</ele></trkpt>
+    <trkpt lat="48.733688" lon="19.703250"><ele>569</ele></trkpt>
+    <trkpt lat="48.733688" lon="19.703054"><ele>569</ele></trkpt>
+    <trkpt lat="48.733638" lon="19.702486"><ele>568</ele></trkpt>
+    <trkpt lat="48.733419" lon="19.701355"><ele>568</ele></trkpt>
+    <trkpt lat="48.733198" lon="19.699213"><ele>567</ele></trkpt>
+    <trkpt lat="48.732845" lon="19.697948"><ele>564</ele></trkpt>
+    <trkpt lat="48.732784" lon="19.697909"><ele>564</ele></trkpt>
+    <trkpt lat="48.732273" lon="19.697952"><ele>567</ele></trkpt>
     <trkpt lat="48.732252" lon="19.698153"><ele>567</ele></trkpt>
     <trkpt lat="48.731852" lon="19.698333"><ele>568</ele></trkpt>
     <trkpt lat="48.731019" lon="19.698536"><ele>569</ele></trkpt>
-    <trkpt lat="48.730807" lon="19.698646"><ele>568</ele></trkpt>
+    <trkpt lat="48.730735" lon="19.698717"><ele>569</ele></trkpt>
     <trkpt lat="48.728787" lon="19.700837"><ele>574</ele></trkpt>
     <trkpt lat="48.728411" lon="19.701200"><ele>576</ele></trkpt>
     <trkpt lat="48.728224" lon="19.701438"><ele>577</ele></trkpt>
     <trkpt lat="48.728078" lon="19.701773"><ele>577</ele></trkpt>
-    <trkpt lat="48.727850" lon="19.702999"><ele>576</ele></trkpt>
+    <trkpt lat="48.727914" lon="19.702705"><ele>576</ele></trkpt>
     <trkpt lat="48.727743" lon="19.703399"><ele>576</ele></trkpt>
     <trkpt lat="48.727630" lon="19.703658"><ele>577</ele></trkpt>
-    <trkpt lat="48.727402" lon="19.703961"><ele>578</ele></trkpt>
-    <trkpt lat="48.727201" lon="19.704095"><ele>579</ele></trkpt>
-    <trkpt lat="48.726972" lon="19.704161"><ele>578</ele></trkpt>
+    <trkpt lat="48.727485" lon="19.703876"><ele>577</ele></trkpt>
+    <trkpt lat="48.727303" lon="19.704033"><ele>578</ele></trkpt>
+    <trkpt lat="48.727095" lon="19.704135"><ele>579</ele></trkpt>
     <trkpt lat="48.726653" lon="19.704166"><ele>579</ele></trkpt>
     <trkpt lat="48.726319" lon="19.704106"><ele>580</ele></trkpt>
     <trkpt lat="48.726156" lon="19.704005"><ele>580</ele></trkpt>
@@ -263,25 +268,30 @@
     <trkpt lat="48.726156" lon="19.704005"><ele>580</ele></trkpt>
     <trkpt lat="48.726319" lon="19.704106"><ele>580</ele></trkpt>
     <trkpt lat="48.726653" lon="19.704166"><ele>579</ele></trkpt>
-    <trkpt lat="48.726972" lon="19.704161"><ele>578</ele></trkpt>
-    <trkpt lat="48.727201" lon="19.704095"><ele>579</ele></trkpt>
-    <trkpt lat="48.727402" lon="19.703961"><ele>578</ele></trkpt>
+    <trkpt lat="48.727095" lon="19.704135"><ele>579</ele></trkpt>
+    <trkpt lat="48.727303" lon="19.704033"><ele>578</ele></trkpt>
+    <trkpt lat="48.727485" lon="19.703876"><ele>577</ele></trkpt>
     <trkpt lat="48.727630" lon="19.703658"><ele>577</ele></trkpt>
     <trkpt lat="48.727743" lon="19.703399"><ele>576</ele></trkpt>
-    <trkpt lat="48.727850" lon="19.702999"><ele>576</ele></trkpt>
+    <trkpt lat="48.727914" lon="19.702705"><ele>576</ele></trkpt>
     <trkpt lat="48.728078" lon="19.701773"><ele>577</ele></trkpt>
     <trkpt lat="48.728224" lon="19.701438"><ele>577</ele></trkpt>
     <trkpt lat="48.728411" lon="19.701200"><ele>576</ele></trkpt>
     <trkpt lat="48.728787" lon="19.700837"><ele>574</ele></trkpt>
-    <trkpt lat="48.730807" lon="19.698646"><ele>568</ele></trkpt>
+    <trkpt lat="48.730735" lon="19.698717"><ele>569</ele></trkpt>
     <trkpt lat="48.731019" lon="19.698536"><ele>569</ele></trkpt>
     <trkpt lat="48.731852" lon="19.698333"><ele>568</ele></trkpt>
     <trkpt lat="48.732252" lon="19.698153"><ele>567</ele></trkpt>
-    <trkpt lat="48.732192" lon="19.698945"><ele>567</ele></trkpt>
-    <trkpt lat="48.732248" lon="19.699256"><ele>567</ele></trkpt>
-    <trkpt lat="48.732501" lon="19.700026"><ele>567</ele></trkpt>
-    <trkpt lat="48.732670" lon="19.700791"><ele>569</ele></trkpt>
-    <trkpt lat="48.732698" lon="19.702106"><ele>569</ele></trkpt>
+    <trkpt lat="48.732273" lon="19.697952"><ele>567</ele></trkpt>
+    <trkpt lat="48.732784" lon="19.697909"><ele>564</ele></trkpt>
+    <trkpt lat="48.732845" lon="19.697948"><ele>564</ele></trkpt>
+    <trkpt lat="48.733198" lon="19.699213"><ele>567</ele></trkpt>
+    <trkpt lat="48.733419" lon="19.701355"><ele>568</ele></trkpt>
+    <trkpt lat="48.733638" lon="19.702486"><ele>568</ele></trkpt>
+    <trkpt lat="48.733688" lon="19.703054"><ele>569</ele></trkpt>
+    <trkpt lat="48.733688" lon="19.703250"><ele>569</ele></trkpt>
+    <trkpt lat="48.733278" lon="19.703274"><ele>567</ele></trkpt>
+    <trkpt lat="48.732895" lon="19.703249"><ele>569</ele></trkpt>
     <trkpt lat="48.732886" lon="19.703050"><ele>569</ele></trkpt>
   </trkseg></trk>
   <trk><name>Dlhý grúň</name><desc>dlhy-grun-kysuca-dolina</desc><trkseg>

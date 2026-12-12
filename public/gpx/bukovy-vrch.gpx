@@ -3,9 +3,11 @@
   <metadata><name>Bukový vrch</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Bukový vrch</name><desc>bukovy-vrch</desc><trkseg>
     <trkpt lat="49.207866" lon="21.227784"><ele>493</ele></trkpt>
+    <trkpt lat="49.207878" lon="21.227559"><ele>493</ele></trkpt>
+    <trkpt lat="49.207760" lon="21.227553"><ele>492</ele></trkpt>
     <trkpt lat="49.207892" lon="21.227303"><ele>494</ele></trkpt>
     <trkpt lat="49.207985" lon="21.227211"><ele>494</ele></trkpt>
-    <trkpt lat="49.208055" lon="21.226811"><ele>497</ele></trkpt>
+    <trkpt lat="49.208081" lon="21.226753"><ele>497</ele></trkpt>
     <trkpt lat="49.208628" lon="21.225922"><ele>519</ele></trkpt>
     <trkpt lat="49.208812" lon="21.225294"><ele>523</ele></trkpt>
     <trkpt lat="49.208872" lon="21.222889"><ele>533</ele></trkpt>
@@ -178,9 +180,11 @@
     <trkpt lat="49.208872" lon="21.222889"><ele>533</ele></trkpt>
     <trkpt lat="49.208812" lon="21.225294"><ele>523</ele></trkpt>
     <trkpt lat="49.208628" lon="21.225922"><ele>519</ele></trkpt>
-    <trkpt lat="49.208055" lon="21.226811"><ele>497</ele></trkpt>
+    <trkpt lat="49.208081" lon="21.226753"><ele>497</ele></trkpt>
     <trkpt lat="49.207985" lon="21.227211"><ele>494</ele></trkpt>
     <trkpt lat="49.207892" lon="21.227303"><ele>494</ele></trkpt>
+    <trkpt lat="49.207760" lon="21.227553"><ele>492</ele></trkpt>
+    <trkpt lat="49.207878" lon="21.227559"><ele>493</ele></trkpt>
     <trkpt lat="49.207866" lon="21.227784"><ele>493</ele></trkpt>
   </trkseg></trk>
   <trk><name>Bukový vrch</name><desc>bukovy-vrch-hervartov</desc><trkseg>

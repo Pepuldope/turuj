@@ -567,10 +567,15 @@
   </trkseg></trk>
   <trk><name>Nižný vrch</name><desc>nizny-vrch-tisovec-namestie</desc><trkseg>
     <trkpt lat="48.680852" lon="19.942529"><ele>410</ele></trkpt>
-    <trkpt lat="48.680849" lon="19.942486"><ele>411</ele></trkpt>
-    <trkpt lat="48.681324" lon="19.942354"><ele>410</ele></trkpt>
-    <trkpt lat="48.682331" lon="19.941982"><ele>410</ele></trkpt>
-    <trkpt lat="48.682745" lon="19.942636"><ele>409</ele></trkpt>
+    <trkpt lat="48.680862" lon="19.942772"><ele>407</ele></trkpt>
+    <trkpt lat="48.680962" lon="19.942775"><ele>408</ele></trkpt>
+    <trkpt lat="48.680962" lon="19.942840"><ele>407</ele></trkpt>
+    <trkpt lat="48.681081" lon="19.943025"><ele>407</ele></trkpt>
+    <trkpt lat="48.681321" lon="19.942998"><ele>407</ele></trkpt>
+    <trkpt lat="48.681326" lon="19.943099"><ele>407</ele></trkpt>
+    <trkpt lat="48.682134" lon="19.943064"><ele>407</ele></trkpt>
+    <trkpt lat="48.682332" lon="19.943016"><ele>409</ele></trkpt>
+    <trkpt lat="48.682756" lon="19.942691"><ele>409</ele></trkpt>
     <trkpt lat="48.683009" lon="19.943421"><ele>415</ele></trkpt>
     <trkpt lat="48.683293" lon="19.943914"><ele>421</ele></trkpt>
     <trkpt lat="48.683440" lon="19.944078"><ele>423</ele></trkpt>
@@ -910,10 +915,15 @@
     <trkpt lat="48.683440" lon="19.944078"><ele>423</ele></trkpt>
     <trkpt lat="48.683293" lon="19.943914"><ele>421</ele></trkpt>
     <trkpt lat="48.683009" lon="19.943421"><ele>415</ele></trkpt>
-    <trkpt lat="48.682745" lon="19.942636"><ele>409</ele></trkpt>
-    <trkpt lat="48.682331" lon="19.941982"><ele>410</ele></trkpt>
-    <trkpt lat="48.681324" lon="19.942354"><ele>410</ele></trkpt>
-    <trkpt lat="48.680849" lon="19.942486"><ele>411</ele></trkpt>
+    <trkpt lat="48.682756" lon="19.942691"><ele>409</ele></trkpt>
+    <trkpt lat="48.682332" lon="19.943016"><ele>409</ele></trkpt>
+    <trkpt lat="48.682134" lon="19.943064"><ele>407</ele></trkpt>
+    <trkpt lat="48.681326" lon="19.943099"><ele>407</ele></trkpt>
+    <trkpt lat="48.681321" lon="19.942998"><ele>407</ele></trkpt>
+    <trkpt lat="48.681081" lon="19.943025"><ele>407</ele></trkpt>
+    <trkpt lat="48.680962" lon="19.942840"><ele>407</ele></trkpt>
+    <trkpt lat="48.680962" lon="19.942775"><ele>408</ele></trkpt>
+    <trkpt lat="48.680862" lon="19.942772"><ele>407</ele></trkpt>
     <trkpt lat="48.680852" lon="19.942529"><ele>410</ele></trkpt>
   </trkseg></trk>
 </gpx>

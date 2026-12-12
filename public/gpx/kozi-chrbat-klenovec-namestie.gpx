@@ -7,11 +7,16 @@
     <trkpt lat="48.596850" lon="19.890779"><ele>341</ele></trkpt>
     <trkpt lat="48.596964" lon="19.890489"><ele>341</ele></trkpt>
     <trkpt lat="48.597091" lon="19.890566"><ele>341</ele></trkpt>
-    <trkpt lat="48.597272" lon="19.891058"><ele>341</ele></trkpt>
-    <trkpt lat="48.597612" lon="19.891684"><ele>344</ele></trkpt>
+    <trkpt lat="48.597298" lon="19.891112"><ele>341</ele></trkpt>
+    <trkpt lat="48.597480" lon="19.890939"><ele>341</ele></trkpt>
+    <trkpt lat="48.597728" lon="19.891538"><ele>344</ele></trkpt>
+    <trkpt lat="48.597766" lon="19.891543"><ele>344</ele></trkpt>
+    <trkpt lat="48.597778" lon="19.891667"><ele>345</ele></trkpt>
     <trkpt lat="48.598190" lon="19.891610"><ele>346</ele></trkpt>
     <trkpt lat="48.598690" lon="19.891821"><ele>348</ele></trkpt>
-    <trkpt lat="48.600356" lon="19.892113"><ele>357</ele></trkpt>
+    <trkpt lat="48.599353" lon="19.891911"><ele>350</ele></trkpt>
+    <trkpt lat="48.600139" lon="19.892092"><ele>356</ele></trkpt>
+    <trkpt lat="48.600691" lon="19.892098"><ele>358</ele></trkpt>
     <trkpt lat="48.601291" lon="19.892024"><ele>360</ele></trkpt>
     <trkpt lat="48.601557" lon="19.891926"><ele>360</ele></trkpt>
     <trkpt lat="48.602344" lon="19.890362"><ele>374</ele></trkpt>
@@ -147,11 +152,16 @@
     <trkpt lat="48.602344" lon="19.890362"><ele>374</ele></trkpt>
     <trkpt lat="48.601557" lon="19.891926"><ele>360</ele></trkpt>
     <trkpt lat="48.601291" lon="19.892024"><ele>360</ele></trkpt>
-    <trkpt lat="48.600356" lon="19.892113"><ele>357</ele></trkpt>
+    <trkpt lat="48.600691" lon="19.892098"><ele>358</ele></trkpt>
+    <trkpt lat="48.600139" lon="19.892092"><ele>356</ele></trkpt>
+    <trkpt lat="48.599353" lon="19.891911"><ele>350</ele></trkpt>
     <trkpt lat="48.598690" lon="19.891821"><ele>348</ele></trkpt>
     <trkpt lat="48.598190" lon="19.891610"><ele>346</ele></trkpt>
-    <trkpt lat="48.597612" lon="19.891684"><ele>344</ele></trkpt>
-    <trkpt lat="48.597272" lon="19.891058"><ele>341</ele></trkpt>
+    <trkpt lat="48.597778" lon="19.891667"><ele>345</ele></trkpt>
+    <trkpt lat="48.597766" lon="19.891543"><ele>344</ele></trkpt>
+    <trkpt lat="48.597728" lon="19.891538"><ele>344</ele></trkpt>
+    <trkpt lat="48.597480" lon="19.890939"><ele>341</ele></trkpt>
+    <trkpt lat="48.597298" lon="19.891112"><ele>341</ele></trkpt>
     <trkpt lat="48.597091" lon="19.890566"><ele>341</ele></trkpt>
     <trkpt lat="48.596964" lon="19.890489"><ele>341</ele></trkpt>
     <trkpt lat="48.596850" lon="19.890779"><ele>341</ele></trkpt>

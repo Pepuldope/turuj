@@ -200,18 +200,37 @@
   </trkseg></trk>
   <trk><name>Vodopád Černákovec</name><desc>cernakovec-brutovce-nizny-slavkov</desc><trkseg>
     <trkpt lat="49.103121" lon="20.850655"><ele>514</ele></trkpt>
-    <trkpt lat="49.103474" lon="20.850701"><ele>513</ele></trkpt>
-    <trkpt lat="49.103646" lon="20.850773"><ele>513</ele></trkpt>
-    <trkpt lat="49.103893" lon="20.850963"><ele>512</ele></trkpt>
-    <trkpt lat="49.104589" lon="20.851663"><ele>510</ele></trkpt>
-    <trkpt lat="49.105567" lon="20.852506"><ele>507</ele></trkpt>
-    <trkpt lat="49.106050" lon="20.852839"><ele>506</ele></trkpt>
-    <trkpt lat="49.106630" lon="20.853050"><ele>503</ele></trkpt>
-    <trkpt lat="49.107103" lon="20.853138"><ele>503</ele></trkpt>
+    <trkpt lat="49.102445" lon="20.852170"><ele>517</ele></trkpt>
+    <trkpt lat="49.102635" lon="20.852309"><ele>517</ele></trkpt>
+    <trkpt lat="49.103091" lon="20.852495"><ele>517</ele></trkpt>
+    <trkpt lat="49.103335" lon="20.852692"><ele>515</ele></trkpt>
+    <trkpt lat="49.103461" lon="20.853061"><ele>515</ele></trkpt>
+    <trkpt lat="49.103538" lon="20.853082"><ele>515</ele></trkpt>
+    <trkpt lat="49.103746" lon="20.853405"><ele>518</ele></trkpt>
+    <trkpt lat="49.103978" lon="20.853896"><ele>519</ele></trkpt>
+    <trkpt lat="49.104055" lon="20.854087"><ele>520</ele></trkpt>
+    <trkpt lat="49.104104" lon="20.854484"><ele>521</ele></trkpt>
+    <trkpt lat="49.104202" lon="20.854767"><ele>523</ele></trkpt>
+    <trkpt lat="49.104338" lon="20.854986"><ele>523</ele></trkpt>
+    <trkpt lat="49.104529" lon="20.854146"><ele>517</ele></trkpt>
+    <trkpt lat="49.104648" lon="20.853907"><ele>515</ele></trkpt>
+    <trkpt lat="49.104898" lon="20.854152"><ele>514</ele></trkpt>
+    <trkpt lat="49.105597" lon="20.854672"><ele>511</ele></trkpt>
+    <trkpt lat="49.106142" lon="20.855240"><ele>508</ele></trkpt>
+    <trkpt lat="49.106875" lon="20.855883"><ele>504</ele></trkpt>
+    <trkpt lat="49.107036" lon="20.856166"><ele>505</ele></trkpt>
+    <trkpt lat="49.107285" lon="20.856499"><ele>505</ele></trkpt>
+    <trkpt lat="49.107360" lon="20.856500"><ele>505</ele></trkpt>
+    <trkpt lat="49.107437" lon="20.856378"><ele>503</ele></trkpt>
+    <trkpt lat="49.107592" lon="20.855715"><ele>499</ele></trkpt>
+    <trkpt lat="49.107637" lon="20.855250"><ele>499</ele></trkpt>
+    <trkpt lat="49.107905" lon="20.854561"><ele>500</ele></trkpt>
+    <trkpt lat="49.107789" lon="20.854256"><ele>500</ele></trkpt>
+    <trkpt lat="49.106931" lon="20.853120"><ele>503</ele></trkpt>
     <trkpt lat="49.107267" lon="20.853108"><ele>503</ele></trkpt>
     <trkpt lat="49.107746" lon="20.852874"><ele>511</ele></trkpt>
-    <trkpt lat="49.107961" lon="20.852856"><ele>512</ele></trkpt>
-    <trkpt lat="49.108253" lon="20.852992"><ele>509</ele></trkpt>
+    <trkpt lat="49.107890" lon="20.852845"><ele>512</ele></trkpt>
+    <trkpt lat="49.108121" lon="20.852914"><ele>510</ele></trkpt>
     <trkpt lat="49.108828" lon="20.853423"><ele>507</ele></trkpt>
     <trkpt lat="49.108975" lon="20.853466"><ele>506</ele></trkpt>
     <trkpt lat="49.109761" lon="20.853299"><ele>508</ele></trkpt>
@@ -527,18 +546,37 @@
     <trkpt lat="49.109761" lon="20.853299"><ele>508</ele></trkpt>
     <trkpt lat="49.108975" lon="20.853466"><ele>506</ele></trkpt>
     <trkpt lat="49.108828" lon="20.853423"><ele>507</ele></trkpt>
-    <trkpt lat="49.108253" lon="20.852992"><ele>509</ele></trkpt>
-    <trkpt lat="49.107961" lon="20.852856"><ele>512</ele></trkpt>
+    <trkpt lat="49.108121" lon="20.852914"><ele>510</ele></trkpt>
+    <trkpt lat="49.107890" lon="20.852845"><ele>512</ele></trkpt>
     <trkpt lat="49.107746" lon="20.852874"><ele>511</ele></trkpt>
     <trkpt lat="49.107267" lon="20.853108"><ele>503</ele></trkpt>
-    <trkpt lat="49.107103" lon="20.853138"><ele>503</ele></trkpt>
-    <trkpt lat="49.106630" lon="20.853050"><ele>503</ele></trkpt>
-    <trkpt lat="49.106050" lon="20.852839"><ele>506</ele></trkpt>
-    <trkpt lat="49.105567" lon="20.852506"><ele>507</ele></trkpt>
-    <trkpt lat="49.104589" lon="20.851663"><ele>510</ele></trkpt>
-    <trkpt lat="49.103893" lon="20.850963"><ele>512</ele></trkpt>
-    <trkpt lat="49.103646" lon="20.850773"><ele>513</ele></trkpt>
-    <trkpt lat="49.103474" lon="20.850701"><ele>513</ele></trkpt>
+    <trkpt lat="49.106931" lon="20.853120"><ele>503</ele></trkpt>
+    <trkpt lat="49.107789" lon="20.854256"><ele>500</ele></trkpt>
+    <trkpt lat="49.107905" lon="20.854561"><ele>500</ele></trkpt>
+    <trkpt lat="49.107637" lon="20.855250"><ele>499</ele></trkpt>
+    <trkpt lat="49.107592" lon="20.855715"><ele>499</ele></trkpt>
+    <trkpt lat="49.107437" lon="20.856378"><ele>503</ele></trkpt>
+    <trkpt lat="49.107360" lon="20.856500"><ele>505</ele></trkpt>
+    <trkpt lat="49.107285" lon="20.856499"><ele>505</ele></trkpt>
+    <trkpt lat="49.107036" lon="20.856166"><ele>505</ele></trkpt>
+    <trkpt lat="49.106875" lon="20.855883"><ele>504</ele></trkpt>
+    <trkpt lat="49.106142" lon="20.855240"><ele>508</ele></trkpt>
+    <trkpt lat="49.105597" lon="20.854672"><ele>511</ele></trkpt>
+    <trkpt lat="49.104898" lon="20.854152"><ele>514</ele></trkpt>
+    <trkpt lat="49.104648" lon="20.853907"><ele>515</ele></trkpt>
+    <trkpt lat="49.104529" lon="20.854146"><ele>517</ele></trkpt>
+    <trkpt lat="49.104338" lon="20.854986"><ele>523</ele></trkpt>
+    <trkpt lat="49.104202" lon="20.854767"><ele>523</ele></trkpt>
+    <trkpt lat="49.104104" lon="20.854484"><ele>521</ele></trkpt>
+    <trkpt lat="49.104055" lon="20.854087"><ele>520</ele></trkpt>
+    <trkpt lat="49.103978" lon="20.853896"><ele>519</ele></trkpt>
+    <trkpt lat="49.103746" lon="20.853405"><ele>518</ele></trkpt>
+    <trkpt lat="49.103538" lon="20.853082"><ele>515</ele></trkpt>
+    <trkpt lat="49.103461" lon="20.853061"><ele>515</ele></trkpt>
+    <trkpt lat="49.103335" lon="20.852692"><ele>515</ele></trkpt>
+    <trkpt lat="49.103091" lon="20.852495"><ele>517</ele></trkpt>
+    <trkpt lat="49.102635" lon="20.852309"><ele>517</ele></trkpt>
+    <trkpt lat="49.102445" lon="20.852170"><ele>517</ele></trkpt>
     <trkpt lat="49.103121" lon="20.850655"><ele>514</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vodopád Černákovec</name><desc>cernakovec-brutovce-tichy-potok</desc><trkseg>

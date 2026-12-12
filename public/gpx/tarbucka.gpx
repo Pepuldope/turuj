@@ -3,9 +3,13 @@
   <metadata><name>Tarbucka</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Tarbucka</name><desc>tarbucka</desc><trkseg>
     <trkpt lat="48.361388" lon="21.806165"><ele>103</ele></trkpt>
-    <trkpt lat="48.360874" lon="21.806359"><ele>104</ele></trkpt>
-    <trkpt lat="48.360051" lon="21.806588"><ele>107</ele></trkpt>
-    <trkpt lat="48.359502" lon="21.806459"><ele>109</ele></trkpt>
+    <trkpt lat="48.361418" lon="21.806176"><ele>103</ele></trkpt>
+    <trkpt lat="48.361431" lon="21.806062"><ele>104</ele></trkpt>
+    <trkpt lat="48.361383" lon="21.806052"><ele>104</ele></trkpt>
+    <trkpt lat="48.360723" lon="21.806287"><ele>104</ele></trkpt>
+    <trkpt lat="48.360216" lon="21.806416"><ele>105</ele></trkpt>
+    <trkpt lat="48.359907" lon="21.806445"><ele>107</ele></trkpt>
+    <trkpt lat="48.359502" lon="21.806402"><ele>108</ele></trkpt>
     <trkpt lat="48.359390" lon="21.804023"><ele>115</ele></trkpt>
     <trkpt lat="48.359417" lon="21.803942"><ele>115</ele></trkpt>
     <trkpt lat="48.360045" lon="21.803993"><ele>114</ele></trkpt>
@@ -125,17 +129,26 @@
     <trkpt lat="48.360045" lon="21.803993"><ele>114</ele></trkpt>
     <trkpt lat="48.359417" lon="21.803942"><ele>115</ele></trkpt>
     <trkpt lat="48.359390" lon="21.804023"><ele>115</ele></trkpt>
-    <trkpt lat="48.359502" lon="21.806459"><ele>109</ele></trkpt>
-    <trkpt lat="48.360051" lon="21.806588"><ele>107</ele></trkpt>
-    <trkpt lat="48.360874" lon="21.806359"><ele>104</ele></trkpt>
+    <trkpt lat="48.359502" lon="21.806402"><ele>108</ele></trkpt>
+    <trkpt lat="48.359907" lon="21.806445"><ele>107</ele></trkpt>
+    <trkpt lat="48.360216" lon="21.806416"><ele>105</ele></trkpt>
+    <trkpt lat="48.360723" lon="21.806287"><ele>104</ele></trkpt>
+    <trkpt lat="48.361383" lon="21.806052"><ele>104</ele></trkpt>
+    <trkpt lat="48.361431" lon="21.806062"><ele>104</ele></trkpt>
+    <trkpt lat="48.361418" lon="21.806176"><ele>103</ele></trkpt>
     <trkpt lat="48.361388" lon="21.806165"><ele>103</ele></trkpt>
   </trkseg></trk>
   <trk><name>Tarbucka</name><desc>tarbucka-streda-nad-bodrogom</desc><trkseg>
     <trkpt lat="48.379553" lon="21.758733"><ele>101</ele></trkpt>
     <trkpt lat="48.379547" lon="21.758878"><ele>101</ele></trkpt>
-    <trkpt lat="48.379714" lon="21.758844"><ele>102</ele></trkpt>
-    <trkpt lat="48.379719" lon="21.759269"><ele>100</ele></trkpt>
-    <trkpt lat="48.379769" lon="21.759270"><ele>100</ele></trkpt>
+    <trkpt lat="48.379491" lon="21.758883"><ele>101</ele></trkpt>
+    <trkpt lat="48.379500" lon="21.758547"><ele>102</ele></trkpt>
+    <trkpt lat="48.379538" lon="21.758325"><ele>102</ele></trkpt>
+    <trkpt lat="48.379527" lon="21.758177"><ele>102</ele></trkpt>
+    <trkpt lat="48.379704" lon="21.758206"><ele>101</ele></trkpt>
+    <trkpt lat="48.379877" lon="21.758318"><ele>101</ele></trkpt>
+    <trkpt lat="48.379777" lon="21.758507"><ele>101</ele></trkpt>
+    <trkpt lat="48.379766" lon="21.759472"><ele>101</ele></trkpt>
     <trkpt lat="48.379735" lon="21.759725"><ele>101</ele></trkpt>
     <trkpt lat="48.379584" lon="21.760319"><ele>103</ele></trkpt>
     <trkpt lat="48.378996" lon="21.761843"><ele>102</ele></trkpt>
@@ -271,9 +284,14 @@
     <trkpt lat="48.378996" lon="21.761843"><ele>102</ele></trkpt>
     <trkpt lat="48.379584" lon="21.760319"><ele>103</ele></trkpt>
     <trkpt lat="48.379735" lon="21.759725"><ele>101</ele></trkpt>
-    <trkpt lat="48.379769" lon="21.759270"><ele>100</ele></trkpt>
-    <trkpt lat="48.379719" lon="21.759269"><ele>100</ele></trkpt>
-    <trkpt lat="48.379714" lon="21.758844"><ele>102</ele></trkpt>
+    <trkpt lat="48.379766" lon="21.759472"><ele>101</ele></trkpt>
+    <trkpt lat="48.379777" lon="21.758507"><ele>101</ele></trkpt>
+    <trkpt lat="48.379877" lon="21.758318"><ele>101</ele></trkpt>
+    <trkpt lat="48.379704" lon="21.758206"><ele>101</ele></trkpt>
+    <trkpt lat="48.379527" lon="21.758177"><ele>102</ele></trkpt>
+    <trkpt lat="48.379538" lon="21.758325"><ele>102</ele></trkpt>
+    <trkpt lat="48.379500" lon="21.758547"><ele>102</ele></trkpt>
+    <trkpt lat="48.379491" lon="21.758883"><ele>101</ele></trkpt>
     <trkpt lat="48.379547" lon="21.758878"><ele>101</ele></trkpt>
     <trkpt lat="48.379553" lon="21.758733"><ele>101</ele></trkpt>
   </trkseg></trk>

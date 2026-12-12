@@ -451,10 +451,10 @@
   </trkseg></trk>
   <trk><name>Poľana (Lodno)</name><desc>polana-stara-bystrica-stara-bystrica</desc><trkseg>
     <trkpt lat="49.341907" lon="18.916690"><ele>463</ele></trkpt>
-    <trkpt lat="49.341788" lon="18.916836"><ele>463</ele></trkpt>
-    <trkpt lat="49.341701" lon="18.917011"><ele>463</ele></trkpt>
-    <trkpt lat="49.341554" lon="18.917430"><ele>463</ele></trkpt>
-    <trkpt lat="49.341495" lon="18.917780"><ele>463</ele></trkpt>
+    <trkpt lat="49.341956" lon="18.916678"><ele>463</ele></trkpt>
+    <trkpt lat="49.341901" lon="18.916846"><ele>462</ele></trkpt>
+    <trkpt lat="49.341692" lon="18.917430"><ele>462</ele></trkpt>
+    <trkpt lat="49.341554" lon="18.917728"><ele>463</ele></trkpt>
     <trkpt lat="49.341438" lon="18.917822"><ele>463</ele></trkpt>
     <trkpt lat="49.341059" lon="18.917672"><ele>469</ele></trkpt>
     <trkpt lat="49.341088" lon="18.916864"><ele>471</ele></trkpt>
@@ -558,10 +558,10 @@
     <trkpt lat="49.341088" lon="18.916864"><ele>471</ele></trkpt>
     <trkpt lat="49.341059" lon="18.917672"><ele>469</ele></trkpt>
     <trkpt lat="49.341438" lon="18.917822"><ele>463</ele></trkpt>
-    <trkpt lat="49.341495" lon="18.917780"><ele>463</ele></trkpt>
-    <trkpt lat="49.341554" lon="18.917430"><ele>463</ele></trkpt>
-    <trkpt lat="49.341701" lon="18.917011"><ele>463</ele></trkpt>
-    <trkpt lat="49.341788" lon="18.916836"><ele>463</ele></trkpt>
+    <trkpt lat="49.341554" lon="18.917728"><ele>463</ele></trkpt>
+    <trkpt lat="49.341692" lon="18.917430"><ele>462</ele></trkpt>
+    <trkpt lat="49.341901" lon="18.916846"><ele>462</ele></trkpt>
+    <trkpt lat="49.341956" lon="18.916678"><ele>463</ele></trkpt>
     <trkpt lat="49.341907" lon="18.916690"><ele>463</ele></trkpt>
   </trkseg></trk>
 </gpx>

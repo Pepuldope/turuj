@@ -1123,15 +1123,20 @@
   <trk><name>Lúčna</name><desc>lucna-razcestie-zverovka-ina-cesta</desc><trkseg>
     <trkpt lat="49.244555" lon="19.710999"><ele>1025</ele></trkpt>
     <trkpt lat="49.244555" lon="19.710892"><ele>1024</ele></trkpt>
-    <trkpt lat="49.244708" lon="19.710905"><ele>1021</ele></trkpt>
-    <trkpt lat="49.244801" lon="19.711131"><ele>1024</ele></trkpt>
-    <trkpt lat="49.244997" lon="19.711453"><ele>1030</ele></trkpt>
-    <trkpt lat="49.245190" lon="19.711666"><ele>1033</ele></trkpt>
-    <trkpt lat="49.245477" lon="19.711887"><ele>1040</ele></trkpt>
-    <trkpt lat="49.245806" lon="19.711991"><ele>1044</ele></trkpt>
-    <trkpt lat="49.246323" lon="19.712035"><ele>1045</ele></trkpt>
+    <trkpt lat="49.244398" lon="19.710912"><ele>1028</ele></trkpt>
+    <trkpt lat="49.244253" lon="19.711221"><ele>1031</ele></trkpt>
+    <trkpt lat="49.243490" lon="19.712320"><ele>1030</ele></trkpt>
+    <trkpt lat="49.243109" lon="19.712959"><ele>1034</ele></trkpt>
+    <trkpt lat="49.242829" lon="19.713529"><ele>1035</ele></trkpt>
+    <trkpt lat="49.243263" lon="19.713496"><ele>1043</ele></trkpt>
+    <trkpt lat="49.243687" lon="19.713380"><ele>1041</ele></trkpt>
+    <trkpt lat="49.244221" lon="19.712968"><ele>1038</ele></trkpt>
+    <trkpt lat="49.244638" lon="19.712814"><ele>1034</ele></trkpt>
+    <trkpt lat="49.244903" lon="19.712820"><ele>1038</ele></trkpt>
+    <trkpt lat="49.245131" lon="19.712729"><ele>1041</ele></trkpt>
+    <trkpt lat="49.245387" lon="19.712560"><ele>1044</ele></trkpt>
+    <trkpt lat="49.245782" lon="19.712423"><ele>1045</ele></trkpt>
     <trkpt lat="49.246252" lon="19.712158"><ele>1046</ele></trkpt>
-    <trkpt lat="49.246286" lon="19.712166"><ele>1046</ele></trkpt>
     <trkpt lat="49.246628" lon="19.712187"><ele>1043</ele></trkpt>
     <trkpt lat="49.246712" lon="19.712116"><ele>1039</ele></trkpt>
     <trkpt lat="49.247053" lon="19.712287"><ele>1027</ele></trkpt>
@@ -1407,15 +1412,20 @@
     <trkpt lat="49.247053" lon="19.712287"><ele>1027</ele></trkpt>
     <trkpt lat="49.246712" lon="19.712116"><ele>1039</ele></trkpt>
     <trkpt lat="49.246628" lon="19.712187"><ele>1043</ele></trkpt>
-    <trkpt lat="49.246286" lon="19.712166"><ele>1046</ele></trkpt>
     <trkpt lat="49.246252" lon="19.712158"><ele>1046</ele></trkpt>
-    <trkpt lat="49.246323" lon="19.712035"><ele>1045</ele></trkpt>
-    <trkpt lat="49.245806" lon="19.711991"><ele>1044</ele></trkpt>
-    <trkpt lat="49.245477" lon="19.711887"><ele>1040</ele></trkpt>
-    <trkpt lat="49.245190" lon="19.711666"><ele>1033</ele></trkpt>
-    <trkpt lat="49.244997" lon="19.711453"><ele>1030</ele></trkpt>
-    <trkpt lat="49.244801" lon="19.711131"><ele>1024</ele></trkpt>
-    <trkpt lat="49.244708" lon="19.710905"><ele>1021</ele></trkpt>
+    <trkpt lat="49.245782" lon="19.712423"><ele>1045</ele></trkpt>
+    <trkpt lat="49.245387" lon="19.712560"><ele>1044</ele></trkpt>
+    <trkpt lat="49.245131" lon="19.712729"><ele>1041</ele></trkpt>
+    <trkpt lat="49.244903" lon="19.712820"><ele>1038</ele></trkpt>
+    <trkpt lat="49.244638" lon="19.712814"><ele>1034</ele></trkpt>
+    <trkpt lat="49.244221" lon="19.712968"><ele>1038</ele></trkpt>
+    <trkpt lat="49.243687" lon="19.713380"><ele>1041</ele></trkpt>
+    <trkpt lat="49.243263" lon="19.713496"><ele>1043</ele></trkpt>
+    <trkpt lat="49.242829" lon="19.713529"><ele>1035</ele></trkpt>
+    <trkpt lat="49.243109" lon="19.712959"><ele>1034</ele></trkpt>
+    <trkpt lat="49.243490" lon="19.712320"><ele>1030</ele></trkpt>
+    <trkpt lat="49.244253" lon="19.711221"><ele>1031</ele></trkpt>
+    <trkpt lat="49.244398" lon="19.710912"><ele>1028</ele></trkpt>
     <trkpt lat="49.244555" lon="19.710892"><ele>1024</ele></trkpt>
     <trkpt lat="49.244555" lon="19.710999"><ele>1025</ele></trkpt>
   </trkseg></trk>

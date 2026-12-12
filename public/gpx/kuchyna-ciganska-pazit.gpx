@@ -321,8 +321,14 @@
   </trkseg></trk>
   <trk><name>Kuchyňa</name><desc>kuchyna-ciganska-pazit-stara-huta</desc><trkseg>
     <trkpt lat="48.424819" lon="18.576190"><ele>454</ele></trkpt>
-    <trkpt lat="48.425391" lon="18.574872"><ele>462</ele></trkpt>
-    <trkpt lat="48.425433" lon="18.574587"><ele>462</ele></trkpt>
+    <trkpt lat="48.425245" lon="18.575209"><ele>462</ele></trkpt>
+    <trkpt lat="48.425189" lon="18.575547"><ele>462</ele></trkpt>
+    <trkpt lat="48.425282" lon="18.575588"><ele>461</ele></trkpt>
+    <trkpt lat="48.425480" lon="18.575784"><ele>472</ele></trkpt>
+    <trkpt lat="48.425523" lon="18.575456"><ele>473</ele></trkpt>
+    <trkpt lat="48.425623" lon="18.575148"><ele>473</ele></trkpt>
+    <trkpt lat="48.425641" lon="18.574980"><ele>472</ele></trkpt>
+    <trkpt lat="48.425612" lon="18.574638"><ele>464</ele></trkpt>
     <trkpt lat="48.425530" lon="18.574552"><ele>462</ele></trkpt>
     <trkpt lat="48.425750" lon="18.574273"><ele>468</ele></trkpt>
     <trkpt lat="48.425854" lon="18.574254"><ele>472</ele></trkpt>
@@ -540,8 +546,14 @@
     <trkpt lat="48.425854" lon="18.574254"><ele>472</ele></trkpt>
     <trkpt lat="48.425750" lon="18.574273"><ele>468</ele></trkpt>
     <trkpt lat="48.425530" lon="18.574552"><ele>462</ele></trkpt>
-    <trkpt lat="48.425433" lon="18.574587"><ele>462</ele></trkpt>
-    <trkpt lat="48.425391" lon="18.574872"><ele>462</ele></trkpt>
+    <trkpt lat="48.425612" lon="18.574638"><ele>464</ele></trkpt>
+    <trkpt lat="48.425641" lon="18.574980"><ele>472</ele></trkpt>
+    <trkpt lat="48.425623" lon="18.575148"><ele>473</ele></trkpt>
+    <trkpt lat="48.425523" lon="18.575456"><ele>473</ele></trkpt>
+    <trkpt lat="48.425480" lon="18.575784"><ele>472</ele></trkpt>
+    <trkpt lat="48.425282" lon="18.575588"><ele>461</ele></trkpt>
+    <trkpt lat="48.425189" lon="18.575547"><ele>462</ele></trkpt>
+    <trkpt lat="48.425245" lon="18.575209"><ele>462</ele></trkpt>
     <trkpt lat="48.424819" lon="18.576190"><ele>454</ele></trkpt>
   </trkseg></trk>
 </gpx>

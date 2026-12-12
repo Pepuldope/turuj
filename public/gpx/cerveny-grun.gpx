@@ -341,12 +341,12 @@
   <trk><name>Červený grúň</name><desc>cerveny-grun-hubova-ina-cesta</desc><trkseg>
     <trkpt lat="49.117711" lon="19.178571"><ele>456</ele></trkpt>
     <trkpt lat="49.117796" lon="19.178746"><ele>450</ele></trkpt>
-    <trkpt lat="49.117607" lon="19.179457"><ele>445</ele></trkpt>
+    <trkpt lat="49.117624" lon="19.179355"><ele>445</ele></trkpt>
     <trkpt lat="49.117580" lon="19.179734"><ele>446</ele></trkpt>
-    <trkpt lat="49.117625" lon="19.180294"><ele>446</ele></trkpt>
-    <trkpt lat="49.118102" lon="19.181885"><ele>446</ele></trkpt>
-    <trkpt lat="49.119084" lon="19.184912"><ele>447</ele></trkpt>
-    <trkpt lat="49.119504" lon="19.186102"><ele>448</ele></trkpt>
+    <trkpt lat="49.117671" lon="19.179754"><ele>445</ele></trkpt>
+    <trkpt lat="49.117647" lon="19.180169"><ele>446</ele></trkpt>
+    <trkpt lat="49.117696" lon="19.180570"><ele>445</ele></trkpt>
+    <trkpt lat="49.119266" lon="19.185454"><ele>447</ele></trkpt>
     <trkpt lat="49.119887" lon="19.187061"><ele>447</ele></trkpt>
     <trkpt lat="49.119233" lon="19.187728"><ele>448</ele></trkpt>
     <trkpt lat="49.118839" lon="19.188195"><ele>447</ele></trkpt>
@@ -674,12 +674,12 @@
     <trkpt lat="49.118839" lon="19.188195"><ele>447</ele></trkpt>
     <trkpt lat="49.119233" lon="19.187728"><ele>448</ele></trkpt>
     <trkpt lat="49.119887" lon="19.187061"><ele>447</ele></trkpt>
-    <trkpt lat="49.119504" lon="19.186102"><ele>448</ele></trkpt>
-    <trkpt lat="49.119084" lon="19.184912"><ele>447</ele></trkpt>
-    <trkpt lat="49.118102" lon="19.181885"><ele>446</ele></trkpt>
-    <trkpt lat="49.117625" lon="19.180294"><ele>446</ele></trkpt>
+    <trkpt lat="49.119266" lon="19.185454"><ele>447</ele></trkpt>
+    <trkpt lat="49.117696" lon="19.180570"><ele>445</ele></trkpt>
+    <trkpt lat="49.117647" lon="19.180169"><ele>446</ele></trkpt>
+    <trkpt lat="49.117671" lon="19.179754"><ele>445</ele></trkpt>
     <trkpt lat="49.117580" lon="19.179734"><ele>446</ele></trkpt>
-    <trkpt lat="49.117607" lon="19.179457"><ele>445</ele></trkpt>
+    <trkpt lat="49.117624" lon="19.179355"><ele>445</ele></trkpt>
     <trkpt lat="49.117796" lon="19.178746"><ele>450</ele></trkpt>
     <trkpt lat="49.117711" lon="19.178571"><ele>456</ele></trkpt>
   </trkseg></trk>

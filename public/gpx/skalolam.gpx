@@ -3,13 +3,19 @@
   <metadata><name>Skalolam</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Skalolam</name><desc>skalolam</desc><trkseg>
     <trkpt lat="48.763189" lon="19.275626"><ele>373</ele></trkpt>
-    <trkpt lat="48.763423" lon="19.275862"><ele>374</ele></trkpt>
-    <trkpt lat="48.763393" lon="19.275891"><ele>373</ele></trkpt>
-    <trkpt lat="48.763852" lon="19.276838"><ele>373</ele></trkpt>
-    <trkpt lat="48.764229" lon="19.277732"><ele>374</ele></trkpt>
+    <trkpt lat="48.763233" lon="19.275672"><ele>373</ele></trkpt>
+    <trkpt lat="48.763232" lon="19.275608"><ele>373</ele></trkpt>
+    <trkpt lat="48.763284" lon="19.275566"><ele>373</ele></trkpt>
+    <trkpt lat="48.763335" lon="19.275703"><ele>373</ele></trkpt>
+    <trkpt lat="48.763388" lon="19.275677"><ele>373</ele></trkpt>
+    <trkpt lat="48.763443" lon="19.275732"><ele>373</ele></trkpt>
+    <trkpt lat="48.763436" lon="19.275769"><ele>373</ele></trkpt>
+    <trkpt lat="48.764309" lon="19.277703"><ele>374</ele></trkpt>
     <trkpt lat="48.764066" lon="19.277850"><ele>374</ele></trkpt>
     <trkpt lat="48.764037" lon="19.278008"><ele>375</ele></trkpt>
-    <trkpt lat="48.763838" lon="19.278132"><ele>374</ele></trkpt>
+    <trkpt lat="48.763817" lon="19.278151"><ele>374</ele></trkpt>
+    <trkpt lat="48.763851" lon="19.278221"><ele>374</ele></trkpt>
+    <trkpt lat="48.763775" lon="19.278190"><ele>373</ele></trkpt>
     <trkpt lat="48.763250" lon="19.278655"><ele>373</ele></trkpt>
     <trkpt lat="48.763045" lon="19.278891"><ele>373</ele></trkpt>
     <trkpt lat="48.762963" lon="19.279064"><ele>374</ele></trkpt>
@@ -177,13 +183,19 @@
     <trkpt lat="48.762963" lon="19.279064"><ele>374</ele></trkpt>
     <trkpt lat="48.763045" lon="19.278891"><ele>373</ele></trkpt>
     <trkpt lat="48.763250" lon="19.278655"><ele>373</ele></trkpt>
-    <trkpt lat="48.763838" lon="19.278132"><ele>374</ele></trkpt>
+    <trkpt lat="48.763775" lon="19.278190"><ele>373</ele></trkpt>
+    <trkpt lat="48.763851" lon="19.278221"><ele>374</ele></trkpt>
+    <trkpt lat="48.763817" lon="19.278151"><ele>374</ele></trkpt>
     <trkpt lat="48.764037" lon="19.278008"><ele>375</ele></trkpt>
     <trkpt lat="48.764066" lon="19.277850"><ele>374</ele></trkpt>
-    <trkpt lat="48.764229" lon="19.277732"><ele>374</ele></trkpt>
-    <trkpt lat="48.763852" lon="19.276838"><ele>373</ele></trkpt>
-    <trkpt lat="48.763393" lon="19.275891"><ele>373</ele></trkpt>
-    <trkpt lat="48.763423" lon="19.275862"><ele>374</ele></trkpt>
+    <trkpt lat="48.764309" lon="19.277703"><ele>374</ele></trkpt>
+    <trkpt lat="48.763436" lon="19.275769"><ele>373</ele></trkpt>
+    <trkpt lat="48.763443" lon="19.275732"><ele>373</ele></trkpt>
+    <trkpt lat="48.763388" lon="19.275677"><ele>373</ele></trkpt>
+    <trkpt lat="48.763335" lon="19.275703"><ele>373</ele></trkpt>
+    <trkpt lat="48.763284" lon="19.275566"><ele>373</ele></trkpt>
+    <trkpt lat="48.763232" lon="19.275608"><ele>373</ele></trkpt>
+    <trkpt lat="48.763233" lon="19.275672"><ele>373</ele></trkpt>
     <trkpt lat="48.763189" lon="19.275626"><ele>373</ele></trkpt>
   </trkseg></trk>
   <trk><name>Skalolam</name><desc>skalolam-lubietova</desc><trkseg>

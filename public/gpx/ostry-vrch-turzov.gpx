@@ -245,10 +245,23 @@
   </trkseg></trk>
   <trk><name>Ostrý vrch (Slovinky)</name><desc>ostry-vrch-turzov-gelnica-dolinka</desc><trkseg>
     <trkpt lat="48.854742" lon="20.919168"><ele>402</ele></trkpt>
-    <trkpt lat="48.854720" lon="20.918086"><ele>404</ele></trkpt>
-    <trkpt lat="48.854820" lon="20.916746"><ele>410</ele></trkpt>
-    <trkpt lat="48.854835" lon="20.914981"><ele>418</ele></trkpt>
-    <trkpt lat="48.854655" lon="20.914759"><ele>423</ele></trkpt>
+    <trkpt lat="48.854743" lon="20.918836"><ele>403</ele></trkpt>
+    <trkpt lat="48.854582" lon="20.918748"><ele>403</ele></trkpt>
+    <trkpt lat="48.854455" lon="20.918771"><ele>403</ele></trkpt>
+    <trkpt lat="48.854365" lon="20.918947"><ele>406</ele></trkpt>
+    <trkpt lat="48.854178" lon="20.919697"><ele>411</ele></trkpt>
+    <trkpt lat="48.854133" lon="20.919778"><ele>412</ele></trkpt>
+    <trkpt lat="48.853580" lon="20.920367"><ele>428</ele></trkpt>
+    <trkpt lat="48.853269" lon="20.920796"><ele>433</ele></trkpt>
+    <trkpt lat="48.853479" lon="20.919777"><ele>436</ele></trkpt>
+    <trkpt lat="48.853765" lon="20.917593"><ele>440</ele></trkpt>
+    <trkpt lat="48.853866" lon="20.917113"><ele>440</ele></trkpt>
+    <trkpt lat="48.853977" lon="20.916743"><ele>440</ele></trkpt>
+    <trkpt lat="48.854441" lon="20.916027"><ele>429</ele></trkpt>
+    <trkpt lat="48.854565" lon="20.915678"><ele>426</ele></trkpt>
+    <trkpt lat="48.854579" lon="20.915405"><ele>425</ele></trkpt>
+    <trkpt lat="48.854519" lon="20.914755"><ele>424</ele></trkpt>
+    <trkpt lat="48.854590" lon="20.914607"><ele>427</ele></trkpt>
     <trkpt lat="48.854402" lon="20.914182"><ele>437</ele></trkpt>
     <trkpt lat="48.854155" lon="20.913932"><ele>442</ele></trkpt>
     <trkpt lat="48.854189" lon="20.913801"><ele>450</ele></trkpt>
@@ -527,10 +540,23 @@
     <trkpt lat="48.854189" lon="20.913801"><ele>450</ele></trkpt>
     <trkpt lat="48.854155" lon="20.913932"><ele>442</ele></trkpt>
     <trkpt lat="48.854402" lon="20.914182"><ele>437</ele></trkpt>
-    <trkpt lat="48.854655" lon="20.914759"><ele>423</ele></trkpt>
-    <trkpt lat="48.854835" lon="20.914981"><ele>418</ele></trkpt>
-    <trkpt lat="48.854820" lon="20.916746"><ele>410</ele></trkpt>
-    <trkpt lat="48.854720" lon="20.918086"><ele>404</ele></trkpt>
+    <trkpt lat="48.854590" lon="20.914607"><ele>427</ele></trkpt>
+    <trkpt lat="48.854519" lon="20.914755"><ele>424</ele></trkpt>
+    <trkpt lat="48.854579" lon="20.915405"><ele>425</ele></trkpt>
+    <trkpt lat="48.854565" lon="20.915678"><ele>426</ele></trkpt>
+    <trkpt lat="48.854441" lon="20.916027"><ele>429</ele></trkpt>
+    <trkpt lat="48.853977" lon="20.916743"><ele>440</ele></trkpt>
+    <trkpt lat="48.853866" lon="20.917113"><ele>440</ele></trkpt>
+    <trkpt lat="48.853765" lon="20.917593"><ele>440</ele></trkpt>
+    <trkpt lat="48.853479" lon="20.919777"><ele>436</ele></trkpt>
+    <trkpt lat="48.853269" lon="20.920796"><ele>433</ele></trkpt>
+    <trkpt lat="48.853580" lon="20.920367"><ele>428</ele></trkpt>
+    <trkpt lat="48.854133" lon="20.919778"><ele>412</ele></trkpt>
+    <trkpt lat="48.854178" lon="20.919697"><ele>411</ele></trkpt>
+    <trkpt lat="48.854365" lon="20.918947"><ele>406</ele></trkpt>
+    <trkpt lat="48.854455" lon="20.918771"><ele>403</ele></trkpt>
+    <trkpt lat="48.854582" lon="20.918748"><ele>403</ele></trkpt>
+    <trkpt lat="48.854743" lon="20.918836"><ele>403</ele></trkpt>
     <trkpt lat="48.854742" lon="20.919168"><ele>402</ele></trkpt>
   </trkseg></trk>
   <trk><name>Ostrý vrch (Slovinky)</name><desc>ostry-vrch-turzov-turzov</desc><trkseg>

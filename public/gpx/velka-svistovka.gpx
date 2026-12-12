@@ -1081,11 +1081,6 @@
   </trkseg></trk>
   <trk><name>Veľká Svišťovka</name><desc>velka-svistovka-biela-voda-ina-cesta</desc><trkseg>
     <trkpt lat="49.187979" lon="20.291903"><ele>919</ele></trkpt>
-    <trkpt lat="49.187729" lon="20.292414"><ele>917</ele></trkpt>
-    <trkpt lat="49.186786" lon="20.291692"><ele>917</ele></trkpt>
-    <trkpt lat="49.186689" lon="20.291456"><ele>917</ele></trkpt>
-    <trkpt lat="49.186521" lon="20.291354"><ele>918</ele></trkpt>
-    <trkpt lat="49.186827" lon="20.291110"><ele>918</ele></trkpt>
     <trkpt lat="49.186780" lon="20.291082"><ele>918</ele></trkpt>
     <trkpt lat="49.186570" lon="20.291128"><ele>919</ele></trkpt>
     <trkpt lat="49.186246" lon="20.291352"><ele>918</ele></trkpt>
@@ -1603,11 +1598,6 @@
     <trkpt lat="49.186246" lon="20.291352"><ele>918</ele></trkpt>
     <trkpt lat="49.186570" lon="20.291128"><ele>919</ele></trkpt>
     <trkpt lat="49.186780" lon="20.291082"><ele>918</ele></trkpt>
-    <trkpt lat="49.186827" lon="20.291110"><ele>918</ele></trkpt>
-    <trkpt lat="49.186521" lon="20.291354"><ele>918</ele></trkpt>
-    <trkpt lat="49.186689" lon="20.291456"><ele>917</ele></trkpt>
-    <trkpt lat="49.186786" lon="20.291692"><ele>917</ele></trkpt>
-    <trkpt lat="49.187729" lon="20.292414"><ele>917</ele></trkpt>
     <trkpt lat="49.187979" lon="20.291903"><ele>919</ele></trkpt>
   </trkseg></trk>
   <trk><name>Veľká Svišťovka</name><desc>velka-svistovka-stary-smokovec-pozemna</desc><trkseg>

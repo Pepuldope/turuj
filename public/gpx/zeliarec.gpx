@@ -3,13 +3,21 @@
   <metadata><name>Želiarec</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Želiarec</name><desc>zeliarec</desc><trkseg>
     <trkpt lat="48.723066" lon="19.066006"><ele>739</ele></trkpt>
-    <trkpt lat="48.723505" lon="19.068650"><ele>718</ele></trkpt>
-    <trkpt lat="48.723559" lon="19.069687"><ele>714</ele></trkpt>
-    <trkpt lat="48.723734" lon="19.070577"><ele>698</ele></trkpt>
-    <trkpt lat="48.724022" lon="19.071312"><ele>689</ele></trkpt>
-    <trkpt lat="48.724062" lon="19.071489"><ele>689</ele></trkpt>
+    <trkpt lat="48.723245" lon="19.067031"><ele>726</ele></trkpt>
+    <trkpt lat="48.723424" lon="19.067099"><ele>722</ele></trkpt>
+    <trkpt lat="48.723443" lon="19.067199"><ele>721</ele></trkpt>
+    <trkpt lat="48.723609" lon="19.067302"><ele>718</ele></trkpt>
+    <trkpt lat="48.723794" lon="19.067568"><ele>714</ele></trkpt>
+    <trkpt lat="48.724342" lon="19.068988"><ele>700</ele></trkpt>
+    <trkpt lat="48.724433" lon="19.069261"><ele>697</ele></trkpt>
+    <trkpt lat="48.724498" lon="19.069653"><ele>693</ele></trkpt>
+    <trkpt lat="48.724450" lon="19.070272"><ele>686</ele></trkpt>
+    <trkpt lat="48.724411" lon="19.070432"><ele>685</ele></trkpt>
+    <trkpt lat="48.724287" lon="19.070654"><ele>686</ele></trkpt>
+    <trkpt lat="48.724243" lon="19.071227"><ele>687</ele></trkpt>
+    <trkpt lat="48.724076" lon="19.071670"><ele>689</ele></trkpt>
     <trkpt lat="48.724068" lon="19.072065"><ele>688</ele></trkpt>
-    <trkpt lat="48.723934" lon="19.073232"><ele>683</ele></trkpt>
+    <trkpt lat="48.723966" lon="19.072985"><ele>685</ele></trkpt>
     <trkpt lat="48.723874" lon="19.073435"><ele>681</ele></trkpt>
     <trkpt lat="48.723523" lon="19.074033"><ele>679</ele></trkpt>
     <trkpt lat="48.723329" lon="19.074591"><ele>679</ele></trkpt>
@@ -19,12 +27,10 @@
     <trkpt lat="48.722040" lon="19.077065"><ele>681</ele></trkpt>
     <trkpt lat="48.721858" lon="19.077407"><ele>678</ele></trkpt>
     <trkpt lat="48.721806" lon="19.077586"><ele>676</ele></trkpt>
-    <trkpt lat="48.721804" lon="19.077893"><ele>674</ele></trkpt>
-    <trkpt lat="48.721871" lon="19.078744"><ele>667</ele></trkpt>
+    <trkpt lat="48.721846" lon="19.078549"><ele>669</ele></trkpt>
     <trkpt lat="48.721955" lon="19.079131"><ele>663</ele></trkpt>
     <trkpt lat="48.721978" lon="19.079487"><ele>654</ele></trkpt>
-    <trkpt lat="48.722096" lon="19.079969"><ele>652</ele></trkpt>
-    <trkpt lat="48.722096" lon="19.080315"><ele>655</ele></trkpt>
+    <trkpt lat="48.722105" lon="19.080073"><ele>653</ele></trkpt>
     <trkpt lat="48.722042" lon="19.080704"><ele>659</ele></trkpt>
     <trkpt lat="48.722052" lon="19.080918"><ele>662</ele></trkpt>
     <trkpt lat="48.722323" lon="19.081525"><ele>667</ele></trkpt>
@@ -34,12 +40,10 @@
     <trkpt lat="48.722323" lon="19.081525"><ele>667</ele></trkpt>
     <trkpt lat="48.722052" lon="19.080918"><ele>662</ele></trkpt>
     <trkpt lat="48.722042" lon="19.080704"><ele>659</ele></trkpt>
-    <trkpt lat="48.722096" lon="19.080315"><ele>655</ele></trkpt>
-    <trkpt lat="48.722096" lon="19.079969"><ele>652</ele></trkpt>
+    <trkpt lat="48.722105" lon="19.080073"><ele>653</ele></trkpt>
     <trkpt lat="48.721978" lon="19.079487"><ele>654</ele></trkpt>
     <trkpt lat="48.721955" lon="19.079131"><ele>663</ele></trkpt>
-    <trkpt lat="48.721871" lon="19.078744"><ele>667</ele></trkpt>
-    <trkpt lat="48.721804" lon="19.077893"><ele>674</ele></trkpt>
+    <trkpt lat="48.721846" lon="19.078549"><ele>669</ele></trkpt>
     <trkpt lat="48.721806" lon="19.077586"><ele>676</ele></trkpt>
     <trkpt lat="48.721858" lon="19.077407"><ele>678</ele></trkpt>
     <trkpt lat="48.722040" lon="19.077065"><ele>681</ele></trkpt>
@@ -49,13 +53,21 @@
     <trkpt lat="48.723329" lon="19.074591"><ele>679</ele></trkpt>
     <trkpt lat="48.723523" lon="19.074033"><ele>679</ele></trkpt>
     <trkpt lat="48.723874" lon="19.073435"><ele>681</ele></trkpt>
-    <trkpt lat="48.723934" lon="19.073232"><ele>683</ele></trkpt>
+    <trkpt lat="48.723966" lon="19.072985"><ele>685</ele></trkpt>
     <trkpt lat="48.724068" lon="19.072065"><ele>688</ele></trkpt>
-    <trkpt lat="48.724062" lon="19.071489"><ele>689</ele></trkpt>
-    <trkpt lat="48.724022" lon="19.071312"><ele>689</ele></trkpt>
-    <trkpt lat="48.723734" lon="19.070577"><ele>698</ele></trkpt>
-    <trkpt lat="48.723559" lon="19.069687"><ele>714</ele></trkpt>
-    <trkpt lat="48.723505" lon="19.068650"><ele>718</ele></trkpt>
+    <trkpt lat="48.724076" lon="19.071670"><ele>689</ele></trkpt>
+    <trkpt lat="48.724243" lon="19.071227"><ele>687</ele></trkpt>
+    <trkpt lat="48.724287" lon="19.070654"><ele>686</ele></trkpt>
+    <trkpt lat="48.724411" lon="19.070432"><ele>685</ele></trkpt>
+    <trkpt lat="48.724450" lon="19.070272"><ele>686</ele></trkpt>
+    <trkpt lat="48.724498" lon="19.069653"><ele>693</ele></trkpt>
+    <trkpt lat="48.724433" lon="19.069261"><ele>697</ele></trkpt>
+    <trkpt lat="48.724342" lon="19.068988"><ele>700</ele></trkpt>
+    <trkpt lat="48.723794" lon="19.067568"><ele>714</ele></trkpt>
+    <trkpt lat="48.723609" lon="19.067302"><ele>718</ele></trkpt>
+    <trkpt lat="48.723443" lon="19.067199"><ele>721</ele></trkpt>
+    <trkpt lat="48.723424" lon="19.067099"><ele>722</ele></trkpt>
+    <trkpt lat="48.723245" lon="19.067031"><ele>726</ele></trkpt>
     <trkpt lat="48.723066" lon="19.066006"><ele>739</ele></trkpt>
   </trkseg></trk>
   <trk><name>Želiarec</name><desc>zeliarec-banska-bystrica-tulska</desc><trkseg>

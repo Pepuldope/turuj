@@ -217,6 +217,10 @@
   </trkseg></trk>
   <trk><name>Mariánska hora</name><desc>marianska-hora-levocska-dolina-atc-ina-cesta</desc><trkseg>
     <trkpt lat="49.049105" lon="20.586907"><ele>570</ele></trkpt>
+    <trkpt lat="49.049049" lon="20.586970"><ele>570</ele></trkpt>
+    <trkpt lat="49.049066" lon="20.587128"><ele>574</ele></trkpt>
+    <trkpt lat="49.048901" lon="20.587308"><ele>573</ele></trkpt>
+    <trkpt lat="49.048860" lon="20.587201"><ele>569</ele></trkpt>
     <trkpt lat="49.048972" lon="20.587067"><ele>570</ele></trkpt>
     <trkpt lat="49.048822" lon="20.586791"><ele>565</ele></trkpt>
     <trkpt lat="49.049160" lon="20.586110"><ele>562</ele></trkpt>
@@ -424,6 +428,10 @@
     <trkpt lat="49.049160" lon="20.586110"><ele>562</ele></trkpt>
     <trkpt lat="49.048822" lon="20.586791"><ele>565</ele></trkpt>
     <trkpt lat="49.048972" lon="20.587067"><ele>570</ele></trkpt>
+    <trkpt lat="49.048860" lon="20.587201"><ele>569</ele></trkpt>
+    <trkpt lat="49.048901" lon="20.587308"><ele>573</ele></trkpt>
+    <trkpt lat="49.049066" lon="20.587128"><ele>574</ele></trkpt>
+    <trkpt lat="49.049049" lon="20.586970"><ele>570</ele></trkpt>
     <trkpt lat="49.049105" lon="20.586907"><ele>570</ele></trkpt>
   </trkseg></trk>
   <trk><name>Mariánska hora</name><desc>marianska-hora-pri-diablovej-diere</desc><trkseg>
