@@ -287,7 +287,9 @@ export function ParkFirst({ slug }: { slug: string }) {
   const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   // A new step starts at the top of its list.
-  useEffect(() => listRef.current?.scrollTo({ top: 0 }), [parkId, noCarOpen]);
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: 0 });
+  }, [parkId, noCarOpen]);
 
   useEffect(() => {
     let live = true;
