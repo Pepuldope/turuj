@@ -31,7 +31,50 @@ NO_ACCESS = {"no", "private"}
 FOOT_OK = {"yes", "designated", "permissive"}
 # way tags kept for rule selectors (way_tags in fee-rules.json and closure-rules.json)
 WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee",
-              "access:conditional", "foot:conditional"}
+              "access:conditional", "foot:conditional", "surface", "tracktype", "motor_vehicle", "vehicle",
+              "motorcar", "sidewalk", "sidewalk:both", "sidewalk:left", "sidewalk:right", "footway"}
+SIDEWALK = {"both", "left", "right", "yes"}
+PAVED = {"asphalt", "paved", "concrete", "concrete:plates", "paving_stones", "sett", "chipseal"}
+
+
+def road_class(way):
+    """What a walker treads ('sidewalk': a car road with a pavement tagged on it) (Peter 11 Dec 2026: routes should keep off car roads): 'tertiary' (a road between
+    villages), 'minor' (unclassified / road), 'street' (residential / living_street), 'service', 'paved' (an
+    asphalt track or path, often a forestry road), or None (a footpath, a forest track)."""
+    hw = way.highway
+    tags = way.tags
+    if hw in CAR_ROADS:
+        # a road closed to cars (a forestry or valley road behind a barrier) walks like a track: 'closed'
+        for key in ("motorcar", "motor_vehicle", "vehicle", "access"):
+            v = next((t.split("=", 1)[1] for t in tags if t.startswith(key + "=")), None)
+            if v is not None:
+                if v in CAR_CLOSED:
+                    return "closed"
+                break
+    if hw in CAR_ROADS and (any(f"{k}={v}" in tags for k in ("sidewalk", "sidewalk:both", "sidewalk:left",
+                                                             "sidewalk:right") for v in SIDEWALK)):
+        return "sidewalk"  # a road with a pavement drawn on it (Peter 12 Dec 2026: walkways by the road are fine)
+    if hw == "tertiary":
+        return "tertiary"
+    if hw in ("unclassified", "road"):
+        return "minor"
+    if hw in ("residential", "living_street"):
+        return "street"
+    if hw == "service":
+        return "service"
+    if any(f"surface={v}" in tags for v in PAVED) or "tracktype=grade1" in tags:
+        return "paved"
+    if hw == "track":
+        # a wide forest road walks like a road (Peter 12 Dec 2026, Skalka: "still going on roads"): 'gravel'
+        # (grade2, a gravel road), 'forest_road' (grade3), 'track' (no grade given); grade4/5 are ruts in the
+        # grass and walk like a path (None)
+        if "tracktype=grade2" in tags:
+            return "gravel"
+        if "tracktype=grade3" in tags:
+            return "forest_road"
+        if not any(t.startswith("tracktype=") for t in tags):
+            return "track"
+    return None
 # A path graded as a via ferrata (any grade but 0, "protected path, no gear") needs a ferrata set:
 # no trip walks it (Peter, 2026-11-24). highway=via_ferrata is not in WALK_HIGHWAYS at all.
 NO_GEAR_FERRATA = {None, "0"}

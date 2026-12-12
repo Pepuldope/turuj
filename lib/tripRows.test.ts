@@ -9,7 +9,9 @@ import type { TripDetail } from "@/lib/tripSchema";
 
 const DIR = join(__dirname, "..", "public", "data", "trips");
 const files = readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json" && f !== "list.json").sort();
-const sample = [...files.filter((_, i) => i % 120 === 0), "chopok.json", "krivan.json", "abrazna.json", "biela-jaskyna-pri-starej-horarni.json", "gacovska-skala-zejmarska-roklina-ustie.json"];
+// Pinned trips that are checked when the weekly data has them (route slugs come and go with each rebuild).
+const pinned = ["chopok.json", "krivan.json", "abrazna.json", "biela-jaskyna-pri-starej-horarni.json", "gacovska-skala-zejmarska-roklina-ustie.json"];
+const sample = [...files.filter((_, i) => i % 120 === 0), ...pinned.filter((f) => files.includes(f))];
 
 describe("question rows", () => {
   it("are five to eight on every sampled trip, with or without 'O výlete'", () => {
