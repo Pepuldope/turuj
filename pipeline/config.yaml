@@ -100,18 +100,20 @@ trips:
   # A road keeps its own cost where a marked trail follows it, times marked_road_factor. Leave the
   # block out for the old rule (any marked way 1.0, footpath 1.25, road 1.6). Kinds: pipeline/osm.py road_class.
   walk_cost:
+    # Cars decide what's a road, not the surface (Peter 12 Dec 2026: forest roads and roads closed to cars are
+    # normal mountain walking roads; plan https://claude.ai/artifact/WZVRvYVgpV3ATTbbNGE544)
     marked_path: 1.0
-    path: 1.1        # an unmarked footpath (Peter 12 Dec 2026: paths in the woods over roads)
-    track: 1.5       # forest track with no grade given
-    forest_road: 1.7 # forest road, tracktype=grade3
-    closed: 1.8      # road closed to cars (forestry / valley road)
+    path: 1.1        # an unmarked footpath
+    track: 1.2       # forest or field track, no grade given
+    forest_road: 1.2 # tracktype=grade3
+    gravel: 1.2      # tracktype=grade2
+    closed: 1.3      # road closed to cars (forestry / valley road)
     sidewalk: 1.5    # car road with a pavement tagged on it
-    gravel: 2.2      # gravel road, tracktype=grade2
-    paved: 2.5       # asphalt track or path
-    street: 3.0      # village street (residential, living_street)
-    service: 4.0
+    paved: 1.5       # asphalt track or path (no car road tag)
+    street: 2.5      # village street (residential, living_street)
+    service: 3.0
     minor: 5.0       # unclassified
-    tertiary: 8.0
+    tertiary: 10.0
     marked_road_factor: 0.9
   # Another way to a place is left out when it walks more than this on car roads (and more than the main).
   alt_max_road_m: 1500
