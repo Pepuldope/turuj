@@ -92,6 +92,31 @@ const pair = (p: LatLng): [number, number] => [p.lat, p.lon];
  * With a start, the whole way: the drive (dashed) to the chosen parking, the
  * walk from there to the trail (dotted), then the trail itself.
  */
+/**
+ * A box with the goal in its middle, wide enough for most of the routes (19 points in 20 of all their lines,
+ * each route counted alike), so one long route doesn't shrink the place to a speck. Null without a goal or lines.
+ */
+export function aroundGoal(goal: LatLng | null | undefined, lines: [number, number][][], share = 0.95): BBox | null {
+  if (!goal) return null;
+  const dLat: number[] = [];
+  const dLon: number[] = [];
+  for (const line of lines) {
+    if (line.length < 2) continue;
+    // Up to 200 points a route, so a finely drawn route doesn't outvote the others.
+    const step = Math.max(1, Math.floor(line.length / 200));
+    for (let i = 0; i < line.length; i += step) {
+      dLat.push(Math.abs(line[i][0] - goal.lat));
+      dLon.push(Math.abs(line[i][1] - goal.lon));
+    }
+  }
+  if (dLat.length === 0) return null;
+  const at = (a: number[]) => a.sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * share))];
+  // Never closer than about 400 m round the goal.
+  const lat = Math.max(at(dLat), 0.0036);
+  const lon = Math.max(at(dLon), 0.0054);
+  return { sw: { lat: goal.lat - lat, lon: goal.lon - lon }, ne: { lat: goal.lat + lat, lon: goal.lon + lon } };
+}
+
 export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = false, marks, colour: ownColour, focus: focusProp, placeKey }: Props) {
   const t = useT();
   // The day map (under Priebeh dňa) is about your day: your route, the ride's end, your stops, the goal and the walker. Not the other routes or the drive.
@@ -516,6 +541,10 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   if (drive.route && driveFitFor !== baseKey) setDriveFitFor(baseKey);
   const fitKey = `${baseKey},${driveFitFor === baseKey}`;
   const bounds = useMemo<BBox | null>(() => {
+    // The place in the middle, zoomed out to show most of its routes (Peter, 12 Dec 2026: the map opened on one
+    // route's box, with the place at its edge and the other routes off the map).
+    const around = aroundGoal(goal, [points, ...others.map((o) => o.points)]);
+    if (around) return around;
     const pts: [number, number][] = [];
     if (carStop) pts.push(pair(carStop));
     // The trail itself: switching to another route glides over to it (the others stay drawn around it).
@@ -527,7 +556,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       sw: { lat: Math.min(...lats), lon: Math.min(...lons) },
       ne: { lat: Math.max(...lats), lon: Math.max(...lons) },
     };
-  }, [fitKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fitKey, points.length, others.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The frame a plan step asks for: its own choice and what belongs to it, never closer than the trail's own zoom limit.
   const boundsFor = useCallback(
@@ -535,6 +564,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       const pts: LatLng[] = [];
       const corners = (b: BBox | null) => b && pts.push(b.sw, b.ne);
       if (f === "routes") {
+        const around = aroundGoal(goal, [points, ...others.map((o) => o.points)]);
+        if (around) return around;
         corners(trail.bbox);
         for (const o of others) for (const [lat, lon] of o.points) pts.push({ lat, lon });
         if (goal) pts.push(goal);

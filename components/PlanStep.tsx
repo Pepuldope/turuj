@@ -626,16 +626,52 @@ export function PlanStep({
  * Where the floating "Ďalej" goes (left and width, the step's own), or null while it should not show: the step is
  * open, some of it is on the screen and its own button is below the bottom edge.
  */
+/**
+ * One floating button at the bottom at a time: with several steps open, each one's "Ďalej" or "Späť na krok" sat in
+ * the same spot, stacked (Peter, 12 Dec 2026). Each open step offers its button with how far its step is from the
+ * screen; a "Ďalej" (its step on the screen) wins, then the nearest step.
+ */
+const floatOffers = new Map<symbol, number>();
+const floatListeners = new Set<() => void>();
+function offerFloat(me: symbol, dist: number | null) {
+  const had = floatOffers.get(me);
+  if (dist === null) floatOffers.delete(me);
+  else floatOffers.set(me, dist);
+  if (had !== (dist ?? undefined)) for (const l of floatListeners) l();
+}
+function floatWinner(): symbol | null {
+  let best: symbol | null = null;
+  let bestDist = Infinity;
+  for (const [k, d] of floatOffers)
+    if (d < bestDist) {
+      best = k;
+      bestDist = d;
+    }
+  return best;
+}
+
 function useFloatingNext(
   active: boolean,
   section: React.RefObject<HTMLElement | null>,
   button: React.RefObject<HTMLButtonElement | null>
 ): { left: number; width: number; mode: "next" | "up" | "down" } | null {
   const [at, setAt] = useState<{ left: number; width: number; mode: "next" | "up" | "down" } | null>(null);
+  const [me] = useState(() => Symbol("step"));
+  const [won, setWon] = useState(false);
+  useEffect(() => {
+    const l = () => setWon(floatWinner() === me);
+    floatListeners.add(l);
+    l();
+    return () => {
+      floatListeners.delete(l);
+      offerFloat(me, null);
+    };
+  }, [me]);
   useEffect(() => {
     const sec = section.current;
     const btn = button.current;
     if (!active || !sec || !btn) {
+      offerFloat(me, null);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setAt(null);
       return;
@@ -662,6 +698,7 @@ function useFloatingNext(
           });
         // Under the top edge (the step's header and some body showing) and the button below the bottom edge.
         const mode = onScreen ? (b.top > bottom - 8 ? "next" : null) : otherInView ? null : s.bottom <= 120 ? "up" : seen ? "down" : null;
+        offerFloat(me, !mode ? null : mode === "next" ? -1 : mode === "up" ? 120 - s.bottom : s.top - bottom);
         setAt((prev) => {
           if (!mode) return null;
           const next = { left: Math.round(s.left), width: Math.round(s.width), mode } as const;
@@ -680,9 +717,10 @@ function useFloatingNext(
       window.removeEventListener("scroll", check, { capture: true });
       window.removeEventListener("resize", check);
       ro.disconnect();
+      offerFloat(me, null);
     };
-  }, [active, section, button]);
-  return at;
+  }, [active, section, button, me]);
+  return won ? at : null;
 }
 
 /**
