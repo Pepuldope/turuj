@@ -103,12 +103,13 @@ trips:
     marked_path: 1.0
     path: 1.25
     closed: 1.3      # road closed to cars (forestry / valley road)
-    paved: 1.6       # asphalt track or path
-    street: 2.0      # village street (residential, living_street)
-    service: 2.5
-    minor: 3.0       # unclassified
-    tertiary: 4.0
-    marked_road_factor: 0.8
+    sidewalk: 1.5    # car road with a pavement tagged on it
+    paved: 1.8       # asphalt track or path
+    street: 3.0      # village street (residential, living_street)
+    service: 4.0
+    minor: 5.0       # unclassified
+    tertiary: 8.0
+    marked_road_factor: 0.9
   # a trailhead is a KST guidepost with public parking or a stop nearby
   parking_max_m: 800
   # a start's first car park: the nearest, unless one clearly more public (score lead >= public_parking_lead:

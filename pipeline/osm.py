@@ -29,12 +29,13 @@ FOOT_OK = {"yes", "designated", "permissive"}
 # way tags kept for rule selectors (way_tags in fee-rules.json and closure-rules.json)
 WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee",
               "access:conditional", "foot:conditional", "surface", "tracktype", "motor_vehicle", "vehicle",
-              "motorcar"}
+              "motorcar", "sidewalk", "sidewalk:both", "sidewalk:left", "sidewalk:right", "footway"}
+SIDEWALK = {"both", "left", "right", "yes"}
 PAVED = {"asphalt", "paved", "concrete", "concrete:plates", "paving_stones", "sett", "chipseal"}
 
 
 def road_class(way):
-    """What a walker treads (Peter 11 Dec 2026: routes should keep off car roads): 'tertiary' (a road between
+    """What a walker treads ('sidewalk': a car road with a pavement tagged on it) (Peter 11 Dec 2026: routes should keep off car roads): 'tertiary' (a road between
     villages), 'minor' (unclassified / road), 'street' (residential / living_street), 'service', 'paved' (an
     asphalt track or path, often a forestry road), or None (a footpath, a forest track)."""
     hw = way.highway
@@ -47,6 +48,9 @@ def road_class(way):
                 if v in CAR_CLOSED:
                     return "closed"
                 break
+    if hw in CAR_ROADS and (any(f"{k}={v}" in tags for k in ("sidewalk", "sidewalk:both", "sidewalk:left",
+                                                             "sidewalk:right") for v in SIDEWALK)):
+        return "sidewalk"  # a road with a pavement drawn on it (Peter 12 Dec 2026: walkways by the road are fine)
     if hw == "tertiary":
         return "tertiary"
     if hw in ("unclassified", "road"):

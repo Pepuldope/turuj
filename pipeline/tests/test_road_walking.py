@@ -39,3 +39,9 @@ def test_road_closed_to_cars():
     assert road_class(way("service", tags={"access=no"})) == "closed"
     assert road_class(way("unclassified", tags={"motor_vehicle=forestry"})) == "closed"
     assert road_class(way("tertiary", tags={"motor_vehicle=yes", "access=no"})) == "tertiary"  # most specific wins
+
+
+def test_road_with_sidewalk():
+    assert road_class(way("tertiary", tags={"sidewalk=both"})) == "sidewalk"
+    assert road_class(way("residential", tags={"sidewalk:left=yes"})) == "sidewalk"
+    assert road_class(way("tertiary", tags={"sidewalk=no"})) == "tertiary"
