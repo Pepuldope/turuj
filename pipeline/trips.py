@@ -48,6 +48,7 @@ def fit_walk_cap(trip, cap, metres=lambda p: p["walk_m"]):
     return None
 
 
+CAR_ROAD_KINDS = ("tertiary", "minor", "street", "service")  # pipeline/osm.py road_class, open to cars
 ROUTE_LIMIT = 18000  # weighted metres one way, generous; time limits are applied afterwards
 PENDING = "__pending__"  # slug of a route until it is known whether it is the main one
 TOWN_STREETS = {"residential", "living_street", "pedestrian"}  # their density marks a built-up area
@@ -1305,6 +1306,20 @@ class TripBuilder:
         # (Peter, 10 Dec 2026: Abrazná's other way was its main route a few metres over; Trojkráľová skala's walk
         # round the top was its main route). Dropped before the cap, so it frees its place for another way.
         ways, short, loop = self._distinct([main], alts[:1] + starts + alts[1:]), self._distinct([main], short), self._distinct([main], loop)
+        # Another way that walks a lot on car roads is left out (Peter 12 Dec 2026: Pecková's way from Horná
+        # Dolina, a third on roads), unless the main route is no better: then it is all there is.
+        cap_m, cap_share = self.t.get("alt_max_road_m"), self.t.get("alt_max_road_share")
+        if cap_m or cap_share:
+            on = lambda r: sum(v for k, v in (r.get("_road") or {}).items() if k in CAR_ROAD_KINDS)
+            share = lambda r: on(r) / max(1, r["distance_m"])
+            def roady(r):
+                if share(r) <= share(main) + 0.05:
+                    return False
+                return bool((cap_m and on(r) > cap_m) or (cap_share and share(r) > cap_share))
+            dropped = [r for r in ways if roady(r)]
+            if dropped:
+                self.report.setdefault("roady_alt", []).extend(r.get("start", {}).get("name") for r in dropped)
+                ways = [r for r in ways if not roady(r)]
         keep = ways[: self.t.get("max_routes_per_destination", 5) - 1 - len(short)]
         short = self._distinct([main] + keep, short)
         loop = self._distinct([main] + keep + short, loop)

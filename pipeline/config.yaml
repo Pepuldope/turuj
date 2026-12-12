@@ -110,6 +110,9 @@ trips:
     minor: 5.0       # unclassified
     tertiary: 8.0
     marked_road_factor: 0.9
+  # Another way to a place is left out when it walks more than this on car roads (and more than the main).
+  alt_max_road_m: 1500
+  alt_max_road_share: 0.2
   # a trailhead is a KST guidepost with public parking or a stop nearby
   parking_max_m: 800
   # a start's first car park: the nearest, unless one clearly more public (score lead >= public_parking_lead:
