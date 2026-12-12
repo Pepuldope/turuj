@@ -281,7 +281,22 @@ function pinElement(className: string, glyph: string, title: string): HTMLElemen
 const DAY_FIT_PADDING = { top: 44, bottom: 14, left: 14, right: 14 };
 type FitPadding = number | typeof DAY_FIT_PADDING;
 
+/**
+ * The plain fit's margins: clear of what sits on the map's edges (the "Celá mapa" button top left on a phone, the
+ * site's menu over a wide trip map's top), the same top and bottom so the place stays in the middle (Peter, 12 Dec
+ * 2026). Never more than a quarter of the map.
+ */
+function edgePad(map: MlMap) {
+  const el = map.getContainer();
+  const w = el.clientWidth;
+  const h = el.clientHeight;
+  const v = Math.min(w < 640 ? 52 : 72, Math.floor(h / 4));
+  const side = Math.min(w < 640 ? 24 : FIT_PADDING, Math.floor(w / 4));
+  return { top: v, bottom: v, left: side, right: side };
+}
+
 function fit(map: MlMap, b: BBox, duration = 0, padding: FitPadding = FIT_PADDING) {
+  if (padding === FIT_PADDING) padding = edgePad(map);
   map.fitBounds(
     [
       [b.sw.lon, b.sw.lat],
