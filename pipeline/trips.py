@@ -168,6 +168,19 @@ class Candidate:
 KX_48 = 111_195.0 * math.cos(math.radians(48.7))  # metres per degree of longitude across Slovakia
 
 
+def _unspike(path, keep):
+    """The walk without dead ends walked out and straight back (a, b, a -> a), except to keep (the goal):
+    out to a sight 40 m off the path and back reads on the map as a route going both ways (Peter 12 Dec 2026,
+    Kamzík: "arrows both ways"). The sight stays near the walk."""
+    out = []
+    for n in path:
+        if len(out) >= 2 and out[-2] == n and out[-1] != keep:
+            out.pop()
+        else:
+            out.append(n)
+    return out
+
+
 class TripBuilder:
     def __init__(self, cfg, osm, graph, dem, closures, fees, slugs, sitelinks=None, log=print, car_ok=None):
         self.cfg = cfg
@@ -340,7 +353,8 @@ class TripBuilder:
                 st.name = (self.cfg.get("start_names") or {}).get(f.osm) or self.start_label(st)
                 self.report.setdefault("start_labels", {})[f.osm] = (f.name, st.name)
             near_stop = any(d <= self.t["trailhead_needs_stop_max_m"] for d, _ in st.stops)
-            if self.t.get("park_starts") and st.parking and not near_stop:
+            if self.t.get("park_starts") and not near_stop and any(
+                    self._public_score(pf) >= self.t.get("park_start_min_score", 0) for _, pf in st.parking):
                 continue  # its car park is a start of its own (below): the route walks through this guidepost
             if st.parking or near_stop:
                 out[node] = st
@@ -365,11 +379,15 @@ class TripBuilder:
             if node is None or node in out:
                 continue
             name = f.name if f.name and not is_generic_parking(f.name) and not is_junction_name(f.name) else None
-            if name is None and gtree is not None:
+            ele = None
+            if gtree is not None:
                 near = self._near(gtree, guides, f.lat, f.lon, self.t.get("park_start_guide_m", 250))
+                # The guidepost by the car park gives its height (where there is no height model) and its name.
+                ele = next((_num(g.tags.get("ele")) for _, g in near if g.tags.get("ele")), None)
                 near = [g for _, g in near if not is_junction_name(g.name)]
-                name = near[0].name if near else None
-            st = self.make_start(name or "", f.lat, f.lon, None, f.osm, node)
+                if name is None:
+                    name = near[0].name if near else None
+            st = self.make_start(name or "", f.lat, f.lon, ele, f.osm, node)
             st.parking = [(0.0, f)] + [p for p in st.parking if p[1] is not f]
             if not name:
                 st.name = self.start_label(st)
@@ -1199,6 +1217,7 @@ class TripBuilder:
             back = [target]
             for l in legs[k:]:
                 back += l[1:]
+            up, back = _unspike(up, target), _unspike(back, target)
             full = up + back[1:]
             if float(g.edge_len[g.edges(full)].sum()) > t.get("place_max_m", 10000):
                 continue
@@ -1905,6 +1924,28 @@ class TripBuilder:
             pois = pois[:20]
 
         parking = [_parking(d, f) for d, f in st.parking[:4]]
+        if back_path and self.parking_tree is not None and self.t.get("loop_park_on_m"):
+            # A loop can be walked from any car park on it, the same loop from another start (Peter 12 Dec 2026,
+            # Skalka: the loop from Krahule passes the Skalka car park). The trip pages join the loop there
+            # (lib/trailJoin.ts) when the car park is closer to the loop than to its start.
+            have = {p["osm"] for p in parking}
+            pxy = self.proj.xy(rl, ro)
+            on = {}
+            for k, lst in enumerate(self.parking_tree.query_ball_point(pxy, self.t["loop_park_on_m"])):
+                for i in lst:
+                    on.setdefault(i, k)
+            extra = []
+            for i, k in sorted(on.items(), key=lambda x: x[1]):
+                f = self.osm.parking[i]
+                d = float(haversine(st.lat, st.lon, f.lat, f.lon))
+                if f.osm in have or d < self.t.get("loop_park_apart_m", 500) or self._public_score(f) < 0 \
+                        or (self.car_ok and not self.car_ok(f)) or not self.in_country(f.lat, f.lon):
+                    continue
+                # One car park per stretch of the loop: the next must be well along it.
+                if extra and haversine(extra[-1][1].lat, extra[-1][1].lon, f.lat, f.lon) < self.t.get("loop_park_apart_m", 500):
+                    continue
+                extra.append((d, f))
+            parking = parking[:3] + [_parking(d, f) for d, f in extra[: self.t.get("loop_parks_max", 3)]]
         stops = [_stop(d, f) for d, f in st.stops]
         stops = stops[:3] + [s for s in stops[3:] if s["mode"] == "vlak"][:1]
 

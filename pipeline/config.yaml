@@ -212,6 +212,13 @@ trips:
   park_start_min_score: 0
   park_start_snap_m: 120
   park_start_guide_m: 250
+  # Walk round a place: at most this share walked twice or right beside itself (Kamzík looked like a there-and-back, 12 Dec 2026)
+  # Car parks on a loop (<= loop_park_on_m from it, >= loop_park_apart_m from its start and from each other) are
+  # offered as other starts of the same loop (Peter 12 Dec 2026)
+  loop_park_on_m: 120
+  loop_park_apart_m: 500
+  loop_parks_max: 3
+  place_again_share: 0.08
   around_kinds: [vrchol, vyhliadka, chata, roklina, vodopad, pleso]
   around_park_max_m: 1500
   around_below_max_m: 350
@@ -220,7 +227,7 @@ trips:
   around_target_m: 7000
   around_min_m: 4000
   around_min_min: 90
-  around_max_min: 210
+  around_max_min: 180  # Peter 12 Dec 2026: walk round 1.5-3 h
   around_main_min: 90
   around_drop_max_m: 300
   around_stroll_share: 0.45
