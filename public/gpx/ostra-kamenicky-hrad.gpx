@@ -661,12 +661,20 @@
   </trkseg></trk>
   <trk><name>Ostrá (Milpoš)</name><desc>ostra-kamenicky-hrad-lutina</desc><trkseg>
     <trkpt lat="49.166560" lon="21.049491"><ele>431</ele></trkpt>
+    <trkpt lat="49.166514" lon="21.049327"><ele>431</ele></trkpt>
+    <trkpt lat="49.166431" lon="21.049283"><ele>431</ele></trkpt>
+    <trkpt lat="49.166567" lon="21.049153"><ele>430</ele></trkpt>
     <trkpt lat="49.166607" lon="21.048609"><ele>430</ele></trkpt>
     <trkpt lat="49.166463" lon="21.048265"><ele>430</ele></trkpt>
     <trkpt lat="49.166502" lon="21.047799"><ele>433</ele></trkpt>
     <trkpt lat="49.166564" lon="21.047647"><ele>432</ele></trkpt>
     <trkpt lat="49.166664" lon="21.047562"><ele>432</ele></trkpt>
     <trkpt lat="49.166924" lon="21.047455"><ele>433</ele></trkpt>
+    <trkpt lat="49.166938" lon="21.047280"><ele>432</ele></trkpt>
+    <trkpt lat="49.166856" lon="21.047281"><ele>432</ele></trkpt>
+    <trkpt lat="49.166779" lon="21.047195"><ele>432</ele></trkpt>
+    <trkpt lat="49.166777" lon="21.046911"><ele>433</ele></trkpt>
+    <trkpt lat="49.166866" lon="21.046809"><ele>433</ele></trkpt>
     <trkpt lat="49.166962" lon="21.046927"><ele>433</ele></trkpt>
     <trkpt lat="49.167113" lon="21.046313"><ele>435</ele></trkpt>
     <trkpt lat="49.167155" lon="21.045970"><ele>436</ele></trkpt>
@@ -916,12 +924,20 @@
     <trkpt lat="49.167155" lon="21.045970"><ele>436</ele></trkpt>
     <trkpt lat="49.167113" lon="21.046313"><ele>435</ele></trkpt>
     <trkpt lat="49.166962" lon="21.046927"><ele>433</ele></trkpt>
+    <trkpt lat="49.166866" lon="21.046809"><ele>433</ele></trkpt>
+    <trkpt lat="49.166777" lon="21.046911"><ele>433</ele></trkpt>
+    <trkpt lat="49.166779" lon="21.047195"><ele>432</ele></trkpt>
+    <trkpt lat="49.166856" lon="21.047281"><ele>432</ele></trkpt>
+    <trkpt lat="49.166938" lon="21.047280"><ele>432</ele></trkpt>
     <trkpt lat="49.166924" lon="21.047455"><ele>433</ele></trkpt>
     <trkpt lat="49.166664" lon="21.047562"><ele>432</ele></trkpt>
     <trkpt lat="49.166564" lon="21.047647"><ele>432</ele></trkpt>
     <trkpt lat="49.166502" lon="21.047799"><ele>433</ele></trkpt>
     <trkpt lat="49.166463" lon="21.048265"><ele>430</ele></trkpt>
     <trkpt lat="49.166607" lon="21.048609"><ele>430</ele></trkpt>
+    <trkpt lat="49.166567" lon="21.049153"><ele>430</ele></trkpt>
+    <trkpt lat="49.166431" lon="21.049283"><ele>431</ele></trkpt>
+    <trkpt lat="49.166514" lon="21.049327"><ele>431</ele></trkpt>
     <trkpt lat="49.166560" lon="21.049491"><ele>431</ele></trkpt>
   </trkseg></trk>
 </gpx>

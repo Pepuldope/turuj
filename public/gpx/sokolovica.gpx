@@ -2,9 +2,11 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Sokolovica</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Sokolovica</name><desc>sokolovica</desc><trkseg>
-    <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
-    <trkpt lat="48.901657" lon="18.227231"><ele>326</ele></trkpt>
-    <trkpt lat="48.901721" lon="18.227546"><ele>328</ele></trkpt>
+    <trkpt lat="48.901426" lon="18.226718"><ele>325</ele></trkpt>
+    <trkpt lat="48.901451" lon="18.227112"><ele>326</ele></trkpt>
+    <trkpt lat="48.901654" lon="18.227073"><ele>326</ele></trkpt>
+    <trkpt lat="48.901682" lon="18.227384"><ele>327</ele></trkpt>
+    <trkpt lat="48.901802" lon="18.227816"><ele>329</ele></trkpt>
     <trkpt lat="48.902051" lon="18.228530"><ele>328</ele></trkpt>
     <trkpt lat="48.902222" lon="18.228860"><ele>329</ele></trkpt>
     <trkpt lat="48.902455" lon="18.228630"><ele>332</ele></trkpt>
@@ -116,9 +118,11 @@
     <trkpt lat="48.902455" lon="18.228630"><ele>332</ele></trkpt>
     <trkpt lat="48.902222" lon="18.228860"><ele>329</ele></trkpt>
     <trkpt lat="48.902051" lon="18.228530"><ele>328</ele></trkpt>
-    <trkpt lat="48.901721" lon="18.227546"><ele>328</ele></trkpt>
-    <trkpt lat="48.901657" lon="18.227231"><ele>326</ele></trkpt>
-    <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
+    <trkpt lat="48.901802" lon="18.227816"><ele>329</ele></trkpt>
+    <trkpt lat="48.901682" lon="18.227384"><ele>327</ele></trkpt>
+    <trkpt lat="48.901654" lon="18.227073"><ele>326</ele></trkpt>
+    <trkpt lat="48.901451" lon="18.227112"><ele>326</ele></trkpt>
+    <trkpt lat="48.901426" lon="18.226718"><ele>325</ele></trkpt>
   </trkseg></trk>
   <trk><name>Sokolovica</name><desc>sokolovica-baracka-razcestie</desc><trkseg>
     <trkpt lat="48.905514" lon="18.188019"><ele>320</ele></trkpt>
@@ -281,8 +285,9 @@
   </trkseg></trk>
   <trk><name>Sokolovica</name><desc>sokolovica-baracka-razcestie-ina-cesta</desc><trkseg>
     <trkpt lat="48.905514" lon="18.188019"><ele>320</ele></trkpt>
-    <trkpt lat="48.905526" lon="18.188202"><ele>322</ele></trkpt>
-    <trkpt lat="48.905622" lon="18.188326"><ele>326</ele></trkpt>
+    <trkpt lat="48.905545" lon="18.188394"><ele>322</ele></trkpt>
+    <trkpt lat="48.905605" lon="18.188578"><ele>319</ele></trkpt>
+    <trkpt lat="48.905877" lon="18.188432"><ele>331</ele></trkpt>
     <trkpt lat="48.906090" lon="18.188535"><ele>334</ele></trkpt>
     <trkpt lat="48.906269" lon="18.188487"><ele>338</ele></trkpt>
     <trkpt lat="48.906409" lon="18.188387"><ele>343</ele></trkpt>
@@ -506,15 +511,16 @@
     <trkpt lat="48.906409" lon="18.188387"><ele>343</ele></trkpt>
     <trkpt lat="48.906269" lon="18.188487"><ele>338</ele></trkpt>
     <trkpt lat="48.906090" lon="18.188535"><ele>334</ele></trkpt>
-    <trkpt lat="48.905622" lon="18.188326"><ele>326</ele></trkpt>
-    <trkpt lat="48.905526" lon="18.188202"><ele>322</ele></trkpt>
+    <trkpt lat="48.905877" lon="18.188432"><ele>331</ele></trkpt>
+    <trkpt lat="48.905605" lon="18.188578"><ele>319</ele></trkpt>
+    <trkpt lat="48.905545" lon="18.188394"><ele>322</ele></trkpt>
     <trkpt lat="48.905514" lon="18.188019"><ele>320</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Sokolovica</name><desc>sokolovica-omsenie-ina-cesta</desc><trkseg>
-    <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
-    <trkpt lat="48.901654" lon="18.227073"><ele>326</ele></trkpt>
-    <trkpt lat="48.901593" lon="18.227082"><ele>326</ele></trkpt>
-    <trkpt lat="48.901644" lon="18.227408"><ele>327</ele></trkpt>
+  <trk><name>Sokolovica</name><desc>sokolovica-omsenie-ina-cesta-2</desc><trkseg>
+    <trkpt lat="48.901426" lon="18.226718"><ele>325</ele></trkpt>
+    <trkpt lat="48.901452" lon="18.227166"><ele>327</ele></trkpt>
+    <trkpt lat="48.901602" lon="18.227147"><ele>326</ele></trkpt>
+    <trkpt lat="48.901674" lon="18.227521"><ele>327</ele></trkpt>
     <trkpt lat="48.901941" lon="18.228366"><ele>328</ele></trkpt>
     <trkpt lat="48.902192" lon="18.228894"><ele>329</ele></trkpt>
     <trkpt lat="48.902222" lon="18.228860"><ele>329</ele></trkpt>
@@ -690,10 +696,10 @@
     <trkpt lat="48.902222" lon="18.228860"><ele>329</ele></trkpt>
     <trkpt lat="48.902192" lon="18.228894"><ele>329</ele></trkpt>
     <trkpt lat="48.901941" lon="18.228366"><ele>328</ele></trkpt>
-    <trkpt lat="48.901644" lon="18.227408"><ele>327</ele></trkpt>
-    <trkpt lat="48.901593" lon="18.227082"><ele>326</ele></trkpt>
-    <trkpt lat="48.901654" lon="18.227073"><ele>326</ele></trkpt>
-    <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
+    <trkpt lat="48.901674" lon="18.227521"><ele>327</ele></trkpt>
+    <trkpt lat="48.901602" lon="18.227147"><ele>326</ele></trkpt>
+    <trkpt lat="48.901452" lon="18.227166"><ele>327</ele></trkpt>
+    <trkpt lat="48.901426" lon="18.226718"><ele>325</ele></trkpt>
   </trkseg></trk>
   <trk><name>Sokolovica</name><desc>sokolovica-pod-grofovcom</desc><trkseg>
     <trkpt lat="48.914570" lon="18.179411"><ele>537</ele></trkpt>

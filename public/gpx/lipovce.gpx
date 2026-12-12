@@ -49,15 +49,16 @@
   <trk><name>Hrad Lipovce</name><desc>lipovce-charita</desc><trkseg>
     <trkpt lat="49.073888" lon="20.855098"><ele>564</ele></trkpt>
     <trkpt lat="49.073584" lon="20.855512"><ele>567</ele></trkpt>
-    <trkpt lat="49.073387" lon="20.855944"><ele>569</ele></trkpt>
-    <trkpt lat="49.073182" lon="20.856635"><ele>571</ele></trkpt>
-    <trkpt lat="49.073073" lon="20.856752"><ele>571</ele></trkpt>
-    <trkpt lat="49.072932" lon="20.856855"><ele>573</ele></trkpt>
-    <trkpt lat="49.072744" lon="20.856913"><ele>575</ele></trkpt>
-    <trkpt lat="49.072564" lon="20.856918"><ele>577</ele></trkpt>
+    <trkpt lat="49.073428" lon="20.855316"><ele>571</ele></trkpt>
+    <trkpt lat="49.073328" lon="20.855365"><ele>573</ele></trkpt>
+    <trkpt lat="49.072738" lon="20.856515"><ele>577</ele></trkpt>
+    <trkpt lat="49.072625" lon="20.856373"><ele>579</ele></trkpt>
+    <trkpt lat="49.072680" lon="20.856282"><ele>579</ele></trkpt>
+    <trkpt lat="49.072573" lon="20.856119"><ele>581</ele></trkpt>
+    <trkpt lat="49.072346" lon="20.856523"><ele>580</ele></trkpt>
+    <trkpt lat="49.072350" lon="20.856676"><ele>580</ele></trkpt>
     <trkpt lat="49.072419" lon="20.856856"><ele>579</ele></trkpt>
-    <trkpt lat="49.072234" lon="20.856901"><ele>581</ele></trkpt>
-    <trkpt lat="49.071742" lon="20.857091"><ele>591</ele></trkpt>
+    <trkpt lat="49.071840" lon="20.857044"><ele>589</ele></trkpt>
     <trkpt lat="49.071558" lon="20.857258"><ele>597</ele></trkpt>
     <trkpt lat="49.070823" lon="20.858644"><ele>623</ele></trkpt>
     <trkpt lat="49.069958" lon="20.859710"><ele>647</ele></trkpt>
@@ -441,15 +442,16 @@
     <trkpt lat="49.069958" lon="20.859710"><ele>647</ele></trkpt>
     <trkpt lat="49.070823" lon="20.858644"><ele>623</ele></trkpt>
     <trkpt lat="49.071558" lon="20.857258"><ele>597</ele></trkpt>
-    <trkpt lat="49.071742" lon="20.857091"><ele>591</ele></trkpt>
-    <trkpt lat="49.072234" lon="20.856901"><ele>581</ele></trkpt>
+    <trkpt lat="49.071840" lon="20.857044"><ele>589</ele></trkpt>
     <trkpt lat="49.072419" lon="20.856856"><ele>579</ele></trkpt>
-    <trkpt lat="49.072564" lon="20.856918"><ele>577</ele></trkpt>
-    <trkpt lat="49.072744" lon="20.856913"><ele>575</ele></trkpt>
-    <trkpt lat="49.072932" lon="20.856855"><ele>573</ele></trkpt>
-    <trkpt lat="49.073073" lon="20.856752"><ele>571</ele></trkpt>
-    <trkpt lat="49.073182" lon="20.856635"><ele>571</ele></trkpt>
-    <trkpt lat="49.073387" lon="20.855944"><ele>569</ele></trkpt>
+    <trkpt lat="49.072350" lon="20.856676"><ele>580</ele></trkpt>
+    <trkpt lat="49.072346" lon="20.856523"><ele>580</ele></trkpt>
+    <trkpt lat="49.072573" lon="20.856119"><ele>581</ele></trkpt>
+    <trkpt lat="49.072680" lon="20.856282"><ele>579</ele></trkpt>
+    <trkpt lat="49.072625" lon="20.856373"><ele>579</ele></trkpt>
+    <trkpt lat="49.072738" lon="20.856515"><ele>577</ele></trkpt>
+    <trkpt lat="49.073328" lon="20.855365"><ele>573</ele></trkpt>
+    <trkpt lat="49.073428" lon="20.855316"><ele>571</ele></trkpt>
     <trkpt lat="49.073584" lon="20.855512"><ele>567</ele></trkpt>
     <trkpt lat="49.073888" lon="20.855098"><ele>564</ele></trkpt>
   </trkseg></trk>

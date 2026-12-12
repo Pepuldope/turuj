@@ -675,7 +675,12 @@
   </trkseg></trk>
   <trk><name>Havrania hlava</name><desc>havrania-hlava-turzov-ina-cesta</desc><trkseg>
     <trkpt lat="48.861095" lon="20.905194"><ele>483</ele></trkpt>
-    <trkpt lat="48.861062" lon="20.904965"><ele>485</ele></trkpt>
+    <trkpt lat="48.861067" lon="20.905288"><ele>483</ele></trkpt>
+    <trkpt lat="48.861159" lon="20.905366"><ele>485</ele></trkpt>
+    <trkpt lat="48.861188" lon="20.905447"><ele>487</ele></trkpt>
+    <trkpt lat="48.861220" lon="20.905359"><ele>488</ele></trkpt>
+    <trkpt lat="48.861281" lon="20.905349"><ele>491</ele></trkpt>
+    <trkpt lat="48.861224" lon="20.905048"><ele>489</ele></trkpt>
     <trkpt lat="48.861140" lon="20.904951"><ele>485</ele></trkpt>
     <trkpt lat="48.861242" lon="20.904762"><ele>491</ele></trkpt>
     <trkpt lat="48.861301" lon="20.904894"><ele>493</ele></trkpt>
@@ -1133,7 +1138,12 @@
     <trkpt lat="48.861301" lon="20.904894"><ele>493</ele></trkpt>
     <trkpt lat="48.861242" lon="20.904762"><ele>491</ele></trkpt>
     <trkpt lat="48.861140" lon="20.904951"><ele>485</ele></trkpt>
-    <trkpt lat="48.861062" lon="20.904965"><ele>485</ele></trkpt>
+    <trkpt lat="48.861224" lon="20.905048"><ele>489</ele></trkpt>
+    <trkpt lat="48.861281" lon="20.905349"><ele>491</ele></trkpt>
+    <trkpt lat="48.861220" lon="20.905359"><ele>488</ele></trkpt>
+    <trkpt lat="48.861188" lon="20.905447"><ele>487</ele></trkpt>
+    <trkpt lat="48.861159" lon="20.905366"><ele>485</ele></trkpt>
+    <trkpt lat="48.861067" lon="20.905288"><ele>483</ele></trkpt>
     <trkpt lat="48.861095" lon="20.905194"><ele>483</ele></trkpt>
   </trkseg></trk>
 </gpx>

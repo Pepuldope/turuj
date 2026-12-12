@@ -3,8 +3,11 @@
   <metadata><name>Vyhliadka Skala</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Vyhliadka Skala</name><desc>skala-brusno</desc><trkseg>
     <trkpt lat="48.786104" lon="19.395760"><ele>442</ele></trkpt>
-    <trkpt lat="48.786278" lon="19.395628"><ele>437</ele></trkpt>
-    <trkpt lat="48.786086" lon="19.394520"><ele>435</ele></trkpt>
+    <trkpt lat="48.785883" lon="19.395916"><ele>445</ele></trkpt>
+    <trkpt lat="48.785820" lon="19.395511"><ele>442</ele></trkpt>
+    <trkpt lat="48.785795" lon="19.395114"><ele>435</ele></trkpt>
+    <trkpt lat="48.785917" lon="19.395076"><ele>435</ele></trkpt>
+    <trkpt lat="48.785981" lon="19.394903"><ele>435</ele></trkpt>
     <trkpt lat="48.785930" lon="19.394578"><ele>434</ele></trkpt>
     <trkpt lat="48.785644" lon="19.394306"><ele>440</ele></trkpt>
     <trkpt lat="48.785531" lon="19.394257"><ele>443</ele></trkpt>
@@ -178,8 +181,11 @@
     <trkpt lat="48.785531" lon="19.394257"><ele>443</ele></trkpt>
     <trkpt lat="48.785644" lon="19.394306"><ele>440</ele></trkpt>
     <trkpt lat="48.785930" lon="19.394578"><ele>434</ele></trkpt>
-    <trkpt lat="48.786086" lon="19.394520"><ele>435</ele></trkpt>
-    <trkpt lat="48.786278" lon="19.395628"><ele>437</ele></trkpt>
+    <trkpt lat="48.785981" lon="19.394903"><ele>435</ele></trkpt>
+    <trkpt lat="48.785917" lon="19.395076"><ele>435</ele></trkpt>
+    <trkpt lat="48.785795" lon="19.395114"><ele>435</ele></trkpt>
+    <trkpt lat="48.785820" lon="19.395511"><ele>442</ele></trkpt>
+    <trkpt lat="48.785883" lon="19.395916"><ele>445</ele></trkpt>
     <trkpt lat="48.786104" lon="19.395760"><ele>442</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vyhliadka Skala</name><desc>skala-brusno-brusno</desc><trkseg>

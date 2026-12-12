@@ -4,9 +4,12 @@
   <trk><name>Vysoká z Kuchyne</name><desc>vysoka</desc><trkseg>
     <trkpt lat="48.406541" lon="17.155604"><ele>253</ele></trkpt>
     <trkpt lat="48.406471" lon="17.155465"><ele>254</ele></trkpt>
+    <trkpt lat="48.406349" lon="17.155545"><ele>254</ele></trkpt>
     <trkpt lat="48.406272" lon="17.155636"><ele>255</ele></trkpt>
     <trkpt lat="48.406096" lon="17.156132"><ele>254</ele></trkpt>
-    <trkpt lat="48.405982" lon="17.157304"><ele>253</ele></trkpt>
+    <trkpt lat="48.406053" lon="17.156150"><ele>253</ele></trkpt>
+    <trkpt lat="48.405933" lon="17.156357"><ele>252</ele></trkpt>
+    <trkpt lat="48.405769" lon="17.156431"><ele>250</ele></trkpt>
     <trkpt lat="48.406480" lon="17.159376"><ele>260</ele></trkpt>
     <trkpt lat="48.406507" lon="17.159645"><ele>260</ele></trkpt>
     <trkpt lat="48.407263" lon="17.159924"><ele>259</ele></trkpt>
@@ -288,9 +291,12 @@
     <trkpt lat="48.407263" lon="17.159924"><ele>259</ele></trkpt>
     <trkpt lat="48.406507" lon="17.159645"><ele>260</ele></trkpt>
     <trkpt lat="48.406480" lon="17.159376"><ele>260</ele></trkpt>
-    <trkpt lat="48.405982" lon="17.157304"><ele>253</ele></trkpt>
+    <trkpt lat="48.405769" lon="17.156431"><ele>250</ele></trkpt>
+    <trkpt lat="48.405933" lon="17.156357"><ele>252</ele></trkpt>
+    <trkpt lat="48.406053" lon="17.156150"><ele>253</ele></trkpt>
     <trkpt lat="48.406096" lon="17.156132"><ele>254</ele></trkpt>
     <trkpt lat="48.406272" lon="17.155636"><ele>255</ele></trkpt>
+    <trkpt lat="48.406349" lon="17.155545"><ele>254</ele></trkpt>
     <trkpt lat="48.406471" lon="17.155465"><ele>254</ele></trkpt>
     <trkpt lat="48.406541" lon="17.155604"><ele>253</ele></trkpt>
   </trkseg></trk>

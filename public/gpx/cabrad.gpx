@@ -150,8 +150,9 @@
   </trkseg></trk>
   <trk><name>Hrad Čabraď</name><desc>cabrad-cabradsky-vrbovok</desc><trkseg>
     <trkpt lat="48.256949" lon="19.077493"><ele>311</ele></trkpt>
-    <trkpt lat="48.256898" lon="19.077312"><ele>311</ele></trkpt>
-    <trkpt lat="48.257078" lon="19.077185"><ele>312</ele></trkpt>
+    <trkpt lat="48.257012" lon="19.077775"><ele>313</ele></trkpt>
+    <trkpt lat="48.257164" lon="19.077693"><ele>314</ele></trkpt>
+    <trkpt lat="48.257052" lon="19.077197"><ele>312</ele></trkpt>
     <trkpt lat="48.257235" lon="19.077190"><ele>313</ele></trkpt>
     <trkpt lat="48.257240" lon="19.077082"><ele>314</ele></trkpt>
     <trkpt lat="48.257140" lon="19.076870"><ele>314</ele></trkpt>
@@ -485,8 +486,9 @@
     <trkpt lat="48.257140" lon="19.076870"><ele>314</ele></trkpt>
     <trkpt lat="48.257240" lon="19.077082"><ele>314</ele></trkpt>
     <trkpt lat="48.257235" lon="19.077190"><ele>313</ele></trkpt>
-    <trkpt lat="48.257078" lon="19.077185"><ele>312</ele></trkpt>
-    <trkpt lat="48.256898" lon="19.077312"><ele>311</ele></trkpt>
+    <trkpt lat="48.257052" lon="19.077197"><ele>312</ele></trkpt>
+    <trkpt lat="48.257164" lon="19.077693"><ele>314</ele></trkpt>
+    <trkpt lat="48.257012" lon="19.077775"><ele>313</ele></trkpt>
     <trkpt lat="48.256949" lon="19.077493"><ele>311</ele></trkpt>
   </trkseg></trk>
 </gpx>

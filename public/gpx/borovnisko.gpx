@@ -82,9 +82,8 @@
   </trkseg></trk>
   <trk><name>Borovnisko</name><desc>borovnisko-biely-potok-ina-cesta</desc><trkseg>
     <trkpt lat="49.040895" lon="19.299283"><ele>515</ele></trkpt>
-    <trkpt lat="49.040784" lon="19.299179"><ele>516</ele></trkpt>
-    <trkpt lat="49.040796" lon="19.299222"><ele>516</ele></trkpt>
-    <trkpt lat="49.041112" lon="19.299910"><ele>517</ele></trkpt>
+    <trkpt lat="49.040942" lon="19.299324"><ele>515</ele></trkpt>
+    <trkpt lat="49.040895" lon="19.299441"><ele>517</ele></trkpt>
     <trkpt lat="49.041438" lon="19.300524"><ele>519</ele></trkpt>
     <trkpt lat="49.041457" lon="19.300684"><ele>522</ele></trkpt>
     <trkpt lat="49.041801" lon="19.301335"><ele>522</ele></trkpt>
@@ -202,9 +201,8 @@
     <trkpt lat="49.041801" lon="19.301335"><ele>522</ele></trkpt>
     <trkpt lat="49.041457" lon="19.300684"><ele>522</ele></trkpt>
     <trkpt lat="49.041438" lon="19.300524"><ele>519</ele></trkpt>
-    <trkpt lat="49.041112" lon="19.299910"><ele>517</ele></trkpt>
-    <trkpt lat="49.040796" lon="19.299222"><ele>516</ele></trkpt>
-    <trkpt lat="49.040784" lon="19.299179"><ele>516</ele></trkpt>
+    <trkpt lat="49.040895" lon="19.299441"><ele>517</ele></trkpt>
+    <trkpt lat="49.040942" lon="19.299324"><ele>515</ele></trkpt>
     <trkpt lat="49.040895" lon="19.299283"><ele>515</ele></trkpt>
   </trkseg></trk>
 </gpx>

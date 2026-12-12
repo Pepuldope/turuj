@@ -233,15 +233,10 @@
   </trkseg></trk>
   <trk><name>Sychrov</name><desc>sychrov-selec</desc><trkseg>
     <trkpt lat="48.779668" lon="17.991069"><ele>335</ele></trkpt>
-    <trkpt lat="48.779756" lon="17.991381"><ele>336</ele></trkpt>
-    <trkpt lat="48.780056" lon="17.991299"><ele>335</ele></trkpt>
-    <trkpt lat="48.780169" lon="17.991182"><ele>335</ele></trkpt>
-    <trkpt lat="48.780548" lon="17.991002"><ele>333</ele></trkpt>
-    <trkpt lat="48.781065" lon="17.990897"><ele>331</ele></trkpt>
-    <trkpt lat="48.781457" lon="17.990764"><ele>330</ele></trkpt>
-    <trkpt lat="48.781464" lon="17.990713"><ele>330</ele></trkpt>
-    <trkpt lat="48.781687" lon="17.990510"><ele>330</ele></trkpt>
-    <trkpt lat="48.781720" lon="17.990271"><ele>329</ele></trkpt>
+    <trkpt lat="48.780319" lon="17.990505"><ele>334</ele></trkpt>
+    <trkpt lat="48.780418" lon="17.990468"><ele>334</ele></trkpt>
+    <trkpt lat="48.781157" lon="17.990296"><ele>330</ele></trkpt>
+    <trkpt lat="48.781709" lon="17.990337"><ele>329</ele></trkpt>
     <trkpt lat="48.781712" lon="17.990157"><ele>329</ele></trkpt>
     <trkpt lat="48.781624" lon="17.989959"><ele>330</ele></trkpt>
     <trkpt lat="48.781474" lon="17.989662"><ele>330</ele></trkpt>
@@ -567,15 +562,10 @@
     <trkpt lat="48.781474" lon="17.989662"><ele>330</ele></trkpt>
     <trkpt lat="48.781624" lon="17.989959"><ele>330</ele></trkpt>
     <trkpt lat="48.781712" lon="17.990157"><ele>329</ele></trkpt>
-    <trkpt lat="48.781720" lon="17.990271"><ele>329</ele></trkpt>
-    <trkpt lat="48.781687" lon="17.990510"><ele>330</ele></trkpt>
-    <trkpt lat="48.781464" lon="17.990713"><ele>330</ele></trkpt>
-    <trkpt lat="48.781457" lon="17.990764"><ele>330</ele></trkpt>
-    <trkpt lat="48.781065" lon="17.990897"><ele>331</ele></trkpt>
-    <trkpt lat="48.780548" lon="17.991002"><ele>333</ele></trkpt>
-    <trkpt lat="48.780169" lon="17.991182"><ele>335</ele></trkpt>
-    <trkpt lat="48.780056" lon="17.991299"><ele>335</ele></trkpt>
-    <trkpt lat="48.779756" lon="17.991381"><ele>336</ele></trkpt>
+    <trkpt lat="48.781709" lon="17.990337"><ele>329</ele></trkpt>
+    <trkpt lat="48.781157" lon="17.990296"><ele>330</ele></trkpt>
+    <trkpt lat="48.780418" lon="17.990468"><ele>334</ele></trkpt>
+    <trkpt lat="48.780319" lon="17.990505"><ele>334</ele></trkpt>
     <trkpt lat="48.779668" lon="17.991069"><ele>335</ele></trkpt>
   </trkseg></trk>
 </gpx>

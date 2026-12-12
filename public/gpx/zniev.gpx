@@ -217,7 +217,14 @@
   <trk><name>Hrad Zniev</name><desc>zniev-klastor-pod-znievom-ina-cesta</desc><trkseg>
     <trkpt lat="48.973447" lon="18.802612"><ele>498</ele></trkpt>
     <trkpt lat="48.974030" lon="18.800286"><ele>502</ele></trkpt>
-    <trkpt lat="48.974119" lon="18.799591"><ele>502</ele></trkpt>
+    <trkpt lat="48.974119" lon="18.800344"><ele>502</ele></trkpt>
+    <trkpt lat="48.974188" lon="18.800132"><ele>503</ele></trkpt>
+    <trkpt lat="48.974162" lon="18.799953"><ele>503</ele></trkpt>
+    <trkpt lat="48.974198" lon="18.799698"><ele>501</ele></trkpt>
+    <trkpt lat="48.974239" lon="18.799615"><ele>502</ele></trkpt>
+    <trkpt lat="48.974329" lon="18.799580"><ele>502</ele></trkpt>
+    <trkpt lat="48.974339" lon="18.799522"><ele>503</ele></trkpt>
+    <trkpt lat="48.974149" lon="18.799433"><ele>503</ele></trkpt>
     <trkpt lat="48.974244" lon="18.799088"><ele>503</ele></trkpt>
     <trkpt lat="48.974405" lon="18.798724"><ele>503</ele></trkpt>
     <trkpt lat="48.974508" lon="18.798619"><ele>503</ele></trkpt>
@@ -497,7 +504,14 @@
     <trkpt lat="48.974508" lon="18.798619"><ele>503</ele></trkpt>
     <trkpt lat="48.974405" lon="18.798724"><ele>503</ele></trkpt>
     <trkpt lat="48.974244" lon="18.799088"><ele>503</ele></trkpt>
-    <trkpt lat="48.974119" lon="18.799591"><ele>502</ele></trkpt>
+    <trkpt lat="48.974149" lon="18.799433"><ele>503</ele></trkpt>
+    <trkpt lat="48.974339" lon="18.799522"><ele>503</ele></trkpt>
+    <trkpt lat="48.974329" lon="18.799580"><ele>502</ele></trkpt>
+    <trkpt lat="48.974239" lon="18.799615"><ele>502</ele></trkpt>
+    <trkpt lat="48.974198" lon="18.799698"><ele>501</ele></trkpt>
+    <trkpt lat="48.974162" lon="18.799953"><ele>503</ele></trkpt>
+    <trkpt lat="48.974188" lon="18.800132"><ele>503</ele></trkpt>
+    <trkpt lat="48.974119" lon="18.800344"><ele>502</ele></trkpt>
     <trkpt lat="48.974030" lon="18.800286"><ele>502</ele></trkpt>
     <trkpt lat="48.973447" lon="18.802612"><ele>498</ele></trkpt>
   </trkseg></trk>

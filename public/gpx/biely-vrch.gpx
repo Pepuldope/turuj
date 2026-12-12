@@ -140,16 +140,21 @@
   </trkseg></trk>
   <trk><name>Biely vrch</name><desc>biely-vrch-lodno</desc><trkseg>
     <trkpt lat="49.332571" lon="18.877298"><ele>507</ele></trkpt>
-    <trkpt lat="49.332506" lon="18.877295"><ele>506</ele></trkpt>
-    <trkpt lat="49.332413" lon="18.877883"><ele>512</ele></trkpt>
-    <trkpt lat="49.332303" lon="18.878187"><ele>513</ele></trkpt>
-    <trkpt lat="49.331800" lon="18.878762"><ele>516</ele></trkpt>
-    <trkpt lat="49.331382" lon="18.879428"><ele>518</ele></trkpt>
-    <trkpt lat="49.331299" lon="18.879533"><ele>520</ele></trkpt>
-    <trkpt lat="49.331174" lon="18.879589"><ele>522</ele></trkpt>
-    <trkpt lat="49.331063" lon="18.879776"><ele>523</ele></trkpt>
-    <trkpt lat="49.330945" lon="18.880503"><ele>530</ele></trkpt>
-    <trkpt lat="49.330888" lon="18.881470"><ele>542</ele></trkpt>
+    <trkpt lat="49.332663" lon="18.877295"><ele>508</ele></trkpt>
+    <trkpt lat="49.332696" lon="18.877460"><ele>508</ele></trkpt>
+    <trkpt lat="49.332695" lon="18.877637"><ele>510</ele></trkpt>
+    <trkpt lat="49.332602" lon="18.877640"><ele>509</ele></trkpt>
+    <trkpt lat="49.332563" lon="18.877743"><ele>510</ele></trkpt>
+    <trkpt lat="49.332580" lon="18.878021"><ele>514</ele></trkpt>
+    <trkpt lat="49.332677" lon="18.878429"><ele>521</ele></trkpt>
+    <trkpt lat="49.332675" lon="18.878693"><ele>526</ele></trkpt>
+    <trkpt lat="49.332487" lon="18.878875"><ele>529</ele></trkpt>
+    <trkpt lat="49.332472" lon="18.879034"><ele>531</ele></trkpt>
+    <trkpt lat="49.332261" lon="18.879127"><ele>530</ele></trkpt>
+    <trkpt lat="49.331823" lon="18.879752"><ele>532</ele></trkpt>
+    <trkpt lat="49.331278" lon="18.880729"><ele>531</ele></trkpt>
+    <trkpt lat="49.331138" lon="18.881647"><ele>533</ele></trkpt>
+    <trkpt lat="49.330966" lon="18.880395"><ele>529</ele></trkpt>
     <trkpt lat="49.330811" lon="18.882138"><ele>549</ele></trkpt>
     <trkpt lat="49.330767" lon="18.882364"><ele>551</ele></trkpt>
     <trkpt lat="49.330405" lon="18.883552"><ele>558</ele></trkpt>
@@ -561,16 +566,21 @@
     <trkpt lat="49.330405" lon="18.883552"><ele>558</ele></trkpt>
     <trkpt lat="49.330767" lon="18.882364"><ele>551</ele></trkpt>
     <trkpt lat="49.330811" lon="18.882138"><ele>549</ele></trkpt>
-    <trkpt lat="49.330888" lon="18.881470"><ele>542</ele></trkpt>
-    <trkpt lat="49.330945" lon="18.880503"><ele>530</ele></trkpt>
-    <trkpt lat="49.331063" lon="18.879776"><ele>523</ele></trkpt>
-    <trkpt lat="49.331174" lon="18.879589"><ele>522</ele></trkpt>
-    <trkpt lat="49.331299" lon="18.879533"><ele>520</ele></trkpt>
-    <trkpt lat="49.331382" lon="18.879428"><ele>518</ele></trkpt>
-    <trkpt lat="49.331800" lon="18.878762"><ele>516</ele></trkpt>
-    <trkpt lat="49.332303" lon="18.878187"><ele>513</ele></trkpt>
-    <trkpt lat="49.332413" lon="18.877883"><ele>512</ele></trkpt>
-    <trkpt lat="49.332506" lon="18.877295"><ele>506</ele></trkpt>
+    <trkpt lat="49.330966" lon="18.880395"><ele>529</ele></trkpt>
+    <trkpt lat="49.331138" lon="18.881647"><ele>533</ele></trkpt>
+    <trkpt lat="49.331278" lon="18.880729"><ele>531</ele></trkpt>
+    <trkpt lat="49.331823" lon="18.879752"><ele>532</ele></trkpt>
+    <trkpt lat="49.332261" lon="18.879127"><ele>530</ele></trkpt>
+    <trkpt lat="49.332472" lon="18.879034"><ele>531</ele></trkpt>
+    <trkpt lat="49.332487" lon="18.878875"><ele>529</ele></trkpt>
+    <trkpt lat="49.332675" lon="18.878693"><ele>526</ele></trkpt>
+    <trkpt lat="49.332677" lon="18.878429"><ele>521</ele></trkpt>
+    <trkpt lat="49.332580" lon="18.878021"><ele>514</ele></trkpt>
+    <trkpt lat="49.332563" lon="18.877743"><ele>510</ele></trkpt>
+    <trkpt lat="49.332602" lon="18.877640"><ele>509</ele></trkpt>
+    <trkpt lat="49.332695" lon="18.877637"><ele>510</ele></trkpt>
+    <trkpt lat="49.332696" lon="18.877460"><ele>508</ele></trkpt>
+    <trkpt lat="49.332663" lon="18.877295"><ele>508</ele></trkpt>
     <trkpt lat="49.332571" lon="18.877298"><ele>507</ele></trkpt>
   </trkseg></trk>
   <trk><name>Biely vrch</name><desc>biely-vrch-lysica</desc><trkseg>

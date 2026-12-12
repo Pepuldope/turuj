@@ -158,6 +158,16 @@
   </trkseg></trk>
   <trk><name>Lysák</name><desc>lysak-krizova-cesta-ina-cesta</desc><trkseg>
     <trkpt lat="48.854498" lon="22.180373"><ele>328</ele></trkpt>
+    <trkpt lat="48.854296" lon="22.180266"><ele>325</ele></trkpt>
+    <trkpt lat="48.854382" lon="22.180114"><ele>327</ele></trkpt>
+    <trkpt lat="48.854516" lon="22.179548"><ele>331</ele></trkpt>
+    <trkpt lat="48.854635" lon="22.179352"><ele>334</ele></trkpt>
+    <trkpt lat="48.855070" lon="22.178974"><ele>339</ele></trkpt>
+    <trkpt lat="48.855132" lon="22.179046"><ele>339</ele></trkpt>
+    <trkpt lat="48.855263" lon="22.179022"><ele>339</ele></trkpt>
+    <trkpt lat="48.855339" lon="22.179226"><ele>339</ele></trkpt>
+    <trkpt lat="48.855472" lon="22.179272"><ele>340</ele></trkpt>
+    <trkpt lat="48.855577" lon="22.179480"><ele>342</ele></trkpt>
     <trkpt lat="48.857837" lon="22.177633"><ele>364</ele></trkpt>
     <trkpt lat="48.858377" lon="22.177135"><ele>367</ele></trkpt>
     <trkpt lat="48.859697" lon="22.176175"><ele>382</ele></trkpt>
@@ -357,6 +367,16 @@
     <trkpt lat="48.859697" lon="22.176175"><ele>382</ele></trkpt>
     <trkpt lat="48.858377" lon="22.177135"><ele>367</ele></trkpt>
     <trkpt lat="48.857837" lon="22.177633"><ele>364</ele></trkpt>
+    <trkpt lat="48.855577" lon="22.179480"><ele>342</ele></trkpt>
+    <trkpt lat="48.855472" lon="22.179272"><ele>340</ele></trkpt>
+    <trkpt lat="48.855339" lon="22.179226"><ele>339</ele></trkpt>
+    <trkpt lat="48.855263" lon="22.179022"><ele>339</ele></trkpt>
+    <trkpt lat="48.855132" lon="22.179046"><ele>339</ele></trkpt>
+    <trkpt lat="48.855070" lon="22.178974"><ele>339</ele></trkpt>
+    <trkpt lat="48.854635" lon="22.179352"><ele>334</ele></trkpt>
+    <trkpt lat="48.854516" lon="22.179548"><ele>331</ele></trkpt>
+    <trkpt lat="48.854382" lon="22.180114"><ele>327</ele></trkpt>
+    <trkpt lat="48.854296" lon="22.180266"><ele>325</ele></trkpt>
     <trkpt lat="48.854498" lon="22.180373"><ele>328</ele></trkpt>
   </trkseg></trk>
   <trk><name>Lysák</name><desc>lysak-pod-tromi-tablami</desc><trkseg>

@@ -84,9 +84,15 @@
   </trkseg></trk>
   <trk><name>Vyhliadková veža Dubeň</name><desc>vyhliadkova-veza-duben-zadubnie-pripojna</desc><trkseg>
     <trkpt lat="49.238861" lon="18.775950"><ele>454</ele></trkpt>
-    <trkpt lat="49.238943" lon="18.775152"><ele>449</ele></trkpt>
-    <trkpt lat="49.239043" lon="18.774509"><ele>445</ele></trkpt>
-    <trkpt lat="49.239367" lon="18.772997"><ele>437</ele></trkpt>
+    <trkpt lat="49.238869" lon="18.775827"><ele>454</ele></trkpt>
+    <trkpt lat="49.239667" lon="18.775808"><ele>442</ele></trkpt>
+    <trkpt lat="49.240019" lon="18.775700"><ele>436</ele></trkpt>
+    <trkpt lat="49.239992" lon="18.775120"><ele>435</ele></trkpt>
+    <trkpt lat="49.240031" lon="18.774010"><ele>432</ele></trkpt>
+    <trkpt lat="49.240078" lon="18.773594"><ele>430</ele></trkpt>
+    <trkpt lat="49.240007" lon="18.773618"><ele>430</ele></trkpt>
+    <trkpt lat="49.239944" lon="18.773575"><ele>431</ele></trkpt>
+    <trkpt lat="49.239612" lon="18.773252"><ele>435</ele></trkpt>
     <trkpt lat="49.239214" lon="18.772829"><ele>440</ele></trkpt>
     <trkpt lat="49.239182" lon="18.772715"><ele>439</ele></trkpt>
     <trkpt lat="49.239042" lon="18.772549"><ele>440</ele></trkpt>
@@ -142,21 +148,22 @@
     <trkpt lat="49.239042" lon="18.772549"><ele>440</ele></trkpt>
     <trkpt lat="49.239182" lon="18.772715"><ele>439</ele></trkpt>
     <trkpt lat="49.239214" lon="18.772829"><ele>440</ele></trkpt>
-    <trkpt lat="49.239367" lon="18.772997"><ele>437</ele></trkpt>
-    <trkpt lat="49.239043" lon="18.774509"><ele>445</ele></trkpt>
-    <trkpt lat="49.238943" lon="18.775152"><ele>449</ele></trkpt>
+    <trkpt lat="49.239612" lon="18.773252"><ele>435</ele></trkpt>
+    <trkpt lat="49.239944" lon="18.773575"><ele>431</ele></trkpt>
+    <trkpt lat="49.240007" lon="18.773618"><ele>430</ele></trkpt>
+    <trkpt lat="49.240078" lon="18.773594"><ele>430</ele></trkpt>
+    <trkpt lat="49.240031" lon="18.774010"><ele>432</ele></trkpt>
+    <trkpt lat="49.239992" lon="18.775120"><ele>435</ele></trkpt>
+    <trkpt lat="49.240019" lon="18.775700"><ele>436</ele></trkpt>
+    <trkpt lat="49.239667" lon="18.775808"><ele>442</ele></trkpt>
+    <trkpt lat="49.238869" lon="18.775827"><ele>454</ele></trkpt>
     <trkpt lat="49.238861" lon="18.775950"><ele>454</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vyhliadková veža Dubeň</name><desc>vyhliadkova-veza-duben-zadubnie-pripojna-ina-cesta</desc><trkseg>
     <trkpt lat="49.238861" lon="18.775950"><ele>454</ele></trkpt>
-    <trkpt lat="49.238869" lon="18.775827"><ele>454</ele></trkpt>
-    <trkpt lat="49.239667" lon="18.775808"><ele>442</ele></trkpt>
-    <trkpt lat="49.240019" lon="18.775700"><ele>436</ele></trkpt>
-    <trkpt lat="49.239992" lon="18.775120"><ele>435</ele></trkpt>
-    <trkpt lat="49.240031" lon="18.774010"><ele>432</ele></trkpt>
-    <trkpt lat="49.240078" lon="18.773594"><ele>430</ele></trkpt>
-    <trkpt lat="49.240007" lon="18.773618"><ele>430</ele></trkpt>
-    <trkpt lat="49.239944" lon="18.773575"><ele>431</ele></trkpt>
+    <trkpt lat="49.238943" lon="18.775152"><ele>449</ele></trkpt>
+    <trkpt lat="49.239043" lon="18.774509"><ele>445</ele></trkpt>
+    <trkpt lat="49.239367" lon="18.772997"><ele>437</ele></trkpt>
     <trkpt lat="49.239214" lon="18.772829"><ele>440</ele></trkpt>
     <trkpt lat="49.238680" lon="18.772666"><ele>448</ele></trkpt>
     <trkpt lat="49.238418" lon="18.772525"><ele>452</ele></trkpt>
@@ -166,7 +173,7 @@
     <trkpt lat="49.236005" lon="18.771587"><ele>494</ele></trkpt>
     <trkpt lat="49.235300" lon="18.771197"><ele>509</ele></trkpt>
     <trkpt lat="49.234659" lon="18.770734"><ele>525</ele></trkpt>
-    <trkpt lat="49.234479" lon="18.770649"><ele>530</ele></trkpt>
+    <trkpt lat="49.233536" lon="18.770265"><ele>553</ele></trkpt>
     <trkpt lat="49.233268" lon="18.770188"><ele>560</ele></trkpt>
     <trkpt lat="49.232888" lon="18.770289"><ele>570</ele></trkpt>
     <trkpt lat="49.232635" lon="18.770410"><ele>574</ele></trkpt>
@@ -206,7 +213,7 @@
     <trkpt lat="49.232635" lon="18.770410"><ele>574</ele></trkpt>
     <trkpt lat="49.232888" lon="18.770289"><ele>570</ele></trkpt>
     <trkpt lat="49.233268" lon="18.770188"><ele>560</ele></trkpt>
-    <trkpt lat="49.234479" lon="18.770649"><ele>530</ele></trkpt>
+    <trkpt lat="49.233536" lon="18.770265"><ele>553</ele></trkpt>
     <trkpt lat="49.234659" lon="18.770734"><ele>525</ele></trkpt>
     <trkpt lat="49.235300" lon="18.771197"><ele>509</ele></trkpt>
     <trkpt lat="49.236005" lon="18.771587"><ele>494</ele></trkpt>
@@ -216,14 +223,9 @@
     <trkpt lat="49.238418" lon="18.772525"><ele>452</ele></trkpt>
     <trkpt lat="49.238680" lon="18.772666"><ele>448</ele></trkpt>
     <trkpt lat="49.239214" lon="18.772829"><ele>440</ele></trkpt>
-    <trkpt lat="49.239944" lon="18.773575"><ele>431</ele></trkpt>
-    <trkpt lat="49.240007" lon="18.773618"><ele>430</ele></trkpt>
-    <trkpt lat="49.240078" lon="18.773594"><ele>430</ele></trkpt>
-    <trkpt lat="49.240031" lon="18.774010"><ele>432</ele></trkpt>
-    <trkpt lat="49.239992" lon="18.775120"><ele>435</ele></trkpt>
-    <trkpt lat="49.240019" lon="18.775700"><ele>436</ele></trkpt>
-    <trkpt lat="49.239667" lon="18.775808"><ele>442</ele></trkpt>
-    <trkpt lat="49.238869" lon="18.775827"><ele>454</ele></trkpt>
+    <trkpt lat="49.239367" lon="18.772997"><ele>437</ele></trkpt>
+    <trkpt lat="49.239043" lon="18.774509"><ele>445</ele></trkpt>
+    <trkpt lat="49.238943" lon="18.775152"><ele>449</ele></trkpt>
     <trkpt lat="49.238861" lon="18.775950"><ele>454</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vyhliadková veža Dubeň</name><desc>vyhliadkova-veza-duben-zastranie-odbocka-na</desc><trkseg>

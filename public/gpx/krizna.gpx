@@ -291,8 +291,19 @@
   </trkseg></trk>
   <trk><name>Krížna</name><desc>krizna-salasky-ina-cesta</desc><trkseg>
     <trkpt lat="48.852550" lon="19.090715"><ele>777</ele></trkpt>
-    <trkpt lat="48.852670" lon="19.090853"><ele>777</ele></trkpt>
+    <trkpt lat="48.852588" lon="19.090758"><ele>777</ele></trkpt>
+    <trkpt lat="48.852615" lon="19.090666"><ele>777</ele></trkpt>
+    <trkpt lat="48.852573" lon="19.090426"><ele>776</ele></trkpt>
+    <trkpt lat="48.852586" lon="19.090321"><ele>776</ele></trkpt>
+    <trkpt lat="48.852654" lon="19.090213"><ele>775</ele></trkpt>
+    <trkpt lat="48.852859" lon="19.090173"><ele>780</ele></trkpt>
+    <trkpt lat="48.852884" lon="19.090214"><ele>781</ele></trkpt>
+    <trkpt lat="48.852885" lon="19.090473"><ele>783</ele></trkpt>
+    <trkpt lat="48.852837" lon="19.090721"><ele>780</ele></trkpt>
+    <trkpt lat="48.852765" lon="19.090903"><ele>778</ele></trkpt>
+    <trkpt lat="48.852788" lon="19.090914"><ele>778</ele></trkpt>
     <trkpt lat="48.852868" lon="19.090917"><ele>781</ele></trkpt>
+    <trkpt lat="48.852917" lon="19.090858"><ele>782</ele></trkpt>
     <trkpt lat="48.853231" lon="19.090345"><ele>794</ele></trkpt>
     <trkpt lat="48.853409" lon="19.089808"><ele>801</ele></trkpt>
     <trkpt lat="48.853699" lon="19.089200"><ele>805</ele></trkpt>
@@ -526,8 +537,19 @@
     <trkpt lat="48.853699" lon="19.089200"><ele>805</ele></trkpt>
     <trkpt lat="48.853409" lon="19.089808"><ele>801</ele></trkpt>
     <trkpt lat="48.853231" lon="19.090345"><ele>794</ele></trkpt>
+    <trkpt lat="48.852917" lon="19.090858"><ele>782</ele></trkpt>
     <trkpt lat="48.852868" lon="19.090917"><ele>781</ele></trkpt>
-    <trkpt lat="48.852670" lon="19.090853"><ele>777</ele></trkpt>
+    <trkpt lat="48.852788" lon="19.090914"><ele>778</ele></trkpt>
+    <trkpt lat="48.852765" lon="19.090903"><ele>778</ele></trkpt>
+    <trkpt lat="48.852837" lon="19.090721"><ele>780</ele></trkpt>
+    <trkpt lat="48.852885" lon="19.090473"><ele>783</ele></trkpt>
+    <trkpt lat="48.852884" lon="19.090214"><ele>781</ele></trkpt>
+    <trkpt lat="48.852859" lon="19.090173"><ele>780</ele></trkpt>
+    <trkpt lat="48.852654" lon="19.090213"><ele>775</ele></trkpt>
+    <trkpt lat="48.852586" lon="19.090321"><ele>776</ele></trkpt>
+    <trkpt lat="48.852573" lon="19.090426"><ele>776</ele></trkpt>
+    <trkpt lat="48.852615" lon="19.090666"><ele>777</ele></trkpt>
+    <trkpt lat="48.852588" lon="19.090758"><ele>777</ele></trkpt>
     <trkpt lat="48.852550" lon="19.090715"><ele>777</ele></trkpt>
   </trkseg></trk>
   <trk><name>Krížna</name><desc>krizna-vysna-revuca</desc><trkseg>

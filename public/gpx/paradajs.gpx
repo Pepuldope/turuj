@@ -405,15 +405,12 @@
   </trkseg></trk>
   <trk><name>Paradajs</name><desc>paradajs-sedlo-cervena-studna-ina-cesta</desc><trkseg>
     <trkpt lat="48.468649" lon="18.882525"><ele>796</ele></trkpt>
-    <trkpt lat="48.468956" lon="18.882468"><ele>791</ele></trkpt>
-    <trkpt lat="48.468351" lon="18.883033"><ele>792</ele></trkpt>
-    <trkpt lat="48.468243" lon="18.882996"><ele>793</ele></trkpt>
-    <trkpt lat="48.467424" lon="18.883125"><ele>796</ele></trkpt>
-    <trkpt lat="48.467235" lon="18.883088"><ele>798</ele></trkpt>
-    <trkpt lat="48.467118" lon="18.882995"><ele>799</ele></trkpt>
-    <trkpt lat="48.467082" lon="18.882795"><ele>803</ele></trkpt>
+    <trkpt lat="48.467783" lon="18.882866"><ele>798</ele></trkpt>
+    <trkpt lat="48.467279" lon="18.882780"><ele>802</ele></trkpt>
+    <trkpt lat="48.467200" lon="18.882695"><ele>804</ele></trkpt>
     <trkpt lat="48.467175" lon="18.882590"><ele>805</ele></trkpt>
-    <trkpt lat="48.467260" lon="18.882037"><ele>809</ele></trkpt>
+    <trkpt lat="48.467237" lon="18.882248"><ele>807</ele></trkpt>
+    <trkpt lat="48.467270" lon="18.881799"><ele>811</ele></trkpt>
     <trkpt lat="48.467224" lon="18.880009"><ele>819</ele></trkpt>
     <trkpt lat="48.467374" lon="18.878809"><ele>828</ele></trkpt>
     <trkpt lat="48.467186" lon="18.878715"><ele>836</ele></trkpt>
@@ -483,15 +480,12 @@
     <trkpt lat="48.467186" lon="18.878715"><ele>836</ele></trkpt>
     <trkpt lat="48.467374" lon="18.878809"><ele>828</ele></trkpt>
     <trkpt lat="48.467224" lon="18.880009"><ele>819</ele></trkpt>
-    <trkpt lat="48.467260" lon="18.882037"><ele>809</ele></trkpt>
+    <trkpt lat="48.467270" lon="18.881799"><ele>811</ele></trkpt>
+    <trkpt lat="48.467237" lon="18.882248"><ele>807</ele></trkpt>
     <trkpt lat="48.467175" lon="18.882590"><ele>805</ele></trkpt>
-    <trkpt lat="48.467082" lon="18.882795"><ele>803</ele></trkpt>
-    <trkpt lat="48.467118" lon="18.882995"><ele>799</ele></trkpt>
-    <trkpt lat="48.467235" lon="18.883088"><ele>798</ele></trkpt>
-    <trkpt lat="48.467424" lon="18.883125"><ele>796</ele></trkpt>
-    <trkpt lat="48.468243" lon="18.882996"><ele>793</ele></trkpt>
-    <trkpt lat="48.468351" lon="18.883033"><ele>792</ele></trkpt>
-    <trkpt lat="48.468956" lon="18.882468"><ele>791</ele></trkpt>
+    <trkpt lat="48.467200" lon="18.882695"><ele>804</ele></trkpt>
+    <trkpt lat="48.467279" lon="18.882780"><ele>802</ele></trkpt>
+    <trkpt lat="48.467783" lon="18.882866"><ele>798</ele></trkpt>
     <trkpt lat="48.468649" lon="18.882525"><ele>796</ele></trkpt>
   </trkseg></trk>
 </gpx>

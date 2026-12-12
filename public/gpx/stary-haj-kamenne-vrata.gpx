@@ -88,10 +88,12 @@
     <trkpt lat="48.916130" lon="18.205964"><ele>572</ele></trkpt>
     <trkpt lat="48.916064" lon="18.205999"><ele>571</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vyhliadka Starý háj</name><desc>stary-haj-kamenne-vrata-omsenie</desc><trkseg>
-    <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
-    <trkpt lat="48.901657" lon="18.227231"><ele>326</ele></trkpt>
-    <trkpt lat="48.901721" lon="18.227546"><ele>328</ele></trkpt>
+  <trk><name>Vyhliadka Starý háj</name><desc>stary-haj-kamenne-vrata-omsenie-2</desc><trkseg>
+    <trkpt lat="48.901426" lon="18.226718"><ele>325</ele></trkpt>
+    <trkpt lat="48.901451" lon="18.227112"><ele>326</ele></trkpt>
+    <trkpt lat="48.901654" lon="18.227073"><ele>326</ele></trkpt>
+    <trkpt lat="48.901682" lon="18.227384"><ele>327</ele></trkpt>
+    <trkpt lat="48.901802" lon="18.227816"><ele>329</ele></trkpt>
     <trkpt lat="48.902051" lon="18.228530"><ele>328</ele></trkpt>
     <trkpt lat="48.902222" lon="18.228860"><ele>329</ele></trkpt>
     <trkpt lat="48.902455" lon="18.228630"><ele>332</ele></trkpt>
@@ -193,15 +195,17 @@
     <trkpt lat="48.902455" lon="18.228630"><ele>332</ele></trkpt>
     <trkpt lat="48.902222" lon="18.228860"><ele>329</ele></trkpt>
     <trkpt lat="48.902051" lon="18.228530"><ele>328</ele></trkpt>
-    <trkpt lat="48.901721" lon="18.227546"><ele>328</ele></trkpt>
-    <trkpt lat="48.901657" lon="18.227231"><ele>326</ele></trkpt>
-    <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
+    <trkpt lat="48.901802" lon="18.227816"><ele>329</ele></trkpt>
+    <trkpt lat="48.901682" lon="18.227384"><ele>327</ele></trkpt>
+    <trkpt lat="48.901654" lon="18.227073"><ele>326</ele></trkpt>
+    <trkpt lat="48.901451" lon="18.227112"><ele>326</ele></trkpt>
+    <trkpt lat="48.901426" lon="18.226718"><ele>325</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vyhliadka Starý háj</name><desc>stary-haj-kamenne-vrata-omsenie-ina-cesta</desc><trkseg>
-    <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
-    <trkpt lat="48.901654" lon="18.227073"><ele>326</ele></trkpt>
-    <trkpt lat="48.901593" lon="18.227082"><ele>326</ele></trkpt>
-    <trkpt lat="48.901644" lon="18.227408"><ele>327</ele></trkpt>
+  <trk><name>Vyhliadka Starý háj</name><desc>stary-haj-kamenne-vrata-omsenie-ina-cesta-2</desc><trkseg>
+    <trkpt lat="48.901426" lon="18.226718"><ele>325</ele></trkpt>
+    <trkpt lat="48.901452" lon="18.227166"><ele>327</ele></trkpt>
+    <trkpt lat="48.901602" lon="18.227147"><ele>326</ele></trkpt>
+    <trkpt lat="48.901674" lon="18.227521"><ele>327</ele></trkpt>
     <trkpt lat="48.901941" lon="18.228366"><ele>328</ele></trkpt>
     <trkpt lat="48.902192" lon="18.228894"><ele>329</ele></trkpt>
     <trkpt lat="48.902222" lon="18.228860"><ele>329</ele></trkpt>
@@ -383,9 +387,9 @@
     <trkpt lat="48.902222" lon="18.228860"><ele>329</ele></trkpt>
     <trkpt lat="48.902192" lon="18.228894"><ele>329</ele></trkpt>
     <trkpt lat="48.901941" lon="18.228366"><ele>328</ele></trkpt>
-    <trkpt lat="48.901644" lon="18.227408"><ele>327</ele></trkpt>
-    <trkpt lat="48.901593" lon="18.227082"><ele>326</ele></trkpt>
-    <trkpt lat="48.901654" lon="18.227073"><ele>326</ele></trkpt>
-    <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
+    <trkpt lat="48.901674" lon="18.227521"><ele>327</ele></trkpt>
+    <trkpt lat="48.901602" lon="18.227147"><ele>326</ele></trkpt>
+    <trkpt lat="48.901452" lon="18.227166"><ele>327</ele></trkpt>
+    <trkpt lat="48.901426" lon="18.226718"><ele>325</ele></trkpt>
   </trkseg></trk>
 </gpx>

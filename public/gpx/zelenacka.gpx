@@ -328,13 +328,25 @@
   </trkseg></trk>
   <trk><name>Zelenačka</name><desc>zelenacka-cinobana</desc><trkseg>
     <trkpt lat="48.446404" lon="19.651725"><ele>277</ele></trkpt>
-    <trkpt lat="48.446498" lon="19.648554"><ele>282</ele></trkpt>
-    <trkpt lat="48.446352" lon="19.647506"><ele>284</ele></trkpt>
-    <trkpt lat="48.446329" lon="19.646662"><ele>285</ele></trkpt>
-    <trkpt lat="48.446218" lon="19.645289"><ele>289</ele></trkpt>
+    <trkpt lat="48.446437" lon="19.650788"><ele>279</ele></trkpt>
+    <trkpt lat="48.446582" lon="19.650760"><ele>279</ele></trkpt>
+    <trkpt lat="48.446577" lon="19.650704"><ele>279</ele></trkpt>
+    <trkpt lat="48.446618" lon="19.650692"><ele>279</ele></trkpt>
+    <trkpt lat="48.446490" lon="19.649714"><ele>281</ele></trkpt>
+    <trkpt lat="48.446449" lon="19.649683"><ele>281</ele></trkpt>
+    <trkpt lat="48.446477" lon="19.649332"><ele>281</ele></trkpt>
+    <trkpt lat="48.446389" lon="19.649363"><ele>281</ele></trkpt>
+    <trkpt lat="48.446408" lon="19.649095"><ele>281</ele></trkpt>
+    <trkpt lat="48.446130" lon="19.646901"><ele>285</ele></trkpt>
+    <trkpt lat="48.446053" lon="19.645274"><ele>288</ele></trkpt>
     <trkpt lat="48.446092" lon="19.645234"><ele>288</ele></trkpt>
-    <trkpt lat="48.446286" lon="19.644884"><ele>290</ele></trkpt>
-    <trkpt lat="48.446458" lon="19.644482"><ele>292</ele></trkpt>
+    <trkpt lat="48.446140" lon="19.644944"><ele>290</ele></trkpt>
+    <trkpt lat="48.446071" lon="19.644444"><ele>294</ele></trkpt>
+    <trkpt lat="48.445899" lon="19.643867"><ele>296</ele></trkpt>
+    <trkpt lat="48.446269" lon="19.643830"><ele>296</ele></trkpt>
+    <trkpt lat="48.446302" lon="19.643883"><ele>295</ele></trkpt>
+    <trkpt lat="48.446464" lon="19.643877"><ele>294</ele></trkpt>
+    <trkpt lat="48.446494" lon="19.644368"><ele>292</ele></trkpt>
     <trkpt lat="48.446803" lon="19.643339"><ele>293</ele></trkpt>
     <trkpt lat="48.447195" lon="19.643792"><ele>295</ele></trkpt>
     <trkpt lat="48.447436" lon="19.644254"><ele>299</ele></trkpt>
@@ -604,13 +616,25 @@
     <trkpt lat="48.447436" lon="19.644254"><ele>299</ele></trkpt>
     <trkpt lat="48.447195" lon="19.643792"><ele>295</ele></trkpt>
     <trkpt lat="48.446803" lon="19.643339"><ele>293</ele></trkpt>
-    <trkpt lat="48.446458" lon="19.644482"><ele>292</ele></trkpt>
-    <trkpt lat="48.446286" lon="19.644884"><ele>290</ele></trkpt>
+    <trkpt lat="48.446494" lon="19.644368"><ele>292</ele></trkpt>
+    <trkpt lat="48.446464" lon="19.643877"><ele>294</ele></trkpt>
+    <trkpt lat="48.446302" lon="19.643883"><ele>295</ele></trkpt>
+    <trkpt lat="48.446269" lon="19.643830"><ele>296</ele></trkpt>
+    <trkpt lat="48.445899" lon="19.643867"><ele>296</ele></trkpt>
+    <trkpt lat="48.446071" lon="19.644444"><ele>294</ele></trkpt>
+    <trkpt lat="48.446140" lon="19.644944"><ele>290</ele></trkpt>
     <trkpt lat="48.446092" lon="19.645234"><ele>288</ele></trkpt>
-    <trkpt lat="48.446218" lon="19.645289"><ele>289</ele></trkpt>
-    <trkpt lat="48.446329" lon="19.646662"><ele>285</ele></trkpt>
-    <trkpt lat="48.446352" lon="19.647506"><ele>284</ele></trkpt>
-    <trkpt lat="48.446498" lon="19.648554"><ele>282</ele></trkpt>
+    <trkpt lat="48.446053" lon="19.645274"><ele>288</ele></trkpt>
+    <trkpt lat="48.446130" lon="19.646901"><ele>285</ele></trkpt>
+    <trkpt lat="48.446408" lon="19.649095"><ele>281</ele></trkpt>
+    <trkpt lat="48.446389" lon="19.649363"><ele>281</ele></trkpt>
+    <trkpt lat="48.446477" lon="19.649332"><ele>281</ele></trkpt>
+    <trkpt lat="48.446449" lon="19.649683"><ele>281</ele></trkpt>
+    <trkpt lat="48.446490" lon="19.649714"><ele>281</ele></trkpt>
+    <trkpt lat="48.446618" lon="19.650692"><ele>279</ele></trkpt>
+    <trkpt lat="48.446577" lon="19.650704"><ele>279</ele></trkpt>
+    <trkpt lat="48.446582" lon="19.650760"><ele>279</ele></trkpt>
+    <trkpt lat="48.446437" lon="19.650788"><ele>279</ele></trkpt>
     <trkpt lat="48.446404" lon="19.651725"><ele>277</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zelenačka</name><desc>zelenacka-hrnciarky</desc><trkseg>

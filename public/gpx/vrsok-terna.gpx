@@ -3,6 +3,8 @@
   <metadata><name>Vŕšok (Geraltov)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Vŕšok (Geraltov)</name><desc>vrsok-terna</desc><trkseg>
     <trkpt lat="49.207866" lon="21.227784"><ele>493</ele></trkpt>
+    <trkpt lat="49.207878" lon="21.227559"><ele>493</ele></trkpt>
+    <trkpt lat="49.207760" lon="21.227553"><ele>492</ele></trkpt>
     <trkpt lat="49.207892" lon="21.227303"><ele>494</ele></trkpt>
     <trkpt lat="49.207784" lon="21.227329"><ele>493</ele></trkpt>
     <trkpt lat="49.207612" lon="21.227157"><ele>494</ele></trkpt>
@@ -534,6 +536,8 @@
     <trkpt lat="49.207612" lon="21.227157"><ele>494</ele></trkpt>
     <trkpt lat="49.207784" lon="21.227329"><ele>493</ele></trkpt>
     <trkpt lat="49.207892" lon="21.227303"><ele>494</ele></trkpt>
+    <trkpt lat="49.207760" lon="21.227553"><ele>492</ele></trkpt>
+    <trkpt lat="49.207878" lon="21.227559"><ele>493</ele></trkpt>
     <trkpt lat="49.207866" lon="21.227784"><ele>493</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vŕšok (Geraltov)</name><desc>vrsok-terna-pod-bogusom</desc><trkseg>

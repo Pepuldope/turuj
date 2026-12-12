@@ -3,17 +3,17 @@
   <metadata><name>Pustý hrad</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Pustý hrad</name><desc>pusty-hrad</desc><trkseg>
     <trkpt lat="48.525692" lon="18.864656"><ele>355</ele></trkpt>
-    <trkpt lat="48.525686" lon="18.864528"><ele>356</ele></trkpt>
-    <trkpt lat="48.526815" lon="18.863919"><ele>354</ele></trkpt>
-    <trkpt lat="48.526874" lon="18.864119"><ele>352</ele></trkpt>
-    <trkpt lat="48.526988" lon="18.864073"><ele>351</ele></trkpt>
+    <trkpt lat="48.526053" lon="18.864904"><ele>352</ele></trkpt>
+    <trkpt lat="48.526526" lon="18.864742"><ele>350</ele></trkpt>
+    <trkpt lat="48.526518" lon="18.864701"><ele>350</ele></trkpt>
+    <trkpt lat="48.526844" lon="18.864528"><ele>352</ele></trkpt>
     <trkpt lat="48.527019" lon="18.864161"><ele>350</ele></trkpt>
     <trkpt lat="48.527138" lon="18.864046"><ele>349</ele></trkpt>
     <trkpt lat="48.527325" lon="18.863951"><ele>350</ele></trkpt>
     <trkpt lat="48.527354" lon="18.863815"><ele>350</ele></trkpt>
     <trkpt lat="48.527423" lon="18.863692"><ele>349</ele></trkpt>
     <trkpt lat="48.527601" lon="18.863483"><ele>348</ele></trkpt>
-    <trkpt lat="48.527786" lon="18.863336"><ele>347</ele></trkpt>
+    <trkpt lat="48.527772" lon="18.863365"><ele>347</ele></trkpt>
     <trkpt lat="48.527794" lon="18.863301"><ele>347</ele></trkpt>
     <trkpt lat="48.527702" lon="18.863209"><ele>348</ele></trkpt>
     <trkpt lat="48.527653" lon="18.863245"><ele>348</ele></trkpt>
@@ -137,17 +137,17 @@
     <trkpt lat="48.527653" lon="18.863245"><ele>348</ele></trkpt>
     <trkpt lat="48.527702" lon="18.863209"><ele>348</ele></trkpt>
     <trkpt lat="48.527794" lon="18.863301"><ele>347</ele></trkpt>
-    <trkpt lat="48.527786" lon="18.863336"><ele>347</ele></trkpt>
+    <trkpt lat="48.527772" lon="18.863365"><ele>347</ele></trkpt>
     <trkpt lat="48.527601" lon="18.863483"><ele>348</ele></trkpt>
     <trkpt lat="48.527423" lon="18.863692"><ele>349</ele></trkpt>
     <trkpt lat="48.527354" lon="18.863815"><ele>350</ele></trkpt>
     <trkpt lat="48.527325" lon="18.863951"><ele>350</ele></trkpt>
     <trkpt lat="48.527138" lon="18.864046"><ele>349</ele></trkpt>
     <trkpt lat="48.527019" lon="18.864161"><ele>350</ele></trkpt>
-    <trkpt lat="48.526988" lon="18.864073"><ele>351</ele></trkpt>
-    <trkpt lat="48.526874" lon="18.864119"><ele>352</ele></trkpt>
-    <trkpt lat="48.526815" lon="18.863919"><ele>354</ele></trkpt>
-    <trkpt lat="48.525686" lon="18.864528"><ele>356</ele></trkpt>
+    <trkpt lat="48.526844" lon="18.864528"><ele>352</ele></trkpt>
+    <trkpt lat="48.526518" lon="18.864701"><ele>350</ele></trkpt>
+    <trkpt lat="48.526526" lon="18.864742"><ele>350</ele></trkpt>
+    <trkpt lat="48.526053" lon="18.864904"><ele>352</ele></trkpt>
     <trkpt lat="48.525692" lon="18.864656"><ele>355</ele></trkpt>
   </trkseg></trk>
   <trk><name>Pustý hrad</name><desc>pusty-hrad-lehotka-pod-brehmi-mlyn</desc><trkseg>
@@ -542,10 +542,10 @@
   </trkseg></trk>
   <trk><name>Pustý hrad</name><desc>pusty-hrad-sklene-teplice-ina-cesta</desc><trkseg>
     <trkpt lat="48.525692" lon="18.864656"><ele>355</ele></trkpt>
-    <trkpt lat="48.526053" lon="18.864904"><ele>352</ele></trkpt>
-    <trkpt lat="48.526526" lon="18.864742"><ele>350</ele></trkpt>
-    <trkpt lat="48.526518" lon="18.864701"><ele>350</ele></trkpt>
-    <trkpt lat="48.526844" lon="18.864528"><ele>352</ele></trkpt>
+    <trkpt lat="48.525686" lon="18.864528"><ele>356</ele></trkpt>
+    <trkpt lat="48.526815" lon="18.863919"><ele>354</ele></trkpt>
+    <trkpt lat="48.526874" lon="18.864119"><ele>352</ele></trkpt>
+    <trkpt lat="48.526988" lon="18.864073"><ele>351</ele></trkpt>
     <trkpt lat="48.527019" lon="18.864161"><ele>350</ele></trkpt>
     <trkpt lat="48.527120" lon="18.864265"><ele>349</ele></trkpt>
     <trkpt lat="48.527217" lon="18.864303"><ele>349</ele></trkpt>
@@ -703,10 +703,10 @@
     <trkpt lat="48.527217" lon="18.864303"><ele>349</ele></trkpt>
     <trkpt lat="48.527120" lon="18.864265"><ele>349</ele></trkpt>
     <trkpt lat="48.527019" lon="18.864161"><ele>350</ele></trkpt>
-    <trkpt lat="48.526844" lon="18.864528"><ele>352</ele></trkpt>
-    <trkpt lat="48.526518" lon="18.864701"><ele>350</ele></trkpt>
-    <trkpt lat="48.526526" lon="18.864742"><ele>350</ele></trkpt>
-    <trkpt lat="48.526053" lon="18.864904"><ele>352</ele></trkpt>
+    <trkpt lat="48.526988" lon="18.864073"><ele>351</ele></trkpt>
+    <trkpt lat="48.526874" lon="18.864119"><ele>352</ele></trkpt>
+    <trkpt lat="48.526815" lon="18.863919"><ele>354</ele></trkpt>
+    <trkpt lat="48.525686" lon="18.864528"><ele>356</ele></trkpt>
     <trkpt lat="48.525692" lon="18.864656"><ele>355</ele></trkpt>
   </trkseg></trk>
 </gpx>

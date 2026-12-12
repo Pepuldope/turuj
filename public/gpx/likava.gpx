@@ -3,19 +3,19 @@
   <metadata><name>Hrad Likava</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Likava</name><desc>likava</desc><trkseg>
     <trkpt lat="49.092065" lon="19.310148"><ele>493</ele></trkpt>
-    <trkpt lat="49.092073" lon="19.310258"><ele>493</ele></trkpt>
-    <trkpt lat="49.092219" lon="19.310454"><ele>493</ele></trkpt>
-    <trkpt lat="49.091984" lon="19.310609"><ele>493</ele></trkpt>
-    <trkpt lat="49.092064" lon="19.310807"><ele>494</ele></trkpt>
-    <trkpt lat="49.092549" lon="19.311335"><ele>497</ele></trkpt>
-    <trkpt lat="49.092681" lon="19.311329"><ele>496</ele></trkpt>
-    <trkpt lat="49.092955" lon="19.311671"><ele>496</ele></trkpt>
-    <trkpt lat="49.093338" lon="19.311761"><ele>498</ele></trkpt>
-    <trkpt lat="49.093309" lon="19.311485"><ele>498</ele></trkpt>
-    <trkpt lat="49.094019" lon="19.310935"><ele>496</ele></trkpt>
-    <trkpt lat="49.094217" lon="19.310921"><ele>496</ele></trkpt>
-    <trkpt lat="49.094107" lon="19.310046"><ele>498</ele></trkpt>
-    <trkpt lat="49.095419" lon="19.309904"><ele>500</ele></trkpt>
+    <trkpt lat="49.092046" lon="19.310137"><ele>493</ele></trkpt>
+    <trkpt lat="49.092044" lon="19.309837"><ele>495</ele></trkpt>
+    <trkpt lat="49.091979" lon="19.309620"><ele>495</ele></trkpt>
+    <trkpt lat="49.092013" lon="19.309558"><ele>495</ele></trkpt>
+    <trkpt lat="49.092013" lon="19.309317"><ele>496</ele></trkpt>
+    <trkpt lat="49.092081" lon="19.309053"><ele>495</ele></trkpt>
+    <trkpt lat="49.092268" lon="19.308788"><ele>496</ele></trkpt>
+    <trkpt lat="49.092579" lon="19.308491"><ele>497</ele></trkpt>
+    <trkpt lat="49.093014" lon="19.308190"><ele>498</ele></trkpt>
+    <trkpt lat="49.093376" lon="19.310116"><ele>495</ele></trkpt>
+    <trkpt lat="49.093636" lon="19.310054"><ele>496</ele></trkpt>
+    <trkpt lat="49.095269" lon="19.309945"><ele>500</ele></trkpt>
+    <trkpt lat="49.095507" lon="19.309854"><ele>500</ele></trkpt>
     <trkpt lat="49.095910" lon="19.309554"><ele>501</ele></trkpt>
     <trkpt lat="49.096168" lon="19.309863"><ele>501</ele></trkpt>
     <trkpt lat="49.100262" lon="19.306833"><ele>509</ele></trkpt>
@@ -107,19 +107,19 @@
     <trkpt lat="49.100262" lon="19.306833"><ele>509</ele></trkpt>
     <trkpt lat="49.096168" lon="19.309863"><ele>501</ele></trkpt>
     <trkpt lat="49.095910" lon="19.309554"><ele>501</ele></trkpt>
-    <trkpt lat="49.095419" lon="19.309904"><ele>500</ele></trkpt>
-    <trkpt lat="49.094107" lon="19.310046"><ele>498</ele></trkpt>
-    <trkpt lat="49.094217" lon="19.310921"><ele>496</ele></trkpt>
-    <trkpt lat="49.094019" lon="19.310935"><ele>496</ele></trkpt>
-    <trkpt lat="49.093309" lon="19.311485"><ele>498</ele></trkpt>
-    <trkpt lat="49.093338" lon="19.311761"><ele>498</ele></trkpt>
-    <trkpt lat="49.092955" lon="19.311671"><ele>496</ele></trkpt>
-    <trkpt lat="49.092681" lon="19.311329"><ele>496</ele></trkpt>
-    <trkpt lat="49.092549" lon="19.311335"><ele>497</ele></trkpt>
-    <trkpt lat="49.092064" lon="19.310807"><ele>494</ele></trkpt>
-    <trkpt lat="49.091984" lon="19.310609"><ele>493</ele></trkpt>
-    <trkpt lat="49.092219" lon="19.310454"><ele>493</ele></trkpt>
-    <trkpt lat="49.092073" lon="19.310258"><ele>493</ele></trkpt>
+    <trkpt lat="49.095507" lon="19.309854"><ele>500</ele></trkpt>
+    <trkpt lat="49.095269" lon="19.309945"><ele>500</ele></trkpt>
+    <trkpt lat="49.093636" lon="19.310054"><ele>496</ele></trkpt>
+    <trkpt lat="49.093376" lon="19.310116"><ele>495</ele></trkpt>
+    <trkpt lat="49.093014" lon="19.308190"><ele>498</ele></trkpt>
+    <trkpt lat="49.092579" lon="19.308491"><ele>497</ele></trkpt>
+    <trkpt lat="49.092268" lon="19.308788"><ele>496</ele></trkpt>
+    <trkpt lat="49.092081" lon="19.309053"><ele>495</ele></trkpt>
+    <trkpt lat="49.092013" lon="19.309317"><ele>496</ele></trkpt>
+    <trkpt lat="49.092013" lon="19.309558"><ele>495</ele></trkpt>
+    <trkpt lat="49.091979" lon="19.309620"><ele>495</ele></trkpt>
+    <trkpt lat="49.092044" lon="19.309837"><ele>495</ele></trkpt>
+    <trkpt lat="49.092046" lon="19.310137"><ele>493</ele></trkpt>
     <trkpt lat="49.092065" lon="19.310148"><ele>493</ele></trkpt>
   </trkseg></trk>
 </gpx>

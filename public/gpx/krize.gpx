@@ -141,10 +141,18 @@
   <trk><name>Kríže (Osádka)</name><desc>krize-velke-borove</desc><trkseg>
     <trkpt lat="49.203900" lon="19.502387"><ele>902</ele></trkpt>
     <trkpt lat="49.203910" lon="19.502256"><ele>902</ele></trkpt>
-    <trkpt lat="49.203322" lon="19.501617"><ele>900</ele></trkpt>
-    <trkpt lat="49.202982" lon="19.501033"><ele>899</ele></trkpt>
-    <trkpt lat="49.202570" lon="19.500414"><ele>902</ele></trkpt>
-    <trkpt lat="49.202445" lon="19.500086"><ele>904</ele></trkpt>
+    <trkpt lat="49.204022" lon="19.502237"><ele>902</ele></trkpt>
+    <trkpt lat="49.203875" lon="19.502119"><ele>901</ele></trkpt>
+    <trkpt lat="49.203532" lon="19.501666"><ele>898</ele></trkpt>
+    <trkpt lat="49.203471" lon="19.501537"><ele>897</ele></trkpt>
+    <trkpt lat="49.203387" lon="19.500614"><ele>888</ele></trkpt>
+    <trkpt lat="49.203281" lon="19.500258"><ele>886</ele></trkpt>
+    <trkpt lat="49.203166" lon="19.500056"><ele>887</ele></trkpt>
+    <trkpt lat="49.202778" lon="19.499824"><ele>895</ele></trkpt>
+    <trkpt lat="49.202746" lon="19.499484"><ele>898</ele></trkpt>
+    <trkpt lat="49.202699" lon="19.499346"><ele>899</ele></trkpt>
+    <trkpt lat="49.202504" lon="19.499300"><ele>902</ele></trkpt>
+    <trkpt lat="49.202470" lon="19.499334"><ele>903</ele></trkpt>
     <trkpt lat="49.202413" lon="19.499592"><ele>904</ele></trkpt>
     <trkpt lat="49.202307" lon="19.499348"><ele>905</ele></trkpt>
     <trkpt lat="49.201986" lon="19.498890"><ele>910</ele></trkpt>
@@ -486,10 +494,18 @@
     <trkpt lat="49.201986" lon="19.498890"><ele>910</ele></trkpt>
     <trkpt lat="49.202307" lon="19.499348"><ele>905</ele></trkpt>
     <trkpt lat="49.202413" lon="19.499592"><ele>904</ele></trkpt>
-    <trkpt lat="49.202445" lon="19.500086"><ele>904</ele></trkpt>
-    <trkpt lat="49.202570" lon="19.500414"><ele>902</ele></trkpt>
-    <trkpt lat="49.202982" lon="19.501033"><ele>899</ele></trkpt>
-    <trkpt lat="49.203322" lon="19.501617"><ele>900</ele></trkpt>
+    <trkpt lat="49.202470" lon="19.499334"><ele>903</ele></trkpt>
+    <trkpt lat="49.202504" lon="19.499300"><ele>902</ele></trkpt>
+    <trkpt lat="49.202699" lon="19.499346"><ele>899</ele></trkpt>
+    <trkpt lat="49.202746" lon="19.499484"><ele>898</ele></trkpt>
+    <trkpt lat="49.202778" lon="19.499824"><ele>895</ele></trkpt>
+    <trkpt lat="49.203166" lon="19.500056"><ele>887</ele></trkpt>
+    <trkpt lat="49.203281" lon="19.500258"><ele>886</ele></trkpt>
+    <trkpt lat="49.203387" lon="19.500614"><ele>888</ele></trkpt>
+    <trkpt lat="49.203471" lon="19.501537"><ele>897</ele></trkpt>
+    <trkpt lat="49.203532" lon="19.501666"><ele>898</ele></trkpt>
+    <trkpt lat="49.203875" lon="19.502119"><ele>901</ele></trkpt>
+    <trkpt lat="49.204022" lon="19.502237"><ele>902</ele></trkpt>
     <trkpt lat="49.203910" lon="19.502256"><ele>902</ele></trkpt>
     <trkpt lat="49.203900" lon="19.502387"><ele>902</ele></trkpt>
   </trkseg></trk>

@@ -3,6 +3,7 @@
   <metadata><name>Chata Jánošíčka</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Chata Jánošíčka</name><desc>janosicka</desc><trkseg>
     <trkpt lat="48.990078" lon="19.200998"><ele>1337</ele></trkpt>
+    <trkpt lat="48.989946" lon="19.200770"><ele>1341</ele></trkpt>
     <trkpt lat="48.990208" lon="19.200733"><ele>1337</ele></trkpt>
     <trkpt lat="48.990457" lon="19.200417"><ele>1334</ele></trkpt>
     <trkpt lat="48.990618" lon="19.200003"><ele>1331</ele></trkpt>
@@ -94,6 +95,7 @@
     <trkpt lat="48.990618" lon="19.200003"><ele>1331</ele></trkpt>
     <trkpt lat="48.990457" lon="19.200417"><ele>1334</ele></trkpt>
     <trkpt lat="48.990208" lon="19.200733"><ele>1337</ele></trkpt>
+    <trkpt lat="48.989946" lon="19.200770"><ele>1341</ele></trkpt>
     <trkpt lat="48.990078" lon="19.200998"><ele>1337</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chata Jánošíčka</name><desc>janosicka-malino-brdo</desc><trkseg>

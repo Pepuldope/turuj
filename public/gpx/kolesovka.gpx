@@ -3,14 +3,16 @@
   <metadata><name>Kolesovka</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Kolesovka</name><desc>kolesovka</desc><trkseg>
     <trkpt lat="49.304619" lon="21.567278"><ele>230</ele></trkpt>
-    <trkpt lat="49.305340" lon="21.567751"><ele>229</ele></trkpt>
-    <trkpt lat="49.305669" lon="21.567666"><ele>229</ele></trkpt>
-    <trkpt lat="49.305801" lon="21.567847"><ele>229</ele></trkpt>
-    <trkpt lat="49.305792" lon="21.567948"><ele>229</ele></trkpt>
-    <trkpt lat="49.305827" lon="21.568085"><ele>229</ele></trkpt>
-    <trkpt lat="49.306554" lon="21.568763"><ele>230</ele></trkpt>
-    <trkpt lat="49.306493" lon="21.568940"><ele>230</ele></trkpt>
-    <trkpt lat="49.306703" lon="21.569171"><ele>229</ele></trkpt>
+    <trkpt lat="49.305285" lon="21.567721"><ele>230</ele></trkpt>
+    <trkpt lat="49.305389" lon="21.567752"><ele>229</ele></trkpt>
+    <trkpt lat="49.305338" lon="21.567971"><ele>230</ele></trkpt>
+    <trkpt lat="49.305351" lon="21.568200"><ele>230</ele></trkpt>
+    <trkpt lat="49.304704" lon="21.569247"><ele>228</ele></trkpt>
+    <trkpt lat="49.304819" lon="21.569425"><ele>229</ele></trkpt>
+    <trkpt lat="49.304605" lon="21.569828"><ele>228</ele></trkpt>
+    <trkpt lat="49.304336" lon="21.570229"><ele>229</ele></trkpt>
+    <trkpt lat="49.305747" lon="21.571563"><ele>230</ele></trkpt>
+    <trkpt lat="49.304858" lon="21.573864"><ele>229</ele></trkpt>
     <trkpt lat="49.304771" lon="21.574013"><ele>229</ele></trkpt>
     <trkpt lat="49.304811" lon="21.574067"><ele>229</ele></trkpt>
     <trkpt lat="49.304652" lon="21.574439"><ele>230</ele></trkpt>
@@ -230,14 +232,16 @@
     <trkpt lat="49.304652" lon="21.574439"><ele>230</ele></trkpt>
     <trkpt lat="49.304811" lon="21.574067"><ele>229</ele></trkpt>
     <trkpt lat="49.304771" lon="21.574013"><ele>229</ele></trkpt>
-    <trkpt lat="49.306703" lon="21.569171"><ele>229</ele></trkpt>
-    <trkpt lat="49.306493" lon="21.568940"><ele>230</ele></trkpt>
-    <trkpt lat="49.306554" lon="21.568763"><ele>230</ele></trkpt>
-    <trkpt lat="49.305827" lon="21.568085"><ele>229</ele></trkpt>
-    <trkpt lat="49.305792" lon="21.567948"><ele>229</ele></trkpt>
-    <trkpt lat="49.305801" lon="21.567847"><ele>229</ele></trkpt>
-    <trkpt lat="49.305669" lon="21.567666"><ele>229</ele></trkpt>
-    <trkpt lat="49.305340" lon="21.567751"><ele>229</ele></trkpt>
+    <trkpt lat="49.304858" lon="21.573864"><ele>229</ele></trkpt>
+    <trkpt lat="49.305747" lon="21.571563"><ele>230</ele></trkpt>
+    <trkpt lat="49.304336" lon="21.570229"><ele>229</ele></trkpt>
+    <trkpt lat="49.304605" lon="21.569828"><ele>228</ele></trkpt>
+    <trkpt lat="49.304819" lon="21.569425"><ele>229</ele></trkpt>
+    <trkpt lat="49.304704" lon="21.569247"><ele>228</ele></trkpt>
+    <trkpt lat="49.305351" lon="21.568200"><ele>230</ele></trkpt>
+    <trkpt lat="49.305338" lon="21.567971"><ele>230</ele></trkpt>
+    <trkpt lat="49.305389" lon="21.567752"><ele>229</ele></trkpt>
+    <trkpt lat="49.305285" lon="21.567721"><ele>230</ele></trkpt>
     <trkpt lat="49.304619" lon="21.567278"><ele>230</ele></trkpt>
   </trkseg></trk>
   <trk><name>Kolesovka</name><desc>kolesovka-tisinec</desc><trkseg>

@@ -98,8 +98,8 @@
   </trkseg></trk>
   <trk><name>Urpín</name><desc>urpin-banska-bystrica-mesto-ina-cesta</desc><trkseg>
     <trkpt lat="48.731504" lon="19.147780"><ele>364</ele></trkpt>
-    <trkpt lat="48.731578" lon="19.147316"><ele>352</ele></trkpt>
-    <trkpt lat="48.732339" lon="19.150837"><ele>342</ele></trkpt>
+    <trkpt lat="48.731565" lon="19.147411"><ele>354</ele></trkpt>
+    <trkpt lat="48.732324" lon="19.150866"><ele>342</ele></trkpt>
     <trkpt lat="48.731170" lon="19.152446"><ele>347</ele></trkpt>
     <trkpt lat="48.728979" lon="19.152931"><ele>356</ele></trkpt>
     <trkpt lat="48.727610" lon="19.153053"><ele>361</ele></trkpt>
@@ -155,8 +155,8 @@
     <trkpt lat="48.727610" lon="19.153053"><ele>361</ele></trkpt>
     <trkpt lat="48.728979" lon="19.152931"><ele>356</ele></trkpt>
     <trkpt lat="48.731170" lon="19.152446"><ele>347</ele></trkpt>
-    <trkpt lat="48.732339" lon="19.150837"><ele>342</ele></trkpt>
-    <trkpt lat="48.731578" lon="19.147316"><ele>352</ele></trkpt>
+    <trkpt lat="48.732324" lon="19.150866"><ele>342</ele></trkpt>
+    <trkpt lat="48.731565" lon="19.147411"><ele>354</ele></trkpt>
     <trkpt lat="48.731504" lon="19.147780"><ele>364</ele></trkpt>
   </trkseg></trk>
   <trk><name>Urpín</name><desc>urpin-radvan-stanica</desc><trkseg>

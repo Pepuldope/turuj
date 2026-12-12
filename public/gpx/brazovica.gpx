@@ -361,4 +361,52 @@
     <trkpt lat="49.193900" lon="20.818312"><ele>565</ele></trkpt>
     <trkpt lat="49.194054" lon="20.818805"><ele>565</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Hrad Brazovica</name><desc>brazovica-prechadzka</desc><trkseg>
+    <trkpt lat="49.145209" lon="20.847219"><ele>458</ele></trkpt>
+    <trkpt lat="49.145198" lon="20.848918"><ele>456</ele></trkpt>
+    <trkpt lat="49.145173" lon="20.849146"><ele>456</ele></trkpt>
+    <trkpt lat="49.145077" lon="20.849410"><ele>456</ele></trkpt>
+    <trkpt lat="49.145141" lon="20.849544"><ele>456</ele></trkpt>
+    <trkpt lat="49.145282" lon="20.850165"><ele>456</ele></trkpt>
+    <trkpt lat="49.146302" lon="20.850169"><ele>466</ele></trkpt>
+    <trkpt lat="49.146414" lon="20.850463"><ele>468</ele></trkpt>
+    <trkpt lat="49.146545" lon="20.850517"><ele>469</ele></trkpt>
+    <trkpt lat="49.146803" lon="20.850391"><ele>470</ele></trkpt>
+    <trkpt lat="49.146545" lon="20.850517"><ele>469</ele></trkpt>
+    <trkpt lat="49.146414" lon="20.850463"><ele>468</ele></trkpt>
+    <trkpt lat="49.146302" lon="20.850169"><ele>466</ele></trkpt>
+    <trkpt lat="49.145282" lon="20.850165"><ele>456</ele></trkpt>
+    <trkpt lat="49.145141" lon="20.849544"><ele>456</ele></trkpt>
+    <trkpt lat="49.145077" lon="20.849410"><ele>456</ele></trkpt>
+    <trkpt lat="49.145173" lon="20.849146"><ele>456</ele></trkpt>
+    <trkpt lat="49.145077" lon="20.849410"><ele>456</ele></trkpt>
+    <trkpt lat="49.145141" lon="20.849544"><ele>456</ele></trkpt>
+    <trkpt lat="49.145282" lon="20.850165"><ele>456</ele></trkpt>
+    <trkpt lat="49.146302" lon="20.850169"><ele>466</ele></trkpt>
+    <trkpt lat="49.146414" lon="20.850463"><ele>468</ele></trkpt>
+    <trkpt lat="49.146374" lon="20.850896"><ele>467</ele></trkpt>
+    <trkpt lat="49.146437" lon="20.851318"><ele>468</ele></trkpt>
+    <trkpt lat="49.146481" lon="20.852256"><ele>468</ele></trkpt>
+    <trkpt lat="49.146534" lon="20.852204"><ele>468</ele></trkpt>
+    <trkpt lat="49.146607" lon="20.851713"><ele>469</ele></trkpt>
+    <trkpt lat="49.146654" lon="20.851612"><ele>470</ele></trkpt>
+    <trkpt lat="49.148332" lon="20.851141"><ele>491</ele></trkpt>
+    <trkpt lat="49.148997" lon="20.850762"><ele>497</ele></trkpt>
+    <trkpt lat="49.149082" lon="20.850589"><ele>498</ele></trkpt>
+    <trkpt lat="49.149436" lon="20.848767"><ele>505</ele></trkpt>
+    <trkpt lat="49.149599" lon="20.847296"><ele>510</ele></trkpt>
+    <trkpt lat="49.149655" lon="20.846399"><ele>515</ele></trkpt>
+    <trkpt lat="49.149609" lon="20.845550"><ele>518</ele></trkpt>
+    <trkpt lat="49.149326" lon="20.845053"><ele>515</ele></trkpt>
+    <trkpt lat="49.149328" lon="20.844866"><ele>515</ele></trkpt>
+    <trkpt lat="49.148408" lon="20.843515"><ele>498</ele></trkpt>
+    <trkpt lat="49.148166" lon="20.843257"><ele>495</ele></trkpt>
+    <trkpt lat="49.145202" lon="20.843519"><ele>462</ele></trkpt>
+    <trkpt lat="49.145269" lon="20.845269"><ele>460</ele></trkpt>
+    <trkpt lat="49.145254" lon="20.846154"><ele>460</ele></trkpt>
+    <trkpt lat="49.145516" lon="20.846162"><ele>461</ele></trkpt>
+    <trkpt lat="49.145529" lon="20.847090"><ele>460</ele></trkpt>
+    <trkpt lat="49.145216" lon="20.847076"><ele>459</ele></trkpt>
+    <trkpt lat="49.145209" lon="20.847219"><ele>458</ele></trkpt>
+  </trkseg></trk>
 </gpx>

@@ -2,28 +2,17 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Nové Štrbské pleso</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Nové Štrbské pleso</name><desc>nove-strbske-pleso</desc><trkseg>
-    <trkpt lat="49.124852" lon="20.057212"><ele>1358</ele></trkpt>
-    <trkpt lat="49.124744" lon="20.057294"><ele>1355</ele></trkpt>
-    <trkpt lat="49.124683" lon="20.057401"><ele>1354</ele></trkpt>
-    <trkpt lat="49.124706" lon="20.057660"><ele>1354</ele></trkpt>
-    <trkpt lat="49.124836" lon="20.058202"><ele>1354</ele></trkpt>
-    <trkpt lat="49.124864" lon="20.058442"><ele>1356</ele></trkpt>
-    <trkpt lat="49.124818" lon="20.058532"><ele>1356</ele></trkpt>
-    <trkpt lat="49.124651" lon="20.058681"><ele>1356</ele></trkpt>
-    <trkpt lat="49.124474" lon="20.058757"><ele>1353</ele></trkpt>
-    <trkpt lat="49.124387" lon="20.058843"><ele>1353</ele></trkpt>
-    <trkpt lat="49.124209" lon="20.059087"><ele>1353</ele></trkpt>
-    <trkpt lat="49.123986" lon="20.059485"><ele>1356</ele></trkpt>
-    <trkpt lat="49.123775" lon="20.059989"><ele>1356</ele></trkpt>
-    <trkpt lat="49.123728" lon="20.060230"><ele>1353</ele></trkpt>
-    <trkpt lat="49.123661" lon="20.060969"><ele>1353</ele></trkpt>
-    <trkpt lat="49.123617" lon="20.061106"><ele>1353</ele></trkpt>
-    <trkpt lat="49.123464" lon="20.061256"><ele>1352</ele></trkpt>
-    <trkpt lat="49.123430" lon="20.061373"><ele>1352</ele></trkpt>
-    <trkpt lat="49.123478" lon="20.061558"><ele>1355</ele></trkpt>
-    <trkpt lat="49.123468" lon="20.061641"><ele>1355</ele></trkpt>
-    <trkpt lat="49.123269" lon="20.061993"><ele>1356</ele></trkpt>
-    <trkpt lat="49.123152" lon="20.062121"><ele>1355</ele></trkpt>
+    <trkpt lat="49.124280" lon="20.065370"><ele>1357</ele></trkpt>
+    <trkpt lat="49.124140" lon="20.065454"><ele>1355</ele></trkpt>
+    <trkpt lat="49.124041" lon="20.065421"><ele>1354</ele></trkpt>
+    <trkpt lat="49.123933" lon="20.065251"><ele>1352</ele></trkpt>
+    <trkpt lat="49.123127" lon="20.064359"><ele>1352</ele></trkpt>
+    <trkpt lat="49.123085" lon="20.064182"><ele>1354</ele></trkpt>
+    <trkpt lat="49.123292" lon="20.064105"><ele>1353</ele></trkpt>
+    <trkpt lat="49.123256" lon="20.063566"><ele>1356</ele></trkpt>
+    <trkpt lat="49.123480" lon="20.063025"><ele>1357</ele></trkpt>
+    <trkpt lat="49.123466" lon="20.062934"><ele>1356</ele></trkpt>
+    <trkpt lat="49.123212" lon="20.062567"><ele>1355</ele></trkpt>
     <trkpt lat="49.123051" lon="20.062150"><ele>1354</ele></trkpt>
     <trkpt lat="49.122627" lon="20.062089"><ele>1353</ele></trkpt>
     <trkpt lat="49.122471" lon="20.061985"><ele>1353</ele></trkpt>
@@ -67,28 +56,17 @@
     <trkpt lat="49.122471" lon="20.061985"><ele>1353</ele></trkpt>
     <trkpt lat="49.122627" lon="20.062089"><ele>1353</ele></trkpt>
     <trkpt lat="49.123051" lon="20.062150"><ele>1354</ele></trkpt>
-    <trkpt lat="49.123152" lon="20.062121"><ele>1355</ele></trkpt>
-    <trkpt lat="49.123269" lon="20.061993"><ele>1356</ele></trkpt>
-    <trkpt lat="49.123468" lon="20.061641"><ele>1355</ele></trkpt>
-    <trkpt lat="49.123478" lon="20.061558"><ele>1355</ele></trkpt>
-    <trkpt lat="49.123430" lon="20.061373"><ele>1352</ele></trkpt>
-    <trkpt lat="49.123464" lon="20.061256"><ele>1352</ele></trkpt>
-    <trkpt lat="49.123617" lon="20.061106"><ele>1353</ele></trkpt>
-    <trkpt lat="49.123661" lon="20.060969"><ele>1353</ele></trkpt>
-    <trkpt lat="49.123728" lon="20.060230"><ele>1353</ele></trkpt>
-    <trkpt lat="49.123775" lon="20.059989"><ele>1356</ele></trkpt>
-    <trkpt lat="49.123986" lon="20.059485"><ele>1356</ele></trkpt>
-    <trkpt lat="49.124209" lon="20.059087"><ele>1353</ele></trkpt>
-    <trkpt lat="49.124387" lon="20.058843"><ele>1353</ele></trkpt>
-    <trkpt lat="49.124474" lon="20.058757"><ele>1353</ele></trkpt>
-    <trkpt lat="49.124651" lon="20.058681"><ele>1356</ele></trkpt>
-    <trkpt lat="49.124818" lon="20.058532"><ele>1356</ele></trkpt>
-    <trkpt lat="49.124864" lon="20.058442"><ele>1356</ele></trkpt>
-    <trkpt lat="49.124836" lon="20.058202"><ele>1354</ele></trkpt>
-    <trkpt lat="49.124706" lon="20.057660"><ele>1354</ele></trkpt>
-    <trkpt lat="49.124683" lon="20.057401"><ele>1354</ele></trkpt>
-    <trkpt lat="49.124744" lon="20.057294"><ele>1355</ele></trkpt>
-    <trkpt lat="49.124852" lon="20.057212"><ele>1358</ele></trkpt>
+    <trkpt lat="49.123212" lon="20.062567"><ele>1355</ele></trkpt>
+    <trkpt lat="49.123466" lon="20.062934"><ele>1356</ele></trkpt>
+    <trkpt lat="49.123480" lon="20.063025"><ele>1357</ele></trkpt>
+    <trkpt lat="49.123256" lon="20.063566"><ele>1356</ele></trkpt>
+    <trkpt lat="49.123292" lon="20.064105"><ele>1353</ele></trkpt>
+    <trkpt lat="49.123085" lon="20.064182"><ele>1354</ele></trkpt>
+    <trkpt lat="49.123127" lon="20.064359"><ele>1352</ele></trkpt>
+    <trkpt lat="49.123933" lon="20.065251"><ele>1352</ele></trkpt>
+    <trkpt lat="49.124041" lon="20.065421"><ele>1354</ele></trkpt>
+    <trkpt lat="49.124140" lon="20.065454"><ele>1355</ele></trkpt>
+    <trkpt lat="49.124280" lon="20.065370"><ele>1357</ele></trkpt>
   </trkseg></trk>
   <trk><name>Nové Štrbské pleso</name><desc>nove-strbske-pleso-byvala-vazecka-chata</desc><trkseg>
     <trkpt lat="49.135220" lon="19.970226"><ele>1176</ele></trkpt>
@@ -792,8 +770,8 @@
     <trkpt lat="49.119623" lon="20.056556"><ele>1348</ele></trkpt>
     <trkpt lat="49.119485" lon="20.056952"><ele>1351</ele></trkpt>
     <trkpt lat="49.119875" lon="20.057393"><ele>1352</ele></trkpt>
-    <trkpt lat="49.119779" lon="20.057684"><ele>1352</ele></trkpt>
-    <trkpt lat="49.119817" lon="20.057853"><ele>1351</ele></trkpt>
+    <trkpt lat="49.119951" lon="20.057405"><ele>1351</ele></trkpt>
+    <trkpt lat="49.119914" lon="20.057750"><ele>1350</ele></trkpt>
     <trkpt lat="49.119684" lon="20.058061"><ele>1355</ele></trkpt>
     <trkpt lat="49.119711" lon="20.059011"><ele>1356</ele></trkpt>
     <trkpt lat="49.119580" lon="20.059939"><ele>1357</ele></trkpt>
@@ -821,8 +799,8 @@
     <trkpt lat="49.119580" lon="20.059939"><ele>1357</ele></trkpt>
     <trkpt lat="49.119711" lon="20.059011"><ele>1356</ele></trkpt>
     <trkpt lat="49.119684" lon="20.058061"><ele>1355</ele></trkpt>
-    <trkpt lat="49.119817" lon="20.057853"><ele>1351</ele></trkpt>
-    <trkpt lat="49.119779" lon="20.057684"><ele>1352</ele></trkpt>
+    <trkpt lat="49.119914" lon="20.057750"><ele>1350</ele></trkpt>
+    <trkpt lat="49.119951" lon="20.057405"><ele>1351</ele></trkpt>
     <trkpt lat="49.119875" lon="20.057393"><ele>1352</ele></trkpt>
     <trkpt lat="49.119485" lon="20.056952"><ele>1351</ele></trkpt>
     <trkpt lat="49.119623" lon="20.056556"><ele>1348</ele></trkpt>

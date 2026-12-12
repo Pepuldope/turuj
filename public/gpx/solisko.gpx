@@ -3,14 +3,16 @@
   <metadata><name>Solisko (Dlhá nad Kysucou)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Solisko (Dlhá nad Kysucou)</name><desc>solisko</desc><trkseg>
     <trkpt lat="49.403980" lon="18.628041"><ele>471</ele></trkpt>
-    <trkpt lat="49.403991" lon="18.627743"><ele>473</ele></trkpt>
-    <trkpt lat="49.403923" lon="18.627559"><ele>474</ele></trkpt>
-    <trkpt lat="49.403866" lon="18.627568"><ele>474</ele></trkpt>
-    <trkpt lat="49.403686" lon="18.626374"><ele>475</ele></trkpt>
-    <trkpt lat="49.403407" lon="18.625213"><ele>475</ele></trkpt>
-    <trkpt lat="49.403357" lon="18.625142"><ele>475</ele></trkpt>
-    <trkpt lat="49.403184" lon="18.625091"><ele>477</ele></trkpt>
-    <trkpt lat="49.403070" lon="18.625175"><ele>477</ele></trkpt>
+    <trkpt lat="49.403979" lon="18.627708"><ele>473</ele></trkpt>
+    <trkpt lat="49.404052" lon="18.627635"><ele>473</ele></trkpt>
+    <trkpt lat="49.404049" lon="18.627578"><ele>473</ele></trkpt>
+    <trkpt lat="49.403936" lon="18.627238"><ele>475</ele></trkpt>
+    <trkpt lat="49.403795" lon="18.626307"><ele>475</ele></trkpt>
+    <trkpt lat="49.403622" lon="18.625489"><ele>475</ele></trkpt>
+    <trkpt lat="49.403503" lon="18.625566"><ele>474</ele></trkpt>
+    <trkpt lat="49.403385" lon="18.625165"><ele>475</ele></trkpt>
+    <trkpt lat="49.403167" lon="18.625096"><ele>477</ele></trkpt>
+    <trkpt lat="49.403152" lon="18.625050"><ele>477</ele></trkpt>
     <trkpt lat="49.402583" lon="18.625757"><ele>476</ele></trkpt>
     <trkpt lat="49.402406" lon="18.626195"><ele>480</ele></trkpt>
     <trkpt lat="49.401999" lon="18.626520"><ele>490</ele></trkpt>
@@ -226,14 +228,16 @@
     <trkpt lat="49.401999" lon="18.626520"><ele>490</ele></trkpt>
     <trkpt lat="49.402406" lon="18.626195"><ele>480</ele></trkpt>
     <trkpt lat="49.402583" lon="18.625757"><ele>476</ele></trkpt>
-    <trkpt lat="49.403070" lon="18.625175"><ele>477</ele></trkpt>
-    <trkpt lat="49.403184" lon="18.625091"><ele>477</ele></trkpt>
-    <trkpt lat="49.403357" lon="18.625142"><ele>475</ele></trkpt>
-    <trkpt lat="49.403407" lon="18.625213"><ele>475</ele></trkpt>
-    <trkpt lat="49.403686" lon="18.626374"><ele>475</ele></trkpt>
-    <trkpt lat="49.403866" lon="18.627568"><ele>474</ele></trkpt>
-    <trkpt lat="49.403923" lon="18.627559"><ele>474</ele></trkpt>
-    <trkpt lat="49.403991" lon="18.627743"><ele>473</ele></trkpt>
+    <trkpt lat="49.403152" lon="18.625050"><ele>477</ele></trkpt>
+    <trkpt lat="49.403167" lon="18.625096"><ele>477</ele></trkpt>
+    <trkpt lat="49.403385" lon="18.625165"><ele>475</ele></trkpt>
+    <trkpt lat="49.403503" lon="18.625566"><ele>474</ele></trkpt>
+    <trkpt lat="49.403622" lon="18.625489"><ele>475</ele></trkpt>
+    <trkpt lat="49.403795" lon="18.626307"><ele>475</ele></trkpt>
+    <trkpt lat="49.403936" lon="18.627238"><ele>475</ele></trkpt>
+    <trkpt lat="49.404049" lon="18.627578"><ele>473</ele></trkpt>
+    <trkpt lat="49.404052" lon="18.627635"><ele>473</ele></trkpt>
+    <trkpt lat="49.403979" lon="18.627708"><ele>473</ele></trkpt>
     <trkpt lat="49.403980" lon="18.628041"><ele>471</ele></trkpt>
   </trkseg></trk>
   <trk><name>Solisko (Dlhá nad Kysucou)</name><desc>solisko-zakopcie-u-polievkov</desc><trkseg>

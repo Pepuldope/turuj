@@ -136,7 +136,7 @@
   </trkseg></trk>
   <trk><name>Klin (Vyšné Repaše)</name><desc>klin-repase-flow-torysky</desc><trkseg>
     <trkpt lat="49.093808" lon="20.679962"><ele>802</ele></trkpt>
-    <trkpt lat="49.093728" lon="20.680090"><ele>802</ele></trkpt>
+    <trkpt lat="49.093888" lon="20.679835"><ele>802</ele></trkpt>
     <trkpt lat="49.093679" lon="20.679696"><ele>800</ele></trkpt>
     <trkpt lat="49.093399" lon="20.679224"><ele>805</ele></trkpt>
     <trkpt lat="49.093265" lon="20.679039"><ele>807</ele></trkpt>
@@ -260,7 +260,7 @@
     <trkpt lat="49.093265" lon="20.679039"><ele>807</ele></trkpt>
     <trkpt lat="49.093399" lon="20.679224"><ele>805</ele></trkpt>
     <trkpt lat="49.093679" lon="20.679696"><ele>800</ele></trkpt>
-    <trkpt lat="49.093728" lon="20.680090"><ele>802</ele></trkpt>
+    <trkpt lat="49.093888" lon="20.679835"><ele>802</ele></trkpt>
     <trkpt lat="49.093808" lon="20.679962"><ele>802</ele></trkpt>
   </trkseg></trk>
 </gpx>

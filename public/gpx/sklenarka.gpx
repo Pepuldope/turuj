@@ -3,9 +3,12 @@
   <metadata><name>Sklenárka</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Sklenárka</name><desc>sklenarka</desc><trkseg>
     <trkpt lat="48.404725" lon="18.856120"><ele>689</ele></trkpt>
-    <trkpt lat="48.404801" lon="18.855809"><ele>689</ele></trkpt>
-    <trkpt lat="48.405158" lon="18.855268"><ele>686</ele></trkpt>
-    <trkpt lat="48.405190" lon="18.855056"><ele>686</ele></trkpt>
+    <trkpt lat="48.404749" lon="18.855997"><ele>689</ele></trkpt>
+    <trkpt lat="48.404862" lon="18.856043"><ele>687</ele></trkpt>
+    <trkpt lat="48.404933" lon="18.855891"><ele>687</ele></trkpt>
+    <trkpt lat="48.405238" lon="18.855482"><ele>684</ele></trkpt>
+    <trkpt lat="48.405302" lon="18.855317"><ele>683</ele></trkpt>
+    <trkpt lat="48.405329" lon="18.855100"><ele>683</ele></trkpt>
     <trkpt lat="48.405176" lon="18.854805"><ele>686</ele></trkpt>
     <trkpt lat="48.405374" lon="18.854716"><ele>682</ele></trkpt>
     <trkpt lat="48.405658" lon="18.854426"><ele>683</ele></trkpt>
@@ -121,9 +124,12 @@
     <trkpt lat="48.405658" lon="18.854426"><ele>683</ele></trkpt>
     <trkpt lat="48.405374" lon="18.854716"><ele>682</ele></trkpt>
     <trkpt lat="48.405176" lon="18.854805"><ele>686</ele></trkpt>
-    <trkpt lat="48.405190" lon="18.855056"><ele>686</ele></trkpt>
-    <trkpt lat="48.405158" lon="18.855268"><ele>686</ele></trkpt>
-    <trkpt lat="48.404801" lon="18.855809"><ele>689</ele></trkpt>
+    <trkpt lat="48.405329" lon="18.855100"><ele>683</ele></trkpt>
+    <trkpt lat="48.405302" lon="18.855317"><ele>683</ele></trkpt>
+    <trkpt lat="48.405238" lon="18.855482"><ele>684</ele></trkpt>
+    <trkpt lat="48.404933" lon="18.855891"><ele>687</ele></trkpt>
+    <trkpt lat="48.404862" lon="18.856043"><ele>687</ele></trkpt>
+    <trkpt lat="48.404749" lon="18.855997"><ele>689</ele></trkpt>
     <trkpt lat="48.404725" lon="18.856120"><ele>689</ele></trkpt>
   </trkseg></trk>
 </gpx>

@@ -278,6 +278,9 @@
   </trkseg></trk>
   <trk><name>Kaniakova skala</name><desc>kaniakova-skala-horna-marikova-modlatin</desc><trkseg>
     <trkpt lat="49.247173" lon="18.308440"><ele>437</ele></trkpt>
+    <trkpt lat="49.247086" lon="18.308083"><ele>437</ele></trkpt>
+    <trkpt lat="49.246826" lon="18.308187"><ele>437</ele></trkpt>
+    <trkpt lat="49.246918" lon="18.308625"><ele>437</ele></trkpt>
     <trkpt lat="49.246870" lon="18.308656"><ele>437</ele></trkpt>
     <trkpt lat="49.246885" lon="18.308718"><ele>437</ele></trkpt>
     <trkpt lat="49.246364" lon="18.308975"><ele>440</ele></trkpt>
@@ -292,7 +295,10 @@
     <trkpt lat="49.247594" lon="18.312781"><ele>454</ele></trkpt>
     <trkpt lat="49.247787" lon="18.313081"><ele>456</ele></trkpt>
     <trkpt lat="49.248024" lon="18.313322"><ele>456</ele></trkpt>
-    <trkpt lat="49.248420" lon="18.313509"><ele>459</ele></trkpt>
+    <trkpt lat="49.248241" lon="18.313425"><ele>458</ele></trkpt>
+    <trkpt lat="49.248224" lon="18.313592"><ele>457</ele></trkpt>
+    <trkpt lat="49.248580" lon="18.313843"><ele>461</ele></trkpt>
+    <trkpt lat="49.248639" lon="18.313675"><ele>461</ele></trkpt>
     <trkpt lat="49.248777" lon="18.313780"><ele>463</ele></trkpt>
     <trkpt lat="49.249109" lon="18.313863"><ele>468</ele></trkpt>
     <trkpt lat="49.249336" lon="18.314045"><ele>469</ele></trkpt>
@@ -570,7 +576,10 @@
     <trkpt lat="49.249336" lon="18.314045"><ele>469</ele></trkpt>
     <trkpt lat="49.249109" lon="18.313863"><ele>468</ele></trkpt>
     <trkpt lat="49.248777" lon="18.313780"><ele>463</ele></trkpt>
-    <trkpt lat="49.248420" lon="18.313509"><ele>459</ele></trkpt>
+    <trkpt lat="49.248639" lon="18.313675"><ele>461</ele></trkpt>
+    <trkpt lat="49.248580" lon="18.313843"><ele>461</ele></trkpt>
+    <trkpt lat="49.248224" lon="18.313592"><ele>457</ele></trkpt>
+    <trkpt lat="49.248241" lon="18.313425"><ele>458</ele></trkpt>
     <trkpt lat="49.248024" lon="18.313322"><ele>456</ele></trkpt>
     <trkpt lat="49.247787" lon="18.313081"><ele>456</ele></trkpt>
     <trkpt lat="49.247594" lon="18.312781"><ele>454</ele></trkpt>
@@ -585,6 +594,9 @@
     <trkpt lat="49.246364" lon="18.308975"><ele>440</ele></trkpt>
     <trkpt lat="49.246885" lon="18.308718"><ele>437</ele></trkpt>
     <trkpt lat="49.246870" lon="18.308656"><ele>437</ele></trkpt>
+    <trkpt lat="49.246918" lon="18.308625"><ele>437</ele></trkpt>
+    <trkpt lat="49.246826" lon="18.308187"><ele>437</ele></trkpt>
+    <trkpt lat="49.247086" lon="18.308083"><ele>437</ele></trkpt>
     <trkpt lat="49.247173" lon="18.308440"><ele>437</ele></trkpt>
   </trkseg></trk>
   <trk><name>Kaniakova skala</name><desc>kaniakova-skala-papradno</desc><trkseg>

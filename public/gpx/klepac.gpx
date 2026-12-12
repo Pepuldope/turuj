@@ -77,8 +77,9 @@
   <trk><name>Klepáč</name><desc>klepac-baracka</desc><trkseg>
     <trkpt lat="48.904901" lon="18.186363"><ele>293</ele></trkpt>
     <trkpt lat="48.904937" lon="18.186349"><ele>293</ele></trkpt>
-    <trkpt lat="48.904879" lon="18.186006"><ele>292</ele></trkpt>
-    <trkpt lat="48.904730" lon="18.185624"><ele>292</ele></trkpt>
+    <trkpt lat="48.904919" lon="18.186200"><ele>293</ele></trkpt>
+    <trkpt lat="48.904863" lon="18.186104"><ele>292</ele></trkpt>
+    <trkpt lat="48.904815" lon="18.185845"><ele>291</ele></trkpt>
     <trkpt lat="48.904619" lon="18.185437"><ele>293</ele></trkpt>
     <trkpt lat="48.903668" lon="18.184932"><ele>300</ele></trkpt>
     <trkpt lat="48.903662" lon="18.184821"><ele>304</ele></trkpt>
@@ -178,8 +179,9 @@
     <trkpt lat="48.903662" lon="18.184821"><ele>304</ele></trkpt>
     <trkpt lat="48.903668" lon="18.184932"><ele>300</ele></trkpt>
     <trkpt lat="48.904619" lon="18.185437"><ele>293</ele></trkpt>
-    <trkpt lat="48.904730" lon="18.185624"><ele>292</ele></trkpt>
-    <trkpt lat="48.904879" lon="18.186006"><ele>292</ele></trkpt>
+    <trkpt lat="48.904815" lon="18.185845"><ele>291</ele></trkpt>
+    <trkpt lat="48.904863" lon="18.186104"><ele>292</ele></trkpt>
+    <trkpt lat="48.904919" lon="18.186200"><ele>293</ele></trkpt>
     <trkpt lat="48.904937" lon="18.186349"><ele>293</ele></trkpt>
     <trkpt lat="48.904901" lon="18.186363"><ele>293</ele></trkpt>
   </trkseg></trk>
