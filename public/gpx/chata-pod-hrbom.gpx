@@ -85,10 +85,11 @@
     <trkpt lat="48.728139" lon="19.434467"><ele>812</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chata pod Hrbom</name><desc>chata-pod-hrbom-predajna-bus</desc><trkseg>
-    <trkpt lat="48.809464" lon="19.461588"><ele>450</ele></trkpt>
-    <trkpt lat="48.809517" lon="19.461579"><ele>451</ele></trkpt>
-    <trkpt lat="48.809516" lon="19.461328"><ele>451</ele></trkpt>
-    <trkpt lat="48.809569" lon="19.460860"><ele>450</ele></trkpt>
+    <trkpt lat="48.809464" lon="19.461589"><ele>450</ele></trkpt>
+    <trkpt lat="48.809529" lon="19.461578"><ele>451</ele></trkpt>
+    <trkpt lat="48.809522" lon="19.461095"><ele>451</ele></trkpt>
+    <trkpt lat="48.809559" lon="19.461016"><ele>450</ele></trkpt>
+    <trkpt lat="48.809563" lon="19.460854"><ele>450</ele></trkpt>
     <trkpt lat="48.809694" lon="19.460630"><ele>449</ele></trkpt>
     <trkpt lat="48.810720" lon="19.461638"><ele>454</ele></trkpt>
     <trkpt lat="48.811137" lon="19.461911"><ele>454</ele></trkpt>
@@ -478,9 +479,10 @@
     <trkpt lat="48.811137" lon="19.461911"><ele>454</ele></trkpt>
     <trkpt lat="48.810720" lon="19.461638"><ele>454</ele></trkpt>
     <trkpt lat="48.809694" lon="19.460630"><ele>449</ele></trkpt>
-    <trkpt lat="48.809569" lon="19.460860"><ele>450</ele></trkpt>
-    <trkpt lat="48.809516" lon="19.461328"><ele>451</ele></trkpt>
-    <trkpt lat="48.809517" lon="19.461579"><ele>451</ele></trkpt>
-    <trkpt lat="48.809464" lon="19.461588"><ele>450</ele></trkpt>
+    <trkpt lat="48.809563" lon="19.460854"><ele>450</ele></trkpt>
+    <trkpt lat="48.809559" lon="19.461016"><ele>450</ele></trkpt>
+    <trkpt lat="48.809522" lon="19.461095"><ele>451</ele></trkpt>
+    <trkpt lat="48.809529" lon="19.461578"><ele>451</ele></trkpt>
+    <trkpt lat="48.809464" lon="19.461589"><ele>450</ele></trkpt>
   </trkseg></trk>
 </gpx>

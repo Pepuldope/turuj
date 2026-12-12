@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Lysá hora (Viľa-Vitanová)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Lysá hora (Viľa-Vitanová)</name><desc>lysa-hora-kazimir</desc><trkseg>
+  <metadata><name>Lysá hora (Kazimír)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Lysá hora (Kazimír)</name><desc>lysa-hora-kazimir</desc><trkseg>
     <trkpt lat="48.518715" lon="21.627672"><ele>145</ele></trkpt>
     <trkpt lat="48.518628" lon="21.627389"><ele>145</ele></trkpt>
     <trkpt lat="48.518491" lon="21.627235"><ele>145</ele></trkpt>
@@ -216,7 +216,7 @@
     <trkpt lat="48.518628" lon="21.627389"><ele>145</ele></trkpt>
     <trkpt lat="48.518715" lon="21.627672"><ele>145</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Lysá hora (Viľa-Vitanová)</name><desc>lysa-hora-kazimir-pod-izrou</desc><trkseg>
+  <trk><name>Lysá hora (Kazimír)</name><desc>lysa-hora-kazimir-pod-izrou</desc><trkseg>
     <trkpt lat="48.571468" lon="21.504308"><ele>381</ele></trkpt>
     <trkpt lat="48.571199" lon="21.504097"><ele>383</ele></trkpt>
     <trkpt lat="48.570892" lon="21.503956"><ele>382</ele></trkpt>
