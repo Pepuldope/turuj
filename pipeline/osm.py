@@ -61,6 +61,16 @@ def road_class(way):
         return "service"
     if any(f"surface={v}" in tags for v in PAVED) or "tracktype=grade1" in tags:
         return "paved"
+    if hw == "track":
+        # a wide forest road walks like a road (Peter 12 Dec 2026, Skalka: "still going on roads"): 'gravel'
+        # (grade2, a gravel road), 'forest_road' (grade3), 'track' (no grade given); grade4/5 are ruts in the
+        # grass and walk like a path (None)
+        if "tracktype=grade2" in tags:
+            return "gravel"
+        if "tracktype=grade3" in tags:
+            return "forest_road"
+        if not any(t.startswith("tracktype=") for t in tags):
+            return "track"
     return None
 # A path graded as a via ferrata (any grade but 0, "protected path, no gear") needs a ferrata set:
 # no trip walks it (Peter, 2026-11-24). highway=via_ferrata is not in WALK_HIGHWAYS at all.

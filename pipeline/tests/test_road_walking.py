@@ -17,7 +17,11 @@ def test_road_class():
     assert road_class(way("service")) == "service"
     assert road_class(way("track", tags={"surface=asphalt"})) == "paved"
     assert road_class(way("track", tags={"tracktype=grade1"})) == "paved"
-    assert road_class(way("track", tags={"tracktype=grade3"})) is None
+    assert road_class(way("track", tags={"tracktype=grade2"})) == "gravel"
+    assert road_class(way("track", tags={"tracktype=grade3"})) == "forest_road"
+    assert road_class(way("track")) == "track"
+    assert road_class(way("track", tags={"tracktype=grade4"})) is None
+    assert road_class(way("track", tags={"tracktype=grade5"})) is None
     assert road_class(way("path")) is None
 
 

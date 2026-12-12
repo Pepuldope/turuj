@@ -101,10 +101,13 @@ trips:
   # block out for the old rule (any marked way 1.0, footpath 1.25, road 1.6). Kinds: pipeline/osm.py road_class.
   walk_cost:
     marked_path: 1.0
-    path: 1.25
-    closed: 1.3      # road closed to cars (forestry / valley road)
+    path: 1.1        # an unmarked footpath (Peter 12 Dec 2026: paths in the woods over roads)
+    track: 1.5       # forest track with no grade given
+    forest_road: 1.7 # forest road, tracktype=grade3
+    closed: 1.8      # road closed to cars (forestry / valley road)
     sidewalk: 1.5    # car road with a pavement tagged on it
-    paved: 1.8       # asphalt track or path
+    gravel: 2.2      # gravel road, tracktype=grade2
+    paved: 2.5       # asphalt track or path
     street: 3.0      # village street (residential, living_street)
     service: 4.0
     minor: 5.0       # unclassified
@@ -200,6 +203,23 @@ trips:
   loop_stroll_share: 0.75
   # the loop stays up top: never more than this below the lower of the car park and the goal
   loop_drop_max_m: 40
+  # The walk round a place from its own car park (Peter 12 Dec 2026, Skalka: drive to the place, walk round
+  # there, back another way): the main route where there is one. Unset keys fall back to loop_*.
+  around_kinds: [vrchol, vyhliadka, chata, roklina, vodopad, pleso]
+  around_park_max_m: 1500
+  around_below_max_m: 350
+  around_reach_max_m: 2500
+  around_parks_tried: 3
+  around_target_m: 7000
+  around_min_m: 4000
+  around_min_min: 90
+  around_max_min: 210
+  around_main_min: 90
+  around_drop_max_m: 300
+  around_stroll_share: 0.45
+  around_via_min: 0.25
+  around_via_max: 0.5
+  around_max_shared: 0.25
   # two routes are the same route when they share more than this part of the shorter one
   route_overlap_max: 0.5
   # trailheads tried per destination, nearest first
