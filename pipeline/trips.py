@@ -1,7 +1,9 @@
 """Turn OSM data into trips: destination x trailhead pairs, walked there and back."""
 
 import math
+import os
 import re
+import sys
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -71,6 +73,8 @@ LOOP_LABEL = "Prechádzka hore"
 LOOP_KINDS = {"vrchol", "vyhliadka", "chata", "hrad"}
 # Ways you stroll on: a loop must keep mostly to these (no village streets or roads with cars).
 AROUND_OK = {None, "closed", "sidewalk"}  # what counts as a walk on the walk round a place: no forest or car roads
+# Points for a sight the walk round a place passes (on top of how known it is)
+POI_POINTS = {"vyhliadka": 4, "vodopad": 4, "pleso": 4, "hrad": 4, "jaskyna": 3, "vrchol": 3, "roklina": 3, "chata": 2, "ine": 2}
 STROLL_HIGHWAYS = {"path", "footway", "steps", "track", "bridleway", "pedestrian", "cycleway"}
 DETOUR_KINDS = {"vyhliadka", "hrad", "chata", "obcerstvenie"}  # worth a side trip; springs and playgrounds are not
 VIEW_KINDS = {"vyhliadka", "hrad"}
@@ -336,10 +340,42 @@ class TripBuilder:
                 st.name = (self.cfg.get("start_names") or {}).get(f.osm) or self.start_label(st)
                 self.report.setdefault("start_labels", {})[f.osm] = (f.name, st.name)
             near_stop = any(d <= self.t["trailhead_needs_stop_max_m"] for d, _ in st.stops)
+            if self.t.get("park_starts") and st.parking and not near_stop:
+                continue  # its car park is a start of its own (below): the route walks through this guidepost
             if st.parking or near_stop:
                 out[node] = st
+        if self.t.get("park_starts"):
+            self._park_starts(out)
         self.log(f"trailheads with parking or a stop: {len(out)}")
         return out
+
+    def _park_starts(self, out):
+        """Every car park people can use is a start of its own (Peter 12 Dec 2026: "the start is the parking spot
+        basically", not a guidepost picked off the map with a fixed walk to it from the car park). A guidepost with a
+        car park near it is no longer a start; the route from the car park walks through it when that is the way."""
+        n = 0
+        guides = [f for f in self.osm.guideposts if f.name]
+        gtree = cKDTree(self.proj.xy([f.lat for f in guides], [f.lon for f in guides])) if guides else None
+        for f in self.osm.parking:
+            if not self.in_country(f.lat, f.lon) or (self.car_ok and not self.car_ok(f)):
+                continue
+            if self._public_score(f) < self.t.get("park_start_min_score", 0):
+                continue
+            node = self.g.snap(f.lat, f.lon, self.t.get("park_start_snap_m", 120))
+            if node is None or node in out:
+                continue
+            name = f.name if f.name and not is_generic_parking(f.name) and not is_junction_name(f.name) else None
+            if name is None and gtree is not None:
+                near = self._near(gtree, guides, f.lat, f.lon, self.t.get("park_start_guide_m", 250))
+                near = [g for _, g in near if not is_junction_name(g.name)]
+                name = near[0].name if near else None
+            st = self.make_start(name or "", f.lat, f.lon, None, f.osm, node)
+            st.parking = [(0.0, f)] + [p for p in st.parking if p[1] is not f]
+            if not name:
+                st.name = self.start_label(st)
+            out[node] = st
+            n += 1
+        self.log(f"car parks as starts: {n}")
 
     # ------------------------------------------------------ destinations --
     def candidates(self):
@@ -703,7 +739,7 @@ class TripBuilder:
         if not self.t.get("around_target_m") or self.main_start.get(dest["osm"]) or main.get("_short"):
             return None
         lim = {**self.t, **(c.limits or {})}
-        best = self.loop_walk(hike, c.node, dest, c.region, lim, pre="around_")
+        best = self.place_walk(hike, c.node, dest, c.region, lim)
         if best is None:
             return None
         self.report.setdefault("around_main", []).append((main["slug"], main["duration_min"], best["duration_min"]))
@@ -1054,6 +1090,210 @@ class TripBuilder:
             return trip
         return None
 
+    def place_walk(self, main, target, dest, region, lim):
+        """A walk round a place that strings together the sights near it (Peter 12 Dec 2026: "go around some pois at
+        the destination, things like rivers, watch towers, cliffs or views"): from a car park by the place, through the
+        goal and up to two other sights within reach, out one way and back another, preferring paths beside water.
+        Scored on the sights it passes, metres beside water, car-road metres and doubling back; the plain walk round
+        the top (loop_walk with around_ settings) competes as one candidate. None when nothing scores."""
+        t, g = self.t, self.g
+        if dest["kind"] not in set(t.get("around_kinds") or ()) or self.dem is None:
+            return None
+        cands = []
+        plain = self.loop_walk(main, target, dest, region, lim, pre="around_")
+        if plain:
+            cands.append((self._walk_score(plain["_full"], [dest["name"]], plain), plain))
+        reach = t.get("place_poi_m", 3500)
+        water = getattr(g, "edge_water", None)
+        pois = []
+        for kind, f in self.osm.destinations:
+            if f.osm == dest["osm"] or not f.name:
+                continue
+            d = haversine(dest["lat"], dest["lon"], f.lat, f.lon)
+            if d > reach or d < 150:
+                continue
+            node = g.snap(f.lat, f.lon, 150)
+            if node is None or node == target:
+                continue
+            pois.append((POI_POINTS.get(kind, 1) + min(self.fame(f), 3), node, f.name, kind))
+        pois.sort(key=lambda p: -p[0])
+        pois = pois[: t.get("place_pois_max", 5)]
+        if water is not None and water.any():
+            # A stream or river nearby is a sight too: one point by water per direction, about 2 km out.
+            idx = np.nonzero(water)[0]
+            wn = np.unique(g.edge_key[idx] // g.n)
+            d = haversine(dest["lat"], dest["lon"], g.lat[wn], g.lon[wn])
+            sel = (d >= t.get("place_water_min_m", 800)) & (d <= t.get("place_water_max_m", 3000))
+            wn, d = wn[sel], d[sel]
+            if len(wn):
+                ang = np.degrees(np.arctan2(g.lat[wn] - dest["lat"], (g.lon[wn] - dest["lon"]) * np.cos(np.radians(dest["lat"]))))
+                sector = ((ang + 180) // 60).astype(int)
+                for s_ in np.unique(sector):
+                    m = sector == s_
+                    j = int(np.argmin(np.abs(d[m] - t.get("place_water_mid_m", 2000))))
+                    pois.append((t.get("place_water_points", 3), int(wn[m][j]), None, "voda"))
+        parks = self._rank_parks(self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"],
+                                            t.get("around_park_max_m", 1500)), None)
+        tried = 0
+        rough = []
+        limit = t.get("place_search_cost", 12000)
+        for _, f in parks:
+            if tried >= t.get("around_parks_tried", 3):
+                break
+            if self.car_ok and not self.car_ok(f):
+                continue
+            car = g.snap(f.lat, f.lon, 150)
+            if car is None or car == target:
+                continue
+            tried += 1
+            pts = [car, target] + [p[1] for p in pois]
+            preds, dists = {}, {}
+            for x in pts:
+                dists[x], preds[x] = g.costs_from(x, limit)
+            if not np.isfinite(dists[car][target]):
+                continue
+            name = f.name if f.name and not is_generic_parking(f.name) else (
+                KIND_PARKING.get(dest["kind"]) or f"{dest['name']}, parkovisko")
+            st = self.make_start(name, f.lat, f.lon, None, f.osm, car)
+            st.parking = [(0.0, f)] + [p for p in st.parking if p[1] is not f]
+            seqs = []
+            for i in range(len(pois)):
+                a = pois[i]
+                seqs += [[target, a], [a, target]]
+                for j in range(i + 1, len(pois)):
+                    b = pois[j]
+                    seqs += [[target, a, b], [a, target, b], [a, b, target], [target, b, a], [b, target, a], [b, a, target]]
+            for seq in seqs:
+                stops = [car] + [x if isinstance(x, (int, np.integer)) else x[1] for x in seq] + [car]
+                legs, ok = [], True
+                for u, v in zip(stops[:-1], stops[1:]):
+                    if not np.isfinite(dists[u][v]):
+                        ok = False
+                        break
+                    legs.append(g.walk_from_source(preds[u], u, v))
+                if not ok or any(l is None for l in legs):
+                    continue
+                k = next(i for i, x in enumerate(seq) if not isinstance(x, tuple)) + 1  # legs up to the goal
+                up = [car]
+                for l in legs[:k]:
+                    up += l[1:]
+                back = [target]
+                for l in legs[k:]:
+                    back += l[1:]
+                full = up + back[1:]
+                length = float(g.edge_len[g.edges(full)].sum())
+                if not t.get("around_min_m", 4000) <= length <= t.get("place_max_m", 10000):
+                    continue
+                names_ = [dest["name"]] + [x[2] for x in seq if isinstance(x, tuple) and x[2]]
+                pts_ = sum(x[0] for x in seq if isinstance(x, tuple))
+                rough.append((pts_ - abs(length - t.get("around_target_m", 7000)) / 2000, stops, k, names_, pts_, st))
+        # The best few, walked again leg by leg with the ways already walked made dearer, so the walk goes out one
+        # way and back another instead of doubling back to each sight.
+        for _, stops, k, names_, pts_, st in sorted(rough, key=lambda r: -r[0])[: t.get("place_refine", 25)]:
+            legs = self._fresh_legs(stops, limit)
+            if legs is None:
+                continue
+            up = [stops[0]]
+            for l in legs[:k]:
+                up += l[1:]
+            back = [target]
+            for l in legs[k:]:
+                back += l[1:]
+            full = up + back[1:]
+            if float(g.edge_len[g.edges(full)].sum()) > t.get("place_max_m", 10000):
+                continue
+            cands.append((self._walk_score(full, names_, None) + pts_, (st, up, back, names_)))
+        best = None
+        why = {}
+        for sc, c in sorted(cands, key=lambda x: -x[0])[: t.get("place_tries", 25)]:
+            if sc < -1e8:
+                break
+            if isinstance(c, dict):
+                trip = c
+            else:
+                st, up, back, names_ = c
+                trip = self.make_trip(st, dest, up, region, curated=False, slug=PENDING, back_path=back)
+                if not trip or trip["route"] != "okruh":
+                    why["no loop"] = why.get("no loop", 0) + 1
+                    continue
+                if not t.get("around_min_min", 90) <= trip["duration_min"] <= t.get("around_max_min", 210):
+                    why[f"time {trip['duration_min']}"] = 1
+                    continue
+                town, verdict = self.city_walk(trip["_full"], dest, lim)
+                if verdict:
+                    why["town"] = why.get("town", 0) + 1
+                    continue
+                trip["_known"] = 0
+                trip["_edges"] = self._edge_set(trip["_full"])
+                trip["_sights"] = names_[1:]
+            best = trip
+            break
+        if os.environ.get("PLACE_DEBUG") and os.environ["PLACE_DEBUG"] in dest["name"]:
+            print("PLACE", dest["name"], len(rough), len(cands), sorted([round(c[0], 1) for c in cands])[-10:], why,
+                  None if best is None else best["duration_min"], file=sys.stderr)
+        if best is None and cands:
+            self._note(dest["name"], f"no walk round the place: {len(cands)} tried, {why}")
+        if best is not None:
+            best["_around"] = True
+            self.report.setdefault("place_walk", []).append((dest["name"], best["duration_min"], best.get("_sights", [])))
+        return best
+
+    def _fresh_legs(self, stops, limit):
+        """Shortest legs between consecutive stops, each leg kept off the ways the walk has already used."""
+        g, pen = self.g, self.t.get("loop_penalty", 8.0)
+        legs, saved = [], []
+        try:
+            for u, v in zip(stops[:-1], stops[1:]):
+                d, p = g.costs_from(u, limit)
+                if not np.isfinite(d[v]):
+                    return None
+                leg = g.walk_from_source(p, u, v)
+                if leg is None:
+                    return None
+                legs.append(leg)
+                pos = g.data_pos(leg)
+                saved.append((pos, g.G.data[pos].copy()))
+                g.G.data[pos] = saved[-1][1] * pen
+            return legs
+        finally:
+            for pos, old in reversed(saved):
+                g.G.data[pos] = old
+
+    def _near_itself(self, full, L, near_m=35.0, apart_m=300.0):
+        """Metres of a walk that run beside another part of the same walk (within near_m, at least apart_m further
+        along it): out to a sight by one path and back by the one next to it is no loop either."""
+        g = self.g
+        xy = g.proj.xy(g.lat[full], g.lon[full])
+        cum = np.concatenate([[0.0], np.cumsum(L)])
+        tree = cKDTree(xy)
+        out = 0.0
+        for i, nb in enumerate(tree.query_ball_point(xy, near_m)):
+            if i and any(abs(cum[j] - cum[i]) >= apart_m for j in nb):
+                out += float(L[i - 1])
+        return out / 2  # each stretch is counted on its way out and on its way back
+
+    def _walk_score(self, full, names_, trip):
+        """Metres beside water count for, metres on car roads and walked twice against (walk round a place)."""
+        g = self.g
+        idx = g.edges(full)
+        L = g.edge_len[idx]
+        water = getattr(g, "edge_water", None)
+        wet = float(L[water[idx]].sum()) if water is not None else 0.0
+        road = sum(float(l) for l, w in zip(L, g.edge_way[idx]) if osm_mod.road_class(g.ways[w]) in CAR_ROAD_KINDS)
+        seen, again = set(), 0.0
+        for a, b, l in zip(full[:-1], full[1:], L):
+            k = (min(a, b), max(a, b))
+            if k in seen:
+                again += float(l)
+            seen.add(k)
+        total = float(L.sum())
+        again = max(again, self._near_itself(full, L))
+        if total <= 0 or road > self.t.get("place_road_share", 0.15) * total \
+                or again > self.t.get("place_again_share", 0.15) * total:
+            return -1e9  # on car roads, or out and back to the sights rather than a loop
+        target = self.t.get("around_target_m", 7000)
+        return wet / 400 - road / 150 - again / 80 - abs(total - target) / 1000 + 2
+
     def _rank_parks(self, parks, slack_m):
         """Car parks (distance, feature), the ones most surely public first (Peter 9 Dec 2026: "make sure this
         gets out globally"). With slack_m, a more public one wins only within slack_m more walking than the
@@ -1364,7 +1604,7 @@ class TripBuilder:
             road = r.pop("_road", None)
             if road is not None:  # metres on car roads, kept for the report only (Peter 11 Dec 2026)
                 self.report.setdefault("road", {})[r["slug"]] = dict(road, total=r["distance_m"], main=r is main)
-            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_around", "_walk_xy"):
+            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_around", "_sights", "_walk_xy"):
                 r.pop(k, None)
         if out:  # one route only: no route fields at all
             main["route_label"] = "Hlavná cesta"
@@ -1490,6 +1730,16 @@ class TripBuilder:
         rest = [r for r in [trip] + others if r is not main]
         main["_others"] = rest + self._alternatives_for(main, rest, d_node, dest, region, [trip] + others,
                                                         p.get("route_limits"))
+        if p.get("main") == "auto" and self.t.get("around_target_m"):
+            # Kamzík too: the walk round the place from its car park is the main route (Peter 12 Dec 2026)
+            walk = self.place_walk(main, d_node, dest, region, {**self.t, **(p.get("route_limits") or {})})
+            if walk is not None:
+                walk["_others"] = [main] + main.pop("_others")
+                self._set_slug(walk, main["slug"])
+                self._set_slug(main, PENDING)
+                walk["name"], walk["_score"], walk["_known"] = d["name"], 60, main.get("_known", 0)
+                walk.pop("_around", None)
+                return walk
         return main
 
     # ------------------------------------------------------- trip record --

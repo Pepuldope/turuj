@@ -165,3 +165,17 @@ class Graph:
     def has_oneway(self, path):
         return any(self.ways[w].oneway != 0 for w in self.edge_way[self.edges(path)]) if len(path) > 1 else False
 
+
+
+def mark_water(g, lat, lon, near_m=40.0):
+    """g.edge_water[i]: edge i runs within near_m of a river or stream (both ends)."""
+    g.edge_water = np.zeros(len(g.edge_len), dtype=bool)
+    if not len(lat) or g.tree is None:
+        return g
+    wt = cKDTree(g.proj.xy(lat, lon))
+    near = np.zeros(g.n, dtype=bool)
+    d, _ = wt.query(g.proj.xy(g.lat, g.lon), distance_upper_bound=near_m)
+    near[np.isfinite(d)] = True
+    a, b = g.edge_key // g.n, g.edge_key % g.n
+    g.edge_water = near[a] & near[b]
+    return g

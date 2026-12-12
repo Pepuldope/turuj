@@ -606,3 +606,28 @@ def _border(path, relation_id):
             except Exception:
                 return None
     return None
+
+
+WATER_WAYS = {"river", "stream", "canal"}
+
+
+def load_water(path, boxes):
+    """Points every 20 m along the rivers and streams inside `boxes` (lat, lon arrays), so the walk round a place
+    can tell a path beside water (Peter 12 Dec 2026: "go north to see the river there")."""
+    box = _Boxes(boxes, 0.05)
+    lat, lon = [], []
+    fp = osmium.FileProcessor(path, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY)).with_filter(osmium.filter.KeyFilter("waterway"))
+    for o in fp:
+        if o.tags.get("waterway") not in WATER_WAYS or o.tags.get("tunnel") or o.tags.get("intermittent") == "yes":
+            continue
+        try:
+            la = np.array([n.lat for n in o.nodes])
+            lo = np.array([n.lon for n in o.nodes])
+        except osmium.InvalidLocationError:
+            continue
+        if len(la) < 2 or not box.overlaps(la.min(), lo.min(), la.max(), lo.max()):
+            continue
+        dl, dn = _densify(la, lo)
+        lat.extend(dl)
+        lon.extend(dn)
+    return np.array(lat), np.array(lon)
