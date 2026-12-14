@@ -12,22 +12,6 @@
     }
    ]
   },
-  "node/1383463406": {
-   "name": "Rozhľadňa Rozbehy",
-   "kind": "vyhliadka",
-   "files": [
-    {
-     "file": "Cerová Rozbehy vyhliadka 02.jpg",
-     "via": "near",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Cerov%C3%A1_Rozbehy_vyhliadka_02.jpg/500px-Cerov%C3%A1_Rozbehy_vyhliadka_02.jpg"
-    },
-    {
-     "file": "Rozbehy značka.jpg",
-     "via": "near",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Rozbehy_zna%C4%8Dka.jpg/500px-Rozbehy_zna%C4%8Dka.jpg"
-    }
-   ]
-  },
   "node/2017411459": {
    "name": "Zbojnícka bašta",
    "kind": "vyhliadka",
@@ -36,44 +20,6 @@
      "file": "Zbojnícka bašta a základná škola - panoramio.jpg",
      "via": "near",
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Zbojn%C3%ADcka_ba%C5%A1ta_a_z%C3%A1kladn%C3%A1_%C5%A1kola_-_panoramio.jpg/500px-Zbojn%C3%ADcka_ba%C5%A1ta_a_z%C3%A1kladn%C3%A1_%C5%A1kola_-_panoramio.jpg"
-    }
-   ]
-  },
-  "node/2461743627": {
-   "name": "Diel",
-   "kind": "vrchol",
-   "files": [
-    {
-     "file": "Tunel Diel Nosický most 2019a.jpg",
-     "via": "near",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tunel_Diel_Nosick%C3%BD_most_2019a.jpg/500px-Tunel_Diel_Nosick%C3%BD_most_2019a.jpg"
-    }
-   ]
-  },
-  "node/253655804": {
-   "name": "Chata Hostinec",
-   "kind": "chata",
-   "files": [
-    {
-     "file": "Rodnover sanctuary at Smrečník, Slovakia.jpg",
-     "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rodnover_sanctuary_at_Smre%C4%8Dn%C3%ADk%2C_Slovakia.jpg/500px-Rodnover_sanctuary_at_Smre%C4%8Dn%C3%ADk%2C_Slovakia.jpg"
-    }
-   ]
-  },
-  "node/4011567435": {
-   "name": "Krížová hora",
-   "kind": "vrchol",
-   "files": [
-    {
-     "file": "Spišský salaš - panoramio.jpg",
-     "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Spi%C5%A1sk%C3%BD_sala%C5%A1_-_panoramio.jpg/500px-Spi%C5%A1sk%C3%BD_sala%C5%A1_-_panoramio.jpg"
-    },
-    {
-     "file": "\"Prezidentská vyhliadka\" na Spišský hrad - panoramio.jpg",
-     "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/%22Prezidentsk%C3%A1_vyhliadka%22_na_Spi%C5%A1sk%C3%BD_hrad_-_panoramio.jpg/500px-%22Prezidentsk%C3%A1_vyhliadka%22_na_Spi%C5%A1sk%C3%BD_hrad_-_panoramio.jpg"
     }
    ]
   },
@@ -98,17 +44,6 @@
     }
    ]
   },
-  "node/4400008530": {
-   "name": "Prameň Hlbokô",
-   "kind": "vyhliadka",
-   "files": [
-    {
-     "file": "Jánská dolina, Nízké Tatry, Liptovský Ján, Slovensko 05.jpg",
-     "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/J%C3%A1nsk%C3%A1_dolina%2C_N%C3%ADzk%C3%A9_Tatry%2C_Liptovsk%C3%BD_J%C3%A1n%2C_Slovensko_05.jpg/500px-J%C3%A1nsk%C3%A1_dolina%2C_N%C3%ADzk%C3%A9_Tatry%2C_Liptovsk%C3%BD_J%C3%A1n%2C_Slovensko_05.jpg"
-    }
-   ]
-  },
   "node/519265048": {
    "name": "Skalka",
    "kind": "vrchol",
@@ -122,6 +57,28 @@
      "file": "Skalka arena.JPG",
      "via": "category",
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Skalka_arena.JPG/500px-Skalka_arena.JPG"
+    }
+   ]
+  },
+  "node/5562777083": {
+   "name": "Kopa",
+   "kind": "vrchol",
+   "files": [
+    {
+     "file": "Horná lúka, sever.jpg",
+     "via": "category",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Horn%C3%A1_l%C3%BAka%2C_sever.jpg/500px-Horn%C3%A1_l%C3%BAka%2C_sever.jpg"
+    }
+   ]
+  },
+  "node/5998062059": {
+   "name": "Horná kaskáda",
+   "kind": "vodopad",
+   "files": [
+    {
+     "file": "Malý Kyseľ.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Mal%C3%BD_Kyse%C4%BE.jpg/500px-Mal%C3%BD_Kyse%C4%BE.jpg"
     }
    ]
   },
@@ -164,6 +121,28 @@
      "file": "Castle Strečno - panoramio (2).jpg",
      "via": "category",
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Castle_Stre%C4%8Dno_-_panoramio_%282%29.jpg/500px-Castle_Stre%C4%8Dno_-_panoramio_%282%29.jpg"
+    }
+   ]
+  },
+  "relation/8096411": {
+   "name": "Devínske jazero",
+   "kind": "pleso",
+   "files": [
+    {
+     "file": "SKUEV0313 Devínske jazero.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/SKUEV0313_Dev%C3%ADnske_jazero.jpg/500px-SKUEV0313_Dev%C3%ADnske_jazero.jpg"
+    }
+   ]
+  },
+  "way/593444098": {
+   "name": "Stratenská dolina",
+   "kind": "roklina",
+   "files": [
+    {
+     "file": "Stratená1.JPG",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Straten%C3%A11.JPG/500px-Straten%C3%A11.JPG"
     }
    ]
   }
