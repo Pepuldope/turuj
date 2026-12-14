@@ -246,7 +246,7 @@
     <trkpt lat="49.133372" lon="18.691403"><ele>524</ele></trkpt>
   </trkseg></trk>
   <trk><name>Biela skala (Rajecké Teplice)</name><desc>biela-skala-dolinka-bohunova-rajecke-teplice-hotel</desc><trkseg>
-    <trkpt lat="49.133579" lon="18.685247"><ele>427</ele></trkpt>
+    <trkpt lat="49.133576" lon="18.685251"><ele>427</ele></trkpt>
     <trkpt lat="49.133672" lon="18.685067"><ele>434</ele></trkpt>
     <trkpt lat="49.133695" lon="18.684635"><ele>439</ele></trkpt>
     <trkpt lat="49.133820" lon="18.685051"><ele>444</ele></trkpt>
@@ -372,7 +372,7 @@
     <trkpt lat="49.133820" lon="18.685051"><ele>444</ele></trkpt>
     <trkpt lat="49.133695" lon="18.684635"><ele>439</ele></trkpt>
     <trkpt lat="49.133672" lon="18.685067"><ele>434</ele></trkpt>
-    <trkpt lat="49.133579" lon="18.685247"><ele>427</ele></trkpt>
+    <trkpt lat="49.133576" lon="18.685251"><ele>427</ele></trkpt>
   </trkseg></trk>
   <trk><name>Biela skala (Rajecké Teplice)</name><desc>biela-skala-dolinka-bohunova-rajecke-teplice-nad</desc><trkseg>
     <trkpt lat="49.131677" lon="18.679506"><ele>504</ele></trkpt>
