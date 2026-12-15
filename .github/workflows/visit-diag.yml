@@ -19,30 +19,26 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Visit rows
+      - name: Workers Logs for /api/visit on 14 Dec (field names, then totals)
         run: |
-          q() { echo "== $1"; npx -y wrangler@4 d1 execute mountour-visits --remote --json --command "$2" 2>&1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{for(const r of JSON.parse(s))console.table(r.results)}catch(e){console.log(s.slice(-800))}})'; }
-          q "months" "SELECT * FROM visit_month ORDER BY month"
-          q "per day: rows, new used" "SELECT day, COUNT(*) AS rows, SUM(used) AS used FROM visit_day GROUP BY day ORDER BY day"
-          q "visitors by number of days" "SELECT days, COUNT(*) AS visitors, SUM(use_days>0) AS any_use FROM (SELECT visitor, COUNT(*) days, SUM(used) use_days FROM visit_day GROUP BY visitor) GROUP BY days ORDER BY days"
-          q "events this month" "SELECT name, detail, n FROM event_month WHERE month = substr(date('now'),1,7) ORDER BY n DESC LIMIT 40"
-      - name: Who calls /api/visit (Cloudflare analytics, last 24 h)
-        run: |
-          set +e
-          ZONE=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=turuj.sk" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(j.result?.[0]?.id||"");if(!j.success)console.error(JSON.stringify(j.errors))}catch(e){console.error(s.slice(0,300))}})')
-          echo "zone found: ${ZONE:+yes}"
-          [ -z "$ZONE" ] && exit 0
-          SINCE=$(date -u -d '-23 hours' +%Y-%m-%dT%H:%M:%SZ); UNTIL=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          gql() {
-            node -e '
-              const [zone, since, until, dims, path] = process.argv.slice(1);
-              const query = `{ viewer { zones(filter:{zoneTag:"${zone}"}) { httpRequestsAdaptiveGroups(limit:40, orderBy:[count_DESC], filter:{datetime_geq:"${since}", datetime_leq:"${until}", clientRequestPath:"${path}"}) { count dimensions { ${dims} } } } } }`;
-              fetch("https://api.cloudflare.com/client/v4/graphql", {method:"POST", headers:{Authorization:"Bearer "+process.env.CLOUDFLARE_API_TOKEN,"Content-Type":"application/json"}, body:JSON.stringify({query})})
-                .then(r=>r.json()).then(j=>{ if(j.errors) console.log(JSON.stringify(j.errors).slice(0,600)); const g=j.data?.viewer?.zones?.[0]?.httpRequestsAdaptiveGroups||[]; for(const x of g) console.log(String(x.count).padStart(7), JSON.stringify(x.dimensions).slice(0,260)); });
-            ' "$ZONE" "$SINCE" "$UNTIL" "$1" "$2"
+          cat > q.mjs <<'JS'
+          const acc = process.env.CLOUDFLARE_ACCOUNT_ID, tok = process.env.CLOUDFLARE_API_TOKEN;
+          const url = `https://api.cloudflare.com/client/v4/accounts/${acc}/workers/observability/telemetry/query`;
+          const from = Date.parse("2026-12-13T23:00:00Z"), to = Date.parse("2026-12-14T23:00:00Z");
+          async function q(body) {
+            const r = await fetch(url, { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+            const j = await r.json(); if (!j.success) console.log("ERR", r.status, JSON.stringify(j.errors).slice(0, 500)); return j.result;
           }
-          for p in /api/visit /api/event /; do
-            echo "### $p by country + ASN"; gql "clientCountryName clientAsn clientASNDescription" "$p"
-            echo "### $p by user agent"; gql "userAgent" "$p"
-          done
-          echo "### /api/visit by hour"; gql "datetimeHour edgeResponseStatus" "/api/visit"
+          const filt = [{ key: "$workers.event.request.url", operation: "includes", type: "string", value: "/api/visit" }];
+          // 1) one event: print the KEY NAMES only (values may hold addresses; this log is public)
+          const ev = await q({ queryId: "visit-keys", timeframe: { from, to }, view: "events", limit: 2, parameters: { filters: filt } });
+          const walk = (o, p = "") => o && typeof o === "object" ? Object.entries(o).flatMap(([k, v]) => walk(v, p ? p + "." + k : k)) : [p];
+          const one = ev?.events?.events?.[0];
+          console.log("keys:", one ? walk(one).filter(k => !/ip|address/i.test(k)).join("\n") : JSON.stringify(ev).slice(0, 400));
+          // 2) counts by hour, country, AS organisation, user agent
+          for (const g of ["$workers.event.request.cf.asOrganization", "$workers.event.request.cf.country", "$workers.event.request.headers.user-agent", "$workers.event.request.cf.asn"]) {
+            const c = await q({ queryId: "visit-" + g, timeframe: { from, to }, view: "calculations", parameters: { filters: filt, calculations: [{ operator: "count" }], groupBys: [{ type: "string", value: g }], limit: 25 } });
+            console.log("### by", g); console.log(JSON.stringify(c?.calculations?.[0]?.aggregates ?? c, null, 0).slice(0, 4000));
+          }
+          JS
+          node q.mjs
