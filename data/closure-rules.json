@@ -619,36 +619,140 @@
       }
     },
     {
-      "id": "ssj-belianska-demanovska",
-      "reason": "Belianska jaskyňa a Demänovská jaskyňa slobody sú zatvorené od 16. novembra do 31. decembra. Mimo toho sú v pondelok zatvorené; posledný vstup je okolo 14:00. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
+      "id": "ssj-belianska",
+      "reason": "Belianska jaskyňa je zatvorená od 16. novembra do 26. decembra, od 27. decembra je znova otvorená.",
       "kind": "rocna",
       "starts_on": "2026-11-16",
-      "ends_on": "2026-12-31",
-      "source_url": "https://www.ssj.sk/sk/otvaracie-hodiny",
-      "verified_on": "2026-12-10",
-      "applies_to": "Jaskyňa samotná (prehliadky), nie chodníky okolo. Údaje z otváracích hodín Správy slovenských jaskýň podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "ends_on": "2026-12-26",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/2-belianska-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
       "selector": {
         "bbox": [
-          19.555,
-          48.968,
+          20.281,
+          49.199,
           20.341,
           49.259
         ],
         "goal_names": [
-          "Belianska jaskyňa",
+          "Belianska jaskyňa"
+        ]
+      }
+    },
+    {
+      "id": "ssj-belianska-1-november",
+      "reason": "Belianska jaskyňa je 1. novembra zatvorená.",
+      "kind": "rocna",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-01",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/2-belianska-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          20.281,
+          49.199,
+          20.341,
+          49.259
+        ],
+        "goal_names": [
+          "Belianska jaskyňa"
+        ]
+      }
+    },
+    {
+      "id": "ssj-belianska-1-januar",
+      "reason": "Belianska jaskyňa je 1. januára zatvorená.",
+      "kind": "rocna",
+      "starts_on": "2027-01-01",
+      "ends_on": "2027-01-01",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/2-belianska-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          20.281,
+          49.199,
+          20.341,
+          49.259
+        ],
+        "goal_names": [
+          "Belianska jaskyňa"
+        ]
+      }
+    },
+    {
+      "id": "ssj-demanovska-slobody",
+      "reason": "Demänovská jaskyňa slobody je zatvorená od 16. novembra do 26. decembra, od 27. decembra je znova otvorená.",
+      "kind": "rocna",
+      "starts_on": "2026-11-16",
+      "ends_on": "2026-12-26",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/4-demanovska-jaskyna-slobody",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          19.555,
+          48.968,
+          19.615,
+          49.028
+        ],
+        "goal_names": [
+          "Demänovská jaskyňa Slobody"
+        ]
+      }
+    },
+    {
+      "id": "ssj-demanovska-slobody-1-november",
+      "reason": "Demänovská jaskyňa slobody je 1. novembra zatvorená.",
+      "kind": "rocna",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-01",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/4-demanovska-jaskyna-slobody",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          19.555,
+          48.968,
+          19.615,
+          49.028
+        ],
+        "goal_names": [
+          "Demänovská jaskyňa Slobody"
+        ]
+      }
+    },
+    {
+      "id": "ssj-demanovska-slobody-1-januar",
+      "reason": "Demänovská jaskyňa slobody je 1. januára zatvorená.",
+      "kind": "rocna",
+      "starts_on": "2027-01-01",
+      "ends_on": "2027-01-01",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/4-demanovska-jaskyna-slobody",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          19.555,
+          48.968,
+          19.615,
+          49.028
+        ],
+        "goal_names": [
           "Demänovská jaskyňa Slobody"
         ]
       }
     },
     {
       "id": "ssj-bystrianska",
-      "reason": "Bystrianska jaskyňa je zatvorená v novembri a decembri. Mimo toho je v pondelok zatvorená. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
+      "reason": "Bystrianska jaskyňa je zatvorená od 1. novembra do 1. januára.",
       "kind": "rocna",
       "starts_on": "2026-11-01",
-      "ends_on": "2026-12-31",
-      "source_url": "https://www.ssj.sk/sk/otvaracie-hodiny",
-      "verified_on": "2026-12-10",
-      "applies_to": "Jaskyňa samotná (prehliadky), nie chodníky okolo. Údaje z otváracích hodín Správy slovenských jaskýň podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "ends_on": "2027-01-01",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/3-bystrianska-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
       "selector": {
         "bbox": [
           19.565,
@@ -662,35 +766,35 @@
       }
     },
     {
-      "id": "ssj-harmanecka",
-      "reason": "Harmanecká jaskyňa je zatvorená od novembra do apríla. V sezóne je v pondelok zatvorená. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
+      "id": "ssj-brestovska",
+      "reason": "Brestovská jaskyňa je zatvorená od 1. novembra do 31. januára.",
       "kind": "rocna",
       "starts_on": "2026-11-01",
-      "ends_on": "2027-04-30",
-      "source_url": "https://www.ssj.sk/sk/otvaracie-hodiny",
-      "verified_on": "2026-12-10",
-      "applies_to": "Jaskyňa samotná (prehliadky), nie chodníky okolo. Údaje z otváracích hodín Správy slovenských jaskýň podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "ends_on": "2027-01-31",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/397-brestovska-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
       "selector": {
         "bbox": [
-          19.01,
-          48.784,
-          19.07,
-          48.844
+          19.631,
+          49.229,
+          19.691,
+          49.289
         ],
         "goal_names": [
-          "Harmanecká jaskyňa"
+          "Brestovská jaskyňa"
         ]
       }
     },
     {
       "id": "ssj-dobsinska",
-      "reason": "Dobšinská ľadová jaskyňa je otvorená len od 15. mája do 15. septembra. V sezóne je v pondelok zatvorená. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
+      "reason": "Dobšinská ľadová jaskyňa je zatvorená od 16. septembra do 14. mája.",
       "kind": "rocna",
       "starts_on": "2026-09-16",
       "ends_on": "2027-05-14",
-      "source_url": "https://www.ssj.sk/sk/otvaracie-hodiny",
-      "verified_on": "2026-12-10",
-      "applies_to": "Jaskyňa samotná (prehliadky), nie chodníky okolo. Údaje z otváracích hodín Správy slovenských jaskýň podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/6-dobsinska-ladova-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
       "selector": {
         "bbox": [
           20.274,
@@ -705,13 +809,13 @@
     },
     {
       "id": "ssj-domica",
-      "reason": "Jaskyňa Domica je zatvorená v decembri a januári. V sezóne je v pondelok zatvorená. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
+      "reason": "Jaskyňa Domica je zatvorená od 1. decembra do 31. januára.",
       "kind": "rocna",
       "starts_on": "2026-12-01",
       "ends_on": "2027-01-31",
-      "source_url": "https://www.ssj.sk/sk/otvaracie-hodiny",
-      "verified_on": "2026-12-10",
-      "applies_to": "Jaskyňa samotná (prehliadky), nie chodníky okolo. Údaje z otváracích hodín Správy slovenských jaskýň podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/7-domica",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
       "selector": {
         "bbox": [
           20.44,
@@ -725,86 +829,188 @@
       }
     },
     {
-      "id": "ssj-leto",
-      "reason": "Gombasecká, Jasovská, Ochtinská aragonitová jaskyňa a Driny sú otvorené od 1. apríla do 31. októbra. V sezóne sú v pondelok zatvorené. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
+      "id": "ssj-domica-1-november",
+      "reason": "Jaskyňa Domica je 1. novembra zatvorená.",
+      "kind": "rocna",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-01",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/7-domica",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          20.44,
+          48.448,
+          20.5,
+          48.508
+        ],
+        "goal_names": [
+          "Jaskyňa Domica"
+        ]
+      }
+    },
+    {
+      "id": "ssj-driny",
+      "reason": "Jaskyňa Driny je zatvorená od 1. novembra do 31. marca.",
       "kind": "rocna",
       "starts_on": "2026-11-01",
       "ends_on": "2027-03-31",
-      "source_url": "https://www.ssj.sk/sk/otvaracie-hodiny",
-      "verified_on": "2026-12-10",
-      "applies_to": "Jaskyňa samotná (prehliadky), nie chodníky okolo. Údaje z otváracích hodín Správy slovenských jaskýň podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/8-driny",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
       "selector": {
         "bbox": [
           17.374,
           48.471,
-          21.007,
-          48.707
+          17.434,
+          48.531
         ],
         "goal_names": [
-          "Gombasecká jaskyňa",
-          "Jasovská jaskyňa",
-          "Ochtinská aragonitová jaskyňa",
           "Jaskyňa Driny"
         ]
       }
     },
     {
-      "id": "hrad-cachtice-rekonstrukcia",
-      "reason": "Čachtický hrad je od 5. októbra 2026 zatvorený pre rekonštrukciu, do odvolania. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
-      "kind": "jednorazova",
-      "starts_on": "2026-10-05",
-      "ends_on": "9999-12-31",
-      "source_url": "https://cachtickyhrad.eu/en/?p=343",
-      "verified_on": "2026-12-10",
-      "applies_to": "Hrad samotný (areál so vstupným), nie chodníky okolo. Podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "id": "ssj-gombasecka",
+      "reason": "Gombasecká jaskyňa je zatvorená od 1. novembra do 31. marca.",
+      "kind": "rocna",
+      "starts_on": "2026-11-01",
+      "ends_on": "2027-03-31",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/9-gombasecka-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
       "selector": {
         "bbox": [
-          17.741,
-          48.705,
-          17.781,
-          48.745
+          20.435,
+          48.532,
+          20.495,
+          48.592
         ],
         "goal_names": [
-          "Čachtický hrad"
+          "Gombasecká jaskyňa"
         ]
       }
     },
     {
-      "id": "hrad-strecno-zima",
-      "reason": "Hrad Strečno je zatvorený od novembra do marca. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
+      "id": "ssj-jasovska",
+      "reason": "Jasovská jaskyňa je zatvorená od 1. novembra do 31. marca.",
       "kind": "rocna",
       "starts_on": "2026-11-01",
       "ends_on": "2027-03-31",
-      "source_url": "https://pmza.sk/en/strecno-castle",
-      "verified_on": "2026-12-10",
-      "applies_to": "Hrad samotný (areál so vstupným), nie chodníky okolo. Podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/11-jasovska-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
       "selector": {
         "bbox": [
-          18.842,
-          49.154,
-          18.882,
-          49.194
+          20.947,
+          48.647,
+          21.007,
+          48.707
         ],
         "goal_names": [
-          "Strečno"
+          "Jasovská jaskyňa"
+        ]
+      }
+    },
+    {
+      "id": "ssj-ochtinska",
+      "reason": "Ochtinská aragonitová jaskyňa je zatvorená od 1. novembra do 31. marca.",
+      "kind": "rocna",
+      "starts_on": "2026-11-01",
+      "ends_on": "2027-03-31",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/12-ochtinska-aragonitova-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          20.279,
+          48.634,
+          20.339,
+          48.694
+        ],
+        "goal_names": [
+          "Ochtinská aragonitová jaskyňa"
+        ]
+      }
+    },
+    {
+      "id": "ssj-harmanecka",
+      "reason": "Harmanecká jaskyňa je zatvorená od 1. novembra do 30. apríla.",
+      "kind": "rocna",
+      "starts_on": "2026-11-01",
+      "ends_on": "2027-04-30",
+      "source_url": "https://www.ssj.sk/sk/jaskyna/10-harmanecka-jaskyna",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          19.01,
+          48.784,
+          19.07,
+          48.844
+        ],
+        "goal_names": [
+          "Harmanecká jaskyňa"
+        ]
+      }
+    },
+    {
+      "id": "jaskyna-mrtvych-netopierov-zima",
+      "reason": "Jaskyňa mŕtvych netopierov je v januári a februári zatvorená.",
+      "kind": "rocna",
+      "starts_on": "2027-01-01",
+      "ends_on": "2027-02-28",
+      "source_url": "https://jmn.sk/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie turistické chodníky v okolí.",
+      "selector": {
+        "bbox": [
+          19.609,
+          48.895,
+          19.669,
+          48.955
+        ],
+        "goal_names": [
+          "Jaskyňa mŕtvych netopierov"
+        ]
+      }
+    },
+    {
+      "id": "jaskyna-krasnohorska",
+      "reason": "Krásnohorská jaskyňa je zatvorená až do odvolania.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-12",
+      "ends_on": "9999-12-31",
+      "source_url": "https://www.krasnohorska-jaskyna.sk/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky jaskyne, nie chodníky okolo.",
+      "selector": {
+        "bbox": [
+          20.557,
+          48.588,
+          20.617,
+          48.648
+        ],
+        "goal_names": [
+          "Krásnohorská jaskyňa"
         ]
       }
     },
     {
       "id": "hrad-beckov-zima",
-      "reason": "Hrad Beckov je zatvorený v decembri a januári. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
+      "reason": "Hrad Beckov je zatvorený v decembri a januári.",
       "kind": "rocna",
       "starts_on": "2026-12-01",
       "ends_on": "2027-01-31",
       "source_url": "https://www.hrad-beckov.sk/otvaracie-hodiny",
-      "verified_on": "2026-12-10",
-      "applies_to": "Hrad samotný (areál so vstupným), nie chodníky okolo. Podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "verified_on": "2026-12-12",
+      "applies_to": "Areál hradu so vstupným; chodníka pod hradom sa to netýka.",
       "selector": {
         "bbox": [
-          17.878,
-          48.771,
-          17.918,
-          48.811
+          17.868,
+          48.761,
+          17.928,
+          48.821
         ],
         "goal_names": [
           "Beckov"
@@ -812,23 +1018,488 @@
       }
     },
     {
-      "id": "hrad-spissky-zima",
-      "reason": "Spišský hrad je zatvorený od 27. novembra do 25. februára. Tieto dátumy sme nemohli overiť priamo u správcu, pred cestou si ich overte.",
-      "kind": "rocna",
-      "starts_on": "2026-11-27",
-      "ends_on": "2027-02-25",
-      "source_url": "https://www.spisskyhrad.sk/",
-      "verified_on": "2026-12-10",
-      "applies_to": "Hrad samotný (areál so vstupným), nie chodníky okolo. Podľa vonkajšej kontroly logiky (report 37, 10. 12. 2026).",
+      "id": "hrad-trenciansky-vianoce",
+      "reason": "Trenčiansky hrad je 24. a 25. decembra 2026 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-24",
+      "ends_on": "2026-12-25",
+      "source_url": "https://www.muzeumtn.sk/hlavna-stranka/aktuality/otvaracie-hodiny-trencianskeho-hradu-od-1.-decembra-2026.html?page_id=25198",
+      "verified_on": "2026-12-12",
+      "applies_to": "Hrad a areál so vstupným; mesta a chodníkov pod hradom sa to netýka.",
       "selector": {
         "bbox": [
-          20.748,
-          48.98,
-          20.788,
-          49.02
+          18.015,
+          48.865,
+          18.075,
+          48.925
+        ],
+        "goal_names": [
+          "Trenčiansky hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-trenciansky-novy-rok",
+      "reason": "Trenčiansky hrad je 1. januára 2027 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2027-01-01",
+      "ends_on": "2027-01-01",
+      "source_url": "https://www.muzeumtn.sk/hlavna-stranka/aktuality/otvaracie-hodiny-trencianskeho-hradu-od-1.-decembra-2026.html?page_id=25198",
+      "verified_on": "2026-12-12",
+      "applies_to": "Hrad a areál so vstupným; mesta a chodníkov pod hradom sa to netýka.",
+      "selector": {
+        "bbox": [
+          18.015,
+          48.865,
+          18.075,
+          48.925
+        ],
+        "goal_names": [
+          "Trenčiansky hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-oravsky-vianoce",
+      "reason": "Oravský hrad je od 24. do 26. decembra 2026 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-24",
+      "ends_on": "2026-12-26",
+      "source_url": "https://www.oravskemuzeum.sk/expozicie/oravsky-hrad/otvaracie-hodiny/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky hradu; Oravského Podzámku a chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          19.329,
+          49.232,
+          19.389,
+          49.292
+        ],
+        "goal_names": [
+          "Oravský hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-oravsky-novy-rok",
+      "reason": "Oravský hrad je 1. januára 2027 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2027-01-01",
+      "ends_on": "2027-01-01",
+      "source_url": "https://www.oravskemuzeum.sk/expozicie/oravsky-hrad/otvaracie-hodiny/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky hradu; Oravského Podzámku a chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          19.329,
+          49.232,
+          19.389,
+          49.292
+        ],
+        "goal_names": [
+          "Oravský hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-oravsky-april",
+      "reason": "Oravský hrad je v apríli 2027 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2027-04-01",
+      "ends_on": "2027-04-30",
+      "source_url": "https://www.oravskemuzeum.sk/expozicie/oravsky-hrad/otvaracie-hodiny/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky hradu; Oravského Podzámku a chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          19.329,
+          49.232,
+          19.389,
+          49.292
+        ],
+        "goal_names": [
+          "Oravský hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-strecno-zima",
+      "reason": "Hrad Strečno je zatvorený od novembra do marca.",
+      "kind": "rocna",
+      "starts_on": "2026-11-01",
+      "ends_on": "2027-03-31",
+      "source_url": "https://pmza.sk/expozicie/hrad-strecno/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Hrad a stredoveká dedina Paseka (areál so vstupným); chodníkov okolo hradu sa to netýka.",
+      "selector": {
+        "bbox": [
+          18.832,
+          49.144,
+          18.892,
+          49.204
+        ],
+        "goal_names": [
+          "Strečno"
+        ]
+      }
+    },
+    {
+      "id": "hrad-lubovniansky-vianoce",
+      "reason": "Ľubovniansky hrad je 24. a 25. decembra zatvorený.",
+      "kind": "rocna",
+      "starts_on": "2026-12-24",
+      "ends_on": "2026-12-25",
+      "source_url": "https://www.hradlubovna.sk/otvaracie-hodiny-cennik/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Hrad (prehliadka so vstupným); skanzen je v zime zatvorený, chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          20.669,
+          49.285,
+          20.729,
+          49.345
+        ],
+        "goal_names": [
+          "Ľubovniansky hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-lubovniansky-novy-rok",
+      "reason": "Ľubovniansky hrad je 1. januára zatvorený.",
+      "kind": "rocna",
+      "starts_on": "2027-01-01",
+      "ends_on": "2027-01-01",
+      "source_url": "https://www.hradlubovna.sk/otvaracie-hodiny-cennik/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Hrad (prehliadka so vstupným); chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          20.669,
+          49.285,
+          20.729,
+          49.345
+        ],
+        "goal_names": [
+          "Ľubovniansky hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-lubovniansky-troch-kralov",
+      "reason": "Ľubovniansky hrad je 6. januára zatvorený.",
+      "kind": "rocna",
+      "starts_on": "2027-01-06",
+      "ends_on": "2027-01-06",
+      "source_url": "https://www.hradlubovna.sk/otvaracie-hodiny-cennik/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Hrad (prehliadka so vstupným); chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          20.669,
+          49.285,
+          20.729,
+          49.345
+        ],
+        "goal_names": [
+          "Ľubovniansky hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-spissky-zima",
+      "reason": "Spišský hrad je zatvorený od decembra do marca.",
+      "kind": "rocna",
+      "starts_on": "2026-12-01",
+      "ends_on": "2027-03-31",
+      "source_url": "https://www.snm.sk/muzea-snm/spisske-muzeum/spissky-hrad/navstivte/otvaracie-hodiny",
+      "verified_on": "2026-12-12",
+      "applies_to": "Areál hradu so vstupným; chodníkov na Spišskú Kapitulu a na Dreveník sa to netýka. V novembri je hrad otvorený len pri dobrom počasí.",
+      "selector": {
+        "bbox": [
+          20.738,
+          48.97,
+          20.798,
+          49.03
         ],
         "goal_names": [
           "Spišský hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-devin-vianoce",
+      "reason": "Hrad Devín je od 24. do 26. decembra 2026 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-24",
+      "ends_on": "2026-12-26",
+      "source_url": "https://mmb.sk/clanky/otvaracie-hodiny-lokalit-mmb-pocas-sviatocnych-dni",
+      "verified_on": "2026-12-12",
+      "applies_to": "Areál hradu so vstupným; chodníkov pod hradom a nábrežia sa to netýka.",
+      "selector": {
+        "bbox": [
+          16.949,
+          48.143,
+          17.009,
+          48.203
+        ],
+        "goal_names": [
+          "Devín"
+        ]
+      }
+    },
+    {
+      "id": "hrad-devin-silvester",
+      "reason": "Hrad Devín je 31. decembra 2026 a 1. januára 2027 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-31",
+      "ends_on": "2027-01-01",
+      "source_url": "https://mmb.sk/clanky/otvaracie-hodiny-lokalit-mmb-pocas-sviatocnych-dni",
+      "verified_on": "2026-12-12",
+      "applies_to": "Areál hradu so vstupným; chodníkov pod hradom a nábrežia sa to netýka.",
+      "selector": {
+        "bbox": [
+          16.949,
+          48.143,
+          17.009,
+          48.203
+        ],
+        "goal_names": [
+          "Devín"
+        ]
+      }
+    },
+    {
+      "id": "hrad-stiavnicke-zamky-december",
+      "reason": "Starý a Nový zámok v Banskej Štiavnici sú od 14. do 17. decembra 2026 zatvorené.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-14",
+      "ends_on": "2026-12-17",
+      "source_url": "https://muzeumbs.sk/otvaracie-hodiny/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Expozície v zámkoch; mesta a chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          18.861,
+          48.426,
+          18.926,
+          48.49
+        ],
+        "goal_names": [
+          "Starý zámok",
+          "Nový zámok"
+        ]
+      }
+    },
+    {
+      "id": "hrad-stiavnicke-zamky-vianoce",
+      "reason": "Starý a Nový zámok v Banskej Štiavnici sú od 21. do 26. decembra 2026 zatvorené.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-21",
+      "ends_on": "2026-12-26",
+      "source_url": "https://muzeumbs.sk/otvaracie-hodiny/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Expozície v zámkoch; mesta a chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          18.861,
+          48.426,
+          18.926,
+          48.49
+        ],
+        "goal_names": [
+          "Starý zámok",
+          "Nový zámok"
+        ]
+      }
+    },
+    {
+      "id": "hrad-stiavnicke-zamky-silvester",
+      "reason": "Starý a Nový zámok v Banskej Štiavnici sú 31. decembra 2026 a 1. januára 2027 zatvorené.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-31",
+      "ends_on": "2027-01-01",
+      "source_url": "https://muzeumbs.sk/otvaracie-hodiny/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Expozície v zámkoch; mesta a chodníkov okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          18.861,
+          48.426,
+          18.926,
+          48.49
+        ],
+        "goal_names": [
+          "Starý zámok",
+          "Nový zámok"
+        ]
+      }
+    },
+    {
+      "id": "hrad-zvolensky-zamok-vianoce",
+      "reason": "Zvolenský zámok je od 23. do 26. decembra 2026 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-23",
+      "ends_on": "2026-12-26",
+      "source_url": "https://www.sng.sk/sk/zvolensky-zamok",
+      "verified_on": "2026-12-12",
+      "applies_to": "Expozície a výstavy v zámku; mesta a parku okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          19.097,
+          48.543,
+          19.157,
+          48.603
+        ],
+        "goal_names": [
+          "Zvolenský zámok"
+        ]
+      }
+    },
+    {
+      "id": "hrad-zvolensky-zamok-silvester",
+      "reason": "Zvolenský zámok je 31. decembra 2026 a 1. januára 2027 zatvorený.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-31",
+      "ends_on": "2027-01-01",
+      "source_url": "https://www.sng.sk/sk/zvolensky-zamok",
+      "verified_on": "2026-12-12",
+      "applies_to": "Expozície a výstavy v zámku; mesta a parku okolo sa to netýka.",
+      "selector": {
+        "bbox": [
+          19.097,
+          48.543,
+          19.157,
+          48.603
+        ],
+        "goal_names": [
+          "Zvolenský zámok"
+        ]
+      }
+    },
+    {
+      "id": "hrad-filakovsky-zima",
+      "reason": "Fiľakovský hrad je zatvorený od 16. novembra do 14. marca.",
+      "kind": "rocna",
+      "starts_on": "2026-11-16",
+      "ends_on": "2027-03-14",
+      "source_url": "https://www.hradfilakovo.sk/kontakty.html",
+      "verified_on": "2026-12-12",
+      "applies_to": "Hradný areál so vstupným; mesta a chodníkov pod hradom sa to netýka.",
+      "selector": {
+        "bbox": [
+          19.795,
+          48.242,
+          19.855,
+          48.302
+        ],
+        "goal_names": [
+          "Fiľakovský hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-cachtice-rekonstrukcia",
+      "reason": "Čachtický hrad je od 5. októbra 2026 pre rekonštrukciu zatvorený, otvorí sa len na Silvestra 31. decembra 2026 od 10:00 do 15:00.",
+      "kind": "jednorazova",
+      "starts_on": "2026-10-05",
+      "ends_on": "2026-12-30",
+      "source_url": "https://cachtickyhrad.eu/hrad-zatvoreny-do-odvolania/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Areál hradu so vstupným; správca neuvádza, či sú zatvorené aj chodníky na hradný vrch.",
+      "selector": {
+        "bbox": [
+          17.731,
+          48.695,
+          17.791,
+          48.755
+        ],
+        "goal_names": [
+          "Čachtický hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-cachtice-rekonstrukcia-2027",
+      "reason": "Čachtický hrad je pre rekonštrukciu zatvorený do odvolania, dátum otvorenia správca zatiaľ neoznámil.",
+      "kind": "jednorazova",
+      "starts_on": "2027-01-01",
+      "ends_on": "9999-12-31",
+      "source_url": "https://cachtickyhrad.eu/hrad-zatvoreny-do-odvolania/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Areál hradu so vstupným; správca neuvádza, či sú zatvorené aj chodníky na hradný vrch.",
+      "selector": {
+        "bbox": [
+          17.731,
+          48.695,
+          17.791,
+          48.755
+        ],
+        "goal_names": [
+          "Čachtický hrad"
+        ]
+      }
+    },
+    {
+      "id": "hrad-likava-rekonstrukcia",
+      "reason": "Hrad Likava je pre rekonštrukciu dlhodobo zatvorený, dátum otvorenia Liptovské múzeum neuvádza.",
+      "kind": "jednorazova",
+      "starts_on": "2026-12-12",
+      "ends_on": "9999-12-31",
+      "source_url": "https://www.liptovskemuzeum.sk/otvaracie-hodiny",
+      "verified_on": "2026-12-12",
+      "applies_to": "Celý hrad počas rekonštrukcie; správca neuvádza, či je prístupný chodník k hradbám.",
+      "selector": {
+        "bbox": [
+          19.282,
+          49.075,
+          19.342,
+          49.135
+        ],
+        "goal_names": [
+          "Likava"
+        ]
+      }
+    },
+    {
+      "id": "hrad-ilava-vaznica",
+      "reason": "Hrad Ilava slúži od roku 1856 ako väznica a verejnosti nie je prístupný.",
+      "kind": "jednorazova",
+      "starts_on": "1856-01-01",
+      "ends_on": "9999-12-31",
+      "source_url": "https://www.ilava.sk/mesto/kultura-a-sport-1/kultura-1/kulturne-pamiatky/ilavsky-hrad/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Celý areál hradu (väznica); hrad si môžete pozrieť len zvonku z mesta.",
+      "selector": {
+        "bbox": [
+          18.202,
+          48.969,
+          18.262,
+          49.029
+        ],
+        "goal_names": [
+          "Hrad Ilava"
+        ]
+      }
+    },
+    {
+      "id": "hrad-hronsek-geczy-mimo-sezony",
+      "reason": "Pravidelné prehliadky Géczyovského kaštieľa (Vodného hradu) v Hronseku sa skončili 30. augusta 2026 a termín ďalšej sezóny správca zatiaľ nezverejnil.",
+      "kind": "jednorazova",
+      "starts_on": "2026-08-31",
+      "ends_on": "9999-12-31",
+      "source_url": "https://vodnyhradhronsek.sk/vodny-hrad-hronsek-prehliadka/",
+      "verified_on": "2026-12-12",
+      "applies_to": "Prehliadky kaštieľa pre jednotlivcov; skupiny od 10 osôb sa môžu objednať vopred písomne. Obec a okolie kaštieľa sú voľne prístupné.",
+      "selector": {
+        "bbox": [
+          19.127,
+          48.618,
+          19.187,
+          48.678
+        ],
+        "goal_names": [
+          "Géczyovský kaštieľ"
         ]
       }
     }
