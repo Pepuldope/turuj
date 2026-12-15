@@ -54,6 +54,10 @@ def road_class(way):
     if hw in CAR_ROADS and (any(f"{k}={v}" in tags for k in ("sidewalk", "sidewalk:both", "sidewalk:left",
                                                              "sidewalk:right") for v in SIDEWALK)):
         return "sidewalk"  # a road with a pavement drawn on it (Peter 12 Dec 2026: walkways by the road are fine)
+    if hw in CAR_ROADS and ("foot=designated" in tags or any(f"maxspeed={v}" in tags for v in ("5", "10", "20", "30"))):
+        # Marked safe for walkers in the map data: a road meant for walking, or cars at 30 km/h at most (Peter 15 Dec
+        # 2026: roads between villages only "unless they are confirmed safe"). Walks like a road with a pavement.
+        return "sidewalk"
     if hw == "tertiary":
         return "tertiary"
     if hw in ("unclassified", "road"):
