@@ -3,11 +3,12 @@
   <metadata><name>Čierny vrch (Oravský Podzámok)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Čierny vrch (Oravský Podzámok)</name><desc>cierny-vrch</desc><trkseg>
     <trkpt lat="49.267873" lon="19.267404"><ele>1105</ele></trkpt>
-    <trkpt lat="49.268091" lon="19.267627"><ele>1107</ele></trkpt>
-    <trkpt lat="49.268212" lon="19.267679"><ele>1112</ele></trkpt>
-    <trkpt lat="49.268259" lon="19.267651"><ele>1115</ele></trkpt>
-    <trkpt lat="49.268310" lon="19.267470"><ele>1120</ele></trkpt>
-    <trkpt lat="49.268235" lon="19.266811"><ele>1125</ele></trkpt>
+    <trkpt lat="49.267786" lon="19.267467"><ele>1103</ele></trkpt>
+    <trkpt lat="49.267726" lon="19.267275"><ele>1102</ele></trkpt>
+    <trkpt lat="49.267983" lon="19.267015"><ele>1111</ele></trkpt>
+    <trkpt lat="49.268043" lon="19.267020"><ele>1112</ele></trkpt>
+    <trkpt lat="49.268142" lon="19.266866"><ele>1119</ele></trkpt>
+    <trkpt lat="49.268203" lon="19.266866"><ele>1122</ele></trkpt>
     <trkpt lat="49.268298" lon="19.266731"><ele>1128</ele></trkpt>
     <trkpt lat="49.268659" lon="19.266616"><ele>1139</ele></trkpt>
     <trkpt lat="49.268810" lon="19.266509"><ele>1142</ele></trkpt>
@@ -101,11 +102,12 @@
     <trkpt lat="49.268810" lon="19.266509"><ele>1142</ele></trkpt>
     <trkpt lat="49.268659" lon="19.266616"><ele>1139</ele></trkpt>
     <trkpt lat="49.268298" lon="19.266731"><ele>1128</ele></trkpt>
-    <trkpt lat="49.268235" lon="19.266811"><ele>1125</ele></trkpt>
-    <trkpt lat="49.268310" lon="19.267470"><ele>1120</ele></trkpt>
-    <trkpt lat="49.268259" lon="19.267651"><ele>1115</ele></trkpt>
-    <trkpt lat="49.268212" lon="19.267679"><ele>1112</ele></trkpt>
-    <trkpt lat="49.268091" lon="19.267627"><ele>1107</ele></trkpt>
+    <trkpt lat="49.268203" lon="19.266866"><ele>1122</ele></trkpt>
+    <trkpt lat="49.268142" lon="19.266866"><ele>1119</ele></trkpt>
+    <trkpt lat="49.268043" lon="19.267020"><ele>1112</ele></trkpt>
+    <trkpt lat="49.267983" lon="19.267015"><ele>1111</ele></trkpt>
+    <trkpt lat="49.267726" lon="19.267275"><ele>1102</ele></trkpt>
+    <trkpt lat="49.267786" lon="19.267467"><ele>1103</ele></trkpt>
     <trkpt lat="49.267873" lon="19.267404"><ele>1105</ele></trkpt>
   </trkseg></trk>
   <trk><name>Čierny vrch (Oravský Podzámok)</name><desc>cierny-vrch-prislop</desc><trkseg>

@@ -3,10 +3,11 @@
   <metadata><name>Vodopád v Podbiely</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Vodopád v Podbiely</name><desc>v-podbiely</desc><trkseg>
     <trkpt lat="49.309086" lon="19.526718"><ele>563</ele></trkpt>
-    <trkpt lat="49.309102" lon="19.526695"><ele>563</ele></trkpt>
-    <trkpt lat="49.309127" lon="19.526759"><ele>563</ele></trkpt>
-    <trkpt lat="49.309543" lon="19.526384"><ele>563</ele></trkpt>
-    <trkpt lat="49.309521" lon="19.526316"><ele>563</ele></trkpt>
+    <trkpt lat="49.309121" lon="19.526561"><ele>563</ele></trkpt>
+    <trkpt lat="49.309212" lon="19.526484"><ele>563</ele></trkpt>
+    <trkpt lat="49.309298" lon="19.526496"><ele>563</ele></trkpt>
+    <trkpt lat="49.309477" lon="19.526360"><ele>563</ele></trkpt>
+    <trkpt lat="49.309562" lon="19.526275"><ele>563</ele></trkpt>
     <trkpt lat="49.309653" lon="19.526091"><ele>562</ele></trkpt>
     <trkpt lat="49.310148" lon="19.524022"><ele>562</ele></trkpt>
     <trkpt lat="49.310231" lon="19.524069"><ele>562</ele></trkpt>
@@ -219,10 +220,11 @@
     <trkpt lat="49.310231" lon="19.524069"><ele>562</ele></trkpt>
     <trkpt lat="49.310148" lon="19.524022"><ele>562</ele></trkpt>
     <trkpt lat="49.309653" lon="19.526091"><ele>562</ele></trkpt>
-    <trkpt lat="49.309521" lon="19.526316"><ele>563</ele></trkpt>
-    <trkpt lat="49.309543" lon="19.526384"><ele>563</ele></trkpt>
-    <trkpt lat="49.309127" lon="19.526759"><ele>563</ele></trkpt>
-    <trkpt lat="49.309102" lon="19.526695"><ele>563</ele></trkpt>
+    <trkpt lat="49.309562" lon="19.526275"><ele>563</ele></trkpt>
+    <trkpt lat="49.309477" lon="19.526360"><ele>563</ele></trkpt>
+    <trkpt lat="49.309298" lon="19.526496"><ele>563</ele></trkpt>
+    <trkpt lat="49.309212" lon="19.526484"><ele>563</ele></trkpt>
+    <trkpt lat="49.309121" lon="19.526561"><ele>563</ele></trkpt>
     <trkpt lat="49.309086" lon="19.526718"><ele>563</ele></trkpt>
   </trkseg></trk>
 </gpx>

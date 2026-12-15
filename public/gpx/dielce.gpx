@@ -3,8 +3,10 @@
   <metadata><name>Dielce</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Dielce</name><desc>dielce</desc><trkseg>
     <trkpt lat="48.704878" lon="18.399514"><ele>230</ele></trkpt>
-    <trkpt lat="48.705266" lon="18.399180"><ele>232</ele></trkpt>
-    <trkpt lat="48.705646" lon="18.399349"><ele>236</ele></trkpt>
+    <trkpt lat="48.705057" lon="18.399361"><ele>230</ele></trkpt>
+    <trkpt lat="48.705136" lon="18.399366"><ele>231</ele></trkpt>
+    <trkpt lat="48.705275" lon="18.399228"><ele>232</ele></trkpt>
+    <trkpt lat="48.706199" lon="18.399543"><ele>241</ele></trkpt>
     <trkpt lat="48.706230" lon="18.399491"><ele>241</ele></trkpt>
     <trkpt lat="48.706572" lon="18.399508"><ele>244</ele></trkpt>
     <trkpt lat="48.706867" lon="18.399601"><ele>247</ele></trkpt>
@@ -86,15 +88,18 @@
     <trkpt lat="48.706867" lon="18.399601"><ele>247</ele></trkpt>
     <trkpt lat="48.706572" lon="18.399508"><ele>244</ele></trkpt>
     <trkpt lat="48.706230" lon="18.399491"><ele>241</ele></trkpt>
-    <trkpt lat="48.705646" lon="18.399349"><ele>236</ele></trkpt>
-    <trkpt lat="48.705266" lon="18.399180"><ele>232</ele></trkpt>
+    <trkpt lat="48.706199" lon="18.399543"><ele>241</ele></trkpt>
+    <trkpt lat="48.705275" lon="18.399228"><ele>232</ele></trkpt>
+    <trkpt lat="48.705136" lon="18.399366"><ele>231</ele></trkpt>
+    <trkpt lat="48.705057" lon="18.399361"><ele>230</ele></trkpt>
     <trkpt lat="48.704878" lon="18.399514"><ele>230</ele></trkpt>
   </trkseg></trk>
   <trk><name>Dielce</name><desc>dielce-ceresnova</desc><trkseg>
     <trkpt lat="48.761822" lon="18.383040"><ele>336</ele></trkpt>
     <trkpt lat="48.761806" lon="18.382921"><ele>337</ele></trkpt>
     <trkpt lat="48.761765" lon="18.383017"><ele>336</ele></trkpt>
-    <trkpt lat="48.761763" lon="18.383277"><ele>336</ele></trkpt>
+    <trkpt lat="48.761710" lon="18.383229"><ele>336</ele></trkpt>
+    <trkpt lat="48.761656" lon="18.383665"><ele>339</ele></trkpt>
     <trkpt lat="48.761600" lon="18.383781"><ele>340</ele></trkpt>
     <trkpt lat="48.761509" lon="18.383908"><ele>341</ele></trkpt>
     <trkpt lat="48.761363" lon="18.383942"><ele>343</ele></trkpt>
@@ -418,7 +423,8 @@
     <trkpt lat="48.761363" lon="18.383942"><ele>343</ele></trkpt>
     <trkpt lat="48.761509" lon="18.383908"><ele>341</ele></trkpt>
     <trkpt lat="48.761600" lon="18.383781"><ele>340</ele></trkpt>
-    <trkpt lat="48.761763" lon="18.383277"><ele>336</ele></trkpt>
+    <trkpt lat="48.761656" lon="18.383665"><ele>339</ele></trkpt>
+    <trkpt lat="48.761710" lon="18.383229"><ele>336</ele></trkpt>
     <trkpt lat="48.761765" lon="18.383017"><ele>336</ele></trkpt>
     <trkpt lat="48.761806" lon="18.382921"><ele>337</ele></trkpt>
     <trkpt lat="48.761822" lon="18.383040"><ele>336</ele></trkpt>

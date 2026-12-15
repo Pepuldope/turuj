@@ -321,11 +321,9 @@
   </trkseg></trk>
   <trk><name>Hackov vrch</name><desc>hackov-vrch-oscadnica-namestie</desc><trkseg>
     <trkpt lat="49.436147" lon="18.882701"><ele>462</ele></trkpt>
-    <trkpt lat="49.436211" lon="18.882741"><ele>463</ele></trkpt>
-    <trkpt lat="49.436236" lon="18.882692"><ele>463</ele></trkpt>
-    <trkpt lat="49.435179" lon="18.881515"><ele>461</ele></trkpt>
-    <trkpt lat="49.434638" lon="18.880652"><ele>462</ele></trkpt>
-    <trkpt lat="49.434114" lon="18.880206"><ele>460</ele></trkpt>
+    <trkpt lat="49.435078" lon="18.881444"><ele>461</ele></trkpt>
+    <trkpt lat="49.434583" lon="18.880653"><ele>462</ele></trkpt>
+    <trkpt lat="49.434100" lon="18.880242"><ele>460</ele></trkpt>
     <trkpt lat="49.433422" lon="18.881180"><ele>462</ele></trkpt>
     <trkpt lat="49.433224" lon="18.881665"><ele>466</ele></trkpt>
     <trkpt lat="49.431692" lon="18.883596"><ele>521</ele></trkpt>
@@ -459,11 +457,9 @@
     <trkpt lat="49.431692" lon="18.883596"><ele>521</ele></trkpt>
     <trkpt lat="49.433224" lon="18.881665"><ele>466</ele></trkpt>
     <trkpt lat="49.433422" lon="18.881180"><ele>462</ele></trkpt>
-    <trkpt lat="49.434114" lon="18.880206"><ele>460</ele></trkpt>
-    <trkpt lat="49.434638" lon="18.880652"><ele>462</ele></trkpt>
-    <trkpt lat="49.435179" lon="18.881515"><ele>461</ele></trkpt>
-    <trkpt lat="49.436236" lon="18.882692"><ele>463</ele></trkpt>
-    <trkpt lat="49.436211" lon="18.882741"><ele>463</ele></trkpt>
+    <trkpt lat="49.434100" lon="18.880242"><ele>460</ele></trkpt>
+    <trkpt lat="49.434583" lon="18.880653"><ele>462</ele></trkpt>
+    <trkpt lat="49.435078" lon="18.881444"><ele>461</ele></trkpt>
     <trkpt lat="49.436147" lon="18.882701"><ele>462</ele></trkpt>
   </trkseg></trk>
 </gpx>

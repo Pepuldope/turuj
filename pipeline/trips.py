@@ -48,6 +48,7 @@ def fit_walk_cap(trip, cap, metres=lambda p: p["walk_m"]):
     return None
 
 
+CAR_ROAD_KINDS = ("tertiary", "minor", "street", "service")  # pipeline/osm.py road_class, open to cars
 ROUTE_LIMIT = 18000  # weighted metres one way, generous; time limits are applied afterwards
 PENDING = "__pending__"  # slug of a route until it is known whether it is the main one
 TOWN_STREETS = {"residential", "living_street", "pedestrian"}  # their density marks a built-up area
@@ -69,6 +70,7 @@ FAR_SKIP_KINDS = {"vrchol", "chata"}
 LOOP_LABEL = "Prechádzka hore"
 LOOP_KINDS = {"vrchol", "vyhliadka", "chata", "hrad"}
 # Ways you stroll on: a loop must keep mostly to these (no village streets or roads with cars).
+AROUND_OK = {None, "closed", "sidewalk"}  # what counts as a walk on the walk round a place: no forest or car roads
 STROLL_HIGHWAYS = {"path", "footway", "steps", "track", "bridleway", "pedestrian", "cycleway"}
 DETOUR_KINDS = {"vyhliadka", "hrad", "chata", "obcerstvenie"}  # worth a side trip; springs and playgrounds are not
 VIEW_KINDS = {"vyhliadka", "hrad"}
@@ -657,6 +659,26 @@ class TripBuilder:
             self.report.setdefault("town", []).append((dest["name"], c.kind, "in town", "", 0))
             return self._reject("sight in a town")
         routes, why = self.routes_to(c.node, dest, c.region, ths, th_nodes, limits=c.limits)
+        if not routes and self.g.GT0 is not None:
+            # Only roads lead there (Vlkolínec): path-first costs send the walk on long detours that fail the
+            # time limits, so this place keeps the old costs (pipeline/config.yaml walk_cost).
+            self.report.setdefault("plain_cost", []).append(dest["name"])
+            routes, why = self.routes_to(c.node, dest, c.region, ths, th_nodes, limits=c.limits, plain=True)
+        danger = self.t.get("danger_road_max_m")
+        if danger and routes:
+            # A walk along a road between villages with no pavement is no trip (Peter 14 Dec 2026: "get rid of the
+            # problematic trips which are on dangerous roads"). _road counts there and back.
+            way_m = lambda r: (r.get("_road") or {}).get("tertiary", 0) / (1 if r["route"] == "okruh" else 2)
+            unsafe = [r for r in routes if way_m(r) > danger]
+            if unsafe:
+                self.report.setdefault("danger_road", []).extend(
+                    (dest["name"], r["start"]["name"], int(way_m(r))) for r in unsafe)
+                # Listed only until Peter picks which go (the first full run listed 72 routes, some on valley roads
+                # people do walk, Brestová): the build log's "routes along roads between villages".
+                if self.t.get("danger_road_drop"):
+                    routes = [r for r in routes if way_m(r) <= danger]
+                    if not routes:
+                        return self._reject("only along a road between villages")
         visit_only = False
         if not routes and c.kind in SHORT_MAIN_KINDS and self.capped_routes:
             # Every hike is over the 9-hour cap, but the visit from the car park by the castle or cave is a
@@ -719,7 +741,7 @@ class TripBuilder:
         best.pop("_loop", None)
         return best
 
-    def routes_to(self, target, dest, region, ths, th_nodes, known=(), limits=None):
+    def routes_to(self, target, dest, region, ths, th_nodes, known=(), limits=None, plain=False):
         """Good routes to `target` from different trailheads, cheapest first.
 
         Routes that share more than route_overlap_max of their length count as one
@@ -731,7 +753,7 @@ class TripBuilder:
         # Routes turned down only by the 9-hour cap with the walk from the car park or stop (fit_walk_cap):
         # a castle or show cave keeps its car-park visit even when every hike to it is that long.
         self.capped_routes = []
-        dist, succ = self.g.costs_to(target, ROUTE_LIMIT)
+        dist, succ = self.g.costs_to(target, ROUTE_LIMIT, plain=plain)
         costs = dist[th_nodes]
         if not np.isfinite(costs).any():
             return [], "no trailhead within reach"
@@ -962,30 +984,36 @@ class TripBuilder:
         loop = self.loop_walk(main, target, dest, region, lim)
         return alts + ([short] if short else []) + ([loop] if loop else [])
 
-    def loop_walk(self, main, target, dest, region, lim):
+    def loop_walk(self, main, target, dest, region, lim, pre="loop_"):
         """Park near the top and walk round it (C269): from a car park close to the goal and not far below
         it, up to the goal, on along other paths and back to the car, about loop_target_m in all. Never
         the main route, and only where the main route is a real hike (Kamzík: an hour up from Koliba,
-        but a car park by the TV tower 150 m from the summit)."""
+        but a car park by the TV tower 150 m from the summit).
+
+        pre="around_": the longer walk round the place from its own car park (Peter 12 Dec 2026, Skalka: "most
+        people want to go to Skalka and then walk around there", not hike in from the next village), with the
+        around_* settings in pipeline/config.yaml (none set: not used yet)."""
         t, g = self.t, self.g
-        if dest["kind"] not in LOOP_KINDS or main["duration_min"] < t.get("loop_main_min", 60) or self.dem is None:
+        P = lambda k, d: t.get(pre + k, t.get("loop_" + k, d))
+        kinds = set(t.get("around_kinds") or ()) if pre == "around_" else LOOP_KINDS
+        if dest["kind"] not in kinds or main["duration_min"] < P("main_min", 60) or self.dem is None:
             return None
         goal_ele = dest["ele"] if dest["ele"] is not None else float(self.dem.sample([dest["lat"]], [dest["lon"]])[0])
         if not np.isfinite(goal_ele):
             return None
-        reach = t.get("loop_reach_max_m", 1500)
+        reach = P("reach_max_m", 1500)
         tried = 0
-        parks = self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], t.get("loop_park_max_m", 1000))
+        parks = self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], P("park_max_m", 1000))
         # The car park everyone uses first, not simply the nearest: at Kamzík the small ones by the TV tower
         # serve the hotel and the restaurant, the public one is a little lower by the bus stop (Peter 9 Dec 2026).
         parks = self._rank_parks(parks, None)
         for d, f in parks:
-            if tried >= t.get("loop_parks_tried", 2):
+            if tried >= P("parks_tried", 2):
                 break
             if self.car_ok and not self.car_ok(f):
                 continue
             pe = float(self.dem.sample([f.lat], [f.lon])[0])
-            if not np.isfinite(pe) or goal_ele - pe > t.get("loop_below_max_m", 120):
+            if not np.isfinite(pe) or goal_ele - pe > P("below_max_m", 120):
                 continue  # a car park down in the valley: that is a hike, not a stroll at the top
             node = g.snap(f.lat, f.lon, 150)
             if node is None or node == target:
@@ -995,7 +1023,7 @@ class TripBuilder:
             if up is None or len(up) < 2 or float(g.edge_len[g.edges(up)].sum()) > reach:
                 continue
             tried += 1
-            back = self._loop_back(up, target, node, min(goal_ele, pe) - t.get("loop_drop_max_m", 40))
+            back = self._loop_back(up, target, node, min(goal_ele, pe) - P("drop_max_m", 40), P)
             if back is None:
                 continue
             name = f.name
@@ -1005,19 +1033,20 @@ class TripBuilder:
             trip = self.make_trip(st, dest, up, region, curated=False, slug=PENDING, back_path=back)
             if not trip or trip["route"] != "okruh":
                 continue
-            if not t.get("loop_min_min", 30) <= trip["duration_min"] <= t.get("loop_max_min", 120):
+            if not P("min_min", 30) <= trip["duration_min"] <= P("max_min", 120):
                 continue
             full = trip["_full"]
             idx = g.edges(full)
             stroll = sum(L for L, w in zip(g.edge_len[idx], g.edge_way[idx])
-                         if g.ways[w].routes or g.ways[w].highway in STROLL_HIGHWAYS)
-            if stroll < t.get("loop_stroll_share", 0.75) * float(g.edge_len[idx].sum()):
+                         if (g.ways[w].routes or g.ways[w].highway in STROLL_HIGHWAYS)
+                         and (pre == "loop_" or osm_mod.road_class(g.ways[w]) in AROUND_OK))
+            if stroll < P("stroll_share", 0.75) * float(g.edge_len[idx].sum()):
                 continue  # mostly along roads: not a walk round the top
             town, verdict = self.city_walk(full, dest, lim)
             if verdict:
                 continue
             trip["_known"] = 0
-            trip["_loop"] = True
+            trip["_around" if pre == "around_" else "_loop"] = True
             trip["_edges"] = self._edge_set(full)
             return trip
         return None
@@ -1089,22 +1118,23 @@ class TripBuilder:
             s -= 2
         return s
 
-    def _loop_back(self, up, goal, car, floor):
+    def _loop_back(self, up, goal, car, floor, P=None):
         """The way from the goal back to the car that makes the best loop: on to a point some way off
         (one per direction tried), then back to the car, each leg kept off the ways already walked.
         The whole loop stays up top, never below `floor` (metres above sea level): a walk round the top,
         not down the hill and back up (Peter 9 Dec 2026, Kamzík: the paths through the forest north-east of
         the summit, not down to the south-west). None when no such loop is there."""
         g, t = self.g, self.t
-        target_m = t.get("loop_target_m", 3500)
-        pen = t.get("loop_penalty", 8.0)
+        P = P or (lambda k, d: t.get("loop_" + k, d))
+        target_m = P("target_m", 3500)
+        pen = P("penalty", 8.0)
         up_len = float(g.edge_len[g.edges(up)].sum())
         pos = g.data_pos(up)
         old = g.G.data[pos].copy()
         g.G.data[pos] = old * pen
         try:
             dg, pg = g.costs_from(goal, 2 * pen * target_m)
-            lo, hi = t.get("loop_via_min", 0.2) * target_m, t.get("loop_via_max", 0.55) * target_m
+            lo, hi = P("via_min", 0.2) * target_m, P("via_max", 0.55) * target_m
             # Any path, marked or not: the forest paths round a summit are mostly unmarked.
             cand = np.nonzero(np.isfinite(dg) & (dg >= lo) & (dg <= hi))[0]
             if len(cand):
@@ -1114,7 +1144,7 @@ class TripBuilder:
                 return None
             # One point per direction, the one whose distance is nearest the middle of the band.
             ang = np.degrees(np.arctan2(g.lat[cand] - g.lat[goal], (g.lon[cand] - g.lon[goal]) * np.cos(np.radians(g.lat[goal]))))
-            sector = ((ang + 180) // (360 / t.get("loop_directions", 6))).astype(int)
+            sector = ((ang + 180) // (360 / P("directions", 6))).astype(int)
             mid = (lo + hi) / 2
             picks = []
             for s_ in np.unique(sector):
@@ -1148,7 +1178,7 @@ class TripBuilder:
                         again += float(L)
                     seen[k] = L
                 share = again / total
-                if share > t.get("loop_max_shared", 0.3) or total < t.get("loop_min_m", 1500):
+                if share > P("max_shared", 0.3) or total < P("min_m", 1500):
                     continue
                 score = abs(total - target_m) + 3 * target_m * share
                 if best is None or score < best[0]:
@@ -1300,6 +1330,20 @@ class TripBuilder:
         # (Peter, 10 Dec 2026: Abrazná's other way was its main route a few metres over; Trojkráľová skala's walk
         # round the top was its main route). Dropped before the cap, so it frees its place for another way.
         ways, short, loop = self._distinct([main], alts[:1] + starts + alts[1:]), self._distinct([main], short), self._distinct([main], loop)
+        # Another way that walks a lot on car roads is left out (Peter 12 Dec 2026: Pecková's way from Horná
+        # Dolina, a third on roads), unless the main route is no better: then it is all there is.
+        cap_m, cap_share = self.t.get("alt_max_road_m"), self.t.get("alt_max_road_share")
+        if cap_m or cap_share:
+            on = lambda r: sum(v for k, v in (r.get("_road") or {}).items() if k in CAR_ROAD_KINDS)
+            share = lambda r: on(r) / max(1, r["distance_m"])
+            def roady(r):
+                if share(r) <= share(main) + 0.05:
+                    return False
+                return bool((cap_m and on(r) > cap_m) or (cap_share and share(r) > cap_share))
+            dropped = [r for r in ways if roady(r)]
+            if dropped:
+                self.report.setdefault("roady_alt", []).extend(r.get("start", {}).get("name") for r in dropped)
+                ways = [r for r in ways if not roady(r)]
         keep = ways[: self.t.get("max_routes_per_destination", 5) - 1 - len(short)]
         short = self._distinct([main] + keep, short)
         loop = self._distinct([main] + keep + short, loop)
@@ -1314,7 +1358,10 @@ class TripBuilder:
             out.append(r)
         self._unused_trails(main, out)
         for r in [main] + others:
-            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_walk_xy"):
+            road = r.pop("_road", None)
+            if road is not None:  # metres on car roads, kept for the report only (Peter 11 Dec 2026)
+                self.report.setdefault("road", {})[r["slug"]] = dict(road, total=r["distance_m"], main=r is main)
+            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_around", "_walk_xy"):
                 r.pop(k, None)
         if out:  # one route only: no route fields at all
             main["route_label"] = "Hlavná cesta"
@@ -1507,6 +1554,13 @@ class TripBuilder:
         e_colour = self.marked_lines.fill(lat, lon, [self._colour(w) for w in e_way])
         total = float(e_len.sum())
         marked_len = float(sum(L for L, w in zip(e_len, e_way) if w.routes))
+        # Metres walked on car roads by kind, there and back (the report's "Walking on car roads").
+        road = {}
+        for L, w in zip(e_len, e_way):
+            cls = osm_mod.road_class(w)
+            if cls:
+                road[cls] = road.get(cls, 0.0) + float(L) * (1 if back_path else 2)
+        road = {k: int(round(v)) for k, v in road.items()}
         # The last steps to the goal (to_goal) are off the marked trail by nature: they don't count
         # against the marked share, so a route isn't dropped for walking up to the castle gate.
         tail_len = float(e_len[len(out_path) - 1 - tail_n: len(out_path) - 1].sum()) if tail_n else 0.0
@@ -1555,7 +1609,7 @@ class TripBuilder:
         # rules
         refs = {g.routes[i]["ref"] for w in e_way for i in w.routes if g.routes[i]["ref"]}
         tags = set().union(*(w.tags for w in e_way)) if e_way else set()
-        closure_ids = self.closures.match(rl, ro, refs, tags, (dest["lat"], dest["lon"]), dest.get("name"))
+        closure_ids = sorted(self.closures.match(rl, ro, refs, tags, (dest["lat"], dest["lon"]), dest.get("name")))  # the trip database lists them by id (lib/tripDb.test.ts)
         # A way closed part of the year in OSM ("access:conditional=no @ (Nov 01-Jun 14)") that no hand-kept
         # rule covers: listed in the build log so a rule with a source gets written (outside logic check L3).
         seasonal = sorted(x for x in tags if x.startswith(("access:conditional=no", "foot:conditional=no")))
@@ -1644,6 +1698,7 @@ class TripBuilder:
             _st=st,
             _path=trail_path,
             _full=full,
+            _road=road,
         )
         return trip
 
