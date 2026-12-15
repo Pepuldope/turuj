@@ -1414,8 +1414,8 @@ export const EN: Record<string, string> = {
   "Čísla sa nepodarilo načítať. Skúste stránku obnoviť.": "The numbers couldn't be loaded. Try refreshing the page.",
   "Počítadlo beží len na zverejnenej stránke (Cloudflare).": "The counter only runs on the published site (Cloudflare).",
   "Zatiaľ žiadne návštevy.": "No visits yet.",
-  "Počítame len prehliadače, v ktorých človek klikol, ťukol, posunul stránku alebo pohol myšou, a nie roboty ani cloudové servery (od 15. 12. 2026). 14. 12. 2026 prišlo asi 5 100 automatických „návštev“ za jeden deň: z decembra sú vyradené.":
-    "We count only browsers where a person clicked, tapped, scrolled or moved the mouse, and not robots or cloud servers (since 15 Dec 2026). On 14 Dec 2026 about 5,100 automated \"visits\" came in one day: they are taken out of December.",
+  "Počítame len prehliadače, v ktorých človek klikol, ťukol, posunul stránku alebo pohol myšou, a nie roboty ani cloudové servery (od 15. 12. 2026). 14. 12. 2026 prišlo asi 5 100 automatických „návštev“ za jeden deň, ešte pred touto zmenou.":
+    "We count only browsers where a person clicked, tapped, scrolled or moved the mouse, and not robots or cloud servers (since 15 Dec 2026). On 14 Dec 2026 about 5,100 automated \"visits\" came in one day, before this change.",
   "Ľudia": "People",
   "2+ dni": "2+ days",
   "4+ dni": "4+ days",
