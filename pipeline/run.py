@@ -240,7 +240,7 @@ def main(argv=None):
     log(f"places routed with the old costs (no path-first route): {len(plain)}: {', '.join(plain[:60])}")
     log(f"other ways left out for walking on car roads: {len(tb.report.get('roady_alt', []))}")
     danger = tb.report.get("danger_road", [])
-    log(f"routes left out along roads between villages: {len(danger)}: " + ", ".join(f"{d} from {s} {m} m" for d, s, m in danger[:60]))
+    log(f"routes along roads between villages (over danger_road_max_m): {len(danger)}: " + ", ".join(f"{d} from {s} {m} m" for d, s, m in danger))
     log("left out: " + ", ".join(f"{k} {v}" for k, v in sorted(tb.report["rejected"].items())))
     # A rule that finds no place or covers no trip is a rule that silently stopped working
     # (tanap-juranova-dolina covered nothing for weeks, 2026-10-17): stop before publishing.

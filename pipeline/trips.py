@@ -673,9 +673,12 @@ class TripBuilder:
             if unsafe:
                 self.report.setdefault("danger_road", []).extend(
                     (dest["name"], r["start"]["name"], int(way_m(r))) for r in unsafe)
-                routes = [r for r in routes if way_m(r) <= danger]
-                if not routes:
-                    return self._reject("only along a road between villages")
+                # Listed only until Peter picks which go (the first full run listed 72 routes, some on valley roads
+                # people do walk, Brestová): the build log's "routes along roads between villages".
+                if self.t.get("danger_road_drop"):
+                    routes = [r for r in routes if way_m(r) <= danger]
+                    if not routes:
+                        return self._reject("only along a road between villages")
         visit_only = False
         if not routes and c.kind in SHORT_MAIN_KINDS and self.capped_routes:
             # Every hike is over the 9-hour cap, but the visit from the car park by the castle or cave is a
@@ -1606,7 +1609,7 @@ class TripBuilder:
         # rules
         refs = {g.routes[i]["ref"] for w in e_way for i in w.routes if g.routes[i]["ref"]}
         tags = set().union(*(w.tags for w in e_way)) if e_way else set()
-        closure_ids = self.closures.match(rl, ro, refs, tags, (dest["lat"], dest["lon"]), dest.get("name"))
+        closure_ids = sorted(self.closures.match(rl, ro, refs, tags, (dest["lat"], dest["lon"]), dest.get("name")))  # the trip database lists them by id (lib/tripDb.test.ts)
         # A way closed part of the year in OSM ("access:conditional=no @ (Nov 01-Jun 14)") that no hand-kept
         # rule covers: listed in the build log so a rule with a source gets written (outside logic check L3).
         seasonal = sorted(x for x in tags if x.startswith(("access:conditional=no", "foot:conditional=no")))
