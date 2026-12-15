@@ -1,0 +1,31 @@
+name: Visit cleanup 14 Dec
+
+# ONE-OFF (Peter's OK 15 Dec 2026): 14 Dec 2026 ~5,100 crawler "visitors" were counted. Moves that
+# day's one-day-only visitor rows into visit_day_excluded (kept, can be put back). Totals only in the log.
+
+on:
+  push:
+    branches: ["claude/project-thread-2s7a5q"]
+    paths: [".github/workflows/visit-cleanup.yml"]
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Move 14 Dec one-day rows aside
+        run: |
+          q() { echo "== $1"; npx -y wrangler@4 d1 execute mountour-visits --remote --json --command "$2" 2>&1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{for(const r of JSON.parse(s))console.log(JSON.stringify(r.results), "changes", r.meta.changes)}catch(e){console.log(s.slice(-800));process.exitCode=1}})'; }
+          q "event_day" "SELECT day, n FROM event_day WHERE day >= '2026-12-10' AND name = 'trip_open' ORDER BY day"
+          q "before" "SELECT COUNT(*) AS rows, COUNT(DISTINCT visitor) AS visitors FROM visit_day WHERE substr(day,1,7)='2026-12'"
+          q "table" "CREATE TABLE IF NOT EXISTS visit_day_excluded (visitor TEXT NOT NULL, day TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, reason TEXT NOT NULL, PRIMARY KEY (visitor, day)) WITHOUT ROWID"
+          q "copy" "INSERT OR IGNORE INTO visit_day_excluded (visitor, day, used, reason) SELECT visitor, day, used, 'crawler 2026-12-14' FROM visit_day v WHERE day = '2026-12-14' AND NOT EXISTS (SELECT 1 FROM visit_day o WHERE o.visitor = v.visitor AND o.day <> v.day)"
+          q "copied" "SELECT COUNT(*) AS set_aside FROM visit_day_excluded"
+          q "remove" "DELETE FROM visit_day WHERE day = '2026-12-14' AND visitor IN (SELECT visitor FROM visit_day_excluded WHERE day = '2026-12-14')"
+          q "after" "SELECT COUNT(*) AS rows, COUNT(DISTINCT visitor) AS visitors FROM visit_day WHERE substr(day,1,7)='2026-12'"
+          q "dec totals" "SELECT COUNT(*) AS visitors, SUM(days>=2) AS d2, SUM(days>=4) AS d4, SUM(u>=4) AS u4 FROM (SELECT visitor, COUNT(*) days, SUM(used) u FROM visit_day WHERE substr(day,1,7)='2026-12' GROUP BY visitor)"
