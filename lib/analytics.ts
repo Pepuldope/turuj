@@ -144,11 +144,39 @@ function sendToUmami(name: string, data?: EventData): void {
   }, 500);
 }
 
+// Our own counters (visit days, kept events) wait for a sign of a person: a tap, click, key, wheel or
+// mouse move the browser itself reports as real (isTrusted). Crawlers that run pages in a full browser
+// never touch the page; on 14 Dec 2026 ~5,100 of them counted as one-day visitors. Someone who opens
+// a page and leaves without touching it is not counted here (Umami still counts the view).
+const PERSON_SIGNS = ["pointerdown", "keydown", "touchstart", "wheel", "mousemove"] as const;
+let personSeen = false;
+const untilPerson: (() => void)[] = [];
+
+function personNow(e: Event): void {
+  if (!e.isTrusted || personSeen) return;
+  personSeen = true;
+  for (const sign of PERSON_SIGNS) window.removeEventListener(sign, personNow, true);
+  for (const run of untilPerson.splice(0)) run();
+}
+
+// Watch from the first moment the page runs, so a tap before the counters ask still counts.
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  for (const sign of PERSON_SIGNS) window.addEventListener(sign, personNow, { capture: true, passive: true });
+}
+
+/** Runs `run` once this page load has seen a person (at once if it already has). */
+export function whenPerson(run: () => void): void {
+  if (personSeen) run();
+  else untilPerson.push(run);
+}
+
 function keep(name: string, detail: string): void {
   const body = JSON.stringify({ name, detail });
-  if (!navigator.sendBeacon?.("/api/event", body)) {
-    fetch("/api/event", { method: "POST", body, keepalive: true }).catch(() => {});
-  }
+  whenPerson(() => {
+    if (!navigator.sendBeacon?.("/api/event", body)) {
+      fetch("/api/event", { method: "POST", body, keepalive: true }).catch(() => {});
+    }
+  });
 }
 
 let usedSent = false;
@@ -157,9 +185,11 @@ let usedSent = false;
 function markUsed(): void {
   if (usedSent) return;
   usedSent = true;
-  if (!navigator.sendBeacon?.("/api/visit?used=1")) {
-    fetch("/api/visit?used=1", { method: "POST", keepalive: true }).catch(() => {});
-  }
+  whenPerson(() => {
+    if (!navigator.sendBeacon?.("/api/visit?used=1")) {
+      fetch("/api/visit?used=1", { method: "POST", keepalive: true }).catch(() => {});
+    }
+  });
 }
 
 let lastEmpty = "";
