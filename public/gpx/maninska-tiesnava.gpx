@@ -2,144 +2,6 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Manínska tiesňava</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Manínska tiesňava</name><desc>maninska-tiesnava</desc><trkseg>
-    <trkpt lat="49.131021" lon="18.530319"><ele>431</ele></trkpt>
-    <trkpt lat="49.130528" lon="18.528824"><ele>429</ele></trkpt>
-    <trkpt lat="49.129632" lon="18.526292"><ele>428</ele></trkpt>
-    <trkpt lat="49.129596" lon="18.526072"><ele>429</ele></trkpt>
-    <trkpt lat="49.129640" lon="18.525657"><ele>434</ele></trkpt>
-    <trkpt lat="49.129848" lon="18.525141"><ele>444</ele></trkpt>
-    <trkpt lat="49.129978" lon="18.524894"><ele>445</ele></trkpt>
-    <trkpt lat="49.130403" lon="18.524658"><ele>433</ele></trkpt>
-    <trkpt lat="49.130531" lon="18.524515"><ele>425</ele></trkpt>
-    <trkpt lat="49.130746" lon="18.523842"><ele>423</ele></trkpt>
-    <trkpt lat="49.130860" lon="18.523598"><ele>423</ele></trkpt>
-    <trkpt lat="49.130986" lon="18.523392"><ele>428</ele></trkpt>
-    <trkpt lat="49.131315" lon="18.523049"><ele>438</ele></trkpt>
-    <trkpt lat="49.131546" lon="18.522717"><ele>447</ele></trkpt>
-    <trkpt lat="49.131901" lon="18.522370"><ele>447</ele></trkpt>
-    <trkpt lat="49.132196" lon="18.521604"><ele>425</ele></trkpt>
-    <trkpt lat="49.132393" lon="18.521250"><ele>411</ele></trkpt>
-    <trkpt lat="49.134459" lon="18.518925"><ele>399</ele></trkpt>
-    <trkpt lat="49.134936" lon="18.518344"><ele>397</ele></trkpt>
-    <trkpt lat="49.135269" lon="18.518014"><ele>395</ele></trkpt>
-    <trkpt lat="49.135407" lon="18.517919"><ele>395</ele></trkpt>
-    <trkpt lat="49.135668" lon="18.517827"><ele>394</ele></trkpt>
-    <trkpt lat="49.135852" lon="18.517839"><ele>394</ele></trkpt>
-    <trkpt lat="49.136213" lon="18.517775"><ele>393</ele></trkpt>
-    <trkpt lat="49.136643" lon="18.517892"><ele>393</ele></trkpt>
-    <trkpt lat="49.136836" lon="18.517836"><ele>393</ele></trkpt>
-    <trkpt lat="49.137007" lon="18.517668"><ele>393</ele></trkpt>
-    <trkpt lat="49.137346" lon="18.517219"><ele>395</ele></trkpt>
-    <trkpt lat="49.137578" lon="18.516771"><ele>394</ele></trkpt>
-    <trkpt lat="49.137777" lon="18.516496"><ele>394</ele></trkpt>
-    <trkpt lat="49.138663" lon="18.515584"><ele>389</ele></trkpt>
-    <trkpt lat="49.139205" lon="18.514882"><ele>389</ele></trkpt>
-    <trkpt lat="49.139453" lon="18.514381"><ele>388</ele></trkpt>
-    <trkpt lat="49.139837" lon="18.513298"><ele>385</ele></trkpt>
-    <trkpt lat="49.140181" lon="18.512013"><ele>381</ele></trkpt>
-    <trkpt lat="49.140220" lon="18.511826"><ele>380</ele></trkpt>
-    <trkpt lat="49.140226" lon="18.511545"><ele>380</ele></trkpt>
-    <trkpt lat="49.140136" lon="18.511277"><ele>382</ele></trkpt>
-    <trkpt lat="49.140226" lon="18.511545"><ele>380</ele></trkpt>
-    <trkpt lat="49.140220" lon="18.511826"><ele>380</ele></trkpt>
-    <trkpt lat="49.140181" lon="18.512013"><ele>381</ele></trkpt>
-    <trkpt lat="49.139837" lon="18.513298"><ele>385</ele></trkpt>
-    <trkpt lat="49.139453" lon="18.514381"><ele>388</ele></trkpt>
-    <trkpt lat="49.139205" lon="18.514882"><ele>389</ele></trkpt>
-    <trkpt lat="49.138663" lon="18.515584"><ele>389</ele></trkpt>
-    <trkpt lat="49.137777" lon="18.516496"><ele>394</ele></trkpt>
-    <trkpt lat="49.137578" lon="18.516771"><ele>394</ele></trkpt>
-    <trkpt lat="49.137346" lon="18.517219"><ele>395</ele></trkpt>
-    <trkpt lat="49.137007" lon="18.517668"><ele>393</ele></trkpt>
-    <trkpt lat="49.136836" lon="18.517836"><ele>393</ele></trkpt>
-    <trkpt lat="49.136643" lon="18.517892"><ele>393</ele></trkpt>
-    <trkpt lat="49.136213" lon="18.517775"><ele>393</ele></trkpt>
-    <trkpt lat="49.135852" lon="18.517839"><ele>394</ele></trkpt>
-    <trkpt lat="49.135668" lon="18.517827"><ele>394</ele></trkpt>
-    <trkpt lat="49.135407" lon="18.517919"><ele>395</ele></trkpt>
-    <trkpt lat="49.135269" lon="18.518014"><ele>395</ele></trkpt>
-    <trkpt lat="49.134936" lon="18.518344"><ele>397</ele></trkpt>
-    <trkpt lat="49.134459" lon="18.518925"><ele>399</ele></trkpt>
-    <trkpt lat="49.132393" lon="18.521250"><ele>411</ele></trkpt>
-    <trkpt lat="49.132196" lon="18.521604"><ele>425</ele></trkpt>
-    <trkpt lat="49.131901" lon="18.522370"><ele>447</ele></trkpt>
-    <trkpt lat="49.131546" lon="18.522717"><ele>447</ele></trkpt>
-    <trkpt lat="49.131315" lon="18.523049"><ele>438</ele></trkpt>
-    <trkpt lat="49.130986" lon="18.523392"><ele>428</ele></trkpt>
-    <trkpt lat="49.130860" lon="18.523598"><ele>423</ele></trkpt>
-    <trkpt lat="49.130746" lon="18.523842"><ele>423</ele></trkpt>
-    <trkpt lat="49.130531" lon="18.524515"><ele>425</ele></trkpt>
-    <trkpt lat="49.130403" lon="18.524658"><ele>433</ele></trkpt>
-    <trkpt lat="49.129978" lon="18.524894"><ele>445</ele></trkpt>
-    <trkpt lat="49.129848" lon="18.525141"><ele>444</ele></trkpt>
-    <trkpt lat="49.129640" lon="18.525657"><ele>434</ele></trkpt>
-    <trkpt lat="49.129596" lon="18.526072"><ele>429</ele></trkpt>
-    <trkpt lat="49.129632" lon="18.526292"><ele>428</ele></trkpt>
-    <trkpt lat="49.130528" lon="18.528824"><ele>429</ele></trkpt>
-    <trkpt lat="49.131021" lon="18.530319"><ele>431</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Manínska tiesňava</name><desc>maninska-tiesnava-maninska-tiesnava-kemp</desc><trkseg>
-    <trkpt lat="49.144048" lon="18.497244"><ele>336</ele></trkpt>
-    <trkpt lat="49.144197" lon="18.497315"><ele>343</ele></trkpt>
-    <trkpt lat="49.144052" lon="18.497857"><ele>348</ele></trkpt>
-    <trkpt lat="49.142701" lon="18.500186"><ele>357</ele></trkpt>
-    <trkpt lat="49.142210" lon="18.500907"><ele>363</ele></trkpt>
-    <trkpt lat="49.141565" lon="18.501757"><ele>368</ele></trkpt>
-    <trkpt lat="49.141480" lon="18.501849"><ele>368</ele></trkpt>
-    <trkpt lat="49.140696" lon="18.502328"><ele>363</ele></trkpt>
-    <trkpt lat="49.140631" lon="18.502469"><ele>363</ele></trkpt>
-    <trkpt lat="49.140613" lon="18.502622"><ele>364</ele></trkpt>
-    <trkpt lat="49.140702" lon="18.503070"><ele>368</ele></trkpt>
-    <trkpt lat="49.140728" lon="18.503527"><ele>372</ele></trkpt>
-    <trkpt lat="49.140631" lon="18.504071"><ele>372</ele></trkpt>
-    <trkpt lat="49.140365" lon="18.504710"><ele>373</ele></trkpt>
-    <trkpt lat="49.140323" lon="18.505035"><ele>374</ele></trkpt>
-    <trkpt lat="49.140349" lon="18.505822"><ele>378</ele></trkpt>
-    <trkpt lat="49.140321" lon="18.506225"><ele>377</ele></trkpt>
-    <trkpt lat="49.139760" lon="18.507310"><ele>404</ele></trkpt>
-    <trkpt lat="49.139746" lon="18.507476"><ele>403</ele></trkpt>
-    <trkpt lat="49.139846" lon="18.507796"><ele>388</ele></trkpt>
-    <trkpt lat="49.139872" lon="18.507991"><ele>383</ele></trkpt>
-    <trkpt lat="49.139909" lon="18.508641"><ele>380</ele></trkpt>
-    <trkpt lat="49.139887" lon="18.508776"><ele>382</ele></trkpt>
-    <trkpt lat="49.139484" lon="18.509678"><ele>419</ele></trkpt>
-    <trkpt lat="49.139406" lon="18.509978"><ele>425</ele></trkpt>
-    <trkpt lat="49.139391" lon="18.510171"><ele>423</ele></trkpt>
-    <trkpt lat="49.139387" lon="18.510447"><ele>412</ele></trkpt>
-    <trkpt lat="49.139438" lon="18.510637"><ele>397</ele></trkpt>
-    <trkpt lat="49.139610" lon="18.510863"><ele>385</ele></trkpt>
-    <trkpt lat="49.140136" lon="18.511277"><ele>382</ele></trkpt>
-    <trkpt lat="49.139610" lon="18.510863"><ele>385</ele></trkpt>
-    <trkpt lat="49.139438" lon="18.510637"><ele>397</ele></trkpt>
-    <trkpt lat="49.139387" lon="18.510447"><ele>412</ele></trkpt>
-    <trkpt lat="49.139391" lon="18.510171"><ele>423</ele></trkpt>
-    <trkpt lat="49.139406" lon="18.509978"><ele>425</ele></trkpt>
-    <trkpt lat="49.139484" lon="18.509678"><ele>419</ele></trkpt>
-    <trkpt lat="49.139887" lon="18.508776"><ele>382</ele></trkpt>
-    <trkpt lat="49.139909" lon="18.508641"><ele>380</ele></trkpt>
-    <trkpt lat="49.139872" lon="18.507991"><ele>383</ele></trkpt>
-    <trkpt lat="49.139846" lon="18.507796"><ele>388</ele></trkpt>
-    <trkpt lat="49.139746" lon="18.507476"><ele>403</ele></trkpt>
-    <trkpt lat="49.139760" lon="18.507310"><ele>404</ele></trkpt>
-    <trkpt lat="49.140321" lon="18.506225"><ele>377</ele></trkpt>
-    <trkpt lat="49.140349" lon="18.505822"><ele>378</ele></trkpt>
-    <trkpt lat="49.140323" lon="18.505035"><ele>374</ele></trkpt>
-    <trkpt lat="49.140365" lon="18.504710"><ele>373</ele></trkpt>
-    <trkpt lat="49.140631" lon="18.504071"><ele>372</ele></trkpt>
-    <trkpt lat="49.140728" lon="18.503527"><ele>372</ele></trkpt>
-    <trkpt lat="49.140702" lon="18.503070"><ele>368</ele></trkpt>
-    <trkpt lat="49.140613" lon="18.502622"><ele>364</ele></trkpt>
-    <trkpt lat="49.140631" lon="18.502469"><ele>363</ele></trkpt>
-    <trkpt lat="49.140696" lon="18.502328"><ele>363</ele></trkpt>
-    <trkpt lat="49.141480" lon="18.501849"><ele>368</ele></trkpt>
-    <trkpt lat="49.141565" lon="18.501757"><ele>368</ele></trkpt>
-    <trkpt lat="49.142210" lon="18.500907"><ele>363</ele></trkpt>
-    <trkpt lat="49.142701" lon="18.500186"><ele>357</ele></trkpt>
-    <trkpt lat="49.144052" lon="18.497857"><ele>348</ele></trkpt>
-    <trkpt lat="49.144197" lon="18.497315"><ele>343</ele></trkpt>
-    <trkpt lat="49.144048" lon="18.497244"><ele>336</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Manínska tiesňava</name><desc>maninska-tiesnava-vapencova-jaskyna</desc><trkseg>
     <trkpt lat="49.134952" lon="18.500984"><ele>833</ele></trkpt>
     <trkpt lat="49.134077" lon="18.501305"><ele>813</ele></trkpt>
     <trkpt lat="49.133807" lon="18.501203"><ele>804</ele></trkpt>
@@ -267,5 +129,12 @@
     <trkpt lat="49.133807" lon="18.501203"><ele>804</ele></trkpt>
     <trkpt lat="49.134077" lon="18.501305"><ele>813</ele></trkpt>
     <trkpt lat="49.134952" lon="18.500984"><ele>833</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Manínska tiesňava</name><desc>maninska-tiesnava-od-auta</desc><trkseg>
+    <trkpt lat="49.139702" lon="18.510939"><ele>381</ele></trkpt>
+    <trkpt lat="49.140003" lon="18.511141"><ele>382</ele></trkpt>
+    <trkpt lat="49.140136" lon="18.511277"><ele>382</ele></trkpt>
+    <trkpt lat="49.140003" lon="18.511141"><ele>382</ele></trkpt>
+    <trkpt lat="49.139702" lon="18.510939"><ele>381</ele></trkpt>
   </trkseg></trk>
 </gpx>

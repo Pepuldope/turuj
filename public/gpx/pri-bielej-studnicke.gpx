@@ -87,9 +87,12 @@
   <trk><name>Pri Bielej studničke</name><desc>pri-bielej-studnicke-dubravka-kostol</desc><trkseg>
     <trkpt lat="48.185441" lon="17.025465"><ele>263</ele></trkpt>
     <trkpt lat="48.185190" lon="17.025386"><ele>268</ele></trkpt>
-    <trkpt lat="48.184854" lon="17.025605"><ele>269</ele></trkpt>
-    <trkpt lat="48.184746" lon="17.025523"><ele>272</ele></trkpt>
-    <trkpt lat="48.184500" lon="17.025209"><ele>276</ele></trkpt>
+    <trkpt lat="48.185186" lon="17.025326"><ele>269</ele></trkpt>
+    <trkpt lat="48.184768" lon="17.025155"><ele>285</ele></trkpt>
+    <trkpt lat="48.184751" lon="17.025035"><ele>288</ele></trkpt>
+    <trkpt lat="48.184650" lon="17.024982"><ele>287</ele></trkpt>
+    <trkpt lat="48.184499" lon="17.024698"><ele>283</ele></trkpt>
+    <trkpt lat="48.184361" lon="17.024522"><ele>283</ele></trkpt>
     <trkpt lat="48.184356" lon="17.024818"><ele>280</ele></trkpt>
     <trkpt lat="48.184253" lon="17.024854"><ele>279</ele></trkpt>
     <trkpt lat="48.184145" lon="17.024960"><ele>279</ele></trkpt>
@@ -151,9 +154,12 @@
     <trkpt lat="48.184145" lon="17.024960"><ele>279</ele></trkpt>
     <trkpt lat="48.184253" lon="17.024854"><ele>279</ele></trkpt>
     <trkpt lat="48.184356" lon="17.024818"><ele>280</ele></trkpt>
-    <trkpt lat="48.184500" lon="17.025209"><ele>276</ele></trkpt>
-    <trkpt lat="48.184746" lon="17.025523"><ele>272</ele></trkpt>
-    <trkpt lat="48.184854" lon="17.025605"><ele>269</ele></trkpt>
+    <trkpt lat="48.184361" lon="17.024522"><ele>283</ele></trkpt>
+    <trkpt lat="48.184499" lon="17.024698"><ele>283</ele></trkpt>
+    <trkpt lat="48.184650" lon="17.024982"><ele>287</ele></trkpt>
+    <trkpt lat="48.184751" lon="17.025035"><ele>288</ele></trkpt>
+    <trkpt lat="48.184768" lon="17.025155"><ele>285</ele></trkpt>
+    <trkpt lat="48.185186" lon="17.025326"><ele>269</ele></trkpt>
     <trkpt lat="48.185190" lon="17.025386"><ele>268</ele></trkpt>
     <trkpt lat="48.185441" lon="17.025465"><ele>263</ele></trkpt>
   </trkseg></trk>

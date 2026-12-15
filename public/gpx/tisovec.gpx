@@ -4,9 +4,11 @@
   <trk><name>Hrad Tisovec</name><desc>tisovec</desc><trkseg>
     <trkpt lat="48.680852" lon="19.942529"><ele>410</ele></trkpt>
     <trkpt lat="48.680849" lon="19.942486"><ele>411</ele></trkpt>
-    <trkpt lat="48.680906" lon="19.942472"><ele>411</ele></trkpt>
-    <trkpt lat="48.680768" lon="19.941782"><ele>410</ele></trkpt>
-    <trkpt lat="48.680356" lon="19.940235"><ele>410</ele></trkpt>
+    <trkpt lat="48.680973" lon="19.942404"><ele>410</ele></trkpt>
+    <trkpt lat="48.680891" lon="19.941818"><ele>410</ele></trkpt>
+    <trkpt lat="48.680821" lon="19.941833"><ele>410</ele></trkpt>
+    <trkpt lat="48.680428" lon="19.940327"><ele>410</ele></trkpt>
+    <trkpt lat="48.680379" lon="19.940336"><ele>410</ele></trkpt>
     <trkpt lat="48.680132" lon="19.939549"><ele>412</ele></trkpt>
     <trkpt lat="48.679975" lon="19.939208"><ele>414</ele></trkpt>
     <trkpt lat="48.679896" lon="19.939096"><ele>416</ele></trkpt>
@@ -148,9 +150,11 @@
     <trkpt lat="48.679896" lon="19.939096"><ele>416</ele></trkpt>
     <trkpt lat="48.679975" lon="19.939208"><ele>414</ele></trkpt>
     <trkpt lat="48.680132" lon="19.939549"><ele>412</ele></trkpt>
-    <trkpt lat="48.680356" lon="19.940235"><ele>410</ele></trkpt>
-    <trkpt lat="48.680768" lon="19.941782"><ele>410</ele></trkpt>
-    <trkpt lat="48.680906" lon="19.942472"><ele>411</ele></trkpt>
+    <trkpt lat="48.680379" lon="19.940336"><ele>410</ele></trkpt>
+    <trkpt lat="48.680428" lon="19.940327"><ele>410</ele></trkpt>
+    <trkpt lat="48.680821" lon="19.941833"><ele>410</ele></trkpt>
+    <trkpt lat="48.680891" lon="19.941818"><ele>410</ele></trkpt>
+    <trkpt lat="48.680973" lon="19.942404"><ele>410</ele></trkpt>
     <trkpt lat="48.680849" lon="19.942486"><ele>411</ele></trkpt>
     <trkpt lat="48.680852" lon="19.942529"><ele>410</ele></trkpt>
   </trkseg></trk>

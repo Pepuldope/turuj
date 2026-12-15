@@ -4,10 +4,11 @@
   <trk><name>Rozhľadňa Pavčina Lehota</name><desc>rozhladna-pavcina-lehota</desc><trkseg>
     <trkpt lat="49.026588" lon="19.545168"><ele>691</ele></trkpt>
     <trkpt lat="49.026280" lon="19.545149"><ele>693</ele></trkpt>
-    <trkpt lat="49.025363" lon="19.545322"><ele>700</ele></trkpt>
-    <trkpt lat="49.025327" lon="19.545376"><ele>700</ele></trkpt>
-    <trkpt lat="49.025177" lon="19.546036"><ele>701</ele></trkpt>
-    <trkpt lat="49.025209" lon="19.547190"><ele>701</ele></trkpt>
+    <trkpt lat="49.026005" lon="19.545207"><ele>695</ele></trkpt>
+    <trkpt lat="49.025900" lon="19.545429"><ele>696</ele></trkpt>
+    <trkpt lat="49.025526" lon="19.546684"><ele>697</ele></trkpt>
+    <trkpt lat="49.025243" lon="19.547291"><ele>701</ele></trkpt>
+    <trkpt lat="49.025196" lon="19.547322"><ele>701</ele></trkpt>
     <trkpt lat="49.025064" lon="19.548059"><ele>710</ele></trkpt>
     <trkpt lat="49.025155" lon="19.549135"><ele>721</ele></trkpt>
     <trkpt lat="49.024962" lon="19.549339"><ele>725</ele></trkpt>
@@ -45,75 +46,12 @@
     <trkpt lat="49.024962" lon="19.549339"><ele>725</ele></trkpt>
     <trkpt lat="49.025155" lon="19.549135"><ele>721</ele></trkpt>
     <trkpt lat="49.025064" lon="19.548059"><ele>710</ele></trkpt>
-    <trkpt lat="49.025209" lon="19.547190"><ele>701</ele></trkpt>
-    <trkpt lat="49.025177" lon="19.546036"><ele>701</ele></trkpt>
-    <trkpt lat="49.025327" lon="19.545376"><ele>700</ele></trkpt>
-    <trkpt lat="49.025363" lon="19.545322"><ele>700</ele></trkpt>
+    <trkpt lat="49.025196" lon="19.547322"><ele>701</ele></trkpt>
+    <trkpt lat="49.025243" lon="19.547291"><ele>701</ele></trkpt>
+    <trkpt lat="49.025526" lon="19.546684"><ele>697</ele></trkpt>
+    <trkpt lat="49.025900" lon="19.545429"><ele>696</ele></trkpt>
+    <trkpt lat="49.026005" lon="19.545207"><ele>695</ele></trkpt>
     <trkpt lat="49.026280" lon="19.545149"><ele>693</ele></trkpt>
     <trkpt lat="49.026588" lon="19.545168"><ele>691</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Rozhľadňa Pavčina Lehota</name><desc>rozhladna-pavcina-lehota-prechadzka</desc><trkseg>
-    <trkpt lat="49.026336" lon="19.562375"><ele>752</ele></trkpt>
-    <trkpt lat="49.025809" lon="19.562144"><ele>757</ele></trkpt>
-    <trkpt lat="49.025733" lon="19.561945"><ele>757</ele></trkpt>
-    <trkpt lat="49.025697" lon="19.561548"><ele>759</ele></trkpt>
-    <trkpt lat="49.025694" lon="19.561041"><ele>765</ele></trkpt>
-    <trkpt lat="49.025652" lon="19.560727"><ele>767</ele></trkpt>
-    <trkpt lat="49.025554" lon="19.560339"><ele>769</ele></trkpt>
-    <trkpt lat="49.025467" lon="19.559737"><ele>773</ele></trkpt>
-    <trkpt lat="49.025266" lon="19.559253"><ele>775</ele></trkpt>
-    <trkpt lat="49.025067" lon="19.558323"><ele>781</ele></trkpt>
-    <trkpt lat="49.025107" lon="19.557506"><ele>780</ele></trkpt>
-    <trkpt lat="49.025046" lon="19.556884"><ele>777</ele></trkpt>
-    <trkpt lat="49.024985" lon="19.556628"><ele>775</ele></trkpt>
-    <trkpt lat="49.024735" lon="19.556065"><ele>772</ele></trkpt>
-    <trkpt lat="49.024749" lon="19.555407"><ele>770</ele></trkpt>
-    <trkpt lat="49.024673" lon="19.554481"><ele>770</ele></trkpt>
-    <trkpt lat="49.024537" lon="19.553781"><ele>771</ele></trkpt>
-    <trkpt lat="49.024513" lon="19.553491"><ele>771</ele></trkpt>
-    <trkpt lat="49.024509" lon="19.553054"><ele>769</ele></trkpt>
-    <trkpt lat="49.024548" lon="19.552590"><ele>764</ele></trkpt>
-    <trkpt lat="49.024463" lon="19.551869"><ele>762</ele></trkpt>
-    <trkpt lat="49.024504" lon="19.551403"><ele>760</ele></trkpt>
-    <trkpt lat="49.024420" lon="19.550734"><ele>753</ele></trkpt>
-    <trkpt lat="49.024420" lon="19.550365"><ele>748</ele></trkpt>
-    <trkpt lat="49.024472" lon="19.550146"><ele>744</ele></trkpt>
-    <trkpt lat="49.024554" lon="19.549976"><ele>741</ele></trkpt>
-    <trkpt lat="49.024962" lon="19.549339"><ele>725</ele></trkpt>
-    <trkpt lat="49.025155" lon="19.549135"><ele>721</ele></trkpt>
-    <trkpt lat="49.025212" lon="19.549334"><ele>722</ele></trkpt>
-    <trkpt lat="49.025380" lon="19.549622"><ele>724</ele></trkpt>
-    <trkpt lat="49.025752" lon="19.550035"><ele>727</ele></trkpt>
-    <trkpt lat="49.025917" lon="19.550131"><ele>729</ele></trkpt>
-    <trkpt lat="49.026380" lon="19.550204"><ele>731</ele></trkpt>
-    <trkpt lat="49.026587" lon="19.550278"><ele>732</ele></trkpt>
-    <trkpt lat="49.026854" lon="19.550403"><ele>731</ele></trkpt>
-    <trkpt lat="49.026946" lon="19.550494"><ele>731</ele></trkpt>
-    <trkpt lat="49.027041" lon="19.550666"><ele>730</ele></trkpt>
-    <trkpt lat="49.027311" lon="19.551445"><ele>728</ele></trkpt>
-    <trkpt lat="49.027376" lon="19.552176"><ele>730</ele></trkpt>
-    <trkpt lat="49.027451" lon="19.552308"><ele>729</ele></trkpt>
-    <trkpt lat="49.027802" lon="19.552440"><ele>725</ele></trkpt>
-    <trkpt lat="49.027968" lon="19.552595"><ele>725</ele></trkpt>
-    <trkpt lat="49.028023" lon="19.552708"><ele>727</ele></trkpt>
-    <trkpt lat="49.028201" lon="19.553899"><ele>730</ele></trkpt>
-    <trkpt lat="49.028177" lon="19.554116"><ele>729</ele></trkpt>
-    <trkpt lat="49.027769" lon="19.555519"><ele>736</ele></trkpt>
-    <trkpt lat="49.027448" lon="19.557236"><ele>738</ele></trkpt>
-    <trkpt lat="49.027273" lon="19.557468"><ele>738</ele></trkpt>
-    <trkpt lat="49.027259" lon="19.557768"><ele>737</ele></trkpt>
-    <trkpt lat="49.027357" lon="19.558101"><ele>738</ele></trkpt>
-    <trkpt lat="49.027723" lon="19.559002"><ele>734</ele></trkpt>
-    <trkpt lat="49.027878" lon="19.559710"><ele>738</ele></trkpt>
-    <trkpt lat="49.028018" lon="19.560676"><ele>742</ele></trkpt>
-    <trkpt lat="49.028159" lon="19.561277"><ele>743</ele></trkpt>
-    <trkpt lat="49.028447" lon="19.561631"><ele>741</ele></trkpt>
-    <trkpt lat="49.028785" lon="19.562875"><ele>732</ele></trkpt>
-    <trkpt lat="49.029013" lon="19.563431"><ele>729</ele></trkpt>
-    <trkpt lat="49.028641" lon="19.563295"><ele>732</ele></trkpt>
-    <trkpt lat="49.028209" lon="19.563348"><ele>735</ele></trkpt>
-    <trkpt lat="49.026970" lon="19.562964"><ele>746</ele></trkpt>
-    <trkpt lat="49.026277" lon="19.562656"><ele>753</ele></trkpt>
-    <trkpt lat="49.026336" lon="19.562375"><ele>752</ele></trkpt>
   </trkseg></trk>
 </gpx>

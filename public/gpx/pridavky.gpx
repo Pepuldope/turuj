@@ -3,13 +3,12 @@
   <metadata><name>Prídavky</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Prídavky</name><desc>pridavky</desc><trkseg>
     <trkpt lat="48.587401" lon="17.077798"><ele>184</ele></trkpt>
-    <trkpt lat="48.588159" lon="17.076942"><ele>186</ele></trkpt>
-    <trkpt lat="48.588436" lon="17.077331"><ele>187</ele></trkpt>
-    <trkpt lat="48.588567" lon="17.077644"><ele>191</ele></trkpt>
-    <trkpt lat="48.588604" lon="17.077906"><ele>193</ele></trkpt>
-    <trkpt lat="48.588657" lon="17.078787"><ele>193</ele></trkpt>
-    <trkpt lat="48.588653" lon="17.079890"><ele>190</ele></trkpt>
-    <trkpt lat="48.588676" lon="17.080128"><ele>190</ele></trkpt>
+    <trkpt lat="48.587425" lon="17.077998"><ele>180</ele></trkpt>
+    <trkpt lat="48.587535" lon="17.078313"><ele>179</ele></trkpt>
+    <trkpt lat="48.587823" lon="17.078776"><ele>181</ele></trkpt>
+    <trkpt lat="48.587967" lon="17.079100"><ele>184</ele></trkpt>
+    <trkpt lat="48.588134" lon="17.079835"><ele>180</ele></trkpt>
+    <trkpt lat="48.588669" lon="17.080061"><ele>190</ele></trkpt>
     <trkpt lat="48.588745" lon="17.080480"><ele>194</ele></trkpt>
     <trkpt lat="48.588904" lon="17.080957"><ele>194</ele></trkpt>
     <trkpt lat="48.589229" lon="17.081675"><ele>188</ele></trkpt>
@@ -94,6 +93,13 @@
     <trkpt lat="48.569358" lon="17.136975"><ele>193</ele></trkpt>
     <trkpt lat="48.569258" lon="17.136875"><ele>192</ele></trkpt>
     <trkpt lat="48.569083" lon="17.136902"><ele>192</ele></trkpt>
+    <trkpt lat="48.567203" lon="17.138337"><ele>194</ele></trkpt>
+    <trkpt lat="48.567075" lon="17.138603"><ele>193</ele></trkpt>
+    <trkpt lat="48.565815" lon="17.139605"><ele>196</ele></trkpt>
+    <trkpt lat="48.565255" lon="17.139948"><ele>197</ele></trkpt>
+    <trkpt lat="48.565049" lon="17.139914"><ele>202</ele></trkpt>
+    <trkpt lat="48.564878" lon="17.140028"><ele>203</ele></trkpt>
+    <trkpt lat="48.563319" lon="17.141229"><ele>207</ele></trkpt>
     <trkpt lat="48.559824" lon="17.143822"><ele>218</ele></trkpt>
     <trkpt lat="48.558969" lon="17.144525"><ele>226</ele></trkpt>
     <trkpt lat="48.558358" lon="17.144939"><ele>220</ele></trkpt>
@@ -139,6 +145,13 @@
     <trkpt lat="48.558358" lon="17.144939"><ele>220</ele></trkpt>
     <trkpt lat="48.558969" lon="17.144525"><ele>226</ele></trkpt>
     <trkpt lat="48.559824" lon="17.143822"><ele>218</ele></trkpt>
+    <trkpt lat="48.563319" lon="17.141229"><ele>207</ele></trkpt>
+    <trkpt lat="48.564878" lon="17.140028"><ele>203</ele></trkpt>
+    <trkpt lat="48.565049" lon="17.139914"><ele>202</ele></trkpt>
+    <trkpt lat="48.565255" lon="17.139948"><ele>197</ele></trkpt>
+    <trkpt lat="48.565815" lon="17.139605"><ele>196</ele></trkpt>
+    <trkpt lat="48.567075" lon="17.138603"><ele>193</ele></trkpt>
+    <trkpt lat="48.567203" lon="17.138337"><ele>194</ele></trkpt>
     <trkpt lat="48.569083" lon="17.136902"><ele>192</ele></trkpt>
     <trkpt lat="48.569258" lon="17.136875"><ele>192</ele></trkpt>
     <trkpt lat="48.569358" lon="17.136975"><ele>193</ele></trkpt>
@@ -223,13 +236,12 @@
     <trkpt lat="48.589229" lon="17.081675"><ele>188</ele></trkpt>
     <trkpt lat="48.588904" lon="17.080957"><ele>194</ele></trkpt>
     <trkpt lat="48.588745" lon="17.080480"><ele>194</ele></trkpt>
-    <trkpt lat="48.588676" lon="17.080128"><ele>190</ele></trkpt>
-    <trkpt lat="48.588653" lon="17.079890"><ele>190</ele></trkpt>
-    <trkpt lat="48.588657" lon="17.078787"><ele>193</ele></trkpt>
-    <trkpt lat="48.588604" lon="17.077906"><ele>193</ele></trkpt>
-    <trkpt lat="48.588567" lon="17.077644"><ele>191</ele></trkpt>
-    <trkpt lat="48.588436" lon="17.077331"><ele>187</ele></trkpt>
-    <trkpt lat="48.588159" lon="17.076942"><ele>186</ele></trkpt>
+    <trkpt lat="48.588669" lon="17.080061"><ele>190</ele></trkpt>
+    <trkpt lat="48.588134" lon="17.079835"><ele>180</ele></trkpt>
+    <trkpt lat="48.587967" lon="17.079100"><ele>184</ele></trkpt>
+    <trkpt lat="48.587823" lon="17.078776"><ele>181</ele></trkpt>
+    <trkpt lat="48.587535" lon="17.078313"><ele>179</ele></trkpt>
+    <trkpt lat="48.587425" lon="17.077998"><ele>180</ele></trkpt>
     <trkpt lat="48.587401" lon="17.077798"><ele>184</ele></trkpt>
   </trkseg></trk>
   <trk><name>Prídavky</name><desc>pridavky-mikulasov</desc><trkseg>
@@ -376,17 +388,121 @@
     <trkpt lat="48.572195" lon="17.211349"><ele>237</ele></trkpt>
     <trkpt lat="48.572434" lon="17.211595"><ele>238</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Prídavky</name><desc>pridavky-mikulasov-ina-cesta</desc><trkseg>
-    <trkpt lat="48.572434" lon="17.211595"><ele>238</ele></trkpt>
-    <trkpt lat="48.572587" lon="17.211145"><ele>237</ele></trkpt>
-    <trkpt lat="48.572738" lon="17.210489"><ele>238</ele></trkpt>
-    <trkpt lat="48.575462" lon="17.193617"><ele>237</ele></trkpt>
-    <trkpt lat="48.575713" lon="17.192800"><ele>238</ele></trkpt>
-    <trkpt lat="48.576382" lon="17.191119"><ele>241</ele></trkpt>
-    <trkpt lat="48.576067" lon="17.190866"><ele>240</ele></trkpt>
-    <trkpt lat="48.574335" lon="17.186948"><ele>244</ele></trkpt>
+  <trk><name>Prídavky</name><desc>pridavky-sastin-nam</desc><trkseg>
+    <trkpt lat="48.637116" lon="17.153999"><ele>174</ele></trkpt>
+    <trkpt lat="48.636902" lon="17.154032"><ele>174</ele></trkpt>
+    <trkpt lat="48.636811" lon="17.154114"><ele>174</ele></trkpt>
+    <trkpt lat="48.636804" lon="17.154175"><ele>175</ele></trkpt>
+    <trkpt lat="48.636718" lon="17.154195"><ele>174</ele></trkpt>
+    <trkpt lat="48.636304" lon="17.154591"><ele>176</ele></trkpt>
+    <trkpt lat="48.636132" lon="17.154297"><ele>177</ele></trkpt>
+    <trkpt lat="48.635237" lon="17.155656"><ele>177</ele></trkpt>
+    <trkpt lat="48.634634" lon="17.156438"><ele>176</ele></trkpt>
+    <trkpt lat="48.633144" lon="17.157915"><ele>177</ele></trkpt>
+    <trkpt lat="48.633165" lon="17.157977"><ele>177</ele></trkpt>
+    <trkpt lat="48.631256" lon="17.159529"><ele>179</ele></trkpt>
+    <trkpt lat="48.629391" lon="17.161237"><ele>186</ele></trkpt>
+    <trkpt lat="48.628986" lon="17.161668"><ele>187</ele></trkpt>
+    <trkpt lat="48.628517" lon="17.162014"><ele>194</ele></trkpt>
+    <trkpt lat="48.628108" lon="17.162464"><ele>189</ele></trkpt>
+    <trkpt lat="48.627385" lon="17.162797"><ele>191</ele></trkpt>
+    <trkpt lat="48.626487" lon="17.163287"><ele>185</ele></trkpt>
+    <trkpt lat="48.626215" lon="17.163610"><ele>183</ele></trkpt>
+    <trkpt lat="48.626048" lon="17.163920"><ele>184</ele></trkpt>
+    <trkpt lat="48.625841" lon="17.164184"><ele>186</ele></trkpt>
+    <trkpt lat="48.625681" lon="17.164309"><ele>188</ele></trkpt>
+    <trkpt lat="48.625461" lon="17.164378"><ele>192</ele></trkpt>
+    <trkpt lat="48.625044" lon="17.164818"><ele>190</ele></trkpt>
+    <trkpt lat="48.624749" lon="17.164939"><ele>192</ele></trkpt>
+    <trkpt lat="48.624283" lon="17.164950"><ele>191</ele></trkpt>
+    <trkpt lat="48.623792" lon="17.164761"><ele>191</ele></trkpt>
+    <trkpt lat="48.622710" lon="17.165132"><ele>199</ele></trkpt>
+    <trkpt lat="48.622188" lon="17.165420"><ele>204</ele></trkpt>
+    <trkpt lat="48.621394" lon="17.166019"><ele>194</ele></trkpt>
+    <trkpt lat="48.620556" lon="17.166529"><ele>192</ele></trkpt>
+    <trkpt lat="48.619664" lon="17.167225"><ele>197</ele></trkpt>
+    <trkpt lat="48.619124" lon="17.167597"><ele>194</ele></trkpt>
+    <trkpt lat="48.618709" lon="17.168049"><ele>191</ele></trkpt>
+    <trkpt lat="48.618137" lon="17.168472"><ele>192</ele></trkpt>
+    <trkpt lat="48.617524" lon="17.168689"><ele>195</ele></trkpt>
+    <trkpt lat="48.617264" lon="17.168738"><ele>195</ele></trkpt>
+    <trkpt lat="48.616682" lon="17.168717"><ele>195</ele></trkpt>
+    <trkpt lat="48.616275" lon="17.168762"><ele>195</ele></trkpt>
+    <trkpt lat="48.615561" lon="17.168703"><ele>197</ele></trkpt>
+    <trkpt lat="48.615086" lon="17.168731"><ele>202</ele></trkpt>
+    <trkpt lat="48.614189" lon="17.168904"><ele>204</ele></trkpt>
+    <trkpt lat="48.613815" lon="17.168922"><ele>203</ele></trkpt>
+    <trkpt lat="48.612630" lon="17.169843"><ele>205</ele></trkpt>
+    <trkpt lat="48.612351" lon="17.170098"><ele>201</ele></trkpt>
+    <trkpt lat="48.611759" lon="17.170511"><ele>202</ele></trkpt>
+    <trkpt lat="48.611232" lon="17.170831"><ele>205</ele></trkpt>
+    <trkpt lat="48.610885" lon="17.170926"><ele>207</ele></trkpt>
+    <trkpt lat="48.610483" lon="17.171138"><ele>207</ele></trkpt>
+    <trkpt lat="48.608748" lon="17.172393"><ele>216</ele></trkpt>
+    <trkpt lat="48.607810" lon="17.172815"><ele>217</ele></trkpt>
+    <trkpt lat="48.607411" lon="17.173252"><ele>215</ele></trkpt>
+    <trkpt lat="48.607139" lon="17.173214"><ele>215</ele></trkpt>
+    <trkpt lat="48.606532" lon="17.172826"><ele>211</ele></trkpt>
+    <trkpt lat="48.605890" lon="17.172724"><ele>212</ele></trkpt>
+    <trkpt lat="48.605075" lon="17.172902"><ele>219</ele></trkpt>
+    <trkpt lat="48.603109" lon="17.173538"><ele>219</ele></trkpt>
+    <trkpt lat="48.602748" lon="17.173475"><ele>207</ele></trkpt>
+    <trkpt lat="48.602347" lon="17.173591"><ele>204</ele></trkpt>
+    <trkpt lat="48.602016" lon="17.173636"><ele>204</ele></trkpt>
+    <trkpt lat="48.601054" lon="17.174082"><ele>204</ele></trkpt>
+    <trkpt lat="48.600608" lon="17.174221"><ele>204</ele></trkpt>
+    <trkpt lat="48.600226" lon="17.174284"><ele>204</ele></trkpt>
+    <trkpt lat="48.599898" lon="17.174471"><ele>209</ele></trkpt>
+    <trkpt lat="48.599429" lon="17.174662"><ele>223</ele></trkpt>
+    <trkpt lat="48.598469" lon="17.174979"><ele>223</ele></trkpt>
+    <trkpt lat="48.598276" lon="17.174951"><ele>222</ele></trkpt>
+    <trkpt lat="48.598133" lon="17.174819"><ele>220</ele></trkpt>
+    <trkpt lat="48.597803" lon="17.174200"><ele>221</ele></trkpt>
+    <trkpt lat="48.597608" lon="17.174063"><ele>220</ele></trkpt>
+    <trkpt lat="48.597035" lon="17.174150"><ele>220</ele></trkpt>
+    <trkpt lat="48.596111" lon="17.174194"><ele>224</ele></trkpt>
+    <trkpt lat="48.595330" lon="17.174514"><ele>222</ele></trkpt>
+    <trkpt lat="48.594779" lon="17.174689"><ele>222</ele></trkpt>
+    <trkpt lat="48.594402" lon="17.174902"><ele>222</ele></trkpt>
+    <trkpt lat="48.593111" lon="17.175142"><ele>216</ele></trkpt>
+    <trkpt lat="48.592354" lon="17.175387"><ele>217</ele></trkpt>
+    <trkpt lat="48.592063" lon="17.175570"><ele>217</ele></trkpt>
+    <trkpt lat="48.591579" lon="17.175788"><ele>212</ele></trkpt>
+    <trkpt lat="48.591059" lon="17.175839"><ele>213</ele></trkpt>
+    <trkpt lat="48.589846" lon="17.176222"><ele>221</ele></trkpt>
+    <trkpt lat="48.589510" lon="17.176413"><ele>219</ele></trkpt>
+    <trkpt lat="48.588903" lon="17.176974"><ele>229</ele></trkpt>
+    <trkpt lat="48.587973" lon="17.177549"><ele>224</ele></trkpt>
+    <trkpt lat="48.584705" lon="17.179322"><ele>218</ele></trkpt>
+    <trkpt lat="48.583598" lon="17.179950"><ele>220</ele></trkpt>
+    <trkpt lat="48.583157" lon="17.180232"><ele>220</ele></trkpt>
+    <trkpt lat="48.583116" lon="17.180293"><ele>220</ele></trkpt>
+    <trkpt lat="48.582969" lon="17.180182"><ele>220</ele></trkpt>
+    <trkpt lat="48.582938" lon="17.180288"><ele>220</ele></trkpt>
+    <trkpt lat="48.582433" lon="17.179771"><ele>219</ele></trkpt>
+    <trkpt lat="48.582324" lon="17.179716"><ele>220</ele></trkpt>
+    <trkpt lat="48.582110" lon="17.179728"><ele>220</ele></trkpt>
+    <trkpt lat="48.581956" lon="17.179796"><ele>220</ele></trkpt>
+    <trkpt lat="48.581343" lon="17.180430"><ele>221</ele></trkpt>
+    <trkpt lat="48.580437" lon="17.181469"><ele>225</ele></trkpt>
+    <trkpt lat="48.578955" lon="17.183488"><ele>230</ele></trkpt>
+    <trkpt lat="48.578823" lon="17.183266"><ele>230</ele></trkpt>
+    <trkpt lat="48.578665" lon="17.183446"><ele>231</ele></trkpt>
+    <trkpt lat="48.578564" lon="17.183266"><ele>231</ele></trkpt>
+    <trkpt lat="48.578431" lon="17.183504"><ele>230</ele></trkpt>
+    <trkpt lat="48.578129" lon="17.183905"><ele>231</ele></trkpt>
+    <trkpt lat="48.578146" lon="17.183934"><ele>231</ele></trkpt>
+    <trkpt lat="48.578113" lon="17.183978"><ele>231</ele></trkpt>
+    <trkpt lat="48.577209" lon="17.184850"><ele>235</ele></trkpt>
+    <trkpt lat="48.577085" lon="17.185080"><ele>234</ele></trkpt>
+    <trkpt lat="48.576843" lon="17.185309"><ele>236</ele></trkpt>
+    <trkpt lat="48.576835" lon="17.185427"><ele>236</ele></trkpt>
+    <trkpt lat="48.576146" lon="17.185982"><ele>240</ele></trkpt>
+    <trkpt lat="48.575398" lon="17.186358"><ele>242</ele></trkpt>
     <trkpt lat="48.574480" lon="17.186602"><ele>245</ele></trkpt>
-    <trkpt lat="48.574063" lon="17.186596"><ele>247</ele></trkpt>
+    <trkpt lat="48.574170" lon="17.186624"><ele>246</ele></trkpt>
+    <trkpt lat="48.573945" lon="17.186535"><ele>247</ele></trkpt>
+    <trkpt lat="48.573306" lon="17.186130"><ele>242</ele></trkpt>
     <trkpt lat="48.571882" lon="17.185330"><ele>234</ele></trkpt>
     <trkpt lat="48.570512" lon="17.184801"><ele>233</ele></trkpt>
     <trkpt lat="48.569383" lon="17.184612"><ele>234</ele></trkpt>
@@ -397,7 +513,6 @@
     <trkpt lat="48.568081" lon="17.184334"><ele>233</ele></trkpt>
     <trkpt lat="48.567721" lon="17.183873"><ele>231</ele></trkpt>
     <trkpt lat="48.567514" lon="17.183350"><ele>231</ele></trkpt>
-    <trkpt lat="48.567501" lon="17.183244"><ele>231</ele></trkpt>
     <trkpt lat="48.567513" lon="17.182899"><ele>231</ele></trkpt>
     <trkpt lat="48.567695" lon="17.181966"><ele>232</ele></trkpt>
     <trkpt lat="48.567635" lon="17.181698"><ele>235</ele></trkpt>
@@ -409,11 +524,9 @@
     <trkpt lat="48.564745" lon="17.176782"><ele>231</ele></trkpt>
     <trkpt lat="48.563589" lon="17.174706"><ele>236</ele></trkpt>
     <trkpt lat="48.562847" lon="17.174347"><ele>233</ele></trkpt>
-    <trkpt lat="48.562626" lon="17.174183"><ele>231</ele></trkpt>
     <trkpt lat="48.562480" lon="17.174026"><ele>230</ele></trkpt>
     <trkpt lat="48.562365" lon="17.173796"><ele>229</ele></trkpt>
     <trkpt lat="48.562316" lon="17.173195"><ele>232</ele></trkpt>
-    <trkpt lat="48.562132" lon="17.172445"><ele>235</ele></trkpt>
     <trkpt lat="48.562069" lon="17.172198"><ele>233</ele></trkpt>
     <trkpt lat="48.561822" lon="17.171674"><ele>235</ele></trkpt>
     <trkpt lat="48.561626" lon="17.170854"><ele>231</ele></trkpt>
@@ -454,7 +567,7 @@
     <trkpt lat="48.554731" lon="17.149662"><ele>233</ele></trkpt>
     <trkpt lat="48.554895" lon="17.149516"><ele>233</ele></trkpt>
     <trkpt lat="48.555367" lon="17.149373"><ele>234</ele></trkpt>
-    <trkpt lat="48.554678" lon="17.148200"><ele>231</ele></trkpt>
+    <trkpt lat="48.554500" lon="17.147915"><ele>231</ele></trkpt>
     <trkpt lat="48.554085" lon="17.147300"><ele>233</ele></trkpt>
     <trkpt lat="48.553012" lon="17.146119"><ele>226</ele></trkpt>
     <trkpt lat="48.551408" lon="17.144144"><ele>236</ele></trkpt>
@@ -476,7 +589,7 @@
     <trkpt lat="48.551408" lon="17.144144"><ele>236</ele></trkpt>
     <trkpt lat="48.553012" lon="17.146119"><ele>226</ele></trkpt>
     <trkpt lat="48.554085" lon="17.147300"><ele>233</ele></trkpt>
-    <trkpt lat="48.554678" lon="17.148200"><ele>231</ele></trkpt>
+    <trkpt lat="48.554500" lon="17.147915"><ele>231</ele></trkpt>
     <trkpt lat="48.555367" lon="17.149373"><ele>234</ele></trkpt>
     <trkpt lat="48.554895" lon="17.149516"><ele>233</ele></trkpt>
     <trkpt lat="48.554731" lon="17.149662"><ele>233</ele></trkpt>
@@ -517,11 +630,9 @@
     <trkpt lat="48.561626" lon="17.170854"><ele>231</ele></trkpt>
     <trkpt lat="48.561822" lon="17.171674"><ele>235</ele></trkpt>
     <trkpt lat="48.562069" lon="17.172198"><ele>233</ele></trkpt>
-    <trkpt lat="48.562132" lon="17.172445"><ele>235</ele></trkpt>
     <trkpt lat="48.562316" lon="17.173195"><ele>232</ele></trkpt>
     <trkpt lat="48.562365" lon="17.173796"><ele>229</ele></trkpt>
     <trkpt lat="48.562480" lon="17.174026"><ele>230</ele></trkpt>
-    <trkpt lat="48.562626" lon="17.174183"><ele>231</ele></trkpt>
     <trkpt lat="48.562847" lon="17.174347"><ele>233</ele></trkpt>
     <trkpt lat="48.563589" lon="17.174706"><ele>236</ele></trkpt>
     <trkpt lat="48.564745" lon="17.176782"><ele>231</ele></trkpt>
@@ -533,7 +644,6 @@
     <trkpt lat="48.567635" lon="17.181698"><ele>235</ele></trkpt>
     <trkpt lat="48.567695" lon="17.181966"><ele>232</ele></trkpt>
     <trkpt lat="48.567513" lon="17.182899"><ele>231</ele></trkpt>
-    <trkpt lat="48.567501" lon="17.183244"><ele>231</ele></trkpt>
     <trkpt lat="48.567514" lon="17.183350"><ele>231</ele></trkpt>
     <trkpt lat="48.567721" lon="17.183873"><ele>231</ele></trkpt>
     <trkpt lat="48.568081" lon="17.184334"><ele>233</ele></trkpt>
@@ -544,15 +654,119 @@
     <trkpt lat="48.569383" lon="17.184612"><ele>234</ele></trkpt>
     <trkpt lat="48.570512" lon="17.184801"><ele>233</ele></trkpt>
     <trkpt lat="48.571882" lon="17.185330"><ele>234</ele></trkpt>
-    <trkpt lat="48.574063" lon="17.186596"><ele>247</ele></trkpt>
+    <trkpt lat="48.573306" lon="17.186130"><ele>242</ele></trkpt>
+    <trkpt lat="48.573945" lon="17.186535"><ele>247</ele></trkpt>
+    <trkpt lat="48.574170" lon="17.186624"><ele>246</ele></trkpt>
     <trkpt lat="48.574480" lon="17.186602"><ele>245</ele></trkpt>
-    <trkpt lat="48.574335" lon="17.186948"><ele>244</ele></trkpt>
-    <trkpt lat="48.576067" lon="17.190866"><ele>240</ele></trkpt>
-    <trkpt lat="48.576382" lon="17.191119"><ele>241</ele></trkpt>
-    <trkpt lat="48.575713" lon="17.192800"><ele>238</ele></trkpt>
-    <trkpt lat="48.575462" lon="17.193617"><ele>237</ele></trkpt>
-    <trkpt lat="48.572738" lon="17.210489"><ele>238</ele></trkpt>
-    <trkpt lat="48.572587" lon="17.211145"><ele>237</ele></trkpt>
-    <trkpt lat="48.572434" lon="17.211595"><ele>238</ele></trkpt>
+    <trkpt lat="48.575398" lon="17.186358"><ele>242</ele></trkpt>
+    <trkpt lat="48.576146" lon="17.185982"><ele>240</ele></trkpt>
+    <trkpt lat="48.576835" lon="17.185427"><ele>236</ele></trkpt>
+    <trkpt lat="48.576843" lon="17.185309"><ele>236</ele></trkpt>
+    <trkpt lat="48.577085" lon="17.185080"><ele>234</ele></trkpt>
+    <trkpt lat="48.577209" lon="17.184850"><ele>235</ele></trkpt>
+    <trkpt lat="48.578113" lon="17.183978"><ele>231</ele></trkpt>
+    <trkpt lat="48.578146" lon="17.183934"><ele>231</ele></trkpt>
+    <trkpt lat="48.578129" lon="17.183905"><ele>231</ele></trkpt>
+    <trkpt lat="48.578431" lon="17.183504"><ele>230</ele></trkpt>
+    <trkpt lat="48.578564" lon="17.183266"><ele>231</ele></trkpt>
+    <trkpt lat="48.578665" lon="17.183446"><ele>231</ele></trkpt>
+    <trkpt lat="48.578823" lon="17.183266"><ele>230</ele></trkpt>
+    <trkpt lat="48.578955" lon="17.183488"><ele>230</ele></trkpt>
+    <trkpt lat="48.580437" lon="17.181469"><ele>225</ele></trkpt>
+    <trkpt lat="48.581343" lon="17.180430"><ele>221</ele></trkpt>
+    <trkpt lat="48.581956" lon="17.179796"><ele>220</ele></trkpt>
+    <trkpt lat="48.582110" lon="17.179728"><ele>220</ele></trkpt>
+    <trkpt lat="48.582324" lon="17.179716"><ele>220</ele></trkpt>
+    <trkpt lat="48.582433" lon="17.179771"><ele>219</ele></trkpt>
+    <trkpt lat="48.582938" lon="17.180288"><ele>220</ele></trkpt>
+    <trkpt lat="48.582969" lon="17.180182"><ele>220</ele></trkpt>
+    <trkpt lat="48.583116" lon="17.180293"><ele>220</ele></trkpt>
+    <trkpt lat="48.583157" lon="17.180232"><ele>220</ele></trkpt>
+    <trkpt lat="48.583598" lon="17.179950"><ele>220</ele></trkpt>
+    <trkpt lat="48.584705" lon="17.179322"><ele>218</ele></trkpt>
+    <trkpt lat="48.587973" lon="17.177549"><ele>224</ele></trkpt>
+    <trkpt lat="48.588903" lon="17.176974"><ele>229</ele></trkpt>
+    <trkpt lat="48.589510" lon="17.176413"><ele>219</ele></trkpt>
+    <trkpt lat="48.589846" lon="17.176222"><ele>221</ele></trkpt>
+    <trkpt lat="48.591059" lon="17.175839"><ele>213</ele></trkpt>
+    <trkpt lat="48.591579" lon="17.175788"><ele>212</ele></trkpt>
+    <trkpt lat="48.592063" lon="17.175570"><ele>217</ele></trkpt>
+    <trkpt lat="48.592354" lon="17.175387"><ele>217</ele></trkpt>
+    <trkpt lat="48.593111" lon="17.175142"><ele>216</ele></trkpt>
+    <trkpt lat="48.594402" lon="17.174902"><ele>222</ele></trkpt>
+    <trkpt lat="48.594779" lon="17.174689"><ele>222</ele></trkpt>
+    <trkpt lat="48.595330" lon="17.174514"><ele>222</ele></trkpt>
+    <trkpt lat="48.596111" lon="17.174194"><ele>224</ele></trkpt>
+    <trkpt lat="48.597035" lon="17.174150"><ele>220</ele></trkpt>
+    <trkpt lat="48.597608" lon="17.174063"><ele>220</ele></trkpt>
+    <trkpt lat="48.597803" lon="17.174200"><ele>221</ele></trkpt>
+    <trkpt lat="48.598133" lon="17.174819"><ele>220</ele></trkpt>
+    <trkpt lat="48.598276" lon="17.174951"><ele>222</ele></trkpt>
+    <trkpt lat="48.598469" lon="17.174979"><ele>223</ele></trkpt>
+    <trkpt lat="48.599429" lon="17.174662"><ele>223</ele></trkpt>
+    <trkpt lat="48.599898" lon="17.174471"><ele>209</ele></trkpt>
+    <trkpt lat="48.600226" lon="17.174284"><ele>204</ele></trkpt>
+    <trkpt lat="48.600608" lon="17.174221"><ele>204</ele></trkpt>
+    <trkpt lat="48.601054" lon="17.174082"><ele>204</ele></trkpt>
+    <trkpt lat="48.602016" lon="17.173636"><ele>204</ele></trkpt>
+    <trkpt lat="48.602347" lon="17.173591"><ele>204</ele></trkpt>
+    <trkpt lat="48.602748" lon="17.173475"><ele>207</ele></trkpt>
+    <trkpt lat="48.603109" lon="17.173538"><ele>219</ele></trkpt>
+    <trkpt lat="48.605075" lon="17.172902"><ele>219</ele></trkpt>
+    <trkpt lat="48.605890" lon="17.172724"><ele>212</ele></trkpt>
+    <trkpt lat="48.606532" lon="17.172826"><ele>211</ele></trkpt>
+    <trkpt lat="48.607139" lon="17.173214"><ele>215</ele></trkpt>
+    <trkpt lat="48.607411" lon="17.173252"><ele>215</ele></trkpt>
+    <trkpt lat="48.607810" lon="17.172815"><ele>217</ele></trkpt>
+    <trkpt lat="48.608748" lon="17.172393"><ele>216</ele></trkpt>
+    <trkpt lat="48.610483" lon="17.171138"><ele>207</ele></trkpt>
+    <trkpt lat="48.610885" lon="17.170926"><ele>207</ele></trkpt>
+    <trkpt lat="48.611232" lon="17.170831"><ele>205</ele></trkpt>
+    <trkpt lat="48.611759" lon="17.170511"><ele>202</ele></trkpt>
+    <trkpt lat="48.612351" lon="17.170098"><ele>201</ele></trkpt>
+    <trkpt lat="48.612630" lon="17.169843"><ele>205</ele></trkpt>
+    <trkpt lat="48.613815" lon="17.168922"><ele>203</ele></trkpt>
+    <trkpt lat="48.614189" lon="17.168904"><ele>204</ele></trkpt>
+    <trkpt lat="48.615086" lon="17.168731"><ele>202</ele></trkpt>
+    <trkpt lat="48.615561" lon="17.168703"><ele>197</ele></trkpt>
+    <trkpt lat="48.616275" lon="17.168762"><ele>195</ele></trkpt>
+    <trkpt lat="48.616682" lon="17.168717"><ele>195</ele></trkpt>
+    <trkpt lat="48.617264" lon="17.168738"><ele>195</ele></trkpt>
+    <trkpt lat="48.617524" lon="17.168689"><ele>195</ele></trkpt>
+    <trkpt lat="48.618137" lon="17.168472"><ele>192</ele></trkpt>
+    <trkpt lat="48.618709" lon="17.168049"><ele>191</ele></trkpt>
+    <trkpt lat="48.619124" lon="17.167597"><ele>194</ele></trkpt>
+    <trkpt lat="48.619664" lon="17.167225"><ele>197</ele></trkpt>
+    <trkpt lat="48.620556" lon="17.166529"><ele>192</ele></trkpt>
+    <trkpt lat="48.621394" lon="17.166019"><ele>194</ele></trkpt>
+    <trkpt lat="48.622188" lon="17.165420"><ele>204</ele></trkpt>
+    <trkpt lat="48.622710" lon="17.165132"><ele>199</ele></trkpt>
+    <trkpt lat="48.623792" lon="17.164761"><ele>191</ele></trkpt>
+    <trkpt lat="48.624283" lon="17.164950"><ele>191</ele></trkpt>
+    <trkpt lat="48.624749" lon="17.164939"><ele>192</ele></trkpt>
+    <trkpt lat="48.625044" lon="17.164818"><ele>190</ele></trkpt>
+    <trkpt lat="48.625461" lon="17.164378"><ele>192</ele></trkpt>
+    <trkpt lat="48.625681" lon="17.164309"><ele>188</ele></trkpt>
+    <trkpt lat="48.625841" lon="17.164184"><ele>186</ele></trkpt>
+    <trkpt lat="48.626048" lon="17.163920"><ele>184</ele></trkpt>
+    <trkpt lat="48.626215" lon="17.163610"><ele>183</ele></trkpt>
+    <trkpt lat="48.626487" lon="17.163287"><ele>185</ele></trkpt>
+    <trkpt lat="48.627385" lon="17.162797"><ele>191</ele></trkpt>
+    <trkpt lat="48.628108" lon="17.162464"><ele>189</ele></trkpt>
+    <trkpt lat="48.628517" lon="17.162014"><ele>194</ele></trkpt>
+    <trkpt lat="48.628986" lon="17.161668"><ele>187</ele></trkpt>
+    <trkpt lat="48.629391" lon="17.161237"><ele>186</ele></trkpt>
+    <trkpt lat="48.631256" lon="17.159529"><ele>179</ele></trkpt>
+    <trkpt lat="48.633165" lon="17.157977"><ele>177</ele></trkpt>
+    <trkpt lat="48.633144" lon="17.157915"><ele>177</ele></trkpt>
+    <trkpt lat="48.634634" lon="17.156438"><ele>176</ele></trkpt>
+    <trkpt lat="48.635237" lon="17.155656"><ele>177</ele></trkpt>
+    <trkpt lat="48.636132" lon="17.154297"><ele>177</ele></trkpt>
+    <trkpt lat="48.636304" lon="17.154591"><ele>176</ele></trkpt>
+    <trkpt lat="48.636718" lon="17.154195"><ele>174</ele></trkpt>
+    <trkpt lat="48.636804" lon="17.154175"><ele>175</ele></trkpt>
+    <trkpt lat="48.636811" lon="17.154114"><ele>174</ele></trkpt>
+    <trkpt lat="48.636902" lon="17.154032"><ele>174</ele></trkpt>
+    <trkpt lat="48.637116" lon="17.153999"><ele>174</ele></trkpt>
   </trkseg></trk>
 </gpx>

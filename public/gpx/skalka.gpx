@@ -130,18 +130,17 @@
   </trkseg></trk>
   <trk><name>Skalka (Turie)</name><desc>skalka-martinske-hole-chaty-ina-cesta</desc><trkseg>
     <trkpt lat="49.094479" lon="18.833898"><ele>1261</ele></trkpt>
-    <trkpt lat="49.094200" lon="18.833633"><ele>1266</ele></trkpt>
-    <trkpt lat="49.093970" lon="18.833305"><ele>1268</ele></trkpt>
+    <trkpt lat="49.094108" lon="18.833514"><ele>1267</ele></trkpt>
     <trkpt lat="49.093858" lon="18.833093"><ele>1271</ele></trkpt>
-    <trkpt lat="49.093707" lon="18.832481"><ele>1274</ele></trkpt>
-    <trkpt lat="49.093756" lon="18.832201"><ele>1280</ele></trkpt>
-    <trkpt lat="49.093862" lon="18.832049"><ele>1286</ele></trkpt>
-    <trkpt lat="49.093877" lon="18.831660"><ele>1291</ele></trkpt>
-    <trkpt lat="49.093913" lon="18.831495"><ele>1294</ele></trkpt>
-    <trkpt lat="49.094076" lon="18.831052"><ele>1302</ele></trkpt>
-    <trkpt lat="49.093740" lon="18.830247"><ele>1312</ele></trkpt>
-    <trkpt lat="49.093588" lon="18.829530"><ele>1321</ele></trkpt>
-    <trkpt lat="49.093748" lon="18.829435"><ele>1327</ele></trkpt>
+    <trkpt lat="49.093667" lon="18.832355"><ele>1274</ele></trkpt>
+    <trkpt lat="49.093410" lon="18.831843"><ele>1280</ele></trkpt>
+    <trkpt lat="49.093002" lon="18.831302"><ele>1287</ele></trkpt>
+    <trkpt lat="49.092550" lon="18.830881"><ele>1281</ele></trkpt>
+    <trkpt lat="49.092811" lon="18.830479"><ele>1287</ele></trkpt>
+    <trkpt lat="49.092945" lon="18.830181"><ele>1298</ele></trkpt>
+    <trkpt lat="49.093147" lon="18.829965"><ele>1307</ele></trkpt>
+    <trkpt lat="49.093297" lon="18.829736"><ele>1312</ele></trkpt>
+    <trkpt lat="49.093452" lon="18.829671"><ele>1316</ele></trkpt>
     <trkpt lat="49.093819" lon="18.829343"><ele>1330</ele></trkpt>
     <trkpt lat="49.093850" lon="18.829107"><ele>1334</ele></trkpt>
     <trkpt lat="49.093833" lon="18.829000"><ele>1335</ele></trkpt>
@@ -169,8 +168,7 @@
     <trkpt lat="49.099137" lon="18.820076"><ele>1431</ele></trkpt>
     <trkpt lat="49.099172" lon="18.819950"><ele>1430</ele></trkpt>
     <trkpt lat="49.099428" lon="18.819690"><ele>1428</ele></trkpt>
-    <trkpt lat="49.099469" lon="18.819516"><ele>1429</ele></trkpt>
-    <trkpt lat="49.099444" lon="18.819041"><ele>1432</ele></trkpt>
+    <trkpt lat="49.099476" lon="18.819333"><ele>1430</ele></trkpt>
     <trkpt lat="49.099391" lon="18.818700"><ele>1434</ele></trkpt>
     <trkpt lat="49.099307" lon="18.818413"><ele>1435</ele></trkpt>
     <trkpt lat="49.099228" lon="18.818271"><ele>1436</ele></trkpt>
@@ -258,8 +256,7 @@
     <trkpt lat="49.099228" lon="18.818271"><ele>1436</ele></trkpt>
     <trkpt lat="49.099307" lon="18.818413"><ele>1435</ele></trkpt>
     <trkpt lat="49.099391" lon="18.818700"><ele>1434</ele></trkpt>
-    <trkpt lat="49.099444" lon="18.819041"><ele>1432</ele></trkpt>
-    <trkpt lat="49.099469" lon="18.819516"><ele>1429</ele></trkpt>
+    <trkpt lat="49.099476" lon="18.819333"><ele>1430</ele></trkpt>
     <trkpt lat="49.099428" lon="18.819690"><ele>1428</ele></trkpt>
     <trkpt lat="49.099172" lon="18.819950"><ele>1430</ele></trkpt>
     <trkpt lat="49.099137" lon="18.820076"><ele>1431</ele></trkpt>
@@ -287,18 +284,17 @@
     <trkpt lat="49.093833" lon="18.829000"><ele>1335</ele></trkpt>
     <trkpt lat="49.093850" lon="18.829107"><ele>1334</ele></trkpt>
     <trkpt lat="49.093819" lon="18.829343"><ele>1330</ele></trkpt>
-    <trkpt lat="49.093748" lon="18.829435"><ele>1327</ele></trkpt>
-    <trkpt lat="49.093588" lon="18.829530"><ele>1321</ele></trkpt>
-    <trkpt lat="49.093740" lon="18.830247"><ele>1312</ele></trkpt>
-    <trkpt lat="49.094076" lon="18.831052"><ele>1302</ele></trkpt>
-    <trkpt lat="49.093913" lon="18.831495"><ele>1294</ele></trkpt>
-    <trkpt lat="49.093877" lon="18.831660"><ele>1291</ele></trkpt>
-    <trkpt lat="49.093862" lon="18.832049"><ele>1286</ele></trkpt>
-    <trkpt lat="49.093756" lon="18.832201"><ele>1280</ele></trkpt>
-    <trkpt lat="49.093707" lon="18.832481"><ele>1274</ele></trkpt>
+    <trkpt lat="49.093452" lon="18.829671"><ele>1316</ele></trkpt>
+    <trkpt lat="49.093297" lon="18.829736"><ele>1312</ele></trkpt>
+    <trkpt lat="49.093147" lon="18.829965"><ele>1307</ele></trkpt>
+    <trkpt lat="49.092945" lon="18.830181"><ele>1298</ele></trkpt>
+    <trkpt lat="49.092811" lon="18.830479"><ele>1287</ele></trkpt>
+    <trkpt lat="49.092550" lon="18.830881"><ele>1281</ele></trkpt>
+    <trkpt lat="49.093002" lon="18.831302"><ele>1287</ele></trkpt>
+    <trkpt lat="49.093410" lon="18.831843"><ele>1280</ele></trkpt>
+    <trkpt lat="49.093667" lon="18.832355"><ele>1274</ele></trkpt>
     <trkpt lat="49.093858" lon="18.833093"><ele>1271</ele></trkpt>
-    <trkpt lat="49.093970" lon="18.833305"><ele>1268</ele></trkpt>
-    <trkpt lat="49.094200" lon="18.833633"><ele>1266</ele></trkpt>
+    <trkpt lat="49.094108" lon="18.833514"><ele>1267</ele></trkpt>
     <trkpt lat="49.094479" lon="18.833898"><ele>1261</ele></trkpt>
   </trkseg></trk>
   <trk><name>Skalka (Turie)</name><desc>skalka-pod-zelezom</desc><trkseg>

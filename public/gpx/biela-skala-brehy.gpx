@@ -2,11 +2,18 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Biela skala (Brehy)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Biela skala (Brehy)</name><desc>biela-skala-brehy</desc><trkseg>
-    <trkpt lat="48.407103" lon="18.650324"><ele>202</ele></trkpt>
-    <trkpt lat="48.407123" lon="18.650433"><ele>203</ele></trkpt>
-    <trkpt lat="48.407092" lon="18.650450"><ele>203</ele></trkpt>
-    <trkpt lat="48.407018" lon="18.650240"><ele>202</ele></trkpt>
-    <trkpt lat="48.406509" lon="18.650605"><ele>205</ele></trkpt>
+    <trkpt lat="48.407104" lon="18.650293"><ele>202</ele></trkpt>
+    <trkpt lat="48.407145" lon="18.650218"><ele>202</ele></trkpt>
+    <trkpt lat="48.407459" lon="18.650034"><ele>203</ele></trkpt>
+    <trkpt lat="48.407424" lon="18.649928"><ele>203</ele></trkpt>
+    <trkpt lat="48.407100" lon="18.650102"><ele>203</ele></trkpt>
+    <trkpt lat="48.407035" lon="18.650075"><ele>203</ele></trkpt>
+    <trkpt lat="48.406995" lon="18.649999"><ele>203</ele></trkpt>
+    <trkpt lat="48.406917" lon="18.650060"><ele>203</ele></trkpt>
+    <trkpt lat="48.406932" lon="18.650202"><ele>202</ele></trkpt>
+    <trkpt lat="48.406669" lon="18.650410"><ele>204</ele></trkpt>
+    <trkpt lat="48.406689" lon="18.650454"><ele>204</ele></trkpt>
+    <trkpt lat="48.406405" lon="18.650734"><ele>205</ele></trkpt>
     <trkpt lat="48.405343" lon="18.652275"><ele>208</ele></trkpt>
     <trkpt lat="48.405741" lon="18.652910"><ele>216</ele></trkpt>
     <trkpt lat="48.405900" lon="18.653224"><ele>224</ele></trkpt>
@@ -124,25 +131,31 @@
     <trkpt lat="48.405900" lon="18.653224"><ele>224</ele></trkpt>
     <trkpt lat="48.405741" lon="18.652910"><ele>216</ele></trkpt>
     <trkpt lat="48.405343" lon="18.652275"><ele>208</ele></trkpt>
-    <trkpt lat="48.406509" lon="18.650605"><ele>205</ele></trkpt>
-    <trkpt lat="48.407018" lon="18.650240"><ele>202</ele></trkpt>
-    <trkpt lat="48.407092" lon="18.650450"><ele>203</ele></trkpt>
-    <trkpt lat="48.407123" lon="18.650433"><ele>203</ele></trkpt>
-    <trkpt lat="48.407103" lon="18.650324"><ele>202</ele></trkpt>
+    <trkpt lat="48.406405" lon="18.650734"><ele>205</ele></trkpt>
+    <trkpt lat="48.406689" lon="18.650454"><ele>204</ele></trkpt>
+    <trkpt lat="48.406669" lon="18.650410"><ele>204</ele></trkpt>
+    <trkpt lat="48.406932" lon="18.650202"><ele>202</ele></trkpt>
+    <trkpt lat="48.406917" lon="18.650060"><ele>203</ele></trkpt>
+    <trkpt lat="48.406995" lon="18.649999"><ele>203</ele></trkpt>
+    <trkpt lat="48.407035" lon="18.650075"><ele>203</ele></trkpt>
+    <trkpt lat="48.407100" lon="18.650102"><ele>203</ele></trkpt>
+    <trkpt lat="48.407424" lon="18.649928"><ele>203</ele></trkpt>
+    <trkpt lat="48.407459" lon="18.650034"><ele>203</ele></trkpt>
+    <trkpt lat="48.407145" lon="18.650218"><ele>202</ele></trkpt>
+    <trkpt lat="48.407104" lon="18.650293"><ele>202</ele></trkpt>
   </trkseg></trk>
   <trk><name>Biela skala (Brehy)</name><desc>biela-skala-brehy-rudno-nad-hronom</desc><trkseg>
     <trkpt lat="48.430865" lon="18.684401"><ele>216</ele></trkpt>
     <trkpt lat="48.430797" lon="18.684362"><ele>216</ele></trkpt>
     <trkpt lat="48.430799" lon="18.684463"><ele>216</ele></trkpt>
     <trkpt lat="48.430690" lon="18.684618"><ele>215</ele></trkpt>
-    <trkpt lat="48.430631" lon="18.684523"><ele>216</ele></trkpt>
-    <trkpt lat="48.430571" lon="18.684583"><ele>215</ele></trkpt>
-    <trkpt lat="48.430481" lon="18.684800"><ele>214</ele></trkpt>
-    <trkpt lat="48.430355" lon="18.684631"><ele>215</ele></trkpt>
-    <trkpt lat="48.430146" lon="18.683843"><ele>220</ele></trkpt>
-    <trkpt lat="48.430137" lon="18.683053"><ele>222</ele></trkpt>
-    <trkpt lat="48.430098" lon="18.682826"><ele>222</ele></trkpt>
-    <trkpt lat="48.429607" lon="18.681606"><ele>225</ele></trkpt>
+    <trkpt lat="48.430536" lon="18.684369"><ele>217</ele></trkpt>
+    <trkpt lat="48.430599" lon="18.684267"><ele>217</ele></trkpt>
+    <trkpt lat="48.430223" lon="18.683195"><ele>221</ele></trkpt>
+    <trkpt lat="48.430129" lon="18.683225"><ele>222</ele></trkpt>
+    <trkpt lat="48.430122" lon="18.682904"><ele>222</ele></trkpt>
+    <trkpt lat="48.430048" lon="18.682692"><ele>222</ele></trkpt>
+    <trkpt lat="48.429531" lon="18.681453"><ele>225</ele></trkpt>
     <trkpt lat="48.429449" lon="18.681319"><ele>224</ele></trkpt>
     <trkpt lat="48.429306" lon="18.681234"><ele>225</ele></trkpt>
     <trkpt lat="48.428999" lon="18.681315"><ele>229</ele></trkpt>
@@ -284,14 +297,13 @@
     <trkpt lat="48.428999" lon="18.681315"><ele>229</ele></trkpt>
     <trkpt lat="48.429306" lon="18.681234"><ele>225</ele></trkpt>
     <trkpt lat="48.429449" lon="18.681319"><ele>224</ele></trkpt>
-    <trkpt lat="48.429607" lon="18.681606"><ele>225</ele></trkpt>
-    <trkpt lat="48.430098" lon="18.682826"><ele>222</ele></trkpt>
-    <trkpt lat="48.430137" lon="18.683053"><ele>222</ele></trkpt>
-    <trkpt lat="48.430146" lon="18.683843"><ele>220</ele></trkpt>
-    <trkpt lat="48.430355" lon="18.684631"><ele>215</ele></trkpt>
-    <trkpt lat="48.430481" lon="18.684800"><ele>214</ele></trkpt>
-    <trkpt lat="48.430571" lon="18.684583"><ele>215</ele></trkpt>
-    <trkpt lat="48.430631" lon="18.684523"><ele>216</ele></trkpt>
+    <trkpt lat="48.429531" lon="18.681453"><ele>225</ele></trkpt>
+    <trkpt lat="48.430048" lon="18.682692"><ele>222</ele></trkpt>
+    <trkpt lat="48.430122" lon="18.682904"><ele>222</ele></trkpt>
+    <trkpt lat="48.430129" lon="18.683225"><ele>222</ele></trkpt>
+    <trkpt lat="48.430223" lon="18.683195"><ele>221</ele></trkpt>
+    <trkpt lat="48.430599" lon="18.684267"><ele>217</ele></trkpt>
+    <trkpt lat="48.430536" lon="18.684369"><ele>217</ele></trkpt>
     <trkpt lat="48.430690" lon="18.684618"><ele>215</ele></trkpt>
     <trkpt lat="48.430799" lon="18.684463"><ele>216</ele></trkpt>
     <trkpt lat="48.430797" lon="18.684362"><ele>216</ele></trkpt>

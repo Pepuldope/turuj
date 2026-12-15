@@ -546,7 +546,13 @@
   </trkseg></trk>
   <trk><name>Salatínska kopa</name><desc>salatinska-kopa-pod-spalenou-ina-cesta</desc><trkseg>
     <trkpt lat="49.238660" lon="19.713286"><ele>1036</ele></trkpt>
-    <trkpt lat="49.237838" lon="19.713457"><ele>1037</ele></trkpt>
+    <trkpt lat="49.238726" lon="19.714056"><ele>1031</ele></trkpt>
+    <trkpt lat="49.238155" lon="19.714166"><ele>1033</ele></trkpt>
+    <trkpt lat="49.237916" lon="19.714168"><ele>1035</ele></trkpt>
+    <trkpt lat="49.237889" lon="19.713824"><ele>1034</ele></trkpt>
+    <trkpt lat="49.237743" lon="19.713715"><ele>1035</ele></trkpt>
+    <trkpt lat="49.237681" lon="19.713611"><ele>1036</ele></trkpt>
+    <trkpt lat="49.237544" lon="19.713479"><ele>1037</ele></trkpt>
     <trkpt lat="49.237212" lon="19.713470"><ele>1043</ele></trkpt>
     <trkpt lat="49.237012" lon="19.713556"><ele>1044</ele></trkpt>
     <trkpt lat="49.236865" lon="19.713687"><ele>1045</ele></trkpt>
@@ -1018,7 +1024,13 @@
     <trkpt lat="49.236865" lon="19.713687"><ele>1045</ele></trkpt>
     <trkpt lat="49.237012" lon="19.713556"><ele>1044</ele></trkpt>
     <trkpt lat="49.237212" lon="19.713470"><ele>1043</ele></trkpt>
-    <trkpt lat="49.237838" lon="19.713457"><ele>1037</ele></trkpt>
+    <trkpt lat="49.237544" lon="19.713479"><ele>1037</ele></trkpt>
+    <trkpt lat="49.237681" lon="19.713611"><ele>1036</ele></trkpt>
+    <trkpt lat="49.237743" lon="19.713715"><ele>1035</ele></trkpt>
+    <trkpt lat="49.237889" lon="19.713824"><ele>1034</ele></trkpt>
+    <trkpt lat="49.237916" lon="19.714168"><ele>1035</ele></trkpt>
+    <trkpt lat="49.238155" lon="19.714166"><ele>1033</ele></trkpt>
+    <trkpt lat="49.238726" lon="19.714056"><ele>1031</ele></trkpt>
     <trkpt lat="49.238660" lon="19.713286"><ele>1036</ele></trkpt>
   </trkseg></trk>
 </gpx>

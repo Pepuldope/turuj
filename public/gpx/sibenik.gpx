@@ -104,10 +104,22 @@
   </trkseg></trk>
   <trk><name>Šibeník</name><desc>sibenik-domanovce</desc><trkseg>
     <trkpt lat="48.963210" lon="20.660965"><ele>435</ele></trkpt>
-    <trkpt lat="48.963447" lon="20.661136"><ele>436</ele></trkpt>
-    <trkpt lat="48.963526" lon="20.660617"><ele>436</ele></trkpt>
-    <trkpt lat="48.963622" lon="20.660386"><ele>439</ele></trkpt>
-    <trkpt lat="48.963677" lon="20.660143"><ele>438</ele></trkpt>
+    <trkpt lat="48.963296" lon="20.660998"><ele>435</ele></trkpt>
+    <trkpt lat="48.963365" lon="20.660642"><ele>437</ele></trkpt>
+    <trkpt lat="48.963302" lon="20.660289"><ele>440</ele></trkpt>
+    <trkpt lat="48.963358" lon="20.660097"><ele>439</ele></trkpt>
+    <trkpt lat="48.963380" lon="20.660105"><ele>439</ele></trkpt>
+    <trkpt lat="48.963534" lon="20.659822"><ele>437</ele></trkpt>
+    <trkpt lat="48.963550" lon="20.659666"><ele>437</ele></trkpt>
+    <trkpt lat="48.963492" lon="20.659618"><ele>437</ele></trkpt>
+    <trkpt lat="48.963527" lon="20.659589"><ele>437</ele></trkpt>
+    <trkpt lat="48.963596" lon="20.659644"><ele>437</ele></trkpt>
+    <trkpt lat="48.963699" lon="20.659293"><ele>438</ele></trkpt>
+    <trkpt lat="48.963748" lon="20.659270"><ele>438</ele></trkpt>
+    <trkpt lat="48.963732" lon="20.659181"><ele>438</ele></trkpt>
+    <trkpt lat="48.963752" lon="20.659107"><ele>438</ele></trkpt>
+    <trkpt lat="48.963788" lon="20.659131"><ele>438</ele></trkpt>
+    <trkpt lat="48.963870" lon="20.659097"><ele>438</ele></trkpt>
     <trkpt lat="48.963855" lon="20.659159"><ele>438</ele></trkpt>
     <trkpt lat="48.964871" lon="20.659617"><ele>450</ele></trkpt>
     <trkpt lat="48.965479" lon="20.656620"><ele>462</ele></trkpt>
@@ -307,17 +319,28 @@
     <trkpt lat="48.965479" lon="20.656620"><ele>462</ele></trkpt>
     <trkpt lat="48.964871" lon="20.659617"><ele>450</ele></trkpt>
     <trkpt lat="48.963855" lon="20.659159"><ele>438</ele></trkpt>
-    <trkpt lat="48.963677" lon="20.660143"><ele>438</ele></trkpt>
-    <trkpt lat="48.963622" lon="20.660386"><ele>439</ele></trkpt>
-    <trkpt lat="48.963526" lon="20.660617"><ele>436</ele></trkpt>
-    <trkpt lat="48.963447" lon="20.661136"><ele>436</ele></trkpt>
+    <trkpt lat="48.963870" lon="20.659097"><ele>438</ele></trkpt>
+    <trkpt lat="48.963788" lon="20.659131"><ele>438</ele></trkpt>
+    <trkpt lat="48.963752" lon="20.659107"><ele>438</ele></trkpt>
+    <trkpt lat="48.963732" lon="20.659181"><ele>438</ele></trkpt>
+    <trkpt lat="48.963748" lon="20.659270"><ele>438</ele></trkpt>
+    <trkpt lat="48.963699" lon="20.659293"><ele>438</ele></trkpt>
+    <trkpt lat="48.963596" lon="20.659644"><ele>437</ele></trkpt>
+    <trkpt lat="48.963527" lon="20.659589"><ele>437</ele></trkpt>
+    <trkpt lat="48.963492" lon="20.659618"><ele>437</ele></trkpt>
+    <trkpt lat="48.963550" lon="20.659666"><ele>437</ele></trkpt>
+    <trkpt lat="48.963534" lon="20.659822"><ele>437</ele></trkpt>
+    <trkpt lat="48.963380" lon="20.660105"><ele>439</ele></trkpt>
+    <trkpt lat="48.963358" lon="20.660097"><ele>439</ele></trkpt>
+    <trkpt lat="48.963302" lon="20.660289"><ele>440</ele></trkpt>
+    <trkpt lat="48.963365" lon="20.660642"><ele>437</ele></trkpt>
+    <trkpt lat="48.963296" lon="20.660998"><ele>435</ele></trkpt>
     <trkpt lat="48.963210" lon="20.660965"><ele>435</ele></trkpt>
   </trkseg></trk>
   <trk><name>Šibeník</name><desc>sibenik-harichovce</desc><trkseg>
     <trkpt lat="48.961719" lon="20.581578"><ele>453</ele></trkpt>
-    <trkpt lat="48.961793" lon="20.581650"><ele>453</ele></trkpt>
-    <trkpt lat="48.961736" lon="20.581722"><ele>453</ele></trkpt>
-    <trkpt lat="48.961758" lon="20.581846"><ele>452</ele></trkpt>
+    <trkpt lat="48.962084" lon="20.581991"><ele>452</ele></trkpt>
+    <trkpt lat="48.962039" lon="20.582100"><ele>452</ele></trkpt>
     <trkpt lat="48.962206" lon="20.582268"><ele>453</ele></trkpt>
     <trkpt lat="48.962337" lon="20.582567"><ele>453</ele></trkpt>
     <trkpt lat="48.962366" lon="20.582551"><ele>453</ele></trkpt>
@@ -565,9 +588,8 @@
     <trkpt lat="48.962366" lon="20.582551"><ele>453</ele></trkpt>
     <trkpt lat="48.962337" lon="20.582567"><ele>453</ele></trkpt>
     <trkpt lat="48.962206" lon="20.582268"><ele>453</ele></trkpt>
-    <trkpt lat="48.961758" lon="20.581846"><ele>452</ele></trkpt>
-    <trkpt lat="48.961736" lon="20.581722"><ele>453</ele></trkpt>
-    <trkpt lat="48.961793" lon="20.581650"><ele>453</ele></trkpt>
+    <trkpt lat="48.962039" lon="20.582100"><ele>452</ele></trkpt>
+    <trkpt lat="48.962084" lon="20.581991"><ele>452</ele></trkpt>
     <trkpt lat="48.961719" lon="20.581578"><ele>453</ele></trkpt>
   </trkseg></trk>
 </gpx>

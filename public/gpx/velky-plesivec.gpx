@@ -102,11 +102,11 @@
     <trkpt lat="48.720307" lon="17.762777"><ele>364</ele></trkpt>
     <trkpt lat="48.720097" lon="17.762497"><ele>362</ele></trkpt>
     <trkpt lat="48.719685" lon="17.762444"><ele>361</ele></trkpt>
-    <trkpt lat="48.719337" lon="17.762564"><ele>362</ele></trkpt>
-    <trkpt lat="48.719065" lon="17.762478"><ele>361</ele></trkpt>
-    <trkpt lat="48.719050" lon="17.762163"><ele>364</ele></trkpt>
-    <trkpt lat="48.719003" lon="17.761951"><ele>366</ele></trkpt>
-    <trkpt lat="48.718879" lon="17.761769"><ele>368</ele></trkpt>
+    <trkpt lat="48.719546" lon="17.762490"><ele>362</ele></trkpt>
+    <trkpt lat="48.719317" lon="17.762356"><ele>363</ele></trkpt>
+    <trkpt lat="48.719249" lon="17.762267"><ele>363</ele></trkpt>
+    <trkpt lat="48.719097" lon="17.762231"><ele>364</ele></trkpt>
+    <trkpt lat="48.718951" lon="17.761855"><ele>367</ele></trkpt>
     <trkpt lat="48.718826" lon="17.761743"><ele>367</ele></trkpt>
     <trkpt lat="48.718600" lon="17.761744"><ele>365</ele></trkpt>
     <trkpt lat="48.718368" lon="17.761871"><ele>360</ele></trkpt>
@@ -350,11 +350,11 @@
     <trkpt lat="48.718368" lon="17.761871"><ele>360</ele></trkpt>
     <trkpt lat="48.718600" lon="17.761744"><ele>365</ele></trkpt>
     <trkpt lat="48.718826" lon="17.761743"><ele>367</ele></trkpt>
-    <trkpt lat="48.718879" lon="17.761769"><ele>368</ele></trkpt>
-    <trkpt lat="48.719003" lon="17.761951"><ele>366</ele></trkpt>
-    <trkpt lat="48.719050" lon="17.762163"><ele>364</ele></trkpt>
-    <trkpt lat="48.719065" lon="17.762478"><ele>361</ele></trkpt>
-    <trkpt lat="48.719337" lon="17.762564"><ele>362</ele></trkpt>
+    <trkpt lat="48.718951" lon="17.761855"><ele>367</ele></trkpt>
+    <trkpt lat="48.719097" lon="17.762231"><ele>364</ele></trkpt>
+    <trkpt lat="48.719249" lon="17.762267"><ele>363</ele></trkpt>
+    <trkpt lat="48.719317" lon="17.762356"><ele>363</ele></trkpt>
+    <trkpt lat="48.719546" lon="17.762490"><ele>362</ele></trkpt>
     <trkpt lat="48.719685" lon="17.762444"><ele>361</ele></trkpt>
     <trkpt lat="48.720097" lon="17.762497"><ele>362</ele></trkpt>
     <trkpt lat="48.720307" lon="17.762777"><ele>364</ele></trkpt>
@@ -375,8 +375,12 @@
   </trkseg></trk>
   <trk><name>Veľký Plešivec</name><desc>velky-plesivec-sipkove</desc><trkseg>
     <trkpt lat="48.657243" lon="17.718340"><ele>216</ele></trkpt>
-    <trkpt lat="48.658950" lon="17.718907"><ele>218</ele></trkpt>
-    <trkpt lat="48.659171" lon="17.718922"><ele>218</ele></trkpt>
+    <trkpt lat="48.657492" lon="17.718423"><ele>217</ele></trkpt>
+    <trkpt lat="48.657593" lon="17.718335"><ele>218</ele></trkpt>
+    <trkpt lat="48.658441" lon="17.718713"><ele>218</ele></trkpt>
+    <trkpt lat="48.658954" lon="17.718880"><ele>218</ele></trkpt>
+    <trkpt lat="48.659176" lon="17.718893"><ele>218</ele></trkpt>
+    <trkpt lat="48.659395" lon="17.718829"><ele>218</ele></trkpt>
     <trkpt lat="48.659477" lon="17.718853"><ele>218</ele></trkpt>
     <trkpt lat="48.659867" lon="17.718641"><ele>219</ele></trkpt>
     <trkpt lat="48.661153" lon="17.718153"><ele>224</ele></trkpt>
@@ -616,8 +620,12 @@
     <trkpt lat="48.661153" lon="17.718153"><ele>224</ele></trkpt>
     <trkpt lat="48.659867" lon="17.718641"><ele>219</ele></trkpt>
     <trkpt lat="48.659477" lon="17.718853"><ele>218</ele></trkpt>
-    <trkpt lat="48.659171" lon="17.718922"><ele>218</ele></trkpt>
-    <trkpt lat="48.658950" lon="17.718907"><ele>218</ele></trkpt>
+    <trkpt lat="48.659395" lon="17.718829"><ele>218</ele></trkpt>
+    <trkpt lat="48.659176" lon="17.718893"><ele>218</ele></trkpt>
+    <trkpt lat="48.658954" lon="17.718880"><ele>218</ele></trkpt>
+    <trkpt lat="48.658441" lon="17.718713"><ele>218</ele></trkpt>
+    <trkpt lat="48.657593" lon="17.718335"><ele>218</ele></trkpt>
+    <trkpt lat="48.657492" lon="17.718423"><ele>217</ele></trkpt>
     <trkpt lat="48.657243" lon="17.718340"><ele>216</ele></trkpt>
   </trkseg></trk>
 </gpx>

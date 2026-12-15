@@ -4,9 +4,8 @@
   <trk><name>Žobrák</name><desc>zobrak</desc><trkseg>
     <trkpt lat="49.151996" lon="19.129774"><ele>433</ele></trkpt>
     <trkpt lat="49.152393" lon="19.129778"><ele>435</ele></trkpt>
-    <trkpt lat="49.152409" lon="19.129393"><ele>435</ele></trkpt>
-    <trkpt lat="49.152494" lon="19.129220"><ele>434</ele></trkpt>
-    <trkpt lat="49.152526" lon="19.129048"><ele>434</ele></trkpt>
+    <trkpt lat="49.152482" lon="19.130071"><ele>435</ele></trkpt>
+    <trkpt lat="49.152761" lon="19.130011"><ele>437</ele></trkpt>
     <trkpt lat="49.152670" lon="19.128913"><ele>434</ele></trkpt>
     <trkpt lat="49.152658" lon="19.128402"><ele>432</ele></trkpt>
     <trkpt lat="49.152740" lon="19.128442"><ele>433</ele></trkpt>
@@ -276,9 +275,8 @@
     <trkpt lat="49.152740" lon="19.128442"><ele>433</ele></trkpt>
     <trkpt lat="49.152658" lon="19.128402"><ele>432</ele></trkpt>
     <trkpt lat="49.152670" lon="19.128913"><ele>434</ele></trkpt>
-    <trkpt lat="49.152526" lon="19.129048"><ele>434</ele></trkpt>
-    <trkpt lat="49.152494" lon="19.129220"><ele>434</ele></trkpt>
-    <trkpt lat="49.152409" lon="19.129393"><ele>435</ele></trkpt>
+    <trkpt lat="49.152761" lon="19.130011"><ele>437</ele></trkpt>
+    <trkpt lat="49.152482" lon="19.130071"><ele>435</ele></trkpt>
     <trkpt lat="49.152393" lon="19.129778"><ele>435</ele></trkpt>
     <trkpt lat="49.151996" lon="19.129774"><ele>433</ele></trkpt>
   </trkseg></trk>
