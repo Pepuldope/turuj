@@ -49,3 +49,4 @@ def test_road_with_sidewalk():
     assert road_class(way("tertiary", tags={"sidewalk=both"})) == "sidewalk"
     assert road_class(way("residential", tags={"sidewalk:left=yes"})) == "sidewalk"
     assert road_class(way("tertiary", tags={"sidewalk=no"})) == "tertiary"
+

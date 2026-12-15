@@ -117,6 +117,8 @@ trips:
     marked_road_factor: 0.9
   # Another way to a place is left out when it walks more than this on car roads (and more than the main).
   alt_max_road_m: 1500
+  # a route walking more than this (one way) along a road between villages with no pavement is dropped (Peter 14 Dec 2026)
+  danger_road_max_m: 800
   alt_max_road_share: 0.2
   # a trailhead is a KST guidepost with public parking or a stop nearby
   parking_max_m: 800

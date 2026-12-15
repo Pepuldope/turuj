@@ -664,6 +664,18 @@ class TripBuilder:
             # time limits, so this place keeps the old costs (pipeline/config.yaml walk_cost).
             self.report.setdefault("plain_cost", []).append(dest["name"])
             routes, why = self.routes_to(c.node, dest, c.region, ths, th_nodes, limits=c.limits, plain=True)
+        danger = self.t.get("danger_road_max_m")
+        if danger and routes:
+            # A walk along a road between villages with no pavement is no trip (Peter 14 Dec 2026: "get rid of the
+            # problematic trips which are on dangerous roads"). _road counts there and back.
+            way_m = lambda r: (r.get("_road") or {}).get("tertiary", 0) / (1 if r["route"] == "okruh" else 2)
+            unsafe = [r for r in routes if way_m(r) > danger]
+            if unsafe:
+                self.report.setdefault("danger_road", []).extend(
+                    (dest["name"], r["start"]["name"], int(way_m(r))) for r in unsafe)
+                routes = [r for r in routes if way_m(r) <= danger]
+                if not routes:
+                    return self._reject("only along a road between villages")
         visit_only = False
         if not routes and c.kind in SHORT_MAIN_KINDS and self.capped_routes:
             # Every hike is over the 9-hour cap, but the visit from the car park by the castle or cave is a
