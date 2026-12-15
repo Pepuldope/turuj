@@ -133,8 +133,10 @@
   <trk><name>Chata Kmínek</name><desc>chata-kminek-bumbalka-bus-ina-cesta</desc><trkseg>
     <trkpt lat="49.399162" lon="18.410167"><ele>862</ele></trkpt>
     <trkpt lat="49.399159" lon="18.410338"><ele>861</ele></trkpt>
-    <trkpt lat="49.398968" lon="18.410400"><ele>860</ele></trkpt>
-    <trkpt lat="49.398954" lon="18.411109"><ele>860</ele></trkpt>
+    <trkpt lat="49.398778" lon="18.410468"><ele>859</ele></trkpt>
+    <trkpt lat="49.398715" lon="18.410657"><ele>857</ele></trkpt>
+    <trkpt lat="49.398725" lon="18.411021"><ele>858</ele></trkpt>
+    <trkpt lat="49.398772" lon="18.411103"><ele>858</ele></trkpt>
     <trkpt lat="49.398875" lon="18.411125"><ele>859</ele></trkpt>
     <trkpt lat="49.398546" lon="18.412413"><ele>864</ele></trkpt>
     <trkpt lat="49.398569" lon="18.412498"><ele>865</ele></trkpt>
@@ -288,8 +290,10 @@
     <trkpt lat="49.398569" lon="18.412498"><ele>865</ele></trkpt>
     <trkpt lat="49.398546" lon="18.412413"><ele>864</ele></trkpt>
     <trkpt lat="49.398875" lon="18.411125"><ele>859</ele></trkpt>
-    <trkpt lat="49.398954" lon="18.411109"><ele>860</ele></trkpt>
-    <trkpt lat="49.398968" lon="18.410400"><ele>860</ele></trkpt>
+    <trkpt lat="49.398772" lon="18.411103"><ele>858</ele></trkpt>
+    <trkpt lat="49.398725" lon="18.411021"><ele>858</ele></trkpt>
+    <trkpt lat="49.398715" lon="18.410657"><ele>857</ele></trkpt>
+    <trkpt lat="49.398778" lon="18.410468"><ele>859</ele></trkpt>
     <trkpt lat="49.399159" lon="18.410338"><ele>861</ele></trkpt>
     <trkpt lat="49.399162" lon="18.410167"><ele>862</ele></trkpt>
   </trkseg></trk>
