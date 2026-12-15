@@ -20,8 +20,7 @@ jobs:
           node-version: 22
       - name: Move 14 Dec one-day rows aside
         run: |
-          q() { echo "== $1"; npx -y wrangler@4 d1 execute mountour-visits --remote --json --command "$2" 2>&1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{for(const r of JSON.parse(s))console.log(JSON.stringify(r.results), "changes", r.meta.changes)}catch(e){console.log(s.slice(-800));process.exitCode=1}})'; }
-          q "event_day" "SELECT day, n FROM event_day WHERE day >= '2026-12-10' AND name = 'trip_open' ORDER BY day"
+          q() { echo "== $1"; npx -y wrangler@4 d1 execute mountour-visits --remote --json --command "$2" 2>&1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{for(const r of JSON.parse(s.slice(s.indexOf("[\n")>=0?s.indexOf("[\n"):s.indexOf("["))))console.log(JSON.stringify(r.results), "changes", r.meta.changes)}catch(e){console.log(s.slice(-800));process.exitCode=1}})'; }
           q "before" "SELECT COUNT(*) AS rows, COUNT(DISTINCT visitor) AS visitors FROM visit_day WHERE substr(day,1,7)='2026-12'"
           q "table" "CREATE TABLE IF NOT EXISTS visit_day_excluded (visitor TEXT NOT NULL, day TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, reason TEXT NOT NULL, PRIMARY KEY (visitor, day)) WITHOUT ROWID"
           q "copy" "INSERT OR IGNORE INTO visit_day_excluded (visitor, day, used, reason) SELECT visitor, day, used, 'crawler 2026-12-14' FROM visit_day v WHERE day = '2026-12-14' AND NOT EXISTS (SELECT 1 FROM visit_day o WHERE o.visitor = v.visitor AND o.day <> v.day)"
