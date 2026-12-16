@@ -88,7 +88,9 @@ export function PoiList({
 
   // Unchosen places: "Na trase" first, then "Kúsok bokom". Folded: the first few.
   const free = pois.filter((p) => !stops.has(p.id));
-  const ordered = [...free.filter((p) => p.detour_min === null), ...free.filter((p) => p.detour_min !== null)];
+  // Off the walk, the most popular first (Peter, 16 Dec); places with no popularity keep their order (nearest first).
+  const byPop = (list: Poi[]) => [...list].sort((x, y) => (y.pop ?? -1) - (x.pop ?? -1));
+  const ordered = [...free.filter((p) => p.detour_min === null), ...byPop(free.filter((p) => p.detour_min !== null))];
   const rows = shownRows(ordered.length, all);
   const seen = ordered.filter((_, i) => rows.includes(i));
   // Every unchosen place stays in the list and rolls out or in with "Zobraziť ďalšie" (Peter, 17 Nov), so each row and each
@@ -98,7 +100,7 @@ export function PoiList({
   // Chosen places stay in these lists with a closed row, so the row can roll shut where it was (and open again if it is taken back).
   const onWayOf = (p: Poi) => p.detour_min === null;
   const on = pois.filter(onWayOf);
-  const off = pois.filter((p) => !onWayOf(p));
+  const off = byPop(pois.filter((p) => !onWayOf(p)));
   const word =
     lang === "en" ? (onTotal === 1 ? "place" : "places") : onTotal === 1 ? "miesto" : onTotal < 5 ? "miesta" : "miest";
 

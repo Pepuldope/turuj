@@ -232,6 +232,8 @@ export interface Poi {
   detour_min?: number;
   /** Food places: a restaurant, a café or bar, or a buffet. Absent on trips built before 2026-10-24. */
   food?: FoodKind;
+  /** How well known it is, 0-100, from OpenStreetMap signals (wikidata/wikipedia, a name, marked trails). Absent before 16 Dec 2026. */
+  pop?: number;
 }
 
 export interface TripDetail extends TripSummary {
@@ -282,7 +284,16 @@ export interface RouteBrief {
   ascent_m: number;
   /** The way up as [lon, lat] (the whole loop for "okruh"). */
   up: [number, number][];
+  /** Place of this route among the place's main routes, 1-3 (Peter 16 Dec 2026; absent on files built before). */
+  main_rank?: number;
+  /** What kind of main route it is. */
+  main_kind?: MainKind;
+  /** Short Slovak reason it is a main route (English line in lib/en.ts). */
+  main_why?: string;
 }
+
+/** "tam-a-spat" = there and back, "okruh" = a loop, "bus" = the one to take by bus, "kombinacia" = main sight plus a side one. */
+export type MainKind = "tam-a-spat" | "okruh" | "bus" | "kombinacia";
 
 export interface TripIndex {
   version: number;
