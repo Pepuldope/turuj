@@ -97,7 +97,7 @@ export async function tripFromDb(db: D1Like, slug: string): Promise<TripDetail |
       // "*": detour_min and food arrive with the next full load; until then the columns are simply absent.
       .prepare("SELECT * FROM poi WHERE trip_id = ?1 ORDER BY position")
       .bind(t.id)
-      .all<{ kind: Poi["kind"]; name: string; lat: number; lon: number; osm_ref: string | null; detour_min?: number | null; food?: Poi["food"] | null }>(),
+      .all<{ kind: Poi["kind"]; name: string; lat: number; lon: number; osm_ref: string | null; detour_min?: number | null; food?: Poi["food"] | null; pop?: number | null }>(),
     db.prepare("SELECT rule_id FROM trip_closure WHERE trip_id = ?1 ORDER BY rule_id").bind(t.id).all<{ rule_id: string }>(),
     db
       .prepare(
@@ -175,6 +175,7 @@ export async function tripFromDb(db: D1Like, slug: string): Promise<TripDetail |
       osm: p.osm_ref,
       ...(p.detour_min ? { detour_min: p.detour_min } : {}),
       ...(p.food ? { food: p.food } : {}),
+      ...(p.pop != null ? { pop: p.pop } : {}),
     })),
   };
 }

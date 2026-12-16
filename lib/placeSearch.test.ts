@@ -45,9 +45,12 @@ describe("the published index", () => {
     expect(statSync(path).size).toBeLessThan(1.5 * 1024 * 1024);
   });
 
-  it("knows Železná studnička and Červený most", () => {
+  // Červený most left the index on 16 Dec 2026: with 3 routes a place no Kamzík route starts there any more.
+  it("knows Železná studnička, the places next to it and the Kamzík trip", () => {
     const index = preparePlaces(JSON.parse(readFileSync(path, "utf8")));
     const r = searchPlaces(index, ["zelezna", "studnicka"]);
-    expect([...r.hits, ...r.near].map((h) => h.place.name)).toContain("Červený most");
+    expect(r.hits.map((h) => h.place.name)).toContain("Železná studnička");
+    expect(r.near.length).toBeGreaterThan(0);
+    expect(r.slugs.has("kamzik")).toBe(true);
   });
 });
