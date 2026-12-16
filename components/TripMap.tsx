@@ -73,7 +73,8 @@ const OFFERED = 4;
 /** Other routes in a muted slate: clearly not the walk you picked (that one keeps its trail colour), still easy to see. */
 const OTHER_ROUTE_COLOUR = "#6b7a93";
 /** The KST sign on a marking pin (.mt-pin-mark, 14 px inside its edge): white, the colour, white, each band on whole pixels so it stays crisp on a screen with one pixel per point. "gradient" in it is what the pin's CSS looks for. */
-const markStripe = (colour: string) => `linear-gradient(#fff 0 4px, ${colour} 4px 10px, #fff 10px)`;
+// In shares of the sign's height, so a smaller sign still shows white-colour-white (fixed pixels lost the bottom stripe).
+const markStripe = (colour: string) => `linear-gradient(#fff 0 29%, ${colour} 29% 71%, #fff 71%)`;
 
 /** Closer than this, the car is at the trail: no walking link. */
 const AT_TRAIL_M = 60;
