@@ -570,11 +570,10 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   if (drive.route && driveFitFor !== baseKey) setDriveFitFor(baseKey);
   const fitKey = `${baseKey},${driveFitFor === baseKey}`;
   const bounds = useMemo<BBox | null>(() => {
-    // The place in the middle, zoomed out to show most of its routes (Peter, 12 Dec 2026: the map opened on one
-    // route's box, with the place at its edge and the other routes off the map).
-    const around = aroundGoal(goal, [points, ...others.map((o) => o.points)]);
-    if (around) return around;
+    // The picked route whole and the place, as on the live site; the box round the goal left half the map empty
+    // and cut long routes off (Peter, 16 Dec 2026: "the default zoom is way off").
     const pts: [number, number][] = [];
+    if (goal) pts.push(pair(goal));
     if (carStop) pts.push(pair(carStop));
     // The trail itself: switching to another route glides over to it (the others stay drawn around it).
     if (trail.bbox) pts.push(pair(trail.bbox.sw), pair(trail.bbox.ne));
@@ -585,7 +584,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       sw: { lat: Math.min(...lats), lon: Math.min(...lons) },
       ne: { lat: Math.max(...lats), lon: Math.max(...lons) },
     };
-  }, [fitKey, points.length, others.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fitKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The frame a plan step asks for: its own choice and what belongs to it, never closer than the trail's own zoom limit.
   const boundsFor = useCallback(
@@ -593,8 +592,6 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       const pts: LatLng[] = [];
       const corners = (b: BBox | null) => b && pts.push(b.sw, b.ne);
       if (f === "routes") {
-        const around = aroundGoal(goal, [points, ...others.map((o) => o.points)]);
-        if (around) return around;
         corners(trail.bbox);
         for (const o of others) for (const [lat, lon] of o.points) pts.push({ lat, lon });
         if (goal) pts.push(goal);
