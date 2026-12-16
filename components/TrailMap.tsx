@@ -294,8 +294,9 @@ function edgePad(map: MlMap) {
   const w = el.clientWidth;
   const h = el.clientHeight;
   if (w >= 640) return FIT_PADDING;
-  const v = Math.min(20, Math.floor(h / 10));
-  return { top: v, bottom: v, left: 14, right: 14 };
+  // A phone's small map: thin margins, but the top clears the "Celá mapa" button, which covered the top of the trip
+  // (Peter, 16 Dec 2026).
+  return { top: Math.min(52, Math.floor(h / 4)), bottom: Math.min(16, Math.floor(h / 10)), left: 14, right: 14 };
 }
 
 function fit(map: MlMap, b: BBox, duration = 0, padding: FitPadding = FIT_PADDING) {
