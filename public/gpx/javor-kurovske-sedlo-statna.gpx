@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Javor (Petrová)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Javor (Petrová)</name><desc>javor-kurovske-sedlo-statna</desc><trkseg>
+  <metadata><name>Javor (Muszynka)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Javor (Muszynka)</name><desc>javor-kurovske-sedlo-statna</desc><trkseg>
     <trkpt lat="49.374488" lon="21.102584"><ele>684</ele></trkpt>
     <trkpt lat="49.374359" lon="21.102202"><ele>684</ele></trkpt>
     <trkpt lat="49.374359" lon="21.101866"><ele>687</ele></trkpt>

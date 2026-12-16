@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Kopec (Jestice)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Kopec (Jestice)</name><desc>kopec-petrovce-bus</desc><trkseg>
+  <metadata><name>Kopec (Domaháza)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Kopec (Domaháza)</name><desc>kopec-petrovce-bus</desc><trkseg>
     <trkpt lat="48.186723" lon="20.020051"><ele>238</ele></trkpt>
     <trkpt lat="48.187924" lon="20.023238"><ele>236</ele></trkpt>
     <trkpt lat="48.187663" lon="20.023765"><ele>236</ele></trkpt>
