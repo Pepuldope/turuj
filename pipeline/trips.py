@@ -229,6 +229,7 @@ class TripBuilder:
         self.poi_feats = [f for _, f in osm.pois]
         self.poi_kinds = [k for k, _ in osm.pois]
         self._poi_feat = {f.osm: f for _, f in osm.pois}
+        self._place_costs = {}
         self.poi_tree = tree(self.poi_feats)
         self.place_tree = tree(getattr(osm, "places", []))
         self.town_cells = self._town_cells()
@@ -816,6 +817,7 @@ class TripBuilder:
         if not self.t.get("around_target_m"):
             return main
         lim = {**self.t, **(c.limits or {})}
+        self._place_costs = {}  # searches shared by this place's two walks, dropped after
         loop = self.place_walk(hike, c.node, dest, c.region, lim)
         if loop is None:
             # The walk round the place came out only as a figure 8: the plain walk round the top takes its place
@@ -846,6 +848,7 @@ class TripBuilder:
             more["_place"], more["_known"], more["_score"] = True, main.get("_known", 0), c.score
             self._set_slug(more, PENDING)
             main["_others"] = main["_others"] + [more]
+        self._place_costs = {}
         loop["_known"], loop["_score"] = main.get("_known", 0), c.score
         for r in (main, loop):
             for p in r.get("pois", []):
@@ -1329,7 +1332,11 @@ class TripBuilder:
             pts = [car, target] + [p[1] for p in pois]
             preds, dists = {}, {}
             for x in pts:
-                dists[x], preds[x] = g.costs_from(x, limit)
+                # The second walk round the same place (route 3) asks from the same points: reuse the search.
+                key = (int(x), limit)
+                if key not in self._place_costs:
+                    self._place_costs[key] = g.costs_from(x, limit)
+                dists[x], preds[x] = self._place_costs[key]
             if not np.isfinite(dists[car][target]):
                 continue
             name = f.name if f.name and not is_generic_parking(f.name) else (

@@ -226,6 +226,9 @@ trips:
   around_kinds: [vrchol, vyhliadka, chata, roklina, vodopad, pleso, hrad, jaskyna, veza]
   # At most 3 main routes per place, ranked (Peter 16 Dec 2026): trips.py rank_mains
   main_routes_max: 3
+  # Fewer sketches refined and built per walk round a place: the build has a time limit (16 Dec 2026)
+  place_refine: 12
+  place_tries: 12
   around_park_max_m: 1500
   around_below_max_m: 350
   around_reach_max_m: 2500

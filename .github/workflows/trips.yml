@@ -44,7 +44,7 @@ jobs:
   build:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300  # main routes (16 Dec 2026): two walks round each place made the build longer
     # 16 Dec 2026: threads run this by hand on their own branches as a test lab, and a failed check
     # there emailed Peter "Run failed" (11 of 22 failure emails, 2-15 Dec). On a branch other than main
     # a failure no longer fails the run: the steps still stop at the first failure, so nothing is
