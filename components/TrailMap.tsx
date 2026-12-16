@@ -294,9 +294,11 @@ function edgePad(map: MlMap) {
   const el = map.getContainer();
   const w = el.clientWidth;
   const h = el.clientHeight;
-  // A phone's small map: thin margins, or half its height went to padding and the route was a speck (Peter, 16 Dec 2026).
-  const v = w < 640 ? Math.min(20, Math.floor(h / 10)) : Math.min(72, Math.floor(h / 4));
-  const side = w < 640 ? 14 : Math.min(FIT_PADDING, Math.floor(w / 4));
+  // A phone's small map: thin margins, or half its height went to padding and the route was a speck; but the top
+  // clears the "Celá mapa" button, which covered the top of the trip (Peter, 16 Dec 2026).
+  if (w < 640) return { top: Math.min(52, Math.floor(h / 4)), bottom: Math.min(16, Math.floor(h / 10)), left: 14, right: 14 };
+  const v = Math.min(72, Math.floor(h / 4));
+  const side = Math.min(FIT_PADDING, Math.floor(w / 4));
   return { top: v, bottom: v, left: side, right: side };
 }
 

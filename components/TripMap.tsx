@@ -570,10 +570,10 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   if (drive.route && driveFitFor !== baseKey) setDriveFitFor(baseKey);
   const fitKey = `${baseKey},${driveFitFor === baseKey}`;
   const bounds = useMemo<BBox | null>(() => {
-    // The picked route whole and the place, as on the live site; the box round the goal left half the map empty
-    // and cut long routes off (Peter, 16 Dec 2026: "the default zoom is way off").
+    // First load: the place and all of its routes, centred on them (Peter, 16 Dec 2026).
     const pts: [number, number][] = [];
     if (goal) pts.push(pair(goal));
+    for (const o of others) pts.push(...o.points);
     if (carStop) pts.push(pair(carStop));
     // The trail itself: switching to another route glides over to it (the others stay drawn around it).
     if (trail.bbox) pts.push(pair(trail.bbox.sw), pair(trail.bbox.ne));
@@ -592,9 +592,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       const pts: LatLng[] = [];
       const corners = (b: BBox | null) => b && pts.push(b.sw, b.ne);
       if (f === "routes") {
-        // The picked route and the place: with every other route in the frame a long one (Krahule at Skalka) shrank the
-        // picked one to a speck on a phone (Peter, 16 Dec 2026). The others still show where they cross the frame.
+        // Every route of the place, so it opens centred on all of them (Peter, 16 Dec 2026).
         corners(trail.bbox);
+        for (const o of others) for (const [lat, lon] of o.points) pts.push({ lat, lon });
         if (goal) pts.push(goal);
       } else if (f === "day") {
         // Only your day: the picked route's own line and the walk from the car, not the place's box with the
@@ -636,7 +636,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
         ne: { lat: Math.ceil(box.ne.lat * r) / r, lon: Math.ceil(box.ne.lon * r) / r },
       };
     },
-    [trail.bbox, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
+    [trail.bbox, others, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
   );
   const focusBounds = useMemo(() => (focus ? boundsFor(focus) : null), [focus, boundsFor]);
   // Right after a route was picked in the plan (this is that route's page): fit that route, not the whole set (lib/planUi.ts).
