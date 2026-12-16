@@ -275,6 +275,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   const transit = travel === "transit";
   const { start, ready: startReady, picking, setManualStart } = useUserLocation();
   const [selected, setSelected] = useState<string | null>(null);
+  // A trip found by search stands alone on the map (Peter 16 Dec 2026): the other trips come back once it is closed.
+  const [searched, setSearched] = useState<string | null>(null);
+  const alone = searched !== null && searched === selected ? searched : null;
   // The picked trip's other routes to the same place, from its own file.
   const [otherRoutes, setOtherRoutes] = useState<{ slug: string; lines: number[][][] } | null>(null);
   useEffect(() => {
@@ -316,6 +319,18 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     }
   };
   const [preview, setPreview] = useState<Preview | null>(null);
+  // Escape closes a searched trip and brings the other trips back.
+  useEffect(() => {
+    if (!alone) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setSearched(null);
+      setSelected(null);
+      setPreview(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [alone]);
   // Phones: the map is a card in the page; the round button opens it full screen.
   const [fullMap, setFullMap] = useState(false);
   const mapCardRef = useRef<HTMLDivElement>(null);
@@ -602,6 +617,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
       if (!isDesktop) showMapCard();
       if (box) moveMap({ kind: "box", bbox: box, maxZoom: 13 });
       fitAllFor.current = box ? slug : null;
+      setSearched(slug);
       pickTrip(slug);
     },
     [bySlug, tripBox, isDesktop, moveMap, pickTrip, showMapCard]
@@ -853,7 +869,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     <div className="relative h-full w-full" onPointerDownCapture={dropMapHint} onWheelCapture={dropMapHint}>
       <p className="sr-only">{t("Mapa ukazuje tie isté výlety ako zoznam výletov.")}</p>
       <BrowseMap
-        trips={mapTrips}
+        trips={alone ? mapTrips.filter((m) => m.slug === alone) : mapTrips}
         areas={areas}
         outlines={outlines}
         selected={selected}
