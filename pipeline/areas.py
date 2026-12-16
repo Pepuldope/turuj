@@ -83,10 +83,19 @@ def build(trips, country):
         g = unary_union(polys)
         for p in getattr(g, "geoms", [g]):
             (keep.setdefault(rid, []) if p.intersection(sk).area > MIN_PART_M2 else strays).append(p)
+    # An area is one piece: a detached bit of it (Podunajsko's island west of Malé Karpaty, Peter 16 Dec 2026)
+    # joins the neighbour it touches most, like a stray. A bit that touches no other area stays.
+    for rid in list(keep):
+        if len(keep[rid]) > 1:
+            parts = sorted(keep[rid], key=lambda p: -p.area)
+            keep[rid] = parts[:1]
+            strays += parts[1:]
     for p in sorted(strays, key=lambda p: -p.area):
         edge = {rid: unary_union(ps).buffer(1).intersection(p.boundary).length for rid, ps in keep.items()}
         if edge and max(edge.values()) > 0:
             keep[max(edge, key=edge.get)].append(p)
+        elif p.intersection(sk).area > MIN_PART_M2:
+            keep.setdefault(_owner_of(p, by_area), []).append(p)
 
     rids = list(keep)
     # Simplified together, so neighbours keep one shared edge with no slivers between them.
@@ -136,6 +145,11 @@ def write(root):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(fc, ensure_ascii=False, separators=(",", ":")) + "\n")
     return len(fc["features"])
+
+
+def _owner_of(piece, by_area):
+    """The area a piece came from (a detached bit that touches no other area stays with it)."""
+    return max(by_area, key=lambda r: unary_union(by_area[r]).intersection(piece).area)
 
 
 def main(argv=None):

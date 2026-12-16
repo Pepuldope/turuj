@@ -454,6 +454,8 @@ export const EN: Record<string, string> = {
   "Okruh popri tom najlepšom v okolí": "A loop past the best nearby",
   "Dá sa autobusom či vlakom": "Reachable by bus or train",
   "Aj s ďalším miestom cestou": "Takes in another place on the way",
+  "Kratšia možnosť": "A shorter option",
+  "Dlhšia možnosť": "A longer option",
   "Menej do kopca": "Less climbing",
   "Iná cesta": "Other route",
   "Okruh": "Loop",

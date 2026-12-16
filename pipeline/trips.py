@@ -818,9 +818,34 @@ class TripBuilder:
         lim = {**self.t, **(c.limits or {})}
         loop = self.place_walk(hike, c.node, dest, c.region, lim)
         if loop is None:
+            # The walk round the place came out only as a figure 8: the plain walk round the top takes its place
+            # as route 1 where it is an outing of its own (Peter 16 Dec 2026, Skalka).
+            top = [r for r in main.get("_others", []) if r.get("_loop") and r["duration_min"] >= self.t.get("short_main_min_min", 60)]
+            if getattr(self, "_fig8_only", False) and top and not self.main_start.get(dest["osm"]) \
+                    and dest["kind"] not in STRAIGHT_FIRST_KINDS and not main.get("_short"):
+                best = max(top, key=lambda r: r["duration_min"])
+                best["_others"] = [main] + [r for r in main.pop("_others") if r is not best]
+                self._set_slug(best, main["slug"])
+                self._set_slug(main, PENDING)
+                best["_known"], best["_score"] = main.get("_known", 0), c.score
+                best.pop("_loop", None)
+                self.report.setdefault("fig8_top", []).append(dest["name"])
+                return best
             return main
         loop.pop("_around", None)
         loop["_place"] = True
+        # A second walk past other sights (another peak nearby: Peter 16 Dec 2026, Skalka) for route 3.
+        seen = set(loop.get("_sights") or ())
+        # It may run longer: route 3 is for a walking time 1 and 2 leave open.
+        more = self.place_walk(hike, c.node, dest, c.region, {**lim, "around_max_min": self.t.get("third_max_min", 300)},
+                               exclude=seen) if seen else None
+        if more is not None and not self._distinct([loop], [more]):
+            more = None
+        if more is not None:
+            more.pop("_around", None)
+            more["_place"], more["_known"], more["_score"] = True, main.get("_known", 0), c.score
+            self._set_slug(more, PENDING)
+            main["_others"] = main["_others"] + [more]
         loop["_known"], loop["_score"] = main.get("_known", 0), c.score
         for r in (main, loop):
             for p in r.get("pois", []):
@@ -871,8 +896,18 @@ class TripBuilder:
             three = max(combo, key=self.route_pop) if combo else None
             if three is not None:
                 three["main_kind"] = "kombinacia"
+            else:
+                # No bus and nothing on the way: a normal route for a walking time 1 and 2 leave open, loop or
+                # straight (Peter 16 Dec 2026, Skalka: the walk round the top, the hike from the village, and a
+                # third to the peak north of it). Not one within half an hour of either.
+                gap = lambda r: min(abs(r["duration_min"] - main["duration_min"]), abs(r["duration_min"] - two["duration_min"]))
+                open_ = [r for r in left if gap(r) >= self.t.get("third_gap_min", 30)]
+                three = max(open_, key=lambda r: (self.route_pop(r) + gap(r) / 6)) if open_ else None
+                if three is not None:
+                    three["main_kind"] = kind(three)
+                    three["_why"] = "Kratšia možnosť" if three["duration_min"] < main["duration_min"] else "Dlhšia možnosť"
         if three is not None:
-            three["main_rank"], three["main_why"] = 3, MAIN_WHY[three["main_kind"]]
+            three["main_rank"], three["main_why"] = 3, three.pop("_why", None) or MAIN_WHY[three["main_kind"]]
             kept.append(three)
         return kept
 
@@ -1234,24 +1269,25 @@ class TripBuilder:
             return trip
         return None
 
-    def place_walk(self, main, target, dest, region, lim):
+    def place_walk(self, main, target, dest, region, lim, exclude=()):
         """A walk round a place that strings together the sights near it (Peter 12 Dec 2026: "go around some pois at
         the destination, things like rivers, watch towers, cliffs or views"): from a car park by the place, through the
         goal and up to two other sights within reach, out one way and back another, preferring paths beside water.
         Scored on the sights it passes, metres beside water, car-road metres and doubling back; the plain walk round
         the top (loop_walk with around_ settings) competes as one candidate. None when nothing scores."""
         t, g = self.t, self.g
+        self._fig8_only = False
         if dest["kind"] not in set(t.get("around_kinds") or ()) or self.dem is None:
             return None
         cands = []
-        plain = self.loop_walk(main, target, dest, region, lim, pre="around_")
+        plain = None if exclude else self.loop_walk(main, target, dest, region, lim, pre="around_")
         if plain:
             cands.append((self._walk_score(plain["_full"], [dest["name"]], plain), plain))
         reach = t.get("place_poi_m", 3500)
         water = getattr(g, "edge_water", None)
         pois = []
         for kind, f in self.osm.destinations:
-            if f.osm == dest["osm"] or not f.name:
+            if f.osm == dest["osm"] or not f.name or f.name in exclude:
                 continue
             d = haversine(dest["lat"], dest["lon"], f.lat, f.lon)
             if d > reach or d < 150:
@@ -1353,7 +1389,7 @@ class TripBuilder:
             if float(g.edge_len[g.edges(full)].sum()) > t.get("place_max_m", 10000):
                 continue
             cands.append((self._walk_score(full, names_, None) + pts_, (st, up, back, names_)))
-        best = None
+        best = fallback = None
         why = {}
         for sc, c in sorted(cands, key=lambda x: -x[0])[: t.get("place_tries", 25)]:
             if sc < -1e8:
@@ -1376,11 +1412,23 @@ class TripBuilder:
                 trip["_known"] = 0
                 trip["_edges"] = self._edge_set(trip["_full"])
                 trip["_sights"] = names_[1:]
+            # The walk as built may cross itself where the sketch did not: a figure 8 only if nothing else fits
+            # (Peter 16 Dec 2026, Skalka).
+            full_ = trip.get("_full")
+            if full_ is not None and len(full_) > 3 and self._figure8(
+                    full_, g.edge_len[g.edges(full_)]) >= t.get("place_lobe_share", 0.25):
+                fallback = fallback or trip
+                why["figure 8"] = why.get("figure 8", 0) + 1
+                continue
             best = trip
             break
+        # Only figure 8s: none (Peter 16 Dec 2026: use the plain walk round the top or a shorter loop instead).
+        self._fig8_only = best is None and fallback is not None
         if os.environ.get("PLACE_DEBUG") and os.environ["PLACE_DEBUG"] in dest["name"]:
             print("PLACE", dest["name"], len(rough), len(cands), sorted([round(c[0], 1) for c in cands])[-10:], why,
-                  None if best is None else best["duration_min"], file=sys.stderr)
+                  None if best is None else best["duration_min"],
+                  None if best is None or "_full" not in best else round(self._figure8(best["_full"], self.g.edge_len[self.g.edges(best["_full"])]), 2),
+                  file=sys.stderr)
         if best is None and cands:
             self._note(dest["name"], f"no walk round the place: {len(cands)} tried, {why}")
         if best is not None:
@@ -1441,8 +1489,49 @@ class TripBuilder:
         if total <= 0 or road > self.t.get("place_road_share", 0.15) * total \
                 or again > self.t.get("place_again_share", 0.15) * total:
             return -1e9  # on car roads, or out and back to the sights rather than a loop
+        # A loop that crosses itself into two big lobes walks a figure 8 (Peter 16 Dec 2026, Skalka): not a walk
+        # round a place. A small lobe (a short detour that crosses back) costs a little.
+        lobes = self._figure8(full, L)
+        crossings = 2 if lobes >= self.t.get("place_lobe_share", 0.25) else 1 if lobes > 0.05 else 0
         target = self.t.get("around_target_m", 7000)
-        return wet / 400 - road / 150 - again / 80 - abs(total - target) / 1000 + 2
+        return wet / 400 - road / 150 - again / 80 - abs(total - target) / 1000 + 2 - 5 * crossings
+
+    def _figure8(self, full, L):
+        """The smaller lobe's share of the walk at its worst self-crossing (0 when it never crosses itself): where
+        the line crosses itself at positions i < j, the lobes are the walk between them and the rest."""
+        import shapely
+        g = self.g
+        xy = g.proj.xy(g.lat[full], g.lon[full])
+        x, y = xy[:, 0], xy[:, 1]
+        n = len(full) - 1
+        if n < 4:
+            return 0.0
+        segs = shapely.linestrings(np.stack([np.column_stack([x[:-1], y[:-1]]), np.column_stack([x[1:], y[1:]])], axis=1))
+        tree = shapely.STRtree(segs)
+        a_idx, b_idx = tree.query(segs, predicate="crosses")
+        cum = np.concatenate([[0.0], np.cumsum(L)])
+        total = float(cum[-1]) or 1.0
+        pairs = [(int(i), int(j) + 1) for i, j in zip(a_idx, b_idx) if j > i + 1]
+        # Ways that cross at a junction share a node: the walk passes it twice without walking an edge twice.
+        seen_e, rep_e = set(), set()
+        for a, b in zip(full[:-1], full[1:]):
+            k = (min(a, b), max(a, b))
+            (rep_e if k in seen_e else seen_e).add(k)
+        on_rep = {v for e in rep_e for v in e}
+        first = {}
+        for pos, v in enumerate(full[1:-1], 1):
+            if v in first and v not in on_rep:
+                pairs.append((first[v], pos))
+            first.setdefault(v, pos)
+        # Two parts of the walk that come within pinch_m of each other cross for the eye too (two paths meeting at a
+        # waist, a bridge over the other path): a figure 8 on the map (Skalka's loop never shared a node).
+        for i, j in cKDTree(xy).query_pairs(self.t.get("place_pinch_m", 40.0)):
+            pairs.append((min(i, j), max(i, j)))
+        worst = 0.0
+        for i, j in pairs:
+            inner = float(cum[j] - cum[i]) / total
+            worst = max(worst, min(inner, 1 - inner))
+        return worst
 
     def _rank_parks(self, parks, slack_m):
         """Car parks (distance, feature), the ones most surely public first (Peter 9 Dec 2026: "make sure this
