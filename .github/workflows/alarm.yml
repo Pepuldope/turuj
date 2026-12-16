@@ -1,0 +1,87 @@
+name: Main alarm
+
+# 16 Dec 2026, Peter's choice: GitHub's own "Run failed" emails are off, because every thread runs as
+# Peter and GitHub can't filter them by branch (22 failure emails 2-15 Dec, none about the live site).
+# Instead this opens a GitHub issue, which emails Peter, only when a run on main fails: the workflows
+# that build, load and publish turuj.sk or check it. When the same workflow next passes on main, the
+# issue is closed with a note, so "fixed" means a real run passed.
+on:
+  workflow_run:
+    workflows:
+      - CI
+      - Deploy
+      - Trip database
+      - Weekly trip data
+      - Weekly trail map
+      - Place photos
+      - Place terrain
+      - IndexNow
+      - Monthly report
+      - GSC report
+      - Site up check
+      - TANAP closures check
+      - Weekly red flags
+      - Ship batch
+      - Deploy mountour redirect
+    types: [completed]
+    branches: [main]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: alarm-${{ github.event.workflow_run.name }}
+  cancel-in-progress: false
+
+jobs:
+  alarm:
+    # Only this repository's own main (a fork's pull request may call its branch main too), never a
+    # pull request, and only a real result (cancelled and skipped runs mean nothing went wrong).
+    if: >-
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.event != 'pull_request' &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out' ||
+       github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open, update or close the alarm issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WF: ${{ github.event.workflow_run.name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          EVENT: ${{ github.event.workflow_run.event }}
+        run: |
+          set -euo pipefail
+          title="Main failed: $WF"
+          gh api "repos/$REPO/labels" -f name=site-alarm -f color=d73a4a \
+            -f description="A run on main failed (opened by the Main alarm workflow)" >/dev/null 2>&1 || true
+          num=$(gh api -X GET "repos/$REPO/issues" -f state=open -f labels=site-alarm -f per_page=100 \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
+          when=$(TZ=Europe/Bratislava date '+%-d %b %H:%M')
+
+          if [ "$CONCLUSION" = success ]; then
+            if [ -n "$num" ]; then
+              gh api "repos/$REPO/issues/$num/comments" -f body="Passed again on main ($when Slovak time): $RUN_URL. Closing." >/dev/null
+              gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed -f state_reason=completed >/dev/null
+              echo "Closed #$num"
+            fi
+            exit 0
+          fi
+
+          body="@Pepuldope **$WF** failed on main ($when Slovak time, $EVENT, attempt $ATTEMPT, commit ${SHA:0:7}).
+
+          Run: $RUN_URL
+
+          This issue closes by itself when $WF next passes on main."
+          body=$(printf '%s\n' "$body" | sed 's/^          //')
+          if [ -n "$num" ]; then
+            gh api "repos/$REPO/issues/$num/comments" -f body="$body" >/dev/null
+            echo "Commented on #$num"
+          else
+            gh api "repos/$REPO/issues" -f title="$title" -f body="$body" -f "labels[]=site-alarm" --jq '.html_url'
+          fi

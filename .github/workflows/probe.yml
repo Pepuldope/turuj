@@ -1,0 +1,93 @@
+name: Probe
+
+# One shared workflow for one-off checks (a log lookup, a database count, a download test), so threads
+# never add a "(temporary)" workflow file. 16 Dec 2026: six throwaway workflows crashed 6-15 Dec and each
+# one emailed Peter "Run failed". This one always ends green: read the result in the run's summary.
+#
+# How to use (from a thread):
+#   1. Put a bash script at scripts/probes/<name>.sh on your branch and push it.
+#   2. gh api -X POST repos/Pepuldope/turuj/actions/workflows/probe.yml/dispatches \
+#        -f ref=<your branch> -f inputs[script]=scripts/probes/<name>.sh
+#   3. Read the run: its summary says PROBE OK or PROBE FAILED (exit code) and holds the last 200 log lines.
+#      Files the script writes to probe-out/ are committed back to your branch (never to main).
+# Delete the script when you are done; the workflow stays.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Path of the bash script to run, under scripts/probes/"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    # A crash in setup still never fails the run (no failure email).
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run the probe
+        id: run
+        env:
+          SCRIPT: ${{ inputs.script }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          case "$SCRIPT" in
+            scripts/probes/*.sh) ;;
+            *) echo "::error::script must be a path under scripts/probes/ ending in .sh (got: $SCRIPT)"; echo "code=2" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          if [ ! -f "$SCRIPT" ]; then
+            echo "::error::$SCRIPT is not on ${GITHUB_REF_NAME}"; echo "code=2" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          mkdir -p probe-out
+          set +e
+          bash "$SCRIPT" 2>&1 | tee "$RUNNER_TEMP/probe.log"
+          code=${PIPESTATUS[0]}
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 0 ]; then echo "PROBE OK"; else echo "::warning::PROBE FAILED: $SCRIPT exited with $code"; fi
+          exit 0
+
+      - name: Write the summary
+        if: always()
+        env:
+          SCRIPT: ${{ inputs.script }}
+          CODE: ${{ steps.run.outputs.code }}
+        run: |
+          {
+            if [ "${CODE:-x}" = 0 ]; then echo "## PROBE OK: $SCRIPT"; else echo "## PROBE FAILED (exit ${CODE:-none}): $SCRIPT"; fi
+            echo
+            echo '```'
+            tail -n 200 "$RUNNER_TEMP/probe.log" 2>/dev/null || echo "(no output)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit probe-out/ to the branch
+        if: always() && github.ref != 'refs/heads/main' && hashFiles('probe-out/**') != ''
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-out
+          git diff --cached --quiet && exit 0
+          git commit -m "Probe output: $SCRIPT"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "::warning::could not push probe-out/ (branch moved?)"
