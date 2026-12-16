@@ -176,8 +176,7 @@ def test_end_to_end(tmp_path):
     main = next(t for t in peak if not t.get("variant_of"))
     other = next(t for t in peak if t.get("variant_of"))
     assert main["start"]["name"] == "Sedlo" and main["route_label"] == "Hlavná cesta" and main["route_count"] == 2
-    assert main["main_rank"] == 1 and other["main_rank"] == 2 and other["main_kind"] in ("tam-a-spat", "okruh")
-    assert main["main_why"] and other["main_why"]
+    assert "main_rank" not in main and "main_rank" not in other  # the ranks live in routes[] only (checked below)
     assert other["variant_of"] == main["slug"] and other["route_label"] and other["route_label"] != main["route_label"]
     assert other["rank"] == main["rank"] and other["slug"] != main["slug"]
     # one GPX per place: the main route's track first, each route's track tagged with its slug

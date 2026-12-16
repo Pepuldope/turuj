@@ -38,9 +38,10 @@ describe("variant headings", () => {
 });
 
 describe("which variants are indexed (A02 = C)", () => {
-  it("is the variants under places of rank 70 and up, about 500 of them", () => {
+  // At most 3 routes a place since 16 Dec 2026 (pipeline trips.rank_mains), so fewer variants: ~330, was ~500.
+  it("is the variants under places of rank 70 and up, about 330 of them", () => {
     const n = variants.filter((v) => isIndexedVariant(v, mains)).length;
-    expect(n).toBeGreaterThan(400);
+    expect(n).toBeGreaterThan(250);
     expect(n).toBeLessThan(600);
     expect(isIndexedVariant({ variant_of: undefined }, mains)).toBe(false);
   });

@@ -909,6 +909,14 @@ class TripBuilder:
                 if three is not None:
                     three["main_kind"] = kind(three)
                     three["_why"] = "Kratšia možnosť" if three["duration_min"] < main["duration_min"] else "Dlhšia možnosť"
+        # A hand-picked route is never dropped (the regression set, lib/trips.test.ts): it takes route 3.
+        pinned = next((r for r in left if r.get("curated") and r is not three), None)
+        if pinned is not None:
+            if three is not None:
+                three.pop("main_kind", None)
+                three.pop("_why", None)
+            three = pinned
+            three["main_kind"] = kind(three)
         if three is not None:
             three["main_rank"], three["main_why"] = 3, three.pop("_why", None) or MAIN_WHY[three["main_kind"]]
             kept.append(three)

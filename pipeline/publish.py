@@ -16,7 +16,7 @@ ATTRIBUTION = ("© OpenStreetMap contributors (ODbL); elevation: Copernicus DEM 
 
 
 # Summary fields the home list does without (it fetches the list for every trip at once).
-LIST_DROP = ("description", "gpx_url", "marked_share", "curated", "protected_area", "max_ele_m", "main_rank", "main_kind", "main_why")
+LIST_DROP = ("description", "gpx_url", "marked_share", "curated", "protected_area", "max_ele_m")
 
 
 def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
@@ -38,6 +38,10 @@ def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
             f.unlink()
 
     _attach_routes(trips)
+    for t in trips:
+        # The ranks live in routes[] only: the trip row in D1 has no place for them (lib/tripDb.test.ts).
+        for k in ("main_rank", "main_kind", "main_why"):
+            t.pop(k, None)
     _attach_also_here(trips)
     # One GPX file per place, the main route first, then its other routes, each track tagged with
     # its trip's slug: Cloudflare's free plan takes at most 20,000 files per deploy, and a file per
