@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Runs the CI checks before a push leaves this machine (16 Dec 2026). Every failed GitHub run emails
+# Peter, and on 16 Dec a branch was pushed three times in an hour with the same failing tests.
+# Switched on in every Claude Code session by .claude/settings.json (SessionStart: git config core.hooksPath .githooks).
+# On your own computer, run once: git config core.hooksPath .githooks
+# Skipped inside GitHub Actions (CI=true): those pushes are the data bots', which test before pushing.
+set -euo pipefail
+[ "${CI:-}" = "true" ] && exit 0
+
+zero=0000000000000000000000000000000000000000
+changed=""
+while read -r _lref lsha _rref rsha; do
+  [ "$lsha" = "$zero" ] && continue                      # deleting a branch
+  base="$rsha"
+  if [ "$rsha" = "$zero" ]; then base=$(git merge-base "$lsha" origin/main 2>/dev/null || echo ""); fi
+  if [ -n "$base" ]; then changed+=$(git diff --name-only "$base" "$lsha"); changed+=$'\n'
+  else changed+="(new history)"$'\n'; fi
+done
+# Docs and workflow files alone can't break lint, types or tests.
+code=$(printf '%s\n' "$changed" | grep -vE '^(docs/|\.github/|.*\.md$|scripts/probes/|probe-out/)' | grep -v '^$' || true)
+if [ -z "$code" ]; then exit 0; fi
+
+echo "pre-push: lint, type check and tests (same as CI; about 1.5 min). Skip only for an emergency: git push --no-verify"
+[ -d node_modules ] || npm ci --no-audit --no-fund
+if ! { npm run -s lint && npm run -s typecheck && npm test --silent; }; then
+  echo
+  echo "pre-push: STOPPED. These checks fail here, so they would fail on GitHub and email Peter. Fix them first."
+  exit 1
+fi
