@@ -212,7 +212,7 @@ trips:
   # The walk round a place from its own car park (Peter 12 Dec 2026, Skalka: drive to the place, walk round
   # there, back another way): one of the place's routes, route 1 when it pulls more (_place_loop). Unset keys fall back to loop_*.
   # Car parks are starts of their own; a guidepost with a car park near it is not (Peter 12 Dec 2026).
-  park_starts: true
+  park_starts: false  # off for the main-routes release (16 Dec 2026): castles lost marked routes (Zvolenský zámok, Ilava)
   park_start_min_score: 0
   park_start_snap_m: 120
   park_start_guide_m: 250
