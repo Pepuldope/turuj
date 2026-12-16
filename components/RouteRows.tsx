@@ -24,14 +24,6 @@ import { langPath } from "@/lib/lang";
 import { VisitMark } from "@/components/VisitMark";
 import { useWalkedRoutes } from "@/lib/visits";
 
-/** The kind of main route, as said under its name when it is opened. */
-const MAIN_KIND_WORD: Record<NonNullable<RouteBrief["main_kind"]>, string> = {
-  "tam-a-spat": "Tam a späť",
-  okruh: "Okruh",
-  bus: "Autobusom",
-  kombinacia: "Cieľ a niečo navyše",
-};
-
 export interface RouteNumbers {
   min: number;
   km: string;
@@ -75,28 +67,9 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
   // The tapped row is marked at once; the new page (a server render) takes a moment and only then changes `at`.
   const [tapped, setTapped] = useState<{ slug: string; at: number } | null>(null);
   const picked = tapped && tapped.at === at ? tapped.slug : null;
-  // A tap first opens the route's details and lights it on the map; "Vybrať túto trasu" in them picks it (Peter, 15-16 Dec 2026:
-  // "when you click on one, it should unravel… while it is highlighted on the map… you can either choose it or pick a different one").
-  const [open, setOpen] = useState<string | null>(null);
-  const lit = (slug: string | null) => setHoveredRoute(slug && slug !== routes[at]?.slug ? slug : null);
-  const fitRoute = (r: RouteBrief) => {
-    const lons = r.up.map((p) => p[0]);
-    const lats = r.up.map((p) => p[1]);
-    if (r.up.length > 1) focusOnMap({ scope: "routes", location: { lat: lats[0], lon: lons[0] }, fit: [{ lat: Math.min(...lats), lon: Math.min(...lons) }, { lat: Math.max(...lats), lon: Math.max(...lons) }] });
-  };
-  const choose = (r: RouteBrief, i: number, el: HTMLElement) => {
-    setHoveredRoute(null);
-    setOpen(null);
-    if (i !== at) setTapped({ slug: r.slug, at });
-    if (i !== at) swapRoute(langPath(lang, `/trasa/${r.slug}`));
-    // The page changes to that route's, the plan card stays as it is (lib/planUi.ts).
-    markRoutePicked(r.slug, el.closest("section")?.getBoundingClientRect().top ?? 0);
-    fitRoute(r);
-  };
   // Pages of the sibling routes are loaded ahead (whole, not just their shell) while the list is open,
   // so a tap finds its page ready (a route switch hitched on the round trip). At most a handful.
   let ahead = 0;
-  const hasMain = routes.some((r) => r.main_rank);
   // The extra rows roll out under "Zobraziť ďalšie" (Peter, 17 Nov), so every row is a Reveal that is open when it is shown.
   return routes.map((r, i) => (
     <Reveal as="li" key={r.slug} open={!shown || shown.includes(i)}>
@@ -115,20 +88,18 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
         draggable={false}
         // A real mouse only: iPhone Safari fires mouseenter on the first tap, and a tap that changes the page (outline,
         // map highlight) counts as a hover there, so it needed a second tap to open the route (Peter, 15 Nov, C173).
-        onPointerEnter={(e) => e.pointerType === "mouse" && lit(r.slug)}
-        onPointerLeave={(e) => e.pointerType === "mouse" && lit(open)}
-        aria-expanded={open === r.slug}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHoveredRoute(i === at ? null : r.slug)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setHoveredRoute(null)}
         onClick={(e) => {
-          // Routes with the new main-route data open their details first; older data keeps the one-tap switch.
-          if (hasMain) {
-            e.preventDefault();
-            const next = open === r.slug ? null : r.slug;
-            setOpen(next);
-            lit(next);
-            fitRoute(next ? r : routes[at]);
-            return;
-          }
-          choose(r, i, e.currentTarget);
+          setHoveredRoute(null);
+          if (i !== at) setTapped({ slug: r.slug, at });
+          if (i !== at) swapRoute(langPath(lang, `/trasa/${r.slug}`));
+          // The page changes to that route's, the plan card stays as it is (lib/planUi.ts).
+          markRoutePicked(r.slug, e.currentTarget.closest("section")?.getBoundingClientRect().top ?? 0);
+          // The map beside it fits the chosen route's whole line.
+          const lons = r.up.map((p) => p[0]);
+          const lats = r.up.map((p) => p[1]);
+          if (r.up.length > 1) focusOnMap({ scope: "routes", location: { lat: lats[0], lon: lons[0] }, fit: [{ lat: Math.min(...lats), lon: Math.min(...lons) }, { lat: Math.max(...lats), lon: Math.max(...lons) }] });
         }}
         className={`flex flex-col px-3 py-2 select-none outline-offset-[-2px] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${(picked ? r.slug === picked : i === at) ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--segment-bg)]"} ${
           hovered === r.slug ? "outline-2 outline-[var(--accent)] outline" : ""
@@ -162,34 +133,6 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
           {/* The chosen day's light for this route's walk, not tied to a time: Kedy comes after this step (Peter, 2026-11-12). */}
           {day && !day.loading && day.plan && <DayNote note={routeNote(day.plan.sunrise, day.plan.sunset, numbers[i].min)} dayWord={day.dayWord} leadMs={day.leadMs} />}
       </LangLink>
-      {hasMain && (
-        <Reveal open={open === r.slug}>
-          <div className="flex flex-col gap-2 px-3 pb-3 pl-[42px]">
-            {r.main_why && <p className="text-[14px] leading-snug">{t(r.main_why)}</p>}
-            <p className="text-[13px] text-[var(--muted)]">
-              {r.main_kind ? `${t(MAIN_KIND_WORD[r.main_kind])} · ` : ""}
-              {t("štart {name}", { name: r.start_name })}
-              {r.transit ? ` · ${t("dá sa autobusom")}` : ""}
-            </p>
-            {i === at ? (
-              <p className="text-[13px] font-bold text-[var(--ok)]">✓ {t("Táto trasa je vybraná")}</p>
-            ) : (
-              <LangLink
-                href={`/trasa/${r.slug}${town ? `?z=${town.id}` : ""}`}
-                rel={lang === "en" && r.variant_of ? "nofollow" : undefined}
-                scroll={false}
-                replace
-                onClick={(e) => choose(r, i, e.currentTarget)}
-                // The route list's row rules round only a row's outer corners: a pill all round here.
-                style={{ borderRadius: 9999 }}
-                className="flex min-h-11 w-full items-center justify-center rounded-full bg-[var(--accent)] px-4 text-[15px] font-bold text-white"
-              >
-                {t("Vybrať túto trasu")}
-              </LangLink>
-            )}
-          </div>
-        </Reveal>
-      )}
     </Reveal>
   ));
 }

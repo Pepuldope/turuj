@@ -282,7 +282,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       others.flatMap((o): MapTrack[] => {
         const pts = fullOthers[o.slug] ?? o.points;
         return o.slug === hovered
-          ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "lit" }]
+          ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "selected" }]
           : o.hoverOnly && !routesMap
             ? []
             : [{ slug: o.slug, label: o.label, points: pts, color: OTHER_ROUTE_COLOUR, state: "normal" }];
@@ -356,8 +356,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
     // Drawn where they really run, never shifted aside: a shifted line bent and broke at sharp
     // turns (Peter, 2026-10-27). Other routes run thin over the picked one (TrailMap orders
     // them), and a hovered one goes on top in its colour.
-    const under = otherTracks.filter((o) => o.state !== "lit");
-    const over = otherTracks.filter((o) => o.state === "lit");
+    const under = otherTracks.filter((o) => o.state !== "selected");
+    const over = otherTracks.filter((o) => o.state === "selected");
     const whole: MapTrack[] = [...under, { slug: trail.slug, points, color, state: "selected", arrows: loop }, ...over];
     if (!cut) return whole;
     const { a, b, outI, backI: bi } = cut;
