@@ -181,6 +181,10 @@ export async function tripFromDb(db: D1Like, slug: string): Promise<TripDetail |
 
 /** A trip for the trip page: from the database, else from the static files. */
 export async function getTripLive(slug: string): Promise<{ trip: TripDetail | null; source: DataSource }> {
+  // PREVIEW BRANCH ONLY (road work, 12 Dec 2026): a trip file this branch changed wins over the live database,
+  // so a place that keeps its address shows its new route on the page too. Never merged.
+  const own = await getTrip(slug).catch(() => null);
+  if (own) return { trip: own, source: "subory" };
   const db = await tripDb();
   if (db) {
     try {

@@ -148,27 +148,12 @@
     <trkpt lat="48.653800" lon="18.910848"><ele>386</ele></trkpt>
     <trkpt lat="48.653908" lon="18.910492"><ele>385</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Jastrabská skala</name><desc>jastrabska-skala-stara-kremnicka-vodojem</desc><trkseg>
-    <trkpt lat="48.600397" lon="18.883276"><ele>339</ele></trkpt>
-    <trkpt lat="48.600534" lon="18.883568"><ele>340</ele></trkpt>
-    <trkpt lat="48.600852" lon="18.884026"><ele>330</ele></trkpt>
-    <trkpt lat="48.601064" lon="18.884464"><ele>331</ele></trkpt>
-    <trkpt lat="48.601809" lon="18.886315"><ele>302</ele></trkpt>
-    <trkpt lat="48.602072" lon="18.887213"><ele>293</ele></trkpt>
-    <trkpt lat="48.602588" lon="18.887809"><ele>290</ele></trkpt>
-    <trkpt lat="48.602627" lon="18.887981"><ele>289</ele></trkpt>
-    <trkpt lat="48.603214" lon="18.888319"><ele>289</ele></trkpt>
-    <trkpt lat="48.603916" lon="18.888504"><ele>289</ele></trkpt>
-    <trkpt lat="48.604621" lon="18.889118"><ele>290</ele></trkpt>
-    <trkpt lat="48.605155" lon="18.889701"><ele>289</ele></trkpt>
-    <trkpt lat="48.605413" lon="18.889869"><ele>290</ele></trkpt>
-    <trkpt lat="48.605667" lon="18.889929"><ele>290</ele></trkpt>
-    <trkpt lat="48.606421" lon="18.889982"><ele>291</ele></trkpt>
-    <trkpt lat="48.606983" lon="18.889952"><ele>294</ele></trkpt>
-    <trkpt lat="48.607939" lon="18.889770"><ele>298</ele></trkpt>
-    <trkpt lat="48.608406" lon="18.889777"><ele>299</ele></trkpt>
-    <trkpt lat="48.608772" lon="18.889869"><ele>299</ele></trkpt>
-    <trkpt lat="48.609158" lon="18.890065"><ele>300</ele></trkpt>
+  <trk><name>Jastrabská skala</name><desc>jastrabska-skala-stara-kremnicka-okolie</desc><trkseg>
+    <trkpt lat="48.609423" lon="18.888367"><ele>304</ele></trkpt>
+    <trkpt lat="48.610085" lon="18.888712"><ele>306</ele></trkpt>
+    <trkpt lat="48.610049" lon="18.889233"><ele>304</ele></trkpt>
+    <trkpt lat="48.610127" lon="18.889314"><ele>303</ele></trkpt>
+    <trkpt lat="48.609840" lon="18.890571"><ele>301</ele></trkpt>
     <trkpt lat="48.609535" lon="18.890349"><ele>300</ele></trkpt>
     <trkpt lat="48.609300" lon="18.891259"><ele>296</ele></trkpt>
     <trkpt lat="48.609097" lon="18.892278"><ele>295</ele></trkpt>
@@ -598,25 +583,10 @@
     <trkpt lat="48.609097" lon="18.892278"><ele>295</ele></trkpt>
     <trkpt lat="48.609300" lon="18.891259"><ele>296</ele></trkpt>
     <trkpt lat="48.609535" lon="18.890349"><ele>300</ele></trkpt>
-    <trkpt lat="48.609158" lon="18.890065"><ele>300</ele></trkpt>
-    <trkpt lat="48.608772" lon="18.889869"><ele>299</ele></trkpt>
-    <trkpt lat="48.608406" lon="18.889777"><ele>299</ele></trkpt>
-    <trkpt lat="48.607939" lon="18.889770"><ele>298</ele></trkpt>
-    <trkpt lat="48.606983" lon="18.889952"><ele>294</ele></trkpt>
-    <trkpt lat="48.606421" lon="18.889982"><ele>291</ele></trkpt>
-    <trkpt lat="48.605667" lon="18.889929"><ele>290</ele></trkpt>
-    <trkpt lat="48.605413" lon="18.889869"><ele>290</ele></trkpt>
-    <trkpt lat="48.605155" lon="18.889701"><ele>289</ele></trkpt>
-    <trkpt lat="48.604621" lon="18.889118"><ele>290</ele></trkpt>
-    <trkpt lat="48.603916" lon="18.888504"><ele>289</ele></trkpt>
-    <trkpt lat="48.603214" lon="18.888319"><ele>289</ele></trkpt>
-    <trkpt lat="48.602627" lon="18.887981"><ele>289</ele></trkpt>
-    <trkpt lat="48.602588" lon="18.887809"><ele>290</ele></trkpt>
-    <trkpt lat="48.602072" lon="18.887213"><ele>293</ele></trkpt>
-    <trkpt lat="48.601809" lon="18.886315"><ele>302</ele></trkpt>
-    <trkpt lat="48.601064" lon="18.884464"><ele>331</ele></trkpt>
-    <trkpt lat="48.600852" lon="18.884026"><ele>330</ele></trkpt>
-    <trkpt lat="48.600534" lon="18.883568"><ele>340</ele></trkpt>
-    <trkpt lat="48.600397" lon="18.883276"><ele>339</ele></trkpt>
+    <trkpt lat="48.609840" lon="18.890571"><ele>301</ele></trkpt>
+    <trkpt lat="48.610127" lon="18.889314"><ele>303</ele></trkpt>
+    <trkpt lat="48.610049" lon="18.889233"><ele>304</ele></trkpt>
+    <trkpt lat="48.610085" lon="18.888712"><ele>306</ele></trkpt>
+    <trkpt lat="48.609423" lon="18.888367"><ele>304</ele></trkpt>
   </trkseg></trk>
 </gpx>

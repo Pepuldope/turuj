@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Hriadky (Čremošné)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Hriadky (Čremošné)</name><desc>hriadky</desc><trkseg>
+  <metadata><name>Hriadky</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Hriadky</name><desc>hriadky</desc><trkseg>
     <trkpt lat="48.850841" lon="18.866871"><ele>550</ele></trkpt>
     <trkpt lat="48.850221" lon="18.867451"><ele>564</ele></trkpt>
     <trkpt lat="48.850038" lon="18.867667"><ele>564</ele></trkpt>
@@ -96,84 +96,7 @@
     <trkpt lat="48.850221" lon="18.867451"><ele>564</ele></trkpt>
     <trkpt lat="48.850841" lon="18.866871"><ele>550</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Hriadky (Čremošné)</name><desc>hriadky-cremosne</desc><trkseg>
-    <trkpt lat="48.848026" lon="18.903201"><ele>631</ele></trkpt>
-    <trkpt lat="48.847963" lon="18.903371"><ele>633</ele></trkpt>
-    <trkpt lat="48.847883" lon="18.903342"><ele>635</ele></trkpt>
-    <trkpt lat="48.847839" lon="18.903368"><ele>636</ele></trkpt>
-    <trkpt lat="48.847399" lon="18.903170"><ele>648</ele></trkpt>
-    <trkpt lat="48.847103" lon="18.903286"><ele>655</ele></trkpt>
-    <trkpt lat="48.846833" lon="18.903581"><ele>661</ele></trkpt>
-    <trkpt lat="48.846601" lon="18.904143"><ele>666</ele></trkpt>
-    <trkpt lat="48.846094" lon="18.904949"><ele>681</ele></trkpt>
-    <trkpt lat="48.845981" lon="18.905577"><ele>687</ele></trkpt>
-    <trkpt lat="48.845869" lon="18.905781"><ele>694</ele></trkpt>
-    <trkpt lat="48.845426" lon="18.907029"><ele>701</ele></trkpt>
-    <trkpt lat="48.845137" lon="18.907609"><ele>707</ele></trkpt>
-    <trkpt lat="48.844987" lon="18.907990"><ele>712</ele></trkpt>
-    <trkpt lat="48.844896" lon="18.908287"><ele>716</ele></trkpt>
-    <trkpt lat="48.844799" lon="18.908875"><ele>724</ele></trkpt>
-    <trkpt lat="48.844661" lon="18.909378"><ele>727</ele></trkpt>
-    <trkpt lat="48.844649" lon="18.909560"><ele>727</ele></trkpt>
-    <trkpt lat="48.844433" lon="18.909178"><ele>730</ele></trkpt>
-    <trkpt lat="48.844167" lon="18.908283"><ele>740</ele></trkpt>
-    <trkpt lat="48.843519" lon="18.907250"><ele>745</ele></trkpt>
-    <trkpt lat="48.843137" lon="18.906751"><ele>754</ele></trkpt>
-    <trkpt lat="48.842870" lon="18.905759"><ele>749</ele></trkpt>
-    <trkpt lat="48.842512" lon="18.904755"><ele>758</ele></trkpt>
-    <trkpt lat="48.842498" lon="18.904518"><ele>755</ele></trkpt>
-    <trkpt lat="48.842619" lon="18.904213"><ele>754</ele></trkpt>
-    <trkpt lat="48.842644" lon="18.903862"><ele>743</ele></trkpt>
-    <trkpt lat="48.842471" lon="18.901192"><ele>740</ele></trkpt>
-    <trkpt lat="48.842367" lon="18.900293"><ele>741</ele></trkpt>
-    <trkpt lat="48.842367" lon="18.898839"><ele>749</ele></trkpt>
-    <trkpt lat="48.842322" lon="18.898383"><ele>747</ele></trkpt>
-    <trkpt lat="48.842064" lon="18.897219"><ele>746</ele></trkpt>
-    <trkpt lat="48.841922" lon="18.896888"><ele>757</ele></trkpt>
-    <trkpt lat="48.841509" lon="18.896350"><ele>758</ele></trkpt>
-    <trkpt lat="48.840876" lon="18.895777"><ele>749</ele></trkpt>
-    <trkpt lat="48.840874" lon="18.896530"><ele>755</ele></trkpt>
-    <trkpt lat="48.840976" lon="18.898151"><ele>770</ele></trkpt>
-    <trkpt lat="48.840948" lon="18.898475"><ele>768</ele></trkpt>
-    <trkpt lat="48.840976" lon="18.898151"><ele>770</ele></trkpt>
-    <trkpt lat="48.840874" lon="18.896530"><ele>755</ele></trkpt>
-    <trkpt lat="48.840876" lon="18.895777"><ele>749</ele></trkpt>
-    <trkpt lat="48.841509" lon="18.896350"><ele>758</ele></trkpt>
-    <trkpt lat="48.841922" lon="18.896888"><ele>757</ele></trkpt>
-    <trkpt lat="48.842064" lon="18.897219"><ele>746</ele></trkpt>
-    <trkpt lat="48.842322" lon="18.898383"><ele>747</ele></trkpt>
-    <trkpt lat="48.842367" lon="18.898839"><ele>749</ele></trkpt>
-    <trkpt lat="48.842367" lon="18.900293"><ele>741</ele></trkpt>
-    <trkpt lat="48.842471" lon="18.901192"><ele>740</ele></trkpt>
-    <trkpt lat="48.842644" lon="18.903862"><ele>743</ele></trkpt>
-    <trkpt lat="48.842619" lon="18.904213"><ele>754</ele></trkpt>
-    <trkpt lat="48.842498" lon="18.904518"><ele>755</ele></trkpt>
-    <trkpt lat="48.842512" lon="18.904755"><ele>758</ele></trkpt>
-    <trkpt lat="48.842870" lon="18.905759"><ele>749</ele></trkpt>
-    <trkpt lat="48.843137" lon="18.906751"><ele>754</ele></trkpt>
-    <trkpt lat="48.843519" lon="18.907250"><ele>745</ele></trkpt>
-    <trkpt lat="48.844167" lon="18.908283"><ele>740</ele></trkpt>
-    <trkpt lat="48.844433" lon="18.909178"><ele>730</ele></trkpt>
-    <trkpt lat="48.844649" lon="18.909560"><ele>727</ele></trkpt>
-    <trkpt lat="48.844661" lon="18.909378"><ele>727</ele></trkpt>
-    <trkpt lat="48.844799" lon="18.908875"><ele>724</ele></trkpt>
-    <trkpt lat="48.844896" lon="18.908287"><ele>716</ele></trkpt>
-    <trkpt lat="48.844987" lon="18.907990"><ele>712</ele></trkpt>
-    <trkpt lat="48.845137" lon="18.907609"><ele>707</ele></trkpt>
-    <trkpt lat="48.845426" lon="18.907029"><ele>701</ele></trkpt>
-    <trkpt lat="48.845869" lon="18.905781"><ele>694</ele></trkpt>
-    <trkpt lat="48.845981" lon="18.905577"><ele>687</ele></trkpt>
-    <trkpt lat="48.846094" lon="18.904949"><ele>681</ele></trkpt>
-    <trkpt lat="48.846601" lon="18.904143"><ele>666</ele></trkpt>
-    <trkpt lat="48.846833" lon="18.903581"><ele>661</ele></trkpt>
-    <trkpt lat="48.847103" lon="18.903286"><ele>655</ele></trkpt>
-    <trkpt lat="48.847399" lon="18.903170"><ele>648</ele></trkpt>
-    <trkpt lat="48.847839" lon="18.903368"><ele>636</ele></trkpt>
-    <trkpt lat="48.847883" lon="18.903342"><ele>635</ele></trkpt>
-    <trkpt lat="48.847963" lon="18.903371"><ele>633</ele></trkpt>
-    <trkpt lat="48.848026" lon="18.903201"><ele>631</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Hriadky (Čremošné)</name><desc>hriadky-lesopark-bor-ina-cesta</desc><trkseg>
+  <trk><name>Hriadky</name><desc>hriadky-lesopark-bor-ina-cesta</desc><trkseg>
     <trkpt lat="48.850841" lon="18.866871"><ele>550</ele></trkpt>
     <trkpt lat="48.850867" lon="18.866847"><ele>548</ele></trkpt>
     <trkpt lat="48.850502" lon="18.866245"><ele>538</ele></trkpt>
