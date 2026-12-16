@@ -165,6 +165,8 @@ export const SLOVAKIA: [[number, number], [number, number]] = [
   [22.6, 49.6],
 ];
 const FIT_PADDING = 32;
+/** Below this zoom every pin is drawn smaller: full size they covered the route (Peter, 16 Dec 2026: smaller, never hidden). */
+const FAR_ZOOM = 13.5;
 
 /** [lat, lon] (our data) -> [lon, lat] (GeoJSON / MapLibre). */
 const lngLat = (p: [number, number]): [number, number] => [p[1], p[0]];
@@ -283,7 +285,21 @@ function pinElement(className: string, glyph: string, title: string): HTMLElemen
 const DAY_FIT_PADDING = { top: 44, bottom: 14, left: 14, right: 14 };
 type FitPadding = number | typeof DAY_FIT_PADDING;
 
+/**
+ * The plain fit's margins. A phone's small map gets thin ones: with 32 px (and more) half its height went to padding
+ * and the route was a speck (Peter, 16 Dec 2026). Never more than a quarter of the map.
+ */
+function edgePad(map: MlMap) {
+  const el = map.getContainer();
+  const w = el.clientWidth;
+  const h = el.clientHeight;
+  if (w >= 640) return FIT_PADDING;
+  const v = Math.min(20, Math.floor(h / 10));
+  return { top: v, bottom: v, left: 14, right: 14 };
+}
+
 function fit(map: MlMap, b: BBox, duration = 0, padding: FitPadding = FIT_PADDING) {
+  if (padding === FIT_PADDING) padding = edgePad(map);
   map.fitBounds(
     [
       [b.sw.lon, b.sw.lat],
@@ -514,7 +530,10 @@ export function TrailMap({
         map.setStyle(FALLBACK_STYLE);
       });
 
+      const far = () => map.getContainer().classList.toggle("mt-far", map.getZoom() < FAR_ZOOM);
+      map.on("zoom", far);
       map.on("load", () => {
+        far();
         hideBasePois(map);
         detachLimit = keepInSlovakia(map);
         // Under everything of ours: the whole trail network.
@@ -823,6 +842,7 @@ export function TrailMap({
           m.title
         );
         if (m.colour) el.style.background = m.colour;
+        el.dataset.kind = m.kind;
         // Constant markup from lib/kindIcons.ts and lib/uiIcons.ts, no user data.
         const icon = m.icon ?? MARKER_ICON[m.kind];
         if (icon) el.innerHTML = icon;
