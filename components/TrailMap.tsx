@@ -165,6 +165,8 @@ export const SLOVAKIA: [[number, number], [number, number]] = [
   [22.6, 49.6],
 ];
 const FIT_PADDING = 32;
+/** Below this zoom every pin is drawn smaller: full size they covered the route (Peter, 16 Dec 2026: smaller, never hidden). */
+const FAR_ZOOM = 13.5;
 
 /** [lat, lon] (our data) -> [lon, lat] (GeoJSON / MapLibre). */
 const lngLat = (p: [number, number]): [number, number] => [p[1], p[0]];
@@ -292,8 +294,9 @@ function edgePad(map: MlMap) {
   const el = map.getContainer();
   const w = el.clientWidth;
   const h = el.clientHeight;
-  const v = Math.min(w < 640 ? 52 : 72, Math.floor(h / 4));
-  const side = Math.min(w < 640 ? 24 : FIT_PADDING, Math.floor(w / 4));
+  // A phone's small map: thin margins, or half its height went to padding and the route was a speck (Peter, 16 Dec 2026).
+  const v = w < 640 ? Math.min(20, Math.floor(h / 10)) : Math.min(72, Math.floor(h / 4));
+  const side = w < 640 ? 14 : Math.min(FIT_PADDING, Math.floor(w / 4));
   return { top: v, bottom: v, left: side, right: side };
 }
 
@@ -529,7 +532,10 @@ export function TrailMap({
         map.setStyle(FALLBACK_STYLE);
       });
 
+      const far = () => map.getContainer().classList.toggle("mt-far", map.getZoom() < FAR_ZOOM);
+      map.on("zoom", far);
       map.on("load", () => {
+        far();
         hideBasePois(map);
         detachLimit = keepInSlovakia(map);
         // Under everything of ours: the whole trail network.
@@ -838,6 +844,7 @@ export function TrailMap({
           m.title
         );
         if (m.colour) el.style.background = m.colour;
+        el.dataset.kind = m.kind;
         // Constant markup from lib/kindIcons.ts and lib/uiIcons.ts, no user data.
         const icon = m.icon ?? MARKER_ICON[m.kind];
         if (icon) el.innerHTML = icon;
