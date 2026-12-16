@@ -45,6 +45,11 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    # 16 Dec 2026: threads run this by hand on their own branches as a test lab, and a failed check
+    # there emailed Peter "Run failed" (11 of 22 failure emails, 2-15 Dec). On a branch other than main
+    # a failure no longer fails the run: the steps still stop at the first failure, so nothing is
+    # committed, and "Report a failed branch rebuild" below says what broke. main stays strict.
+    continue-on-error: ${{ github.ref != 'refs/heads/main' }}
     permissions:
       contents: write
     env:
@@ -172,3 +177,16 @@ jobs:
             sleep $((attempt * 5))
           done
           exit 1
+
+      # Only on a branch other than main (see continue-on-error above): the run ends green, so the
+      # thread that started it must read this. Look for "BRANCH REBUILD FAILED" in the run's summary.
+      - name: Report a failed branch rebuild
+        if: failure() && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::BRANCH REBUILD FAILED on ${GITHUB_REF_NAME}: a step above failed, so no trip data was committed."
+          {
+            echo "## BRANCH REBUILD FAILED"
+            echo
+            echo "A step above failed on \`${GITHUB_REF_NAME}\`, so **no trip data was committed**."
+            echo "The run shows as passed only so it doesn't send a failure email; open the failed step for the reason."
+          } >> "$GITHUB_STEP_SUMMARY"
