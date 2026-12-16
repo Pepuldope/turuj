@@ -164,6 +164,8 @@ export const EN: Record<string, string> = {
   "Ak spoj nenájdete, skúste iný deň alebo inú túru.": "If you find no connection, try another day or another hike.",
   "Naplánovať autom": "Plan it by car",
   "dá sa autobusom": "reachable by bus",
+  "Ďalšie miesta: {n}": "More places: {n}",
+  "Ukázať všetky": "Show all",
   "Na parkovisko": "To the car park",
   "Na zastávke": "At the stop",
   "na zastávke": "at the stop",

@@ -94,6 +94,8 @@ interface Props {
   driveLeg?: [number, number][];
   /** On foot from where the car stops to the trail start, drawn dotted. */
   walkLeg?: [number, number][];
+  /** On a loop left nearer the car: the walk from there back to the car, drawn like the walk leg. */
+  exitLeg?: [number, number][];
   /** Side trips off the trail to the stops the group added, drawn dashed in the site blue. */
   sideLegs?: SideLeg[];
   /** Every marked trail in Slovakia under ours: "full" coloured by popularity, "context" faint. */
@@ -163,6 +165,8 @@ export const SLOVAKIA: [[number, number], [number, number]] = [
   [22.6, 49.6],
 ];
 const FIT_PADDING = 32;
+/** Below this zoom every pin is drawn smaller: full size they covered the route (Peter, 16 Dec 2026: smaller, never hidden). */
+const FAR_ZOOM = 13.5;
 
 /** [lat, lon] (our data) -> [lon, lat] (GeoJSON / MapLibre). */
 const lngLat = (p: [number, number]): [number, number] => [p[1], p[0]];
@@ -281,7 +285,22 @@ function pinElement(className: string, glyph: string, title: string): HTMLElemen
 const DAY_FIT_PADDING = { top: 44, bottom: 14, left: 14, right: 14 };
 type FitPadding = number | typeof DAY_FIT_PADDING;
 
+/**
+ * The plain fit's margins. A phone's small map gets thin ones: with 32 px (and more) half its height went to padding
+ * and the route was a speck (Peter, 16 Dec 2026). Never more than a quarter of the map.
+ */
+function edgePad(map: MlMap) {
+  const el = map.getContainer();
+  const w = el.clientWidth;
+  const h = el.clientHeight;
+  if (w >= 640) return FIT_PADDING;
+  // A phone's small map: thin margins, but the top clears the "Celá mapa" button, which covered the top of the trip
+  // (Peter, 16 Dec 2026).
+  return { top: Math.min(52, Math.floor(h / 4)), bottom: Math.min(16, Math.floor(h / 10)), left: 14, right: 14 };
+}
+
 function fit(map: MlMap, b: BBox, duration = 0, padding: FitPadding = FIT_PADDING) {
+  if (padding === FIT_PADDING) padding = edgePad(map);
   map.fitBounds(
     [
       [b.sw.lon, b.sw.lat],
@@ -363,6 +382,7 @@ export function TrailMap({
   hover = true,
   driveLeg,
   walkLeg,
+  exitLeg,
   sideLegs,
   network,
   ariaLabel,
@@ -511,7 +531,10 @@ export function TrailMap({
         map.setStyle(FALLBACK_STYLE);
       });
 
+      const far = () => map.getContainer().classList.toggle("mt-far", map.getZoom() < FAR_ZOOM);
+      map.on("zoom", far);
       map.on("load", () => {
+        far();
         hideBasePois(map);
         detachLimit = keepInSlovakia(map);
         // Under everything of ours: the whole trail network.
@@ -775,17 +798,15 @@ export function TrailMap({
   // Walk leg.
   useEffect(() => {
     if (!ctx) return;
-    const data: GeoJSON.FeatureCollection =
-      walkLeg && walkLeg.length >= 2
-        ? {
-            type: "FeatureCollection",
-            features: [
-              { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: walkLeg.map(lngLat) } },
-            ],
-          }
-        : EMPTY;
+    const legs = [walkLeg, exitLeg].filter((l): l is [number, number][] => !!l && l.length >= 2);
+    const data: GeoJSON.FeatureCollection = legs.length
+      ? {
+          type: "FeatureCollection",
+          features: legs.map((l) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: l.map(lngLat) } })),
+        }
+      : EMPTY;
     (ctx.map.getSource("walk") as GeoJSONSource | undefined)?.setData(data);
-  }, [ctx, walkLeg]);
+  }, [ctx, walkLeg, exitLeg]);
 
   // Side trips to the added stops.
   useEffect(() => {
@@ -822,6 +843,7 @@ export function TrailMap({
           m.title
         );
         if (m.colour) el.style.background = m.colour;
+        el.dataset.kind = m.kind;
         // Constant markup from lib/kindIcons.ts and lib/uiIcons.ts, no user data.
         const icon = m.icon ?? MARKER_ICON[m.kind];
         if (icon) el.innerHTML = icon;

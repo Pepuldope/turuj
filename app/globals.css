@@ -1271,3 +1271,49 @@ textarea::placeholder {
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* Zoomed out (TrailMap FAR_ZOOM): every pin about a quarter smaller, none hidden, so the route shows (Peter, 16 Dec
+   2026). Sizes, not a scale: MapLibre places a pin with a transform, and a scale would move it off its spot. */
+.mt-far .mt-pin {
+  border-width: 1.5px;
+}
+.mt-far .mt-pin svg {
+  width: 12px;
+  height: 12px;
+}
+.mt-far .mt-pin-goal {
+  width: 22px;
+  height: 22px;
+}
+.mt-far .mt-pin-poi,
+.mt-far .mt-pin-parking,
+.mt-far .mt-pin-transit {
+  width: 18px;
+  height: 18px;
+  font-size: 0.6rem;
+}
+.mt-far .mt-pin-mark {
+  width: 15px;
+  height: 12px;
+}
+.mt-far .mt-pin-trailhead {
+  width: 12px;
+  height: 12px;
+}
+/* The same quarter smaller on the low-resolution monitors that get bigger pins (C216). */
+@media (max-resolution: 1.49dppx) {
+  .mt-far .mt-pin svg {
+    width: 15px;
+    height: 15px;
+  }
+  .mt-far .mt-pin-goal {
+    width: 26px;
+    height: 26px;
+  }
+  .mt-far .mt-pin-poi,
+  .mt-far .mt-pin-parking,
+  .mt-far .mt-pin-transit {
+    width: 22px;
+    height: 22px;
+  }
+}

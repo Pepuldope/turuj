@@ -232,6 +232,8 @@ export interface Poi {
   detour_min?: number;
   /** Food places: a restaurant, a café or bar, or a buffet. Absent on trips built before 2026-10-24. */
   food?: FoodKind;
+  /** How well known it is, 0-100, from OpenStreetMap signals (wikidata/wikipedia, a name, marked trails). Absent before 16 Dec 2026. */
+  pop?: number;
 }
 
 export interface TripDetail extends TripSummary {

@@ -130,6 +130,8 @@ export interface Poi {
   detour_min: number | null;
   /** Food places, as the build stored it (lib/food.ts reads the rest from the name). */
   food?: FoodKind | null;
+  /** How well known it is, 0-100 (lib/tripSchema.ts Poi.pop); null when the build had none. */
+  pop?: number | null;
 }
 
 /** Everything the trip sheet needs for one trail, assembled in one place. */
