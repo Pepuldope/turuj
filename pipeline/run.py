@@ -187,7 +187,9 @@ def main(argv=None):
         log("border not in the OSM file: using last week's public/data/map/border.json")
         osm.border = last
         osm.towns = [f for f in osm.towns if last.contains(Point(f.lon, f.lat))]
-    graph = Graph(osm)
+    graph = Graph(osm, cfg["trips"].get("walk_cost"))
+    from .graph import mark_water
+    mark_water(graph, *osm_mod.load_water(a.pbf, boxes))
     log(f"graph: {graph.n} nodes, {len(graph.edge_key)} edges")
     dem = Dem(a.dem) if a.dem else None
     if dem and not dem.available:
@@ -236,6 +238,12 @@ def main(argv=None):
         log("  unused trail: " + " | ".join(str(x) for x in u))
     tb.report["rule_sections"] = cm.sections
     log(f"{len(trips)} trips")
+    plain = tb.report.get("plain_cost", [])
+    log(f"places routed with the old costs (no path-first route): {len(plain)}: {', '.join(plain[:60])}")
+    log(f"other ways left out for walking on car roads: {len(tb.report.get('roady_alt', []))}")
+    danger = tb.report.get("danger_road", [])
+    log(f"routes along roads between villages (over danger_road_max_m): {len(danger)}: " + ", ".join(f"{d} from {s} {m} m" for d, s, m in danger))
+    log("left out: " + ", ".join(f"{k} {v}" for k, v in sorted(tb.report["rejected"].items())))
     # A rule that finds no place or covers no trip is a rule that silently stopped working
     # (tanap-juranova-dolina covered nothing for weeks, 2026-10-17): stop before publishing.
     used = {i for t in trips for i in t["closure_rule_ids"]} | {f["rule_id"] for t in trips for f in t["fees"]}

@@ -1,6 +1,6 @@
 import { refuseOnPreview } from "@/lib/previewGuard";
 import { fromOtherSite, overCallLimit } from "@/lib/routeGuard";
-import { clientIp, isBot, localDay, visitorHash } from "@/lib/visitDays";
+import { clientIp, fromDataCentre, isBot, localDay, requestAsn, visitorHash } from "@/lib/visitDays";
 import { monthSalt, recordVisitDay } from "@/lib/visitStore";
 
 // Records "this visitor came today" (one row per visitor per day) so
@@ -8,6 +8,9 @@ import { monthSalt, recordVisitDay } from "@/lib/visitStore";
 // page load by components/VisitBeacon.tsx, and again with ?used=1 when the visitor opens a trip page
 // or saves a trip (lib/analytics.ts): that day then counts as a "use day" too. Without the Cloudflare database
 // (local dev, Vercel) it does nothing.
+//
+// Browsers on cloud-server networks are crawlers that run pages (lib/visitDays.ts), and the page only
+// calls this after a real tap, key or scroll (lib/analytics.ts whenPerson).
 //
 // Each count is a database write, and the free plan has 100,000 a day shared
 // with the trip data. Calls from other sites' pages and made-up browser names
@@ -23,7 +26,7 @@ export async function POST(request: Request): Promise<Response> {
   if (preview) return preview;
   const ip = clientIp(request.headers);
   const userAgent = request.headers.get("user-agent") ?? "";
-  if (!ip || isBot(userAgent) || userAgent.length > MAX_UA || fromOtherSite(request) || (await overCallLimit(request, "visit"))) {
+  if (!ip || isBot(userAgent) || userAgent.length > MAX_UA || fromOtherSite(request) || fromDataCentre(await requestAsn()) || (await overCallLimit(request, "visit"))) {
     return new Response(null, { status: 204 });
   }
 

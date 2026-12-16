@@ -96,6 +96,32 @@ regions:
     bboxes: [[16.80, 47.70, 22.60, 49.65]]
 
 trips:
+  # Walking cost per kind of way (Peter 11 Dec 2026: routes run on car roads, should use footpaths).
+  # A road keeps its own cost where a marked trail follows it, times marked_road_factor. Leave the
+  # block out for the old rule (any marked way 1.0, footpath 1.25, road 1.6). Kinds: pipeline/osm.py road_class.
+  walk_cost:
+    # Cars decide what's a road, not the surface (Peter 12 Dec 2026: forest roads and roads closed to cars are
+    # normal mountain walking roads; plan https://claude.ai/artifact/WZVRvYVgpV3ATTbbNGE544)
+    marked_path: 1.0
+    path: 1.1        # an unmarked footpath
+    track: 1.2       # forest or field track, no grade given
+    forest_road: 1.2 # tracktype=grade3
+    gravel: 1.2      # tracktype=grade2
+    closed: 1.3      # road closed to cars (forestry / valley road)
+    sidewalk: 1.5    # car road with a pavement tagged on it
+    paved: 1.5       # asphalt track or path (no car road tag)
+    street: 2.5      # village street (residential, living_street)
+    service: 3.0
+    minor: 5.0       # unclassified
+    tertiary: 10.0
+    marked_road_factor: 0.9
+  # Another way to a place is left out when it walks more than this on car roads (and more than the main).
+  alt_max_road_m: 1500
+  # a route walking more than this (one way) along a road between villages with no pavement is dropped (Peter 14 Dec 2026)
+  danger_road_max_m: 800
+  # Peter 15 Dec 2026: remove them unless confirmed safe (a pavement, foot=designated or maxspeed <= 30 in OSM)
+  danger_road_drop: true
+  alt_max_road_share: 0.2
   # a trailhead is a KST guidepost with public parking or a stop nearby
   parking_max_m: 800
   # a start's first car park: the nearest, unless one clearly more public (score lead >= public_parking_lead:
@@ -183,6 +209,37 @@ trips:
   loop_stroll_share: 0.75
   # the loop stays up top: never more than this below the lower of the car park and the goal
   loop_drop_max_m: 40
+  # The walk round a place from its own car park (Peter 12 Dec 2026, Skalka: drive to the place, walk round
+  # there, back another way): one of the place's routes, route 1 when it pulls more (_place_loop). Unset keys fall back to loop_*.
+  # Car parks are starts of their own; a guidepost with a car park near it is not (Peter 12 Dec 2026).
+  park_starts: true
+  park_start_min_score: 0
+  park_start_snap_m: 120
+  park_start_guide_m: 250
+  # Walk round a place: at most this share walked twice or right beside itself (Kamzík looked like a there-and-back, 12 Dec 2026)
+  # Car parks on a loop (<= loop_park_on_m from it, >= loop_park_apart_m from its start and from each other) are
+  # offered as other starts of the same loop (Peter 12 Dec 2026)
+  loop_park_on_m: 120
+  loop_park_apart_m: 500
+  loop_parks_max: 3
+  place_again_share: 0.08
+  around_kinds: [vrchol, vyhliadka, chata, roklina, vodopad, pleso, hrad, jaskyna, veza]
+  # At most 3 main routes per place, ranked (Peter 16 Dec 2026): trips.py rank_mains
+  main_routes_max: 3
+  around_park_max_m: 1500
+  around_below_max_m: 350
+  around_reach_max_m: 2500
+  around_parks_tried: 2
+  around_target_m: 7000
+  around_min_m: 4000
+  around_min_min: 90
+  around_max_min: 180  # Peter 12 Dec 2026: walk round 1.5-3 h
+  around_main_min: 90
+  around_drop_max_m: 300
+  around_stroll_share: 0.45
+  around_via_min: 0.25
+  around_via_max: 0.5
+  around_max_shared: 0.25
   # two routes are the same route when they share more than this part of the shorter one
   route_overlap_max: 0.5
   # trailheads tried per destination, nearest first

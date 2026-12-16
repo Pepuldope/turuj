@@ -2,7 +2,20 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Bratislavský Drieňovec</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Bratislavský Drieňovec</name><desc>bratislavsky-drienovec</desc><trkseg>
-    <trkpt lat="48.188468" lon="17.103992"><ele>348</ele></trkpt>
+    <trkpt lat="48.185078" lon="17.099097"><ele>419</ele></trkpt>
+    <trkpt lat="48.184849" lon="17.099108"><ele>417</ele></trkpt>
+    <trkpt lat="48.184850" lon="17.099382"><ele>418</ele></trkpt>
+    <trkpt lat="48.184929" lon="17.099605"><ele>419</ele></trkpt>
+    <trkpt lat="48.185667" lon="17.099942"><ele>406</ele></trkpt>
+    <trkpt lat="48.186120" lon="17.100088"><ele>403</ele></trkpt>
+    <trkpt lat="48.186608" lon="17.100752"><ele>390</ele></trkpt>
+    <trkpt lat="48.187168" lon="17.101426"><ele>380</ele></trkpt>
+    <trkpt lat="48.187237" lon="17.101650"><ele>377</ele></trkpt>
+    <trkpt lat="48.187838" lon="17.102329"><ele>363</ele></trkpt>
+    <trkpt lat="48.187912" lon="17.102534"><ele>361</ele></trkpt>
+    <trkpt lat="48.187917" lon="17.102962"><ele>357</ele></trkpt>
+    <trkpt lat="48.188015" lon="17.103603"><ele>347</ele></trkpt>
+    <trkpt lat="48.188363" lon="17.103869"><ele>348</ele></trkpt>
     <trkpt lat="48.188501" lon="17.103897"><ele>348</ele></trkpt>
     <trkpt lat="48.188916" lon="17.104605"><ele>347</ele></trkpt>
     <trkpt lat="48.189371" lon="17.104801"><ele>350</ele></trkpt>
@@ -28,8 +41,7 @@
     <trkpt lat="48.198808" lon="17.107519"><ele>378</ele></trkpt>
     <trkpt lat="48.198962" lon="17.107661"><ele>375</ele></trkpt>
     <trkpt lat="48.199627" lon="17.107938"><ele>374</ele></trkpt>
-    <trkpt lat="48.200099" lon="17.108061"><ele>374</ele></trkpt>
-    <trkpt lat="48.200263" lon="17.108055"><ele>373</ele></trkpt>
+    <trkpt lat="48.200176" lon="17.108064"><ele>373</ele></trkpt>
     <trkpt lat="48.201371" lon="17.107684"><ele>367</ele></trkpt>
     <trkpt lat="48.201984" lon="17.107637"><ele>375</ele></trkpt>
     <trkpt lat="48.202227" lon="17.107527"><ele>378</ele></trkpt>
@@ -47,8 +59,7 @@
     <trkpt lat="48.202227" lon="17.107527"><ele>378</ele></trkpt>
     <trkpt lat="48.201984" lon="17.107637"><ele>375</ele></trkpt>
     <trkpt lat="48.201371" lon="17.107684"><ele>367</ele></trkpt>
-    <trkpt lat="48.200263" lon="17.108055"><ele>373</ele></trkpt>
-    <trkpt lat="48.200099" lon="17.108061"><ele>374</ele></trkpt>
+    <trkpt lat="48.200176" lon="17.108064"><ele>373</ele></trkpt>
     <trkpt lat="48.199627" lon="17.107938"><ele>374</ele></trkpt>
     <trkpt lat="48.198962" lon="17.107661"><ele>375</ele></trkpt>
     <trkpt lat="48.198808" lon="17.107519"><ele>378</ele></trkpt>
@@ -74,6 +85,19 @@
     <trkpt lat="48.189371" lon="17.104801"><ele>350</ele></trkpt>
     <trkpt lat="48.188916" lon="17.104605"><ele>347</ele></trkpt>
     <trkpt lat="48.188501" lon="17.103897"><ele>348</ele></trkpt>
-    <trkpt lat="48.188468" lon="17.103992"><ele>348</ele></trkpt>
+    <trkpt lat="48.188363" lon="17.103869"><ele>348</ele></trkpt>
+    <trkpt lat="48.188015" lon="17.103603"><ele>347</ele></trkpt>
+    <trkpt lat="48.187917" lon="17.102962"><ele>357</ele></trkpt>
+    <trkpt lat="48.187912" lon="17.102534"><ele>361</ele></trkpt>
+    <trkpt lat="48.187838" lon="17.102329"><ele>363</ele></trkpt>
+    <trkpt lat="48.187237" lon="17.101650"><ele>377</ele></trkpt>
+    <trkpt lat="48.187168" lon="17.101426"><ele>380</ele></trkpt>
+    <trkpt lat="48.186608" lon="17.100752"><ele>390</ele></trkpt>
+    <trkpt lat="48.186120" lon="17.100088"><ele>403</ele></trkpt>
+    <trkpt lat="48.185667" lon="17.099942"><ele>406</ele></trkpt>
+    <trkpt lat="48.184929" lon="17.099605"><ele>419</ele></trkpt>
+    <trkpt lat="48.184850" lon="17.099382"><ele>418</ele></trkpt>
+    <trkpt lat="48.184849" lon="17.099108"><ele>417</ele></trkpt>
+    <trkpt lat="48.185078" lon="17.099097"><ele>419</ele></trkpt>
   </trkseg></trk>
 </gpx>

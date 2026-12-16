@@ -1,6 +1,5 @@
 "use client";
 
-import { tripEntryHref } from "@/lib/parkFirstLink";
 import { useModalFocus } from "@/lib/dialogFocus";
 import { startTransition, useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Difficulty, LatLng, TrailDetail } from "@/lib/types";
@@ -760,7 +759,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         <>
           <MiniCard item={spTrip} />
           <LangLink
-            href={tripEntryHref(spTrip.detail.trail.slug, lang)}
+            href={`/trasa/${spTrip.detail.trail.slug}`}
             className="rounded-full bg-[var(--accent)] px-4 py-3 text-center text-[15px] font-bold text-[var(--accent-contrast)]"
           >
             {t("Vybrať tento výlet")}

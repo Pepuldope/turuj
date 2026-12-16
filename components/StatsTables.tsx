@@ -96,6 +96,7 @@ export function StatsTables() {
           </tbody>
         </table>
       )}
+      <p className="text-sm opacity-70">{t("Počítame len prehliadače, v ktorých človek klikol, ťukol, posunul stránku alebo pohol myšou, a nie roboty ani cloudové servery (od 15. 12. 2026). 14. 12. 2026 prišlo asi 5 100 automatických „návštev“ za jeden deň: z decembra sú vyradené.")}</p>
       {events && events.length > 0 && (
         <>
           <h2>{t("Plány")}</h2>

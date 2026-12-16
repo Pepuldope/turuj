@@ -82,22 +82,18 @@
   </trkseg></trk>
   <trk><name>Zobor</name><desc>zobor-barohat</desc><trkseg>
     <trkpt lat="48.357296" lon="18.059776"><ele>198</ele></trkpt>
-    <trkpt lat="48.357597" lon="18.059954"><ele>200</ele></trkpt>
-    <trkpt lat="48.358477" lon="18.060639"><ele>206</ele></trkpt>
-    <trkpt lat="48.359025" lon="18.061128"><ele>213</ele></trkpt>
-    <trkpt lat="48.359584" lon="18.061455"><ele>220</ele></trkpt>
-    <trkpt lat="48.359714" lon="18.061695"><ele>222</ele></trkpt>
-    <trkpt lat="48.359802" lon="18.062013"><ele>224</ele></trkpt>
-    <trkpt lat="48.359855" lon="18.062394"><ele>229</ele></trkpt>
-    <trkpt lat="48.359832" lon="18.063059"><ele>236</ele></trkpt>
-    <trkpt lat="48.359796" lon="18.063298"><ele>238</ele></trkpt>
-    <trkpt lat="48.359679" lon="18.063723"><ele>241</ele></trkpt>
-    <trkpt lat="48.359467" lon="18.064361"><ele>243</ele></trkpt>
-    <trkpt lat="48.359249" lon="18.066381"><ele>255</ele></trkpt>
+    <trkpt lat="48.357453" lon="18.060010"><ele>199</ele></trkpt>
+    <trkpt lat="48.357664" lon="18.060493"><ele>204</ele></trkpt>
+    <trkpt lat="48.357853" lon="18.060999"><ele>204</ele></trkpt>
+    <trkpt lat="48.357953" lon="18.061431"><ele>205</ele></trkpt>
+    <trkpt lat="48.358076" lon="18.061462"><ele>207</ele></trkpt>
+    <trkpt lat="48.358477" lon="18.063737"><ele>232</ele></trkpt>
+    <trkpt lat="48.358806" lon="18.065092"><ele>248</ele></trkpt>
+    <trkpt lat="48.358928" lon="18.066120"><ele>253</ele></trkpt>
     <trkpt lat="48.359118" lon="18.066949"><ele>252</ele></trkpt>
     <trkpt lat="48.358990" lon="18.067285"><ele>251</ele></trkpt>
     <trkpt lat="48.358748" lon="18.067737"><ele>252</ele></trkpt>
-    <trkpt lat="48.358422" lon="18.068238"><ele>253</ele></trkpt>
+    <trkpt lat="48.358352" lon="18.068378"><ele>253</ele></trkpt>
     <trkpt lat="48.357954" lon="18.069428"><ele>260</ele></trkpt>
     <trkpt lat="48.357494" lon="18.070244"><ele>271</ele></trkpt>
     <trkpt lat="48.357245" lon="18.070556"><ele>274</ele></trkpt>
@@ -207,22 +203,18 @@
     <trkpt lat="48.357245" lon="18.070556"><ele>274</ele></trkpt>
     <trkpt lat="48.357494" lon="18.070244"><ele>271</ele></trkpt>
     <trkpt lat="48.357954" lon="18.069428"><ele>260</ele></trkpt>
-    <trkpt lat="48.358422" lon="18.068238"><ele>253</ele></trkpt>
+    <trkpt lat="48.358352" lon="18.068378"><ele>253</ele></trkpt>
     <trkpt lat="48.358748" lon="18.067737"><ele>252</ele></trkpt>
     <trkpt lat="48.358990" lon="18.067285"><ele>251</ele></trkpt>
     <trkpt lat="48.359118" lon="18.066949"><ele>252</ele></trkpt>
-    <trkpt lat="48.359249" lon="18.066381"><ele>255</ele></trkpt>
-    <trkpt lat="48.359467" lon="18.064361"><ele>243</ele></trkpt>
-    <trkpt lat="48.359679" lon="18.063723"><ele>241</ele></trkpt>
-    <trkpt lat="48.359796" lon="18.063298"><ele>238</ele></trkpt>
-    <trkpt lat="48.359832" lon="18.063059"><ele>236</ele></trkpt>
-    <trkpt lat="48.359855" lon="18.062394"><ele>229</ele></trkpt>
-    <trkpt lat="48.359802" lon="18.062013"><ele>224</ele></trkpt>
-    <trkpt lat="48.359714" lon="18.061695"><ele>222</ele></trkpt>
-    <trkpt lat="48.359584" lon="18.061455"><ele>220</ele></trkpt>
-    <trkpt lat="48.359025" lon="18.061128"><ele>213</ele></trkpt>
-    <trkpt lat="48.358477" lon="18.060639"><ele>206</ele></trkpt>
-    <trkpt lat="48.357597" lon="18.059954"><ele>200</ele></trkpt>
+    <trkpt lat="48.358928" lon="18.066120"><ele>253</ele></trkpt>
+    <trkpt lat="48.358806" lon="18.065092"><ele>248</ele></trkpt>
+    <trkpt lat="48.358477" lon="18.063737"><ele>232</ele></trkpt>
+    <trkpt lat="48.358076" lon="18.061462"><ele>207</ele></trkpt>
+    <trkpt lat="48.357953" lon="18.061431"><ele>205</ele></trkpt>
+    <trkpt lat="48.357853" lon="18.060999"><ele>204</ele></trkpt>
+    <trkpt lat="48.357664" lon="18.060493"><ele>204</ele></trkpt>
+    <trkpt lat="48.357453" lon="18.060010"><ele>199</ele></trkpt>
     <trkpt lat="48.357296" lon="18.059776"><ele>198</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zobor</name><desc>zobor-podhorany-viadukt</desc><trkseg>
@@ -560,7 +552,9 @@
     <trkpt lat="48.345764" lon="18.106245"><ele>566</ele></trkpt>
     <trkpt lat="48.345816" lon="18.106392"><ele>568</ele></trkpt>
     <trkpt lat="48.345736" lon="18.106401"><ele>567</ele></trkpt>
-    <trkpt lat="48.345627" lon="18.106556"><ele>566</ele></trkpt>
+    <trkpt lat="48.345758" lon="18.106577"><ele>570</ele></trkpt>
+    <trkpt lat="48.345731" lon="18.106658"><ele>570</ele></trkpt>
+    <trkpt lat="48.345722" lon="18.106908"><ele>570</ele></trkpt>
     <trkpt lat="48.345861" lon="18.107544"><ele>575</ele></trkpt>
     <trkpt lat="48.346031" lon="18.107913"><ele>578</ele></trkpt>
     <trkpt lat="48.346331" lon="18.108806"><ele>584</ele></trkpt>
@@ -568,7 +562,9 @@
     <trkpt lat="48.346331" lon="18.108806"><ele>584</ele></trkpt>
     <trkpt lat="48.346031" lon="18.107913"><ele>578</ele></trkpt>
     <trkpt lat="48.345861" lon="18.107544"><ele>575</ele></trkpt>
-    <trkpt lat="48.345627" lon="18.106556"><ele>566</ele></trkpt>
+    <trkpt lat="48.345722" lon="18.106908"><ele>570</ele></trkpt>
+    <trkpt lat="48.345731" lon="18.106658"><ele>570</ele></trkpt>
+    <trkpt lat="48.345758" lon="18.106577"><ele>570</ele></trkpt>
     <trkpt lat="48.345736" lon="18.106401"><ele>567</ele></trkpt>
     <trkpt lat="48.345816" lon="18.106392"><ele>568</ele></trkpt>
     <trkpt lat="48.345764" lon="18.106245"><ele>566</ele></trkpt>

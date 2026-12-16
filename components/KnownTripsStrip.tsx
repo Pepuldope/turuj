@@ -1,6 +1,5 @@
 "use client";
 
-import { tripEntryHref } from "@/lib/parkFirstLink";
 import { useMemo } from "react";
 import type { TripCardItem } from "@/components/TripCard";
 import { UiIcon } from "@/components/UiIcon";
@@ -49,7 +48,7 @@ export function KnownTripsStrip({ items, month, hasStart, transit }: { items: re
           return (
             <li key={trail.slug} className="w-[220px] shrink-0 snap-start">
               <LangLink
-                href={tripEntryHref(trail.slug, lang)}
+                href={`/trasa/${trail.slug}`}
                 className="flex h-full flex-col gap-1.5 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-3 transition-transform duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
                 <span className="flex items-center gap-2">

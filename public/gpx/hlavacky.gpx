@@ -3,12 +3,16 @@
   <metadata><name>Hlavačky</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hlavačky</name><desc>hlavacky</desc><trkseg>
     <trkpt lat="48.599095" lon="19.286522"><ele>389</ele></trkpt>
-    <trkpt lat="48.598849" lon="19.285872"><ele>389</ele></trkpt>
-    <trkpt lat="48.597823" lon="19.282678"><ele>383</ele></trkpt>
-    <trkpt lat="48.597481" lon="19.281552"><ele>382</ele></trkpt>
-    <trkpt lat="48.597260" lon="19.280664"><ele>381</ele></trkpt>
+    <trkpt lat="48.598912" lon="19.286676"><ele>390</ele></trkpt>
+    <trkpt lat="48.598891" lon="19.286611"><ele>390</ele></trkpt>
+    <trkpt lat="48.598959" lon="19.286436"><ele>390</ele></trkpt>
+    <trkpt lat="48.598949" lon="19.286348"><ele>390</ele></trkpt>
+    <trkpt lat="48.597747" lon="19.282768"><ele>383</ele></trkpt>
+    <trkpt lat="48.597177" lon="19.280834"><ele>381</ele></trkpt>
+    <trkpt lat="48.597296" lon="19.280853"><ele>381</ele></trkpt>
+    <trkpt lat="48.597251" lon="19.280561"><ele>381</ele></trkpt>
     <trkpt lat="48.597295" lon="19.280143"><ele>382</ele></trkpt>
-    <trkpt lat="48.597279" lon="19.279931"><ele>381</ele></trkpt>
+    <trkpt lat="48.597261" lon="19.279814"><ele>381</ele></trkpt>
     <trkpt lat="48.597145" lon="19.279345"><ele>381</ele></trkpt>
     <trkpt lat="48.597054" lon="19.278733"><ele>381</ele></trkpt>
     <trkpt lat="48.597254" lon="19.278534"><ele>381</ele></trkpt>
@@ -132,12 +136,16 @@
     <trkpt lat="48.597254" lon="19.278534"><ele>381</ele></trkpt>
     <trkpt lat="48.597054" lon="19.278733"><ele>381</ele></trkpt>
     <trkpt lat="48.597145" lon="19.279345"><ele>381</ele></trkpt>
-    <trkpt lat="48.597279" lon="19.279931"><ele>381</ele></trkpt>
+    <trkpt lat="48.597261" lon="19.279814"><ele>381</ele></trkpt>
     <trkpt lat="48.597295" lon="19.280143"><ele>382</ele></trkpt>
-    <trkpt lat="48.597260" lon="19.280664"><ele>381</ele></trkpt>
-    <trkpt lat="48.597481" lon="19.281552"><ele>382</ele></trkpt>
-    <trkpt lat="48.597823" lon="19.282678"><ele>383</ele></trkpt>
-    <trkpt lat="48.598849" lon="19.285872"><ele>389</ele></trkpt>
+    <trkpt lat="48.597251" lon="19.280561"><ele>381</ele></trkpt>
+    <trkpt lat="48.597296" lon="19.280853"><ele>381</ele></trkpt>
+    <trkpt lat="48.597177" lon="19.280834"><ele>381</ele></trkpt>
+    <trkpt lat="48.597747" lon="19.282768"><ele>383</ele></trkpt>
+    <trkpt lat="48.598949" lon="19.286348"><ele>390</ele></trkpt>
+    <trkpt lat="48.598959" lon="19.286436"><ele>390</ele></trkpt>
+    <trkpt lat="48.598891" lon="19.286611"><ele>390</ele></trkpt>
+    <trkpt lat="48.598912" lon="19.286676"><ele>390</ele></trkpt>
     <trkpt lat="48.599095" lon="19.286522"><ele>389</ele></trkpt>
   </trkseg></trk>
 </gpx>

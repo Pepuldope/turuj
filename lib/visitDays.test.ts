@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clientIp, isBot, localDay, visitorHash } from "./visitDays";
+import { clientIp, fromDataCentre, isBot, localDay, visitorHash } from "./visitDays";
 
 describe("localDay", () => {
   it("uses Slovak local time, not UTC", () => {
@@ -40,5 +40,25 @@ describe("isBot", () => {
     expect(isBot("facebookexternalhit/1.1")).toBe(true);
     expect(isBot("")).toBe(true);
     expect(isBot("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1")).toBe(false);
+  });
+});
+
+describe("isBot with Umami's list", () => {
+  it("also skips names our short list missed", () => {
+    expect(isBot("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36")).toBe(true);
+    expect(isBot("python-requests/2.32.3")).toBe(true);
+    expect(isBot("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-InspectionTool/1.0)")).toBe(true);
+    expect(isBot("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")).toBe(false);
+    expect(isBot("Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")).toBe(false);
+  });
+});
+
+describe("fromDataCentre", () => {
+  it("skips cloud networks, keeps homes, phones and Private Relay", () => {
+    expect(fromDataCentre(16509)).toBe(true); // Amazon
+    expect(fromDataCentre(396982)).toBe(true); // Google Cloud
+    expect(fromDataCentre(6855)).toBe(false); // Slovak Telekom
+    expect(fromDataCentre(36183)).toBe(false); // Akamai, iCloud Private Relay
+    expect(fromDataCentre(undefined)).toBe(false);
   });
 });

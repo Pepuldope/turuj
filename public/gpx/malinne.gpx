@@ -58,6 +58,8 @@
   </trkseg></trk>
   <trk><name>Malinné</name><desc>malinne-malino-brdo-ina-cesta</desc><trkseg>
     <trkpt lat="49.053083" lon="19.263645"><ele>928</ele></trkpt>
+    <trkpt lat="49.053177" lon="19.263594"><ele>929</ele></trkpt>
+    <trkpt lat="49.053168" lon="19.263489"><ele>929</ele></trkpt>
     <trkpt lat="49.053384" lon="19.263512"><ele>931</ele></trkpt>
     <trkpt lat="49.053255" lon="19.263086"><ele>928</ele></trkpt>
     <trkpt lat="49.053038" lon="19.262763"><ele>927</ele></trkpt>
@@ -147,6 +149,8 @@
     <trkpt lat="49.053038" lon="19.262763"><ele>927</ele></trkpt>
     <trkpt lat="49.053255" lon="19.263086"><ele>928</ele></trkpt>
     <trkpt lat="49.053384" lon="19.263512"><ele>931</ele></trkpt>
+    <trkpt lat="49.053168" lon="19.263489"><ele>929</ele></trkpt>
+    <trkpt lat="49.053177" lon="19.263594"><ele>929</ele></trkpt>
     <trkpt lat="49.053083" lon="19.263645"><ele>928</ele></trkpt>
   </trkseg></trk>
 </gpx>

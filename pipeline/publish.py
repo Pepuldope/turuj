@@ -16,7 +16,7 @@ ATTRIBUTION = ("© OpenStreetMap contributors (ODbL); elevation: Copernicus DEM 
 
 
 # Summary fields the home list does without (it fetches the list for every trip at once).
-LIST_DROP = ("description", "gpx_url", "marked_share", "curated", "protected_area", "max_ele_m")
+LIST_DROP = ("description", "gpx_url", "marked_share", "curated", "protected_area", "max_ele_m", "main_rank", "main_kind", "main_why")
 
 
 def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
@@ -54,6 +54,7 @@ def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
             t["gpx_url"] = f"/gpx/{place}.gpx" + (f"#{t['slug']}" if t.get("variant_of") else "")
     summaries = []
     for t in trips:
+        t.pop("_road", None)  # report only (pipeline/trips.py)
         _dump(tdir / f"{t['slug']}.json", t)
         summaries.append(_without_walks({k: v for k, v in t.items() if k not in DETAIL_ONLY}))
 
@@ -85,6 +86,10 @@ def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
 
     (root / "pipeline" / "slugs.json").write_text(json.dumps(dict(sorted(slugs.items())), ensure_ascii=False, indent=1) + "\n")
     (root / "data" / "pipeline-report.md").write_text(_report(trips, report, now, osm_data_at, drive))
+    # Metres each route walks on car roads, by kind, to compare routing settings (Peter 11 Dec 2026).
+    road = report.get("road") or {}
+    (root / "data" / "road-walking.json").write_text(json.dumps(
+        {t["slug"]: road[t["slug"]] for t in trips if t["slug"] in road}, ensure_ascii=False, sort_keys=True) + "\n")
     # The day each trip's file last changed, for the sitemap (data/trip-lastmod.json).
     lastmod.write(root, lastmod.update(lastmod.load(root), files_before, lastmod.snapshot(root), now[:10]))
     # what the home search finds besides trip names: starts, car parks, stops, huts by every trip
@@ -109,7 +114,8 @@ def _attach_routes(trips):
     for group in groups.values():
         if len(group) < 2:
             continue
-        group = sorted(group, key=lambda t: (bool(t.get("variant_of")), t["duration_min"]))
+        # Main routes in their order (Peter 16 Dec 2026, trips.rank_mains); else main first, then by time.
+        group = sorted(group, key=lambda t: (t.get("main_rank") or 9, bool(t.get("variant_of")), t["duration_min"]))
         briefs = [_route_brief(t) for t in group]
         for t in group:
             t["routes"] = briefs
@@ -173,6 +179,9 @@ def _route_brief(t):
              up=[[p[0], p[1]] for p in up])
     if t.get("variant_of"):
         b["variant_of"] = t["variant_of"]
+    for k in ("main_rank", "main_kind", "main_why"):
+        if t.get(k):
+            b[k] = t[k]
     return b
 
 
@@ -210,6 +219,36 @@ def _gpx(name, tracks, dem):
         out.append("  </trkseg></trk>")
     out += ["</gpx>", ""]
     return "\n".join(out)
+
+
+ROAD_KINDS = ("tertiary", "minor", "street", "service", "paved", "closed", "sidewalk")
+
+
+def _road_section(trips, road):
+    """Walking on car roads (Peter 11 Dec 2026): how much of each route is on roads, worst main routes first."""
+    rows = [(t, road[t["slug"]]) for t in trips if t["slug"] in road]
+    if not rows:
+        return []
+    on = lambda r: sum(r.get(k, 0) for k in ROAD_KINDS if k not in ("paved", "closed", "sidewalk"))
+    share = lambda r: on(r) / r["total"] if r["total"] else 0.0
+    mains = [(t, r) for t, r in rows if r["main"]]
+    L = ["", "## Walking on car roads", "",
+         "Car road = tertiary, unclassified, residential, service open to cars. Paved = an asphalt track or path. Closed = a road closed to cars (not counted as car road).", "",
+         f"- routes: {len(rows)}, main routes: {len(mains)}",
+         f"- routes with 1 km+ on car roads: {sum(1 for _, r in rows if on(r) >= 1000)}"
+         f" (main {sum(1 for _, r in mains if on(r) >= 1000)})",
+         f"- routes with a quarter+ on car roads: {sum(1 for _, r in rows if share(r) >= 0.25)}"
+         f" (main {sum(1 for _, r in mains if share(r) >= 0.25)})",
+         f"- routes with half+ on car roads or paved: "
+         f"{sum(1 for _, r in rows if r['total'] and (on(r) + r.get('paved', 0)) / r['total'] >= 0.5)}",
+         "- km on each kind, all routes: " + ", ".join(
+             f"{k} {sum(r.get(k, 0) for _, r in rows) / 1000:.0f}" for k in ROAD_KINDS),
+         "", "Main routes with the most on car roads:", "",
+         "| Trip | km | on roads | share | tertiary | minor | street | service | paved | closed | sidewalk |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for t, r in sorted(mains, key=lambda x: -share(x[1]))[:60]:
+        L.append(f"| {t['slug']} | {r['total'] / 1000:.1f} | {on(r) / 1000:.1f} | {share(r):.0%} | "
+                 + " | ".join(f"{r.get(k, 0) / 1000:.1f}" for k in ROAD_KINDS) + " |")
+    return L
 
 
 def _report(trips, rep, now, osm_at, drive):
@@ -312,6 +351,7 @@ def _report(trips, rep, now, osm_at, drive):
         L.append(f"| {rid} | {len(on)} | {on[0].get('max_ele_m') if on else '-'} | {low} |")
     for rid, secs in rep.get("rule_sections", {}).items():
         L += ["", f"Stretches of {rid}:", ""] + [f"- {label}: {m / 1000:.1f} km" for label, m in secs]
+    L += _road_section(trips, rep.get("road") or {})
     L += ["", "## Trips", "", "| Slug | Region | Start | km | ↑ m | Time | Diff. | Rules |", "|---|---|---|---|---|---|---|---|"]
     for t in trips:
         rules = ", ".join(t["closure_rule_ids"] + [f["rule_id"] or "osm fee" for f in t["fees"]])

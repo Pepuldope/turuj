@@ -6,7 +6,7 @@ from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 
 from .geo import LocalProjection, haversine
-from .osm import FOOTPATHS
+from .osm import FOOTPATHS, road_class
 
 # cost multipliers: prefer marked trails, then footpaths, then roads
 MARKED = 1.0
@@ -14,8 +14,22 @@ FOOTPATH = 1.25
 ROAD = 1.6
 
 
+def way_cost(w, costs=None):
+    """Cost multiplier of walking a way. With no costs (or empty): the old rule, any marked way 1.0. With
+    pipeline/config.yaml walk_cost (Peter 11 Dec 2026, routes on car roads): a road keeps its road cost even
+    where a marked trail follows it, times `marked` (a discount, e.g. 0.8) when marked."""
+    marked = bool(w.routes)
+    if not costs:
+        return MARKED if marked else FOOTPATH if w.highway in FOOTPATHS else ROAD
+    cls = road_class(w)
+    if cls is None:
+        return costs.get("marked_path", MARKED) if marked else costs.get("path", FOOTPATH)
+    f = costs.get(cls, ROAD)
+    return f * costs.get("marked_road_factor", 1.0) if marked else f
+
+
 class Graph:
-    def __init__(self, osm):
+    def __init__(self, osm, costs=None):
         self.routes = osm.routes
         ways = osm.ways
         all_nodes = np.concatenate([w.nodes for w in ways]) if ways else np.zeros(0, np.int64)
@@ -25,6 +39,7 @@ class Graph:
         self.lon = np.zeros(n)
 
         src, dst, length, cost, way_idx = [], [], [], [], []
+        cost0 = []  # the old costs (no walk_cost), for places the path-first costs leave without a route
         marked_idx = []
         pos = 0
         for wi, w in enumerate(ways):
@@ -40,13 +55,16 @@ class Graph:
                 continue
             if marked:
                 marked_idx.append(idx)
-            f = MARKED if marked else FOOTPATH if w.highway in FOOTPATHS else ROAD
+            f = way_cost(w, costs)
+            f0 = way_cost(w, None)
             seg = haversine(w.lats[:-1], w.lons[:-1], w.lats[1:], w.lons[1:])
             a, b = idx[:-1], idx[1:]
             if w.oneway >= 0:
                 src.append(a), dst.append(b), length.append(seg), cost.append(seg * f), way_idx.append(np.full(k - 1, wi))
+                cost0.append(seg * f0)
             if w.oneway <= 0:
                 src.append(b), dst.append(a), length.append(seg), cost.append(seg * f), way_idx.append(np.full(k - 1, wi))
+                cost0.append(seg * f0)
 
         cat = lambda xs, dt: np.concatenate(xs).astype(dt) if xs else np.zeros(0, dt)
         src, dst = cat(src, np.int64), cat(dst, np.int64)
@@ -64,6 +82,12 @@ class Graph:
         self.G = csr_matrix((cost[sel], (src[sel], dst[sel])), shape=(n, n))
         self.G.sort_indices()  # data_pos() searches each row
         self.GT = self.G.T.tocsr()
+        # The old costs on the same edges: a place that only roads reach gets no sensible path-first route
+        # (Vlkolínec, 11 Dec 2026), so it falls back to these (pipeline/trips.py routes_to plain=True).
+        self.GT0 = None
+        if costs:
+            c0 = np.maximum(cat(cost0, float), 0.01)
+            self.GT0 = csr_matrix((c0[sel], (src[sel], dst[sel])), shape=(n, n)).T.tocsr()
         # Plain metres, for how far a side trip really is (G weighs marked trails cheaper).
         self.L = csr_matrix((np.maximum(self.edge_len, 0.01), (key // n, key % n)), shape=(n, n)) if n else self.G
         self.ways = ways
@@ -92,9 +116,10 @@ class Graph:
         return None if not np.isfinite(d) else int(ids[i])
 
     # ------------------------------------------------------------- routing --
-    def costs_to(self, target, limit):
-        """Cost from every node to `target`, plus a successor array to walk the path."""
-        dist, pred = dijkstra(self.GT, directed=True, indices=target, limit=limit, return_predecessors=True)
+    def costs_to(self, target, limit, plain=False):
+        """Cost from every node to `target`, plus a successor array to walk the path. plain: the old costs."""
+        gt = self.GT0 if plain and self.GT0 is not None else self.GT
+        dist, pred = dijkstra(gt, directed=True, indices=target, limit=limit, return_predecessors=True)
         return dist, pred
 
     def costs_from(self, source, limit):
@@ -140,3 +165,17 @@ class Graph:
     def has_oneway(self, path):
         return any(self.ways[w].oneway != 0 for w in self.edge_way[self.edges(path)]) if len(path) > 1 else False
 
+
+
+def mark_water(g, lat, lon, near_m=40.0):
+    """g.edge_water[i]: edge i runs within near_m of a river or stream (both ends)."""
+    g.edge_water = np.zeros(len(g.edge_len), dtype=bool)
+    if not len(lat) or g.tree is None:
+        return g
+    wt = cKDTree(g.proj.xy(lat, lon))
+    near = np.zeros(g.n, dtype=bool)
+    d, _ = wt.query(g.proj.xy(g.lat, g.lon), distance_upper_bound=near_m)
+    near[np.isfinite(d)] = True
+    a, b = g.edge_key // g.n, g.edge_key % g.n
+    g.edge_water = near[a] & near[b]
+    return g

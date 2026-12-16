@@ -3,16 +3,24 @@
   <metadata><name>Zámčisko</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Zámčisko</name><desc>zamcisko</desc><trkseg>
     <trkpt lat="48.721619" lon="17.303247"><ele>237</ele></trkpt>
-    <trkpt lat="48.722110" lon="17.302673"><ele>241</ele></trkpt>
-    <trkpt lat="48.722400" lon="17.301893"><ele>244</ele></trkpt>
-    <trkpt lat="48.722885" lon="17.300995"><ele>247</ele></trkpt>
-    <trkpt lat="48.722940" lon="17.300805"><ele>248</ele></trkpt>
+    <trkpt lat="48.721574" lon="17.303267"><ele>237</ele></trkpt>
+    <trkpt lat="48.721560" lon="17.303349"><ele>237</ele></trkpt>
+    <trkpt lat="48.721641" lon="17.303336"><ele>237</ele></trkpt>
+    <trkpt lat="48.721845" lon="17.303057"><ele>239</ele></trkpt>
+    <trkpt lat="48.722253" lon="17.302697"><ele>241</ele></trkpt>
+    <trkpt lat="48.722327" lon="17.302580"><ele>241</ele></trkpt>
+    <trkpt lat="48.722371" lon="17.302493"><ele>241</ele></trkpt>
+    <trkpt lat="48.722328" lon="17.302349"><ele>242</ele></trkpt>
+    <trkpt lat="48.722382" lon="17.302058"><ele>243</ele></trkpt>
+    <trkpt lat="48.722914" lon="17.301037"><ele>247</ele></trkpt>
+    <trkpt lat="48.722972" lon="17.300722"><ele>248</ele></trkpt>
     <trkpt lat="48.722926" lon="17.300666"><ele>248</ele></trkpt>
     <trkpt lat="48.723121" lon="17.300474"><ele>249</ele></trkpt>
-    <trkpt lat="48.724159" lon="17.299707"><ele>253</ele></trkpt>
-    <trkpt lat="48.724453" lon="17.298883"><ele>258</ele></trkpt>
-    <trkpt lat="48.724427" lon="17.298699"><ele>260</ele></trkpt>
-    <trkpt lat="48.724325" lon="17.298564"><ele>261</ele></trkpt>
+    <trkpt lat="48.724068" lon="17.299774"><ele>253</ele></trkpt>
+    <trkpt lat="48.724114" lon="17.299675"><ele>253</ele></trkpt>
+    <trkpt lat="48.724415" lon="17.298839"><ele>259</ele></trkpt>
+    <trkpt lat="48.724395" lon="17.298742"><ele>260</ele></trkpt>
+    <trkpt lat="48.724302" lon="17.298623"><ele>261</ele></trkpt>
     <trkpt lat="48.724523" lon="17.297955"><ele>264</ele></trkpt>
     <trkpt lat="48.724612" lon="17.297787"><ele>265</ele></trkpt>
     <trkpt lat="48.725519" lon="17.293816"><ele>285</ele></trkpt>
@@ -134,16 +142,24 @@
     <trkpt lat="48.725519" lon="17.293816"><ele>285</ele></trkpt>
     <trkpt lat="48.724612" lon="17.297787"><ele>265</ele></trkpt>
     <trkpt lat="48.724523" lon="17.297955"><ele>264</ele></trkpt>
-    <trkpt lat="48.724325" lon="17.298564"><ele>261</ele></trkpt>
-    <trkpt lat="48.724427" lon="17.298699"><ele>260</ele></trkpt>
-    <trkpt lat="48.724453" lon="17.298883"><ele>258</ele></trkpt>
-    <trkpt lat="48.724159" lon="17.299707"><ele>253</ele></trkpt>
+    <trkpt lat="48.724302" lon="17.298623"><ele>261</ele></trkpt>
+    <trkpt lat="48.724395" lon="17.298742"><ele>260</ele></trkpt>
+    <trkpt lat="48.724415" lon="17.298839"><ele>259</ele></trkpt>
+    <trkpt lat="48.724114" lon="17.299675"><ele>253</ele></trkpt>
+    <trkpt lat="48.724068" lon="17.299774"><ele>253</ele></trkpt>
     <trkpt lat="48.723121" lon="17.300474"><ele>249</ele></trkpt>
     <trkpt lat="48.722926" lon="17.300666"><ele>248</ele></trkpt>
-    <trkpt lat="48.722940" lon="17.300805"><ele>248</ele></trkpt>
-    <trkpt lat="48.722885" lon="17.300995"><ele>247</ele></trkpt>
-    <trkpt lat="48.722400" lon="17.301893"><ele>244</ele></trkpt>
-    <trkpt lat="48.722110" lon="17.302673"><ele>241</ele></trkpt>
+    <trkpt lat="48.722972" lon="17.300722"><ele>248</ele></trkpt>
+    <trkpt lat="48.722914" lon="17.301037"><ele>247</ele></trkpt>
+    <trkpt lat="48.722382" lon="17.302058"><ele>243</ele></trkpt>
+    <trkpt lat="48.722328" lon="17.302349"><ele>242</ele></trkpt>
+    <trkpt lat="48.722371" lon="17.302493"><ele>241</ele></trkpt>
+    <trkpt lat="48.722327" lon="17.302580"><ele>241</ele></trkpt>
+    <trkpt lat="48.722253" lon="17.302697"><ele>241</ele></trkpt>
+    <trkpt lat="48.721845" lon="17.303057"><ele>239</ele></trkpt>
+    <trkpt lat="48.721641" lon="17.303336"><ele>237</ele></trkpt>
+    <trkpt lat="48.721560" lon="17.303349"><ele>237</ele></trkpt>
+    <trkpt lat="48.721574" lon="17.303267"><ele>237</ele></trkpt>
     <trkpt lat="48.721619" lon="17.303247"><ele>237</ele></trkpt>
   </trkseg></trk>
 </gpx>

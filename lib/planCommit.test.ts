@@ -5,6 +5,18 @@ afterEach(() => {
   vi.resetModules();
 });
 
+/** A stub window whose listeners can be fired by hand: touch() is a person's tap (isTrusted) or a script's. */
+function stubWindow(extra: Record<string, unknown>) {
+  const listeners = new Map<string, ((e: Event) => void)[]>();
+  const win = {
+    ...extra,
+    addEventListener: (type: string, fn: (e: Event) => void) => listeners.set(type, [...(listeners.get(type) ?? []), fn]),
+    removeEventListener: (type: string, fn: (e: Event) => void) => listeners.set(type, (listeners.get(type) ?? []).filter((f) => f !== fn)),
+  };
+  vi.stubGlobal("window", win);
+  return (isTrusted = true) => (listeners.get("pointerdown") ?? []).slice().forEach((fn) => fn({ isTrusted } as Event));
+}
+
 async function setup() {
   const sent: [string, Record<string, unknown> | undefined][] = [];
   vi.stubGlobal("window", { umami: { track: (n: string, d?: Record<string, unknown>) => sent.push([n, d]) }, location: { host: "localhost", pathname: "/" } });
@@ -46,23 +58,38 @@ describe("plan_commit", () => {
 describe("use day and list_empty", () => {
   it("marks the day as used once per page load, by a trip view or a save", async () => {
     const beacons: string[] = [];
-    vi.stubGlobal("window", { umami: { track: () => {} }, location: { host: "turuj.sk", pathname: "/" } });
+    const touch = stubWindow({ umami: { track: () => {} }, location: { host: "turuj.sk", pathname: "/" } });
     vi.stubGlobal("navigator", { webdriver: false, sendBeacon: (url: string) => (beacons.push(url), true) });
     vi.stubGlobal("localStorage", { getItem: () => null });
     const { track } = await import("./analytics");
     track("start_set", { how: "gps" });
+    touch();
     expect(beacons.filter((u) => u.includes("used=1"))).toEqual([]);
     track("trip_open", { trail: "a" });
     track("trip_saved", { trail: "a" });
     expect(beacons.filter((u) => u.includes("used=1"))).toEqual(["/api/visit?used=1"]);
   });
 
+  it("counts nothing of ours until a person touches the page (14 Dec 2026 crawlers)", async () => {
+    const beacons: string[] = [];
+    const touch = stubWindow({ umami: { track: () => {} }, location: { host: "turuj.sk", pathname: "/" } });
+    vi.stubGlobal("navigator", { webdriver: false, sendBeacon: (url: string) => (beacons.push(url), true) });
+    vi.stubGlobal("localStorage", { getItem: () => null });
+    const { track } = await import("./analytics");
+    track("trip_open", { trail: "a" });
+    touch(false); // a script's made-up click
+    expect(beacons).toEqual([]);
+    touch();
+    expect(beacons).toEqual(["/api/event", "/api/visit?used=1"]);
+  });
+
   it("adds trip pages opened and started trips to our own totals, without the trail", async () => {
     const kept: string[] = [];
-    vi.stubGlobal("window", { umami: { track: () => {} }, location: { host: "turuj.sk", pathname: "/" } });
+    const touch = stubWindow({ umami: { track: () => {} }, location: { host: "turuj.sk", pathname: "/" } });
     vi.stubGlobal("navigator", { webdriver: false, sendBeacon: (url: string, body?: string) => (url === "/api/event" && kept.push(body ?? ""), true) });
     vi.stubGlobal("localStorage", { getItem: () => null });
     const { track } = await import("./analytics");
+    touch();
     track("trip_open", { trail: "krivan" });
     track("on_trail", { trail: "krivan" });
     track("trip_search_town");

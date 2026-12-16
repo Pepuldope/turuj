@@ -3,15 +3,13 @@
   <metadata><name>Panská hlava</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Panská hlava</name><desc>panska-hlava</desc><trkseg>
     <trkpt lat="48.493542" lon="20.484175"><ele>330</ele></trkpt>
-    <trkpt lat="48.493421" lon="20.484195"><ele>330</ele></trkpt>
-    <trkpt lat="48.493391" lon="20.484315"><ele>330</ele></trkpt>
-    <trkpt lat="48.493372" lon="20.484784"><ele>330</ele></trkpt>
-    <trkpt lat="48.493332" lon="20.484864"><ele>330</ele></trkpt>
-    <trkpt lat="48.492844" lon="20.485391"><ele>330</ele></trkpt>
-    <trkpt lat="48.492196" lon="20.486314"><ele>329</ele></trkpt>
-    <trkpt lat="48.492018" lon="20.486431"><ele>329</ele></trkpt>
-    <trkpt lat="48.491832" lon="20.486462"><ele>328</ele></trkpt>
-    <trkpt lat="48.491693" lon="20.486412"><ele>327</ele></trkpt>
+    <trkpt lat="48.493353" lon="20.484166"><ele>330</ele></trkpt>
+    <trkpt lat="48.493197" lon="20.484233"><ele>332</ele></trkpt>
+    <trkpt lat="48.492725" lon="20.484686"><ele>335</ele></trkpt>
+    <trkpt lat="48.492459" lon="20.484863"><ele>337</ele></trkpt>
+    <trkpt lat="48.491614" lon="20.485284"><ele>338</ele></trkpt>
+    <trkpt lat="48.491615" lon="20.485609"><ele>334</ele></trkpt>
+    <trkpt lat="48.491567" lon="20.485803"><ele>331</ele></trkpt>
     <trkpt lat="48.491373" lon="20.486154"><ele>326</ele></trkpt>
     <trkpt lat="48.491021" lon="20.486509"><ele>326</ele></trkpt>
     <trkpt lat="48.490979" lon="20.486647"><ele>327</ele></trkpt>
@@ -397,15 +395,13 @@
     <trkpt lat="48.490979" lon="20.486647"><ele>327</ele></trkpt>
     <trkpt lat="48.491021" lon="20.486509"><ele>326</ele></trkpt>
     <trkpt lat="48.491373" lon="20.486154"><ele>326</ele></trkpt>
-    <trkpt lat="48.491693" lon="20.486412"><ele>327</ele></trkpt>
-    <trkpt lat="48.491832" lon="20.486462"><ele>328</ele></trkpt>
-    <trkpt lat="48.492018" lon="20.486431"><ele>329</ele></trkpt>
-    <trkpt lat="48.492196" lon="20.486314"><ele>329</ele></trkpt>
-    <trkpt lat="48.492844" lon="20.485391"><ele>330</ele></trkpt>
-    <trkpt lat="48.493332" lon="20.484864"><ele>330</ele></trkpt>
-    <trkpt lat="48.493372" lon="20.484784"><ele>330</ele></trkpt>
-    <trkpt lat="48.493391" lon="20.484315"><ele>330</ele></trkpt>
-    <trkpt lat="48.493421" lon="20.484195"><ele>330</ele></trkpt>
+    <trkpt lat="48.491567" lon="20.485803"><ele>331</ele></trkpt>
+    <trkpt lat="48.491615" lon="20.485609"><ele>334</ele></trkpt>
+    <trkpt lat="48.491614" lon="20.485284"><ele>338</ele></trkpt>
+    <trkpt lat="48.492459" lon="20.484863"><ele>337</ele></trkpt>
+    <trkpt lat="48.492725" lon="20.484686"><ele>335</ele></trkpt>
+    <trkpt lat="48.493197" lon="20.484233"><ele>332</ele></trkpt>
+    <trkpt lat="48.493353" lon="20.484166"><ele>330</ele></trkpt>
     <trkpt lat="48.493542" lon="20.484175"><ele>330</ele></trkpt>
   </trkseg></trk>
 </gpx>

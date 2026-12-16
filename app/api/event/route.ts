@@ -1,7 +1,7 @@
 import { refuseOnPreview } from "@/lib/previewGuard";
 import { countedDetail, countEvent } from "@/lib/eventCounts";
 import { fromOtherSite, overCallLimit } from "@/lib/routeGuard";
-import { isBot, localDay } from "@/lib/visitDays";
+import { fromDataCentre, isBot, localDay, requestAsn } from "@/lib/visitDays";
 
 // Adds one to this month's and today's total of a counted action (lib/eventCounts.ts).
 // Called by lib/analytics.ts next to the Umami event. Without the Cloudflare
@@ -14,7 +14,7 @@ export async function POST(request: Request): Promise<Response> {
   const preview = refuseOnPreview(request);
   if (preview) return preview;
   const userAgent = request.headers.get("user-agent") ?? "";
-  if (isBot(userAgent) || fromOtherSite(request)) return new Response(null, { status: 204 });
+  if (isBot(userAgent) || fromOtherSite(request) || fromDataCentre(await requestAsn())) return new Response(null, { status: 204 });
   // Each count is a database write: one address gets only so many a minute.
   if (await overCallLimit(request, "event")) return new Response(null, { status: 204 });
 

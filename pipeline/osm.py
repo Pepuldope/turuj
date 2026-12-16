@@ -31,7 +31,54 @@ NO_ACCESS = {"no", "private"}
 FOOT_OK = {"yes", "designated", "permissive"}
 # way tags kept for rule selectors (way_tags in fee-rules.json and closure-rules.json)
 WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee",
-              "access:conditional", "foot:conditional"}
+              "access:conditional", "foot:conditional", "surface", "tracktype", "motor_vehicle", "vehicle",
+              "motorcar", "sidewalk", "sidewalk:both", "sidewalk:left", "sidewalk:right", "footway"}
+SIDEWALK = {"both", "left", "right", "yes"}
+PAVED = {"asphalt", "paved", "concrete", "concrete:plates", "paving_stones", "sett", "chipseal"}
+
+
+def road_class(way):
+    """What a walker treads ('sidewalk': a car road with a pavement tagged on it) (Peter 11 Dec 2026: routes should keep off car roads): 'tertiary' (a road between
+    villages), 'minor' (unclassified / road), 'street' (residential / living_street), 'service', 'paved' (an
+    asphalt track or path, often a forestry road), or None (a footpath, a forest track)."""
+    hw = way.highway
+    tags = way.tags
+    if hw in CAR_ROADS:
+        # a road closed to cars (a forestry or valley road behind a barrier) walks like a track: 'closed'
+        for key in ("motorcar", "motor_vehicle", "vehicle", "access"):
+            v = next((t.split("=", 1)[1] for t in tags if t.startswith(key + "=")), None)
+            if v is not None:
+                if v in CAR_CLOSED:
+                    return "closed"
+                break
+    if hw in CAR_ROADS and (any(f"{k}={v}" in tags for k in ("sidewalk", "sidewalk:both", "sidewalk:left",
+                                                             "sidewalk:right") for v in SIDEWALK)):
+        return "sidewalk"  # a road with a pavement drawn on it (Peter 12 Dec 2026: walkways by the road are fine)
+    if hw in CAR_ROADS and ("foot=designated" in tags or any(f"maxspeed={v}" in tags for v in ("5", "10", "20", "30"))):
+        # Marked safe for walkers in the map data: a road meant for walking, or cars at 30 km/h at most (Peter 15 Dec
+        # 2026: roads between villages only "unless they are confirmed safe"). Walks like a road with a pavement.
+        return "sidewalk"
+    if hw == "tertiary":
+        return "tertiary"
+    if hw in ("unclassified", "road"):
+        return "minor"
+    if hw in ("residential", "living_street"):
+        return "street"
+    if hw == "service":
+        return "service"
+    if any(f"surface={v}" in tags for v in PAVED) or "tracktype=grade1" in tags:
+        return "paved"
+    if hw == "track":
+        # a wide forest road walks like a road (Peter 12 Dec 2026, Skalka: "still going on roads"): 'gravel'
+        # (grade2, a gravel road), 'forest_road' (grade3), 'track' (no grade given); grade4/5 are ruts in the
+        # grass and walk like a path (None)
+        if "tracktype=grade2" in tags:
+            return "gravel"
+        if "tracktype=grade3" in tags:
+            return "forest_road"
+        if not any(t.startswith("tracktype=") for t in tags):
+            return "track"
+    return None
 # A path graded as a via ferrata (any grade but 0, "protected path, no gear") needs a ferrata set:
 # no trip walks it (Peter, 2026-11-24). highway=via_ferrata is not in WALK_HIGHWAYS at all.
 NO_GEAR_FERRATA = {None, "0"}
@@ -566,3 +613,28 @@ def _border(path, relation_id):
             except Exception:
                 return None
     return None
+
+
+WATER_WAYS = {"river", "stream", "canal"}
+
+
+def load_water(path, boxes):
+    """Points every 20 m along the rivers and streams inside `boxes` (lat, lon arrays), so the walk round a place
+    can tell a path beside water (Peter 12 Dec 2026: "go north to see the river there")."""
+    box = _Boxes(boxes, 0.05)
+    lat, lon = [], []
+    fp = osmium.FileProcessor(path, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY)).with_filter(osmium.filter.KeyFilter("waterway"))
+    for o in fp:
+        if o.tags.get("waterway") not in WATER_WAYS or o.tags.get("tunnel") or o.tags.get("intermittent") == "yes":
+            continue
+        try:
+            la = np.array([n.lat for n in o.nodes])
+            lo = np.array([n.lon for n in o.nodes])
+        except osmium.InvalidLocationError:
+            continue
+        if len(la) < 2 or not box.overlaps(la.min(), lo.min(), la.max(), lo.max()):
+            continue
+        dl, dn = _densify(la, lo)
+        lat.extend(dl)
+        lon.extend(dn)
+    return np.array(lat), np.array(lon)

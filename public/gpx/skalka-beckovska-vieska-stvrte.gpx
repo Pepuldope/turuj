@@ -71,8 +71,15 @@
     <trkpt lat="48.741563" lon="17.896946"><ele>185</ele></trkpt>
     <trkpt lat="48.741810" lon="17.894777"><ele>184</ele></trkpt>
     <trkpt lat="48.741859" lon="17.893930"><ele>184</ele></trkpt>
-    <trkpt lat="48.741959" lon="17.893294"><ele>185</ele></trkpt>
-    <trkpt lat="48.742251" lon="17.891839"><ele>184</ele></trkpt>
+    <trkpt lat="48.742267" lon="17.891726"><ele>183</ele></trkpt>
+    <trkpt lat="48.742310" lon="17.891823"><ele>183</ele></trkpt>
+    <trkpt lat="48.742542" lon="17.891856"><ele>182</ele></trkpt>
+    <trkpt lat="48.745654" lon="17.892142"><ele>183</ele></trkpt>
+    <trkpt lat="48.746065" lon="17.892221"><ele>182</ele></trkpt>
+    <trkpt lat="48.746396" lon="17.892224"><ele>182</ele></trkpt>
+    <trkpt lat="48.746445" lon="17.892184"><ele>182</ele></trkpt>
+    <trkpt lat="48.746546" lon="17.889672"><ele>184</ele></trkpt>
+    <trkpt lat="48.742624" lon="17.889274"><ele>184</ele></trkpt>
     <trkpt lat="48.742532" lon="17.889918"><ele>184</ele></trkpt>
     <trkpt lat="48.742092" lon="17.889782"><ele>184</ele></trkpt>
   </trkseg></trk>

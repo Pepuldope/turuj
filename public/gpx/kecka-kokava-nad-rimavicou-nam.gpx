@@ -4,13 +4,17 @@
   <trk><name>Kečka (Kokava nad Rimavicou)</name><desc>kecka-kokava-nad-rimavicou-nam</desc><trkseg>
     <trkpt lat="48.570418" lon="19.841091"><ele>332</ele></trkpt>
     <trkpt lat="48.570425" lon="19.841181"><ele>333</ele></trkpt>
-    <trkpt lat="48.570485" lon="19.841078"><ele>333</ele></trkpt>
-    <trkpt lat="48.570631" lon="19.841218"><ele>334</ele></trkpt>
-    <trkpt lat="48.570700" lon="19.841230"><ele>334</ele></trkpt>
-    <trkpt lat="48.571080" lon="19.841028"><ele>337</ele></trkpt>
-    <trkpt lat="48.572305" lon="19.840703"><ele>334</ele></trkpt>
-    <trkpt lat="48.573074" lon="19.840402"><ele>335</ele></trkpt>
-    <trkpt lat="48.573125" lon="19.840353"><ele>335</ele></trkpt>
+    <trkpt lat="48.570604" lon="19.840805"><ele>332</ele></trkpt>
+    <trkpt lat="48.570686" lon="19.840866"><ele>333</ele></trkpt>
+    <trkpt lat="48.570741" lon="19.840663"><ele>333</ele></trkpt>
+    <trkpt lat="48.571003" lon="19.840732"><ele>335</ele></trkpt>
+    <trkpt lat="48.571057" lon="19.840687"><ele>335</ele></trkpt>
+    <trkpt lat="48.571085" lon="19.840755"><ele>335</ele></trkpt>
+    <trkpt lat="48.571294" lon="19.840815"><ele>337</ele></trkpt>
+    <trkpt lat="48.571322" lon="19.840889"><ele>337</ele></trkpt>
+    <trkpt lat="48.572200" lon="19.840674"><ele>335</ele></trkpt>
+    <trkpt lat="48.573063" lon="19.840340"><ele>336</ele></trkpt>
+    <trkpt lat="48.573112" lon="19.840277"><ele>335</ele></trkpt>
     <trkpt lat="48.573013" lon="19.839327"><ele>337</ele></trkpt>
     <trkpt lat="48.572981" lon="19.839226"><ele>338</ele></trkpt>
     <trkpt lat="48.572840" lon="19.839029"><ele>340</ele></trkpt>
@@ -74,13 +78,17 @@
     <trkpt lat="48.572840" lon="19.839029"><ele>340</ele></trkpt>
     <trkpt lat="48.572981" lon="19.839226"><ele>338</ele></trkpt>
     <trkpt lat="48.573013" lon="19.839327"><ele>337</ele></trkpt>
-    <trkpt lat="48.573125" lon="19.840353"><ele>335</ele></trkpt>
-    <trkpt lat="48.573074" lon="19.840402"><ele>335</ele></trkpt>
-    <trkpt lat="48.572305" lon="19.840703"><ele>334</ele></trkpt>
-    <trkpt lat="48.571080" lon="19.841028"><ele>337</ele></trkpt>
-    <trkpt lat="48.570700" lon="19.841230"><ele>334</ele></trkpt>
-    <trkpt lat="48.570631" lon="19.841218"><ele>334</ele></trkpt>
-    <trkpt lat="48.570485" lon="19.841078"><ele>333</ele></trkpt>
+    <trkpt lat="48.573112" lon="19.840277"><ele>335</ele></trkpt>
+    <trkpt lat="48.573063" lon="19.840340"><ele>336</ele></trkpt>
+    <trkpt lat="48.572200" lon="19.840674"><ele>335</ele></trkpt>
+    <trkpt lat="48.571322" lon="19.840889"><ele>337</ele></trkpt>
+    <trkpt lat="48.571294" lon="19.840815"><ele>337</ele></trkpt>
+    <trkpt lat="48.571085" lon="19.840755"><ele>335</ele></trkpt>
+    <trkpt lat="48.571057" lon="19.840687"><ele>335</ele></trkpt>
+    <trkpt lat="48.571003" lon="19.840732"><ele>335</ele></trkpt>
+    <trkpt lat="48.570741" lon="19.840663"><ele>333</ele></trkpt>
+    <trkpt lat="48.570686" lon="19.840866"><ele>333</ele></trkpt>
+    <trkpt lat="48.570604" lon="19.840805"><ele>332</ele></trkpt>
     <trkpt lat="48.570425" lon="19.841181"><ele>333</ele></trkpt>
     <trkpt lat="48.570418" lon="19.841091"><ele>332</ele></trkpt>
   </trkseg></trk>

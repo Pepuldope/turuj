@@ -807,16 +807,13 @@
   <trk><name>Kráľova skala (Telgárt)</name><desc>kralova-skala-telgart-nam-ina-cesta</desc><trkseg>
     <trkpt lat="48.851698" lon="20.187955"><ele>888</ele></trkpt>
     <trkpt lat="48.851702" lon="20.188277"><ele>890</ele></trkpt>
-    <trkpt lat="48.851646" lon="20.188627"><ele>890</ele></trkpt>
-    <trkpt lat="48.851728" lon="20.188656"><ele>891</ele></trkpt>
-    <trkpt lat="48.851698" lon="20.188861"><ele>890</ele></trkpt>
-    <trkpt lat="48.852058" lon="20.189034"><ele>893</ele></trkpt>
-    <trkpt lat="48.852633" lon="20.189435"><ele>895</ele></trkpt>
-    <trkpt lat="48.852266" lon="20.190544"><ele>898</ele></trkpt>
-    <trkpt lat="48.852640" lon="20.190766"><ele>900</ele></trkpt>
+    <trkpt lat="48.851548" lon="20.189208"><ele>892</ele></trkpt>
+    <trkpt lat="48.851451" lon="20.190086"><ele>894</ele></trkpt>
+    <trkpt lat="48.852460" lon="20.190645"><ele>899</ele></trkpt>
+    <trkpt lat="48.852685" lon="20.190810"><ele>901</ele></trkpt>
     <trkpt lat="48.853026" lon="20.191295"><ele>905</ele></trkpt>
-    <trkpt lat="48.853262" lon="20.191487"><ele>905</ele></trkpt>
-    <trkpt lat="48.853467" lon="20.191773"><ele>908</ele></trkpt>
+    <trkpt lat="48.853193" lon="20.191413"><ele>904</ele></trkpt>
+    <trkpt lat="48.853340" lon="20.191584"><ele>906</ele></trkpt>
     <trkpt lat="48.853835" lon="20.192410"><ele>912</ele></trkpt>
     <trkpt lat="48.854555" lon="20.193325"><ele>921</ele></trkpt>
     <trkpt lat="48.854705" lon="20.193373"><ele>920</ele></trkpt>
@@ -1172,16 +1169,13 @@
     <trkpt lat="48.854705" lon="20.193373"><ele>920</ele></trkpt>
     <trkpt lat="48.854555" lon="20.193325"><ele>921</ele></trkpt>
     <trkpt lat="48.853835" lon="20.192410"><ele>912</ele></trkpt>
-    <trkpt lat="48.853467" lon="20.191773"><ele>908</ele></trkpt>
-    <trkpt lat="48.853262" lon="20.191487"><ele>905</ele></trkpt>
+    <trkpt lat="48.853340" lon="20.191584"><ele>906</ele></trkpt>
+    <trkpt lat="48.853193" lon="20.191413"><ele>904</ele></trkpt>
     <trkpt lat="48.853026" lon="20.191295"><ele>905</ele></trkpt>
-    <trkpt lat="48.852640" lon="20.190766"><ele>900</ele></trkpt>
-    <trkpt lat="48.852266" lon="20.190544"><ele>898</ele></trkpt>
-    <trkpt lat="48.852633" lon="20.189435"><ele>895</ele></trkpt>
-    <trkpt lat="48.852058" lon="20.189034"><ele>893</ele></trkpt>
-    <trkpt lat="48.851698" lon="20.188861"><ele>890</ele></trkpt>
-    <trkpt lat="48.851728" lon="20.188656"><ele>891</ele></trkpt>
-    <trkpt lat="48.851646" lon="20.188627"><ele>890</ele></trkpt>
+    <trkpt lat="48.852685" lon="20.190810"><ele>901</ele></trkpt>
+    <trkpt lat="48.852460" lon="20.190645"><ele>899</ele></trkpt>
+    <trkpt lat="48.851451" lon="20.190086"><ele>894</ele></trkpt>
+    <trkpt lat="48.851548" lon="20.189208"><ele>892</ele></trkpt>
     <trkpt lat="48.851702" lon="20.188277"><ele>890</ele></trkpt>
     <trkpt lat="48.851698" lon="20.187955"><ele>888</ele></trkpt>
   </trkseg></trk>
