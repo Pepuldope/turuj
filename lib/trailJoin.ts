@@ -26,7 +26,15 @@ export interface TrailJoin {
   skip_ascent_m: number;
   /** Set when the join was found on the stored walk: keep its first `walk_cut` + 1 points, then the join. */
   walk_cut?: number;
+  /** A loop left before it closes, where the car is nearer: that point and the straight line to the car, metres. */
+  exit?: LatLng;
+  exit_walk_m?: number;
 }
+
+/** A loop is walked at least this share round (Peter 16 Dec 2026: "more like 8/9ths of a loop"). */
+const LOOP_MIN_SHARE = 8 / 9;
+/** How much more a metre between the car and the loop counts than a metre on it. */
+const APPROACH_WEIGHT = 1.5;
 
 /** The stored walk on paths ([lon, lat] points, metres in all). */
 interface StoredWalk {
@@ -48,6 +56,7 @@ const MIN_SAVING_M = 100;
 export function trailJoin(path: readonly PathPoint[], place: LatLng, walkM: number, loop: boolean, walk?: StoredWalk | null): TrailJoin | null {
   if (path.length < 2) return null;
   const pts = path.map((q) => ({ lat: q[1], lon: q[0] }));
+  if (loop) return loopJoin(pts, place, walkM, walk);
   const near = nearestOnPath(pts, place);
   // At (or before) the first point, or no real saving: the official start it is.
   const straight = !near || (near.i === 0 && near.t === 0) || near.distanceM > walkM - MIN_SAVING_M ? null : near;
@@ -63,7 +72,6 @@ export function trailJoin(path: readonly PathPoint[], place: LatLng, walkM: numb
 
   const location = { lat: Number(hit.point.lat.toFixed(6)), lon: Number(hit.point.lon.toFixed(6)) };
   const walk_m = Math.round(useTouch ? touch.walkedM + hit.distanceM : hit.distanceM);
-  if (loop) return { location, walk_m, skip_out: 0, skip_back: 0, skip_m: 0, skip_ascent_m: 0, ...cut };
 
   // Heights with gaps filled from the last known one.
   let last = path.find((p) => p[2] !== null)?.[2] ?? 0;
@@ -98,6 +106,57 @@ export function trailJoin(path: readonly PathPoint[], place: LatLng, walkM: numb
     skip_ascent_m: Math.round(climb),
     ...cut,
   };
+}
+
+/**
+ * A loop from a car park (Peter 16 Dec 2026, Skalka: "for a human, the start is the parking spot"): walk from the
+ * car onto the loop where it is nearest, go round, and head back to the car from the point nearest to it, not on
+ * to the loop's own start. Picks where to get on and off so the walk is shortest while at least LOOP_MIN_SHARE of
+ * the loop is walked. Null when the loop's own start is the best way in and out.
+ */
+function loopJoin(pts: readonly LatLng[], car: LatLng, walkM: number, walk?: StoredWalk | null): TrailJoin | null {
+  const n = pts.length;
+  if (n < 3) return null;
+  const seg = pts.slice(1).map((p, i) => haversineM(pts[i], p));
+  const total = seg.reduce((a, b) => a + b, 0);
+  if (total <= 0) return null;
+  const at = [0];
+  for (const m of seg) at.push(at[at.length - 1] + m);
+  const toCar = pts.map((p) => haversineM(p, car));
+  // From the loop's start, all the way round: the walk as the trip file has it.
+  let best = { cost: APPROACH_WEIGHT * 2 * walkM + total, e: 0, x: n - 1, walked: total };
+  // A stored walk on paths fixes where you get on (it is drawn to there): only where you get off is picked.
+  const end = walk?.line.length ? walk.line[walk.line.length - 1] : null;
+  const fixed = end ? nearestIndex(pts, { lat: end[1], lon: end[0] }) : -1;
+  for (let e = 0; e < n - 1; e++) {
+    if (fixed >= 0 && e !== fixed % (n - 1)) continue;
+    for (let x = 0; x < n; x++) {
+      const walked = x > e ? (x === n - 1 && e === 0 ? total : at[x] - at[e]) : total - at[e] + at[x];
+      if (walked < LOOP_MIN_SHARE * total - 1e-6 || walked > total + 1e-6) continue;
+      // A metre to or from the car counts more than one on the loop: it is getting there, not the walk.
+      const cost = APPROACH_WEIGHT * (toCar[e] + toCar[x]) + walked;
+      if (cost < best.cost - 1e-6) best = { cost, e, x, walked };
+    }
+  }
+  if (best.cost > APPROACH_WEIGHT * 2 * walkM + total - MIN_SAVING_M) return null;
+  const loc = (p: LatLng) => ({ lat: Number(p.lat.toFixed(6)), lon: Number(p.lon.toFixed(6)) });
+  const skipped = total - best.walked;
+  const off = best.x !== best.e && skipped > 0;
+  return {
+    location: loc(pts[best.e]),
+    walk_m: Math.round(toCar[best.e]),
+    skip_out: 0,
+    skip_back: skipped / total,
+    skip_m: Math.round(skipped),
+    skip_ascent_m: 0,
+    ...(off || best.x !== best.e ? { exit: loc(pts[best.x]), exit_walk_m: Math.round(toCar[best.x]) } : {}),
+  };
+}
+
+function nearestIndex(pts: readonly LatLng[], p: LatLng): number {
+  let best = 0;
+  for (let i = 1; i < pts.length; i++) if (haversineM(pts[i], p) < haversineM(pts[best], p)) best = i;
+  return best;
 }
 
 /** The first point of the walk that is on the trail, with the metres walked to get there. */

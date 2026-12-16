@@ -129,7 +129,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   const lang = useLang();
   const { trail, trailheads, pois } = detail;
   const router = useRouter();
-  const { parkingLots, choice, choose, rideTo: destination, trailJoin, trailStart, walkFrom, walkLine, transit, stops, stopChoice, chooseStop, skip, walking } = useTripAccess();
+  const { parkingLots, choice, choose, rideTo: destination, trailJoin, trailExit, trailStart, walkFrom, walkLine, transit, stops, stopChoice, chooseStop, skip, walking } = useTripAccess();
   const [gpxPoints, setGpxPoints] = useState<[number, number][]>([]);
   const points = path ?? gpxPoints;
   const { start } = useUserLocation();
@@ -162,6 +162,14 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
     const pts = stored?.line.map(([lon, lat]) => [lat, lon] as [number, number]) ?? walk.route?.points ?? [pair(carStop!), pair(trailJoin!)];
     return [pair(carStop!), ...pts, pair(trailJoin!)];
   }, [needsWalk, stored, walk.route, carStop?.lat, carStop?.lon, trailJoin]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A loop joined from a car park can be left nearer the car (lib/trailJoin.ts `exit`): that walk back is drawn too.
+  const needsExit = !walking && !transit && carStop !== null && trailExit !== null && haversineM(carStop, trailExit) > AT_TRAIL_M;
+  const exitWalk = useWalkRoute(needsExit ? trailExit : null, needsExit ? carStop : null);
+  const exitLeg = useMemo<[number, number][] | undefined>(() => {
+    if (!needsExit) return undefined;
+    const pts = exitWalk.route?.points ?? [];
+    return [pair(trailExit!), ...pts, pair(carStop!)];
+  }, [needsExit, exitWalk.route, carStop?.lat, carStop?.lon, trailExit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The road route ends on the nearest road; finish the line at the parking itself.
   const driveLeg = useMemo<[number, number][] | undefined>(() => {
@@ -595,6 +603,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
         // other routes in it (Peter, 17 Nov, C187: frame tight round the walk).
         for (const [lat, lon] of points) pts.push({ lat, lon });
         for (const [lat, lon] of walkLeg ?? []) pts.push({ lat, lon });
+        for (const [lat, lon] of exitLeg ?? []) pts.push({ lat, lon });
         if (pts.length === 0) corners(trail.bbox);
         if (rideAt) pts.push(rideAt);
         for (const s of addedStops) {
@@ -629,7 +638,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
         ne: { lat: Math.ceil(box.ne.lat * r) / r, lon: Math.ceil(box.ne.lon * r) / r },
       };
     },
-    [trail.bbox, others, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg]
+    [trail.bbox, others, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
   );
   const focusBounds = useMemo(() => (focus ? boundsFor(focus) : null), [focus, boundsFor]);
   // Right after a route was picked in the plan (this is that route's page): fit that route, not the whole set (lib/planUi.ts).
@@ -662,6 +671,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       openOn={openOn}
       driveLeg={day ? undefined : driveLeg}
       walkLeg={walkLeg}
+      exitLeg={exitLeg}
       sideLegs={sideLegs}
       network={NETWORK_ON && !day && !routesMap ? "context" : undefined}
       onMap={dayLayer}

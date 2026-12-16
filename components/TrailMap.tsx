@@ -96,6 +96,8 @@ interface Props {
   driveLeg?: [number, number][];
   /** On foot from where the car stops to the trail start, drawn dotted. */
   walkLeg?: [number, number][];
+  /** On a loop left nearer the car: the walk from there back to the car, drawn like the walk leg. */
+  exitLeg?: [number, number][];
   /** Side trips off the trail to the stops the group added, drawn dashed in the site blue. */
   sideLegs?: SideLeg[];
   /** Every marked trail in Slovakia under ours: "full" coloured by popularity, "context" faint. */
@@ -380,6 +382,7 @@ export function TrailMap({
   hover = true,
   driveLeg,
   walkLeg,
+  exitLeg,
   sideLegs,
   network,
   ariaLabel,
@@ -800,17 +803,15 @@ export function TrailMap({
   // Walk leg.
   useEffect(() => {
     if (!ctx) return;
-    const data: GeoJSON.FeatureCollection =
-      walkLeg && walkLeg.length >= 2
-        ? {
-            type: "FeatureCollection",
-            features: [
-              { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: walkLeg.map(lngLat) } },
-            ],
-          }
-        : EMPTY;
+    const legs = [walkLeg, exitLeg].filter((l): l is [number, number][] => !!l && l.length >= 2);
+    const data: GeoJSON.FeatureCollection = legs.length
+      ? {
+          type: "FeatureCollection",
+          features: legs.map((l) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: l.map(lngLat) } })),
+        }
+      : EMPTY;
     (ctx.map.getSource("walk") as GeoJSONSource | undefined)?.setData(data);
-  }, [ctx, walkLeg]);
+  }, [ctx, walkLeg, exitLeg]);
 
   // Side trips to the added stops.
   useEffect(() => {
