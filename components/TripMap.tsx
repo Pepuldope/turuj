@@ -545,7 +545,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   if (drive.route && driveFitFor !== baseKey) setDriveFitFor(baseKey);
   const fitKey = `${baseKey},${driveFitFor === baseKey}`;
   const bounds = useMemo<BBox | null>(() => {
+    // The picked route whole and the place (Peter, 16 Dec 2026: "the default zoom is way off").
     const pts: [number, number][] = [];
+    if (goal) pts.push(pair(goal));
     if (carStop) pts.push(pair(carStop));
     // The trail itself: switching to another route glides over to it (the others stay drawn around it).
     if (trail.bbox) pts.push(pair(trail.bbox.sw), pair(trail.bbox.ne));
