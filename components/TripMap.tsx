@@ -33,6 +33,7 @@ import { keptMapKey } from "@/lib/keptMap";
 import { UNMARKED_COLOUR, useDayModel } from "@/lib/dayClock";
 import { attachDayWalker } from "@/lib/dayWalker";
 import { formatTime } from "@/lib/format";
+import { thinPois } from "@/lib/mapThin";
 
 /** Another route to the same place: drawn faint, a tap opens it. */
 export interface OtherRoute {
@@ -156,6 +157,11 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
     };
   }, [gpxUrl, path]);
 
+  // Fewer pins: the best known few of each kind off the walk, the rest of that kind as one "+N" pin until it is
+  // tapped open (Peter, 16 Dec 2026: ~30 restaurants round Trenčiansky hrad cluttered the map, even on a computer).
+  const [openKinds, setOpenKinds] = useState<ReadonlySet<string>>(() => new Set());
+  const thinned = useMemo(() => thinPois(pois, new Set(addedStops.map((s) => s.id)), openKinds), [pois, addedStops, openKinds]);
+
   // Side trips to the stops the group added: from where they leave the trail, along the paths.
   const sideStops = useMemo(
     () =>
@@ -243,7 +249,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       others.flatMap((o): MapTrack[] => {
         const pts = fullOthers[o.slug] ?? o.points;
         return o.slug === hovered
-          ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "selected" }]
+          ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "lit" }]
           : o.hoverOnly && !routesMap
             ? []
             : [{ slug: o.slug, label: o.label, points: pts, color: OTHER_ROUTE_COLOUR, state: "normal" }];
@@ -317,8 +323,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
     // Drawn where they really run, never shifted aside: a shifted line bent and broke at sharp
     // turns (Peter, 2026-10-27). Other routes run thin over the picked one (TrailMap orders
     // them), and a hovered one goes on top in its colour.
-    const under = otherTracks.filter((o) => o.state !== "selected");
-    const over = otherTracks.filter((o) => o.state === "selected");
+    const under = otherTracks.filter((o) => o.state !== "lit");
+    const over = otherTracks.filter((o) => o.state === "lit");
     const whole: MapTrack[] = [...under, { slug: trail.slug, points, color, state: "selected", arrows: loop }, ...over];
     if (!cut) return whole;
     const { a, b, outI, backI: bi } = cut;
@@ -442,7 +448,22 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
       // Not on the route step's map: the stops' pins covered the routes you pick from (Peter, 9 Dec 2026, phone).
-      ...(routesMap ? [] : pois).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
+      ...(routesMap ? [] : thinned.folded).map((f) => {
+        const first = pois.find((p) => p.id === f.ids[0])!;
+        return {
+          id: `more-${f.kind}`,
+          kind: "poi" as const,
+          location: f.location,
+          title: t("Ďalšie miesta: {n}", { n: f.n }),
+          lines: [t(poiLabel(first))],
+          colour: POI_COLOUR[f.kind],
+          icon: kindSvg(poiIcon(first), 14),
+          label: `+${f.n}`,
+          dimmed: true,
+          action: { label: t("Ukázať všetky"), onClick: () => setOpenKinds((o) => new Set([...o, f.kind])) },
+        };
+      }),
+      ...(routesMap ? [] : thinned.shown).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
         id: `poi-${p.id}`,
         kind: "poi" as const,
         location: p.location,
@@ -475,7 +496,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
     ],
-    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, trailStart, stops, stopChoice, chooseStop, homeStop, pois, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap]
+    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, trailStart, stops, stopChoice, chooseStop, homeStop, pois, thinned, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap]
   );
 
   // Where the ride ends: the chosen parking or stop (the start itself when walking from it).

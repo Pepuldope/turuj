@@ -23,7 +23,9 @@ import { isHoverablePin, setHoveredPin, setPinOpen, useHoveredPin, useOpenPins }
 
 type MapLibre = typeof import("maplibre-gl");
 
-export type TrackState = "normal" | "selected" | "dimmed";
+// "lit": another route lit from the route list, drawn dashed on top so where it shares a path with the picked
+// route both show as stripes (Peter, 16 Dec 2026: the straight route was hidden under the others).
+export type TrackState = "normal" | "selected" | "dimmed" | "lit";
 
 export interface MapTrack {
   slug: string;
@@ -557,9 +559,17 @@ export function TrailMap({
           layout: { "line-cap": "round", "line-join": "round" },
           paint: {
             "line-color": ["get", "color"],
-            "line-width": ["match", ["get", "state"], "selected", 5, "dimmed", 2.5, 2],
+            "line-width": ["match", ["get", "state"], "selected", 5, "dimmed", 2.5, "lit", 0, 2],
             "line-opacity": ["match", ["get", "state"], "dimmed", 0.35, 1],
           },
+        });
+        map.addLayer({
+          id: "track-lit",
+          type: "line",
+          source: "tracks",
+          filter: ["==", ["get", "state"], "lit"],
+          layout: { "line-join": "round" },
+          paint: { "line-color": ["get", "color"], "line-width": 6, "line-dasharray": [1.4, 1.1] },
         });
         // Which way a loop goes: small white chevrons along the picked line.
         map.addImage("track-arrow", arrowImage(), { pixelRatio: mapIconScale() });
@@ -739,7 +749,7 @@ export function TrailMap({
     if (!ctx) return;
     // Other routes go over the picked one as a thin line, so where they share a path both
     // show: a stripe down the middle of it (Peter's pick, 2026-10-27).
-    const order: Record<TrackState, number> = { dimmed: 0, selected: 1, normal: 2 };
+    const order: Record<TrackState, number> = { dimmed: 0, selected: 1, normal: 2, lit: 3 };
     const features: GeoJSON.Feature[] = [...tracks]
       .filter((t) => t.points.length >= 2)
       .sort((a, b) => order[a.state] - order[b.state])

@@ -135,6 +135,7 @@ export function trailDetailFrom(t: TripSummary | TripDetail): TrailDetail {
         along_m: Math.round(distanceAlongM(d!.path, p.location)),
         detour_min: p.detour_min ?? (d ? offTrailDetour(d.path, p.location) : null),
         food: p.food ?? null,
+        pop: p.pop ?? null,
       }))
       // On the walk in walking order, then side trips, shortest first.
       .sort((a, b) => (a.detour_min ?? 0) - (b.detour_min ?? 0) || a.along_m - b.along_m),
