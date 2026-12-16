@@ -209,6 +209,37 @@ trips:
   loop_stroll_share: 0.75
   # the loop stays up top: never more than this below the lower of the car park and the goal
   loop_drop_max_m: 40
+  # The walk round a place from its own car park (Peter 12 Dec 2026, Skalka: drive to the place, walk round
+  # there, back another way): one of the place's routes, route 1 when it pulls more (_place_loop). Unset keys fall back to loop_*.
+  # Car parks are starts of their own; a guidepost with a car park near it is not (Peter 12 Dec 2026).
+  park_starts: true
+  park_start_min_score: 0
+  park_start_snap_m: 120
+  park_start_guide_m: 250
+  # Walk round a place: at most this share walked twice or right beside itself (Kamzík looked like a there-and-back, 12 Dec 2026)
+  # Car parks on a loop (<= loop_park_on_m from it, >= loop_park_apart_m from its start and from each other) are
+  # offered as other starts of the same loop (Peter 12 Dec 2026)
+  loop_park_on_m: 120
+  loop_park_apart_m: 500
+  loop_parks_max: 3
+  place_again_share: 0.08
+  around_kinds: [vrchol, vyhliadka, chata, roklina, vodopad, pleso, hrad, jaskyna, veza]
+  # At most 3 main routes per place, ranked (Peter 16 Dec 2026): trips.py rank_mains
+  main_routes_max: 3
+  around_park_max_m: 1500
+  around_below_max_m: 350
+  around_reach_max_m: 2500
+  around_parks_tried: 2
+  around_target_m: 7000
+  around_min_m: 4000
+  around_min_min: 90
+  around_max_min: 180  # Peter 12 Dec 2026: walk round 1.5-3 h
+  around_main_min: 90
+  around_drop_max_m: 300
+  around_stroll_share: 0.45
+  around_via_min: 0.25
+  around_via_max: 0.5
+  around_max_shared: 0.25
   # two routes are the same route when they share more than this part of the shorter one
   route_overlap_max: 0.5
   # trailheads tried per destination, nearest first

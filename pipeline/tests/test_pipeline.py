@@ -170,21 +170,24 @@ def test_end_to_end(tmp_path):
     variants = json.loads((tmp_path / "data" / "trip-variants.json").read_text())["trips"]
     assert variants and not any(t.get("variant_of") for t in index["trips"])  # the site's index: main routes only
     peak = [t for t in index["trips"] + variants if t["destination"]["name"] == "Druhý vrch"]
-    assert len(peak) == 3
+    # at most 3 main routes (Peter 16 Dec 2026): route 3 only by bus or past another place, never filler. Both other
+    # routes here start at a stop the main start has too and pass nothing else, so the best-pulling one stays.
+    assert len(peak) == 2
     main = next(t for t in peak if not t.get("variant_of"))
-    other = next(t for t in peak if t.get("variant_of") and t["start"]["name"] == "Dolina")
-    # another way up from the main start: round the south side, a slug of its own, a word of its own
-    alt = next(t for t in peak if t.get("variant_of") and t["start"]["name"] == "Sedlo")
-    assert main["start"]["name"] == "Sedlo" and main["route_label"] == "Hlavná cesta" and main["route_count"] == 3
-    assert other["variant_of"] == main["slug"] and other["route_label"]
+    other = next(t for t in peak if t.get("variant_of"))
+    assert main["start"]["name"] == "Sedlo" and main["route_label"] == "Hlavná cesta" and main["route_count"] == 2
+    assert main["main_rank"] == 1 and other["main_rank"] == 2 and other["main_kind"] in ("tam-a-spat", "okruh")
+    assert main["main_why"] and other["main_why"]
+    assert other["variant_of"] == main["slug"] and other["route_label"] and other["route_label"] != main["route_label"]
     assert other["rank"] == main["rank"] and other["slug"] != main["slug"]
-    assert alt["slug"].endswith("-ina-cesta") and alt["variant_of"] == main["slug"] and alt["marking"] == ["green"]
-    assert len({t["route_label"] for t in peak}) == 3
     # one GPX per place: the main route's track first, each route's track tagged with its slug
     assert not (tmp_path / "public" / "gpx" / f"{other['slug']}.gpx").exists()
     assert main["gpx_url"] == f"/gpx/{main['slug']}.gpx" and other["gpx_url"] == f"/gpx/{main['slug']}.gpx#{other['slug']}"
     gpx = (tmp_path / "public" / "gpx" / f"{main['slug']}.gpx").read_text()
-    assert gpx.count("<trk>") == 3 and gpx.index(f"<desc>{main['slug']}</desc>") < gpx.index(f"<desc>{other['slug']}</desc>")
+    assert gpx.count("<trk>") == 2 and gpx.index(f"<desc>{main['slug']}</desc>") < gpx.index(f"<desc>{other['slug']}</desc>")
+    # sights carry how much people go for them, for the stops list
+    m_detail = json.loads((tmp_path / "public" / "data" / "trips" / f"{main['slug']}.json").read_text())
+    assert m_detail["pois"] and all(0 <= p["pop"] <= 100 for p in m_detail["pois"])
     # the castle: the car park by the walls is the main route (a castle people drive to), the hike from the village another
     castle = [t for t in index["trips"] + variants if t["destination"]["name"] == "Hrad Skúška"]
     c_main = next(t for t in castle if not t.get("variant_of"))
@@ -203,9 +206,10 @@ def test_end_to_end(tmp_path):
     assert [(f["kind"], f["amount_eur"], f["source_url"]) for f in hike["fees"]] == [
         ("vstupne", None, "https://www.openstreetmap.org/way/3005")]
     # each route's file lists all of them, main first, with its way up, so the trip page reads only that file
-    for t in (main, other, alt):
+    for t in (main, other):
         routes = json.loads((tmp_path / "public" / "data" / "trips" / f"{t['slug']}.json").read_text())["routes"]
-        assert routes[0]["slug"] == main["slug"] and {r["slug"] for r in routes} == {main["slug"], other["slug"], alt["slug"]}
+        assert [r["slug"] for r in routes] == [main["slug"], other["slug"]]
+        assert [r["main_rank"] for r in routes] == [1, 2] and all(r["main_kind"] and r["main_why"] for r in routes)
         assert routes[0]["start_name"] == "Sedlo" and all(len(r["up"]) >= 2 for r in routes)
     mains = [t["slug"] for t in index["trips"] if not t.get("variant_of")]
 

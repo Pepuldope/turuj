@@ -16,7 +16,7 @@ ATTRIBUTION = ("© OpenStreetMap contributors (ODbL); elevation: Copernicus DEM 
 
 
 # Summary fields the home list does without (it fetches the list for every trip at once).
-LIST_DROP = ("description", "gpx_url", "marked_share", "curated", "protected_area", "max_ele_m")
+LIST_DROP = ("description", "gpx_url", "marked_share", "curated", "protected_area", "max_ele_m", "main_rank", "main_kind", "main_why")
 
 
 def write(root, trips, dem, drive, slugs, report, osm_data_at, now=None):
@@ -114,7 +114,8 @@ def _attach_routes(trips):
     for group in groups.values():
         if len(group) < 2:
             continue
-        group = sorted(group, key=lambda t: (bool(t.get("variant_of")), t["duration_min"]))
+        # Main routes in their order (Peter 16 Dec 2026, trips.rank_mains); else main first, then by time.
+        group = sorted(group, key=lambda t: (t.get("main_rank") or 9, bool(t.get("variant_of")), t["duration_min"]))
         briefs = [_route_brief(t) for t in group]
         for t in group:
             t["routes"] = briefs
@@ -178,6 +179,9 @@ def _route_brief(t):
              up=[[p[0], p[1]] for p in up])
     if t.get("variant_of"):
         b["variant_of"] = t["variant_of"]
+    for k in ("main_rank", "main_kind", "main_why"):
+        if t.get(k):
+            b[k] = t[k]
     return b
 
 
