@@ -292,6 +292,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     };
   }, [selected]);
   const alternatives = selected && otherRoutes?.slug === selected ? otherRoutes.lines : undefined;
+  // A trip found by search opens framed on all of its routes, once they have loaded (Peter, 16 Dec 2026: Skalka's
+  // other route was cut off at the left and the right was empty).
+  const fitAllFor = useRef<string | null>(null);
   const [pointed, setPointed] = useState<string | null>(null);
   // Testers didn't see at first that the map can be tapped: a hint until the first touch, once per browser.
   const [mapHint, setMapHint] = useState(false);
@@ -598,10 +601,28 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
       const box = item ? tripBox(item.detail) : null;
       if (!isDesktop) showMapCard();
       if (box) moveMap({ kind: "box", bbox: box, maxZoom: 13 });
+      fitAllFor.current = box ? slug : null;
       pickTrip(slug);
     },
     [bySlug, tripBox, isDesktop, moveMap, pickTrip, showMapCard]
   );
+  useEffect(() => {
+    if (!otherRoutes || fitAllFor.current !== otherRoutes.slug) return;
+    fitAllFor.current = null;
+    const item = bySlug.get(otherRoutes.slug);
+    const box = item ? tripBox(item.detail) : null;
+    if (!box || otherRoutes.lines.length === 0) return;
+    let [w, s, e, n] = box;
+    for (const line of otherRoutes.lines) {
+      for (const [lon, lat] of line) {
+        w = Math.min(w, lon);
+        e = Math.max(e, lon);
+        s = Math.min(s, lat);
+        n = Math.max(n, lat);
+      }
+    }
+    moveMap({ kind: "box", bbox: [w, s, e, n], maxZoom: 13 });
+  }, [otherRoutes, bySlug, tripBox, moveMap]);
 
   // ---- search: trips, mountain ranges, towns
   const towns = useMemo(() => getTowns(), []);
