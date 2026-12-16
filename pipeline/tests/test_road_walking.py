@@ -50,3 +50,12 @@ def test_road_with_sidewalk():
     assert road_class(way("residential", tags={"sidewalk:left=yes"})) == "sidewalk"
     assert road_class(way("tertiary", tags={"sidewalk=no"})) == "tertiary"
 
+
+
+def test_a_road_marked_safe_for_walkers_is_no_danger():
+    """foot=designated or a 30 km/h limit counts as safe, like a pavement (Peter 15 Dec 2026)."""
+    from types import SimpleNamespace as W
+    from pipeline.osm import road_class
+    assert road_class(W(highway="tertiary", tags={"foot=designated"})) == "sidewalk"
+    assert road_class(W(highway="tertiary", tags={"maxspeed=30"})) == "sidewalk"
+    assert road_class(W(highway="tertiary", tags={"maxspeed=50"})) == "tertiary"
