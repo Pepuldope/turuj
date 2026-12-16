@@ -1039,7 +1039,15 @@ export function BrowseMap({
   useEffect(() => {
     if (!ctx || !focus) return;
     const { map } = ctx;
-    const pad = { top: 40, left: 40, right: 40, bottom: 40 + insetRef.current };
+    // Clear of what lies over the map: the legend at the top (data-map-top) and the trip card at the bottom, so a
+    // found trip sits in the free middle, not up under the legend (Peter, 16 Dec 2026).
+    const box = map.getContainer().getBoundingClientRect();
+    let top = 40;
+    for (const el of document.querySelectorAll("[data-map-top]")) {
+      top = Math.max(top, el.getBoundingClientRect().bottom - box.top + 16);
+    }
+    const bottom = insetRef.current ? insetRef.current + 16 : 40;
+    const pad = { top: Math.min(top, box.height / 3), left: 40, right: 40, bottom };
     if (focus.kind === "box") {
       const [w, s, e, n] = focus.bbox;
       map.fitBounds([[w, s], [e, n]], { padding: pad, maxZoom: focus.maxZoom ?? 13, ...still() });

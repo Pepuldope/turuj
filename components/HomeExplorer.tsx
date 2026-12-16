@@ -100,8 +100,9 @@ const LIST_MIN_HALF_KM = 11;
 /** Trips outside the named mountain ranges: they join the closest area. */
 const OTHER_REGION = "Ďalšie";
 
-/** Phones: room kept free at the bottom of the map for the trip preview. */
-const SHEET_INSET = 230;
+/** Phones: room kept free at the bottom of the map for the trip preview (its card is about 170 px tall; 230 pushed a
+ * found trip up under the legend, Peter 16 Dec 2026). */
+const SHEET_INSET = 186;
 const MAP_HINT_KEY = "turuj-map-hint";
 
 type Box = [number, number, number, number];
@@ -859,6 +860,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         ariaLabel={t("Mapa všetkých výletov")}
       />
       <div
+        data-map-top
         className="pointer-events-none absolute left-3 z-[5] flex flex-col gap-1 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1.5 text-[11px] text-[var(--muted)] shadow-[var(--shadow-float)]"
         style={{ top: fullMap ? "calc(12px + env(safe-area-inset-top))" : 12 }}
         aria-hidden
