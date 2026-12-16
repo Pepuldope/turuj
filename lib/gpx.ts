@@ -126,8 +126,11 @@ export function fetchTrack(gpxUrl: string): Promise<LatLng[]> {
 /** "/gpx/<file>" URL for a trail's gpx_path, or null. */
 export function gpxUrlFor(gpxPath: string | null, version?: readonly (string | number)[]): string | null {
   if (!gpxPath) return null;
-  const url = `/gpx/${gpxPath.split("/").pop()}`;
-  return version?.length ? `${url}?v=${gpxVersion(version)}` : url;
+  // "<place>.gpx#<route>": the tag goes before the "#", or the route's name would read "<route>?v=…" and no
+  // track would match (every other route's own line was missing on its page, Peter 16 Dec 2026).
+  const [file, route] = (gpxPath.split("/").pop() ?? "").split("#");
+  const url = `/gpx/${file}${version?.length ? `?v=${gpxVersion(version)}` : ""}`;
+  return route ? `${url}#${route}` : url;
 }
 
 /**
