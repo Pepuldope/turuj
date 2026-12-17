@@ -44,12 +44,18 @@ interface StepsApi {
   isStill: (id: string) => boolean;
   /** Keeps the step being scrolled to where it stands while a step off the screen changes size (call after layout). */
   holdAnchor: () => void;
+  /** Phones: the plan is a set of pages, one step each (Peter, 16 Dec 2026, design PWcSG2AQc2niwvXaS1Qpw9). */
+  paged: boolean;
+  /** The page shown on a phone: "info" (the trip, before planning), a step's id, or "result" (Váš deň). */
+  page: string;
 }
 
 /** How long a step takes to fold and to unfold (the `.reveal` rules in app/globals.css use the same). */
 const FOLD_MS = 220;
 /** Finished steps, kept across a route pick like the open steps are (a new page, the same plan). */
 let keptDone: Record<string, boolean> = {};
+/** The phone page shown, kept across a route pick (a new page, the same plan). */
+let keptPage = "info";
 
 const StepsContext = createContext<StepsApi | null>(null);
 
@@ -143,7 +149,9 @@ function glideUnderBar(el: Element, holdMs: number, folding: Element | null, onF
  * Which steps are open, shared by the steps (they can be far apart in the tree: the route step comes
  * from the server) so "Ďalej" can fold one and open the next. Nothing is remembered across visits.
  */
-export function PlanStepsProvider({ steps, resultId, children }: { steps: StepDef[]; resultId: string; children: ReactNode }) {
+export function PlanStepsProvider({ steps, resultId, name, children }: { steps: StepDef[]; resultId: string; /** The trip's name, for the phone pages' header. */ name?: string; children: ReactNode }) {
+  const paged = usePhone();
+  const [page, setPage] = useState<string>(() => (stepsKeptFromRoutePick() && keptPage ? keptPage : "info"));
   // A step the visitor headed to after picking a route, while the route's page was still on its way (lib/planUi.ts).
   const [landing] = useState(landAfterRoutePick);
   // After picking a route (a new page, same plan) the steps stay as they were.
@@ -228,7 +236,66 @@ export function PlanStepsProvider({ steps, resultId, children }: { steps: StepDe
   const glide = useRef<(() => void) | null>(null);
   useEffect(() => () => glide.current?.(), []);
   const fitFor = (id: string) => steps.find((s) => s.id === id)?.fit;
+  // Phones: one page at a time. The address keeps the page (#krok-2), so the phone's own Back goes a page back.
+  const showPage = (to: string, push = true) => {
+    keptPage = to;
+    setPage(to);
+    if (to !== "info" && to !== "result") {
+      setStill((x) => ({ ...x, [to]: true }));
+      setOpen((o) => ({ ...o, [to]: true }));
+    }
+    if (push) {
+      const n = to === "info" ? 0 : to === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === to) + 1;
+      const url = `${location.pathname}${location.search}${n ? `#krok-${n}` : ""}`;
+      history.pushState({ planPage: to }, "", url);
+    }
+  };
+  const fromHash = () => {
+    const m = /^#krok-(\d+)$/.exec(location.hash);
+    const n = m ? Number(m[1]) : 0;
+    return n === 0 ? "info" : n > steps.length ? "result" : (steps[n - 1]?.id ?? "info");
+  };
+  useEffect(() => {
+    if (!paged) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (location.hash.startsWith("#krok-")) showPage(fromHash(), false);
+    else if (page !== "info") history.replaceState({ planPage: page }, "", `${location.pathname}${location.search}#krok-${page === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === page) + 1}`);
+    const onPop = () => showPage(fromHash(), false);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paged]);
+  // The page as an attribute of the document: app/globals.css shows only what belongs on it (phones only).
+  const first = steps[0]?.id;
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (!paged) {
+      delete root.dataset.planPage;
+      delete root.dataset.planFirst;
+      return;
+    }
+    root.dataset.planPage = page;
+    if (page === first) root.dataset.planFirst = "";
+    else delete root.dataset.planFirst;
+    root.style.removeProperty("--plan-map-h");
+    markAutoScroll(150);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (page !== "info" && page !== "result") {
+      const fit = fitFor(page);
+      if (fit) fitOnMap(fit);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paged, page, first]);
+  useEffect(
+    () => () => {
+      delete document.documentElement.dataset.planPage;
+      delete document.documentElement.dataset.planFirst;
+    },
+    []
+  );
   const api: StepsApi = {
+    paged,
+    page,
     steps,
     isOpen: (id) => !!open[id],
     toggle: (id) => {
@@ -243,6 +310,11 @@ export function PlanStepsProvider({ steps, resultId, children }: { steps: StepDe
     // next step opens and the page glides slowly to it; the step left behind folds only once it is off the screen,
     // at once and with the scroll held (holdAnchor), so nothing moves in view but the glide itself.
     go: (from, to) => {
+      if (paged) {
+        const ahead = steps.findIndex((s) => s.id === to) > steps.findIndex((s) => s.id === from);
+        if (ahead) setDone((d) => ({ ...d, [from]: true }));
+        return showPage(to);
+      }
       const forward = steps.findIndex((s) => s.id === to) > steps.findIndex((s) => s.id === from);
       noteStepWhileRouteLoads(from, to);
       pending.current = { to, from, forward };
@@ -270,6 +342,7 @@ export function PlanStepsProvider({ steps, resultId, children }: { steps: StepDe
       setOpen((o) => ({ ...o, [to]: true }));
     },
     openStep: (id) => {
+      if (paged) return showPage(id);
       noteStepWhileRouteLoads(id, id);
       pending.current = { to: id, from: id, forward: false };
       const fit = fitFor(id);
@@ -284,6 +357,7 @@ export function PlanStepsProvider({ steps, resultId, children }: { steps: StepDe
     // came back up for it: "scrolls down rapidly and then back up" (Peter, 18 Nov).
     toResult: (from) => {
       setDone((d) => ({ ...d, [from]: true }));
+      if (paged) return showPage("result");
       const result = document.getElementById(resultId);
       const left = document.getElementById(`plan-step-${from}`)?.closest("section");
       glide.current?.();
@@ -322,6 +396,7 @@ export function PlanStepsProvider({ steps, resultId, children }: { steps: StepDe
     const go = pending.current;
     if (!go) return;
     pending.current = null;
+    if (paged) return;
     const id = go.to;
     const header = document.getElementById(`plan-step-${id}`);
     header?.focus({ preventScroll: true });
@@ -373,8 +448,14 @@ export function PlanStepsProvider({ steps, resultId, children }: { steps: StepDe
       cancelAnimationFrame(f1);
       cancelAnimationFrame(f2);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
-  return <StepsContext.Provider value={api}>{children}</StepsContext.Provider>;
+  return (
+    <StepsContext.Provider value={api}>
+      {children}
+      {paged && <PagedChrome api={api} name={name} done={done} onPage={showPage} />}
+    </StepsContext.Provider>
+  );
 }
 
 /**
@@ -493,7 +574,8 @@ export function PlanStep({
   const prev = api.steps[at - 1];
   const sectionRef = useRef<HTMLElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
-  const float = useFloatingNext(open && expanded, sectionRef, nextRef);
+  const current = api.paged && api.page === id;
+  const float = useFloatingNext(open && expanded && !api.paged, sectionRef, nextRef);
   const goOn = () => (next ? api.go(id, next.id) : api.toResult(id));
   const nextLabel = next ? t("Ďalej: {n}. {title}", { n: next.n, title: next.title }) : t("Hotovo: pozrite si svoj deň");
   const nextButton = (floating: boolean) => (
@@ -516,6 +598,8 @@ export function PlanStep({
     <section
       ref={sectionRef}
       aria-label={title}
+      data-step={id}
+      data-step-current={current || undefined}
       data-step-open={open || undefined}
       className={`overflow-hidden rounded-[14px] bg-[var(--card-bg)] transition-[border-color,box-shadow] duration-200 ${
         open ? "border-2 border-[var(--accent)] shadow-[var(--shadow-float)]" : "border-[1.5px] border-[var(--card-edge)]"
@@ -573,7 +657,7 @@ export function PlanStep({
         <div id={bodyId} className="flex flex-col gap-4 px-3.5 py-4 lg:gap-2.5 lg:px-3 lg:py-3">
           {children}
           {/* On to the next choice: the filled accent button (Peter, 2026-11-11), "Späť" stays quiet. */}
-          <div className="flex flex-col items-start gap-0.5 pt-1">
+          <div data-step-nav className="flex flex-col items-start gap-0.5 pt-1">
             {nextButton(false)}
             {prev && (
               <button
@@ -712,7 +796,7 @@ function FadeOnToggle({ on, className, children }: { on: boolean; className?: st
 /** A fact that is not a choice (a trip with a single route): title and plain text, no frame, no Zmeniť. */
 export function StepInfo({ title, children, extra }: { title: string; children: ReactNode; /** More content under the line (the kids switch of a one-route trip). */ extra?: ReactNode }) {
   return (
-    <div className="flex flex-col px-1">
+    <div data-step-info className="flex flex-col px-1">
       <span className="text-[17px] leading-tight font-bold">{title}</span>
       <span className="text-[13.5px] leading-snug font-semibold text-[var(--muted)]">{children}</span>
       {extra && <div className="pt-2.5">{extra}</div>}
@@ -749,8 +833,225 @@ export function StepMap({ always = false, joined = false, ...props }: Omit<Compo
   }, [always]);
   return (
     // `always`: the day map under Priebeh dňa is shown on wide screens too (static there, above), a little taller.
-    <div ref={ref} inert={always && wide} className={always ? "day-map-static h-[200px] shrink-0" : "h-[170px] shrink-0 lg:hidden"}>
-      {near ? <PhoneTripMap {...props} compact joined={joined} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
+    <div data-step-map={always ? undefined : ""} className={always ? "contents" : "shrink-0 lg:hidden"}>
+      <div ref={ref} inert={always && wide} onPointerDownCapture={always ? undefined : growMap} className={always ? "day-map-static h-[200px] shrink-0" : "step-map-box h-[170px] shrink-0"}>
+        {near ? <PhoneTripMap {...props} compact joined={joined} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
+      </div>
+      {!always && <PullTab />}
     </div>
+  );
+}
+
+/** True on a phone-sized screen (the layout without the big map beside the plan); false on the server. */
+function usePhone(): boolean {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023.98px)");
+    const on = () => setPhone(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return phone;
+}
+
+/** Short names and icons of the phone step bar (design 7A, Peter 16 Dec 2026). */
+const BAR: Record<string, { short: string; icon: UiIconName }> = {
+  route: { short: "Trasa", icon: "boot" },
+  access: { short: "Cesta", icon: "car" },
+  places: { short: "Zastávky", icon: "cup" },
+  when: { short: "Kedy", icon: "cal" },
+  result: { short: "Váš deň", icon: "bookmark" },
+};
+
+/**
+ * The phone pages' frame: the header with the step bar on top, Späť and Ďalej at the bottom (design picks 16 Dec 2026:
+ * 7A bar, 2C bottom, 3A the trip's page first). Fixed to the screen; app/globals.css keeps the page clear of both.
+ */
+function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string; done: Record<string, boolean>; onPage: (to: string) => void }) {
+  const t = useT();
+  const isInfo = api.page === "info";
+  const head = useRef<HTMLDivElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => {
+      root.style.setProperty("--plan-head-h", `${head.current?.offsetHeight ?? 0}px`);
+      root.style.setProperty("--plan-foot-h", `${foot.current?.offsetHeight ?? 0}px`);
+    });
+    if (head.current) ro.observe(head.current);
+    if (foot.current) ro.observe(foot.current);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--plan-head-h");
+      root.style.removeProperty("--plan-foot-h");
+    };
+  }, [isInfo]);
+  const ids = [...api.steps.map((s) => s.id), "result"];
+  const at = ids.indexOf(api.page);
+  const info = api.page === "info";
+  const back = () => (at <= 0 ? onPage("info") : onPage(ids[at - 1]));
+  const step = api.steps[at];
+  const next = api.steps[at + 1];
+  const forward = () => (step ? (next ? api.go(step.id, next.id) : api.toResult(step.id)) : undefined);
+  const frac = ids.length > 1 ? Math.max(0, at) / (ids.length - 1) : 0;
+  const bottom = (
+    <div ref={foot} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom))] lg:hidden">
+      {info ? (
+        <button
+          type="button"
+          onClick={() => onPage(api.steps[0].id)}
+          className="flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-base font-extrabold text-[var(--accent-contrast)]"
+        >
+          {t("Naplánovať výlet")}
+          <UiIcon name="chev" size={16} />
+        </button>
+      ) : (
+        <div className="flex gap-2">
+          <button type="button" onClick={back} className="min-h-[52px] w-[104px] shrink-0 cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
+            ‹ {t("Späť")}
+          </button>
+          {step ? (
+            <button
+              type="button"
+              onClick={forward}
+              className="flex min-h-[52px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)]"
+            >
+              <span className="truncate">{next ? t("Ďalej: {n}. {title}", { n: next.n, title: next.title }) : t("Hotovo: pozrite si svoj deň")}</span>
+              <UiIcon name="chev" size={16} />
+            </button>
+          ) : (
+            <p className="flex min-w-0 flex-1 items-center justify-center text-center text-sm text-[var(--muted)]">{t("Plán je hotový. Uložte ho alebo pošlite partii.")}</p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+  if (info) return createPortal(bottom, document.body);
+  return createPortal(
+    <>
+      <div ref={head} className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--background)] pt-[env(safe-area-inset-top)] lg:hidden">
+        <div className="flex items-center gap-2.5 px-3 pt-2 pb-1">
+          <button type="button" onClick={back} aria-label={t("Späť")} className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)]">
+            <UiIcon name="back" size={18} />
+          </button>
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate text-[17px] leading-tight font-extrabold">{name}</span>
+            <span className="text-[12.5px] text-[var(--muted)]">{t("Váš plán")}</span>
+          </div>
+        </div>
+        <nav aria-label={t("Kroky plánu")} className="relative px-3 pt-1.5 pb-2">
+          <span aria-hidden className="absolute top-[22px] h-0.5 bg-[var(--border)]" style={{ left: `calc(12px + 50% / ${ids.length} - 12px)`, right: `calc(12px + 50% / ${ids.length} - 12px)` }} />
+          <span
+            aria-hidden
+            className="absolute top-[22px] h-0.5 bg-[var(--accent)] transition-[width] duration-300"
+            style={{ left: `calc(12px + 50% / ${ids.length} - 12px)`, width: `calc((100% - 24px) * ${(ids.length - 1) / ids.length} * ${frac})` }}
+          />
+          <ol className="relative grid" style={{ gridTemplateColumns: `repeat(${ids.length}, minmax(0, 1fr))` }}>
+            {ids.map((id, i) => {
+              const cur = i === at;
+              const ok = !cur && (!!done[id] || i < at);
+              const bar = BAR[id] ?? { short: api.steps[i]?.title ?? "", icon: "dot" as UiIconName };
+              const title = id === "result" ? t("Váš deň") : api.steps[i]?.title;
+              return (
+                <li key={id} className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => onPage(id)}
+                    aria-current={cur ? "step" : undefined}
+                    aria-label={title}
+                    className="flex min-h-[50px] cursor-pointer flex-col items-center gap-1"
+                  >
+                    <span
+                      className={`grid h-8 place-items-center rounded-full transition-[width,background-color] duration-200 ${cur ? "w-12 bg-[var(--accent)] text-[var(--accent-contrast)]" : ok ? "w-8 bg-[var(--accent-soft)] text-[var(--accent)]" : "w-8 bg-[var(--card-bg)] text-[var(--muted)]"}`}
+                    >
+                      <UiIcon name={ok ? "check" : bar.icon} size={ok ? 14 : 17} />
+                    </span>
+                    <span className={`text-[11.5px] whitespace-nowrap ${cur ? "font-extrabold text-[var(--foreground)]" : "font-semibold text-[var(--muted)]"}`}>{t(bar.short)}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      </div>
+      {bottom}
+    </>,
+    document.body
+  );
+}
+
+/** How far down the phone step's map may grow: the screen less the header, the bottom bar and the tab. */
+const mapMax = () => {
+  const css = getComputedStyle(document.documentElement);
+  const px = (v: string) => parseFloat(css.getPropertyValue(v)) || 0;
+  return Math.max(mapBase(), window.innerHeight - px("--plan-head-h") - px("--plan-foot-h") - 64);
+};
+const mapBase = () => Math.round(window.innerWidth * 0.6);
+const setMapH = (h: number, drag = false) => {
+  const root = document.documentElement;
+  root.style.setProperty("--plan-map-h", `${Math.round(h)}px`);
+  if (drag) root.dataset.mapDrag = "";
+  else delete root.dataset.mapDrag;
+  if (h > mapBase() + 4) root.dataset.mapOpen = "";
+  else delete root.dataset.mapOpen;
+};
+/** Touching a phone step's map grows it (Peter, 16 Dec 2026); the tab under it pulls the step back up. */
+function growMap() {
+  const root = document.documentElement;
+  if (!root.dataset.planPage || root.dataset.planPage === "info" || "mapOpen" in root.dataset) return;
+  setMapH(mapMax());
+}
+
+/**
+ * The tab under a phone step's map: drag it with a finger and the map follows; let go past a quarter of the way and
+ * it snaps open or shut (Peter, 16 Dec 2026, design FocusPull). A tap flips it. Shown on the phone pages only.
+ */
+function PullTab() {
+  const t = useT();
+  const api = useContext(StepsContext);
+  const drag = useRef<{ y: number; from: number; moved: boolean } | null>(null);
+  const cur = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--plan-map-h")) || mapBase();
+  const title = api?.steps.find((s) => s.id === api.page)?.title;
+  return (
+    <button
+      type="button"
+      data-pull-tab
+      aria-label={t("Zväčšiť alebo zmenšiť mapu")}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = { y: e.clientY, from: cur(), moved: false };
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!d) return;
+        const dy = e.clientY - d.y;
+        if (Math.abs(dy) > 5) d.moved = true;
+        if (d.moved) setMapH(Math.max(mapBase(), Math.min(mapMax(), d.from + dy)), true);
+      }}
+      onPointerUp={() => {
+        const d = drag.current;
+        drag.current = null;
+        if (!d) return;
+        const lo = mapBase();
+        const hi = mapMax();
+        const span = hi - lo;
+        const now = cur();
+        const wasOpen = d.from > lo + span / 2;
+        const open = !d.moved ? !wasOpen : wasOpen ? now > hi - span * 0.25 : now > lo + span * 0.25;
+        setMapH(open ? hi : lo);
+      }}
+      onPointerCancel={() => {
+        drag.current = null;
+        setMapH(mapBase());
+      }}
+      className="pull-tab hidden w-full cursor-grab touch-none flex-col items-stretch gap-1.5 bg-[var(--background)] px-1 pt-2 pb-1 select-none"
+    >
+      <span aria-hidden className="h-[5px] w-11 self-center rounded-full bg-[var(--muted)] opacity-60" />
+      <span className="pull-tab-title items-baseline justify-between gap-2.5">
+        <b className="text-[19px] font-extrabold">{title}</b>
+        <span className="text-[13px] font-bold whitespace-nowrap text-[var(--accent)]">{t("Potiahnite hore")} ⌃</span>
+      </span>
+    </button>
   );
 }

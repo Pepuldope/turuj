@@ -443,7 +443,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   const stopsWord = t(stops.length === 1 ? "{n} zastávka" : stops.length < 5 ? "{n} zastávky" : "{n} zastávok", { n: stops.length });
 
   return (
-    <div className="flex flex-col gap-5">
+    <div data-plan-root className="flex flex-col gap-5">
       {/* The trip's facts: what it is, how others found it, a shorter way and closures. The choices are in the plan card below. */}
       <section aria-label={t("Plán výletu")} className={part}>
         {intro}
@@ -509,10 +509,12 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
         <h2 className="text-[1.35rem] leading-tight font-bold">{t("Váš plán")}</h2>
         {/* Quiet once there is a start (Peter, 2026-11-11); without one a card asks for it (2026-11-12). Not a step of its
             own: tried 29 Nov 2026, Peter disliked it. */}
-        <PlanStartAsk />
+        <div data-plan-start className="flex flex-col">
+          <PlanStartAsk />
+        </div>
 
         <PlanDayProvider value={planDay}>
-        <PlanStepsProvider steps={steps} resultId="vas-den">
+        <PlanStepsProvider steps={steps} resultId="vas-den" name={trip.name}>
 
         {routeChoice ? (
           routesStep
@@ -667,7 +669,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       </section>
 
       {/* Its own card (Peter, 2026-11-11): navigate, share and the GPX are what you do with a finished plan. Named "Na cestu" since 29 Nov 2026 (share moved next to Save, C247; "Navigácia a zdieľanie" from 26 Nov 2026 (was "Uložiť a navigovať"; saving moved into the day card above). */}
-      <section data-nosnippet aria-label={t("Na cestu")} className={`${part} [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
+      <section data-nosnippet data-plan-extra aria-label={t("Na cestu")} className={`${part} [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
         <h2 className="text-[1.35rem] leading-tight font-bold">{t("Na cestu")}</h2>
         <TripHandoff nav={<NavHandoff slug={trip.slug} drive={destination} start={start} walkFrom={walkStart} walk={walk} join={trailJoin} />} gpx={gpxAction} />
       </section>

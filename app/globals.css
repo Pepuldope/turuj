@@ -1318,3 +1318,94 @@ textarea::placeholder {
     height: 22px;
   }
 }
+
+/*
+ * Phone plan pages (Peter, 16 Dec 2026, design PWcSG2AQc2niwvXaS1Qpw9): on a phone the plan is a set of pages, one
+ * step each, between a fixed header with the step bar and a fixed Späť + Ďalej (components/PlanStep.tsx sets
+ * data-plan-page on <html>, phones only). "info" is the trip's own page, the one search engines see; the steps follow.
+ * Wide screens never get the attribute and keep the long page with the map beside it.
+ */
+@media (max-width: 1023.98px) {
+  html[data-plan-page] [data-trip-col] {
+    padding-bottom: calc(var(--plan-foot-h, 80px) + 16px);
+  }
+  html[data-plan-page="info"] #vas-plan,
+  html[data-plan-page="info"] [data-plan-extra] {
+    display: none;
+  }
+  html[data-plan-page]:not([data-plan-page="info"]) [data-topbar],
+  html[data-plan-page]:not([data-plan-page="info"]) [data-trip-col] > :not([data-plan-root]),
+  html[data-plan-page]:not([data-plan-page="info"]) [data-plan-root] > :not(#vas-plan):not([data-plan-extra]),
+  html[data-plan-page]:not([data-plan-page="result"]) [data-plan-extra],
+  html[data-plan-page]:not([data-plan-page="info"]) #vas-plan > h2,
+  html[data-plan-page]:not([data-plan-first]) [data-plan-start],
+  html[data-plan-page]:not([data-plan-first]) [data-step-info],
+  html[data-plan-page] section[data-step]:not([data-step-current]),
+  html[data-plan-page]:not([data-plan-page="result"]) #vas-den,
+  [data-step-current] > button[id^="plan-step-"],
+  [data-step-current] [data-step-nav] {
+    display: none !important;
+  }
+  html[data-plan-page]:not([data-plan-page="info"]) [data-trip-col] {
+    padding-top: calc(var(--plan-head-h, 120px) + 8px);
+  }
+  /* The plan card and the step lose their frames: the page is the step. */
+  html[data-plan-page]:not([data-plan-page="info"]) #vas-plan {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+  [data-step-current] {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+  }
+  [data-step-current] .reveal-clip {
+    overflow: visible !important;
+  }
+  [data-step-current] .reveal-body {
+    translate: none !important;
+  }
+  [data-step-current] .reveal-body > div {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  /* The step's map, held at the top under the step bar (4A); the tab under it pulls it down (5, the pull tab). */
+  [data-step-current] [data-step-map] {
+    position: sticky;
+    top: var(--plan-head-h, 120px);
+    z-index: 6;
+    order: -1;
+    margin: -16px -16px 0;
+    background: var(--background);
+  }
+  [data-step-current] [data-step-map] > .step-map-box {
+    height: var(--plan-map-h, 60vw) !important;
+    transition: height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html[data-map-drag] [data-step-current] [data-step-map] > .step-map-box {
+    transition: none;
+  }
+  [data-step-current] [data-step-map] > .step-map-box > * {
+    border-radius: 0;
+  }
+  /* The start question sits under the first step's map and choices, not above the map. */
+  html[data-plan-page]:not([data-plan-page="info"]) [data-plan-start] {
+    order: 2;
+  }
+  [data-step-current] .pull-tab {
+    display: flex;
+  }
+  .pull-tab-title {
+    display: none;
+  }
+  html[data-map-open] [data-step-current] .pull-tab-title {
+    display: flex;
+  }
+  html[data-map-open] [data-step-current] [data-step-map] ~ * {
+    visibility: hidden;
+  }
+}
