@@ -69,7 +69,7 @@ export function VisitLink({ slug, place, routes }: { slug: string; place: string
   return (
     <p className={rowClass}>
       <button type="button" onClick={jump} className={`flex min-h-10 flex-wrap items-center gap-x-1.5 text-left ${focus}`}>
-        <span className="text-[var(--muted)]">{t("Už ste tu boli?")}</span>
+        <span className="text-[var(--muted)]">{t("Už ste tu niekedy boli?")}</span>
         <span className="inline-flex items-center gap-1 text-sm font-bold whitespace-nowrap text-[var(--accent)] underline underline-offset-[3px]">
           {t("Áno, zapísať")}
           <UiIcon name="down" size={14} />

@@ -348,7 +348,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
       <ClosureGuard closures={closures} date={date} />
       {withButton &&
         (share ? (
-          <div className="flex items-stretch gap-2 [&>button:first-child]:min-w-0 [&>button:first-child]:flex-1">
+          <div data-save-row className="flex items-stretch gap-2 [&>button:first-child]:min-w-0 [&>button:first-child]:flex-1">
             {saveButton}
             {shareButton(false)}
           </div>

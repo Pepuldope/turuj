@@ -444,14 +444,26 @@ export function TrailMap({
       // The map sits in flex/sticky containers whose size can change: keep the
       // requested area in view rather than whatever zoom fit the old size.
       let firstResize = true;
+      // A phone step's map grows and shrinks over many frames (the pull tab, Peter 17 Dec 2026): it was refitted, and
+      // so re-zoomed with fresh tiles, on every frame and blinked. Now the canvas follows each frame at the same zoom,
+      // and the area is framed once, when the size has settled.
+      let frame = 0;
+      let settle: ReturnType<typeof setTimeout> | undefined;
       observer = new ResizeObserver(() => {
         // The first call is the initial size: the bounds effect places the view (maybe gliding).
         if (firstResize) {
           firstResize = false;
           return;
         }
-        map.resize();
-        if (boundsRef.current && !centredRef.current) fit(map, boundsRef.current, 0, padRef.current);
+        if (!frame)
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            map.resize();
+          });
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          if (boundsRef.current && !centredRef.current) fit(map, boundsRef.current, reducedMotion() ? 0 : 300, padRef.current);
+        }, 180);
       });
       observer.observe(e.el);
       for (const ev of ["pointerdown", "wheel", "touchstart"]) e.el.addEventListener(ev, () => (touchedRef.current = true), { passive: true });

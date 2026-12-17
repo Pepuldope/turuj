@@ -299,6 +299,8 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     steps,
     isOpen: (id) => !!open[id],
     toggle: (id) => {
+      // Phone pages: a step's row (the recap on "Váš deň") opens that step's page.
+      if (paged) return showPage(id, true);
       if (!open[id]) {
         const fit = fitFor(id);
         if (fit) fitOnMap(fit);
@@ -642,7 +644,7 @@ export function PlanStep({
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-0.5 text-[13.5px] font-bold text-[var(--accent)]">
-          <FadeOnToggle on={open}>{open ? t("Hotovo") : t("Zmeniť")}</FadeOnToggle>
+          <FadeOnToggle on={open}>{open && !api.paged ? t("Hotovo") : t("Zmeniť")}</FadeOnToggle>
           <span className={`transition-transform ${open ? "rotate-180" : ""}`}>
             <UiIcon name="down" size={16} />
           </span>
@@ -887,42 +889,59 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
       root.style.removeProperty("--plan-foot-h");
     };
   }, [isInfo]);
-  // Peter 17 Dec 2026: people didn't see there was more under the fold, and scrolling under the big map felt cramped.
-  // Scrolling a step folds the map to a strip (back at the top it opens again), and a fade with "Viac nižšie" sits
-  // over the bottom bar while there is more to read.
-  const [more, setMore] = useState(false);
+  // Peter 17 Dec 2026: the map has two places only, its resting height and grown. While it is grown, a swipe up or
+  // a scroll anywhere off the map first puts it back, and only then does the step scroll.
   useEffect(() => {
     if (isInfo) return;
     const root = document.documentElement;
-    let frame = 0;
-    const check = () => {
-      frame = 0;
-      const y = window.scrollY;
-      const left = root.scrollHeight - window.innerHeight - y;
-      setMore(left > 32);
-      if ("mapOpen" in root.dataset || "mapDrag" in root.dataset) return;
-      const base = mapBase();
-      const small = mapSmall();
-      const h = parseFloat(getComputedStyle(root).getPropertyValue("--plan-map-h")) || base;
-      // Fold only when the step is long enough to stay scrolled once the map is smaller (no jump back and forth).
-      if (y > 48 && h > small + 2 && root.scrollHeight - window.innerHeight > base - small + 120) setMapH(small);
-      else if (y < 8 && h < base - 2) setMapH(base);
+    let y0: number | null = null;
+    const open = () => "mapOpen" in root.dataset && !("mapDrag" in root.dataset);
+    const onMap = (t: EventTarget | null) => t instanceof Element && !!t.closest("[data-step-map] .step-map-box");
+    const close = () => setMapH(mapBase());
+    const start = (e: TouchEvent) => {
+      y0 = open() && !onMap(e.target) ? e.touches[0].clientY : null;
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(check);
+    const move = (e: TouchEvent) => {
+      if (y0 === null || !open()) return;
+      e.preventDefault();
+      if (y0 - e.touches[0].clientY > 12) {
+        y0 = null;
+        close();
+      }
     };
-    check();
-    const ro = new ResizeObserver(onScroll);
-    ro.observe(document.body);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const wheel = (e: WheelEvent) => {
+      if (!open() || onMap(e.target)) return;
+      e.preventDefault();
+      if (e.deltaY > 0) close();
+    };
+    document.addEventListener("touchstart", start, { passive: true });
+    document.addEventListener("touchmove", move, { passive: false });
+    document.addEventListener("wheel", wheel, { passive: false });
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      ro.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      document.removeEventListener("touchstart", start);
+      document.removeEventListener("touchmove", move);
+      document.removeEventListener("wheel", wheel);
     };
-  }, [isInfo, api.page]);
+  }, [isInfo]);
+  // "Váš deň" (Peter 17 Dec 2026): Save and Share sit in the bottom bar next to Späť, where nobody misses them. They are
+  // the plan's own buttons (SaveTripButton's row, hidden on this page), pressed from here, with their words and state.
+  const isResult = api.page === "result";
+  const [ends, setEnds] = useState<{ save: { label: string; off: boolean } | null; share: { label: string; off: boolean } | null }>({ save: null, share: null });
+  useEffect(() => {
+    if (!isResult) return;
+    const read = () => {
+      const row = document.querySelector<HTMLElement>("#vas-den [data-save-row]");
+      const pick = (el: Element | undefined) => (el instanceof HTMLButtonElement ? { label: el.textContent?.trim() ?? "", off: el.disabled } : null);
+      const next = { save: pick(row?.children[0]), share: pick(row?.children[1]) };
+      setEnds((was) => (JSON.stringify(was) === JSON.stringify(next) ? was : next));
+    };
+    read();
+    const day = document.getElementById("vas-den");
+    const mo = new MutationObserver(read);
+    if (day) mo.observe(day, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["disabled"] });
+    return () => mo.disconnect();
+  }, [isResult]);
+  const press = (i: 0 | 1) => (document.querySelector("#vas-den [data-save-row]")?.children[i] as HTMLButtonElement | undefined)?.click();
   const ids = [...api.steps.map((s) => s.id), "result"];
   const at = ids.indexOf(api.page);
   const info = api.page === "info";
@@ -933,21 +952,6 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const frac = ids.length > 1 ? Math.max(0, at) / (ids.length - 1) : 0;
   const bottom = (
     <div ref={foot} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom))] lg:hidden">
-      {!info && (
-        <div aria-hidden={!more} className={`pointer-events-none absolute inset-x-0 bottom-full flex h-16 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-1.5 transition-opacity duration-200 ${more ? "opacity-100" : "opacity-0"}`}>
-          <button
-            type="button"
-            tabIndex={more ? 0 : -1}
-            onClick={() => window.scrollBy({ top: Math.round(window.innerHeight * 0.45), behavior: "smooth" })}
-            className={`flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1 text-[13px] font-bold shadow-sm ${more ? "pointer-events-auto" : ""}`}
-          >
-            {t("Viac nižšie")}
-            <span aria-hidden className="inline-block rotate-90">
-              <UiIcon name="chev" size={13} />
-            </span>
-          </button>
-        </div>
-      )}
       {info ? (
         <button
           type="button"
@@ -959,7 +963,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
         </button>
       ) : (
         <div className="flex gap-2">
-          <button type="button" onClick={back} className="min-h-[52px] w-[104px] shrink-0 cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
+          <button type="button" onClick={back} className={`min-h-[52px] ${isResult ? "w-[76px]" : "w-[104px]"} shrink-0 cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold`}>
             ‹ {t("Späť")}
           </button>
           {step ? (
@@ -971,8 +975,35 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
               <span className="truncate">{next ? t("Ďalej: {n}. {title}", { n: next.n, title: next.title }) : t("Hotovo: pozrite si svoj deň")}</span>
               <UiIcon name="chev" size={16} />
             </button>
+          ) : ends.save || ends.share ? (
+            <>
+              {ends.save && (
+                <button
+                  type="button"
+                  onClick={() => press(0)}
+                  disabled={ends.save.off}
+                  className="flex min-h-[52px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:cursor-default disabled:opacity-60"
+                >
+                  <span className="truncate">{ends.save.label}</span>
+                </button>
+              )}
+              {ends.share && (
+                <button
+                  type="button"
+                  onClick={() => press(1)}
+                  disabled={ends.share.off}
+                  className="flex min-h-[52px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 text-[15px] font-bold disabled:cursor-default disabled:opacity-60"
+                >
+                  <UiIcon name="share" size={17} />
+                  {ends.share.label}
+                </button>
+              )}
+            </>
           ) : (
-            <p className="flex min-w-0 flex-1 items-center justify-center text-center text-sm text-[var(--muted)]">{t("Plán je hotový. Uložte ho alebo pošlite partii.")}</p>
+            <p className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-center text-[15px] font-bold text-[var(--accent)]">
+              <UiIcon name="check" size={17} />
+              {t("Výlet je uložený")}
+            </p>
           )}
         </div>
       )}
@@ -1039,8 +1070,6 @@ const mapMax = () => {
   return Math.max(mapBase(), window.innerHeight - px("--plan-head-h") - px("--plan-foot-h") - 64);
 };
 const mapBase = () => Math.round(window.innerWidth * 0.6);
-/** The map folded to a strip while the step below it is scrolled. */
-const mapSmall = () => Math.round(window.innerWidth * 0.32);
 const setMapH = (h: number, drag = false) => {
   const root = document.documentElement;
   root.style.setProperty("--plan-map-h", `${Math.round(h)}px`);
@@ -1080,7 +1109,7 @@ function PullTab() {
         if (!d) return;
         const dy = e.clientY - d.y;
         if (Math.abs(dy) > 5) d.moved = true;
-        if (d.moved) setMapH(Math.max(Math.min(mapBase(), d.from), Math.min(mapMax(), d.from + dy)), true);
+        if (d.moved) setMapH(Math.max(mapBase(), Math.min(mapMax(), d.from + dy)), true);
       }}
       onPointerUp={() => {
         const d = drag.current;

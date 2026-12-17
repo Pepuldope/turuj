@@ -445,7 +445,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   return (
     <div data-plan-root className="flex flex-col gap-5">
       {/* The trip's facts: what it is, how others found it, a shorter way and closures. The choices are in the plan card below. */}
-      <section aria-label={t("Plán výletu")} className={part}>
+      <section data-plan-intro aria-label={t("Plán výletu")} className={part}>
         {intro}
 
         {shared && (
@@ -678,7 +678,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       {/* The "no closure data" box stands alone between the cards, not as a row among the trail's facts. */}
       {children}
 
-      <section aria-label={t("Dobré vedieť pred výletom")} className={part}>
+      <section data-plan-outro aria-label={t("Dobré vedieť pred výletom")} className={part}>
         <h2 className="px-1 text-base font-semibold text-[var(--foreground)]">{t("Dobré vedieť pred výletom")}</h2>
 
         {outro}
