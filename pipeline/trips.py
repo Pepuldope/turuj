@@ -179,6 +179,25 @@ class Candidate:
 KX_48 = 111_195.0 * math.cos(math.radians(48.7))  # metres per degree of longitude across Slovakia
 
 
+def _drawn_lobes(path):
+    """_figure8 on the line the map draws ([lon, lat, ...] points): it can cross where the graph walk only touched."""
+    import shapely
+    p = np.asarray([[q[0], q[1]] for q in path], float)
+    if len(p) < 5:
+        return 0.0
+    xy = np.column_stack([p[:, 0] * 111320 * np.cos(np.radians(p[:, 1].mean())), p[:, 1] * 110540])
+    cum = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
+    total = float(cum[-1]) or 1.0
+    segs = shapely.linestrings(np.stack([xy[:-1], xy[1:]], axis=1))
+    a, b = shapely.STRtree(segs).query(segs, predicate="crosses")
+    worst = 0.0
+    for i, j in zip(a, b):
+        if j > i + 1:
+            inner = float(cum[j] - cum[i]) / total
+            worst = max(worst, min(inner, 1 - inner))
+    return worst
+
+
 def _unspike(path, keep):
     """The walk without dead ends walked out and straight back (a, b, a -> a), except to keep (the goal):
     out to a sight 40 m off the path and back reads on the map as a route going both ways (Peter 12 Dec 2026,
@@ -1266,6 +1285,8 @@ class TripBuilder:
                 continue
             full = trip["_full"]
             idx = g.edges(full)
+            if self._figure8(full, g.edge_len[idx]) >= t.get("place_lobe_share", 0.25):
+                continue  # crosses itself: a figure 8, not a walk round the top (Peter 17 Dec 2026)
             stroll = sum(L for L, w in zip(g.edge_len[idx], g.edge_way[idx])
                          if (g.ways[w].routes or g.ways[w].highway in STROLL_HIGHWAYS)
                          and (pre == "loop_" or osm_mod.road_class(g.ways[w]) in AROUND_OK))
@@ -1430,8 +1451,8 @@ class TripBuilder:
             # The walk as built may cross itself where the sketch did not: a figure 8 only if nothing else fits
             # (Peter 16 Dec 2026, Skalka).
             full_ = trip.get("_full")
-            if full_ is not None and len(full_) > 3 and self._figure8(
-                    full_, g.edge_len[g.edges(full_)]) >= t.get("place_lobe_share", 0.25):
+            if full_ is not None and len(full_) > 3 and max(self._figure8(
+                    full_, g.edge_len[g.edges(full_)]), _drawn_lobes(trip["path"])) >= t.get("place_lobe_share", 0.25):
                 fallback = fallback or trip
                 why["figure 8"] = why.get("figure 8", 0) + 1
                 continue
@@ -1509,9 +1530,27 @@ class TripBuilder:
         lobes = self._figure8(full, L)
         crossings = 2 if lobes >= self.t.get("place_lobe_share", 0.25) else 1 if lobes > 0.05 else 0
         target = self.t.get("around_target_m", 7000)
-        return wet / 400 - road / 150 - again / 80 - abs(total - target) / 1000 + 2 - 5 * crossings
+        # A walk round a place goes round something: a round shape, not a zigzag between sights or a long thin
+        # out-and-back with a kink (Peter 17 Dec 2026: the long loops look "robotic or random or weird").
+        round_ = self._roundness(full)
+        return (wet / 400 - road / 150 - again / 80 - abs(total - target) / 1000 + 2 - 5 * crossings
+                + self.t.get("place_round_weight", 8.0) * round_)
 
-    def _figure8(self, full, L):
+    def _roundness(self, full):
+        """How round a loop is, 0-1: its area against a circle of the same length (4 pi A / P^2). A circle is 1, a
+        fair walk round a hill 0.3-0.6, a thin out-and-back or a zigzag near 0."""
+        import shapely
+        g = self.g
+        xy = g.proj.xy(g.lat[full], g.lon[full])
+        if len(xy) < 4:
+            return 0.0
+        per = float(np.hypot(*np.diff(xy, axis=0).T).sum())
+        if per <= 0:
+            return 0.0
+        area = float(shapely.make_valid(shapely.Polygon(xy)).area)
+        return min(1.0, 4 * np.pi * area / per ** 2)
+
+    def _figure8(self, full, L, pinch_m=None):
         """The smaller lobe's share of the walk at its worst self-crossing (0 when it never crosses itself): where
         the line crosses itself at positions i < j, the lobes are the walk between them and the rest."""
         import shapely
@@ -1540,7 +1579,9 @@ class TripBuilder:
             first.setdefault(v, pos)
         # Two parts of the walk that come within pinch_m of each other cross for the eye too (two paths meeting at a
         # waist, a bridge over the other path): a figure 8 on the map (Skalka's loop never shared a node).
-        for i, j in cKDTree(xy).query_pairs(self.t.get("place_pinch_m", 40.0)):
+        for i, j in cKDTree(xy).query_pairs(pinch_m if pinch_m is not None else self.t.get("place_pinch_m", 40.0)):
+            if full[i] == full[j] or (full[i] in on_rep and full[j] in on_rep):
+                continue  # the same way walked out and back (the path from the car park): a lollipop, not an 8
             pairs.append((min(i, j), max(i, j)))
         worst = 0.0
         for i, j in pairs:
@@ -2045,10 +2086,25 @@ class TripBuilder:
             if back_path is None:
                 return self._reject("loop does not meet the way up")
         if back_path is None and g.has_oneway(out_path):
-            dist, pred = g.costs_from(out_path[-1], ROUTE_LIMIT * 2)
-            back_path = g.walk_from_source(pred, out_path[-1], out_path[0]) if np.isfinite(dist[out_path[0]]) else None
+            # Kept off the way up where it can be, so the way back is a way back, not the same path beside it.
+            pos = g.data_pos(out_path)
+            old = g.G.data[pos].copy()
+            g.G.data[pos] = old * self.t.get("loop_penalty", 8.0)
+            try:
+                dist, pred = g.costs_from(out_path[-1], ROUTE_LIMIT * 2)
+                back_path = g.walk_from_source(pred, out_path[-1], out_path[0]) if np.isfinite(dist[out_path[0]]) else None
+            finally:
+                g.G.data[pos] = old
             if back_path is None:
                 return self._reject("one-way path without a way back")
+            # A way back forced by a one-way path that crosses the way up is a figure 8 nobody would walk (Peter
+            # 17 Dec 2026: "random or weird" long loops, Trávny Ždiar). A gorge walked one way keeps its loop.
+            whole = out_path + back_path[1:]
+            # Crossings (and paths within 12 m): up a one-way ladder and down the path beside it is the loop it makes.
+            if dest["kind"] != "roklina" and max(self._figure8(whole, g.edge_len[g.edges(whole)], pinch_m=12.0),
+                                                 _drawn_lobes([[g.lon[n], g.lat[n]] for n in whole])) >= \
+                    self.t.get("place_lobe_share", 0.25):
+                return self._reject("one-way path: the way back crosses the way up")
         full = out_path + (back_path[1:] if back_path else [])
         turn = len(out_path) - 1
 
