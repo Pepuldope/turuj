@@ -3,11 +3,12 @@
   <metadata><name>Vychylovský vodopád</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Vychylovský vodopád</name><desc>vychylovsky-vodopad</desc><trkseg>
     <trkpt lat="49.380312" lon="19.089982"><ele>662</ele></trkpt>
-    <trkpt lat="49.380136" lon="19.088925"><ele>660</ele></trkpt>
-    <trkpt lat="49.379875" lon="19.087887"><ele>659</ele></trkpt>
-    <trkpt lat="49.379590" lon="19.087104"><ele>656</ele></trkpt>
+    <trkpt lat="49.380138" lon="19.088962"><ele>660</ele></trkpt>
+    <trkpt lat="49.379767" lon="19.087554"><ele>657</ele></trkpt>
+    <trkpt lat="49.379506" lon="19.086914"><ele>655</ele></trkpt>
     <trkpt lat="49.379326" lon="19.086607"><ele>654</ele></trkpt>
-    <trkpt lat="49.378812" lon="19.085285"><ele>651</ele></trkpt>
+    <trkpt lat="49.378540" lon="19.084663"><ele>649</ele></trkpt>
+    <trkpt lat="49.378299" lon="19.084201"><ele>647</ele></trkpt>
     <trkpt lat="49.377831" lon="19.083158"><ele>648</ele></trkpt>
     <trkpt lat="49.377529" lon="19.082134"><ele>648</ele></trkpt>
     <trkpt lat="49.377193" lon="19.081234"><ele>651</ele></trkpt>
@@ -61,11 +62,12 @@
     <trkpt lat="49.377193" lon="19.081234"><ele>651</ele></trkpt>
     <trkpt lat="49.377529" lon="19.082134"><ele>648</ele></trkpt>
     <trkpt lat="49.377831" lon="19.083158"><ele>648</ele></trkpt>
-    <trkpt lat="49.378812" lon="19.085285"><ele>651</ele></trkpt>
+    <trkpt lat="49.378299" lon="19.084201"><ele>647</ele></trkpt>
+    <trkpt lat="49.378540" lon="19.084663"><ele>649</ele></trkpt>
     <trkpt lat="49.379326" lon="19.086607"><ele>654</ele></trkpt>
-    <trkpt lat="49.379590" lon="19.087104"><ele>656</ele></trkpt>
-    <trkpt lat="49.379875" lon="19.087887"><ele>659</ele></trkpt>
-    <trkpt lat="49.380136" lon="19.088925"><ele>660</ele></trkpt>
+    <trkpt lat="49.379506" lon="19.086914"><ele>655</ele></trkpt>
+    <trkpt lat="49.379767" lon="19.087554"><ele>657</ele></trkpt>
+    <trkpt lat="49.380138" lon="19.088962"><ele>660</ele></trkpt>
     <trkpt lat="49.380312" lon="19.089982"><ele>662</ele></trkpt>
   </trkseg></trk>
 </gpx>

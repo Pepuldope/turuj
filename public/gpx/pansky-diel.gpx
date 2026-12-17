@@ -2,13 +2,6 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Panský diel</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Panský diel</name><desc>pansky-diel</desc><trkseg>
-    <trkpt lat="48.805567" lon="19.148968"><ele>958</ele></trkpt>
-    <trkpt lat="48.805331" lon="19.149194"><ele>958</ele></trkpt>
-    <trkpt lat="48.805085" lon="19.149351"><ele>958</ele></trkpt>
-    <trkpt lat="48.805026" lon="19.149134"><ele>958</ele></trkpt>
-    <trkpt lat="48.804896" lon="19.149188"><ele>958</ele></trkpt>
-    <trkpt lat="48.804861" lon="19.149098"><ele>957</ele></trkpt>
-    <trkpt lat="48.804588" lon="19.149013"><ele>956</ele></trkpt>
     <trkpt lat="48.804651" lon="19.149406"><ele>956</ele></trkpt>
     <trkpt lat="48.804264" lon="19.149109"><ele>954</ele></trkpt>
     <trkpt lat="48.804168" lon="19.149258"><ele>954</ele></trkpt>
@@ -88,7 +81,7 @@
     <trkpt lat="48.790342" lon="19.139436"><ele>982</ele></trkpt>
     <trkpt lat="48.791376" lon="19.137713"><ele>969</ele></trkpt>
     <trkpt lat="48.792548" lon="19.136268"><ele>954</ele></trkpt>
-    <trkpt lat="48.795047" lon="19.136761"><ele>952</ele></trkpt>
+    <trkpt lat="48.794484" lon="19.136636"><ele>945</ele></trkpt>
     <trkpt lat="48.795506" lon="19.136902"><ele>958</ele></trkpt>
     <trkpt lat="48.796720" lon="19.137700"><ele>973</ele></trkpt>
     <trkpt lat="48.797089" lon="19.137824"><ele>978</ele></trkpt>
@@ -98,10 +91,9 @@
     <trkpt lat="48.798617" lon="19.139054"><ele>1002</ele></trkpt>
     <trkpt lat="48.799084" lon="19.138964"><ele>1005</ele></trkpt>
     <trkpt lat="48.799720" lon="19.139090"><ele>1009</ele></trkpt>
-    <trkpt lat="48.800470" lon="19.139436"><ele>1014</ele></trkpt>
-    <trkpt lat="48.800779" lon="19.139879"><ele>1012</ele></trkpt>
+    <trkpt lat="48.800416" lon="19.139393"><ele>1014</ele></trkpt>
+    <trkpt lat="48.800631" lon="19.139643"><ele>1014</ele></trkpt>
     <trkpt lat="48.800889" lon="19.140104"><ele>1009</ele></trkpt>
-    <trkpt lat="48.800945" lon="19.140305"><ele>1008</ele></trkpt>
     <trkpt lat="48.800984" lon="19.140541"><ele>1007</ele></trkpt>
     <trkpt lat="48.801012" lon="19.141383"><ele>1004</ele></trkpt>
     <trkpt lat="48.801129" lon="19.142373"><ele>998</ele></trkpt>
@@ -109,8 +101,7 @@
     <trkpt lat="48.801187" lon="19.144599"><ele>985</ele></trkpt>
     <trkpt lat="48.801207" lon="19.144744"><ele>983</ele></trkpt>
     <trkpt lat="48.801491" lon="19.145589"><ele>976</ele></trkpt>
-    <trkpt lat="48.801624" lon="19.146321"><ele>973</ele></trkpt>
-    <trkpt lat="48.801736" lon="19.146612"><ele>974</ele></trkpt>
+    <trkpt lat="48.801673" lon="19.146482"><ele>973</ele></trkpt>
     <trkpt lat="48.801839" lon="19.146732"><ele>974</ele></trkpt>
     <trkpt lat="48.802004" lon="19.146820"><ele>972</ele></trkpt>
     <trkpt lat="48.802440" lon="19.146767"><ele>964</ele></trkpt>
@@ -121,12 +112,6 @@
     <trkpt lat="48.803903" lon="19.148638"><ele>950</ele></trkpt>
     <trkpt lat="48.804317" lon="19.149168"><ele>955</ele></trkpt>
     <trkpt lat="48.804651" lon="19.149406"><ele>956</ele></trkpt>
-    <trkpt lat="48.804762" lon="19.149859"><ele>957</ele></trkpt>
-    <trkpt lat="48.804935" lon="19.149695"><ele>957</ele></trkpt>
-    <trkpt lat="48.805260" lon="19.149561"><ele>959</ele></trkpt>
-    <trkpt lat="48.805676" lon="19.149037"><ele>960</ele></trkpt>
-    <trkpt lat="48.805614" lon="19.148936"><ele>959</ele></trkpt>
-    <trkpt lat="48.805567" lon="19.148968"><ele>958</ele></trkpt>
   </trkseg></trk>
   <trk><name>Panský diel</name><desc>pansky-diel-schodiky-nad-haldou</desc><trkseg>
     <trkpt lat="48.809510" lon="19.138579"><ele>813</ele></trkpt>
