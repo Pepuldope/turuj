@@ -112,6 +112,12 @@ describe("markingRuns", () => {
     expect(lats(runs[2].points)).toEqual([2.5, 3, 4, 3, 2, 1, 0]);
   });
 
+  it("a loop got on past its start and left before it: only the stretch between is faint (Peter 17 Dec 2026, Posed)", () => {
+    const runs = markingRuns(line, [], "red", true, { from: 5.5, to: 4.5, a: [0, 0], b: [0, 0] });
+    expect(runs.filter((r) => r.faint)).toHaveLength(1);
+    expect(runs.filter((r) => !r.faint)).toHaveLength(2);
+  });
+
   it("parked up the trail: the skipped ends come first and faint, in their own colours", () => {
     // Joined at 1.5 on the way up, left at the same spot on the way down (6.5).
     const spot: [number, number] = [48.0015, 19];

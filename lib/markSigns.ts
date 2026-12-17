@@ -82,7 +82,8 @@ export function markingRuns(
     // Judged in the middle of the piece, so a piece that starts at a sign is clearly past it.
     const mid = (spots[k].t + spots[k + 1].t) / 2;
     const colour = markingAt(signs, start, loop || mid <= up ? mid : last - mid);
-    const faint = !!walked && (mid < walked.from || mid > walked.to);
+    // `from` after `to`: a loop walked round past its start, the stretch between them skipped.
+    const faint = !!walked && (walked.from <= walked.to ? mid < walked.from || mid > walked.to : mid < walked.from && mid > walked.to);
     if (!run || run.colour !== colour || run.faint !== faint) {
       run = { points: [spots[k].p], colour, faint };
       runs.push(run);
