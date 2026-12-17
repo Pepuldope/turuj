@@ -523,64 +523,6 @@
     <trkpt lat="48.482605" lon="19.506696"><ele>320</ele></trkpt>
     <trkpt lat="48.482530" lon="19.506728"><ele>319</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Hrad Divín</name><desc>hrad-divin-prechadzka</desc><trkseg>
-    <trkpt lat="48.449295" lon="19.534486"><ele>269</ele></trkpt>
-    <trkpt lat="48.449385" lon="19.534509"><ele>269</ele></trkpt>
-    <trkpt lat="48.449370" lon="19.534661"><ele>268</ele></trkpt>
-    <trkpt lat="48.449456" lon="19.534680"><ele>268</ele></trkpt>
-    <trkpt lat="48.449566" lon="19.533991"><ele>270</ele></trkpt>
-    <trkpt lat="48.449966" lon="19.532973"><ele>271</ele></trkpt>
-    <trkpt lat="48.449826" lon="19.532784"><ele>269</ele></trkpt>
-    <trkpt lat="48.449855" lon="19.532719"><ele>270</ele></trkpt>
-    <trkpt lat="48.449308" lon="19.532070"><ele>270</ele></trkpt>
-    <trkpt lat="48.449269" lon="19.531888"><ele>272</ele></trkpt>
-    <trkpt lat="48.449175" lon="19.531807"><ele>273</ele></trkpt>
-    <trkpt lat="48.449114" lon="19.531486"><ele>275</ele></trkpt>
-    <trkpt lat="48.449176" lon="19.531335"><ele>277</ele></trkpt>
-    <trkpt lat="48.449163" lon="19.531177"><ele>277</ele></trkpt>
-    <trkpt lat="48.448959" lon="19.531264"><ele>272</ele></trkpt>
-    <trkpt lat="48.449050" lon="19.531638"><ele>273</ele></trkpt>
-    <trkpt lat="48.448828" lon="19.531745"><ele>272</ele></trkpt>
-    <trkpt lat="48.448268" lon="19.531619"><ele>281</ele></trkpt>
-    <trkpt lat="48.447992" lon="19.531682"><ele>287</ele></trkpt>
-    <trkpt lat="48.447809" lon="19.532049"><ele>299</ele></trkpt>
-    <trkpt lat="48.447741" lon="19.532462"><ele>303</ele></trkpt>
-    <trkpt lat="48.447697" lon="19.532943"><ele>303</ele></trkpt>
-    <trkpt lat="48.447791" lon="19.533175"><ele>307</ele></trkpt>
-    <trkpt lat="48.448006" lon="19.533451"><ele>310</ele></trkpt>
-    <trkpt lat="48.447791" lon="19.533175"><ele>307</ele></trkpt>
-    <trkpt lat="48.447616" lon="19.532708"><ele>300</ele></trkpt>
-    <trkpt lat="48.447637" lon="19.532364"><ele>299</ele></trkpt>
-    <trkpt lat="48.447551" lon="19.531841"><ele>295</ele></trkpt>
-    <trkpt lat="48.447629" lon="19.531220"><ele>284</ele></trkpt>
-    <trkpt lat="48.447556" lon="19.530859"><ele>280</ele></trkpt>
-    <trkpt lat="48.447535" lon="19.530586"><ele>277</ele></trkpt>
-    <trkpt lat="48.447539" lon="19.530469"><ele>276</ele></trkpt>
-    <trkpt lat="48.447599" lon="19.530262"><ele>275</ele></trkpt>
-    <trkpt lat="48.447691" lon="19.530096"><ele>274</ele></trkpt>
-    <trkpt lat="48.447842" lon="19.529953"><ele>274</ele></trkpt>
-    <trkpt lat="48.448079" lon="19.529833"><ele>275</ele></trkpt>
-    <trkpt lat="48.448247" lon="19.529844"><ele>276</ele></trkpt>
-    <trkpt lat="48.448255" lon="19.529903"><ele>276</ele></trkpt>
-    <trkpt lat="48.448498" lon="19.530200"><ele>276</ele></trkpt>
-    <trkpt lat="48.449189" lon="19.530883"><ele>278</ele></trkpt>
-    <trkpt lat="48.449178" lon="19.531068"><ele>278</ele></trkpt>
-    <trkpt lat="48.449283" lon="19.531170"><ele>277</ele></trkpt>
-    <trkpt lat="48.449339" lon="19.531283"><ele>275</ele></trkpt>
-    <trkpt lat="48.449427" lon="19.531572"><ele>273</ele></trkpt>
-    <trkpt lat="48.449506" lon="19.532190"><ele>270</ele></trkpt>
-    <trkpt lat="48.449536" lon="19.532255"><ele>270</ele></trkpt>
-    <trkpt lat="48.450512" lon="19.533284"><ele>272</ele></trkpt>
-    <trkpt lat="48.449765" lon="19.535083"><ele>268</ele></trkpt>
-    <trkpt lat="48.449727" lon="19.535049"><ele>268</ele></trkpt>
-    <trkpt lat="48.449645" lon="19.535237"><ele>268</ele></trkpt>
-    <trkpt lat="48.449585" lon="19.535210"><ele>268</ele></trkpt>
-    <trkpt lat="48.449444" lon="19.534933"><ele>267</ele></trkpt>
-    <trkpt lat="48.449456" lon="19.534680"><ele>268</ele></trkpt>
-    <trkpt lat="48.449370" lon="19.534661"><ele>268</ele></trkpt>
-    <trkpt lat="48.449385" lon="19.534509"><ele>269</ele></trkpt>
-    <trkpt lat="48.449295" lon="19.534486"><ele>269</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Hrad Divín</name><desc>hrad-divin-tuhar-janovec</desc><trkseg>
     <trkpt lat="48.430213" lon="19.509969"><ele>408</ele></trkpt>
     <trkpt lat="48.430056" lon="19.510058"><ele>409</ele></trkpt>

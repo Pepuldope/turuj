@@ -16,7 +16,8 @@ const LIST = join(DIR, "list.json");
 function stored(j: TrailJoin | null): ListJoin | undefined {
   if (!j) return undefined;
   const r = (x: number) => Number(x.toFixed(6));
-  return { location: j.location, walk_m: j.walk_m, skip_out: r(j.skip_out), skip_back: r(j.skip_back), skip_m: j.skip_m, skip_ascent_m: j.skip_ascent_m };
+  const exit = j.exit ? { exit: j.exit, exit_walk_m: j.exit_walk_m } : {};
+  return { location: j.location, walk_m: j.walk_m, skip_out: r(j.skip_out), skip_back: r(j.skip_back), skip_m: j.skip_m, skip_ascent_m: j.skip_ascent_m, ...exit };
 }
 
 const list = JSON.parse(readFileSync(LIST, "utf8")) as TripList;
@@ -52,7 +53,9 @@ for (const item of list.trips) {
   }
   if (item.parking) {
     const j = stored(detail.parkingLots[0]?.join ?? null);
-    item.parking = { ...item.parking, ...(j ? { join: j } : {}) };
+    const { join: _old, ...rest } = item.parking; // a join from an earlier run that no longer holds goes
+    void _old;
+    item.parking = { ...rest, ...(j ? { join: j } : {}) };
     if (j) joins++;
   }
   // The trip page starts by bus from the stop with the shortest walk to the trail, not always the nearest to the start.

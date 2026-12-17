@@ -66,6 +66,8 @@ export interface TripAccess {
   approachMin: number;
   /** Where that walk reaches the trail: its start, or its nearest point when parked up the trail. */
   trailJoin: LatLng | null;
+  /** On a loop joined from a car park: where the walk leaves the loop back to the car (null: back where it joined). */
+  trailExit: LatLng | null;
   /** Parked or got off up the trail: the part of the walk skipped (null = the whole trail). */
   skip: Pick<TrailJoin, "skip_out" | "skip_back" | "skip_m" | "skip_ascent_m"> | null;
   /** The walk from there (lib/walkFacts.ts): what the facts, the route list and the day all count. */
@@ -102,6 +104,7 @@ const Ctx = createContext<TripAccess>({
   walkLine: null,
   approachMin: 0,
   trailJoin: null,
+  trailExit: null,
   skip: null,
   walk: { min: 0, m: 0, ascentM: 0, approachMin: 0, skipped: false },
   walking: false,
@@ -233,6 +236,7 @@ export function TripAccessProvider({
         walkLine: null,
         approachMin: 0,
         trailJoin: trailStart,
+        trailExit: null,
         skip: null,
         walk: walkFacts(trail, null),
         walking,
@@ -268,6 +272,7 @@ export function TripAccessProvider({
       walkLine: transit ? (stop?.walk ?? null) : (parking?.walk ?? null),
       approachMin: walk.approachMin,
       trailJoin: join?.location ?? trailStart,
+      trailExit: join?.exit ?? null,
       skip: join && join.skip_m > 0 ? join : null,
       walk,
       walking,

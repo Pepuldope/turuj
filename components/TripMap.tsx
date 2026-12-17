@@ -33,6 +33,7 @@ import { keptMapKey } from "@/lib/keptMap";
 import { UNMARKED_COLOUR, useDayModel } from "@/lib/dayClock";
 import { attachDayWalker } from "@/lib/dayWalker";
 import { formatTime } from "@/lib/format";
+import { thinPois } from "@/lib/mapThin";
 
 /** Another route to the same place: drawn faint, a tap opens it. */
 export interface OtherRoute {
@@ -72,7 +73,8 @@ const OFFERED = 4;
 /** Other routes in a muted slate: clearly not the walk you picked (that one keeps its trail colour), still easy to see. */
 const OTHER_ROUTE_COLOUR = "#6b7a93";
 /** The KST sign on a marking pin (.mt-pin-mark, 14 px inside its edge): white, the colour, white, each band on whole pixels so it stays crisp on a screen with one pixel per point. "gradient" in it is what the pin's CSS looks for. */
-const markStripe = (colour: string) => `linear-gradient(#fff 0 4px, ${colour} 4px 10px, #fff 10px)`;
+// In shares of the sign's height, so a smaller sign still shows white-colour-white (fixed pixels lost the bottom stripe).
+const markStripe = (colour: string) => `linear-gradient(#fff 0 29%, ${colour} 29% 71%, #fff 71%)`;
 
 /** Closer than this, the car is at the trail: no walking link. */
 const AT_TRAIL_M = 60;
@@ -103,7 +105,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   const lang = useLang();
   const { trail, trailheads, pois } = detail;
   const router = useRouter();
-  const { parkingLots, choice, choose, rideTo: destination, trailJoin, trailStart, walkFrom, walkLine, transit, stops, stopChoice, chooseStop, skip, walking } = useTripAccess();
+  const { parkingLots, choice, choose, rideTo: destination, trailJoin, trailExit, trailStart, walkFrom, walkLine, transit, stops, stopChoice, chooseStop, skip, walking } = useTripAccess();
   const [gpxPoints, setGpxPoints] = useState<[number, number][]>([]);
   const points = path ?? gpxPoints;
   const { start } = useUserLocation();
@@ -136,6 +138,14 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
     const pts = stored?.line.map(([lon, lat]) => [lat, lon] as [number, number]) ?? walk.route?.points ?? [pair(carStop!), pair(trailJoin!)];
     return [pair(carStop!), ...pts, pair(trailJoin!)];
   }, [needsWalk, stored, walk.route, carStop?.lat, carStop?.lon, trailJoin]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A loop joined from a car park can be left nearer the car (lib/trailJoin.ts `exit`): that walk back is drawn too.
+  const needsExit = !walking && !transit && carStop !== null && trailExit !== null && haversineM(carStop, trailExit) > AT_TRAIL_M;
+  const exitWalk = useWalkRoute(needsExit ? trailExit : null, needsExit ? carStop : null);
+  const exitLeg = useMemo<[number, number][] | undefined>(() => {
+    if (!needsExit) return undefined;
+    const pts = exitWalk.route?.points ?? [];
+    return [pair(trailExit!), ...pts, pair(carStop!)];
+  }, [needsExit, exitWalk.route, carStop?.lat, carStop?.lon, trailExit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The road route ends on the nearest road; finish the line at the parking itself.
   const driveLeg = useMemo<[number, number][] | undefined>(() => {
@@ -155,6 +165,11 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       cancelled = true;
     };
   }, [gpxUrl, path]);
+
+  // Fewer pins: the best known few of each kind off the walk, the rest of that kind as one "+N" pin until it is
+  // tapped open (Peter, 16 Dec 2026: ~30 restaurants round Trenčiansky hrad cluttered the map, even on a computer).
+  const [openKinds, setOpenKinds] = useState<ReadonlySet<string>>(() => new Set());
+  const thinned = useMemo(() => thinPois(pois, new Set(addedStops.map((s) => s.id)), openKinds), [pois, addedStops, openKinds]);
 
   // Side trips to the stops the group added: from where they leave the trail, along the paths.
   const sideStops = useMemo(
@@ -442,7 +457,22 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
       // Not on the route step's map: the stops' pins covered the routes you pick from (Peter, 9 Dec 2026, phone).
-      ...(routesMap ? [] : pois).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
+      ...(routesMap ? [] : thinned.folded).map((f) => {
+        const first = pois.find((p) => p.id === f.ids[0])!;
+        return {
+          id: `more-${f.kind}`,
+          kind: "poi" as const,
+          location: f.location,
+          title: t("Ďalšie miesta: {n}", { n: f.n }),
+          lines: [t(poiLabel(first))],
+          colour: POI_COLOUR[f.kind],
+          icon: kindSvg(poiIcon(first), 14),
+          label: `+${f.n}`,
+          dimmed: true,
+          action: { label: t("Ukázať všetky"), onClick: () => setOpenKinds((o) => new Set([...o, f.kind])) },
+        };
+      }),
+      ...(routesMap ? [] : thinned.shown).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
         id: `poi-${p.id}`,
         kind: "poi" as const,
         location: p.location,
@@ -475,7 +505,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
     ],
-    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, trailStart, stops, stopChoice, chooseStop, homeStop, pois, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap]
+    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, trailStart, stops, stopChoice, chooseStop, homeStop, pois, thinned, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap]
   );
 
   // Where the ride ends: the chosen parking or stop (the start itself when walking from it).
@@ -516,7 +546,10 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   if (drive.route && driveFitFor !== baseKey) setDriveFitFor(baseKey);
   const fitKey = `${baseKey},${driveFitFor === baseKey}`;
   const bounds = useMemo<BBox | null>(() => {
+    // First load: the place and all of its routes, centred on them (Peter, 16 Dec 2026).
     const pts: [number, number][] = [];
+    if (goal) pts.push(pair(goal));
+    for (const o of others) pts.push(...o.points);
     if (carStop) pts.push(pair(carStop));
     // The trail itself: switching to another route glides over to it (the others stay drawn around it).
     if (trail.bbox) pts.push(pair(trail.bbox.sw), pair(trail.bbox.ne));
@@ -535,6 +568,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       const pts: LatLng[] = [];
       const corners = (b: BBox | null) => b && pts.push(b.sw, b.ne);
       if (f === "routes") {
+        // Every route of the place, so it opens centred on all of them (Peter, 16 Dec 2026).
         corners(trail.bbox);
         for (const o of others) for (const [lat, lon] of o.points) pts.push({ lat, lon });
         if (goal) pts.push(goal);
@@ -543,6 +577,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
         // other routes in it (Peter, 17 Nov, C187: frame tight round the walk).
         for (const [lat, lon] of points) pts.push({ lat, lon });
         for (const [lat, lon] of walkLeg ?? []) pts.push({ lat, lon });
+        for (const [lat, lon] of exitLeg ?? []) pts.push({ lat, lon });
         if (pts.length === 0) corners(trail.bbox);
         if (rideAt) pts.push(rideAt);
         for (const s of addedStops) {
@@ -577,7 +612,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
         ne: { lat: Math.ceil(box.ne.lat * r) / r, lon: Math.ceil(box.ne.lon * r) / r },
       };
     },
-    [trail.bbox, others, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg]
+    [trail.bbox, others, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
   );
   const focusBounds = useMemo(() => (focus ? boundsFor(focus) : null), [focus, boundsFor]);
   // Right after a route was picked in the plan (this is that route's page): fit that route, not the whole set (lib/planUi.ts).
@@ -610,6 +645,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       openOn={openOn}
       driveLeg={day ? undefined : driveLeg}
       walkLeg={walkLeg}
+      exitLeg={exitLeg}
       sideLegs={sideLegs}
       network={NETWORK_ON && !day && !routesMap ? "context" : undefined}
       onMap={dayLayer}

@@ -49,10 +49,10 @@ describe("trailJoin", () => {
     expect(j.skip_out + j.skip_back).toBeCloseTo(0.5, 2);
   });
 
-  it("keeps a loop's full length", () => {
+  it("walks at least 8/9 of a loop, leaving it where the car is nearest (Peter 16 Dec 2026)", () => {
     const j = trailJoin(path, { lat: 49.005, lon: 19.0003 }, 560, true)!;
-    expect(j.skip_m).toBe(0);
-    expect(j.skip_out + j.skip_back).toBe(0);
+    expect(j.skip_out).toBe(0);
+    expect(j.skip_back).toBeLessThanOrEqual(1 / 9 + 1e-9);
   });
 
   it("doesn't join when the trail is no closer than the start", () => {
@@ -81,5 +81,32 @@ describe("trailJoin on a long straight stretch", () => {
     expect(j.skip_m).toBeGreaterThan(1050);
     expect(j.skip_m).toBeLessThan(1170);
     expect(j.skip_ascent_m).toBe(50);
+  });
+});
+
+describe("trailJoin on a loop from a car park off its start", () => {
+  // A 1 km x 0.5 km ring starting at its south-west corner; the car park sits just west of the west side, near the
+  // end of the loop (Peter 16 Dec 2026, Skalka: "the start is the parking spot").
+  const dLat = 0.0045; // ~500 m
+  const dLon = 0.0137; // ~1 km at 49°
+  const ring: [number, number, number][] = [];
+  const add = (lon: number, lat: number) => ring.push([19 + lon, 49 + lat, 500]);
+  for (let k = 0; k <= 10; k++) add((dLon * k) / 10, 0); // east along the south side
+  for (let k = 1; k <= 10; k++) add(dLon, (dLat * k) / 10); // north
+  for (let k = 9; k >= 0; k--) add((dLon * k) / 10, dLat); // west along the north side
+  for (let k = 9; k >= 0; k--) add(0, (dLat * k) / 10); // south, back to the start
+  const car = { lat: 49 + dLat * 0.6, lon: 19 - 0.0004 }; // ~30 m west of the west side, 270 m up it
+
+  it("gets on and off the loop by the car, not at the loop's start, and walks most of it", () => {
+    const j = trailJoin(ring, car, 300, true)!;
+    expect(j).not.toBeNull();
+    expect(j.walk_m).toBeLessThan(60);
+    expect(j.exit_walk_m ?? j.walk_m).toBeLessThan(60);
+    expect(j.skip_out).toBe(0);
+    expect(j.skip_back).toBeLessThanOrEqual(1 / 9 + 1e-9);
+  });
+
+  it("keeps the loop's start when the car is there", () => {
+    expect(trailJoin(ring, { lat: 49.0002, lon: 18.9998 }, 30, true)).toBeNull();
   });
 });

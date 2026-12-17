@@ -100,8 +100,9 @@ const LIST_MIN_HALF_KM = 11;
 /** Trips outside the named mountain ranges: they join the closest area. */
 const OTHER_REGION = "Ďalšie";
 
-/** Phones: room kept free at the bottom of the map for the trip preview. */
-const SHEET_INSET = 230;
+/** Phones: room kept free at the bottom of the map for the trip preview (its card is about 170 px tall; 230 pushed a
+ * found trip up under the legend, Peter 16 Dec 2026). */
+const SHEET_INSET = 186;
 const MAP_HINT_KEY = "turuj-map-hint";
 
 type Box = [number, number, number, number];
@@ -274,6 +275,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
   const transit = travel === "transit";
   const { start, ready: startReady, picking, setManualStart } = useUserLocation();
   const [selected, setSelected] = useState<string | null>(null);
+  // A trip found by search stands alone on the map (Peter 16 Dec 2026): the other trips come back once it is closed.
+  const [searched, setSearched] = useState<string | null>(null);
+  const alone = searched !== null && searched === selected ? searched : null;
   // The picked trip's other routes to the same place, from its own file.
   const [otherRoutes, setOtherRoutes] = useState<{ slug: string; lines: number[][][] } | null>(null);
   useEffect(() => {
@@ -291,6 +295,9 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     };
   }, [selected]);
   const alternatives = selected && otherRoutes?.slug === selected ? otherRoutes.lines : undefined;
+  // A trip found by search opens framed on all of its routes, once they have loaded (Peter, 16 Dec 2026: Skalka's
+  // other route was cut off at the left and the right was empty).
+  const fitAllFor = useRef<string | null>(null);
   const [pointed, setPointed] = useState<string | null>(null);
   // Testers didn't see at first that the map can be tapped: a hint until the first touch, once per browser.
   const [mapHint, setMapHint] = useState(false);
@@ -312,6 +319,18 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     }
   };
   const [preview, setPreview] = useState<Preview | null>(null);
+  // Escape closes a searched trip and brings the other trips back.
+  useEffect(() => {
+    if (!alone) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setSearched(null);
+      setSelected(null);
+      setPreview(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [alone]);
   // Phones: the map is a card in the page; the round button opens it full screen.
   const [fullMap, setFullMap] = useState(false);
   const mapCardRef = useRef<HTMLDivElement>(null);
@@ -597,10 +616,29 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
       const box = item ? tripBox(item.detail) : null;
       if (!isDesktop) showMapCard();
       if (box) moveMap({ kind: "box", bbox: box, maxZoom: 13 });
+      fitAllFor.current = box ? slug : null;
+      setSearched(slug);
       pickTrip(slug);
     },
     [bySlug, tripBox, isDesktop, moveMap, pickTrip, showMapCard]
   );
+  useEffect(() => {
+    if (!otherRoutes || fitAllFor.current !== otherRoutes.slug) return;
+    fitAllFor.current = null;
+    const item = bySlug.get(otherRoutes.slug);
+    const box = item ? tripBox(item.detail) : null;
+    if (!box || otherRoutes.lines.length === 0) return;
+    let [w, s, e, n] = box;
+    for (const line of otherRoutes.lines) {
+      for (const [lon, lat] of line) {
+        w = Math.min(w, lon);
+        e = Math.max(e, lon);
+        s = Math.min(s, lat);
+        n = Math.max(n, lat);
+      }
+    }
+    moveMap({ kind: "box", bbox: [w, s, e, n], maxZoom: 13 });
+  }, [otherRoutes, bySlug, tripBox, moveMap]);
 
   // ---- search: trips, mountain ranges, towns
   const towns = useMemo(() => getTowns(), []);
@@ -831,7 +869,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
     <div className="relative h-full w-full" onPointerDownCapture={dropMapHint} onWheelCapture={dropMapHint}>
       <p className="sr-only">{t("Mapa ukazuje tie isté výlety ako zoznam výletov.")}</p>
       <BrowseMap
-        trips={mapTrips}
+        trips={alone ? mapTrips.filter((m) => m.slug === alone) : mapTrips}
         areas={areas}
         outlines={outlines}
         selected={selected}
@@ -859,6 +897,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
         ariaLabel={t("Mapa všetkých výletov")}
       />
       <div
+        data-map-top
         className="pointer-events-none absolute left-3 z-[5] flex flex-col gap-1 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1.5 text-[11px] text-[var(--muted)] shadow-[var(--shadow-float)]"
         style={{ top: fullMap ? "calc(12px + env(safe-area-inset-top))" : 12 }}
         aria-hidden

@@ -188,6 +188,8 @@ def main(argv=None):
         osm.border = last
         osm.towns = [f for f in osm.towns if last.contains(Point(f.lon, f.lat))]
     graph = Graph(osm, cfg["trips"].get("walk_cost"))
+    from .graph import mark_water
+    mark_water(graph, *osm_mod.load_water(a.pbf, boxes))
     log(f"graph: {graph.n} nodes, {len(graph.edge_key)} edges")
     dem = Dem(a.dem) if a.dem else None
     if dem and not dem.available:

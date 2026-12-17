@@ -93,7 +93,7 @@ def test_a_peak_with_a_car_park_at_the_top_gets_a_loop_walk(tmp_path, monkeypatc
     main = next(t for t in hill if not t.get("variant_of"))
     loop = next(t for t in hill if t.get("route_label") == "Prechádzka hore")
     # the hike from the valley stays the main route; the walk round the top is one of the others
-    assert main["start"]["name"] == "Údolie" and main["duration_min"] >= 60
+    assert "Údolie" in main["start"]["name"] and main["duration_min"] >= 60  # the car park by the guidepost is the start (12 Dec 2026)
     assert loop["variant_of"] == main["slug"] and loop["slug"] == f"{main['slug']}-prechadzka"
     # from the public car park by the bus stop, not the nearer bare one by the restaurant (Kamzík, Peter 9 Dec 2026),
     # which is likely the restaurant's, for its guests

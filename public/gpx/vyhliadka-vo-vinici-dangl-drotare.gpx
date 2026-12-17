@@ -281,64 +281,6 @@
     <trkpt lat="48.249969" lon="17.146174"><ele>530</ele></trkpt>
     <trkpt lat="48.249570" lon="17.145623"><ele>529</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Vyhliadka vo vinici Dangl/Drotáre</name><desc>vyhliadka-vo-vinici-dangl-drotare-svaty-jur-chaty</desc><trkseg>
-    <trkpt lat="48.257170" lon="17.194888"><ele>338</ele></trkpt>
-    <trkpt lat="48.256442" lon="17.195059"><ele>331</ele></trkpt>
-    <trkpt lat="48.255540" lon="17.195752"><ele>306</ele></trkpt>
-    <trkpt lat="48.254929" lon="17.196122"><ele>295</ele></trkpt>
-    <trkpt lat="48.253818" lon="17.196441"><ele>280</ele></trkpt>
-    <trkpt lat="48.252932" lon="17.196844"><ele>261</ele></trkpt>
-    <trkpt lat="48.252833" lon="17.196908"><ele>258</ele></trkpt>
-    <trkpt lat="48.252529" lon="17.197275"><ele>252</ele></trkpt>
-    <trkpt lat="48.251999" lon="17.198140"><ele>244</ele></trkpt>
-    <trkpt lat="48.251914" lon="17.198361"><ele>244</ele></trkpt>
-    <trkpt lat="48.251900" lon="17.198501"><ele>243</ele></trkpt>
-    <trkpt lat="48.251913" lon="17.198722"><ele>243</ele></trkpt>
-    <trkpt lat="48.252009" lon="17.199191"><ele>244</ele></trkpt>
-    <trkpt lat="48.251920" lon="17.199648"><ele>241</ele></trkpt>
-    <trkpt lat="48.252345" lon="17.200480"><ele>244</ele></trkpt>
-    <trkpt lat="48.252503" lon="17.200858"><ele>246</ele></trkpt>
-    <trkpt lat="48.252754" lon="17.201614"><ele>247</ele></trkpt>
-    <trkpt lat="48.252792" lon="17.201815"><ele>246</ele></trkpt>
-    <trkpt lat="48.252916" lon="17.202027"><ele>247</ele></trkpt>
-    <trkpt lat="48.253245" lon="17.202864"><ele>242</ele></trkpt>
-    <trkpt lat="48.253555" lon="17.202826"><ele>245</ele></trkpt>
-    <trkpt lat="48.253847" lon="17.202954"><ele>246</ele></trkpt>
-    <trkpt lat="48.253930" lon="17.202909"><ele>247</ele></trkpt>
-    <trkpt lat="48.253792" lon="17.202344"><ele>252</ele></trkpt>
-    <trkpt lat="48.253593" lon="17.201212"><ele>264</ele></trkpt>
-    <trkpt lat="48.253660" lon="17.200809"><ele>269</ele></trkpt>
-    <trkpt lat="48.253691" lon="17.200817"><ele>270</ele></trkpt>
-    <trkpt lat="48.253747" lon="17.200967"><ele>270</ele></trkpt>
-    <trkpt lat="48.253691" lon="17.200817"><ele>270</ele></trkpt>
-    <trkpt lat="48.253660" lon="17.200809"><ele>269</ele></trkpt>
-    <trkpt lat="48.253593" lon="17.201212"><ele>264</ele></trkpt>
-    <trkpt lat="48.253792" lon="17.202344"><ele>252</ele></trkpt>
-    <trkpt lat="48.253930" lon="17.202909"><ele>247</ele></trkpt>
-    <trkpt lat="48.253884" lon="17.202962"><ele>246</ele></trkpt>
-    <trkpt lat="48.253555" lon="17.202826"><ele>245</ele></trkpt>
-    <trkpt lat="48.253245" lon="17.202864"><ele>242</ele></trkpt>
-    <trkpt lat="48.253207" lon="17.202802"><ele>243</ele></trkpt>
-    <trkpt lat="48.252916" lon="17.202027"><ele>247</ele></trkpt>
-    <trkpt lat="48.252792" lon="17.201815"><ele>246</ele></trkpt>
-    <trkpt lat="48.252754" lon="17.201614"><ele>247</ele></trkpt>
-    <trkpt lat="48.252503" lon="17.200858"><ele>246</ele></trkpt>
-    <trkpt lat="48.252345" lon="17.200480"><ele>244</ele></trkpt>
-    <trkpt lat="48.251920" lon="17.199648"><ele>241</ele></trkpt>
-    <trkpt lat="48.252009" lon="17.199191"><ele>244</ele></trkpt>
-    <trkpt lat="48.251913" lon="17.198722"><ele>243</ele></trkpt>
-    <trkpt lat="48.251900" lon="17.198501"><ele>243</ele></trkpt>
-    <trkpt lat="48.251914" lon="17.198361"><ele>244</ele></trkpt>
-    <trkpt lat="48.251999" lon="17.198140"><ele>244</ele></trkpt>
-    <trkpt lat="48.252529" lon="17.197275"><ele>252</ele></trkpt>
-    <trkpt lat="48.252833" lon="17.196908"><ele>258</ele></trkpt>
-    <trkpt lat="48.252932" lon="17.196844"><ele>261</ele></trkpt>
-    <trkpt lat="48.253818" lon="17.196441"><ele>280</ele></trkpt>
-    <trkpt lat="48.254929" lon="17.196122"><ele>295</ele></trkpt>
-    <trkpt lat="48.255540" lon="17.195752"><ele>306</ele></trkpt>
-    <trkpt lat="48.256442" lon="17.195059"><ele>331</ele></trkpt>
-    <trkpt lat="48.257170" lon="17.194888"><ele>338</ele></trkpt>
-  </trkseg></trk>
   <trk><name>Vyhliadka vo vinici Dangl/Drotáre</name><desc>vyhliadka-vo-vinici-dangl-drotare-svaty-jur-chaty-ina-cesta</desc><trkseg>
     <trkpt lat="48.257170" lon="17.194888"><ele>338</ele></trkpt>
     <trkpt lat="48.256814" lon="17.194979"><ele>338</ele></trkpt>
