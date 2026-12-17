@@ -1327,7 +1327,7 @@ textarea::placeholder {
  */
 @media (max-width: 1023.98px) {
   html[data-plan-page] [data-trip-col] {
-    padding-bottom: calc(var(--plan-foot-h, 80px) + 16px);
+    padding-bottom: calc(var(--plan-foot-h, 80px) + 40px);
   }
   html[data-plan-page="info"] #vas-plan,
   html[data-plan-page="info"] [data-plan-extra] {
@@ -1398,6 +1398,10 @@ textarea::placeholder {
   }
   [data-step-current] .pull-tab {
     display: flex;
+  }
+  /* No full-screen button on the step pages (Peter, 16 Dec 2026): the pull tab grows the map instead. */
+  html[data-plan-page] [data-step-current] [data-step-map] [data-map-expand] {
+    display: none;
   }
   .pull-tab-title {
     display: none;

@@ -10,6 +10,7 @@ export function MapExpandButton({ full, onClick, side = "right", small = false }
     return (
       <button
         type="button"
+        data-map-expand
         onClick={onClick}
         className={`absolute top-2 ${side === "left" ? "left-2" : "right-2"} z-[6] grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] shadow-[var(--shadow-float)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]`}
         aria-label={t("Celá mapa")}

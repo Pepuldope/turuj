@@ -1555,5 +1555,6 @@ export const EN: Record<string, string> = {
   "Váš deň": "Your day",
   "Trasa": "Route",
   "Potiahnite hore": "Pull up",
+  "Viac nižšie": "More below",
   "Zväčšiť alebo zmenšiť mapu": "Make the map bigger or smaller",
 };

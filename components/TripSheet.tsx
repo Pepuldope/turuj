@@ -391,7 +391,16 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                     difficulty={trail.difficulty}
                     familyFriendly={trail.family_friendly}
                   />
-                  {description && <p className="text-sm text-[var(--muted)]">{description}</p>}
+                  {/* 17 Dec 2026 (Peter): the first page carries the trip's story, open, for people and search engines; the one-line description only where there is none. */}
+                  {about.length > 0 ? (
+                    <div data-trip-about className="flex flex-col gap-2 text-[15px] leading-relaxed">
+                      {about.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    description && <p className="text-sm text-[var(--muted)]">{description}</p>
+                  )}
                   <TripReviews slug={trail.slug} />
                   <PlanRow slug={trail.slug} />
                   <VisitLink slug={trail.slug} place={trip.variant_of ?? trail.slug} routes={routes.length ? routes.map((r) => r.slug).filter((r) => !r.endsWith(LOOP_SUFFIX)) : [trail.slug]} />
@@ -445,7 +454,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 pois={detail.pois}
                 terrain={{ path: trip.path, marking_runs: trip.marking_runs, route: trip.route, ascent_m: trip.ascent_m, max_ele_m: trip.max_ele_m, difficulty: trail.difficulty, marked_share: trip.marked_share }}
                 familyFriendly={trail.family_friendly}
-                about={about}
+                about={[] /* shown open at the top since 17 Dec 2026, not twice */}
                 region={trail.region_name}
               />
               </>

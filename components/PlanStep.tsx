@@ -887,6 +887,42 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
       root.style.removeProperty("--plan-foot-h");
     };
   }, [isInfo]);
+  // Peter 17 Dec 2026: people didn't see there was more under the fold, and scrolling under the big map felt cramped.
+  // Scrolling a step folds the map to a strip (back at the top it opens again), and a fade with "Viac nižšie" sits
+  // over the bottom bar while there is more to read.
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    if (isInfo) return;
+    const root = document.documentElement;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const left = root.scrollHeight - window.innerHeight - y;
+      setMore(left > 32);
+      if ("mapOpen" in root.dataset || "mapDrag" in root.dataset) return;
+      const base = mapBase();
+      const small = mapSmall();
+      const h = parseFloat(getComputedStyle(root).getPropertyValue("--plan-map-h")) || base;
+      // Fold only when the step is long enough to stay scrolled once the map is smaller (no jump back and forth).
+      if (y > 48 && h > small + 2 && root.scrollHeight - window.innerHeight > base - small + 120) setMapH(small);
+      else if (y < 8 && h < base - 2) setMapH(base);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    const ro = new ResizeObserver(onScroll);
+    ro.observe(document.body);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      ro.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isInfo, api.page]);
   const ids = [...api.steps.map((s) => s.id), "result"];
   const at = ids.indexOf(api.page);
   const info = api.page === "info";
@@ -897,6 +933,21 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const frac = ids.length > 1 ? Math.max(0, at) / (ids.length - 1) : 0;
   const bottom = (
     <div ref={foot} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom))] lg:hidden">
+      {!info && (
+        <div aria-hidden={!more} className={`pointer-events-none absolute inset-x-0 bottom-full flex h-16 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-1.5 transition-opacity duration-200 ${more ? "opacity-100" : "opacity-0"}`}>
+          <button
+            type="button"
+            tabIndex={more ? 0 : -1}
+            onClick={() => window.scrollBy({ top: Math.round(window.innerHeight * 0.45), behavior: "smooth" })}
+            className={`flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1 text-[13px] font-bold shadow-sm ${more ? "pointer-events-auto" : ""}`}
+          >
+            {t("Viac nižšie")}
+            <span aria-hidden className="inline-block rotate-90">
+              <UiIcon name="chev" size={13} />
+            </span>
+          </button>
+        </div>
+      )}
       {info ? (
         <button
           type="button"
@@ -988,6 +1039,8 @@ const mapMax = () => {
   return Math.max(mapBase(), window.innerHeight - px("--plan-head-h") - px("--plan-foot-h") - 64);
 };
 const mapBase = () => Math.round(window.innerWidth * 0.6);
+/** The map folded to a strip while the step below it is scrolled. */
+const mapSmall = () => Math.round(window.innerWidth * 0.32);
 const setMapH = (h: number, drag = false) => {
   const root = document.documentElement;
   root.style.setProperty("--plan-map-h", `${Math.round(h)}px`);
@@ -1027,7 +1080,7 @@ function PullTab() {
         if (!d) return;
         const dy = e.clientY - d.y;
         if (Math.abs(dy) > 5) d.moved = true;
-        if (d.moved) setMapH(Math.max(mapBase(), Math.min(mapMax(), d.from + dy)), true);
+        if (d.moved) setMapH(Math.max(Math.min(mapBase(), d.from), Math.min(mapMax(), d.from + dy)), true);
       }}
       onPointerUp={() => {
         const d = drag.current;
