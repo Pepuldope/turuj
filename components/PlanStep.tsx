@@ -11,6 +11,7 @@ import { hasKeptMap, keptMapKey } from "@/lib/keptMap";
 import { landAfterRoutePick, noteStepWhileRouteLoads, pickedAnchor, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
 import { markAutoScroll } from "@/lib/motion";
 import { PIN_OPEN } from "@/lib/pinHover";
+import { pluralClass } from "@/lib/closedToday";
 import { setRouteStepOpen } from "@/lib/routeHover";
 import type { MapFit } from "@/lib/mapFocus";
 import { LangLink, useT } from "@/lib/i18n";
@@ -990,9 +991,10 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
     window.addEventListener(PIN_OPEN, onPin);
     return () => window.removeEventListener(PIN_OPEN, onPin);
   }, [isInfo]);
-  // A quiet sign that the step goes on below the bottom bar (Peter, 18 Dec 2026: people missed the car parks further
-  // down). A fade and a small arrow, no button; gone at the end of the page and on "Váš deň".
-  const [more, setMore] = useState(false);
+  // A sign that the step goes on below the bottom bar (Peter, 18 Dec 2026: people missed the car parks and stops further
+  // down). Peter's pick C: a small pill that says how many more places wait below; a tap scrolls down a bit. Gone at
+  // the end of the page and on "Váš deň". `more` is false, or the number of rows still below (0 = only "Viac nižšie").
+  const [more, setMore] = useState<false | number>(false);
   useEffect(() => {
     if (isInfo || isResult) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -1003,7 +1005,18 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
     let frame = 0;
     const check = () => {
       frame = 0;
-      setMore(!("mapOpen" in root.dataset) && root.scrollHeight - window.innerHeight - window.scrollY > 40);
+      if ("mapOpen" in root.dataset || root.scrollHeight - window.innerHeight - window.scrollY <= 40) {
+        setMore(false);
+        return;
+      }
+      const bottomEdge = window.innerHeight - (foot.current?.offsetHeight ?? 0);
+      const rows = document.querySelectorAll("[data-step-current] [data-pin-row]");
+      let below = 0;
+      rows.forEach((r) => {
+        const box = r.getBoundingClientRect();
+        if (box.height > 0 && box.top > bottomEdge - 8) below++;
+      });
+      setMore(below);
     };
     const later = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -1033,10 +1046,19 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const frac = ids.length > 1 ? Math.max(0, at) / (ids.length - 1) : 0;
   const bottom = (
     <div ref={foot} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom))] lg:hidden">
-      <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-full flex h-9 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent text-[var(--muted)] transition-opacity duration-300 ${more ? "opacity-100" : "opacity-0"}`}>
-        <span className="scroll-hint mb-0.5 rotate-90">
-          <UiIcon name="chev" size={14} />
-        </span>
+      <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
+        <button
+          type="button"
+          tabIndex={more !== false ? 0 : -1}
+          aria-hidden={more === false}
+          onClick={() => window.scrollBy({ top: Math.round(window.innerHeight * 0.45), behavior: reduced() ? "instant" : "smooth" })}
+          className={`flex h-8 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-2.5 pl-3.5 text-[13px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false ? "pointer-events-auto" : ""}`}
+        >
+          {moreLabel(more || 0, t)}
+          <span className="scroll-hint rotate-90">
+            <UiIcon name="chev" size={14} />
+          </span>
+        </button>
       </div>
       {info ? (
         <button
@@ -1235,4 +1257,11 @@ function PullTab() {
       </span>
     </button>
   );
+}
+
+/** The scroll pill's words: how many more places wait below the bottom bar, or just "more below". */
+function moreLabel(n: number, t: (sk: string, vars?: Record<string, string | number>) => string): string {
+  if (n <= 0) return t("Viac nižšie");
+  const c = pluralClass(n);
+  return c === "one" ? t("Ešte 1 možnosť nižšie") : c === "few" ? t("Ešte {n} možnosti nižšie", { n }) : t("Ešte {n} možností nižšie", { n });
 }
