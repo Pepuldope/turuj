@@ -1993,7 +1993,7 @@ class TripBuilder:
             road = r.pop("_road", None)
             if road is not None:  # metres on car roads, kept for the report only (Peter 11 Dec 2026)
                 self.report.setdefault("road", {})[r["slug"]] = dict(road, total=r["distance_m"], main=r is main)
-            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_around", "_sights", "_place", "_walk_xy"):
+            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_around", "_sights", "_top", "_sc", "_place", "_walk_xy"):
                 r.pop(k, None)
         if out:  # one route only: no route fields at all
             main["route_label"] = "Hlavná cesta"
