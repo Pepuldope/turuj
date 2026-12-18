@@ -2,8 +2,9 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hladovec</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hladovec</name><desc>hladovec</desc><trkseg>
-    <trkpt lat="48.207604" lon="19.720494"><ele>250</ele></trkpt>
-    <trkpt lat="48.207254" lon="19.721391"><ele>255</ele></trkpt>
+    <trkpt lat="48.207670" lon="19.720409"><ele>249</ele></trkpt>
+    <trkpt lat="48.207607" lon="19.720495"><ele>250</ele></trkpt>
+    <trkpt lat="48.207075" lon="19.721809"><ele>259</ele></trkpt>
     <trkpt lat="48.206981" lon="19.721963"><ele>261</ele></trkpt>
     <trkpt lat="48.206906" lon="19.722212"><ele>264</ele></trkpt>
     <trkpt lat="48.206597" lon="19.722894"><ele>269</ele></trkpt>
@@ -133,8 +134,9 @@
     <trkpt lat="48.206597" lon="19.722894"><ele>269</ele></trkpt>
     <trkpt lat="48.206906" lon="19.722212"><ele>264</ele></trkpt>
     <trkpt lat="48.206981" lon="19.721963"><ele>261</ele></trkpt>
-    <trkpt lat="48.207254" lon="19.721391"><ele>255</ele></trkpt>
-    <trkpt lat="48.207604" lon="19.720494"><ele>250</ele></trkpt>
+    <trkpt lat="48.207075" lon="19.721809"><ele>259</ele></trkpt>
+    <trkpt lat="48.207607" lon="19.720495"><ele>250</ele></trkpt>
+    <trkpt lat="48.207670" lon="19.720409"><ele>249</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hladovec</name><desc>hladovec-siatorska-bukovinka-vlak</desc><trkseg>
     <trkpt lat="48.185629" lon="19.816815"><ele>279</ele></trkpt>

@@ -3,12 +3,12 @@
   <metadata><name>Hradište (Vydrná)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hradište (Vydrná)</name><desc>hradiste-zariecie</desc><trkseg>
     <trkpt lat="49.176377" lon="18.254042"><ele>322</ele></trkpt>
-    <trkpt lat="49.176552" lon="18.254293"><ele>322</ele></trkpt>
+    <trkpt lat="49.176552" lon="18.254288"><ele>322</ele></trkpt>
     <trkpt lat="49.176535" lon="18.254429"><ele>320</ele></trkpt>
     <trkpt lat="49.176391" lon="18.254780"><ele>319</ele></trkpt>
     <trkpt lat="49.176386" lon="18.254895"><ele>318</ele></trkpt>
     <trkpt lat="49.176455" lon="18.255157"><ele>318</ele></trkpt>
-    <trkpt lat="49.176473" lon="18.255365"><ele>318</ele></trkpt>
+    <trkpt lat="49.176454" lon="18.255298"><ele>317</ele></trkpt>
     <trkpt lat="49.176519" lon="18.255451"><ele>319</ele></trkpt>
     <trkpt lat="49.177502" lon="18.256718"><ele>326</ele></trkpt>
     <trkpt lat="49.177961" lon="18.257140"><ele>339</ele></trkpt>
@@ -132,12 +132,12 @@
     <trkpt lat="49.177961" lon="18.257140"><ele>339</ele></trkpt>
     <trkpt lat="49.177502" lon="18.256718"><ele>326</ele></trkpt>
     <trkpt lat="49.176519" lon="18.255451"><ele>319</ele></trkpt>
-    <trkpt lat="49.176473" lon="18.255365"><ele>318</ele></trkpt>
+    <trkpt lat="49.176454" lon="18.255298"><ele>317</ele></trkpt>
     <trkpt lat="49.176455" lon="18.255157"><ele>318</ele></trkpt>
     <trkpt lat="49.176386" lon="18.254895"><ele>318</ele></trkpt>
     <trkpt lat="49.176391" lon="18.254780"><ele>319</ele></trkpt>
     <trkpt lat="49.176535" lon="18.254429"><ele>320</ele></trkpt>
-    <trkpt lat="49.176552" lon="18.254293"><ele>322</ele></trkpt>
+    <trkpt lat="49.176552" lon="18.254288"><ele>322</ele></trkpt>
     <trkpt lat="49.176377" lon="18.254042"><ele>322</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hradište (Vydrná)</name><desc>hradiste-zariecie-horna-marikova-modlatin</desc><trkseg>

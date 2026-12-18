@@ -134,13 +134,14 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
     <section
       aria-label={t("Odkiaľ vyrážate")}
       data-start-chip={onDone ? undefined : ""}
-      className={onDone ? "flex flex-col gap-2" : "flex flex-col gap-2 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)]"}
+      // A start set by itself lights up the whole card, not an inset row inside it (Peter 15 and 17 Dec 2026).
+      className={`${onDone ? "flex flex-col gap-2 rounded-xl" : "flex flex-col gap-2 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)]"} ${flash && !open ? "start-flash" : ""}`}
     >
       <p role="status" className="sr-only">
         {chosen}
       </p>
       {(start || autoLoading) && !open ? (
-        <div className={`flex items-center gap-3 rounded-xl ${flash ? "start-flash" : ""}`}>
+        <div className="flex items-center gap-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[var(--accent-soft)] text-[var(--accent)]">
             <UiIcon name="pin" size={18} />
           </span>

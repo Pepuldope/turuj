@@ -312,6 +312,22 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   const cut = useMemo(() => {
     if (!skip || !trailJoin || points.length < 3) return null;
     const ll = points.map(([lat, lon]) => ({ lat, lon }));
+    if (loop) {
+      // A loop is walked from where you get on, round past its start, to where you get off (Peter 17 Dec 2026, Posed:
+      // halving it like a there-and-back drew the wrong stretch). `backI` before `outI`: the walk wraps past the start.
+      if (!trailExit) return null;
+      const on = nearestOnPath(ll, trailJoin);
+      const off = nearestOnPath(ll, trailExit);
+      if (!on || !off) return null;
+      return {
+        outI: on.i,
+        backI: off.i,
+        outT: on.t,
+        backT: off.t,
+        a: [on.point.lat, on.point.lon] as [number, number],
+        b: [off.point.lat, off.point.lon] as [number, number],
+      };
+    }
     const mid = Math.floor((points.length - 1) / 2);
     const out = nearestOnPath(ll.slice(0, mid + 1), trailJoin);
     const back = nearestOnPath(ll.slice(mid), trailJoin);
@@ -325,7 +341,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       a: [out.point.lat, out.point.lon] as [number, number],
       b: [back.point.lat, back.point.lon] as [number, number],
     };
-  }, [skip, trailJoin, points]);
+  }, [skip, trailJoin, trailExit, points, loop]);
 
   const tracks = useMemo<MapTrack[]>(() => {
     const color = ownColour ?? trackColor(trail.marking);
@@ -337,6 +353,14 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
     const whole: MapTrack[] = [...under, { slug: trail.slug, points, color, state: "selected", arrows: loop }, ...over];
     if (!cut) return whole;
     const { a, b, outI, backI: bi } = cut;
+    if (bi + cut.backT < outI + cut.outT) {
+      return [
+        ...under,
+        { slug: `${trail.slug}-skipped-back`, points: [b, ...points.slice(bi + 1, outI + 1), a], color, state: "dimmed" },
+        { slug: trail.slug, points: [a, ...points.slice(outI + 1), ...points.slice(1, bi + 1), b], color, state: "selected", arrows: loop },
+        ...over,
+      ];
+    }
     return [
       ...under,
       { slug: `${trail.slug}-skipped-out`, points: [...points.slice(0, outI + 1), a], color, state: "dimmed" },

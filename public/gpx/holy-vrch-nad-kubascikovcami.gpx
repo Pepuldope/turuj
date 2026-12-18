@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Holý vrch (Lopušné Pažite)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Holý vrch (Lopušné Pažite)</name><desc>holy-vrch-nad-kubascikovcami</desc><trkseg>
+  <metadata><name>Holý vrch</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Holý vrch</name><desc>holy-vrch-nad-kubascikovcami</desc><trkseg>
     <trkpt lat="49.269672" lon="18.886967"><ele>500</ele></trkpt>
     <trkpt lat="49.269447" lon="18.886586"><ele>499</ele></trkpt>
     <trkpt lat="49.269336" lon="18.886755"><ele>498</ele></trkpt>
@@ -23,7 +23,8 @@
     <trkpt lat="49.272425" lon="18.876936"><ele>641</ele></trkpt>
     <trkpt lat="49.272796" lon="18.876303"><ele>644</ele></trkpt>
     <trkpt lat="49.273216" lon="18.876829"><ele>655</ele></trkpt>
-    <trkpt lat="49.274511" lon="18.877215"><ele>657</ele></trkpt>
+    <trkpt lat="49.274569" lon="18.877295"><ele>658</ele></trkpt>
+    <trkpt lat="49.275004" lon="18.877489"><ele>658</ele></trkpt>
     <trkpt lat="49.275750" lon="18.878149"><ele>668</ele></trkpt>
     <trkpt lat="49.277117" lon="18.878579"><ele>704</ele></trkpt>
     <trkpt lat="49.277333" lon="18.878488"><ele>713</ele></trkpt>
@@ -167,7 +168,8 @@
     <trkpt lat="49.277333" lon="18.878488"><ele>713</ele></trkpt>
     <trkpt lat="49.277117" lon="18.878579"><ele>704</ele></trkpt>
     <trkpt lat="49.275750" lon="18.878149"><ele>668</ele></trkpt>
-    <trkpt lat="49.274511" lon="18.877215"><ele>657</ele></trkpt>
+    <trkpt lat="49.275004" lon="18.877489"><ele>658</ele></trkpt>
+    <trkpt lat="49.274569" lon="18.877295"><ele>658</ele></trkpt>
     <trkpt lat="49.273216" lon="18.876829"><ele>655</ele></trkpt>
     <trkpt lat="49.272796" lon="18.876303"><ele>644</ele></trkpt>
     <trkpt lat="49.272425" lon="18.876936"><ele>641</ele></trkpt>
@@ -190,7 +192,7 @@
     <trkpt lat="49.269447" lon="18.886586"><ele>499</ele></trkpt>
     <trkpt lat="49.269672" lon="18.886967"><ele>500</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Holý vrch (Lopušné Pažite)</name><desc>holy-vrch-nad-kubascikovcami-dolny-vadicov</desc><trkseg>
+  <trk><name>Holý vrch</name><desc>holy-vrch-nad-kubascikovcami-dolny-vadicov</desc><trkseg>
     <trkpt lat="49.267411" lon="18.850117"><ele>446</ele></trkpt>
     <trkpt lat="49.267916" lon="18.849633"><ele>446</ele></trkpt>
     <trkpt lat="49.268079" lon="18.849947"><ele>449</ele></trkpt>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Holý vrch</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Holý vrch</name><desc>holy-vrch</desc><trkseg>
+  <metadata><name>Holý vrch (Konská)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Holý vrch (Konská)</name><desc>holy-vrch</desc><trkseg>
     <trkpt lat="49.143345" lon="19.700804"><ele>929</ele></trkpt>
     <trkpt lat="49.143376" lon="19.700906"><ele>930</ele></trkpt>
     <trkpt lat="49.143204" lon="19.701609"><ele>942</ele></trkpt>
@@ -236,7 +236,7 @@
     <trkpt lat="49.143376" lon="19.700906"><ele>930</ele></trkpt>
     <trkpt lat="49.143345" lon="19.700804"><ele>929</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Holý vrch</name><desc>holy-vrch-odbocka-na-baranec-a-ina-cesta</desc><trkseg>
+  <trk><name>Holý vrch (Konská)</name><desc>holy-vrch-odbocka-na-baranec-a-ina-cesta</desc><trkseg>
     <trkpt lat="49.143345" lon="19.700804"><ele>929</ele></trkpt>
     <trkpt lat="49.143574" lon="19.700666"><ele>926</ele></trkpt>
     <trkpt lat="49.143745" lon="19.700631"><ele>923</ele></trkpt>
@@ -555,7 +555,7 @@
     <trkpt lat="49.143574" lon="19.700666"><ele>926</ele></trkpt>
     <trkpt lat="49.143345" lon="19.700804"><ele>929</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Holý vrch</name><desc>holy-vrch-razcestie-pod-holym</desc><trkseg>
+  <trk><name>Holý vrch (Konská)</name><desc>holy-vrch-razcestie-pod-holym</desc><trkseg>
     <trkpt lat="49.134738" lon="19.742348"><ele>912</ele></trkpt>
     <trkpt lat="49.134770" lon="19.742396"><ele>914</ele></trkpt>
     <trkpt lat="49.134895" lon="19.742312"><ele>919</ele></trkpt>
