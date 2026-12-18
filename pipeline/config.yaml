@@ -249,6 +249,8 @@ trips:
   top_target_m: 5000  # a walk round the top aims at about 5 km (a walk from lower down 7 km)
   top_drop_weight: 2.0  # each 100 m a top walk goes down costs as much as 2 km off its length
   top_lobe_share: 0.06  # a walk round the top may cross itself once in a small detour (up to 6% of it), never in two big lobes
+  top_min_cars: 10  # car parks at the top with fewer mapped spaces are left out (Peter 18 Dec 2026: "a small 6-spot random one")
+  top_public_score: 5  # this public a car park at the top wins over any nearer one (bus stop, open access, room for 20+)
   around_park_max_m: 1500
   around_below_max_m: 350
   around_reach_max_m: 2500

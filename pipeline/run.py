@@ -175,6 +175,11 @@ def main(argv=None):
     osm = osm_mod.load(a.pbf, boxes, probe_names, name_keys=section_keys(closures + fees), include=cfg.get("include") or [])
     log(f"routes {len(osm.routes)}, ways {len(osm.ways)}, guideposts {len(osm.guideposts)}, parking {len(osm.parking)}, "
         f"stops {len(osm.stops)}, destinations {len(osm.destinations)}, towns {len(osm.towns)}, border {'yes' if osm.border is not None else 'no'}")
+    # Car parks people know aren't for visitors though OSM doesn't say so (a tower's, a firm's): overrides.yaml.
+    not_public = set(overrides.get("parking_not_public", []) or [])
+    if not_public:
+        osm.parking = [f for f in osm.parking if f.osm not in not_public]
+        log(f"car parks not for visitors (overrides): {len(not_public)}")
     log(f"parking behind roads closed to the public, dropped: {len(osm.parking_dropped)} "
         f"({', '.join(f.osm for f in osm.parking_dropped[:20])}{' …' if len(osm.parking_dropped) > 20 else ''})")
     log(f"goals on a via ferrata, dropped: {len(osm.ferrata_dropped)} "

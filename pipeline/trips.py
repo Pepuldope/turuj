@@ -421,6 +421,21 @@ class TripBuilder:
                     name = near[0].name if near else None
             st = self.make_start(name or "", f.lat, f.lon, ele, f.osm, node)
             st.parking = [(0.0, f)] + [p for p in st.parking if p[1] is not f]
+            if self._top_now:
+                # From the top only the car parks up there that people plan round: not a few spaces by the road
+                # (Peter 18 Dec 2026: "a small 6-spot random one"), not a tower's or a guests' one. A walk found
+                # from a tiny one shows the big one next to it.
+                def big(q):
+                    cap = _cars(q) if q.tags.get("capacity") else None
+                    return (cap is None or cap >= t.get("top_min_cars", 10)) and self._public_score(q) > 0
+                ok = [q for _, q in self._top_now if big(q)]
+                if ok:
+                    if not big(f):
+                        near_ = [q for q in ok if haversine(f.lat, f.lon, q.lat, q.lon) <= 150]
+                        if near_:
+                            st.parking = [(0.0, near_[0])] + [p for p in st.parking if p[1] is not near_[0]]
+                    keep_ = {id(q) for q in ok}
+                    st.parking = [p for p in st.parking if id(p[1]) in keep_]
             if not name:
                 st.name = self.start_label(st)
             out[node] = st
@@ -1388,6 +1403,21 @@ class TripBuilder:
                 KIND_PARKING.get(dest["kind"]) or f"{dest['name']}, parkovisko")
             st = self.make_start(name, f.lat, f.lon, None, f.osm, car)
             st.parking = [(0.0, f)] + [p for p in st.parking if p[1] is not f]
+            if self._top_now:
+                # From the top only the car parks up there that people plan round: not a few spaces by the road
+                # (Peter 18 Dec 2026: "a small 6-spot random one"), not a tower's or a guests' one. A walk found
+                # from a tiny one shows the big one next to it.
+                def big(q):
+                    cap = _cars(q) if q.tags.get("capacity") else None
+                    return (cap is None or cap >= t.get("top_min_cars", 10)) and self._public_score(q) > 0
+                ok = [q for _, q in self._top_now if big(q)]
+                if ok:
+                    if not big(f):
+                        near_ = [q for q in ok if haversine(f.lat, f.lon, q.lat, q.lon) <= 150]
+                        if near_:
+                            st.parking = [(0.0, near_[0])] + [p for p in st.parking if p[1] is not near_[0]]
+                    keep_ = {id(q) for q in ok}
+                    st.parking = [p for p in st.parking if id(p[1]) in keep_]
             seqs = []
             for i in range(len(pois)):
                 a = pois[i]
@@ -1659,8 +1689,14 @@ class TripBuilder:
             e = float(self.dem.sample([f.lat], [f.lon])[0])
             if np.isfinite(e) and goal - e <= t.get("top_below_max_m", 150):
                 out.append((d, f))
-        out.sort(key=lambda df: df[0])
-        return self._rank_parks(out, t.get("public_parking_slack_m", 300))
+        # The car park everyone uses up there wins over a nearer one by a restaurant or the tower (staff, guests):
+        # Peter 18 Dec 2026, Kamzík and Posed: "the loop one near the bus stop".
+        top = t.get("top_public_score", 5)
+        sc = {id(f): self._public_score(f) for _, f in out}
+        out.sort(key=lambda df: (-min(sc[id(df[1])], top), df[0]))
+        if out and sc[id(out[0][1])] >= top:
+            out = [df for df in out if sc[id(df[1])] > 0]  # bare unnamed points (a tower's, a hotel's) go
+        return out
 
     def _stays_up(self, trip, dest):
         """The walk never goes more than top_drop_max_m below the lower of its car park and the goal."""
@@ -2329,7 +2365,7 @@ class TripBuilder:
             for i, k in sorted(on.items(), key=lambda x: x[1]):
                 f = self.osm.parking[i]
                 d = float(haversine(st.lat, st.lon, f.lat, f.lon))
-                if f.osm in have or d < self.t.get("loop_park_apart_m", 500) or self._public_score(f) < 0 \
+                if f.osm in have or d < self.t.get("loop_park_apart_m", 500) or self._public_score(f) < 1 \
                         or (self.car_ok and not self.car_ok(f)) or not self.in_country(f.lat, f.lon):
                     continue
                 # One car park per stretch of the loop: the next must be well along it.
