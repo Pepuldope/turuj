@@ -385,6 +385,10 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             places={<PoiList key="places-list" pois={detail.pois} slug={trail.slug} loop={trip.route === "okruh"} near={near} />}
             intro={
               <>
+                {/* Phones: the trip on a map first, every route in its colour (Peter, 18 Dec 2026: the first page was a wall of text). */}
+                <div data-info-map className="lg:hidden">
+                  <StepMap key="info" {...mapProps} focus="routes" plain />
+                </div>
                 <div className="flex flex-col gap-2">
                   <TripFacts
                     loop={trip.route === "okruh"}

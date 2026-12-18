@@ -15,6 +15,8 @@ const SNAP_M = 80;
 /** The sun dial's ink: the car bar there, the drive line here. */
 const INK = "#14233b";
 const DRIVE_SRC = "day-drive";
+/** The label where the drive leaves the map ("‹ 🚗 Bratislava · 25 min"): off since 18 Dec 2026 (Peter). */
+const TAG_ON = false;
 
 const icon = (svg: string) => `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">${svg}</svg>`;
 const RIDE_ICON = { car: UI_ICON.car, bus: UI_ICON.bus, train: UI_ICON.train, foot: UI_ICON.walker } as const;
@@ -163,8 +165,10 @@ export function attachDayWalker(
    * The label sits at the edge point where the road leaves the map, inside the edge, and slides along that edge
    * until it clears the car, the pins and their labels and the trail.
    */
+  // Peter, 18 Dec 2026: the label pointing off the map towards the start place is gone from the day map; the drive
+  // line and the car stay. (TAG_ON brings it back.)
   const placeTag = (car: { x: number; y: number; pillBelow: boolean } | null) => {
-    if (!ride) return;
+    if (!ride || !TAG_ON) return;
     const e = exitPoint(6);
     if (e.none) {
       if (tagShown) tag.style.display = "none";
@@ -367,7 +371,7 @@ export function attachDayWalker(
   };
 
   marker.setLngLat([0, 0]).addTo(map);
-  if (ride) tagMarker.setLngLat([0, 0]).addTo(map);
+  if (ride && TAG_ON) tagMarker.setLngLat([0, 0]).addTo(map);
   place();
   let frame = 0;
   const off = onDayMoment(() => {

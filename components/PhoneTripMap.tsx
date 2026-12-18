@@ -31,6 +31,7 @@ export function PhoneTripMap({
   placeKey,
   compact = false,
   joined = false,
+  allColours = false,
 }: {
   detail: TrailDetail;
   gpxUrl: string | null;
@@ -47,6 +48,8 @@ export function PhoneTripMap({
   compact?: boolean;
   /** The map is the top of a joined block (the day map over the sun dial): no border or rounding of its own. */
   joined?: boolean;
+  /** Every route in its list colour (TripMap). */
+  allColours?: boolean;
 }) {
   const [full, setFull] = useState(false);
   const t = useT();
@@ -79,7 +82,7 @@ export function PhoneTripMap({
           : `relative ${compact ? "h-full" : "h-[45vh]"} overflow-hidden ${joined ? "" : "rounded-xl border border-[var(--border)]"}`
       }
     >
-      <TripMap detail={detail} gpxUrl={gpxUrl} path={path} others={others} loop={loop} marks={marks} colour={colour} focus={focus} placeKey={placeKey} />
+      <TripMap detail={detail} gpxUrl={gpxUrl} path={path} others={others} loop={loop} marks={marks} colour={colour} focus={focus} placeKey={placeKey} allColours={allColours} />
       {/* Top left: the map's zoom buttons sit top right. */}
       <MapExpandButton
         side="left"

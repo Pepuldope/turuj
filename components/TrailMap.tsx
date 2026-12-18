@@ -19,7 +19,7 @@ import { mapLocale } from "@/lib/mapLocale";
 import { keepMap, mapShown, takeKeptMap } from "@/lib/keptMap";
 import type { KeptLive, KeptMap } from "@/lib/keptMap";
 import { foldAttribution } from "@/lib/mapAttribution";
-import { isHoverablePin, setHoveredPin, setPinOpen, useHoveredPin, useOpenPins } from "@/lib/pinHover";
+import { announcePinOpen, isHoverablePin, setHoveredPin, setPinOpen, useHoveredPin, useOpenPins } from "@/lib/pinHover";
 
 type MapLibre = typeof import("maplibre-gl");
 
@@ -868,6 +868,7 @@ export function TrailMap({
         }
         const popup = new ml.Popup({ offset: 14, closeButton: false }).setDOMContent(popupContent(m.title, m.lines, m.action));
         keepPopupInView(map, popup);
+        if (isHoverablePin(m.id)) popup.on("open", () => announcePinOpen(m.id));
         if (hover && isHoverablePin(m.id)) {
           popup.on("open", () => setPinOpen(m.id, true));
           popup.on("close", () => setPinOpen(m.id, false));
