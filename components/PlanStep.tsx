@@ -1036,19 +1036,22 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
       window.removeEventListener("resize", later);
     };
   }, [isInfo, isResult, api.page]);
-  // A tap brings the next hidden row up just above the pill, so no option is skipped (Peter, 18 Dec 2026: a fixed jump
-  // went past the one option below, straight to the bottom). With no rows below, a short step down.
+  // A tap turns one screen: the first option that isn't fully in view moves up to just under the step map, so nothing is
+  // skipped and a long list (car parks) takes a few taps, not ten (Peter, 18 Dec 2026). Never more than the visible part.
   const scrollToNext = () => {
-    const pillTop = window.innerHeight - (foot.current?.offsetHeight ?? 0) - 56;
-    let by = Math.round(window.innerHeight * 0.3);
+    const bottomEdge = window.innerHeight - (foot.current?.offsetHeight ?? 0);
+    const map = document.querySelector("[data-step-current] [data-step-map]")?.getBoundingClientRect();
+    const topEdge = Math.max(0, map && map.height > 0 ? map.bottom : 0) + 8;
+    const room = Math.max(120, bottomEdge - topEdge - 48);
+    let by = room;
     for (const r of document.querySelectorAll("[data-step-current] [data-pin-row]")) {
       const box = r.getBoundingClientRect();
-      if (box.height > 0 && box.bottom > pillTop) {
-        by = Math.max(24, Math.round(box.bottom - pillTop + 8));
+      if (box.height > 0 && box.bottom > bottomEdge - 48) {
+        by = Math.min(room, Math.round(box.top - topEdge));
         break;
       }
     }
-    window.scrollBy({ top: by, behavior: reduced() ? "instant" : "smooth" });
+    window.scrollBy({ top: Math.max(48, by), behavior: reduced() ? "instant" : "smooth" });
   };
   const ids = [...api.steps.map((s) => s.id), "result"];
   const at = ids.indexOf(api.page);
