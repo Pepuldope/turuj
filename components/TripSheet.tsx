@@ -193,7 +193,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
   // "O výlete": a few sentences from this trip's own facts, Slovak pages only (lib/describeSk.ts).
   const about =
     lang === "sk" && !loopBack
-      ? aboutTrip({ trip, detail, town, driveMin: town ? ((await getTownDrives(town.id))[trail.slug] ?? null) : null, walk: pickWalk(routeWalk(detail), false, parkingLots.length > 0) })
+      ? aboutTrip({ trip, detail, town, driveMin: town ? ((await getTownDrives(town.id))[trail.slug] ?? null) : null, walk: pickWalk(routeWalk(detail), false, parkingLots.length > 0), routes })
       : [];
   // The best-known places on the way, with their photos (phones' first page, components/TripTour.tsx).
   const photoMap = await getPhotos();

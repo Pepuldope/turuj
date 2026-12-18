@@ -1036,6 +1036,20 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
       window.removeEventListener("resize", later);
     };
   }, [isInfo, isResult, api.page]);
+  // A tap brings the next hidden row up just above the pill, so no option is skipped (Peter, 18 Dec 2026: a fixed jump
+  // went past the one option below, straight to the bottom). With no rows below, a short step down.
+  const scrollToNext = () => {
+    const pillTop = window.innerHeight - (foot.current?.offsetHeight ?? 0) - 56;
+    let by = Math.round(window.innerHeight * 0.3);
+    for (const r of document.querySelectorAll("[data-step-current] [data-pin-row]")) {
+      const box = r.getBoundingClientRect();
+      if (box.height > 0 && box.bottom > pillTop) {
+        by = Math.max(24, Math.round(box.bottom - pillTop + 8));
+        break;
+      }
+    }
+    window.scrollBy({ top: by, behavior: reduced() ? "instant" : "smooth" });
+  };
   const ids = [...api.steps.map((s) => s.id), "result"];
   const at = ids.indexOf(api.page);
   const info = api.page === "info";
@@ -1051,7 +1065,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
           type="button"
           tabIndex={more !== false ? 0 : -1}
           aria-hidden={more === false}
-          onClick={() => window.scrollBy({ top: Math.round(window.innerHeight * 0.45), behavior: reduced() ? "instant" : "smooth" })}
+          onClick={scrollToNext}
           className={`flex h-8 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-2.5 pl-3.5 text-[13px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false ? "pointer-events-auto" : ""}`}
         >
           {moreLabel(more || 0, t)}

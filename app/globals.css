@@ -1344,7 +1344,8 @@ textarea::placeholder {
   html[data-plan-page="result"] section[data-step] .reveal,
   html[data-plan-page]:not([data-plan-page="result"]) [data-plan-extra],
   html[data-plan-page]:not([data-plan-page="info"]) #vas-plan > h2,
-  html[data-plan-page]:not([data-plan-first]) [data-plan-start],
+  /* Other steps keep the start card only while there is no start, so their "Zadať štart" has it to point at (Peter, 18 Dec 2026). */
+  html[data-plan-page]:not([data-plan-first]) [data-plan-start]:not(:has(#plan-start)),
   html[data-plan-page]:not([data-plan-first]) [data-step-info],
   html[data-plan-page]:not([data-plan-page="result"]) section[data-step]:not([data-step-current]),
   html[data-plan-page]:not([data-plan-page="result"]) #vas-den,
@@ -1459,7 +1460,7 @@ textarea::placeholder {
     overscroll-behavior: none;
   }
   html[data-map-open] [data-step-current] :has(> [data-step-map]) > :not([data-step-map]),
-  html[data-map-open][data-plan-first] [data-plan-start],
+  html[data-map-open] [data-plan-start],
   html[data-map-open] [data-step-current] [data-step-map] ~ * {
     visibility: hidden;
   }
