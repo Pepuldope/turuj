@@ -106,6 +106,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   const others = useMemo(() => (day ? [] : othersProp), [day, othersProp]);
   // The route step's map shows every option at once (quiet grey), a tap on one picks it, as its row in the list does.
   const routesMap = focusProp === "routes";
+  const accessMap = focusProp === "access";
   const dayModel = useDayModel();
   const lang = useLang();
   const { trail, trailheads, pois } = detail;
@@ -502,7 +503,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
       // Not on the route step's map: the stops' pins covered the routes you pick from (Peter, 9 Dec 2026, phone).
-      ...(routesMap ? [] : thinned.folded).map((f) => {
+      // Nor on the Cesta step's map: there you pick where to park or get off (Peter, 18 Dec 2026: the stops got in the way).
+      ...(routesMap || accessMap ? [] : thinned.folded).map((f) => {
         const first = pois.find((p) => p.id === f.ids[0])!;
         return {
           id: `more-${f.kind}`,
@@ -517,7 +519,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           action: { label: t("Ukázať všetky"), onClick: () => setOpenKinds((o) => new Set([...o, f.kind])) },
         };
       }),
-      ...(routesMap ? [] : thinned.shown).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
+      ...(routesMap || accessMap ? [] : thinned.shown).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
         id: `poi-${p.id}`,
         kind: "poi" as const,
         location: p.location,
@@ -550,7 +552,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
     ],
-    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, stops, stopChoice, chooseStop, homeStop, pois, thinned, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap]
+    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, stops, stopChoice, chooseStop, homeStop, pois, thinned, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap, accessMap]
   );
 
   // Where the ride ends: the chosen parking or stop (the start itself when walking from it).

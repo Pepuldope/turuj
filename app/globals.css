@@ -1424,6 +1424,16 @@ textarea::placeholder {
   [data-step-current] .pull-tab {
     display: flex;
   }
+  /* Zastávky: the places first, then lunch, then the time at the goal (Peter, 18 Dec 2026: the list was hidden below). */
+  [data-step-current] [data-places-list] {
+    order: 1;
+  }
+  [data-step-current] [data-lunch] {
+    order: 2;
+  }
+  [data-step-current] [data-stay] {
+    order: 3;
+  }
   /* The small arrow over the bottom bar while the step goes on below: a slow nudge, still with reduced motion. */
   .scroll-hint {
     animation: scroll-hint 1.8s ease-in-out infinite;

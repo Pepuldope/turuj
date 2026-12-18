@@ -1108,10 +1108,14 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
             <UiIcon name="back" size={15} className="shrink-0" />
             {t("Všetky výlety")}
           </LangLink>
-          <div className="flex min-w-0 flex-col">
-            <span className="truncate text-[17px] leading-tight font-extrabold">{name}</span>
-            <span className="text-[12.5px] text-[var(--muted)]">{t("Váš plán")}</span>
-          </div>
+          {/* The trip's own page from any step (Peter, 18 Dec 2026: only "all trips" or the plan were left). */}
+          <button type="button" onClick={() => onPage("info")} className="flex min-h-11 min-w-0 cursor-pointer flex-col items-start text-left">
+            <span className="w-full truncate text-[17px] leading-tight font-extrabold">{name}</span>
+            <span className="flex items-center gap-0.5 text-[12.5px] font-semibold text-[var(--accent)]">
+              {t("O výlete")}
+              <UiIcon name="chev" size={11} />
+            </span>
+          </button>
         </div>
         <nav aria-label={t("Kroky plánu")} className="relative px-3 pt-1.5 pb-2">
           <span aria-hidden className="absolute top-[22px] h-0.5 bg-[var(--border)]" style={{ left: `calc(12px + 50% / ${ids.length} - 12px)`, right: `calc(12px + 50% / ${ids.length} - 12px)` }} />
