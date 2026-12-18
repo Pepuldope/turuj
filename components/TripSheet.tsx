@@ -397,6 +397,9 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             places={<PoiList key="places-list" pois={detail.pois} slug={trail.slug} loop={trip.route === "okruh"} near={near} />}
             intro={
               <>
+                {/* Peter, 18 Dec 2026 12:02: pictures of the place first, then what the place is, then our routes and what
+                    they pass. The big photo above is the goal's; these are the places around it. */}
+                <SightPhotos sights={sights} lang={lang} />
                 {/* 17 Dec 2026 (Peter): the first page carries the trip's story, open, for people and search engines; the one-line description only where there is none.
                     18 Dec 2026 (Peter, design "photos, text, map, text, sights"): on phones the story is split around the pictures. */}
                 {about.length > 0 ? (
@@ -431,7 +434,6 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                   <PlanRow slug={trail.slug} />
                   <VisitLink slug={trail.slug} place={trip.variant_of ?? trail.slug} routes={routes.length ? routes.map((r) => r.slug).filter((r) => !r.endsWith(LOOP_SUFFIX)) : [trail.slug]} />
                 </div>
-                <SightPhotos sights={sights} lang={lang} />
                 <SightCards sights={sights} lang={lang} />
                 {routes.length > 1 && <ShorterRouteHint routes={routes} at={routeAt} walks={walks} />}
                 {!loopBack && (
