@@ -2,24 +2,28 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Pliešky</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Pliešky</name><desc>pliesky</desc><trkseg>
-    <trkpt lat="48.935297" lon="18.165784"><ele>262</ele></trkpt>
-    <trkpt lat="48.935297" lon="18.165596"><ele>262</ele></trkpt>
-    <trkpt lat="48.934888" lon="18.166014"><ele>264</ele></trkpt>
-    <trkpt lat="48.934440" lon="18.166620"><ele>265</ele></trkpt>
-    <trkpt lat="48.933878" lon="18.167236"><ele>268</ele></trkpt>
-    <trkpt lat="48.933662" lon="18.167597"><ele>269</ele></trkpt>
-    <trkpt lat="48.933422" lon="18.168225"><ele>274</ele></trkpt>
-    <trkpt lat="48.933320" lon="18.168374"><ele>274</ele></trkpt>
-    <trkpt lat="48.932574" lon="18.169153"><ele>278</ele></trkpt>
-    <trkpt lat="48.931959" lon="18.170046"><ele>287</ele></trkpt>
-    <trkpt lat="48.931710" lon="18.170590"><ele>291</ele></trkpt>
-    <trkpt lat="48.932080" lon="18.170549"><ele>302</ele></trkpt>
-    <trkpt lat="48.932357" lon="18.170385"><ele>299</ele></trkpt>
-    <trkpt lat="48.932546" lon="18.170654"><ele>313</ele></trkpt>
-    <trkpt lat="48.932888" lon="18.170708"><ele>317</ele></trkpt>
-    <trkpt lat="48.933395" lon="18.171047"><ele>326</ele></trkpt>
-    <trkpt lat="48.932770" lon="18.171728"><ele>350</ele></trkpt>
-    <trkpt lat="48.932763" lon="18.171858"><ele>352</ele></trkpt>
+    <trkpt lat="48.937230" lon="18.169006"><ele>264</ele></trkpt>
+    <trkpt lat="48.937191" lon="18.168970"><ele>264</ele></trkpt>
+    <trkpt lat="48.937130" lon="18.169114"><ele>265</ele></trkpt>
+    <trkpt lat="48.937151" lon="18.169265"><ele>267</ele></trkpt>
+    <trkpt lat="48.937429" lon="18.169476"><ele>268</ele></trkpt>
+    <trkpt lat="48.936131" lon="18.172344"><ele>280</ele></trkpt>
+    <trkpt lat="48.935309" lon="18.171634"><ele>274</ele></trkpt>
+    <trkpt lat="48.934941" lon="18.171419"><ele>283</ele></trkpt>
+    <trkpt lat="48.934774" lon="18.171110"><ele>293</ele></trkpt>
+    <trkpt lat="48.934649" lon="18.170998"><ele>298</ele></trkpt>
+    <trkpt lat="48.934641" lon="18.170550"><ele>298</ele></trkpt>
+    <trkpt lat="48.934514" lon="18.170502"><ele>302</ele></trkpt>
+    <trkpt lat="48.934144" lon="18.171006"><ele>310</ele></trkpt>
+    <trkpt lat="48.933746" lon="18.171124"><ele>317</ele></trkpt>
+    <trkpt lat="48.933612" lon="18.171312"><ele>325</ele></trkpt>
+    <trkpt lat="48.933348" lon="18.171387"><ele>336</ele></trkpt>
+    <trkpt lat="48.933157" lon="18.171553"><ele>345</ele></trkpt>
+    <trkpt lat="48.933103" lon="18.171667"><ele>349</ele></trkpt>
+    <trkpt lat="48.933065" lon="18.171874"><ele>353</ele></trkpt>
+    <trkpt lat="48.932943" lon="18.171867"><ele>353</ele></trkpt>
+    <trkpt lat="48.932917" lon="18.171926"><ele>354</ele></trkpt>
+    <trkpt lat="48.932797" lon="18.171854"><ele>353</ele></trkpt>
     <trkpt lat="48.932684" lon="18.171908"><ele>350</ele></trkpt>
     <trkpt lat="48.932455" lon="18.172427"><ele>354</ele></trkpt>
     <trkpt lat="48.932213" lon="18.172808"><ele>359</ele></trkpt>
@@ -141,9 +145,22 @@
     <trkpt lat="48.934225" lon="18.165597"><ele>275</ele></trkpt>
     <trkpt lat="48.934333" lon="18.165243"><ele>273</ele></trkpt>
     <trkpt lat="48.934591" lon="18.165001"><ele>268</ele></trkpt>
-    <trkpt lat="48.935187" lon="18.165360"><ele>263</ele></trkpt>
-    <trkpt lat="48.935311" lon="18.165578"><ele>262</ele></trkpt>
-    <trkpt lat="48.935297" lon="18.165784"><ele>262</ele></trkpt>
+    <trkpt lat="48.935037" lon="18.165250"><ele>264</ele></trkpt>
+    <trkpt lat="48.935250" lon="18.165438"><ele>262</ele></trkpt>
+    <trkpt lat="48.935404" lon="18.165829"><ele>262</ele></trkpt>
+    <trkpt lat="48.935354" lon="18.165882"><ele>262</ele></trkpt>
+    <trkpt lat="48.935393" lon="18.165975"><ele>262</ele></trkpt>
+    <trkpt lat="48.935459" lon="18.166010"><ele>262</ele></trkpt>
+    <trkpt lat="48.936685" lon="18.167801"><ele>261</ele></trkpt>
+    <trkpt lat="48.936738" lon="18.167975"><ele>262</ele></trkpt>
+    <trkpt lat="48.936729" lon="18.168221"><ele>262</ele></trkpt>
+    <trkpt lat="48.936819" lon="18.168243"><ele>261</ele></trkpt>
+    <trkpt lat="48.936815" lon="18.168374"><ele>261</ele></trkpt>
+    <trkpt lat="48.936861" lon="18.168527"><ele>261</ele></trkpt>
+    <trkpt lat="48.936959" lon="18.168674"><ele>261</ele></trkpt>
+    <trkpt lat="48.937214" lon="18.168917"><ele>263</ele></trkpt>
+    <trkpt lat="48.937191" lon="18.168970"><ele>264</ele></trkpt>
+    <trkpt lat="48.937230" lon="18.169006"><ele>264</ele></trkpt>
   </trkseg></trk>
   <trk><name>Pliešky</name><desc>pliesky-pod-grofovcom-ina-cesta</desc><trkseg>
     <trkpt lat="48.914570" lon="18.179411"><ele>537</ele></trkpt>
