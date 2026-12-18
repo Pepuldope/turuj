@@ -228,6 +228,10 @@ trips:
   main_routes_max: 3
   # Fewer sketches refined and built per walk round a place: the build has a time limit (16 Dec 2026)
   place_refine: 12
+  # Loops that cross themselves: rejected when the smaller lobe is this share of the walk or more (Peter 17 Dec 2026:
+  # still figure 8s on the long loops). place_round_weight: score for a round shape (trips._roundness).
+  place_lobe_share: 0.04
+  place_round_weight: 8.0
   place_tries: 12
   around_park_max_m: 1500
   around_below_max_m: 350

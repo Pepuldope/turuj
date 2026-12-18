@@ -2,59 +2,6 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Holubyho chata</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Holubyho chata</name><desc>holubyho-chata</desc><trkseg>
-    <trkpt lat="48.856441" lon="17.682294"><ele>903</ele></trkpt>
-    <trkpt lat="48.856766" lon="17.682155"><ele>906</ele></trkpt>
-    <trkpt lat="48.857705" lon="17.682025"><ele>908</ele></trkpt>
-    <trkpt lat="48.857870" lon="17.681906"><ele>909</ele></trkpt>
-    <trkpt lat="48.857772" lon="17.681596"><ele>914</ele></trkpt>
-    <trkpt lat="48.857867" lon="17.680134"><ele>936</ele></trkpt>
-    <trkpt lat="48.857828" lon="17.678724"><ele>952</ele></trkpt>
-    <trkpt lat="48.857858" lon="17.678352"><ele>955</ele></trkpt>
-    <trkpt lat="48.857955" lon="17.677824"><ele>958</ele></trkpt>
-    <trkpt lat="48.857965" lon="17.677485"><ele>960</ele></trkpt>
-    <trkpt lat="48.857782" lon="17.676175"><ele>967</ele></trkpt>
-    <trkpt lat="48.857789" lon="17.675826"><ele>969</ele></trkpt>
-    <trkpt lat="48.857610" lon="17.675770"><ele>968</ele></trkpt>
-    <trkpt lat="48.857378" lon="17.675375"><ele>968</ele></trkpt>
-    <trkpt lat="48.857198" lon="17.674614"><ele>964</ele></trkpt>
-    <trkpt lat="48.857086" lon="17.674547"><ele>964</ele></trkpt>
-    <trkpt lat="48.857006" lon="17.674252"><ele>962</ele></trkpt>
-    <trkpt lat="48.856492" lon="17.673340"><ele>958</ele></trkpt>
-    <trkpt lat="48.856142" lon="17.672617"><ele>957</ele></trkpt>
-    <trkpt lat="48.855575" lon="17.671278"><ele>957</ele></trkpt>
-    <trkpt lat="48.854867" lon="17.669435"><ele>962</ele></trkpt>
-    <trkpt lat="48.854670" lon="17.669091"><ele>962</ele></trkpt>
-    <trkpt lat="48.854404" lon="17.668788"><ele>960</ele></trkpt>
-    <trkpt lat="48.854337" lon="17.668423"><ele>959</ele></trkpt>
-    <trkpt lat="48.854306" lon="17.667866"><ele>955</ele></trkpt>
-    <trkpt lat="48.854337" lon="17.668423"><ele>959</ele></trkpt>
-    <trkpt lat="48.854404" lon="17.668788"><ele>960</ele></trkpt>
-    <trkpt lat="48.854670" lon="17.669091"><ele>962</ele></trkpt>
-    <trkpt lat="48.854867" lon="17.669435"><ele>962</ele></trkpt>
-    <trkpt lat="48.855575" lon="17.671278"><ele>957</ele></trkpt>
-    <trkpt lat="48.856142" lon="17.672617"><ele>957</ele></trkpt>
-    <trkpt lat="48.856492" lon="17.673340"><ele>958</ele></trkpt>
-    <trkpt lat="48.856776" lon="17.673837"><ele>961</ele></trkpt>
-    <trkpt lat="48.857195" lon="17.673765"><ele>959</ele></trkpt>
-    <trkpt lat="48.857404" lon="17.673829"><ele>958</ele></trkpt>
-    <trkpt lat="48.858228" lon="17.674600"><ele>959</ele></trkpt>
-    <trkpt lat="48.858314" lon="17.674907"><ele>960</ele></trkpt>
-    <trkpt lat="48.857960" lon="17.675043"><ele>967</ele></trkpt>
-    <trkpt lat="48.857795" lon="17.675243"><ele>971</ele></trkpt>
-    <trkpt lat="48.857516" lon="17.674737"><ele>968</ele></trkpt>
-    <trkpt lat="48.857086" lon="17.674547"><ele>964</ele></trkpt>
-    <trkpt lat="48.856929" lon="17.676020"><ele>959</ele></trkpt>
-    <trkpt lat="48.856062" lon="17.679926"><ele>924</ele></trkpt>
-    <trkpt lat="48.856011" lon="17.680437"><ele>919</ele></trkpt>
-    <trkpt lat="48.855974" lon="17.680581"><ele>918</ele></trkpt>
-    <trkpt lat="48.855713" lon="17.681129"><ele>912</ele></trkpt>
-    <trkpt lat="48.855438" lon="17.681808"><ele>904</ele></trkpt>
-    <trkpt lat="48.855260" lon="17.682342"><ele>899</ele></trkpt>
-    <trkpt lat="48.855176" lon="17.682840"><ele>896</ele></trkpt>
-    <trkpt lat="48.855632" lon="17.682685"><ele>899</ele></trkpt>
-    <trkpt lat="48.856441" lon="17.682294"><ele>903</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Holubyho chata</name><desc>holubyho-chata-hamovanie</desc><trkseg>
     <trkpt lat="48.824732" lon="17.609351"><ele>589</ele></trkpt>
     <trkpt lat="48.825947" lon="17.610892"><ele>606</ele></trkpt>
     <trkpt lat="48.826051" lon="17.610982"><ele>607</ele></trkpt>

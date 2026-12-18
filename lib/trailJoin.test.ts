@@ -110,3 +110,25 @@ describe("trailJoin on a loop from a car park off its start", () => {
     expect(trailJoin(ring, { lat: 49.0002, lon: 18.9998 }, 30, true)).toBeNull();
   });
 });
+
+describe("trailJoin on a loop that bends away right by the car (Peter 17 Dec 2026, Posed)", () => {
+  // From the car park corner A the loop makes a 600 m bend north and comes down at B, 280 m east of A, then goes
+  // ~4.5 km round back to A. Getting on at B to skip the bend walked 290 m off the loop: the route looked broken.
+  const m2lat = 1 / 111320;
+  const m2lon = 1 / (111320 * Math.cos((49 * Math.PI) / 180));
+  const loop: [number, number, number][] = [];
+  const P = (x: number, y: number) => loop.push([19 + x * m2lon, 49 + y * m2lat, 500]);
+  for (const [x, y] of [[0, 0], [0, 80], [0, 160], [70, 160], [140, 160], [210, 160], [280, 160], [280, 80], [280, 0]]) P(x, y);
+  for (let y = -100; y >= -1600; y -= 100) P(280, y);
+  for (let x = 180; x >= -500; x -= 100) P(x, -1600);
+  for (let y = -1500; y <= 0; y += 100) P(-520, y);
+  for (let x = -420; x <= 0; x += 105) P(x, 0);
+  P(0, 0);
+
+  it("gets on where the loop is nearest the car and walks all of it", () => {
+    const j = trailJoin(loop, { lat: 49 - 10 * m2lat, lon: 19 + 5 * m2lon }, 900, true)!;
+    expect(j.walk_m).toBeLessThan(20);
+    expect(j.exit).toBeUndefined();
+    expect(j.skip_m).toBe(0);
+  });
+});

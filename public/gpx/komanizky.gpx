@@ -163,4 +163,55 @@
     <trkpt lat="49.375116" lon="19.344540"><ele>665</ele></trkpt>
     <trkpt lat="49.375518" lon="19.344062"><ele>658</ele></trkpt>
   </trkseg></trk>
+  <trk><name>Komanižky</name><desc>komanizky-breza-bus</desc><trkseg>
+    <trkpt lat="49.385006" lon="19.385175"><ele>640</ele></trkpt>
+    <trkpt lat="49.384963" lon="19.385079"><ele>640</ele></trkpt>
+    <trkpt lat="49.384429" lon="19.385593"><ele>643</ele></trkpt>
+    <trkpt lat="49.384400" lon="19.385670"><ele>645</ele></trkpt>
+    <trkpt lat="49.384457" lon="19.386284"><ele>643</ele></trkpt>
+    <trkpt lat="49.384480" lon="19.386933"><ele>644</ele></trkpt>
+    <trkpt lat="49.384470" lon="19.387111"><ele>643</ele></trkpt>
+    <trkpt lat="49.384376" lon="19.387517"><ele>642</ele></trkpt>
+    <trkpt lat="49.384051" lon="19.387570"><ele>644</ele></trkpt>
+    <trkpt lat="49.383812" lon="19.387447"><ele>646</ele></trkpt>
+    <trkpt lat="49.383543" lon="19.387087"><ele>647</ele></trkpt>
+    <trkpt lat="49.383419" lon="19.386811"><ele>648</ele></trkpt>
+    <trkpt lat="49.383040" lon="19.385585"><ele>655</ele></trkpt>
+    <trkpt lat="49.382841" lon="19.384797"><ele>659</ele></trkpt>
+    <trkpt lat="49.382530" lon="19.384215"><ele>660</ele></trkpt>
+    <trkpt lat="49.382073" lon="19.383102"><ele>668</ele></trkpt>
+    <trkpt lat="49.382057" lon="19.382801"><ele>671</ele></trkpt>
+    <trkpt lat="49.382004" lon="19.382584"><ele>674</ele></trkpt>
+    <trkpt lat="49.381854" lon="19.382256"><ele>679</ele></trkpt>
+    <trkpt lat="49.381639" lon="19.381976"><ele>683</ele></trkpt>
+    <trkpt lat="49.381491" lon="19.381681"><ele>688</ele></trkpt>
+    <trkpt lat="49.380720" lon="19.379829"><ele>719</ele></trkpt>
+    <trkpt lat="49.380333" lon="19.379459"><ele>726</ele></trkpt>
+    <trkpt lat="49.380096" lon="19.379362"><ele>727</ele></trkpt>
+    <trkpt lat="49.378325" lon="19.379593"><ele>730</ele></trkpt>
+    <trkpt lat="49.380096" lon="19.379362"><ele>727</ele></trkpt>
+    <trkpt lat="49.380333" lon="19.379459"><ele>726</ele></trkpt>
+    <trkpt lat="49.380720" lon="19.379829"><ele>719</ele></trkpt>
+    <trkpt lat="49.381491" lon="19.381681"><ele>688</ele></trkpt>
+    <trkpt lat="49.381639" lon="19.381976"><ele>683</ele></trkpt>
+    <trkpt lat="49.381854" lon="19.382256"><ele>679</ele></trkpt>
+    <trkpt lat="49.382004" lon="19.382584"><ele>674</ele></trkpt>
+    <trkpt lat="49.382057" lon="19.382801"><ele>671</ele></trkpt>
+    <trkpt lat="49.382073" lon="19.383102"><ele>668</ele></trkpt>
+    <trkpt lat="49.382530" lon="19.384215"><ele>660</ele></trkpt>
+    <trkpt lat="49.382841" lon="19.384797"><ele>659</ele></trkpt>
+    <trkpt lat="49.383040" lon="19.385585"><ele>655</ele></trkpt>
+    <trkpt lat="49.383419" lon="19.386811"><ele>648</ele></trkpt>
+    <trkpt lat="49.383543" lon="19.387087"><ele>647</ele></trkpt>
+    <trkpt lat="49.383812" lon="19.387447"><ele>646</ele></trkpt>
+    <trkpt lat="49.384051" lon="19.387570"><ele>644</ele></trkpt>
+    <trkpt lat="49.384376" lon="19.387517"><ele>642</ele></trkpt>
+    <trkpt lat="49.384470" lon="19.387111"><ele>643</ele></trkpt>
+    <trkpt lat="49.384480" lon="19.386933"><ele>644</ele></trkpt>
+    <trkpt lat="49.384457" lon="19.386284"><ele>643</ele></trkpt>
+    <trkpt lat="49.384400" lon="19.385670"><ele>645</ele></trkpt>
+    <trkpt lat="49.384429" lon="19.385593"><ele>643</ele></trkpt>
+    <trkpt lat="49.384963" lon="19.385079"><ele>640</ele></trkpt>
+    <trkpt lat="49.385006" lon="19.385175"><ele>640</ele></trkpt>
+  </trkseg></trk>
 </gpx>

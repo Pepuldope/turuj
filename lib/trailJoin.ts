@@ -33,6 +33,8 @@ export interface TrailJoin {
 
 /** A loop is walked at least this share round (Peter 16 Dec 2026: "more like 8/9ths of a loop"). */
 const LOOP_MIN_SHARE = 8 / 9;
+/** Getting off a loop may leave you at most this much further from the car than where you got on. */
+const EXIT_SLACK_M = 100;
 /** How much more a metre between the car and the loop counts than a metre on it. */
 const APPROACH_WEIGHT = 1.5;
 
@@ -128,9 +130,15 @@ function loopJoin(pts: readonly LatLng[], car: LatLng, walkM: number, walk?: Sto
   // A stored walk on paths fixes where you get on (it is drawn to there): only where you get off is picked.
   const end = walk?.line.length ? walk.line[walk.line.length - 1] : null;
   const fixed = end ? nearestIndex(pts, { lat: end[1], lon: end[0] }) : -1;
+  // You get on where the loop is nearest the car (Peter 17 Dec 2026, Posed: parked by the loop, the walk went 300 m
+  // off to get on elsewhere and skip a stretch, which read as a broken route). Only where you get off is picked.
+  const nearest = toCar.indexOf(Math.min(...toCar.slice(0, n - 1)));
   for (let e = 0; e < n - 1; e++) {
     if (fixed >= 0 && e !== fixed % (n - 1)) continue;
     for (let x = 0; x < n; x++) {
+      if (fixed < 0 && e !== nearest) continue;
+      // Off again only near the car too: a long walk back across country to skip a stretch is no shortcut.
+      if (x % (n - 1) !== e && toCar[x] > toCar[e] + EXIT_SLACK_M) continue;
       const walked = x > e ? (x === n - 1 && e === 0 ? total : at[x] - at[e]) : total - at[e] + at[x];
       if (walked < LOOP_MIN_SHARE * total - 1e-6 || walked > total + 1e-6) continue;
       // A metre to or from the car counts more than one on the loop: it is getting there, not the walk.
@@ -140,6 +148,8 @@ function loopJoin(pts: readonly LatLng[], car: LatLng, walkM: number, walk?: Sto
   }
   if (best.cost > APPROACH_WEIGHT * 2 * walkM + total - MIN_SAVING_M) return null;
   const loc = (p: LatLng) => ({ lat: Number(p.lat.toFixed(6)), lon: Number(p.lon.toFixed(6)) });
+  // Skipping a few metres is not worth a second leg to the car: round the whole loop then.
+  if (best.x % (n - 1) !== best.e && total - best.walked < MIN_SAVING_M) best = { ...best, x: best.e, walked: total };
   const skipped = total - best.walked;
   const off = best.x !== best.e && skipped > 0;
   return {
