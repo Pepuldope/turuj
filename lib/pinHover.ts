@@ -42,6 +42,13 @@ export function getHoveredPin(): string | null {
 }
 
 /** Whether the hover store knows this pin: only stops, parking and transit stops light up. */
+/** Fired with a pin's id when its popup opens on the map: phone step pages scroll its row up under the map (Peter, 18 Dec 2026). */
+export const PIN_OPEN = "turuj-pin-open";
+
+export function announcePinOpen(id: string) {
+  window.dispatchEvent(new CustomEvent<string>(PIN_OPEN, { detail: id }));
+}
+
 export function isHoverablePin(id: string): boolean {
   return /^(poi|pk|ts)-/.test(id);
 }
@@ -56,6 +63,8 @@ export function useHoveredPin(): string | null {
  */
 export function pinRowHover(id: string) {
   return {
+    // The map finds the row of a tapped pin by this (lib/pinHover.ts PIN_OPEN, PlanStep on phones).
+    "data-pin-row": id,
     onPointerEnter: (e: React.PointerEvent) => {
       if (e.pointerType === "mouse") setHoveredPin(id);
     },

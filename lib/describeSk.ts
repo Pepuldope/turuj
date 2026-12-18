@@ -6,6 +6,8 @@ import { regionGenitive } from "@/lib/regionNames";
 import { closurePeriod, closureManager } from "@/lib/closures";
 import type { WalkFacts } from "@/lib/walkFacts";
 import { isShortVisit } from "@/lib/tripAnswers";
+import { haversineM } from "@/lib/geo";
+import { LOOP_SUFFIX } from "@/lib/loopRoute";
 
 // "O výlete": a few Slovak sentences about one trip, written from its own facts (length, climb,
 // heights, what the walk passes, parking, bus or train, the drive from the nearest town). Every
@@ -31,6 +33,15 @@ const BY: Record<NonNullable<TripDetail["transit"]>["mode"], [string, string]> =
   vlak: ["Vlakom", "stanica"],
 };
 
+/** How far from the goal a place counts as "next to it" in the first paragraph. */
+const NEAR_GOAL_M = 1200;
+
+/** "vyhliadka Posed", but "Marcelov hrad", not "hrad Marcelov hrad". */
+function labelled(kind: keyof typeof POI_LABEL, name: string): string {
+  const word = POI_LABEL[kind].toLowerCase();
+  return name.toLowerCase().includes(word.slice(0, 4)) ? name : `${word} ${name}`;
+}
+
 /** "a, b a c" */
 function list(items: string[]): string {
   return items.length > 1 ? `${items.slice(0, -1).join(", ")} a ${items[items.length - 1]}` : (items[0] ?? "");
@@ -44,14 +55,37 @@ export interface AboutInput {
   driveMin: number | null;
   /** The walk as the page's facts and the meta description give it (from the default parking); null = the bare trail's numbers. */
   walk: WalkFacts | null;
+  /** The place's routes (main first), for one line on how many we offer; absent = not said. */
+  routes?: { slug: string; duration_min: number }[];
 }
 
 /** The "O výlete" paragraphs, each a few sentences; empty facts are left out. */
-export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutInput): string[] {
+export function aboutTrip({ trip, detail, town, driveMin, walk: facts, routes }: AboutInput): string[] {
   const out: string[] = [];
   const loop = trip.route === "okruh";
   const lead = leadSentences(trip);
-  if (lead) out.push(lead);
+  // The first paragraph is about the PLACE, before our routes (Peter, 18 Dec 2026 12:02 and 12:26: "more text before the
+  // trip on the map"): what it is, the best-known places next to it, how far it is from town, how many routes we have.
+  const intro: string[] = lead ? [lead] : [];
+  const goalName = trip.destination.name.toLowerCase();
+  const sameAsGoal = (k: string) => k === goalName || (k.length > 3 && (goalName.includes(k) || k.includes(goalName)));
+  const nearGoal = [...detail.pois]
+    .filter((p) => p.name && !["obcerstvenie", "ihrisko", "pramen", "utulna"].includes(p.kind) && !sameAsGoal(p.name.toLowerCase()))
+    .filter((p) => haversineM(p.location, trip.destination.location) <= NEAR_GOAL_M)
+    .sort((a, b) => (b.pop ?? 0) - (a.pop ?? 0));
+  const nearNames = [...new Map(nearGoal.map((p) => [p.name.toLowerCase(), labelled(p.kind, p.name)])).values()].slice(0, 3);
+  if (nearNames.length) intro.push(`Neďaleko sú aj ${list(nearNames)}.`);
+  if (town && driveMin !== null && driveMin > 0) {
+    intro.push(`${townFrom("sk", town.id, town.name).replace(/^z/, "Z")} je to autom asi ${formatDuration(driveMin)}.`);
+  }
+  const offered = (routes ?? []).filter((r) => !r.slug.endsWith(LOOP_SUFFIX));
+  if (offered.length >= 2) {
+    const mins = offered.map((r) => r.duration_min);
+    const lo = Math.min(...mins);
+    const hi = Math.max(...mins);
+    intro.push(`Pripravili sme sem ${offered.length} ${offered.length <= 4 ? "trasy" : "trás"}${hi - lo >= 15 ? `, od ${formatDuration(lo)} do ${formatDuration(hi)} chôdze` : ""}.`);
+  }
+  if (intro.length) out.push(intro.join(" "));
   // A castle or show cave a short walk from the car park is a "výlet", not a "túra" (C61).
   const short = isShortVisit(trip.destination.kind, facts?.min ?? trip.duration_min);
 
@@ -80,7 +114,8 @@ export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutIn
     place.push(`Výlet je v oblasti ${region}.`);
   }
   const goal = trip.destination.name.toLowerCase();
-  const seen = new Set([goal]);
+  // Places the first paragraph already named are not named again.
+  const seen = new Set([goal, ...nearGoal.slice(0, 3).map((p) => p.name.toLowerCase())]);
   const passes: string[] = [];
   const side: string[] = [];
   // Best known first (pop), so the names people search for come up (17 Dec 2026: more on the first page).
@@ -91,7 +126,7 @@ export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutIn
       const k = p.name.toLowerCase();
       if (p.detour_min <= 30 && side.length < 3 && !seen.has(k) && !(k.length > 3 && (goal.includes(k) || k.includes(goal)))) {
         seen.add(k);
-        side.push(`${POI_LABEL[p.kind].toLowerCase()} ${p.name}`);
+        side.push(labelled(p.kind, p.name));
       }
       continue;
     }
@@ -100,7 +135,7 @@ export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutIn
     // G13: the goal itself ("hrad Pajštún" for the goal "Hrad Pajštún") is not on the way to it.
     if (key.length > 3 && (goal.includes(key) || key.includes(goal))) continue;
     seen.add(key);
-    passes.push(`${POI_LABEL[p.kind].toLowerCase()} ${p.name}`);
+    passes.push(labelled(p.kind, p.name));
     if (passes.length === 6) break;
   }
   if (passes.length) place.push(`Po ceste: ${list(passes)}.`);
@@ -114,9 +149,6 @@ export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutIn
 
   // Getting there.
   const there: string[] = [];
-  if (town && driveMin !== null && driveMin > 0) {
-    there.push(`${townFrom("sk", town.id, town.name).replace(/^z/, "Z")} je to autom asi ${formatDuration(driveMin)}.`);
-  }
   const p = trip.parking;
   if (p) {
     const fee = p.fee === true ? " (platené)" : p.fee === false ? " (zadarmo)" : "";

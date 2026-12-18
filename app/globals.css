@@ -1344,7 +1344,8 @@ textarea::placeholder {
   html[data-plan-page="result"] section[data-step] .reveal,
   html[data-plan-page]:not([data-plan-page="result"]) [data-plan-extra],
   html[data-plan-page]:not([data-plan-page="info"]) #vas-plan > h2,
-  html[data-plan-page]:not([data-plan-first]) [data-plan-start],
+  /* Other steps keep the start card only while there is no start, so their "Zadať štart" has it to point at (Peter, 18 Dec 2026). */
+  html[data-plan-page]:not([data-plan-first]) [data-plan-start]:not(:has(#plan-start)),
   html[data-plan-page]:not([data-plan-first]) [data-step-info],
   html[data-plan-page]:not([data-plan-page="result"]) section[data-step]:not([data-step-current]),
   html[data-plan-page]:not([data-plan-page="result"]) #vas-den,
@@ -1424,6 +1425,25 @@ textarea::placeholder {
   [data-step-current] .pull-tab {
     display: flex;
   }
+  /* Zastávky: the places first, then lunch, then the time at the goal (Peter, 18 Dec 2026: the list was hidden below). */
+  [data-step-current] [data-places-list] {
+    order: 1;
+  }
+  [data-step-current] [data-lunch] {
+    order: 2;
+  }
+  [data-step-current] [data-stay] {
+    order: 3;
+  }
+  /* The small arrow over the bottom bar while the step goes on below: a slow nudge, still with reduced motion. */
+  .scroll-hint {
+    animation: scroll-hint 1.8s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-hint {
+      animation: none;
+    }
+  }
   /* No full-screen button on the step pages (Peter, 16 Dec 2026): the pull tab grows the map instead. */
   html[data-plan-page] [data-step-current] [data-step-map] [data-map-expand] {
     display: none;
@@ -1435,11 +1455,18 @@ textarea::placeholder {
     display: flex;
   }
   /* While the map is grown the page holds still: a swipe off the map puts the map back first (PlanStep). */
-  html[data-plan-page][data-map-open] {
+  html[data-plan-page]:not([data-plan-page="info"])[data-map-open] {
     overflow: hidden;
     overscroll-behavior: none;
   }
+  html[data-map-open] [data-step-current] :has(> [data-step-map]) > :not([data-step-map]),
+  html[data-map-open] [data-plan-start],
   html[data-map-open] [data-step-current] [data-step-map] ~ * {
     visibility: hidden;
   }
+}
+
+@keyframes scroll-hint {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 3px; }
 }

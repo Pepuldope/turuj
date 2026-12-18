@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { leadSentences } from "@/lib/describeSk";
+import { aboutTrip, leadSentences } from "@/lib/describeSk";
+import type { TrailDetail } from "@/lib/types";
 import type { TripDetail } from "@/lib/tripSchema";
 
 const trip = (kind: TripDetail["destination"]["kind"], name: string, ele: number | null, region: string | null) =>
@@ -16,5 +17,43 @@ describe("leadSentences (17 Dec 2026: the first page says what the trip is)", ()
   });
   it("adds no line for a peak", () => {
     expect(leadSentences(trip("vrchol", "Kamzík", 439, null))).toBe("Cieľom výletu je vrch Kamzík (439 m n. m.).");
+  });
+});
+
+describe("aboutTrip first paragraph (18 Dec 2026: the place before our routes)", () => {
+  const goal = { lat: 48.9, lon: 20.4 };
+  const near = { lat: 48.905, lon: 20.4 };
+  const far = { lat: 49.0, lon: 20.4 };
+  const t = {
+    destination: { kind: "roklina", name: "Prielom Hornádu", ele_m: 533, location: goal },
+    region_name: null,
+    route: "tam-a-spat",
+    difficulty: "stredna",
+    distance_m: 15300,
+    ascent_m: 689,
+    duration_min: 345,
+    start: { ele_m: null },
+    max_ele_m: null,
+    marked_share: 1,
+    family_friendly: false,
+    description: "",
+    parking: null,
+    transit: null,
+  } as unknown as TripDetail;
+  const poi = (kind: string, name: string, location: { lat: number; lon: number }, pop: number) => ({ id: name, kind, name, location, detour_min: null, along_m: 0, pop });
+  const detail = { pois: [poi("hrad", "Marcelov hrad", near, 60), poi("vyhliadka", "Ďaleká", far, 90), poi("obcerstvenie", "Bufet", near, 99)], fees: [], closures: [] } as unknown as TrailDetail;
+  const routes = [
+    { slug: "a", duration_min: 45 },
+    { slug: "b", duration_min: 465 },
+    { slug: "b/okruh", duration_min: 500 },
+  ];
+  const first = aboutTrip({ trip: t, detail, town: null, driveMin: null, walk: null, routes })[0].replace(/\u00a0/g, " ");
+  it("names well-known places next to the goal, without the kind twice, and not food", () => {
+    expect(first).toContain("Neďaleko sú aj Marcelov hrad.");
+    expect(first).not.toContain("Ďaleká");
+    expect(first).not.toContain("Bufet");
+  });
+  it("says how many routes we offer, loops made of two routes not counted", () => {
+    expect(first).toContain("Pripravili sme sem 2 trasy, od 45 min do 7 h 45 min chôdze.");
   });
 });
