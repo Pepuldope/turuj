@@ -1,6 +1,6 @@
 # Trip pipeline report
 
-Run: 2026-12-18T13:21:26+00:00 · OSM data: 2026-12-17T21:20:51Z
+Run: 2026-12-18T23:33:46+00:00 · OSM data: 2026-12-17T21:20:51Z
 
 **4584 trips**
 
@@ -8,8 +8,8 @@ Run: 2026-12-18T13:21:26+00:00 · OSM data: 2026-12-17T21:20:51Z
 |---|---|---|---|
 | tatry | 367 | 49 | 349 |
 | slovensky-raj | 97 | 22 | 63 |
-| mala-fatra | 174 | 19 | 96 |
-| male-karpaty | 361 | 154 | 204 |
+| mala-fatra | 175 | 20 | 96 |
+| male-karpaty | 360 | 152 | 204 |
 | velka-fatra | 358 | 76 | 219 |
 | polana-muran | 232 | 43 | 129 |
 | nizke-tatry | 225 | 33 | 138 |
@@ -17,9 +17,9 @@ Run: 2026-12-18T13:21:26+00:00 · OSM data: 2026-12-17T21:20:51Z
 | pieniny | 28 | 6 | 11 |
 | strazovske-vrchy | 204 | 55 | 109 |
 | kysuce-javorniky | 285 | 59 | 150 |
-| biele-karpaty | 191 | 84 | 99 |
+| biele-karpaty | 191 | 86 | 99 |
 | inovec-tribec-vtacnik | 379 | 86 | 226 |
-| stiavnicke-kremnicke-vrchy | 312 | 147 | 210 |
+| stiavnicke-kremnicke-vrchy | 312 | 145 | 210 |
 | slovensky-kras | 242 | 53 | 153 |
 | levocske-cergov | 394 | 101 | 215 |
 | vychod | 226 | 63 | 149 |
@@ -47,12 +47,12 @@ Flag ⚠ when off by more than 15 %.
 
 ## Places with more than one route
 
-1637 of 2137 places have other routes; 2469 other routes in all, 379 of them another way from a start the place already has.
+1636 of 2137 places have other routes; 2469 other routes in all, 380 of them another way from a start the place already has.
 
 | Place | Main route (start, time) | Other routes |
 |---|---|---|
 | krivan | Štrbské Pleso čerpačka 8:30 | Z juhu: Tri Studničky (Stará horáreň) 8:15 |
-| beckov-trencianske-bohuslavice | Parkovisko pod hradom 0:30 | Dlhšia: Parkovisko pod hradom 3:00; Na celý deň: Selec 6:30 |
+| beckov-trencianske-bohuslavice | Parkovisko pod hradom 0:30 | Dlhšia: Kálnica, dolný koniec 3:00; Na celý deň: Selec 6:30 |
 | trenciansky-hrad | Parkovisko pod hradom 0:45 | Z juhu: Brezina 1:30; Dlhšia: Kubrá 2:15 |
 | oravsky-hrad | Parkovisko pod hradom 0:15 | Na celý deň: Príslop 7:00 |
 | strecno | Parkovisko pod hradom 0:45 | Cez Starý hrad: Podhradské 2:45; Na celý deň: Stráňavy 9:00 |
@@ -800,7 +800,7 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Kamzík | found in OSM as vrchol (node/249660891, Wikipedia in 9 languages); left out: within 400 m of the trip to Kamzík |
 | Devínska Kobyla | found in OSM as vyhliadka (node/259248528, Wikipedia in 0 languages); found in OSM as vrchol (node/715814546, Wikipedia in 14 languages); left out: within 400 m of the trip to Devínska Kobyla z Devína |
 | Zobor | found in OSM as vrchol (node/409758850, Wikipedia in 13 languages); found in OSM as vyhliadka (node/13120659489, Wikipedia in 0 languages); found in OSM as vyhliadka (node/13120659497, Wikipedia in 0 languages); no walk round the place: 12 tried, {'time 195': 1, 'time 210': 1}; trip zobor; left out: within 400 m of the trip to Zobor |
-| Vršatec | found in OSM as hrad (way/905860073, Wikipedia in 6 languages); no walk round the place: 7 tried, {'time 285': 1}; trip vrsatec |
+| Vršatec | found in OSM as hrad (way/905860073, Wikipedia in 6 languages); no walk round the place: 6 tried, {}; trip vrsatec |
 | Strečno | found in OSM as hrad (relation/14503754, Wikipedia in 16 languages); left out: loop does not meet the way up; no walk round the place: 12 tried, {'no loop': 4, 'time 255': 1, 'time 270': 1}; trip strecno |
 | Spišský hrad | found in OSM as hrad (way/219698596, Wikipedia in 48 languages); left out: loop does not meet the way up; no walk round the place: 2 tried, {}; trip spissky-hrad |
 | Oravský hrad | found in OSM as hrad (way/881997852, Wikipedia in 26 languages); trip oravsky-hrad |
@@ -1089,8 +1089,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Rázcestie Belušské Slatiny | Beluša, Belušské Slatiny Ovsisko | node/6733433825 |
 | Brdárka, rázc. | Brdárka | node/717380485 |
 | Cigeľka, rázcestie | Cigeľka,,osada | node/1493609325 |
-| Odbočka k Dobrovodskému hradu | Dobrá Voda, okolie | node/269311174 |
 | Mariáš, rázc. pod hradom | Dobrá Voda, okolie | node/303826857 |
+| Odbočka k Dobrovodskému hradu | Dobrá Voda, okolie | node/269311174 |
 | Rázc. Gola | Drienica, okolie | node/11052516888 |
 | Odbočka do Nemečiek | Duchonka | node/282779143 |
 | Odbočka do Podhradia | Duchonka, okolie | node/282779097 |
@@ -1127,8 +1127,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Rázcestie Červená skala | Podbiel | node/4938962989 |
 | Podhorie, rázcestie | Podhorie, Babčanská | node/366838571 |
 | Rázcestie nad Ťapkovým potokom | Podhradie | node/14140035783 |
-| Rázcestie pri tablici | Podspády, okolie | node/1501799151 |
 | Rázcestie pri Tablici | Podspády, okolie | node/1818296311 |
+| Rázcestie pri tablici | Podspády, okolie | node/1501799151 |
 | Podsuchá rázc. | Podsuchá | node/13856010730 |
 | Polianky, rázcestie | Polianky | node/66928785 |
 | Odbočka do Liet. Svinnej | Porúbka | node/478773784 |
@@ -1159,8 +1159,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 
 ## Rejected candidates
 
-- almost the same walk as another trip: 112
-- loop does not meet the way up: 258
+- almost the same walk as another trip: 113
+- loop does not meet the way up: 256
 - mostly unmarked: 40
 - no trailhead within reach: 17
 - one-way path: the way back crosses the way up: 174
@@ -1176,7 +1176,7 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 
 | Rule | Trips | Lowest top (m) | Lowest trips |
 |---|---|---|---|
-| hrad-beckov-zima | 3 | 234 | beckov-trencianske-bohuslavice (234), beckov-trencianske-bohuslavice-parkovisko-pod-hradom (405), beckov-trencianske-bohuslavice-selec (534) |
+| hrad-beckov-zima | 3 | 234 | beckov-trencianske-bohuslavice (234), beckov-trencianske-bohuslavice-kalnica-dolny-koniec (347), beckov-trencianske-bohuslavice-selec (534) |
 | hrad-cachtice-rekonstrukcia | 3 | 383 | cachticky-hrad (383), cachticky-hrad-cachtice-ina-cesta (384), cachticky-hrad-hrusove (396) |
 | hrad-cachtice-rekonstrukcia-2027 | 3 | 383 | cachticky-hrad (383), cachticky-hrad-cachtice-ina-cesta (384), cachticky-hrad-hrusove (396) |
 | hrad-devin-silvester | 2 | 180 | devin (180), devin-pod-devinskou-kobylou (271) |
@@ -1305,10 +1305,10 @@ Stretches of malafatra-jarna-uzavera:
 Car road = tertiary, unclassified, residential, service open to cars. Paved = an asphalt track or path. Closed = a road closed to cars (not counted as car road).
 
 - routes: 4584, main routes: 2137
-- routes with 1 km+ on car roads: 833 (main 411)
-- routes with a quarter+ on car roads: 215 (main 183)
+- routes with 1 km+ on car roads: 835 (main 410)
+- routes with a quarter+ on car roads: 217 (main 184)
 - routes with half+ on car roads or paved: 181
-- km on each kind, all routes: tertiary 156, minor 244, street 1413, service 551, paved 2462, closed 534, sidewalk 24
+- km on each kind, all routes: tertiary 158, minor 245, street 1417, service 554, paved 2456, closed 533, sidewalk 24
 
 Main routes with the most on car roads:
 
@@ -1380,7 +1380,7 @@ Main routes with the most on car roads:
 | Slug | Region | Start | km | ↑ m | Time | Diff. | Rules |
 |---|---|---|---|---|---|---|---|
 | beckov-trencianske-bohuslavice | biele-karpaty | Parkovisko pod hradom | 1.2 | 36 | 0:30 | lahka | hrad-beckov-zima |
-| beckov-trencianske-bohuslavice-parkovisko-pod-hradom | biele-karpaty | Parkovisko pod hradom | 8.6 | 261 | 3:00 | lahka | hrad-beckov-zima |
+| beckov-trencianske-bohuslavice-kalnica-dolny-koniec | biele-karpaty | Kálnica, dolný koniec | 7.8 | 340 | 3:00 | lahka | hrad-beckov-zima |
 | beckov-trencianske-bohuslavice-selec | biele-karpaty | Selec | 18.4 | 674 | 6:30 | tazka | hrad-beckov-zima |
 | trenciansky-hrad | biele-karpaty | Parkovisko pod hradom | 1.7 | 68 | 0:45 | lahka | hrad-trenciansky-novy-rok, hrad-trenciansky-vianoce, osm fee |
 | trenciansky-hrad-brezina | biele-karpaty | Brezina | 3.6 | 142 | 1:30 | lahka | hrad-trenciansky-novy-rok, hrad-trenciansky-vianoce, osm fee |
@@ -1406,8 +1406,8 @@ Main routes with the most on car roads:
 | jaskyna-pod-jelenom-nad-parkom-ina-cesta | biele-karpaty | Nad parkom | 3.9 | 263 | 2:00 | lahka |  |
 | jaskyna-pod-jelenom-parkovisko-pri-jaskyni | biele-karpaty | Parkovisko pri jaskyni | 5.7 | 355 | 2:45 | lahka |  |
 | opatovska-jaskyna | biele-karpaty | Malá Skalka | 2.4 | 200 | 1:30 | lahka |  |
-| opatovska-jaskyna-parkovisko-pri-jaskyni-2 | biele-karpaty | Parkovisko pri jaskyni | 7.9 | 273 | 2:45 | lahka |  |
-| rozhladna-dubravka | biele-karpaty | Parkovisko pod vyhliadkou | 7.5 | 261 | 2:45 | lahka |  |
+| opatovska-jaskyna-parkovisko-pri-jaskyni | biele-karpaty | Parkovisko pri jaskyni | 6.9 | 237 | 2:30 | lahka |  |
+| rozhladna-dubravka | biele-karpaty | Parkovisko pod vyhliadkou | 5.7 | 174 | 2:00 | lahka |  |
 | rozhladna-dubravka-kubra-kyselka | biele-karpaty | Kubrá, kyselka | 5.6 | 252 | 2:15 | lahka |  |
 | holubyho-chata | biele-karpaty | Hamovanie | 15.8 | 554 | 5:30 | stredna |  |
 | ostry-vrch | biele-karpaty | Mladé háje, bývalá horáreň Soblahov | 6.3 | 445 | 3:15 | stredna |  |
@@ -1483,9 +1483,9 @@ Main routes with the most on car roads:
 | kamenne-vrata-trencianske-teplice-ina-cesta | biele-karpaty | Trenčianske Teplice, okolie | 8.3 | 445 | 3:30 | stredna |  |
 | klackova-vyhliadka | biele-karpaty | Inovecká chata | 3.0 | 110 | 1:15 | lahka |  |
 | klackova-vyhliadka-mnichova-lehota-radar-ii | biele-karpaty | Mníchova Lehota - Radar II | 7.4 | 415 | 3:15 | stredna |  |
-| kriz-vyhliadka-c-4 | biele-karpaty | Parkovisko pod vyhliadkou | 3.3 | 154 | 1:15 | lahka |  |
-| kriz-vyhliadka-c-4-parkovisko-pod | biele-karpaty | Parkovisko pod vyhliadkou | 2.4 | 116 | 1:00 | lahka |  |
+| kriz-vyhliadka-c-4 | biele-karpaty | Parkovisko pod vyhliadkou | 2.4 | 116 | 1:00 | lahka |  |
 | kriz-vyhliadka-c-4-pod-cvirigovcom-ina-cesta | biele-karpaty | Pod Čvirigovcom | 11.7 | 612 | 4:45 | stredna |  |
+| kriz-vyhliadka-c-4-prechadzka | biele-karpaty | Parkovisko pod vyhliadkou | 3.3 | 154 | 1:15 | lahka |  |
 | machnac-liesna | biele-karpaty | Liešna | 7.4 | 451 | 3:30 | stredna |  |
 | machnac-liesna-drietoma | biele-karpaty | Drietoma | 14.1 | 826 | 6:15 | tazka |  |
 | na-haji | biele-karpaty | Parkovisko pod vyhliadkou | 1.9 | 118 | 1:00 | lahka |  |
@@ -1552,7 +1552,7 @@ Main routes with the most on car roads:
 | lagin | biele-karpaty | Melčice - Lieskové, OcÚ | 5.5 | 176 | 2:00 | lahka |  |
 | malenie | biele-karpaty | Čvirigovec,hradisko | 4.2 | 206 | 1:45 | lahka |  |
 | malenie-chata-opatova | biele-karpaty | Chata Opatová | 2.7 | 130 | 1:15 | lahka |  |
-| pliesky | biele-karpaty | Pliešky, parkovisko | 7.2 | 367 | 3:00 | lahka |  |
+| pliesky | biele-karpaty | Pliešky, parkovisko | 6.9 | 370 | 3:00 | lahka |  |
 | pliesky-pod-grofovcom-ina-cesta | biele-karpaty | Pod Grófovcom | 6.9 | 268 | 2:30 | lahka |  |
 | pliesky-prechadzka | biele-karpaty | Pliešky, parkovisko | 3.2 | 156 | 1:15 | lahka |  |
 | priepast | biele-karpaty | Pod Veľkou Skalkou | 2.1 | 139 | 1:15 | lahka |  |
@@ -1905,8 +1905,8 @@ Main routes with the most on car roads:
 | ostry-vrch-svidnik-rakovcik | dalsie | Rakovčík | 16.2 | 509 | 5:30 | stredna |  |
 | scob-udolie-smrti | dalsie | Pod Zvezlom | 16.8 | 720 | 6:15 | tazka |  |
 | siroka-hora | dalsie | Svidník | 16.1 | 687 | 6:00 | tazka |  |
-| zamocky-kopec | dalsie | Kežmarok, sídlisko sever | 2.2 | 100 | 1:00 | lahka |  |
-| zamocky-kopec-maly-jarecek-ina-cesta | dalsie | Malý jareček | 6.1 | 100 | 2:00 | lahka |  |
+| zamocky-kopec | dalsie | Zámocký kopec, parkovisko | 7.0 | 208 | 2:30 | lahka |  |
+| zamocky-kopec-maly-jarecek | dalsie | Malý jareček | 3.7 | 101 | 1:15 | lahka |  |
 | tematin | inovec-tribec-vtacnik | Nová Lehota, okolie | 7.4 | 237 | 2:30 | lahka | osm fee |
 | tematin-hradocka-dolina | inovec-tribec-vtacnik | Hrádocká Dolina | 8.7 | 365 | 3:15 | stredna | osm fee |
 | gymes | inovec-tribec-vtacnik | Kostoľany pod Tribečom | 5.1 | 253 | 2:00 | lahka |  |
@@ -3028,7 +3028,7 @@ Main routes with the most on car roads:
 | vyhladna-pod-carnu-kopu-krasna-luka-ina-cesta | levocske-cergov | Krásna Lúka | 8.5 | 461 | 3:45 | stredna |  |
 | celiska | levocske-cergov | Dubovica | 12.5 | 345 | 4:15 | stredna |  |
 | gavart | levocske-cergov | Vojkovce | 10.2 | 467 | 4:00 | stredna |  |
-| libersar | levocske-cergov | Liberšar, parkovisko | 6.8 | 275 | 2:30 | lahka |  |
+| libersar | levocske-cergov | Liberšar, parkovisko | 6.8 | 286 | 2:30 | lahka |  |
 | libersar-dubovica | levocske-cergov | Dubovica | 20.4 | 562 | 6:45 | tazka |  |
 | ostry-hrb | levocske-cergov | Klenov | 12.5 | 371 | 4:15 | stredna |  |
 | ostry-hrb-bzenov | levocske-cergov | Bzenov | 24.0 | 845 | 8:30 | tazka |  |
@@ -3054,8 +3054,8 @@ Main routes with the most on car roads:
 | nad-osicim | levocske-cergov | Klenov | 10.5 | 514 | 4:15 | stredna |  |
 | nad-osicim-klenov-ina-cesta | levocske-cergov | Klenov | 19.6 | 725 | 7:00 | tazka |  |
 | nad-osicim-sedlice | levocske-cergov | Sedlice | 14.8 | 511 | 5:15 | stredna |  |
-| siva-brada | levocske-cergov | Sivá Brada, parkovisko | 4.5 | 112 | 1:30 | lahka |  |
-| siva-brada-spissky-salas | levocske-cergov | Spišský salaš | 2.1 | 94 | 1:00 | lahka |  |
+| siva-brada | levocske-cergov | Spišský salaš | 2.1 | 94 | 1:00 | lahka |  |
+| siva-brada-prechadzka | levocske-cergov | Sivá Brada, parkovisko | 4.5 | 112 | 1:30 | lahka |  |
 | sperovec | levocske-cergov | Šperovec, parkovisko | 3.8 | 234 | 1:45 | lahka |  |
 | sperovec-rencisov | levocske-cergov | Renčišov | 19.5 | 706 | 7:00 | tazka |  |
 | zadna-sosnina | levocske-cergov | Klenov | 9.3 | 496 | 4:00 | stredna |  |
@@ -3220,7 +3220,8 @@ Main routes with the most on car roads:
 | uplaz-vyhliadkova-veza-spicak | mala-fatra | Výhliadková veža - Špicák | 11.0 | 790 | 5:45 | stredna |  |
 | chata-klacianska-magura | mala-fatra | Lipovec | 10.3 | 786 | 5:30 | stredna |  |
 | chata-klacianska-magura-starohradska-dolina-15 | mala-fatra | Nezbudská Lúčka, okolie | 16.1 | 1204 | 8:30 | tazka |  |
-| chata-martinske-hole | mala-fatra | Bystrička, Lázky | 13.0 | 784 | 6:00 | tazka |  |
+| chata-martinske-hole | mala-fatra | chata Martinské hole, parkovisko | 4.3 | 230 | 2:00 | lahka |  |
+| chata-martinske-hole-bystricka-lazky | mala-fatra | Bystrička, Lázky | 13.0 | 784 | 6:00 | tazka |  |
 | chata-martinske-hole-bystricka-lazky-ina-cesta | mala-fatra | Bystrička, Lázky | 18.6 | 1144 | 8:30 | tazka |  |
 | horna-roven | mala-fatra | Pod Hoblíkom | 5.8 | 407 | 3:00 | stredna |  |
 | horna-roven-martinske-hole-chaty | mala-fatra | Martinské hole, chaty | 13.9 | 786 | 6:00 | tazka |  |
@@ -3434,8 +3435,7 @@ Main routes with the most on car roads:
 | cupy | male-karpaty | Šmatlavé uhlisko | 10.2 | 290 | 3:30 | stredna |  |
 | cupy-chvojnica-sifflovci | male-karpaty | Chvojnica, Šifflovci | 12.2 | 578 | 4:45 | stredna |  |
 | cupy-skalica-koreszkova | male-karpaty | Skalica, Koreszkova | 22.6 | 585 | 7:15 | tazka |  |
-| hucak | male-karpaty | Parkovisko pri vodopáde | 4.4 | 275 | 2:15 | lahka |  |
-| hucak-castianska-dolina | male-karpaty | Častianska dolina | 5.0 | 198 | 2:00 | lahka |  |
+| hucak | male-karpaty | Častianska dolina | 5.0 | 198 | 2:00 | lahka |  |
 | jaskyna-sv-leonarda | male-karpaty | Parkovisko pri jaskyni | 1.7 | 52 | 0:45 | lahka |  |
 | jaskyna-sv-leonarda-svaty-urban | male-karpaty | Svätý Urban | 9.3 | 110 | 2:45 | lahka |  |
 | javorinka | male-karpaty | Plavecký hrad | 9.4 | 372 | 3:30 | stredna |  |
@@ -3468,7 +3468,7 @@ Main routes with the most on car roads:
 | jelenia-hora | male-karpaty | Jelenia hora, parkovisko | 7.9 | 301 | 3:00 | lahka |  |
 | jelenia-hora-jahodnik | male-karpaty | Jahodník | 21.0 | 1179 | 9:00 | tazka |  |
 | jelenia-hora-plavecky-mikulas | male-karpaty | Plavecký Mikuláš | 4.7 | 168 | 1:45 | lahka |  |
-| horska-chata-hubert | male-karpaty | Horská chata Hubert, parkovisko | 6.8 | 242 | 2:30 | lahka |  |
+| horska-chata-hubert | male-karpaty | Horská chata Hubert, parkovisko | 5.2 | 138 | 1:45 | lahka |  |
 | horska-chata-hubert-harmonia | male-karpaty | Harmónia | 10.8 | 325 | 3:45 | stredna |  |
 | horska-chata-hubert-tri-kopce | male-karpaty | Tri kopce | 6.7 | 217 | 2:30 | lahka |  |
 | kamenna-buda | male-karpaty | Šmatlavé uhlisko | 8.9 | 221 | 3:00 | lahka |  |
@@ -3482,9 +3482,6 @@ Main routes with the most on car roads:
 | na-zahorsku-nizinu | male-karpaty | Dúbrava | 9.2 | 183 | 3:00 | lahka |  |
 | na-zahorsku-nizinu-jablonove | male-karpaty | Jablonové | 15.4 | 554 | 5:30 | stredna |  |
 | obria-lavicka | male-karpaty | Parkovisko pod vyhliadkou | 6.5 | 138 | 2:00 | lahka |  |
-| posed | male-karpaty | Parkovisko pod vyhliadkou | 3.6 | 117 | 1:15 | lahka |  |
-| posed-koliba | male-karpaty | Koliba | 3.9 | 136 | 1:30 | lahka |  |
-| posed-pri-cervenom-moste | male-karpaty | Pri Červenom moste | 4.6 | 261 | 2:00 | lahka |  |
 | pozorovatelna-zvierat-vydrica | male-karpaty | Rača, amfiteáter | 6.3 | 263 | 2:30 | lahka |  |
 | pozorovatelna-zvierat-vydrica-marianka-svata-studna | male-karpaty | Marianka, Svätá studňa | 9.9 | 382 | 3:30 | stredna |  |
 | pozorovatelna-zvierat-vydrica-marianka-svata-studna-ina-cesta | male-karpaty | Marianka, Svätá studňa | 13.0 | 397 | 4:30 | stredna |  |
@@ -3562,6 +3559,9 @@ Main routes with the most on car roads:
 | hradisko-pezinska-baba-razcestie | male-karpaty | Pezinská baba - Parkovisko | 8.8 | 369 | 3:15 | stredna |  |
 | hruby-kamenec | male-karpaty | Vodná nádrž Buková, hrádza | 2.9 | 129 | 1:15 | lahka |  |
 | hruby-kamenec-rozbehy-chata-kst | male-karpaty | Rozbehy, chata KST | 9.1 | 250 | 3:00 | lahka |  |
+| hruby-kolesavec | male-karpaty | Koliba | 3.8 | 139 | 1:30 | lahka |  |
+| hruby-kolesavec-koliba-ina-cesta | male-karpaty | Koliba | 4.6 | 188 | 1:45 | lahka |  |
+| hruby-kolesavec-pekna-cesta-zahrady | male-karpaty | Pekná cesta, záhrady | 7.8 | 308 | 3:00 | lahka |  |
 | hruby-rink | male-karpaty | Šmatlavé uhlisko | 6.0 | 190 | 2:00 | lahka |  |
 | hruby-rink-chvojnica-sifflovci | male-karpaty | Chvojnica, Šifflovci | 14.7 | 653 | 5:30 | stredna |  |
 | klokoc-piesok-chata-uk | male-karpaty | Tisové skaly | 3.2 | 120 | 1:15 | lahka |  |
@@ -3601,9 +3601,8 @@ Main routes with the most on car roads:
 | kopanicka | male-karpaty | Rusniaky | 5.9 | 179 | 2:00 | lahka |  |
 | kopanicka-dubrava | male-karpaty | Dúbrava | 14.2 | 297 | 4:30 | stredna |  |
 | kopanicka-jablonove | male-karpaty | Jablonové | 10.4 | 438 | 4:00 | stredna |  |
-| kozie-rebra | male-karpaty | Kozie rebrá, parkovisko | 3.1 | 169 | 1:30 | lahka |  |
+| kozie-rebra | male-karpaty | Kozie rebrá, parkovisko | 5.4 | 243 | 2:15 | lahka |  |
 | kozie-rebra-kamzik-luka | male-karpaty | Kamzík, lúka | 2.7 | 151 | 1:15 | lahka |  |
-| kozie-rebra-kamzik-luka-ina-cesta | male-karpaty | Kamzík, lúka | 4.9 | 213 | 2:00 | lahka |  |
 | krupy-vrch | male-karpaty | Krupý vrch, parkovisko | 5.8 | 183 | 2:00 | lahka |  |
 | krupy-vrch-kamzik-luka-ina-cesta | male-karpaty | Kamzík, lúka | 10.2 | 439 | 3:45 | stredna |  |
 | krupy-vrch-partizanska-luka | male-karpaty | Partizánska lúka | 6.1 | 177 | 2:00 | lahka |  |
@@ -3637,8 +3636,9 @@ Main routes with the most on car roads:
 | chrib | male-karpaty | Chríb, parkovisko | 4.0 | 88 | 1:15 | lahka |  |
 | chrib-dobra-voda | male-karpaty | Dobrá Voda | 23.6 | 557 | 7:30 | tazka |  |
 | chrib-horna-pusta-ves | male-karpaty | Horná Pustá Ves | 10.3 | 279 | 3:30 | stredna |  |
-| krasna-horka | male-karpaty | Kamzík | 3.8 | 143 | 1:30 | lahka |  |
+| krasna-horka | male-karpaty | Krásna hôrka, parkovisko | 5.3 | 194 | 2:00 | lahka |  |
 | krasna-horka-horsky-park-hor | male-karpaty | Horský park, hor. | 6.2 | 147 | 2:00 | lahka |  |
+| krasna-horka-kamzik | male-karpaty | Kamzík | 3.8 | 143 | 1:30 | lahka |  |
 | nad-obilnym-jarkom | male-karpaty | Nad Obilným jarkom, parkovisko | 5.8 | 180 | 2:00 | lahka |  |
 | nad-obilnym-jarkom-nad-obilnym-jarkom | male-karpaty | Nad Obilným jarkom, parkovisko | 7.0 | 260 | 2:30 | lahka |  |
 | nad-obilnym-jarkom-partizanska-luka | male-karpaty | Partizánska lúka | 3.2 | 97 | 1:15 | lahka |  |
@@ -4158,7 +4158,7 @@ Main routes with the most on car roads:
 | krasnohorska-jaskyna | slovensky-kras | Krásnohorská Dlhá Lúka | 2.7 | 37 | 1:00 | lahka | jaskyna-krasnohorska, osm fee |
 | ochtinska-aragonitova-jaskyna | slovensky-kras | Parkovisko pri jaskyni | 0.8 | 30 | 0:30 | lahka | ssj-ochtinska, osm fee |
 | kosicky-hrad | slovensky-kras | Košice, Čermeľ | 5.2 | 270 | 2:15 | lahka |  |
-| kosicky-hrad-parkovisko-pod-hradom-2 | slovensky-kras | Parkovisko pod hradom | 5.2 | 282 | 2:15 | lahka |  |
+| kosicky-hrad-kosice-cermel-ina-cesta | slovensky-kras | Košice, Čermeľ | 6.0 | 252 | 2:15 | lahka |  |
 | skalisko | slovensky-kras | Čučma, závod | 12.0 | 835 | 6:00 | tazka |  |
 | kojsovska-hola | slovensky-kras | Zlatá Idka | 12.0 | 602 | 4:45 | stredna |  |
 | kojsovska-hola-bana-lucia | slovensky-kras | Baňa Lucia | 20.0 | 1025 | 8:00 | tazka |  |
@@ -4367,7 +4367,7 @@ Main routes with the most on car roads:
 | liscia-diera | slovensky-kras | Domicko-Aggtelecký cyklopoludník | 17.2 | 744 | 6:30 | tazka |  |
 | maly-vrch-planina-koniar | slovensky-kras | Planina Koniar | 6.8 | 159 | 2:15 | lahka |  |
 | horka-planina-koniar | slovensky-kras | Cyklopoludník Skalná ruža | 2.1 | 133 | 1:00 | lahka |  |
-| kosicka-hora | slovensky-kras | Košická hora, parkovisko | 6.7 | 152 | 2:15 | lahka |  |
+| kosicka-hora | slovensky-kras | Košická hora, parkovisko | 7.1 | 198 | 2:30 | lahka |  |
 | kosicka-hora-hat-vysne-opatske | slovensky-kras | Hať Vyšné Opátske | 17.4 | 183 | 5:00 | stredna |  |
 | kosicka-hora-ondarliva | slovensky-kras | Ondarliva | 12.3 | 195 | 3:45 | stredna |  |
 | zelezny-kopec | slovensky-kras | Starňa | 15.8 | 241 | 4:45 | stredna |  |
@@ -4545,8 +4545,8 @@ Main routes with the most on car roads:
 | kremnicka-skala-skalka-kriz-s-j-okruh | stiavnicke-kremnicke-vrchy | Skalka, križ. S - J okruh | 2.1 | 102 | 1:00 | lahka |  |
 | tanad | stiavnicke-kremnicke-vrchy | Sedlo pod Kanderkou | 2.8 | 162 | 1:15 | lahka |  |
 | tanad-sedlo-pod-kanderkou-ina-cesta | stiavnicke-kremnicke-vrchy | Sedlo pod Kanderkou | 4.5 | 216 | 1:45 | lahka |  |
-| dolny-hodrussky-tajch | stiavnicke-kremnicke-vrchy | Parkovisko pri plese | 5.3 | 217 | 2:00 | lahka |  |
-| dolny-hodrussky-tajch-hadova | stiavnicke-kremnicke-vrchy | Hadová | 4.7 | 302 | 2:15 | lahka |  |
+| dolny-hodrussky-tajch | stiavnicke-kremnicke-vrchy | Hadová | 4.7 | 302 | 2:15 | lahka |  |
+| dolny-hodrussky-tajch-dolny-hodrussky-jarok | stiavnicke-kremnicke-vrchy | Dolný Hodrušský jarok | 4.6 | 224 | 2:00 | lahka |  |
 | horna-skala | stiavnicke-kremnicke-vrchy | Skalka, križ. S - J okruh | 11.2 | 390 | 4:00 | stredna |  |
 | horna-skala-kremnica-2 | stiavnicke-kremnicke-vrchy | Kremnica | 19.7 | 795 | 7:15 | tazka |  |
 | tajch-rozgrund | stiavnicke-kremnicke-vrchy | Parkovisko pri plese | 7.5 | 280 | 2:45 | lahka |  |
@@ -4584,8 +4584,9 @@ Main routes with the most on car roads:
 | urpin-banska-bystrica-mesto-ina-cesta | stiavnicke-kremnicke-vrchy | Banská Bystrica - Mesto | 5.0 | 214 | 2:00 | lahka |  |
 | stalovo | stiavnicke-kremnicke-vrchy | Žakýl | 8.4 | 431 | 3:30 | stredna |  |
 | stalovo-sasovske-podhradie | stiavnicke-kremnicke-vrchy | Šášovské Podhradie | 19.3 | 913 | 7:30 | tazka |  |
-| kralicka-tiesnava | stiavnicke-kremnicke-vrchy | Králická tiesňava, parkovisko | 5.0 | 219 | 2:00 | lahka |  |
+| kralicka-tiesnava | stiavnicke-kremnicke-vrchy | Králiky, U Ruskov | 7.2 | 233 | 2:30 | lahka |  |
 | kralicka-tiesnava-malachov | stiavnicke-kremnicke-vrchy | Malachov | 13.0 | 620 | 5:00 | stredna |  |
+| kralicka-tiesnava-tajov-atc | stiavnicke-kremnicke-vrchy | Tajov, ATC | 7.7 | 322 | 3:00 | lahka |  |
 | rozhladna-laztek | stiavnicke-kremnicke-vrchy | Skalka, križ. S - J okruh | 20.1 | 784 | 7:15 | tazka |  |
 | travny-zdiar | stiavnicke-kremnicke-vrchy | Králiky, rekr. stredisko | 17.0 | 869 | 7:00 | tazka |  |
 | dolna-klapa | stiavnicke-kremnicke-vrchy | Stará Kremnička vodojem | 11.5 | 418 | 4:00 | stredna |  |
@@ -4593,12 +4594,12 @@ Main routes with the most on car roads:
 | sut | stiavnicke-kremnicke-vrchy | Hrad Šášov | 5.3 | 456 | 3:15 | stredna |  |
 | sut-hronska-breznica | stiavnicke-kremnicke-vrchy | Hronská Breznica | 20.5 | 1051 | 8:15 | tazka |  |
 | sut-sklene-teplice | stiavnicke-kremnicke-vrchy | Sklené Teplice | 18.8 | 1229 | 9:00 | tazka |  |
-| dolny-vodopad | stiavnicke-kremnicke-vrchy | Tajov | 3.1 | 206 | 1:30 | lahka |  |
-| dolny-vodopad-zeliarec | stiavnicke-kremnicke-vrchy | Želiarec | 6.0 | 203 | 2:15 | lahka |  |
-| dolny-vodopad-zeliarec-ina-cesta | stiavnicke-kremnicke-vrchy | Želiarec | 10.5 | 460 | 4:00 | stredna |  |
+| dolny-vodopad | stiavnicke-kremnicke-vrchy | Parkovisko pri vodopáde | 7.2 | 353 | 3:00 | lahka |  |
+| dolny-vodopad-tajov | stiavnicke-kremnicke-vrchy | Tajov | 3.1 | 206 | 1:30 | lahka |  |
 | geotop-lavovy-prud-s-doskovitou-odlucnostou | stiavnicke-kremnicke-vrchy | Banský Studenec, Pod vŕškom | 15.5 | 543 | 5:30 | stredna |  |
-| kralicky-vodopad | stiavnicke-kremnicke-vrchy | Parkovisko pri vodopáde | 5.0 | 218 | 2:00 | lahka |  |
+| kralicky-vodopad | stiavnicke-kremnicke-vrchy | Králiky, U Ruskov | 7.2 | 233 | 2:30 | lahka |  |
 | kralicky-vodopad-malachov | stiavnicke-kremnicke-vrchy | Malachov | 13.0 | 620 | 5:00 | stredna |  |
+| kralicky-vodopad-tajov-atc | stiavnicke-kremnicke-vrchy | Tajov, ATC | 7.7 | 322 | 3:00 | lahka |  |
 | kremniciansky-vodopad | stiavnicke-kremnicke-vrchy | Kremnička | 2.3 | 79 | 1:00 | lahka |  |
 | malachovsky-vodopad | stiavnicke-kremnicke-vrchy | Suchý vrch, parkovisko | 7.4 | 323 | 2:45 | lahka |  |
 | malachovsky-vodopad-skalka-kriz-s-j-okruh | stiavnicke-kremnicke-vrchy | Skalka, križ. S - J okruh | 19.3 | 874 | 7:15 | tazka |  |
@@ -4672,7 +4673,7 @@ Main routes with the most on car roads:
 | kremnicky-stos | stiavnicke-kremnicke-vrchy | Partizánska dolina | 6.5 | 361 | 2:45 | lahka |  |
 | kremnicky-stos-ihrac-2 | stiavnicke-kremnicke-vrchy | Ihráč | 13.2 | 367 | 4:30 | stredna |  |
 | kremnicky-stos-partizanska-dolina-ina-cesta | stiavnicke-kremnicke-vrchy | Partizánska dolina | 10.9 | 455 | 4:00 | stredna |  |
-| lipovie | stiavnicke-kremnicke-vrchy | Lipovie, parkovisko | 8.8 | 254 | 3:00 | lahka |  |
+| lipovie | stiavnicke-kremnicke-vrchy | Lipovie, parkovisko | 8.4 | 242 | 3:00 | lahka |  |
 | lipovie-evickino-jazero-ina-cesta | stiavnicke-kremnicke-vrchy | Evičkino jazero | 14.0 | 307 | 4:30 | stredna |  |
 | lipovie-vlcia-jama | stiavnicke-kremnicke-vrchy | Vlčia jama | 9.3 | 471 | 3:45 | stredna |  |
 | marcicka | stiavnicke-kremnicke-vrchy | Dinas | 12.5 | 581 | 4:45 | stredna |  |
@@ -4744,9 +4745,8 @@ Main routes with the most on car roads:
 | blanocny-vrch-sklene-teplice | stiavnicke-kremnicke-vrchy | Sklené Teplice | 18.8 | 1101 | 8:15 | tazka |  |
 | ciertazik | stiavnicke-kremnicke-vrchy | Stará Kremnička vodojem | 9.7 | 339 | 3:30 | stredna |  |
 | ciertazik-stara-kremnicka-vodojem-ina-cesta | stiavnicke-kremnicke-vrchy | Stará Kremnička vodojem | 10.5 | 335 | 3:45 | stredna |  |
-| flos | stiavnicke-kremnicke-vrchy | Flos, parkovisko | 6.6 | 270 | 2:30 | lahka |  |
+| flos | stiavnicke-kremnicke-vrchy | Flos, parkovisko | 6.3 | 243 | 2:15 | lahka |  |
 | flos-zeliarec | stiavnicke-kremnicke-vrchy | Želiarec | 3.1 | 97 | 1:15 | lahka |  |
-| flos-zeliarec-ina-cesta | stiavnicke-kremnicke-vrchy | Želiarec | 5.6 | 155 | 2:00 | lahka |  |
 | tupa-hora | stiavnicke-kremnicke-vrchy | Stará Kremnička vodojem | 8.4 | 291 | 3:00 | lahka |  |
 | tupa-hora-bartosova-lehotka | stiavnicke-kremnicke-vrchy | Bartošova Lehôtka | 13.0 | 315 | 4:15 | stredna |  |
 | tupa-hora-bartosova-lehotka-ina-cesta | stiavnicke-kremnicke-vrchy | Bartošova Lehôtka | 15.4 | 642 | 5:45 | stredna |  |
@@ -5698,7 +5698,7 @@ Main routes with the most on car roads:
 | hradok-pansky-diel-pansky-diel | velka-fatra | Panský diel | 3.0 | 297 | 2:00 | lahka |  |
 | hradok-pod-sachtickou | velka-fatra | Kalište | 11.4 | 647 | 5:00 | stredna |  |
 | hradok-pod-sachtickou-kaliste-ina-cesta | velka-fatra | Kalište | 24.2 | 776 | 8:15 | tazka |  |
-| hrbky | velka-fatra | Hŕbky, parkovisko | 3.5 | 172 | 1:30 | lahka |  |
+| hrbky | velka-fatra | Hŕbky, parkovisko | 4.2 | 174 | 1:45 | lahka |  |
 | hrbky-hrbky-parkovisko | velka-fatra | Hŕbky, parkovisko | 3.0 | 84 | 1:00 | lahka |  |
 | hrbky-pansky-diel | velka-fatra | Panský diel | 7.6 | 579 | 4:15 | stredna |  |
 | hriadky | velka-fatra | Lesopark Bôr | 6.0 | 253 | 2:15 | lahka |  |

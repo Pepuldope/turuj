@@ -2,14 +2,9 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Lipovie</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Lipovie</name><desc>lipovie</desc><trkseg>
-    <trkpt lat="48.403813" lon="18.856495"><ele>689</ele></trkpt>
-    <trkpt lat="48.403474" lon="18.856938"><ele>688</ele></trkpt>
-    <trkpt lat="48.403702" lon="18.857265"><ele>692</ele></trkpt>
-    <trkpt lat="48.403912" lon="18.857381"><ele>695</ele></trkpt>
-    <trkpt lat="48.403937" lon="18.857518"><ele>697</ele></trkpt>
-    <trkpt lat="48.404093" lon="18.857422"><ele>695</ele></trkpt>
-    <trkpt lat="48.404170" lon="18.857353"><ele>695</ele></trkpt>
-    <trkpt lat="48.404449" lon="18.856621"><ele>694</ele></trkpt>
+    <trkpt lat="48.405000" lon="18.856728"><ele>690</ele></trkpt>
+    <trkpt lat="48.404963" lon="18.856626"><ele>689</ele></trkpt>
+    <trkpt lat="48.404759" lon="18.856540"><ele>690</ele></trkpt>
     <trkpt lat="48.404680" lon="18.856275"><ele>690</ele></trkpt>
     <trkpt lat="48.404749" lon="18.855997"><ele>689</ele></trkpt>
     <trkpt lat="48.404862" lon="18.856043"><ele>687</ele></trkpt>
@@ -20,7 +15,8 @@
     <trkpt lat="48.405176" lon="18.854805"><ele>686</ele></trkpt>
     <trkpt lat="48.405374" lon="18.854716"><ele>682</ele></trkpt>
     <trkpt lat="48.405658" lon="18.854426"><ele>683</ele></trkpt>
-    <trkpt lat="48.405787" lon="18.853904"><ele>686</ele></trkpt>
+    <trkpt lat="48.405684" lon="18.854359"><ele>683</ele></trkpt>
+    <trkpt lat="48.405755" lon="18.854091"><ele>684</ele></trkpt>
     <trkpt lat="48.405850" lon="18.853409"><ele>686</ele></trkpt>
     <trkpt lat="48.405793" lon="18.852103"><ele>691</ele></trkpt>
     <trkpt lat="48.405965" lon="18.852047"><ele>691</ele></trkpt>
@@ -117,8 +113,7 @@
     <trkpt lat="48.396236" lon="18.846051"><ele>659</ele></trkpt>
     <trkpt lat="48.396373" lon="18.845712"><ele>654</ele></trkpt>
     <trkpt lat="48.396783" lon="18.844895"><ele>637</ele></trkpt>
-    <trkpt lat="48.396866" lon="18.844352"><ele>627</ele></trkpt>
-    <trkpt lat="48.396954" lon="18.844161"><ele>623</ele></trkpt>
+    <trkpt lat="48.396892" lon="18.844262"><ele>625</ele></trkpt>
     <trkpt lat="48.397050" lon="18.844075"><ele>621</ele></trkpt>
     <trkpt lat="48.397457" lon="18.844195"><ele>617</ele></trkpt>
     <trkpt lat="48.397943" lon="18.844466"><ele>622</ele></trkpt>
@@ -259,13 +254,12 @@
     <trkpt lat="48.406931" lon="18.857277"><ele>702</ele></trkpt>
     <trkpt lat="48.406562" lon="18.857104"><ele>710</ele></trkpt>
     <trkpt lat="48.406280" lon="18.857096"><ele>711</ele></trkpt>
-    <trkpt lat="48.405712" lon="18.856894"><ele>708</ele></trkpt>
+    <trkpt lat="48.405851" lon="18.856931"><ele>710</ele></trkpt>
+    <trkpt lat="48.405545" lon="18.856877"><ele>706</ele></trkpt>
     <trkpt lat="48.405357" lon="18.856871"><ele>700</ele></trkpt>
-    <trkpt lat="48.404759" lon="18.856540"><ele>690</ele></trkpt>
-    <trkpt lat="48.404680" lon="18.856275"><ele>690</ele></trkpt>
-    <trkpt lat="48.404187" lon="18.856165"><ele>693</ele></trkpt>
-    <trkpt lat="48.403988" lon="18.856288"><ele>691</ele></trkpt>
-    <trkpt lat="48.403813" lon="18.856495"><ele>689</ele></trkpt>
+    <trkpt lat="48.405237" lon="18.856999"><ele>698</ele></trkpt>
+    <trkpt lat="48.405066" lon="18.856863"><ele>692</ele></trkpt>
+    <trkpt lat="48.405000" lon="18.856728"><ele>690</ele></trkpt>
   </trkseg></trk>
   <trk><name>Lipovie</name><desc>lipovie-evickino-jazero-ina-cesta</desc><trkseg>
     <trkpt lat="48.434266" lon="18.864625"><ele>668</ele></trkpt>

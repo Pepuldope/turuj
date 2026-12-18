@@ -2,6 +2,7 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Liberšar</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Liberšar</name><desc>libersar</desc><trkseg>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
     <trkpt lat="49.194192" lon="20.960495"><ele>504</ele></trkpt>
     <trkpt lat="49.195368" lon="20.959826"><ele>508</ele></trkpt>
     <trkpt lat="49.195717" lon="20.959801"><ele>509</ele></trkpt>
@@ -157,7 +158,7 @@
     <trkpt lat="49.194312" lon="20.962280"><ele>517</ele></trkpt>
     <trkpt lat="49.194198" lon="20.961686"><ele>513</ele></trkpt>
     <trkpt lat="49.193884" lon="20.960770"><ele>504</ele></trkpt>
-    <trkpt lat="49.194192" lon="20.960495"><ele>504</ele></trkpt>
+    <trkpt lat="49.193960" lon="20.960673"><ele>504</ele></trkpt>
   </trkseg></trk>
   <trk><name>Liberšar</name><desc>libersar-dubovica</desc><trkseg>
     <trkpt lat="49.134675" lon="20.953399"><ele>418</ele></trkpt>
