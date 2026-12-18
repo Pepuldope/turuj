@@ -166,6 +166,8 @@ export const EN: Record<string, string> = {
   "dá sa autobusom": "reachable by bus",
   "Ďalšie miesta: {n}": "More places: {n}",
   "Viac nižšie": "More below",
+  "na trase": "on the walk",
+  "Na trase uvidíte": "On the way you'll see",
   "Ešte 1 možnosť nižšie": "1 more option below",
   "Ešte {n} možnosti nižšie": "{n} more options below",
   "Ešte {n} možností nižšie": "{n} more options below",
