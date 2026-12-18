@@ -50,6 +50,8 @@ export interface AboutInput {
 export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutInput): string[] {
   const out: string[] = [];
   const loop = trip.route === "okruh";
+  const lead = leadSentences(trip);
+  if (lead) out.push(lead);
   // A castle or show cave a short walk from the car park is a "výlet", not a "túra" (C61).
   const short = isShortVisit(trip.destination.kind, facts?.min ?? trip.duration_min);
 
@@ -72,26 +74,42 @@ export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutIn
   const place: string[] = [];
   // G13: "v oblasti" takes the genitive; the catch-all region has no form, so no sentence.
   const region = trip.region_name ? regionGenitive(trip.region_name) : null;
-  if (region) {
+  // The region sentence is in the lead now (17 Dec 2026); kept here only when the lead has none.
+  if (region && !lead) {
     // F12: no "cieľ leží v chránenom území X": the area came from a region bounding box, not a polygon test (wrong for e.g. Trenčiansky hrad).
     place.push(`Výlet je v oblasti ${region}.`);
   }
   const goal = trip.destination.name.toLowerCase();
   const seen = new Set([goal]);
   const passes: string[] = [];
-  for (const p of detail.pois) {
-    if (p.detour_min !== null || !p.name || p.kind === "obcerstvenie" || p.kind === "ihrisko") continue;
+  const side: string[] = [];
+  // Best known first (pop), so the names people search for come up (17 Dec 2026: more on the first page).
+  const byPop = [...detail.pois].sort((a, b) => (b.pop ?? 0) - (a.pop ?? 0));
+  for (const p of byPop) {
+    if (!p.name || p.kind === "obcerstvenie" || p.kind === "ihrisko") continue;
+    if (p.detour_min !== null) {
+      const k = p.name.toLowerCase();
+      if (p.detour_min <= 30 && side.length < 3 && !seen.has(k) && !(k.length > 3 && (goal.includes(k) || k.includes(goal)))) {
+        seen.add(k);
+        side.push(`${POI_LABEL[p.kind].toLowerCase()} ${p.name}`);
+      }
+      continue;
+    }
     const key = p.name.toLowerCase();
     if (seen.has(key)) continue;
     // G13: the goal itself ("hrad Pajštún" for the goal "Hrad Pajštún") is not on the way to it.
     if (key.length > 3 && (goal.includes(key) || key.includes(goal))) continue;
     seen.add(key);
     passes.push(`${POI_LABEL[p.kind].toLowerCase()} ${p.name}`);
-    if (passes.length === 4) break;
+    if (passes.length === 6) break;
   }
   if (passes.length) place.push(`Po ceste: ${list(passes)}.`);
-  const food = detail.pois.some((p) => p.detour_min === null && (p.kind === "obcerstvenie" || p.kind === "chata"));
-  if (food) place.push("Na trase sa dá aj občerstviť.");
+  if (side.length) place.push(`Kúsok bokom od trasy: ${list(side)}.`);
+  const foodNames = [...new Set(byPop.filter((p) => p.detour_min === null && p.name && (p.kind === "obcerstvenie" || p.kind === "chata")).map((p) => p.name))];
+  if (foodNames.length) place.push(`Na trase sa dá aj občerstviť: ${list(foodNames.slice(0, 3))}${foodNames.length > 3 ? " a ďalšie" : ""}.`);
+  else if (detail.pois.some((p) => p.detour_min === null && (p.kind === "obcerstvenie" || p.kind === "chata"))) place.push("Na trase sa dá aj občerstviť.");
+  const marks = /Po (.+) značke\./.exec(trip.description ?? "");
+  if (marks) place.push(`Ide sa po ${marks[1]} turistickej značke.`);
   if (place.length) out.push(place.join(" "));
 
   // Getting there.
@@ -123,6 +141,43 @@ export function aboutTrip({ trip, detail, town, driveMin, walk: facts }: AboutIn
   if (there.length) out.push(there.join(" "));
 
   return out;
+}
+
+/** What the goal is, by kind, as the lead says it ("vyhliadka", "hrad"…). */
+const KIND_WORD: Record<TripDetail["destination"]["kind"], string> = {
+  vrchol: "vrch",
+  vyhliadka: "vyhliadka",
+  hrad: "hrad",
+  vodopad: "vodopád",
+  pleso: "pleso",
+  jaskyna: "jaskyňa",
+  chata: "chata",
+  roklina: "roklina",
+  ine: "",
+};
+
+/** One honest line per kind on what waits at the goal; nothing that the data can't back. */
+const KIND_LINE: Partial<Record<TripDetail["destination"]["kind"], string>> = {
+  vyhliadka: "Odmenou je výhľad do okolia.",
+  hrad: "Pri hrade si nechajte čas aj na prehliadku.",
+  jaskyna: "Do jaskyne sa chodí na prehliadky v určených časoch, overte si ich pred cestou.",
+  vodopad: "Najviac vody padá na jar a po dažďoch.",
+  chata: "Na chate sa dá oddýchnuť, otváracie hodiny si overte vopred.",
+};
+
+/** The opening sentences: what the goal is, how high, in which area (17 Dec 2026, Peter: the first page needs real information). */
+export function leadSentences(trip: TripDetail): string | null {
+  const d = trip.destination;
+  const word = KIND_WORD[d.kind];
+  const name = d.name;
+  // "Hrad Devín" already says "hrad": no "hrad Hrad Devín".
+  const named = !word || name.toLowerCase().includes(word.slice(0, 4)) ? name : `${word} ${name}`;
+  const region = trip.region_name ? regionGenitive(trip.region_name) : null;
+  const ele = d.ele_m ? ` (${Math.round(d.ele_m)} m n. m.)` : "";
+  const parts = [`Cieľom výletu je ${named}${ele}${region ? ` v oblasti ${region}` : ""}.`];
+  const line = KIND_LINE[d.kind];
+  if (line) parts.push(line);
+  return parts.join(" ");
 }
 
 const MAX_DESCRIPTION = 155;

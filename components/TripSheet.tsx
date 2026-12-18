@@ -268,7 +268,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
         <JsonLd data={trailJsonLd(detail, photo, town, lang, about, lang === "en" ? describeTripEn(trip, detail) : null, loopBack ? null : updated, (trip as { name_osm?: string }).name_osm)} />
         <TrackEvent name="trip_open" data={{ trail: trail.slug }} />
         <TripSeenFlag />
-        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-7 px-4 pt-4 pb-6 max-lg:[&_p]:leading-[1.55] md:max-w-[760px] lg:mx-0 lg:gap-5 lg:w-[460px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain">
+        <div data-trip-col className="mx-auto flex w-full max-w-[640px] flex-col gap-7 px-4 pt-4 pb-6 max-lg:[&_p]:leading-[1.55] md:max-w-[760px] lg:mx-0 lg:gap-5 lg:w-[460px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain">
           <header className="relative -mx-4 -mt-4 flex min-h-[220px] shrink-0 flex-col justify-between sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
             {photo ? (
               <>
@@ -391,7 +391,16 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                     difficulty={trail.difficulty}
                     familyFriendly={trail.family_friendly}
                   />
-                  {description && <p className="text-sm text-[var(--muted)]">{description}</p>}
+                  {/* 17 Dec 2026 (Peter): the first page carries the trip's story, open, for people and search engines; the one-line description only where there is none. */}
+                  {about.length > 0 ? (
+                    <div data-trip-about className="flex flex-col gap-2 text-[15px] leading-relaxed">
+                      {about.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    description && <p className="text-sm text-[var(--muted)]">{description}</p>
+                  )}
                   <TripReviews slug={trail.slug} />
                   <PlanRow slug={trail.slug} />
                   <VisitLink slug={trail.slug} place={trip.variant_of ?? trail.slug} routes={routes.length ? routes.map((r) => r.slug).filter((r) => !r.endsWith(LOOP_SUFFIX)) : [trail.slug]} />
@@ -445,7 +454,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 pois={detail.pois}
                 terrain={{ path: trip.path, marking_runs: trip.marking_runs, route: trip.route, ascent_m: trip.ascent_m, max_ele_m: trip.max_ele_m, difficulty: trail.difficulty, marked_share: trip.marked_share }}
                 familyFriendly={trail.family_friendly}
-                about={about}
+                about={[] /* shown open at the top since 17 Dec 2026, not twice */}
                 region={trail.region_name}
               />
               </>

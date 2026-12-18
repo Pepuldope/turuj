@@ -185,7 +185,7 @@ export function VisitRow({
               26 Nov, in the first card, he had it moved beside the question). */}
           <button type="button" onClick={() => setOpen("hand")} className={`group flex min-h-10 w-full items-center gap-2 rounded-full text-left ${focus}`}>
             <VisitMark done={false} />
-            <span className="min-w-0">{t("Už ste tu boli?")}</span>
+            <span className="min-w-0">{t("Už ste tu niekedy boli?")}</span>
             <span className="ml-auto grid min-h-10 shrink-0 place-items-center rounded-full border border-[var(--accent)] px-4 text-sm font-bold text-[var(--accent)] group-hover:bg-[var(--accent-soft)]">
               {t("Boli sme tu")}
             </span>

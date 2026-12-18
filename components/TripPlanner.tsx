@@ -353,12 +353,13 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   // The plan's four choices, each folded to its current pick (components/PlanStep.tsx).
   // A trip with one route has no route choice: its numbers are plain info and the steps count on.
   const routeChoice = routeCount > 1;
-  // Peter, 2026-11-12: route, stops, access, then Kedy last (the whole day is known there). Without a route
-  // choice the first numbered step is the stops. (Kedy first was tried on 29 Nov 2026 and dropped: without a route
+  // Peter, 2026-11-12: route, then the rest, Kedy last (the whole day is known there). 17 Dec 2026: access before
+  // stops. Without a route choice the first numbered step is access. (Kedy first was tried on 29 Nov 2026 and dropped: without a route
   // you can't know how much of the day the trip takes; Peter may come back to it.)
-  const placesN = routeChoice ? 2 : 1;
-  const accessN = placesN + 1;
-  const whenN = accessN + 1;
+  // Peter, 2026-12-17: how you get there (the car park) comes before the stops, since the car park changes the route.
+  const accessN = routeChoice ? 2 : 1;
+  const placesN = accessN + 1;
+  const whenN = placesN + 1;
   const dayWord = !date ? "…" : date === today ? t("Dnes") : today && date === addDaysIso(today, 1) ? t("Zajtra") : longDay(date, lang);
   const accessSummary = walking
     ? t("Pešo")
@@ -367,8 +368,8 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       : `${t("Autom")} · ${parking ? [parkingTitle(parking.name, t, true), summaryWalk(parking, lang), feeLabel(parking, lang)].filter(Boolean).join(", ") : t("bez parkoviska")}`;
   const steps: StepDef[] = [
     ...(routeChoice ? [{ id: "route", n: 1, title: t("Kadiaľ pôjdete"), open: true, fit: "routes" as const }] : []),
-    { id: "places", n: placesN, title: t("Zastávky a prestávky"), open: !routeChoice, fit: "places" as const },
-    { id: "access", n: accessN, title: t("Ako pôjdete"), fit: "access" as const },
+    { id: "access", n: accessN, title: t("Ako pôjdete"), open: !routeChoice, fit: "access" as const },
+    { id: "places", n: placesN, title: t("Zastávky a prestávky"), fit: "places" as const },
     { id: "when", n: whenN, title: t("Kedy") },
   ];
   // The recap "Pred odchodom skontrolujte": every warning the steps show now, in their own words, each with the step that fixes it.
@@ -442,9 +443,9 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   const stopsWord = t(stops.length === 1 ? "{n} zastávka" : stops.length < 5 ? "{n} zastávky" : "{n} zastávok", { n: stops.length });
 
   return (
-    <div className="flex flex-col gap-5">
+    <div data-plan-root className="flex flex-col gap-5">
       {/* The trip's facts: what it is, how others found it, a shorter way and closures. The choices are in the plan card below. */}
-      <section aria-label={t("Plán výletu")} className={part}>
+      <section data-plan-intro aria-label={t("Plán výletu")} className={part}>
         {intro}
 
         {shared && (
@@ -508,10 +509,12 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
         <h2 className="text-[1.35rem] leading-tight font-bold">{t("Váš plán")}</h2>
         {/* Quiet once there is a start (Peter, 2026-11-11); without one a card asks for it (2026-11-12). Not a step of its
             own: tried 29 Nov 2026, Peter disliked it. */}
-        <PlanStartAsk />
+        <div data-plan-start className="flex flex-col">
+          <PlanStartAsk />
+        </div>
 
         <PlanDayProvider value={planDay}>
-        <PlanStepsProvider steps={steps} resultId="vas-den">
+        <PlanStepsProvider steps={steps} resultId="vas-den" name={trip.name}>
 
         {routeChoice ? (
           routesStep
@@ -530,6 +533,34 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
             {withKids ? ` · ${t("s deťmi")}` : ""}
           </StepInfo>
         )}
+
+        <PlanStep id="access" n={accessN} title={t("Ako pôjdete")} icon={walking ? "walker" : transit ? "bus" : "car"} summary={accessSummary}>
+          <NoStartNote>{t("Bez štartu nepočítame cestu autom ani autobusom.")}</NoStartNote>
+          <TravelSwitch roadMin={roadMin} busTotal={stopTotals[stopChoice] ?? null} busPending={stopsPending} noCar={noCar} noBus={noBus} walkMin={walkThere} walking={walking} onWalk={setOnFoot} />
+          {/* The sub-heading follows the choice (Peter, 2026-11-13, mockup D1): where to park, or where to get off; on foot there is none. */}
+          {!walking && (
+            <h3 className="flex items-center gap-2 text-base font-bold">
+              {transit ? (
+                <>
+                  <span className="text-[var(--accent)]">
+                    <UiIcon name="bus" size={20} />
+                  </span>
+                  {t("Kde vystúpite")}
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true" className="grid h-[18px] w-[18px] place-items-center rounded bg-[var(--accent)] text-[12px] leading-none font-extrabold text-[var(--accent-contrast)]">
+                    P
+                  </span>
+                  {t("Kde zaparkujete")}
+                </>
+              )}
+            </h3>
+          )}
+          {accessMap}
+          {transit ? <StopOptions /> : <ParkingOptions />}
+          {transit && <TransitHandoff plan={plan} />}
+        </PlanStep>
 
         <PlanStep
           id="places"
@@ -562,34 +593,6 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           {placesMap}
           <StopsRow slug={trip.slug} hasPlaces={hasPlaces} loop={!!walkProfile?.loop} lunch={lunch} />
           {places}
-        </PlanStep>
-
-        <PlanStep id="access" n={accessN} title={t("Ako pôjdete")} icon={walking ? "walker" : transit ? "bus" : "car"} summary={accessSummary}>
-          <NoStartNote>{t("Bez štartu nepočítame cestu autom ani autobusom.")}</NoStartNote>
-          <TravelSwitch roadMin={roadMin} busTotal={stopTotals[stopChoice] ?? null} busPending={stopsPending} noCar={noCar} noBus={noBus} walkMin={walkThere} walking={walking} onWalk={setOnFoot} />
-          {/* The sub-heading follows the choice (Peter, 2026-11-13, mockup D1): where to park, or where to get off; on foot there is none. */}
-          {!walking && (
-            <h3 className="flex items-center gap-2 text-base font-bold">
-              {transit ? (
-                <>
-                  <span className="text-[var(--accent)]">
-                    <UiIcon name="bus" size={20} />
-                  </span>
-                  {t("Kde vystúpite")}
-                </>
-              ) : (
-                <>
-                  <span aria-hidden="true" className="grid h-[18px] w-[18px] place-items-center rounded bg-[var(--accent)] text-[12px] leading-none font-extrabold text-[var(--accent-contrast)]">
-                    P
-                  </span>
-                  {t("Kde zaparkujete")}
-                </>
-              )}
-            </h3>
-          )}
-          {accessMap}
-          {transit ? <StopOptions /> : <ParkingOptions />}
-          {transit && <TransitHandoff plan={plan} />}
         </PlanStep>
 
         <PlanStep id="when" n={whenN} title={t("Kedy")} icon="cal" warn={kedy.warn} summary={kedy.summary}>
@@ -666,7 +669,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       </section>
 
       {/* Its own card (Peter, 2026-11-11): navigate, share and the GPX are what you do with a finished plan. Named "Na cestu" since 29 Nov 2026 (share moved next to Save, C247; "Navigácia a zdieľanie" from 26 Nov 2026 (was "Uložiť a navigovať"; saving moved into the day card above). */}
-      <section data-nosnippet aria-label={t("Na cestu")} className={`${part} [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
+      <section data-nosnippet data-plan-extra aria-label={t("Na cestu")} className={`${part} [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer`}>
         <h2 className="text-[1.35rem] leading-tight font-bold">{t("Na cestu")}</h2>
         <TripHandoff nav={<NavHandoff slug={trip.slug} drive={destination} start={start} walkFrom={walkStart} walk={walk} join={trailJoin} />} gpx={gpxAction} />
       </section>
@@ -675,7 +678,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       {/* The "no closure data" box stands alone between the cards, not as a row among the trail's facts. */}
       {children}
 
-      <section aria-label={t("Dobré vedieť pred výletom")} className={part}>
+      <section data-plan-outro aria-label={t("Dobré vedieť pred výletom")} className={part}>
         <h2 className="px-1 text-base font-semibold text-[var(--foreground)]">{t("Dobré vedieť pred výletom")}</h2>
 
         {outro}

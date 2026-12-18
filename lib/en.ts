@@ -949,7 +949,7 @@ export const EN: Record<string, string> = {
   "Boli ste tu": "You were here",
   "naposledy": "last",
   "Upraviť": "Edit",
-  "Už ste tu boli?": "Have you been here?",
+  "Už ste tu niekedy boli?": "Have you ever been here?",
   "Áno, zapísať": "Yes, note it",
   "Vybrali sme trasu z plánu vyššie. Ak ste išli inou, zmeňte ju.": "We picked the route from the plan above. Change it if you took another one.",
   "Odpovedať": "Answer",
@@ -1548,4 +1548,12 @@ export const EN: Record<string, string> = {
   "Hrad Likava je pre rekonštrukciu dlhodobo zatvorený, dátum otvorenia Liptovské múzeum neuvádza.": "Likava Castle is closed for reconstruction for a long time; the Liptov Museum gives no reopening date.",
   "Hrad Ilava slúži od roku 1856 ako väznica a verejnosti nie je prístupný.": "Ilava Castle has been a prison since 1856 and is not open to the public.",
   "Pravidelné prehliadky Géczyovského kaštieľa (Vodného hradu) v Hronseku sa skončili 30. augusta 2026 a termín ďalšej sezóny správca zatiaľ nezverejnil.": "Regular tours of the Géczy Manor (Water Castle) in Hronsek ended on 30 August 2026, and the operator has not yet published the next season's dates.",
+  // Phone plan pages (design 16 Dec 2026).
+  "Naplánovať výlet": "Plan the trip",
+  "Výlet je uložený": "Trip saved",
+  "Kroky plánu": "Plan steps",
+  "Váš deň": "Your day",
+  "Trasa": "Route",
+  "Potiahnite hore": "Pull up",
+  "Zväčšiť alebo zmenšiť mapu": "Make the map bigger or smaller",
 };
