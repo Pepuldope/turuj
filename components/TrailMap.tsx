@@ -405,6 +405,8 @@ export function TrailMap({
   const adoptedRef = useRef(false);
   // The bounds effect has run once since a kept map was adopted.
   const adoptedFitRef = useRef(false);
+  // Until this time (performance.now) the map keeps a route pick's frame: no settling refits.
+  const holdUntilRef = useRef(0);
   const persistRef = useRef(persistKey);
   const networkRef = useRef(network);
   const boundsRef = useRef<BBox | null>(bounds);
@@ -467,7 +469,7 @@ export function TrailMap({
         lastW = w;
         clearTimeout(settle);
         settle = setTimeout(() => {
-          if (boundsRef.current && !centredRef.current) fit(map, boundsRef.current, 0, padRef.current);
+          if (boundsRef.current && !centredRef.current && performance.now() > holdUntilRef.current) fit(map, boundsRef.current, 0, padRef.current);
         }, 180);
       });
       observer.observe(e.el);
@@ -765,6 +767,9 @@ export function TrailMap({
     adoptedFitRef.current = true;
     if (picked?.fit?.length && !centredRef.current) {
       fittedRef.current = true;
+      // Nor any refit right after (the settle below, a width change as the step turns current): their frame differs
+      // from the pick's by a little and the map nudged again after gliding (Peter, 19 Dec 2026 12:55).
+      holdUntilRef.current = performance.now() + 2000;
     } else if (centredRef.current) centreOn(ctx.map, first!.location, first!.context, bounds, 0);
     // A map kept from the route page before keeps gliding (it may still be on its way to this frame), never snaps.
     else fit(ctx.map, bounds, (fittedRef.current || adoptedRef.current) && !reducedMotion() ? 600 : 0, padRef.current);
@@ -776,6 +781,7 @@ export function TrailMap({
     const settle = setTimeout(() => {
       if (touchedRef.current || centredRef.current || !boundsRef.current) return;
       map.resize();
+      if (performance.now() < holdUntilRef.current) return;
       fit(map, boundsRef.current, 0, padRef.current);
     }, 900);
     return () => clearTimeout(settle);
