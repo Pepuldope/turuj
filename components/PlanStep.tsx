@@ -8,7 +8,7 @@ import { UiIcon } from "@/components/UiIcon";
 import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
 import { hasKeptMap, keptMapKey } from "@/lib/keptMap";
-import { landAfterRoutePick, noteStepWhileRouteLoads, pickedAnchor, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
+import { justPickedRoute, landAfterRoutePick, pickedScrollY, noteStepWhileRouteLoads, pickedAnchor, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
 import { markAutoScroll } from "@/lib/motion";
 import { PIN_OPEN } from "@/lib/pinHover";
 import { pluralClass } from "@/lib/closedToday";
@@ -178,6 +178,9 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   useLayoutEffect(() => {
     const anchor = landing ? null : pickedAnchor();
     if (anchor === null) return;
+    // Phone step pages keep the scroll as it was (the page effect doesn't reset it after a pick); measuring the step
+    // here, before the page turns into step pages, threw it down and back (Peter, 19 Dec 2026).
+    if (window.matchMedia("(max-width: 1023.98px)").matches) return;
     const hold = () => {
       const el = document.getElementById("plan-step-route")?.closest("section");
       if (!el) return;
@@ -269,6 +272,8 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   }, [paged]);
   // The page as an attribute of the document: app/globals.css shows only what belongs on it (phones only).
   const first = steps[0]?.id;
+  // This page opened from a route pick: its first step page keeps the scroll (only the first run, not later steps).
+  const pickMount = useRef(justPickedRoute());
   useLayoutEffect(() => {
     const root = document.documentElement;
     if (!paged) {
@@ -284,8 +289,12 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     // until the plan was opened and closed again (Peter, 18 Dec 2026).
     delete root.dataset.mapOpen;
     delete root.dataset.mapDrag;
+    // A new step page opens at its top; a route pick (a new route page on the same step) stays where it was: it jumped
+    // to the top while the map glided, and back down after (Peter, 19 Dec 2026).
+    const stay = pickMount.current ? pickedScrollY() : null;
+    pickMount.current = false;
     markAutoScroll(150);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: stay ?? 0, behavior: "instant" });
     if (page !== "info" && page !== "result") {
       const fit = fitFor(page);
       if (fit) fitOnMap(fit);
@@ -899,10 +908,13 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const foot = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const ro = new ResizeObserver(() => {
+    const measure = () => {
       root.style.setProperty("--plan-head-h", `${head.current?.offsetHeight ?? 0}px`);
       root.style.setProperty("--plan-foot-h", `${foot.current?.offsetHeight ?? 0}px`);
-    });
+    };
+    // At once as well: a new route page drew one frame with the fallback heights, and the map shifted (19 Dec 2026).
+    measure();
+    const ro = new ResizeObserver(measure);
     if (head.current) ro.observe(head.current);
     if (foot.current) ro.observe(foot.current);
     return () => {
@@ -1208,8 +1220,14 @@ const mapMax = () => {
   return Math.max(mapBase(), seen - px("--plan-head-h") - px("--plan-foot-h") - Math.max(tab, 56) - 40);
 };
 const mapBase = () => Math.round(window.innerWidth * 0.6);
+let animOff: ReturnType<typeof setTimeout> | undefined;
 const setMapH = (h: number, drag = false) => {
   const root = document.documentElement;
+  // Only a grow or shrink of the map glides (globals.css data-map-anim); a new route page, whose step turns current a
+  // moment after it mounts, takes its height at once (it shrank and grew back on every route switch, Peter 19 Dec 2026).
+  root.dataset.mapAnim = "";
+  clearTimeout(animOff);
+  animOff = setTimeout(() => delete root.dataset.mapAnim, 400);
   root.style.setProperty("--plan-map-h", `${Math.round(h)}px`);
   if (drag) root.dataset.mapDrag = "";
   else delete root.dataset.mapDrag;

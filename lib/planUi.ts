@@ -5,7 +5,7 @@
 const STAY_MS = 8000;
 
 let openSteps: Record<string, boolean> | null = null;
-let picked: { at: number; from: string; top: number; landed?: boolean; headed?: { from: string; to: string } } | null = null;
+let picked: { at: number; from: string; top: number; y?: number; landed?: boolean; headed?: { from: string; to: string } } | null = null;
 
 /** The provider reports its open steps on every change. */
 export function rememberOpenSteps(open: Record<string, boolean>) {
@@ -14,7 +14,12 @@ export function rememberOpenSteps(open: Record<string, boolean>) {
 
 /** A route was just chosen in the route step (the click that is about to navigate). */
 export function markRoutePicked(from: string, top: number) {
-  picked = { at: Date.now(), from, top };
+  picked = { at: Date.now(), from, top, y: typeof window === "undefined" ? 0 : window.scrollY };
+}
+
+/** The window's scroll at the route pick (null: not right after a pick). Phone step pages put it back on the new page. */
+export function pickedScrollY(): number | null {
+  return justPickedRoute() ? (picked!.y ?? null) : null;
 }
 
 /**
