@@ -443,7 +443,9 @@ export function TrailMap({
       const map = e.map;
       // The map sits in flex/sticky containers whose size can change: keep the
       // requested area in view rather than whatever zoom fit the old size.
-      let firstResize = true;
+      // A kept map was sized on adoption already: its first call is a real change (the step turning current), not the
+      // initial size, and skipping it left a small canvas in a bigger box (19 Dec 2026).
+      let firstResize = !adoptedRef.current;
       // A phone step's map grows and shrinks over many frames (the pull tab, Peter 17 Dec 2026). Refitting it on each
       // frame re-zoomed it with fresh tiles and it blinked; a plain resize cleared the canvas for a frame. Now a height
       // change keeps the zoom and the centre and draws at once (redraw), with no blank frame; only a new width (a turned

@@ -708,7 +708,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       // The day map ("Priebeh dňa") has no hover at all.
       hover={!day}
       ariaLabel={t("Mapa trasy")}
-      persistKey={keptMapKey(placeKey, focusProp)}
+      // The first page's map (allColours) keeps its own: sharing the route step's key, it took the kept map on the next route
+      // page and the step map started blank, so a route switch blinked instead of gliding (Peter, 19 Dec 2026).
+      persistKey={keptMapKey(placeKey, allColours ? "info" : focusProp)}
     />
   );
 }

@@ -899,10 +899,13 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const foot = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const ro = new ResizeObserver(() => {
+    const measure = () => {
       root.style.setProperty("--plan-head-h", `${head.current?.offsetHeight ?? 0}px`);
       root.style.setProperty("--plan-foot-h", `${foot.current?.offsetHeight ?? 0}px`);
-    });
+    };
+    // At once as well: a new route page drew one frame with the fallback heights, and the map shifted (19 Dec 2026).
+    measure();
+    const ro = new ResizeObserver(measure);
     if (head.current) ro.observe(head.current);
     if (foot.current) ro.observe(foot.current);
     return () => {
@@ -1208,8 +1211,14 @@ const mapMax = () => {
   return Math.max(mapBase(), seen - px("--plan-head-h") - px("--plan-foot-h") - Math.max(tab, 56) - 40);
 };
 const mapBase = () => Math.round(window.innerWidth * 0.6);
+let animOff: ReturnType<typeof setTimeout> | undefined;
 const setMapH = (h: number, drag = false) => {
   const root = document.documentElement;
+  // Only a grow or shrink of the map glides (globals.css data-map-anim); a new route page, whose step turns current a
+  // moment after it mounts, takes its height at once (it shrank and grew back on every route switch, Peter 19 Dec 2026).
+  root.dataset.mapAnim = "";
+  clearTimeout(animOff);
+  animOff = setTimeout(() => delete root.dataset.mapAnim, 400);
   root.style.setProperty("--plan-map-h", `${Math.round(h)}px`);
   if (drag) root.dataset.mapDrag = "";
   else delete root.dataset.mapDrag;

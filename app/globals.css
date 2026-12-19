@@ -1391,6 +1391,8 @@ textarea::placeholder {
   }
   [data-step-current] [data-step-map] > .step-map-box {
     height: var(--plan-map-h, 60vw) !important;
+  }
+  html[data-map-anim] [data-step-current] [data-step-map] > .step-map-box {
     transition: height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   html[data-map-drag] [data-step-current] [data-step-map] > .step-map-box {
