@@ -615,10 +615,11 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       const pts: LatLng[] = [];
       const corners = (b: BBox | null) => b && pts.push(b.sw, b.ne);
       if (f === "routes") {
-        // Every route of the place, so it opens centred on all of them (Peter, 16 Dec 2026).
+        // This page's route: the main one when a trip opens, the picked one after a pick (Peter, 19 Dec 2026: "I don't
+        // like how it looks zoomed out on all the routes"; replaces 16 Dec's frame round every route). The same box a
+        // route pick glides to (onSelectTrail, RouteRows), so the new page doesn't jump.
         corners(trail.bbox);
-        for (const o of others) for (const [lat, lon] of o.points) pts.push({ lat, lon });
-        if (goal) pts.push(goal);
+        if (pts.length === 0 && goal) pts.push(goal);
       } else if (f === "day") {
         // Only your day: the picked route's own line and the walk from the car, not the place's box with the
         // other routes in it (Peter, 17 Nov, C187: frame tight round the walk).
@@ -650,24 +651,16 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       const box = { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } };
       // The day map is framed tight round the walk (C187): its margins (room for the walker's pill on top) are the
       // map's fit padding, and the time labels move to the side of their pin that has room (TrailMap).
-      if (f !== "routes") return box;
-      // The same set of routes seen from another route's page frames to nearly the same box: rounded outwards
-      // (about 100 m) so opening another route doesn't glide the map back out to the whole set.
-      const r = 1000;
-      return {
-        sw: { lat: Math.floor(box.sw.lat * r) / r, lon: Math.floor(box.sw.lon * r) / r },
-        ne: { lat: Math.ceil(box.ne.lat * r) / r, lon: Math.ceil(box.ne.lon * r) / r },
-      };
+      return box;
     },
-    [trail.bbox, others, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
+    [trail.bbox, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
   );
   const focusBounds = useMemo(() => (focus ? boundsFor(focus) : null), [focus, boundsFor]);
   // Right after a route was picked in the plan (this is that route's page): fit that route, not the whole set (lib/planUi.ts).
   const [routePicked] = useState(() => justPickedRoute());
   const pickedBounds = useMemo<BBox | null>(() => {
     if (!routePicked || !(focusProp === "routes" || (!focusProp && !asked))) return null;
-    const pts: LatLng[] = trail.bbox ? [trail.bbox.sw, trail.bbox.ne] : [];
-    if (goal) pts.push(goal);
+    const pts: LatLng[] = trail.bbox ? [trail.bbox.sw, trail.bbox.ne] : goal ? [goal] : [];
     if (pts.length === 0) return null;
     const lats = pts.map((p) => p.lat);
     const lons = pts.map((p) => p.lon);

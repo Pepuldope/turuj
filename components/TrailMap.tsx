@@ -754,7 +754,8 @@ export function TrailMap({
     const first = openOnRef.current;
     centredRef.current = !fittedRef.current && !!first;
     if (centredRef.current) centreOn(ctx.map, first!.location, first!.context, bounds, 0);
-    else fit(ctx.map, bounds, fittedRef.current && !reducedMotion() ? 600 : 0, padRef.current);
+    // A map kept from the route page before keeps gliding (it may still be on its way to this frame), never snaps.
+    else fit(ctx.map, bounds, (fittedRef.current || adoptedRef.current) && !reducedMotion() ? 600 : 0, padRef.current);
     fittedRef.current = true;
     // The slot can still be settling (a wider layout, a gliding start): once it has, size the map to it and frame the
     // area again, unless the visitor already took the map in hand.
@@ -958,13 +959,10 @@ export function TrailMap({
       if (points?.length) {
         const lons = points.map((p) => p.lon);
         const lats = points.map((p) => p.lat);
-        map.fitBounds(
-          [
-            [Math.min(...lons), Math.min(...lats)],
-            [Math.max(...lons), Math.max(...lats)],
-          ],
-          { padding: 40, maxZoom: CENTRE_MAX_ZOOM, duration }
-        );
+        // The same padding and zoom limit as the page's own fit, so the next route page lands on this very frame and
+        // doesn't jump to correct it (Peter, 19 Dec 2026).
+        fit(map, { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } }, duration, padRef.current);
+        touchedRef.current = false;
         return;
       }
       for (const m of liveRef.current.markers) if (m.getPopup()?.isOpen()) m.togglePopup();
