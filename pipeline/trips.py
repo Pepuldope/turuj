@@ -1343,10 +1343,11 @@ class TripBuilder:
         # into the valley (Kamzík: every sketch went down to Železná studnička and back).
         reach = t.get("top_poi_m", 1500) if self._top_now else t.get("place_poi_m", 3500)
         water = None if self._top_now else getattr(g, "edge_water", None)
-        pois = []
+        pois, seen_osm = [], set()
         for kind, f in self.osm.destinations:
-            if f.osm == dest["osm"] or not f.name or f.name in exclude:
-                continue
+            if f.osm == dest["osm"] or not f.name or f.name in exclude or f.osm in seen_osm:
+                continue  # a place in `include:` is listed twice: one sight
+            seen_osm.add(f.osm)
             d = haversine(dest["lat"], dest["lon"], f.lat, f.lon)
             if d > reach or d < 150:
                 continue
