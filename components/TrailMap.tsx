@@ -403,6 +403,8 @@ export function TrailMap({
   // The map came from the last page of this place: it is already placed, and a focus request made just before
   // (the route pick) was answered by that page's map.
   const adoptedRef = useRef(false);
+  // The bounds effect has run once since a kept map was adopted.
+  const adoptedFitRef = useRef(false);
   const persistRef = useRef(persistKey);
   const networkRef = useRef(network);
   const boundsRef = useRef<BBox | null>(bounds);
@@ -755,7 +757,15 @@ export function TrailMap({
     // A step map opened after a parking was picked starts centred on it.
     const first = openOnRef.current;
     centredRef.current = !fittedRef.current && !!first;
-    if (centredRef.current) centreOn(ctx.map, first!.location, first!.context, bounds, 0);
+    // A route pick (focusOnMap with a box) already set the kept map gliding to this route, measured at its full size.
+    // The new route page mounts its step a moment before it is the current one, with a smaller box: fitting then
+    // zoomed out and the next resize snapped back in, so a route switch jumped where a car park pick (same page, no
+    // remount) glides once (Peter, 19 Dec 2026). The pick's glide stands; later resizes keep the frame.
+    const picked = adoptedRef.current && !adoptedFitRef.current ? recentFocus(1500) : null;
+    adoptedFitRef.current = true;
+    if (picked?.fit?.length && !centredRef.current) {
+      fittedRef.current = true;
+    } else if (centredRef.current) centreOn(ctx.map, first!.location, first!.context, bounds, 0);
     // A map kept from the route page before keeps gliding (it may still be on its way to this frame), never snaps.
     else fit(ctx.map, bounds, (fittedRef.current || adoptedRef.current) && !reducedMotion() ? 600 : 0, padRef.current);
     fittedRef.current = true;
