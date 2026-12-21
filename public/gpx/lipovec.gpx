@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Lipovec (Svatý Štěpán)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Lipovec (Svatý Štěpán)</name><desc>lipovec</desc><trkseg>
+  <metadata><name>Lipovec (Horné Srnie)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Lipovec (Horné Srnie)</name><desc>lipovec</desc><trkseg>
     <trkpt lat="48.989683" lon="18.095944"><ele>261</ele></trkpt>
     <trkpt lat="48.989741" lon="18.096021"><ele>260</ele></trkpt>
     <trkpt lat="48.989826" lon="18.095959"><ele>261</ele></trkpt>
@@ -190,7 +190,7 @@
     <trkpt lat="48.989741" lon="18.096021"><ele>260</ele></trkpt>
     <trkpt lat="48.989683" lon="18.095944"><ele>261</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Lipovec (Svatý Štěpán)</name><desc>lipovec-horna-suca-bojkova</desc><trkseg>
+  <trk><name>Lipovec (Horné Srnie)</name><desc>lipovec-horna-suca-bojkova</desc><trkseg>
     <trkpt lat="49.003097" lon="17.941857"><ele>401</ele></trkpt>
     <trkpt lat="49.002986" lon="17.942484"><ele>400</ele></trkpt>
     <trkpt lat="49.002717" lon="17.943073"><ele>398</ele></trkpt>

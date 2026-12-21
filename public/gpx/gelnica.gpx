@@ -2,6 +2,13 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrad Gelnica</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrad Gelnica</name><desc>gelnica</desc><trkseg>
+    <trkpt lat="48.853968" lon="20.938951"><ele>349</ele></trkpt>
+    <trkpt lat="48.853791" lon="20.939135"><ele>347</ele></trkpt>
+    <trkpt lat="48.853736" lon="20.939128"><ele>348</ele></trkpt>
+    <trkpt lat="48.853364" lon="20.938794"><ele>350</ele></trkpt>
+    <trkpt lat="48.853171" lon="20.938499"><ele>350</ele></trkpt>
+    <trkpt lat="48.853141" lon="20.938412"><ele>350</ele></trkpt>
+    <trkpt lat="48.853168" lon="20.938256"><ele>351</ele></trkpt>
     <trkpt lat="48.853261" lon="20.938099"><ele>353</ele></trkpt>
     <trkpt lat="48.853524" lon="20.937801"><ele>352</ele></trkpt>
     <trkpt lat="48.853486" lon="20.937707"><ele>352</ele></trkpt>
@@ -45,6 +52,13 @@
     <trkpt lat="48.853486" lon="20.937707"><ele>352</ele></trkpt>
     <trkpt lat="48.853524" lon="20.937801"><ele>352</ele></trkpt>
     <trkpt lat="48.853261" lon="20.938099"><ele>353</ele></trkpt>
+    <trkpt lat="48.853168" lon="20.938256"><ele>351</ele></trkpt>
+    <trkpt lat="48.853141" lon="20.938412"><ele>350</ele></trkpt>
+    <trkpt lat="48.853171" lon="20.938499"><ele>350</ele></trkpt>
+    <trkpt lat="48.853364" lon="20.938794"><ele>350</ele></trkpt>
+    <trkpt lat="48.853736" lon="20.939128"><ele>348</ele></trkpt>
+    <trkpt lat="48.853791" lon="20.939135"><ele>347</ele></trkpt>
+    <trkpt lat="48.853968" lon="20.938951"><ele>349</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Gelnica</name><desc>gelnica-turzov</desc><trkseg>
     <trkpt lat="48.861095" lon="20.905194"><ele>483</ele></trkpt>

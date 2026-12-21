@@ -2,8 +2,8 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Kopanica (Krasňany)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Kopanica (Krasňany)</name><desc>kopanica-krasnany-bus</desc><trkseg>
-    <trkpt lat="49.182576" lon="18.869521"><ele>361</ele></trkpt>
-    <trkpt lat="49.182615" lon="18.869359"><ele>359</ele></trkpt>
+    <trkpt lat="49.182589" lon="18.869449"><ele>361</ele></trkpt>
+    <trkpt lat="49.182586" lon="18.869337"><ele>359</ele></trkpt>
     <trkpt lat="49.182165" lon="18.868927"><ele>359</ele></trkpt>
     <trkpt lat="49.181962" lon="18.869386"><ele>361</ele></trkpt>
     <trkpt lat="49.181942" lon="18.869556"><ele>361</ele></trkpt>
@@ -257,7 +257,7 @@
     <trkpt lat="49.181942" lon="18.869556"><ele>361</ele></trkpt>
     <trkpt lat="49.181962" lon="18.869386"><ele>361</ele></trkpt>
     <trkpt lat="49.182165" lon="18.868927"><ele>359</ele></trkpt>
-    <trkpt lat="49.182615" lon="18.869359"><ele>359</ele></trkpt>
-    <trkpt lat="49.182576" lon="18.869521"><ele>361</ele></trkpt>
+    <trkpt lat="49.182586" lon="18.869337"><ele>359</ele></trkpt>
+    <trkpt lat="49.182589" lon="18.869449"><ele>361</ele></trkpt>
   </trkseg></trk>
 </gpx>

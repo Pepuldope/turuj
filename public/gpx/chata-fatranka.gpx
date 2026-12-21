@@ -234,8 +234,8 @@
     <trkpt lat="49.195221" lon="18.908416"><ele>604</ele></trkpt>
   </trkseg></trk>
   <trk><name>Chata Fatranka</name><desc>chata-fatranka-strecno-zel-stanica</desc><trkseg>
-    <trkpt lat="49.182576" lon="18.869521"><ele>361</ele></trkpt>
-    <trkpt lat="49.182615" lon="18.869359"><ele>359</ele></trkpt>
+    <trkpt lat="49.182589" lon="18.869449"><ele>361</ele></trkpt>
+    <trkpt lat="49.182586" lon="18.869337"><ele>359</ele></trkpt>
     <trkpt lat="49.182165" lon="18.868927"><ele>359</ele></trkpt>
     <trkpt lat="49.181962" lon="18.869386"><ele>361</ele></trkpt>
     <trkpt lat="49.181942" lon="18.869556"><ele>361</ele></trkpt>
@@ -369,7 +369,7 @@
     <trkpt lat="49.181942" lon="18.869556"><ele>361</ele></trkpt>
     <trkpt lat="49.181962" lon="18.869386"><ele>361</ele></trkpt>
     <trkpt lat="49.182165" lon="18.868927"><ele>359</ele></trkpt>
-    <trkpt lat="49.182615" lon="18.869359"><ele>359</ele></trkpt>
-    <trkpt lat="49.182576" lon="18.869521"><ele>361</ele></trkpt>
+    <trkpt lat="49.182586" lon="18.869337"><ele>359</ele></trkpt>
+    <trkpt lat="49.182589" lon="18.869449"><ele>361</ele></trkpt>
   </trkseg></trk>
 </gpx>
