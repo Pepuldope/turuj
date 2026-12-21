@@ -12,6 +12,43 @@
     }
    ]
   },
+  "node/1347271874": {
+   "name": "Tri tably",
+   "kind": "vrchol",
+   "files": [
+    {
+     "file": "Sninský kameň (v zime) 001.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Sninsk%C3%BD_kame%C5%88_%28v_zime%29_001.jpg/500px-Sninsk%C3%BD_kame%C5%88_%28v_zime%29_001.jpg"
+    },
+    {
+     "file": "Sninský kameň (v zime) 072.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Sninsk%C3%BD_kame%C5%88_%28v_zime%29_072.jpg/500px-Sninsk%C3%BD_kame%C5%88_%28v_zime%29_072.jpg"
+    },
+    {
+     "file": "Sninský kameň (v zime) 058.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sninsk%C3%BD_kame%C5%88_%28v_zime%29_058.jpg/500px-Sninsk%C3%BD_kame%C5%88_%28v_zime%29_058.jpg"
+    }
+   ]
+  },
+  "node/1383463406": {
+   "name": "Rozhľadňa Rozbehy",
+   "kind": "vyhliadka",
+   "files": [
+    {
+     "file": "Cerová Rozbehy vyhliadka 02.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Cerov%C3%A1_Rozbehy_vyhliadka_02.jpg/500px-Cerov%C3%A1_Rozbehy_vyhliadka_02.jpg"
+    },
+    {
+     "file": "Rozbehy značka.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Rozbehy_zna%C4%8Dka.jpg/500px-Rozbehy_zna%C4%8Dka.jpg"
+    }
+   ]
+  },
   "node/2017411459": {
    "name": "Zbojnícka bašta",
    "kind": "vyhliadka",
@@ -20,6 +57,17 @@
      "file": "Zbojnícka bašta a základná škola - panoramio.jpg",
      "via": "near",
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Zbojn%C3%ADcka_ba%C5%A1ta_a_z%C3%A1kladn%C3%A1_%C5%A1kola_-_panoramio.jpg/500px-Zbojn%C3%ADcka_ba%C5%A1ta_a_z%C3%A1kladn%C3%A1_%C5%A1kola_-_panoramio.jpg"
+    }
+   ]
+  },
+  "node/2461743627": {
+   "name": "Diel",
+   "kind": "vrchol",
+   "files": [
+    {
+     "file": "Tunel Diel Nosický most 2019a.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tunel_Diel_Nosick%C3%BD_most_2019a.jpg/500px-Tunel_Diel_Nosick%C3%BD_most_2019a.jpg"
     }
    ]
   },
@@ -44,10 +92,26 @@
     }
    ]
   },
+  "node/4400008530": {
+   "name": "Prameň Hlbokô",
+   "kind": "vyhliadka",
+   "files": [
+    {
+     "file": "Jánská dolina, Nízké Tatry, Liptovský Ján, Slovensko 05.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/J%C3%A1nsk%C3%A1_dolina%2C_N%C3%ADzk%C3%A9_Tatry%2C_Liptovsk%C3%BD_J%C3%A1n%2C_Slovensko_05.jpg/500px-J%C3%A1nsk%C3%A1_dolina%2C_N%C3%ADzk%C3%A9_Tatry%2C_Liptovsk%C3%BD_J%C3%A1n%2C_Slovensko_05.jpg"
+    }
+   ]
+  },
   "node/519265048": {
    "name": "Skalka",
    "kind": "vrchol",
    "files": [
+    {
+     "file": "Skalka v pohybe - panoramio.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Skalka_v_pohybe_-_panoramio.jpg/500px-Skalka_v_pohybe_-_panoramio.jpg"
+    },
     {
      "file": "Perina krahulských jedlí - panoramio.jpg",
      "via": "category",
@@ -65,20 +129,30 @@
    "kind": "vrchol",
    "files": [
     {
+     "file": "Kopa, les.jpg",
+     "via": "near",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Kopa%2C_les.jpg/500px-Kopa%2C_les.jpg"
+    },
+    {
      "file": "Horná lúka, sever.jpg",
      "via": "category",
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Horn%C3%A1_l%C3%BAka%2C_sever.jpg/500px-Horn%C3%A1_l%C3%BAka%2C_sever.jpg"
     }
    ]
   },
-  "node/5998062059": {
-   "name": "Horná kaskáda",
+  "node/705859072": {
+   "name": "Dolný Hájsky vodopád",
    "kind": "vodopad",
    "files": [
     {
-     "file": "Malý Kyseľ.jpg",
+     "file": "Hajske vodopady2.jpg",
      "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Mal%C3%BD_Kyse%C4%BE.jpg/500px-Mal%C3%BD_Kyse%C4%BE.jpg"
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Hajske_vodopady2.jpg/500px-Hajske_vodopady2.jpg"
+    },
+    {
+     "file": "Hajske vodopady.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Hajske_vodopady.jpg/500px-Hajske_vodopady.jpg"
     }
    ]
   },
@@ -135,14 +209,14 @@
     }
    ]
   },
-  "way/593444098": {
-   "name": "Stratenská dolina",
-   "kind": "roklina",
+  "way/127867908": {
+   "name": "Inovecká chata",
+   "kind": "chata",
    "files": [
     {
-     "file": "Stratená1.JPG",
+     "file": "Chata pod Inovcom - panoramio.jpg",
      "via": "area",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Straten%C3%A11.JPG/500px-Straten%C3%A11.JPG"
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Chata_pod_Inovcom_-_panoramio.jpg/500px-Chata_pod_Inovcom_-_panoramio.jpg"
     }
    ]
   }
