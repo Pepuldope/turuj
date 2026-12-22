@@ -31,7 +31,7 @@ export default function DisclaimerPage() {
           The avalanche forecast in winter on <a href="https://laviny.sk">laviny.sk</a>.
         </li>
         <li>
-          In mountain areas, sign in to the trip log, for example in the <a href="https://app.hzs.sk">HZS app</a>.
+          In mountain areas, log your hike in a trip log, for example in the <a href="https://app.hzs.sk">HZS app</a>.
         </li>
         <li>Parking and public transport. Car park data comes from OpenStreetMap and may be out of date.</li>
       </ul>

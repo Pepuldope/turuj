@@ -28,8 +28,8 @@ export default function HowItWorksPage() {
 
       <h2>2. Find a trip that suits you</h2>
       <p>
-        Search by goal: a peak, castle, waterfall, mountain lake, cave, gorge, viewpoint or mountain hut. Turn on “With
-        children?” for easier routes and longer walking times. The map shows every trip at once. Larger towns also have
+        Search by goal: a peak, castle, waterfall, mountain lake, cave, gorge, viewpoint or mountain hut. Turn on “Bringing
+        kids?” for easier routes and longer walking times. The map shows every trip at once. Larger towns also have
         a page of <LangLink href="/vylety-z">trips around the town</LangLink>.
       </p>
 
