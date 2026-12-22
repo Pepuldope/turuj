@@ -26,6 +26,9 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     /// Returns "granted" with the number planned, or "denied" when notifications are off for Túruj.
     func set(group: String, items: [[String: Any]], done: @escaping ([String: Any]) -> Void) {
         center.requestAuthorization(options: [.alert, .sound]) { [center] granted, _ in
+            #if DEBUG
+            print("TURUJ reminders.set group=\(group) items=\(items.count) granted=\(granted) fast=\(ProcessInfo.processInfo.arguments.contains("-fastReminders"))")
+            #endif
             guard granted else { return DispatchQueue.main.async { done(["permission": "denied", "planned": 0]) } }
             center.getPendingNotificationRequests { pending in
                 let old = pending.map(\.identifier).filter { $0.hasPrefix(group + "|") }
@@ -33,9 +36,19 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                 var planned = 0
                 let now = Date().timeIntervalSince1970
                 for item in items {
-                    guard let kind = item["kind"] as? String, let at = item["at"] as? Double, let title = item["title"] as? String else { continue }
+                    guard let kind = item["kind"] as? String, let at = (item["at"] as? NSNumber)?.doubleValue, let title = item["title"] as? String else {
+                        #if DEBUG
+                        print("TURUJ reminder skipped, bad item: \(item)")
+                        #endif
+                        continue
+                    }
                     var seconds = at / 1000 - now
-                    guard seconds > 1 else { continue }
+                    guard seconds > 1 else {
+                        #if DEBUG
+                        print("TURUJ reminder \(kind) skipped: its time has passed")
+                        #endif
+                        continue
+                    }
                     #if DEBUG
                     // Testing from Xcode without waiting hours: with "-fastReminders" in the scheme's launch arguments,
                     // every reminder comes 20 s after it is set (the next one 20 s later). Never in a release build.
@@ -48,7 +61,12 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                     content.threadIdentifier = group
                     content.userInfo = ["url": item["url"] as? String ?? "/ulozene"]
                     let request = UNNotificationRequest(identifier: Self.id(group, kind), content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
-                    center.add(request)
+                    let delay = Int(seconds)
+                    center.add(request) { error in
+                        #if DEBUG
+                        print("TURUJ reminder \(kind) in \(delay) s: \(error.map { "FAILED \($0)" } ?? "planned")")
+                        #endif
+                    }
                     planned += 1
                 }
                 DispatchQueue.main.async { done(["permission": "granted", "planned": planned]) }
