@@ -9,6 +9,8 @@ import XCTest
 ///   xcodebuild test -project ios/Turuj.xcodeproj -scheme Turuj -destination 'platform=iOS Simulator,name=iPhone 17'
 /// Another address: TEST_RUNNER_TURUJ_SITE=http://localhost:3000 in front of the command.
 final class WalkFlowTests: XCTestCase {
+    /// Same as Bridge.recordingOn in the app (a UI test cannot see the app's code): walk recording is off in 1.0.
+    static let recordingInThisVersion = false
     private let app = XCUIApplication()
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var site: String { ProcessInfo.processInfo.environment["TURUJ_SITE"] ?? "http://localhost:3210" }
@@ -133,6 +135,12 @@ final class WalkFlowTests: XCTestCase {
             XCTAssertTrue(text("Pripomienky sú zapnuté").waitForExistence(timeout: 90), "the reminder did not open the trail screen")
         }
         XCTAssertTrue(reminded, "no reminder could be tried at this hour (both the evening and the walk reminders were unavailable)")
+
+        // 1.0 has no walk recording (Peter 22 Dec 2026; Bridge.recordingOn in the app): the trail screen offers none.
+        guard Self.recordingInThisVersion else {
+            XCTAssertFalse(button("Spustiť záznam").exists, "1.0 should not offer walk recording")
+            return
+        }
 
         // 6. Record the walk while the phone moves along it, part of the time with Túruj in the background.
         tap(button("Spustiť záznam"), "Spustiť záznam")

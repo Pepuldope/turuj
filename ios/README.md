@@ -2,7 +2,7 @@
 
 The app shows the pages of turuj.sk in its own window and adds what a browser tab can't do:
 
-- **Záznam trasy.** The walk is recorded with the phone locked or the app in the background, kept on the phone, and saved as a GPX file through iPhone's share sheet.
+- **Záznam trasy (OFF in 1.0, back in 1.1).** Switched off by `Bridge.recordingOn = false` (Peter 22 Dec 2026: launch with only what is sure to work); the pages hide it unless `window.TurujApp.features` has `"track"`. To bring it back: set `recordingOn = true`, put `location` back under `UIBackgroundModes` in `Info.plist`, set `recordingInThisVersion = true` in `WalkFlowTests`, and restore the /sukromie lines. When on, the walk is recorded with the phone locked or the app in the background, kept on the phone, and saved as a GPX file through iPhone's share sheet.
 - **Reminders without signal.** "Kedy sa otočiť", "pred západom slnka" and the evening-before reminder are planned on the phone itself, so they come at their time with no connection. A tap opens the trip.
 - **Saved trips without signal**, as in the home-screen web app: the site's service worker runs in the app because the web view is bound to `turuj.sk` (`WKAppBoundDomains`).
 
@@ -53,7 +53,7 @@ Nothing here has run on a real iPhone or been uploaded. Still to do, most of it 
 5. **Sign-in.** Google sign-in is hidden in the app: Google refuses it inside an app's window, and Apple asks for Sign in with Apple wherever Google is offered (guideline 4.8). People sign in with their e-mail. Bringing Google back means the system sign-in sheet plus Sign in with Apple, on the app and the server.
 6. **Privacy.** Check `Turuj/PrivacyInfo.xcprivacy` and the App Store "App Privacy" answers against `/sukromie`, and add the recorded walk (kept on the phone only) and the on-phone reminders to `/sukromie`.
 7. **Listing.** Name, subtitle, keywords and description drafts are in the research repo (`reports/21-pwa-and-app-store.md` §9.3). Screenshots at 1206×2622 can come from the UI test's attachments.
-8. **Review notes.** Say what is native (recording with the phone locked, on-phone reminders), why location runs in the background (only while the walker has recording on), and that no account is needed.
+8. **Review notes.** Say what is native in 1.0 (reminders planned on the phone, which arrive without signal; saved trips open without signal), that location is used only while the app is open, and that no account is needed.
 
 ## Known limits
 

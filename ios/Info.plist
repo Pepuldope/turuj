@@ -8,14 +8,10 @@
 	<array>
 		<string>turuj.sk</string>
 	</array>
-	<!-- Asked when the walker opens the trail screen or starts recording the walk. -->
+	<!-- Asked when the walker opens the trail screen or looks for trips near them. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta. Keď si zapnete záznam trasy, zapisuje ju aj so zamknutým mobilom.</string>
-	<!-- The walk is recorded with the phone locked, only while the walker has recording switched on. -->
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>location</string>
-	</array>
+	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta.</string>
+	<!-- 1.0 has no walk recording, so no location with the phone locked (UIBackgroundModes location comes back with it in 1.1, see Bridge.recordingOn). -->
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
