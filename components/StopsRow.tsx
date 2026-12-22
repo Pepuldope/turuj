@@ -33,8 +33,9 @@ function FoodChip({ f, onPick }: { f: LunchPick["foods"][number]; onPick: () => 
 
 /** The lunch break's choices, worked out by the planner from the day's times. */
 export interface LunchPick {
-  /** Half hours during the walk ("12:30"). */
-  times: string[];
+  /** The walk's first and last minute ("09:10", "14:40"): lunch fits between them. */
+  from: string;
+  to: string;
   /** When the walk reaches the goal: lunch's default. */
   goalTime: string;
   /** Food places or huts the walk passes around lunch, nearest in time first. */
@@ -118,35 +119,6 @@ export function StopsRow({
             : t("Zastávky predĺžia deň o {t}, časy aj obrázok dňa nižšie ich už rátajú.", { t: formatDurationShort(minutes) })}
       </p>
     </div>
-  );
-}
-
-/** When to eat: at the goal (default) or a half hour during the walk. */
-export function LunchTime({ lunch, at, onPick }: { lunch: LunchPick; at: string | undefined; onPick: (at: string | undefined) => void }) {
-  const t = useT();
-  return (
-    // The pill shows the choice at 13 px; the phone's own picker sits on top, invisible, at 16 px, because
-    // iPhone Safari zooms the page into any field with smaller text.
-    <span className="relative inline-flex h-7 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] pr-6 pl-2.5 text-[13px] font-semibold text-[var(--foreground)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--accent)]">
-      <span aria-hidden>{at ?? t("na cieli {t}", { t: lunch.goalTime })}</span>
-      <select
-        value={at ?? ""}
-        onChange={(e) => onPick(e.target.value || undefined)}
-        aria-label={t("Kedy obed")}
-        className="absolute inset-0 h-full w-full cursor-pointer appearance-none text-base opacity-0"
-      >
-        <option value="">{t("na cieli {t}", { t: lunch.goalTime })}</option>
-        {at && !lunch.times.includes(at) && <option value={at}>{at}</option>}
-        {lunch.times.map((time) => (
-          <option key={time} value={time}>
-            {time}
-          </option>
-        ))}
-      </select>
-      <span aria-hidden className="pointer-events-none absolute right-2 text-[10px] text-[var(--muted)]">
-        ▼
-      </span>
-    </span>
   );
 }
 

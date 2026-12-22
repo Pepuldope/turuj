@@ -41,6 +41,7 @@ import { GoalStayRow } from "@/components/GoalStayRow";
 import { SunArc } from "@/components/SunArc";
 import { DayMapLegend } from "@/components/DayMapLegend";
 import { goalTime, trailColours } from "@/lib/dayClock";
+import { clockMin, walkPosition } from "@/lib/lunch";
 import { usePublishDay } from "@/lib/usePublishDay";
 import { useTripAccess } from "@/components/TripAccess";
 import { useTripWeather } from "@/components/WeatherBlock";
@@ -176,17 +177,18 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
     if (!walkProfile) return null;
     const goalAt = walkProfile.points[walkProfile.goalIndex].at;
     if (!lunchTime || hikeStartMs === null) return goalAt;
-    const [h, m] = lunchTime.split(":").map(Number);
-    const [sh, sm] = formatTime(new Date(hikeStartMs)).split(":").map(Number);
-    const elapsed = h * 60 + m - (sh * 60 + sm);
-    // Time already spent at the stops before it.
-    const before = stops
-      .filter((s) => s.id !== LUNCH.id)
-      .reduce((sum, s) => {
-        const place = walkProfile.places?.find((p) => p.id === s.id);
-        return place && place.out * walkOnlyMin < elapsed ? sum + s.min : sum;
-      }, goalAt * walkOnlyMin < elapsed ? stayMin : 0);
-    return Math.min(1, Math.max(0, (elapsed - before) / walkOnlyMin));
+    const elapsed = clockMin(lunchTime) - clockMin(formatTime(new Date(hikeStartMs)));
+    // The other pauses of the day: time spent at the ones before it doesn't move the walk on.
+    const others = stops.flatMap((s) => {
+      const place = s.id === LUNCH.id ? undefined : walkProfile.places?.find((p) => p.id === s.id);
+      if (!place) return [];
+      const way = place.back === null ? "tam" : (s.way ?? "tam");
+      return [
+        ...(way !== "spat" ? [{ at: place.out, min: s.min }] : []),
+        ...(way !== "tam" && place.back !== null ? [{ at: place.back, min: s.min }] : []),
+      ];
+    });
+    return walkPosition(elapsed, walkOnlyMin, [{ at: goalAt, min: stayMin }, ...others]);
   }, [walkProfile, lunchTime, hikeStartMs, stops, walkOnlyMin, stayMin]);
   // Places the walk passes only once, at the turn (under 10 min of walking between the two passes): no way
   // picker on their row, and a stop there counts once even if an older plan said both ways.
@@ -234,12 +236,6 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
       return new Date(hikeStartMs + (frac * walkOnlyMin + stood) * 60000);
     };
     const goal = clock(walkProfile.points[walkProfile.goalIndex].at);
-    const times: string[] = [];
-    // Every half hour while walking, from 10:30 to 15:00.
-    for (let t = Math.ceil((plan.hikeStart.getTime() + 20 * 60000) / 1800000) * 1800000; t < plan.hikeEnd.getTime() - 15 * 60000; t += 1800000) {
-      const hhmm = formatTime(new Date(t));
-      if (hhmm >= "10:30" && hhmm <= "15:00") times.push(hhmm);
-    }
     const around = lunchFrac ?? 0;
     const near = 75 / walkOnlyMin;
     const foods = (walkProfile.places ?? [])
@@ -258,7 +254,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
         icon: p.icon ?? "restauracia",
         time: formatTime(clock(at)),
       }));
-    return { times, goalTime: formatTime(goal), foods };
+    return { from: formatTime(plan.hikeStart), to: formatTime(plan.hikeEnd), goalTime: formatTime(goal), foods };
   }, [walkProfile, hikeStartMs, plan, walkOnlyMin, lunchFrac, stops, stayMin]);
   const [shared, setShared] = useState<SharedPlan | null>(null);
   const weather = useTripWeather(plan, trailStart, goal, walkProfile?.points[0]?.ele ?? null);

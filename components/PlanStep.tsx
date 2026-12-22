@@ -257,6 +257,7 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     }
   };
   const fromHash = () => {
+    if (location.hash === PLAN_RESULT_HASH) return "result";
     const m = /^#krok-(\d+)$/.exec(location.hash);
     const n = m ? Number(m[1]) : 0;
     return n === 0 ? "info" : n > steps.length ? "result" : (steps[n - 1]?.id ?? "info");
