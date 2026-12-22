@@ -18,7 +18,7 @@ for b in project-thread-d3oep4 project-thread-m8bq63 project-thread-9eh1t4; do
   echo "=================== $b"
   git fetch -q --depth=1 origin "claude/$b" || { echo "fetch failed"; continue; }
   W="$RUNNER_TEMP/w-$b"; rm -rf "$W"; mkdir -p "$W"
-  git --work-tree="$W" checkout FETCH_HEAD -- ios
+  git archive FETCH_HEAD ios | tar -x -C "$W"
   git log -1 --format='%h %s' FETCH_HEAD
   xcodebuild -list -project "$W/ios/Turuj.xcodeproj" 2>&1 | sed -n '/Targets:/,/Build Configurations/p'
   for cfg in Debug Release; do
