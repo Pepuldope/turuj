@@ -838,11 +838,10 @@ export const EN: Record<string, string> = {
 
   // Towns
   "Vyberte mesto a uvidíte, kam sa z neho dostanete do hodiny a pol autom.": "Pick a town to see where you can get to within an hour and a half by car.",
-  "Mapa miest": "Map of towns",
   "Veľké mestá": "Big towns",
-  "Najviac výletov blízko": "Most trips close by",
-  "Menšie mestá, z ktorých je to na najviac výletov len pol hodiny autom.": "Smaller towns with the most trips within half an hour by car.",
   "Všetky ďalšie mestá": "All other towns",
+  "Číslo je počet výletov do hodiny autom.": "The number is how many trips are within an hour by car.",
+  "Najbližšie mesto podľa polohy": "Closest town to my location",
   "{n} do hodiny": "{n} within an hour",
   "Napíšte mesto": "Type a town",
   "Také mesto v zozname nemáme. Skúste najbližšie väčšie.": "That town isn't on our list. Try the nearest bigger one.",
