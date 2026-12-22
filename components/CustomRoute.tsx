@@ -37,6 +37,39 @@ const KIND_COLOUR: Record<string, string> = {
   naucny: "#6b5b95",
   ihrisko: "#8a5a2b",
 };
+const KIND_ICON: Record<string, string> = {
+  vyhliadka: "🔭",
+  vrchol: "⛰️",
+  pramen: "💧",
+  besiedka: "🛖",
+  jedlo: "🍴",
+  zaujimavost: "⭐",
+  voda: "🌊",
+  naucny: "ℹ️",
+  ihrisko: "🛝",
+};
+
+/** A 36 px (18 pt) map icon: white disc with the kind's colour round it and its picture inside. */
+function kindIcon(glyph: string, colour: string): ImageData | null {
+  const c = document.createElement("canvas");
+  c.width = c.height = 36;
+  const g = c.getContext("2d");
+  if (!g) return null;
+  g.beginPath();
+  g.arc(18, 18, 16, 0, Math.PI * 2);
+  g.fillStyle = "#ffffff";
+  g.fill();
+  g.lineWidth = 3;
+  g.strokeStyle = colour;
+  g.stroke();
+  g.font = "17px sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = colour;
+  g.fillText(glyph, 18, 19);
+  return g.getImageData(0, 0, 36, 36);
+}
+
 /** Lesser-known places show once a place within this many metres is picked. */
 const NEAR_M = 450;
 /** Written out in full so each line has its English twin in lib/en.ts. */
@@ -54,7 +87,7 @@ const km = (m: number, lang: string) => (Math.round(m / 100) / 10).toLocaleStrin
  * "Vlastná trasa" (Peter, 22 Dec 2026): pick a car park, then tap places (or any path) on the map; the phone makes a
  * clean loop through them (lib/customRoute.ts). Only which places are picked matters, never the order.
  */
-export function CustomRoute({ slug, name, file, parks }: { slug: string; name: string; file: string; parks: CustomPark[] }) {
+export function CustomRoute({ slug, name, file, parks, goal }: { slug: string; name: string; file: string; parks: CustomPark[]; goal: { lat: number; lon: number } }) {
   const t = useT();
   const lang = useLang();
   const [planner, setPlanner] = useState<PathPlanner | null>(null);
@@ -72,12 +105,26 @@ export function CustomRoute({ slug, name, file, parks }: { slug: string; name: s
     let live = true;
     fetch(`/data/paths/${file}.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: PathData) => live && setPlanner(new PathPlanner(d)))
+      .then((d: PathData) => {
+        if (!live) return;
+        const pl = new PathPlanner(d);
+        setPlanner(pl);
+        // Start with the trip's goal picked, so the map opens with a route on it (Peter, 22 Dec: an empty map felt odd).
+        const [gx, gy] = pl.toXY(goal.lat, goal.lon);
+        let id = -1;
+        let bd = 300;
+        pl.d.pts.forEach((p, i) => {
+          const dd = Math.hypot(p.x - gx, p.y - gy);
+          if (dd < bd) { bd = dd; id = i; }
+        });
+        if (id >= 0) setVias([{ node: pl.nearest(pl.d.pts[id].x, pl.d.pts[id].y), pt: id }]);
+        else setVias([{ node: pl.nearest(gx, gy) }]);
+      })
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
     };
-  }, [file]);
+  }, [file, goal.lat, goal.lon]);
 
   // The car parks that sit on this map, each snapped to the nearest path.
   const parkNodes = useMemo(() => {
@@ -166,19 +213,32 @@ export function CustomRoute({ slug, name, file, parks }: { slug: string; name: s
       m.on("load", () => {
         if (!m) return;
         const empty = { type: "FeatureCollection" as const, features: [] };
+        for (const [kind, colour] of Object.entries(KIND_COLOUR)) {
+          const img = kindIcon(KIND_ICON[kind] ?? "•", colour);
+          if (img) m.addImage(`cr-${kind}`, img, { pixelRatio: 2 });
+        }
         for (const id of ["cr-route", "cr-marked", "cr-pts", "cr-vias", "cr-parks"]) m.addSource(id, { type: "geojson", data: empty });
         m.addLayer({ id: "cr-route-case", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 9 } });
         m.addLayer({ id: "cr-route", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": PURPLE, "line-width": 5 } });
         // Where the route follows a marked trail, the sign: white with the trail's colour, as painted on the trees.
         m.addLayer({ id: "cr-marked-white", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 3.6 } });
         m.addLayer({ id: "cr-marked", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 1.8 } });
-        m.addLayer({ id: "cr-pt", type: "circle", source: "cr-pts", paint: { "circle-color": ["get", "c"], "circle-radius": ["case", ["==", ["get", "m"], 1], 6.5, 4.5], "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
+        // Places: a round icon per kind (peak, view, spring, food…), names on the well-known ones.
         m.addLayer({
-          id: "cr-pt-label",
+          id: "cr-pt",
           type: "symbol",
           source: "cr-pts",
-          filter: ["==", ["get", "m"], 1],
-          layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true },
+          layout: {
+            "icon-image": ["concat", "cr-", ["get", "k"]],
+            "icon-size": ["case", ["==", ["get", "m"], 1], 1, 0.78],
+            "icon-allow-overlap": true,
+            "text-field": ["case", ["==", ["get", "m"], 1], ["get", "n"], ""],
+            "text-font": ["Noto Sans Bold"],
+            "text-size": 12,
+            "text-offset": [0, 1.35],
+            "text-anchor": "top",
+            "text-optional": true,
+          },
           paint: { "text-color": "#17251c", "text-halo-color": "#ffffff", "text-halo-width": 1.6 },
         });
         m.addLayer({ id: "cr-park", type: "circle", source: "cr-parks", paint: { "circle-color": ["case", ["==", ["get", "on"], 1], "#1f5fbf", "#8fa7cf"], "circle-radius": 9, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
@@ -220,7 +280,7 @@ export function CustomRoute({ slug, name, file, parks }: { slug: string; name: s
       planner.d.pts
         .map((p, id) => ({ p, id }))
         .filter(({ p, id }) => !picked.has(id) && (p.m || anchors.some((a) => Math.hypot(a.x - p.x, a.y - p.y) < NEAR_M)))
-        .map(({ p, id }) => ({ type: "Feature", properties: { id, n: p.n, m: p.m, c: KIND_COLOUR[p.k] ?? "#17251c" }, geometry: { type: "Point", coordinates: ll(p.x, p.y) } })),
+        .map(({ p, id }) => ({ type: "Feature", properties: { id, n: p.n, m: p.m, k: KIND_COLOUR[p.k] ? p.k : "zaujimavost" }, geometry: { type: "Point", coordinates: ll(p.x, p.y) } })),
     );
     // Numbers follow the route; a place's number sits on the place.
     const order = vias.map((_, k) => k);

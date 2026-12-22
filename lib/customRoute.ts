@@ -37,10 +37,16 @@ export interface Walk {
   uses: Map<number, number>;
   round: number;
   again: number;
+  /** Times the walk crosses or touches itself (a figure 8's waist). */
+  cross: number;
 }
 
 // How much a stretch of each class costs to walk: paths are best, car roads worst (as on the trip pages).
 const FACTOR = [1, 1.15, 2.4, 4, 6, 10];
+/** Gentler costs, tried as well: a short stretch of road or back the same way can beat a long detour (Peter, 22 Dec). */
+const SOFT_FACTOR = [1, 1.1, 1.5, 2, 2.5, 3.5];
+/** Ways of joining the points: [cost of a way already walked, softer road costs]. */
+const STYLES: [number, boolean][] = [[8, false], [2, false], [1.3, true]];
 const FRESH_PENALTY = 8;
 const TRIES = 50;
 
@@ -93,7 +99,8 @@ export class PathPlanner {
   private pool: number[] | null = null;
   park = 0;
 
-  constructor(d: PathData) {
+  constructor(raw: PathData) {
+    const d = densify(raw);
     this.d = d;
     const n = d.nodes.length;
     this.adj = Array.from({ length: n }, () => []);
@@ -150,9 +157,9 @@ export class PathPlanner {
     this.loopCache.clear();
   }
 
-  private step(k: number): number {
+  private step(k: number, soft = false): number {
     const e = this.d.edges[k];
-    return e[2] * FACTOR[e[3]] * (e[5] ? 0.9 : 1);
+    return e[2] * (soft ? SOFT_FACTOR : FACTOR)[e[3]] * (e[5] ? 0.9 : 1);
   }
 
   /** Walking cost from one node to every other (cached). */
@@ -175,7 +182,7 @@ export class PathPlanner {
   }
 
   /** Shortest steps from s to t; ways already walked (used) cost more, so the walk comes back another way. */
-  private route(s: number, t: number, used: Set<number>, avoid?: Set<number>): [number, number, number][] | null {
+  private route(s: number, t: number, used: Set<number>, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false): [number, number, number][] | null {
     if (s === t) return [];
     const dist = new Map<number, number>([[s, 0]]);
     const prev = new Map<number, [number, number]>();
@@ -186,7 +193,7 @@ export class PathPlanner {
       if (u === t) break;
       if (d > dist.get(u)!) continue;
       for (const [v, k] of this.adj[u]) {
-        const nd = d + this.step(k) * (used.has(k) ? FRESH_PENALTY : 1) * (avoid?.has(k) ? 2.5 : 1);
+        const nd = d + this.step(k, soft) * (used.has(k) ? fresh : 1) * (avoid?.has(k) ? 2.5 : 1);
         if (nd < (dist.get(v) ?? Infinity)) { dist.set(v, nd); prev.set(v, [u, k]); h.push(nd, v); }
       }
     }
@@ -201,7 +208,7 @@ export class PathPlanner {
   }
 
   /** Walk from the car park through the nodes in this order (closed: back to the car park). */
-  walk(order: number[], closed: boolean, avoid?: Set<number>): Walk | null {
+  walk(order: number[], closed: boolean, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false): Walk | null {
     const D = this.d;
     const seq = [this.park, ...order, ...(closed && order.length ? [this.park] : [])];
     const used = new Set<number>();
@@ -216,7 +223,7 @@ export class PathPlanner {
     let last = D.nodes[seq[0]][2];
     let runEnd = -1;
     for (let i = 0; i < seq.length - 1; i++) {
-      const steps = this.route(seq[i], seq[i + 1], used, avoid);
+      const steps = this.route(seq[i], seq[i + 1], used, avoid, fresh, soft);
       if (!steps) return null;
       for (const [from, to, k] of steps) {
         const e = D.edges[k];
@@ -256,6 +263,7 @@ export class PathPlanner {
       uses,
       round: 0,
       again: 0,
+      cross: 0,
     };
     this.judge(w);
     return w;
@@ -299,10 +307,67 @@ export class PathPlanner {
       if (hit) near += cum[n] - cum[n - 1];
     }
     w.again = Math.max(again, near / 2);
+    w.cross = this.crossings(w, cum);
   }
 
+  /** Where the line crosses itself (segments at least 150 m apart along the walk), plus junctions passed twice on four different ways. */
+  private crossings(w: Walk, cum: number[]): number {
+    const L = w.line;
+    const S = 60;
+    const cells = new Map<string, number[]>();
+    for (let i = 0; i < L.length - 1; i++) {
+      const x0 = Math.floor(Math.min(L[i][0], L[i + 1][0]) / S), x1 = Math.floor(Math.max(L[i][0], L[i + 1][0]) / S);
+      const y0 = Math.floor(Math.min(L[i][1], L[i + 1][1]) / S), y1 = Math.floor(Math.max(L[i][1], L[i + 1][1]) / S);
+      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
+        const key = `${gx},${gy}`;
+        const list = cells.get(key);
+        if (list) list.push(i);
+        else cells.set(key, [i]);
+      }
+    }
+    const hits: number[] = [];
+    const seen = new Set<string>();
+    cells.forEach((list) => {
+      for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
+        const i = Math.min(list[a], list[b]), j = Math.max(list[a], list[b]);
+        if (cum[j] - cum[i + 1] < 150 || seen.has(`${i},${j}`)) continue;
+        seen.add(`${i},${j}`);
+        if (segmentsCross(L[i], L[i + 1], L[j], L[j + 1])) hits.push(cum[i]);
+      }
+    });
+    // Junctions: the walk is a list of nodes; a node met twice where the four ways in and out all differ.
+    const N = w.nodes;
+    const at = new Map<number, number[]>();
+    for (let i = 1; i < N.length - 1; i++) {
+      const list = at.get(N[i]);
+      if (list) list.push(i);
+      else at.set(N[i], [i]);
+    }
+    let junctions = 0;
+    at.forEach((list) => {
+      for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
+        const p = list[a], q = list[b];
+        const ways = new Set([N[p - 1], N[p + 1], N[q - 1], N[q + 1]]);
+        if (ways.size === 4) junctions++;
+      }
+    });
+    // Neighbouring hits are one crossing drawn on several short segments.
+    hits.sort((a, b) => a - b);
+    let lines = 0;
+    for (let k = 0; k < hits.length; k++) if (!k || hits[k] - hits[k - 1] > 60) lines++;
+    return lines + junctions;
+  }
+
+  /**
+   * Higher is better, in minutes. Peter (22 Dec, on the preview): the route must stay close to the points picked and
+   * never wander off "for no reason", and never make a figure 8. So walking time counts most; a stretch walked twice
+   * or beside itself costs its walk once more, every crossing 30 minutes; roundness only breaks ties.
+   */
   private score(w: Walk, target: number | null): number {
-    return 10 * w.round - w.again / 30 - (target ? Math.abs(w.min - target) / 6 : w.min / 8);
+    const minutes = target ? Math.abs(w.min - target) : w.min;
+    // Back the same way for a short bit is fine; a walk that is mostly there and back again is not a loop.
+    const share = w.len ? w.again / w.len : 0;
+    return -minutes - (w.again / 1000) * 15 * (1 + 2 * share) - w.cross * 30 + 3 * w.round;
   }
 
   /** The shortest order to visit the nodes from the car park (closed: back to it). Indexes into `nodes`. */
@@ -412,10 +477,13 @@ export class PathPlanner {
       const k = order.join(",");
       if (tried.has(k)) return;
       tried.add(k);
-      const w = this.walk(order, true);
-      if (!w) return;
-      const sc = this.score(w, target);
-      if (sc > bs) { bs = sc; best = w; }
+      // The points alone are joined every way; bent variants only the usual way (time on a phone).
+      for (const [fresh, soft] of bends.length ? STYLES.slice(0, 1) : STYLES) {
+        const w = this.walk(order, true, undefined, fresh, soft);
+        if (!w) continue;
+        const sc = this.score(w, target);
+        if (sc > bs) { bs = sc; best = w; }
+      }
     };
     tryOne([], false);
     tryOne([], true);
@@ -440,6 +508,60 @@ export class PathPlanner {
   reachable(node: number): boolean {
     return this.inMain[node] === 1;
   }
+}
+
+function segmentsCross(a: [number, number], b: [number, number], c: [number, number], d: [number, number]): boolean {
+  const o = (p: [number, number], q: [number, number], r: [number, number]) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  const d1 = o(c, d, a), d2 = o(c, d, b), d3 = o(a, b, c), d4 = o(a, b, d);
+  return d1 * d2 < 0 && d3 * d4 < 0;
+}
+
+/**
+ * Splits long ways into pieces of about 50 m, so a tap on a path lands on that path (Peter, 22 Dec: points snapped to
+ * another path), and so a point can sit part way along a way. Heights in between are interpolated.
+ */
+export function densify(d: PathData, piece = 50): PathData {
+  const nodes = d.nodes.slice();
+  const edges: PathData["edges"] = [];
+  for (const e of d.edges) {
+    const [a, b, len, cls, mid, trail] = e;
+    const pts: [number, number][] = [[nodes[a][0], nodes[a][1]]];
+    for (let q = 0; q < mid.length; q += 2) pts.push([mid[q], mid[q + 1]]);
+    pts.push([nodes[b][0], nodes[b][1]]);
+    const cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const geo = cum[cum.length - 1];
+    const parts = Math.round(len / piece);
+    if (parts < 2 || geo <= 0) {
+      edges.push(e);
+      continue;
+    }
+    const za = nodes[a][2], zb = nodes[b][2];
+    let from = a;
+    let i = 1;
+    let inner: number[] = [];
+    for (let p = 1; p <= parts; p++) {
+      const target = (geo * p) / parts;
+      while (i < pts.length - 1 && cum[i] < target - 0.01) {
+        inner.push(pts[i][0], pts[i][1]);
+        i++;
+      }
+      let to: number;
+      if (p === parts) to = b;
+      else {
+        // A new point on the way, between pts[i-1] and pts[i].
+        const t = (target - cum[i - 1]) / Math.max(cum[i] - cum[i - 1], 1e-6);
+        const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t;
+        const y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t;
+        to = nodes.length;
+        nodes.push([x, y, za + ((zb - za) * p) / parts]);
+      }
+      edges.push([from, to, len / parts, cls, inner, trail]);
+      from = to;
+      inner = [];
+    }
+  }
+  return { ...d, nodes, edges };
 }
 
 /** Which path file serves a place (the preview carries Kamzík's area; Posed shares it). */

@@ -24,5 +24,6 @@ export async function CustomRoutePage({ slug }: { slug: string; lang: Lang }) {
   const parks: CustomPark[] = [trip.parking, ...(trip.parking_alternatives ?? [])]
     .filter((p): p is NonNullable<typeof p> => !!p)
     .map((p) => ({ name: p.name, lat: p.location.lat, lon: p.location.lon, walk_m: p.walk_m }));
-  return <CustomRoute slug={slug} name={trip.name} file={file} parks={parks} />;
+  const goal = { lat: trip.destination.location.lat, lon: trip.destination.location.lon };
+  return <CustomRoute slug={slug} name={trip.name} file={file} parks={parks} goal={goal} />;
 }
