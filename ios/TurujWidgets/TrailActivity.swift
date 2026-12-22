@@ -177,11 +177,16 @@ enum TrailText {
     }
 }
 
-/// Taps open the trip's trail screen in the app.
+/// Taps open the trip's trail screen in the app (the app's turuj://open link, Site.path(fromAppLink:)).
 enum TrailLinks {
     static func trip(_ slug: String) -> URL? {
-        var c = URLComponents(string: "https://turuj.sk/ulozene")
-        c?.queryItems = [URLQueryItem(name: "na-trase", value: slug)]
-        return c?.url
+        var page = URLComponents()
+        page.path = "/ulozene"
+        page.queryItems = [URLQueryItem(name: "na-trase", value: slug)]
+        var c = URLComponents()
+        c.scheme = "turuj"
+        c.host = "open"
+        c.queryItems = [URLQueryItem(name: "path", value: page.string)]
+        return c.url
     }
 }
