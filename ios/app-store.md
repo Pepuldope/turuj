@@ -63,14 +63,14 @@ What the app does beyond the website turuj.sk:
 2. Saved trips (plan, map and route) open with no connection.
 
 How to try the evening reminder:
-1. Open any trip and tap "Uložiť výlet" (Save trip). Choose a day at least two days ahead.
+1. Open any trip, tap "Naplánovať výlet" (Plan trip) and go through the steps with "Ďalej" (Next). Choose a day at least two days ahead. On the last step tap "Uložiť výlet" (Save trip).
 2. Tap "Zapnúť pripomienku" (Turn on the reminder) and allow notifications.
 3. The reminder arrives at 19:00 Slovak time on the evening before the trip.
 
 How to try offline use:
 1. Save a trip and leave it open for about a minute while it is stored.
 2. Turn on Airplane Mode, close the app and open it again.
-3. Open the trip from "Moje výlety" (My trips).
+3. The "Ste bez signálu" (No signal) page lists the saved trips. Tap the trip to open it.
 
 Location is optional. It is used only while the app is open, to show the walker on the map and to find trips nearby. The app has no ads, no tracking and no purchases.
 
