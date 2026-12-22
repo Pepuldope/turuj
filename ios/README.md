@@ -48,12 +48,12 @@ What was checked in the iPhone 17 simulator (iOS 27.2) on 5 Dec 2026: all 15 tes
 Nothing here has run on a real iPhone or been uploaded. Still to do, most of it needs the Apple Developer account:
 
 1. **Deploy the page side first.** The record, reminder and screen controls live in the site's pages. Until they are live on turuj.sk, the app shows the site as it is today, without them.
-2. **Apple Developer Program** (99 USD a year) under the name that should show as the seller. Set the team in Xcode (Signing & Capabilities); nothing else in the project names a team.
-3. **`sk.turuj.ios`** is the App Store identifier (Release builds, registered by Webicon, 22 Dec 2026). It cannot change after the first upload. Debug builds keep `sk.turuj.app`, which was already taken when Webicon tried it, most likely by the personal team used for testing: an ID belongs to one team only, so never sign a build with `sk.turuj.ios` under another team.
+2. **Apple Developer Program:** the app is published from Webikon s.r.o.'s account, and the project's team is set to it (22 Dec 2026). Don't switch it to a Personal Team.
+3. **`sk.turuj.ios`** is the App Store identifier (Release builds, registered by Webikon, 22 Dec 2026). It cannot change after the first upload. Debug builds keep `sk.turuj.app`, which was already taken when Webikon tried it, most likely by the personal team used for testing: an ID belongs to one team only, so never sign a build with `sk.turuj.ios` under another team.
 4. **A real iPhone:** a walk of an hour or more with the phone locked (battery, gaps in a valley), a reminder with no signal, and the location question on iOS 17 to 26, where the web view asks a second time, naming turuj.sk (iOS 27 asks once).
 5. **Sign-in.** Google sign-in is hidden in the app: Google refuses it inside an app's window, and Apple asks for Sign in with Apple wherever Google is offered (guideline 4.8). People sign in with their e-mail. Bringing Google back means the system sign-in sheet plus Sign in with Apple, on the app and the server.
 6. **Privacy.** Check `Turuj/PrivacyInfo.xcprivacy` and the App Store "App Privacy" answers against `/sukromie`, and add the recorded walk (kept on the phone only) and the on-phone reminders to `/sukromie`.
-7. **Listing.** Name, subtitle, keywords and description drafts are in the research repo (`reports/21-pwa-and-app-store.md` §9.3). Screenshots at 1206×2622 can come from the UI test's attachments.
+7. **Listing.** Texts, review notes, privacy and age rating answers: `ios/app-store.md`. Screenshots at 1206×2622 can come from the UI test's attachments.
 8. **Review notes.** Say what is native in 1.0 (reminders planned on the phone, which arrive without signal; saved trips open without signal), that location is used only while the app is open, and that no account is needed.
 
 ## Known limits
