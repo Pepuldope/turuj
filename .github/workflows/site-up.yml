@@ -37,6 +37,12 @@ jobs:
               echo "attempt $attempt: $name ($path) gave $code"
               [ "$attempt" -lt 3 ] && sleep 30
             done
+            # 429 = Cloudflare answered but throttled this runner (GitHub's machines share IPs with crawlers;
+            # 19 Dec 2026 21:11 UTC every page gave 429 for 2 minutes and the run emailed Peter). The site is up.
+            if [ "$code" = "429" ]; then
+              echo "::warning title=turuj.sk throttled this check::$name ($path) answered 429 three times (rate limit on GitHub's shared IP, site is up)"
+              return 0
+            fi
             echo "::error title=turuj.sk is not answering::$name ($path) failed three times, last answer: $code"
             return 1
           }
