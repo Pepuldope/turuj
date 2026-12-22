@@ -1,5 +1,6 @@
 "use client";
 
+import { pathFileFor } from "@/lib/customRoute";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { AlsoHere, RouteBrief } from "@/lib/tripSchema";
@@ -87,6 +88,19 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
       </ul>
       <div className="flex flex-col gap-1">
         <ShowMore kind="routes" hidden={routes.length - shown.length} open={all} onToggle={() => setAll((v) => !v)} />
+        {pathFileFor(slug) && (
+          <LangLink
+            href={`/trasa/${slug}/vlastna`}
+            className="flex min-h-12 items-center gap-3 rounded-xl border border-dashed border-[#7b3fb0] px-3 py-2 text-[#7b3fb0]"
+          >
+            <span aria-hidden className="text-xl font-extrabold">+</span>
+            <span className="flex flex-1 flex-col">
+              <span className="text-[15px] font-bold">{t("Vlastná trasa")}</span>
+              <span className="text-xs text-[var(--muted)]">{t("Vyberte si miesta na mape a Túruj z nich spraví okruh")}</span>
+            </span>
+            <span aria-hidden>›</span>
+          </LangLink>
+        )}
         <LangLink href={`/trasa/${slug}/cesty`} className="flex min-h-10 w-fit self-end items-center gap-1.5 text-sm font-bold whitespace-nowrap text-[var(--accent)]">
           {t("Porovnať na mape")} ›
         </LangLink>
