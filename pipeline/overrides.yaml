@@ -14,6 +14,8 @@ trips:
 drop:
   # Červený most is the car park side of Železná studnička, where people start, not a goal (Peter, 2026-10-13).
   - cerveny-most
+  # A garden pavilion in Košice (Jakabova záhrada) mapped as a castle: no trip (trip audit, 22 Dec 2026).
+  - gloriet-v-jakabovej-zahrade
   # (Kamzík's own walk round the top is back: Peter 18 Dec 2026 wants its top car park and a loop from it.)
 
 # Car parks that aren't for visitors though OSM doesn't say so, by OSM id.

@@ -118,9 +118,10 @@ def is_generic_parking(name):
     """True for no name or a name that only says "car park" ("Parkovisko", "TANAP parking")."""
     return not (name or "").strip() or bool(GENERIC_PARKING.match(name))
 # A guidepost named for a junction or a walking time ("Odbočka na Urpín, vyhliadku", "Rázcestie Šindľovec",
-# "Hradište pod Vrátnom, rázc.", "Suchý vrch, odb. na vyhliadku", "Vyhliadka 8 min.", "Dva stromy 35'") says where
+# "Hradište pod Vrátnom, rázc.", "Suchý vrch, odb. na vyhliadku", "Skalka, križ. S - J okruh", "Vyhliadka 8 min.",
+# "Dva stromy 35'") says where
 # a path forks, not where people start: such a start is labelled by what is round it (start_label).
-JUNCTION_NAME = re.compile(r"\b(rázcestie|rázc\b\.?|odbočka|odb\.)|\d+\s?min\.?\s*$|\d+['\u2019\u2032]\s*$", re.I)
+JUNCTION_NAME = re.compile(r"\b(rázcestie|rázc\b\.?|odbočka|odb\.|križ\.)|\d+\s?min\.?\s*$|\d+['\u2019\u2032]\s*$", re.I)
 
 
 @dataclass
@@ -378,11 +379,13 @@ class TripBuilder:
             if node is None or node in out:
                 continue
             st = self.make_start(f.name, f.lat, f.lon, _num(f.tags.get("ele")), f.osm, node)
-            if is_junction_name(f.name):
+            hand = (self.cfg.get("start_names") or {}).get(f.osm)
+            if hand or is_junction_name(f.name):
                 st.guidepost = f.name
                 # hand-kept name first (config `start_names:`): the nearest village in a straight line
-                # can lie in the next valley, with no road to this start
-                st.name = (self.cfg.get("start_names") or {}).get(f.osm) or self.start_label(st)
+                # can lie in the next valley, with no road to this start; it also renames a guidepost whose own
+                # name means nothing to someone driving there ("Nad bytom" at Tri Studničky)
+                st.name = hand or self.start_label(st)
                 self.report.setdefault("start_labels", {})[f.osm] = (f.name, st.name)
             near_stop = any(d <= self.t["trailhead_needs_stop_max_m"] for d, _ in st.stops)
             if self.t.get("park_starts") and not near_stop and any(
