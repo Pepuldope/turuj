@@ -393,6 +393,15 @@ def build_place(net, osm_idx, trip, dem, rules=None):
             continue
         fee = f.tags.get("fee")
         parks.append({"n": f.name, "x": x, "y": y, "cap": sp, "fee": fee})
+    # The car parks the trip's own routes start from always count, whatever their size (Peter 22 Dec: a WIDE range).
+    for pk in [trip.get("parking")] + list(trip.get("parking_alternatives") or []):
+        loc = (pk or {}).get("location")
+        if not loc:
+            continue
+        x, y = to_xy(loc["lat"], loc["lon"])
+        if any(math.hypot(x - q["x"], y - q["y"]) < PARK_DEDUPE_M for q in parks):
+            continue
+        parks.append({"n": pk.get("name"), "x": x, "y": y, "cap": None, "fee": "yes" if pk.get("fee") else None})
     stops = []
     for f in osm_idx.stops_near(glat, glon, reach):
         mode = f.tags.get("_mode")
