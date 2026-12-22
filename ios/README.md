@@ -37,6 +37,7 @@ Or open `ios/Turuj.xcodeproj` in Xcode and press Run. A Debug build takes these 
 |---|---|
 | `-site http://localhost:3210` | Show the site on this Mac instead of turuj.sk. Only `localhost` is accepted. |
 | `-open /trasa/sitno` | Start on this page. |
+| `-fastReminders` | Debug builds only: every reminder comes 20 s after it is set (then 40 s, 60 s), to test them without waiting. |
 | `-reset` | Start as a freshly installed app: no saved trips, recorded walks or reminders. |
 | `-spike save\|cold\|bridge\|track\|shot\|page` | Scripted checks without tapping; results are printed as `SPIKE …` lines (`xcrun simctl launch --console-pty <device> sk.turuj.app -spike …`). `save` then `cold` is the saved-trip-without-signal check. |
 
