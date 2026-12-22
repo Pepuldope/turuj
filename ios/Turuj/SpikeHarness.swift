@@ -4,7 +4,7 @@ import UIKit
 import WebKit
 
 /// Debug-only checks run from the command line, so the app can be tested in the simulator without tapping:
-///   xcrun simctl launch --console-pty <device> sk.turuj.app -spike save -slug krivan
+///   xcrun simctl launch --console-pty <device> sk.turuj.ios -spike save -slug krivan
 /// Modes: save, cold, bridge, track, shot (see ios/README.md). Add "-site http://localhost:3210" for a site on this Mac.
 /// Every result line starts with "SPIKE " and the app quits when the run is over.
 final class SpikeHarness {
