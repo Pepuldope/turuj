@@ -2,7 +2,42 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Hrabníky</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Hrabníky</name><desc>hrabniky</desc><trkseg>
-    <trkpt lat="49.323528" lon="21.563909"><ele>352</ele></trkpt>
+    <trkpt lat="49.312111" lon="21.574387"><ele>234</ele></trkpt>
+    <trkpt lat="49.312214" lon="21.574106"><ele>232</ele></trkpt>
+    <trkpt lat="49.312399" lon="21.573356"><ele>234</ele></trkpt>
+    <trkpt lat="49.313926" lon="21.574363"><ele>233</ele></trkpt>
+    <trkpt lat="49.314929" lon="21.571163"><ele>249</ele></trkpt>
+    <trkpt lat="49.314781" lon="21.571001"><ele>250</ele></trkpt>
+    <trkpt lat="49.314778" lon="21.570823"><ele>252</ele></trkpt>
+    <trkpt lat="49.316148" lon="21.566615"><ele>287</ele></trkpt>
+    <trkpt lat="49.316296" lon="21.566444"><ele>289</ele></trkpt>
+    <trkpt lat="49.316962" lon="21.566163"><ele>294</ele></trkpt>
+    <trkpt lat="49.317264" lon="21.565790"><ele>301</ele></trkpt>
+    <trkpt lat="49.317090" lon="21.565203"><ele>301</ele></trkpt>
+    <trkpt lat="49.316770" lon="21.564789"><ele>298</ele></trkpt>
+    <trkpt lat="49.317057" lon="21.564803"><ele>301</ele></trkpt>
+    <trkpt lat="49.317614" lon="21.564622"><ele>308</ele></trkpt>
+    <trkpt lat="49.317976" lon="21.564655"><ele>314</ele></trkpt>
+    <trkpt lat="49.318040" lon="21.564626"><ele>314</ele></trkpt>
+    <trkpt lat="49.318153" lon="21.564524"><ele>316</ele></trkpt>
+    <trkpt lat="49.318801" lon="21.563632"><ele>321</ele></trkpt>
+    <trkpt lat="49.318890" lon="21.563560"><ele>322</ele></trkpt>
+    <trkpt lat="49.319071" lon="21.563591"><ele>324</ele></trkpt>
+    <trkpt lat="49.319753" lon="21.563576"><ele>331</ele></trkpt>
+    <trkpt lat="49.319812" lon="21.563440"><ele>331</ele></trkpt>
+    <trkpt lat="49.319849" lon="21.563019"><ele>331</ele></trkpt>
+    <trkpt lat="49.319926" lon="21.562619"><ele>328</ele></trkpt>
+    <trkpt lat="49.320132" lon="21.562214"><ele>327</ele></trkpt>
+    <trkpt lat="49.320468" lon="21.561779"><ele>328</ele></trkpt>
+    <trkpt lat="49.321046" lon="21.560245"><ele>329</ele></trkpt>
+    <trkpt lat="49.321216" lon="21.559965"><ele>331</ele></trkpt>
+    <trkpt lat="49.321356" lon="21.559854"><ele>334</ele></trkpt>
+    <trkpt lat="49.321846" lon="21.560988"><ele>341</ele></trkpt>
+    <trkpt lat="49.322190" lon="21.561299"><ele>349</ele></trkpt>
+    <trkpt lat="49.322400" lon="21.561557"><ele>353</ele></trkpt>
+    <trkpt lat="49.323195" lon="21.562265"><ele>354</ele></trkpt>
+    <trkpt lat="49.323216" lon="21.562635"><ele>358</ele></trkpt>
+    <trkpt lat="49.323369" lon="21.563367"><ele>356</ele></trkpt>
     <trkpt lat="49.323403" lon="21.563872"><ele>352</ele></trkpt>
     <trkpt lat="49.323389" lon="21.564292"><ele>351</ele></trkpt>
     <trkpt lat="49.323429" lon="21.564441"><ele>350</ele></trkpt>
@@ -17,13 +52,15 @@
     <trkpt lat="49.328387" lon="21.572409"><ele>332</ele></trkpt>
     <trkpt lat="49.328705" lon="21.573063"><ele>331</ele></trkpt>
     <trkpt lat="49.328936" lon="21.573648"><ele>328</ele></trkpt>
-    <trkpt lat="49.329049" lon="21.574249"><ele>326</ele></trkpt>
+    <trkpt lat="49.329035" lon="21.574100"><ele>327</ele></trkpt>
+    <trkpt lat="49.329072" lon="21.574606"><ele>324</ele></trkpt>
     <trkpt lat="49.329092" lon="21.575190"><ele>319</ele></trkpt>
     <trkpt lat="49.329058" lon="21.576252"><ele>312</ele></trkpt>
     <trkpt lat="49.328786" lon="21.578234"><ele>294</ele></trkpt>
     <trkpt lat="49.328470" lon="21.579048"><ele>288</ele></trkpt>
     <trkpt lat="49.328366" lon="21.579409"><ele>285</ele></trkpt>
     <trkpt lat="49.328315" lon="21.580286"><ele>278</ele></trkpt>
+    <trkpt lat="49.328147" lon="21.581787"><ele>270</ele></trkpt>
     <trkpt lat="49.328091" lon="21.582141"><ele>267</ele></trkpt>
     <trkpt lat="49.327990" lon="21.582498"><ele>264</ele></trkpt>
     <trkpt lat="49.327718" lon="21.583043"><ele>260</ele></trkpt>
@@ -62,44 +99,7 @@
     <trkpt lat="49.311147" lon="21.576378"><ele>232</ele></trkpt>
     <trkpt lat="49.311447" lon="21.576084"><ele>235</ele></trkpt>
     <trkpt lat="49.311641" lon="21.576183"><ele>236</ele></trkpt>
-    <trkpt lat="49.312399" lon="21.573356"><ele>234</ele></trkpt>
-    <trkpt lat="49.313926" lon="21.574363"><ele>233</ele></trkpt>
-    <trkpt lat="49.314929" lon="21.571163"><ele>249</ele></trkpt>
-    <trkpt lat="49.314781" lon="21.571001"><ele>250</ele></trkpt>
-    <trkpt lat="49.314778" lon="21.570823"><ele>252</ele></trkpt>
-    <trkpt lat="49.316148" lon="21.566615"><ele>287</ele></trkpt>
-    <trkpt lat="49.316296" lon="21.566444"><ele>289</ele></trkpt>
-    <trkpt lat="49.316962" lon="21.566163"><ele>294</ele></trkpt>
-    <trkpt lat="49.317264" lon="21.565790"><ele>301</ele></trkpt>
-    <trkpt lat="49.317090" lon="21.565203"><ele>301</ele></trkpt>
-    <trkpt lat="49.316770" lon="21.564789"><ele>298</ele></trkpt>
-    <trkpt lat="49.317057" lon="21.564803"><ele>301</ele></trkpt>
-    <trkpt lat="49.317614" lon="21.564622"><ele>308</ele></trkpt>
-    <trkpt lat="49.317976" lon="21.564655"><ele>314</ele></trkpt>
-    <trkpt lat="49.318040" lon="21.564626"><ele>314</ele></trkpt>
-    <trkpt lat="49.318153" lon="21.564524"><ele>316</ele></trkpt>
-    <trkpt lat="49.318801" lon="21.563632"><ele>321</ele></trkpt>
-    <trkpt lat="49.318890" lon="21.563560"><ele>322</ele></trkpt>
-    <trkpt lat="49.319071" lon="21.563591"><ele>324</ele></trkpt>
-    <trkpt lat="49.319753" lon="21.563576"><ele>331</ele></trkpt>
-    <trkpt lat="49.319812" lon="21.563440"><ele>331</ele></trkpt>
-    <trkpt lat="49.319849" lon="21.563019"><ele>331</ele></trkpt>
-    <trkpt lat="49.319926" lon="21.562619"><ele>328</ele></trkpt>
-    <trkpt lat="49.320132" lon="21.562214"><ele>327</ele></trkpt>
-    <trkpt lat="49.320468" lon="21.561779"><ele>328</ele></trkpt>
-    <trkpt lat="49.321046" lon="21.560245"><ele>329</ele></trkpt>
-    <trkpt lat="49.321216" lon="21.559965"><ele>331</ele></trkpt>
-    <trkpt lat="49.321356" lon="21.559854"><ele>334</ele></trkpt>
-    <trkpt lat="49.321846" lon="21.560988"><ele>341</ele></trkpt>
-    <trkpt lat="49.322190" lon="21.561299"><ele>349</ele></trkpt>
-    <trkpt lat="49.322400" lon="21.561557"><ele>353</ele></trkpt>
-    <trkpt lat="49.323195" lon="21.562265"><ele>354</ele></trkpt>
-    <trkpt lat="49.323458" lon="21.562380"><ele>354</ele></trkpt>
-    <trkpt lat="49.323800" lon="21.562788"><ele>356</ele></trkpt>
-    <trkpt lat="49.324068" lon="21.563458"><ele>359</ele></trkpt>
-    <trkpt lat="49.323828" lon="21.563710"><ele>355</ele></trkpt>
-    <trkpt lat="49.323676" lon="21.563963"><ele>351</ele></trkpt>
-    <trkpt lat="49.323528" lon="21.563909"><ele>352</ele></trkpt>
+    <trkpt lat="49.312111" lon="21.574387"><ele>234</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrabníky</name><desc>hrabniky-svidnik</desc><trkseg>
     <trkpt lat="49.304619" lon="21.567278"><ele>230</ele></trkpt>
