@@ -10,6 +10,8 @@ export const TERMS_SK = [
   "",
   "1.2 Kontakt: info@turuj.sk. Na tejto adrese nás zastihnú aj úrady a používatelia vo veciach digitálnych služieb (kontaktné miesto podľa čl. 11 a 12 nariadenia (EÚ) 2022/2065 o digitálnych službách). Píšte po slovensky alebo po anglicky.",
   "",
+  "1.3 Aplikáciu Túruj pre iPhone vydáva v App Store spoločnosť Webikon s.r.o. so súhlasom prevádzkovateľov. Túruj naďalej prevádzkujú ľudia uvedení v bode 1.1.",
+  "",
   "### 2. Čo je Túruj",
   "",
   "2.1 Túruj je bezplatný plánovač jednodňových výletov na Slovensku. Ukazuje trasy, čas cesty a chôdze, počasie, západ slnka, parkoviská, spoje a uzávery. Väčšinu funkcií môžete používať bez účtu.",
