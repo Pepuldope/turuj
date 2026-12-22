@@ -193,21 +193,20 @@ export async function getTownTrips(id: string, lang: Lang = "sk"): Promise<TownT
   }
 }
 
-/** One town on /vylety-z: how much there is around it, a few well-known places and, for the big towns, a photo. */
+/** One town on /vylety-z: how much there is around it, the hills it sits by and, for the big towns, a photo. */
 export interface TownCard {
   id: string;
   name: string;
   lat: number;
   lon: number;
-  /** Trips within an hour, and within half an hour, by car. */
+  /** Trips within an hour by car. */
   hour: number;
-  half: number;
-  /** Best-known places close by, with the drive. */
-  near: { name: string; carMin: number }[];
+  /** The mountain area most trips within 45 min are in ("Veľká Fatra"); null when none are that close. */
+  area: string | null;
   photo: { slug: string; name: string; photo: PlacePhoto } | null;
 }
 
-/** Every town for the town list (Peter, 22 Dec 2026: the page was only names). No photo is used twice. */
+/** Every town for the town list (Peter, 22 Dec 2026: the page was only names; he picked option A). No photo is used twice. */
 export async function getTownCards(): Promise<TownCard[]> {
   const photos = await getPhotos();
   const used = new Set<string>();
@@ -218,12 +217,9 @@ export async function getTownCards(): Promise<TownCard[]> {
   for (const town of towns) {
     const reach = await reachable(town.id);
     const close = reach.filter((r) => r.carMin <= 45);
-    const near: TownCard["near"] = [];
-    // Half an hour first, like the count beside them; further only when too few are that close.
-    for (const r of [...close.filter((c) => c.carMin <= 30), ...close]) {
-      if (near.length === 3) break;
-      if (!near.some((n) => n.name === r.trip.name)) near.push({ name: r.trip.name, carMin: r.carMin });
-    }
+    const areas = new Map<string, number>();
+    for (const r of close) areas.set(r.trip.region_name, (areas.get(r.trip.region_name) ?? 0) + 1);
+    const area = [...areas].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
     let photo: TownCard["photo"] = null;
     if (BIG_TOWNS.includes(town.id)) {
       const pick = close.find((r) => {
@@ -242,8 +238,7 @@ export async function getTownCards(): Promise<TownCard[]> {
       lat: town.location.lat,
       lon: town.location.lon,
       hour: reach.filter((r) => r.carMin <= 60).length,
-      half: reach.filter((r) => r.carMin <= 30).length,
-      near,
+      area,
       photo,
     });
   }
