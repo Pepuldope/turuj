@@ -1132,7 +1132,7 @@ export const EN: Record<string, string> = {
   "Odstrániť záznam výletu {name}?": "Remove the recording of {name}?",
   "stúpanie {m} m": "{m} m climbed",
   "Práve používate appku Túruj pre iPhone. Nič ďalšie netreba.": "You're using the Túruj app for iPhone. Nothing else to do.",
-  "Appka pre iPhone navyše zaznamená trasu aj so zamknutým mobilom (uložíte si ju ako súbor GPX) a pripomienky v nej prídu aj bez signálu.": "The iPhone app also records your route with the phone locked (you can save it as a GPX file), and its reminders arrive even without signal.",
+  "V appke pre iPhone vám pripomienky prídu aj bez signálu.": "In the iPhone app, reminders reach you even without signal.",
   "Trasu tohto výletu teraz nevieme načítať. Pripojte sa na internet alebo výlet uložte znova.":"We can't load this trip's route right now. Connect to the internet or save the trip again.",
   "Prístup k polohe je zamietnutý. Povoľte ho pre túto stránku v nastaveniach prehliadača.": "Location access is blocked. Allow it for this site in your browser settings.",
   "Polohu sa nepodarilo zistiť. Skúste to znova pod holým nebom.": "Couldn't get your location. Try again under open sky.",
