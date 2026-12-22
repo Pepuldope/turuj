@@ -6,6 +6,7 @@ import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { AccountSync } from "@/components/AccountSync";
 import { PreviewTestPlan } from "@/components/PreviewTestPlan";
 import { OfflineCopies } from "@/components/OfflineCopies";
+import { WidgetSync } from "@/components/WidgetSync";
 import { StaleCodeReload } from "@/components/StaleCodeReload";
 import { UserLocationProvider } from "@/lib/userLocation";
 import { TripSettingsProvider } from "@/lib/tripSettings";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AccountSync />
         <PreviewTestPlan />
         <OfflineCopies />
+        <WidgetSync />
         <StaleCodeReload />
         <LangProvider>
           <UserLocationProvider>
