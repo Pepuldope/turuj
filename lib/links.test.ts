@@ -13,16 +13,31 @@ describe("shared plan links", () => {
 
   it("carries the meeting time, never the sender's start", () => {
     const path = sharePath("pajstun", car);
-    expect(path).toBe("/trasa/pajstun?den=2026-10-17&stretnutie=09%3A40");
+    expect(path).toBe("/trasa/pajstun?d=261017-0940");
     expect(readSharedPlan(path.split("?")[1])).toEqual({ ...car, time: null });
   });
 
   it("carries the kids pace and the picked parking or stop", () => {
     const bus = { ...car, transit: true, withKids: true, pick: 2 };
     const path = sharePath("pajstun", bus);
-    expect(path).toBe("/trasa/pajstun?den=2026-10-17&stretnutie=09%3A40&cesta=bus&deti=1&s=2");
+    expect(path).toBe("/trasa/pajstun?d=261017-0940-d-s2");
     expect(readSharedPlan(path.split("?")[1])).toEqual({ ...bus, time: null });
     expect(readSharedPlan(sharePath("pajstun", { ...car, pick: 1 }).split("?")[1])?.pick).toBe(1);
+  });
+
+  it("still opens links sent before the short form (22 Dec 2026)", () => {
+    expect(readSharedPlan("den=2026-12-23&stretnutie=08%3A14&p=1")).toEqual({ date: "2026-12-23", meet: "08:14", time: null, transit: false, withKids: false, pick: 1 });
+    expect(readSharedPlan("den=2026-10-17&stretnutie=09:40&cesta=bus&deti=1&s=2")).toEqual({ date: "2026-10-17", meet: "09:40", time: null, transit: true, withKids: true, pick: 2 });
+  });
+
+  it("reads the short form: bus with our own stop, and broken ones", () => {
+    const bus = { ...car, transit: true };
+    expect(sharePath("pajstun", bus, "en")).toBe("/en/trasa/pajstun?d=261017-0940-b");
+    expect(readSharedPlan("d=261017-0940-b")).toEqual({ ...bus, time: null });
+    expect(readSharedPlan("d=261017-2599")).toBeNull();
+    expect(readSharedPlan("d=260230-0940")).toBeNull();
+    expect(readSharedPlan("d=261017-0940-x")).toBeNull();
+    expect(readSharedPlan("d=hello")).toBeNull();
   });
 
   it("still reads older links with the sender's departure", () => {
@@ -57,27 +72,27 @@ describe("shared plan links", () => {
     expect(startTown({ label: "Pezinok, okres Pezinok", source: "manual" })).toBe("Pezinok");
   });
 
-  it("writes a short chat message: the title line and the trip link, no times (Peter, 15 Nov)", () => {
+  it("writes a two-line chat message: what and when, then the bare link, no times (Peter, 15 Nov, 22 Dec)", () => {
     const text = shareText({ name: "Vodopád Hučák", dayLabel: "sobota 24. 10.", withKids: true, url: "https://turuj.sk/trasa/hucak" });
-    expect(text).toBe("Vodopád Hučák · sobota 24. 10. (s deťmi)\nVýlet je na turuj.sk: https://turuj.sk/trasa/hucak");
+    expect(text).toBe("Vodopád Hučák, sobota 24. 10., s deťmi\nhttps://turuj.sk/trasa/hucak");
     expect(text).not.toMatch(/\d{1,2}:\d{2}/);
-    expect(shareText({ name: "Chleb", dayLabel: "Saturday 10 Oct", withKids: false, url: "u" }, "en")).toBe("Chleb · Saturday 10 Oct\nThe trip is on turuj.sk: u");
+    expect(shareText({ name: "Chleb", dayLabel: "Saturday 10 Oct", withKids: false, url: "u" }, "en")).toBe("Chleb, Saturday 10 Oct\nu");
   });
 
-  it("adds one line of walk facts, with no times and nothing about the reader (C78, C74)", () => {
+  it("adds length and walking time in brackets, with no times and nothing about the reader (C78, C74)", () => {
     const facts = { distanceM: 5200, walkMin: 110, ascentM: 310 };
     const text = shareText({ name: "Hrad Pajštún z Borinky", dayLabel: "sobota 28. 11.", withKids: false, facts, url: "u" });
-    expect(text).toBe("Hrad Pajštún z Borinky · sobota 28. 11.\n5,2 km · 1 h 50 min chôdze · +310 m\nVýlet je na turuj.sk: u");
+    expect(text).toBe("Hrad Pajštún z Borinky, sobota 28. 11. (5,2 km, 1 h 50 min)\nu");
     expect(text).not.toMatch(/\d{1,2}:\d{2}/);
     expect(text).not.toContain("\u00a0");
-    expect(shareText({ name: "Chleb", dayLabel: "Saturday 10 Oct", withKids: false, facts, url: "u" }, "en")).toBe("Chleb · Saturday 10 Oct\n5.2 km · 1 h 50 min walking · +310 m\nThe trip is on turuj.sk: u");
+    expect(shareText({ name: "Chleb", dayLabel: "Saturday 10 Oct", withKids: false, facts, url: "u" }, "en")).toBe("Chleb, Saturday 10 Oct (5.2 km, 1 h 50 min)\nu");
     // On a closed day the warning stays right under the title.
     expect(shareText({ name: "Kriváň", dayLabel: "pondelok 16. 11.", withKids: false, closedOnDay: true, facts, url: "u" }).split("\n")[1]).toBe("Pozor, chodník je v tento deň uzavretý.");
   });
 
   it("keeps the closure warning on a closed day (safety data)", () => {
     const text = shareText({ name: "Kriváň", dayLabel: "pondelok 16. 11.", withKids: false, closedOnDay: true, url: "u" });
-    expect(text).toBe("Kriváň · pondelok 16. 11.\nPozor, chodník je v tento deň uzavretý.\nVýlet je na turuj.sk: u");
+    expect(text).toBe("Kriváň, pondelok 16. 11.\nPozor, chodník je v tento deň uzavretý.\nu");
   });
 
   it("links a map pin", () => {
@@ -93,7 +108,7 @@ describe("shared plan links", () => {
     };
     const lines = shareText({ ...base, closedOnDay: true }).split("\n");
     expect(lines[1]).toBe("Pozor, chodník je v tento deň uzavretý.");
-    expect(lines[2]).toBe("Výlet je na turuj.sk: https://turuj.sk/trasa/chleb");
+    expect(lines[2]).toBe("https://turuj.sk/trasa/chleb");
     expect(shareText(base)).not.toContain("uzavretý");
     expect(shareText({ ...base, closedOnDay: true }, "en")).toContain("Careful, the trail is closed on this day.");
   });
