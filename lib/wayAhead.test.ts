@@ -35,6 +35,11 @@ describe("wayAhead", () => {
     expect(stops[2].h).toBeCloseTo(0.5, 2);
   });
 
+  it("shows one place per spot, the more useful kind", () => {
+    const stops = stopsOnWalk(walk, trailStops([poi("Bufet", 60, { kind: "obcerstvenie" }), poi("Chata", 61)], "Vrch"), "Vrch");
+    expect(stops.map((s) => s.name)).toEqual(["Chata", "Vrch", "Chata"]);
+  });
+
   it("says what comes next, nearest first, with the time it is reached", () => {
     const stops = stopsOnWalk(walk, trailStops([poi("Chata", 60), poi("Prameň", 30, { kind: "pramen" })], "Vrch"), "Vrch");
     const now = new Date(Date.UTC(2026, 11, 22, 10, 0));

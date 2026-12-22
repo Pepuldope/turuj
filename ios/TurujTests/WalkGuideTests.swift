@@ -28,7 +28,7 @@ final class WalkGuideTests: XCTestCase {
     }
 
     func testNextMarkingAndStopsOnTheWayUp() {
-        let p = plan(stops: [["name": "Chata", "kind": "chata", "m": 670, "h": 0.3]])
+        let p = plan(stops: [["name": "Chata", "kind": "chata", "m": 670.0, "h": 0.3]])
         let guide = WalkGuide(plan: p)
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         let state = guide.state(guide.place(lat: 48.002, lon: 19.0), now: now)

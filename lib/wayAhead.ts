@@ -20,6 +20,8 @@ export const STOP_NEAR_M = 150;
 const SAME_STOP_M = 300;
 /** Stops kept with a saved trip at most. */
 export const MAX_STOPS = 12;
+/** Stops closer than this along the walk are one spot: only one is shown. */
+const SAME_SPOT_ON_WALK_M = 60;
 /** Stops this close to the start or the end of the walk are where the walker already is: not "ahead". */
 const AT_ENDS_M = 100;
 
@@ -56,7 +58,8 @@ export interface StopOnWalk {
 
 /**
  * Every pass of the walk by each stop, in walking order. A there-and-back walk passes a hut twice, on the way up
- * and on the way down, so it comes twice. The goal is always one of them.
+ * and on the way down, so it comes twice. The goal is always one of them; `stops` are expected in the order
+ * trailStops gives (most useful kind first), which decides who stays when two share a spot.
  */
 export function stopsOnWalk(walk: Walk, stops: readonly TrailStop[], goal: string): StopOnWalk[] {
   const totalH = walk.h[walk.h.length - 1] || 1;
@@ -70,7 +73,8 @@ export function stopsOnWalk(walk: Walk, stops: readonly TrailStop[], goal: strin
       if (!pass) return;
       const m = walk.m[pass.k] + (walk.m[pass.k + 1] - walk.m[pass.k]) * pass.t;
       const h = (walk.h[pass.k] + (walk.h[pass.k + 1] - walk.h[pass.k]) * pass.t) / totalH;
-      if (m > AT_ENDS_M && m < totalM - AT_ENDS_M) out.push({ name: s.name, kind: s.kind, m, h });
+      // Two places at one spot (a hut and its buffet): the one that counts first (the goal, then KIND_RANK) stays.
+      if (m > AT_ENDS_M && m < totalM - AT_ENDS_M && !out.some((o) => Math.abs(o.m - m) < SAME_SPOT_ON_WALK_M)) out.push({ name: s.name, kind: s.kind, m, h });
       pass = null;
     };
     for (let k = 0; k + 1 < walk.points.length; k++) {
