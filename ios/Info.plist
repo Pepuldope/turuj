@@ -23,6 +23,18 @@
 	<!-- Only HTTPS, as every app uses: no export paperwork. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- turuj://open?path=… : a tap on the Home Screen widget opens that page of ours (Site.path(fromAppLink:)). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>sk.turuj.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>turuj</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>sk</string>
 </dict>

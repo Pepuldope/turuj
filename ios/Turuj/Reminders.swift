@@ -118,8 +118,14 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         let url = response.notification.request.content.userInfo["url"] as? String ?? "/ulozene"
         DispatchQueue.main.async {
-            if let open = self.onOpen { open(url) } else { self.pendingOpen = url }
+            self.open(path: url)
             completionHandler()
         }
+    }
+
+    /// Opens one of our pages from outside the app's window: a tapped reminder, or a tap on the Home Screen widget.
+    /// Before the web view is ready (the tap started the app) it waits for the first listener. Main thread only.
+    func open(path: String) {
+        if let open = onOpen { open(path) } else { pendingOpen = path }
     }
 }

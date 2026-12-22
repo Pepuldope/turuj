@@ -8,9 +8,18 @@
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
-	<!-- The app's own code uses none of the system calls Apple wants a reason for. -->
+	<!-- UserDefaults of the app group only: the next saved trips handed to the Home Screen widget (1C8F.1). -->
 	<key>NSPrivacyAccessedAPITypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>1C8F.1</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
 		<!-- An account is optional; it is an e-mail address, kept so saved trips follow the person across devices. -->

@@ -33,6 +33,17 @@ enum Site {
         #endif
     }
 
+    /// Links into the app from outside its window (the widget): turuj://open?path=<a path on our site>.
+    static let appScheme = "turuj"
+
+    /// The page a turuj://open link names, or nil when it names none of ours.
+    static func path(fromAppLink url: URL) -> String? {
+        guard url.scheme == appScheme, url.host == "open",
+              let path = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "path" })?.value,
+              path.hasPrefix("/"), !path.hasPrefix("//") else { return nil }
+        return path
+    }
+
     /// Is this address one of our own pages (shown in the app) or someone else's (opened by the system)?
     static func owns(_ url: URL) -> Bool {
         guard let name = url.host else { return false }
@@ -60,6 +71,10 @@ struct TurujApp: App {
         WindowGroup {
             WebScreen()
                 .ignoresSafeArea()
+                // A tap on the Home Screen widget: turuj://open?path=/ulozene?otvorit=sitno opens that page of ours.
+                .onOpenURL { url in
+                    if let path = Site.path(fromAppLink: url) { Reminders.shared.open(path: path) }
+                }
         }
     }
 }

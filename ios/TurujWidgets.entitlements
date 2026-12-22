@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The app and its widget share the next saved trips here (ios/Shared/NextTrips.swift). Registered in the
+	     Apple developer account for sk.turuj.ios and sk.turuj.ios.widgets (ios/README.md, "Widget"). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.sk.turuj.ios</string>
+	</array>
+</dict>
+</plist>

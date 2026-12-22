@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7D000000000000000000000B /* TurujWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7D0000000000000000000001 /* TurujWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		7B0000000000000000000009 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +25,34 @@
 			remoteGlobalIDString = 7A0000000000000000000006;
 			remoteInfo = Turuj;
 		};
+		7D0000000000000000000009 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7A0000000000000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D0000000000000000000006;
+			remoteInfo = TurujWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7A0000000000000000000011 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7D000000000000000000000B /* TurujWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		7A0000000000000000000001 /* Turuj.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Turuj.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7B0000000000000000000001 /* TurujTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TurujTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7C0000000000000000000001 /* TurujUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TurujUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D0000000000000000000001 /* TurujWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TurujWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -43,6 +69,16 @@
 		7C0000000000000000000002 /* TurujUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = TurujUITests;
+			sourceTree = "<group>";
+		};
+		7D0000000000000000000002 /* TurujWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TurujWidgets;
+			sourceTree = "<group>";
+		};
+		7E0000000000000000000002 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +105,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7D0000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +121,8 @@
 				7A0000000000000000000002 /* Turuj */,
 				7B0000000000000000000002 /* TurujTests */,
 				7C0000000000000000000002 /* TurujUITests */,
+				7D0000000000000000000002 /* TurujWidgets */,
+				7E0000000000000000000002 /* Shared */,
 				7A0000000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +133,7 @@
 				7A0000000000000000000001 /* Turuj.app */,
 				7B0000000000000000000001 /* TurujTests.xctest */,
 				7C0000000000000000000001 /* TurujUITests.xctest */,
+				7D0000000000000000000001 /* TurujWidgetsExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -102,13 +148,16 @@
 				7A0000000000000000000007 /* Sources */,
 				7A0000000000000000000003 /* Frameworks */,
 				7A0000000000000000000008 /* Resources */,
+				7A0000000000000000000011 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				7D000000000000000000000A /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				7A0000000000000000000002 /* Turuj */,
+				7E0000000000000000000002 /* Shared */,
 			);
 			name = Turuj;
 			productName = Turuj;
@@ -157,6 +206,27 @@
 			productReference = 7C0000000000000000000001 /* TurujUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		7D0000000000000000000006 /* TurujWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D000000000000000000000C /* Build configuration list for PBXNativeTarget "TurujWidgets" */;
+			buildPhases = (
+				7D0000000000000000000007 /* Sources */,
+				7D0000000000000000000003 /* Frameworks */,
+				7D0000000000000000000008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7D0000000000000000000002 /* TurujWidgets */,
+				7E0000000000000000000002 /* Shared */,
+			);
+			name = TurujWidgets;
+			productName = TurujWidgets;
+			productReference = 7D0000000000000000000001 /* TurujWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -178,6 +248,9 @@
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = 7A0000000000000000000006;
 					};
+					7D0000000000000000000006 = {
+						CreatedOnToolsVersion = 16.0;
+					};
 				};
 			};
 			buildConfigurationList = 7A000000000000000000000B /* Build configuration list for PBXProject "Turuj" */;
@@ -198,6 +271,7 @@
 				7A0000000000000000000006 /* Turuj */,
 				7B0000000000000000000006 /* TurujTests */,
 				7C0000000000000000000006 /* TurujUITests */,
+				7D0000000000000000000006 /* TurujWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -218,6 +292,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		7C0000000000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D0000000000000000000008 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -248,6 +329,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7D0000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -260,6 +348,11 @@
 			isa = PBXTargetDependency;
 			target = 7A0000000000000000000006 /* Turuj */;
 			targetProxy = 7C0000000000000000000009 /* PBXContainerItemProxy */;
+		};
+		7D000000000000000000000A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D0000000000000000000006 /* TurujWidgets */;
+			targetProxy = 7D0000000000000000000009 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -309,6 +402,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Turuj.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = WVS6T7YTLN;
@@ -336,6 +430,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Turuj.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = WVS6T7YTLN;
@@ -428,6 +523,56 @@
 			};
 			name = Release;
 		};
+		7D000000000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TurujWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WVS6T7YTLN;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "TurujWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Túruj";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = sk.turuj.ios.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)Extension";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7D0000000000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TurujWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WVS6T7YTLN;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "TurujWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Túruj";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = sk.turuj.ios.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)Extension";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -463,6 +608,15 @@
 			buildConfigurations = (
 				7C000000000000000000000F /* Debug */,
 				7C0000000000000000000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D000000000000000000000C /* Build configuration list for PBXNativeTarget "TurujWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D000000000000000000000F /* Debug */,
+				7D0000000000000000000010 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -1,5 +1,6 @@
 import UIKit
 import WebKit
+import WidgetKit
 
 /// What the site's pages can ask of the app. A page calls
 ///   await window.TurujApp.call("track.start", { slug, name })
@@ -8,7 +9,9 @@ import WebKit
 final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     static let name = "turuj"
     /// Bump when a command is added, so the site can tell what an older app can't do.
-    static let api = 1
+    /// 2: "widget.set" (the Home Screen widget with the next saved trip).
+    /// 3: "track.start" takes the walk's plan for the Live Activity, and "live.turned".
+    static let api = 3
     /// Walk recording (background GPS) is switched off for 1.0: Peter 22 Dec 2026 launches with only what is sure to
     /// work (the site + reminders); recording comes back in 1.1 after test walks. Its code stays; flip this to bring it back
     /// (and put "location" back under UIBackgroundModes in Info.plist).
@@ -28,8 +31,8 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     static let liveActivityOn = walkTest
     /// What this app can do, for the page (window.TurujApp.features).
     static var features: [String] {
-        guard recordingOn else { return ["reminders"] }
-        return liveActivityOn ? ["reminders", "track", "liveActivity"] : ["reminders", "track"]
+        guard recordingOn else { return ["reminders", "widget"] }
+        return liveActivityOn ? ["reminders", "widget", "track", "liveActivity"] : ["reminders", "widget", "track"]
     }
     private static var featuresJSON: String { "[" + features.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }
 
@@ -128,6 +131,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             reminders.cancel(group: group, kind: kind.isEmpty ? nil : kind) { replyHandler(true, nil) }
         case "reminders.planned":
             reminders.planned { replyHandler($0, nil) }
+
+        // The Home Screen widget's next trips (ios/TurujWidgets): the page sends them each time the saved list changes,
+        // the app keeps them in the app group, and the widget reads them there with no signal.
+        case "widget.set":
+            guard let feed = NextTrips.from(args) else { return replyHandler(nil, "bad list") }
+            if feed.save() { WidgetCenter.shared.reloadAllTimelines() }
+            replyHandler(feed.trips.count, nil)
 
         // The screen stays on while the walker follows the map.
         case "screen.keepOn":
