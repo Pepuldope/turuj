@@ -10,6 +10,8 @@ export const TERMS_EN = [
   "",
   "1.2 Contact: info@turuj.sk. Authorities and users can also reach us at this address in matters of digital services (the point of contact under arts. 11 and 12 of Regulation (EU) 2022/2065, the Digital Services Act). Write in Slovak or English.",
   "",
+  "1.3 The Túruj app for iPhone is published in the App Store by the company Webikon s.r.o., with the operators' consent. Túruj is still run by the people named in point 1.1.",
+  "",
   "### 2. What Túruj is",
   "",
   "2.1 Túruj is a free planner for one-day trips in Slovakia. It shows routes, driving and walking times, weather, sunset, car parks, connections and closures. You can use most of it without an account.",
