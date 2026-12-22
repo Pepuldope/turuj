@@ -95,6 +95,10 @@ regions:
     protected_area: null
     bboxes: [[16.80, 47.70, 22.60, 49.65]]
 
+# Custom routes ("Vlastná trasa", Dec 2026): write a footpath map per place to public/data/paths/ (pipeline/pathmaps.py).
+# Off until Peter decides how to store them: 2,137 files, ~250 MB, on top of the deploy's ~12,300 of 20,000 files.
+path_maps: false
+
 trips:
   # Walking cost per kind of way (Peter 11 Dec 2026: routes run on car roads, should use footpaths).
   # A road keeps its own cost where a marked trail follows it, times marked_road_factor. Leave the

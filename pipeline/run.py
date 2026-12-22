@@ -290,6 +290,10 @@ def main(argv=None):
         log(f"walk cap: {len(tb.report['walk_cap'])} changes")
 
     publish.write(root, trips, dem, drive, slugs, tb.report, a.osm_timestamp)
+    if cfg.get("path_maps"):
+        # Custom routes ("Vlastná trasa"): a footpath map per place for the phone to route on (pipeline/pathmaps.py).
+        from . import pathmaps
+        pathmaps.write_all(root, osm, cm, dem, a.pbf, log)
     # Slugs this build changed (a key's slug differs from last week's), and the old addresses that still lead somewhere.
     renames = {v: slugs[k] for k, v in slugs_before.items() if k in slugs and slugs[k] != v}
     live_mains = {t["slug"]: p for t in trips if not t.get("variant_of") and (p := redirects.where(t))}
