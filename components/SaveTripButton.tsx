@@ -5,6 +5,8 @@ import { UiIcon } from "@/components/UiIcon";
 import { APP_BAR_KEY } from "@/components/AppBar";
 import { useTripStops } from "@/lib/tripStops";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { usePlanSteps } from "@/components/PlanStep";
 import type { ReactNode } from "react";
 import type { BBox, Closure, LatLng } from "@/lib/types";
 import type { TripProfile } from "@/lib/tripProfile";
@@ -341,6 +343,14 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
       />
     );
   const withButton = showButton && !(saved && status === "saving");
+  // A phone's "Váš deň" (Peter's pick S2, 22 Dec 2026): right after saving, the reminder question and "Ako ste sa o Túruj
+  // dozvedeli?" come up once in a sheet from the bottom, instead of piling up as boxes under the button; "Hotovo" closes it.
+  const paged = usePlanSteps()?.paged ?? false;
+  const sheet = paged && !!saved && status !== "saving" && (askEve || askHeard);
+  const closeSheet = () => {
+    saving.doneAskEve();
+    saving.doneAskHeard();
+  };
 
   return (
     <div className="flex flex-col gap-3">
@@ -401,7 +411,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
         )}
       </Reveal>
 
-      <Reveal open={!!saved && askEve} className="roll-flex-gap" appear animate={touched}>
+      <Reveal open={!!saved && askEve && !sheet} className="roll-flex-gap" appear animate={touched}>
         {saved && (
           <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
             <EveReminder ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
@@ -411,7 +421,40 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
 
       {showButton && saved && status === "saving" && saveButton}
 
-      {saved && askHeard && <HeardFrom onDone={saving.doneAskHeard} />}
+      {saved && askHeard && !sheet && <HeardFrom onDone={saving.doneAskHeard} />}
+
+      {sheet &&
+        createPortal(
+          <div className="fixed inset-0 z-[70] flex flex-col justify-end" role="dialog" aria-modal="true" aria-labelledby="saved-sheet-title">
+            <div className="absolute inset-0 bg-black/50" onClick={closeSheet} />
+            <div className="relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
+              <span aria-hidden="true" className="h-1.5 w-10 self-center rounded-full bg-[var(--border)]" />
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">
+                  <UiIcon name="check" size={20} />
+                </span>
+                <div className="min-w-0 flex-1 leading-tight">
+                  <p id="saved-sheet-title" className="text-lg font-bold">
+                    {t("Uložené v Mojich výletoch")}
+                  </p>
+                  <p className="text-[14px] text-[var(--muted)]">
+                    {day ? `${day.word} ${day.date}` : shortDate(saved.date, lang)} · {t(saved.driveMin !== null ? "vyraziť o" : "začať o")} {saved.time}
+                  </p>
+                </div>
+              </div>
+              {askEve && (
+                <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
+                  <EveReminder ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
+                </div>
+              )}
+              {askHeard && <HeardFrom onDone={saving.doneAskHeard} />}
+              <button type="button" onClick={closeSheet} className={primary}>
+                {t("Hotovo")}
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* A browser tab is promised nothing about working without signal (C224), so a failed copy is only said in the installed app. */}
       {status === "error" && installed && (
