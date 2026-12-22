@@ -528,7 +528,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TurujWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = WVS6T7YTLN;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "TurujWidgets-Info.plist";
@@ -553,7 +553,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TurujWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = WVS6T7YTLN;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "TurujWidgets-Info.plist";
