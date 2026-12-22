@@ -350,6 +350,12 @@ const ERRORS: Record<string, string> = {
   locked: "Priveľa pokusov. Skúste o 15 minút alebo si nastavte nové heslo.",
 };
 
+/** The iPhone app has no Google sign-in, so its messages don't send people there. */
+const APP_ERRORS: Record<string, string> = {
+  today: "Dnes sme už poslali priveľa kódov. Prihláste sa heslom alebo to skúste zajtra.",
+  wrongpw: "Email alebo heslo nesedí. Ak ste sa doteraz prihlasovali inak, nastavte si heslo cez „Zabudli ste heslo?“.",
+};
+
 /** login and signup are the two tabs; reset ("Zabudli ste heslo?") and code (sign in by email code) hang off login. */
 type Mode = "login" | "signup" | "reset" | "code";
 
@@ -426,7 +432,7 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
     setBusy(false);
   }
 
-  const fail = (json: Record<string, unknown>) => setError(ERRORS[String(json.error)] ?? ERRORS.off);
+  const fail = (json: Record<string, unknown>) => setError((inApp ? APP_ERRORS[String(json.error)] : undefined) ?? ERRORS[String(json.error)] ?? ERRORS.off);
 
   const sendCode = () =>
     run(async () => {

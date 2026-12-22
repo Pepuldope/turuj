@@ -1161,6 +1161,8 @@ export const EN: Record<string, string> = {
   "Tento kód už neplatí. Pošlite si nový.": "This code no longer works. Send yourself a new one.",
   "Prihlásenie teraz nefunguje. Skúste to neskôr.": "Signing in isn't working right now. Try again later.",
   "Email sa nepodarilo poslať. Skúste to neskôr.": "We couldn't send the email. Try again later.",
+  "Dnes sme už poslali priveľa kódov. Prihláste sa heslom alebo to skúste zajtra.": "We've sent too many codes today. Sign in with your password or try again tomorrow.",
+  "Email alebo heslo nesedí. Ak ste sa doteraz prihlasovali inak, nastavte si heslo cez „Zabudli ste heslo?“.": "The email or password doesn't match. If you used to sign in another way, set a password with “Forgot your password?”.",
   "Dnes sme už poslali priveľa kódov. Prihláste sa heslom alebo cez Google, alebo to skúste zajtra.": "We've sent too many codes today. Sign in with your password or Google, or try again tomorrow.",
   "Prihlásenie cez Google ešte nie je zapnuté. Skúste email.": "Google sign-in isn't switched on yet. Try email.",
   "Prihlásenie cez Google sa nepodarilo. Skúste znova alebo cez email.": "Google sign-in didn't work. Try again or use email.",
