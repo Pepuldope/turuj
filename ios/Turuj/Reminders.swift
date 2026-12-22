@@ -34,8 +34,13 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                 let now = Date().timeIntervalSince1970
                 for item in items {
                     guard let kind = item["kind"] as? String, let at = item["at"] as? Double, let title = item["title"] as? String else { continue }
-                    let seconds = at / 1000 - now
+                    var seconds = at / 1000 - now
                     guard seconds > 1 else { continue }
+                    #if DEBUG
+                    // Testing from Xcode without waiting hours: with "-fastReminders" in the scheme's launch arguments,
+                    // every reminder comes 20 s after it is set (the next one 20 s later). Never in a release build.
+                    if ProcessInfo.processInfo.arguments.contains("-fastReminders") { seconds = Double(20 * (planned + 1)) }
+                    #endif
                     let content = UNMutableNotificationContent()
                     content.title = String(title.prefix(120))
                     content.body = String((item["body"] as? String ?? "").prefix(400))
