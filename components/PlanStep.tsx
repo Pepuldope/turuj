@@ -1,5 +1,6 @@
 "use client";
 
+import { PLAN_RESULT_HASH } from "@/lib/nextPlan";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ComponentProps, ReactNode } from "react";
@@ -256,6 +257,7 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     }
   };
   const fromHash = () => {
+    if (location.hash === PLAN_RESULT_HASH) return "result";
     const m = /^#krok-(\d+)$/.exec(location.hash);
     const n = m ? Number(m[1]) : 0;
     return n === 0 ? "info" : n > steps.length ? "result" : (steps[n - 1]?.id ?? "info");
@@ -264,6 +266,11 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     if (!paged) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (location.hash.startsWith("#krok-")) showPage(fromHash(), false);
+    // A saved plan opened from Moje výlety or the home strip: straight to Váš deň (Peter, 22 Dec 2026).
+    else if (location.hash === PLAN_RESULT_HASH) {
+      showPage("result", false);
+      history.replaceState({ planPage: "result" }, "", `${location.pathname}${location.search}#krok-${steps.length + 1}`);
+    }
     else if (page !== "info") history.replaceState({ planPage: page }, "", `${location.pathname}${location.search}#krok-${page === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === page) + 1}`);
     const onPop = () => showPage(fromHash(), false);
     window.addEventListener("popstate", onPop);

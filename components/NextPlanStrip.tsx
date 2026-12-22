@@ -10,7 +10,7 @@ import { VisitSheet } from "@/components/VisitSheet";
 import { PassedPlanAnswers } from "@/components/PassedPlanAnswers";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
-import { nextPlan, planDay, planToAsk } from "@/lib/nextPlan";
+import { nextPlan, planDay, planToAsk, PLAN_RESULT_HASH } from "@/lib/nextPlan";
 import { usePutPlanBack } from "@/lib/openPlan";
 import { useSavedTrips } from "@/lib/savedTrips";
 import { useVisits } from "@/lib/visits";
@@ -105,7 +105,7 @@ export function NextPlanStrip() {
     );
   }
   const day = planDay(plan.date, today, lang);
-  const href = `/trasa/${plan.slug}`;
+  const href = `/trasa/${plan.slug}${PLAN_RESULT_HASH}`;
 
   return (
     <>

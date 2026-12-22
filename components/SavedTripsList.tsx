@@ -1,5 +1,6 @@
 "use client";
 
+import { PLAN_RESULT_HASH } from "@/lib/nextPlan";
 import { track } from "@/lib/analytics";
 import { useInstalled } from "@/lib/installApp";
 import { setTripStops } from "@/lib/tripStops";
@@ -94,7 +95,7 @@ export function SavedTripsList() {
     if (trip.start) setManualStart(trip.start, "remembered");
     setTripStops(trip.slug, trip.stops ?? []);
     noteOpenedPlan(trip);
-    const href = langPath(lang, `/trasa/${trip.slug}`);
+    const href = langPath(lang, `/trasa/${trip.slug}`) + PLAN_RESULT_HASH;
     // Offline, a full page load lets the service worker serve the saved copy
     // (client-side navigation would need a network fetch).
     if (navigator.onLine) router.push(href);

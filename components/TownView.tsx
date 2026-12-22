@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Here, PageBackLink } from "@/components/CameFrom";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ClosedSinks } from "@/components/ClosedSinks";
+import { PhotoCredits } from "@/components/PhotoCredits";
 import { TownTile } from "@/components/TownTile";
 import { TownTripLink } from "@/components/TownTripLink";
 import { ShownBetween } from "@/components/ShownBetween";
@@ -17,7 +18,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/site";
 import { langPath, tr } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
-import { englishTripsAhead, photoSource } from "@/lib/tripFiles";
+import { englishTripsAhead } from "@/lib/tripFiles";
 
 /** "12 túr" (1 túra, 2-4 túry, 5+ túr); "12 hikes" in English. */
 function hikesCount(n: number, lang: Lang): string {
@@ -208,44 +209,8 @@ export async function TownView({ id, lang }: { id: string; lang: Lang }) {
       >
         {tr(lang, "Všetky výlety na mape")}
       </Link>
-      {credits.length > 0 && (
-        <details className="details-roll text-[13px] text-[var(--muted)]">
-          <summary className="cursor-pointer font-semibold">{tr(lang, "Autori fotiek")}</summary>
-          <ul className="mt-2 flex flex-col gap-1">
-            {credits.map((t) => (
-              <li key={t.slug}>
-                {t.name}:{" "}
-                <a href={t.photo!.page} className="underline" rel="noopener">
-                  {t.photo!.author}
-                </a>
-                , <LicenseName name={t.photo!.license} url={t.photo!.license_url} lang={lang} />, {photoSource(t.photo!)}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <PhotoCredits items={credits.map((t) => ({ key: t.slug, name: t.name, photo: t.photo! }))} lang={lang} />
       <SiteFooter wide />
     </main>
   );
-}
-
-/** "CC BY-SA 4.0" linked to the licence text, as the CC licences ask; CC0 and public domain as plain text. */
-function LicenseName({ name, url: given, lang }: { name: string; url?: string | null; lang: Lang }) {
-  const m = /^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]{2}))?$/.exec(name);
-  if (given?.startsWith("https://") || m) {
-    const url = given?.startsWith("https://") ? given : `https://creativecommons.org/licenses/${m![1].toLowerCase()}/${m![2]}/${m![3] ? `${m![3]}/` : ""}`;
-    return (
-      <a href={url} className="underline" rel="noopener license">
-        {name}
-      </a>
-    );
-  }
-  if (name === "CC0") {
-    return (
-      <a href="https://creativecommons.org/publicdomain/zero/1.0/" className="underline" rel="noopener license">
-        CC0
-      </a>
-    );
-  }
-  return <>{name === "Public domain" ? tr(lang, "voľné dielo") : name}</>;
 }

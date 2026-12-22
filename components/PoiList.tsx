@@ -11,7 +11,8 @@ import { LUNCH, stopFor, useTripStops, visits } from "@/lib/tripStops";
 import type { TripStop } from "@/lib/tripStops";
 import { Reveal } from "@/components/Reveal";
 import { ShowMore, shownRows } from "@/components/ShowMore";
-import { LunchTime, WaySwitch, useAtTurn, useLunchPick } from "@/components/StopsRow";
+import { LunchLength, LunchTime } from "@/components/LunchFields";
+import { WaySwitch, useAtTurn, useLunchPick } from "@/components/StopsRow";
 import { floorTo5 } from "@/lib/days";
 import { formatDurationShort, formatTime as clock } from "@/lib/format";
 import { useLang, useT } from "@/lib/i18n";
@@ -139,8 +140,14 @@ export function PoiList({
                     loop={loop}
                     near={p ? near[p.id] : undefined}
                     lunchTime={
-                      s.id === LUNCH.id && lunch ? (
-                        <LunchTime lunch={lunch} at={s.at} onPick={(at) => stops.patch(LUNCH.id, { at })} />
+                      s.id === LUNCH.id ? (
+                        <>
+                          {lunch && <LunchTime lunch={lunch} at={s.at} onPick={(at) => stops.patch(LUNCH.id, { at })} />}
+                          <LunchLength min={s.min} onSet={(min) => stops.patch(LUNCH.id, { min })} />
+                        </>
+                      ) : p && (p.kind === "obcerstvenie" || p.kind === "chata") ? (
+                        // Lunch at a place: its length without the walk to it.
+                        <LunchLength min={Math.max(0, s.min - (p.detour_min ?? 0))} onSet={(min) => stops.patch(s.id, { min: (p.detour_min ?? 0) + min })} />
                       ) : null
                     }
                     atTurn={atTurn(s.id)}
@@ -375,7 +382,7 @@ function PickedRow({
           <UiIcon name="check" size={20} />
         </button>
       </div>
-      {lunchTime && <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pb-1 pl-[54px]">{lunchTime}</div>}
+      {lunchTime && <div className="flex flex-wrap items-center gap-x-2 gap-y-1 py-1 pl-[54px]">{lunchTime}</div>}
       {/* Its own line, the width of the row, so a phone fits the three choices (Peter, 29 Nov 2026). */}
       {twoWays && (
         <div className="pt-1 pb-1">
