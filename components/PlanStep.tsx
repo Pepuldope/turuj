@@ -1219,13 +1219,17 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
               const ok = !cur && (!!done[id] || i < at);
               const bar = BAR[id] ?? { short: api.steps[i]?.title ?? "", icon: "dot" as UiIconName };
               const title = id === "result" ? t("Váš deň") : api.steps[i]?.title;
+              // The name starts with the word on screen ("Cesta: Ako pôjdete"), so voice control finds the step by what
+              // it shows (WCAG 2.5.3; axe night test 22 Dec 2026), and a screen reader still hears the full step title.
+              const short = t(bar.short);
+              const label = !title || title === short ? short : `${short}: ${title}`;
               return (
                 <li key={id} className="flex justify-center">
                   <button
                     type="button"
                     onClick={() => onPage(id)}
                     aria-current={cur ? "step" : undefined}
-                    aria-label={title}
+                    aria-label={label}
                     className="flex min-h-[50px] cursor-pointer flex-col items-center gap-1"
                   >
                     <span
@@ -1233,7 +1237,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
                     >
                       <UiIcon name={ok ? "check" : bar.icon} size={ok ? 14 : 17} />
                     </span>
-                    <span className={`text-[11.5px] whitespace-nowrap ${cur ? "font-extrabold text-[var(--foreground)]" : "font-semibold text-[var(--muted)]"}`}>{t(bar.short)}</span>
+                    <span className={`text-[11.5px] whitespace-nowrap ${cur ? "font-extrabold text-[var(--foreground)]" : "font-semibold text-[var(--muted)]"}`}>{short}</span>
                   </button>
                 </li>
               );
