@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <InfoPage title="About us" intro="Túruj tells you where to go today so you can fit in the drive, the hike and the way back before dark.">
+    <InfoPage title="About us" intro="Túruj helps you pick a day trip and fit in the drive, the hike and the way back before dark.">
       <p>
         It is made by Peter Nemčok (routes, calculations, website) and Radoslav Nemec (testing, promotion). We started
         it as a school-leaving project in 2026 and want it to last. Túruj is free, and nobody can buy a better place in

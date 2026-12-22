@@ -10,7 +10,11 @@ const CACHE_PREFIX = "turuj-trip-";
 // The app's own build assets (/_next/static/, content-hashed, never change) and
 // the saved-trips page. Shared by every trip, so deleting one trip keeps them.
 const STATIC_CACHE = "turuj-static";
-const SHELL_URLS = ["/ulozene"];
+const SHELL_URL = "/ulozene";
+/** Every build file a text names. The same pattern as lib/pageAssets.ts (lib/textContracts.test.ts compares them). */
+const ASSET = /\/_next\/static\/[^"'\\\s<>)]+|(?<![A-Za-z0-9_/])static\/(?:chunks|css|media)\/[^"'\\\s<>)]+/g;
+/** More build files than the page can have: something is wrong. */
+const MAX_SHELL_FILES = 80;
 // Build assets met while browsing (not saved with a trip). Each deploy brings new
 // ones, so keep only the newest MAX_SEEN: a few builds' worth (one is ~40 files).
 const SEEN_CACHE = "turuj-seen";
@@ -34,6 +38,8 @@ self.addEventListener("install", (event) => {
       } catch {
         // No signal while installing: without the page, the browser's own error shows, as before.
       }
+      // A copy of Moje výlety kept before 22 Dec 2026 had no build files with it and broke without signal: make it whole.
+      if (await (await caches.open(STATIC_CACHE)).match(SHELL_URL)) await keepShell().catch(() => {});
     })()
   );
 });
@@ -62,6 +68,43 @@ async function moveOldCaches() {
   }
 }
 
+/**
+ * Keeps Moje výlety for use without signal: the page and every build file it runs on, those its HTML names
+ * and those the scripts name inside. The page goes in last, and only when all its files are here: a page
+ * without its scripts shows "This page couldn't load" (Peter, 22 Dec 2026). On a failure the older copy stays.
+ */
+async function keepShell() {
+  const page = await fetch(SHELL_URL, { cache: "no-cache" });
+  if (!page.ok) throw new Error("page");
+  const cache = await caches.open(STATIC_CACHE);
+  const html = await page.clone().text();
+  const names = (text) => [...text.matchAll(ASSET)].map((m) => (m[0].startsWith("/") ? m[0] : `/_next/${m[0]}`));
+  const all = new Set(names(html));
+  // Names inside scripts lack the deploy's query ("?dpl=..."); the browser asks for them with it.
+  const withQuery = [...all].find((u) => u.includes("?"));
+  const query = withQuery ? withQuery.slice(withQuery.indexOf("?")) : "";
+  const kept = new Set();
+  let todo = [...all];
+  while (todo.length > 0) {
+    if (all.size > MAX_SHELL_FILES) throw new Error("too many build files");
+    await Promise.all(
+      todo.map(async (url) => {
+        kept.add(url);
+        let res = await cache.match(url);
+        if (!res) {
+          res = await fetch(url);
+          if (!res.ok) throw new Error(url);
+          await cache.put(url, res.clone());
+        }
+        if (!/\.js(\?|$)/.test(url)) return;
+        for (const name of names(await res.text())) all.add(name.includes("?") ? name : name + query);
+      })
+    );
+    todo = [...all].filter((u) => !kept.has(u));
+  }
+  await cache.put(SHELL_URL, page);
+}
+
 self.addEventListener("message", (event) => {
   const msg = event.data;
   if (!msg || msg.type !== "CACHE_TRIP") return;
@@ -74,13 +117,10 @@ self.addEventListener("message", (event) => {
     (async () => {
       const cache = await caches.open(cacheName);
       const shared = await caches.open(STATIC_CACHE);
-      for (const url of SHELL_URLS) {
-        try {
-          const res = await fetch(url);
-          if (res.ok) await shared.put(url, res);
-        } catch {
-          // Offline right now: the saved-trips page just won't be refreshed.
-        }
+      try {
+        await keepShell();
+      } catch {
+        // Offline right now, or a file is missing: Moje výlety keeps its older copy.
       }
       let done = 0;
       const total = urls.length;

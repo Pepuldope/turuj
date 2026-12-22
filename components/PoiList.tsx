@@ -120,10 +120,15 @@ export function PoiList({
           <p className="flex flex-wrap items-baseline justify-between gap-x-3 pb-1 text-sm">
             <span className="font-bold">{t("Vybrané · {n}", { n: stops.stops.length })}</span>
             <span className="text-[var(--muted)]">
-              {t("spolu")} <b className="font-data text-base text-[var(--foreground)]">+{formatDurationShort(stops.minutes)}</b>
+              {/* One stop's minutes are already in its row (Peter, 22 Dec 2026: "+30 min" stood there three times). */}
+              {stops.stops.length > 1 && (
+                <>
+                  {t("spolu")} <b className="font-data text-base text-[var(--foreground)]">+{formatDurationShort(stops.minutes)}</b>
+                  {plan && " · "}
+                </>
+              )}
               {plan && (
                 <>
-                  {" · "}
                   {t("späť")} <b className="font-data text-base text-[var(--foreground)]">{formatTime(plan.hikeEnd)}</b>
                 </>
               )}
@@ -360,7 +365,8 @@ function PickedRow({
           </span>
         ) : null}
       </span>
-      <Minutes min={stop.min * visits(stop)} />
+      {/* The length field under the row says the same number, unless the walk there or a second visit adds to it. */}
+      {!(lunchTime && !p?.detour_min && visits(stop) === 1) && <Minutes min={stop.min * visits(stop)} />}
     </>
   );
   return (
