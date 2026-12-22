@@ -31,13 +31,14 @@ describe("custom route planner (Vlastná trasa)", () => {
     expect(c!.line).toEqual(a!.line);
   });
 
-  it("makes clean loops: round, hardly walked twice, through every picked place", () => {
+  it("makes clean loops: no crossings, hardly walked twice, through every picked place", () => {
     const p = planner();
     for (const names of [["Kamzík", "Posed", "Chata Ahoj"], ["Posed", "Koziarka"], ["Hrubý Kolešavec"]]) {
       const set = names.map((n) => node(p, n));
       const w = p.loop(set)!;
-      expect(w.round).toBeGreaterThan(0.15);
-      expect(w.again).toBeLessThan(0.1 * w.len);
+      expect(w.cross).toBe(0);
+      expect(w.round).toBeGreaterThan(0.05);
+      expect(w.again).toBeLessThan(0.15 * w.len);
       for (const n of set) expect(w.nodes).toContain(n);
       expect(w.nodes[0]).toBe(p.park);
       expect(w.nodes[w.nodes.length - 1]).toBe(p.park);

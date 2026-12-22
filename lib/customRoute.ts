@@ -46,7 +46,7 @@ const FACTOR = [1, 1.15, 2.4, 4, 6, 10];
 /** Gentler costs, tried as well: a short stretch of road or back the same way can beat a long detour (Peter, 22 Dec). */
 const SOFT_FACTOR = [1, 1.1, 1.5, 2, 2.5, 3.5];
 /** Ways of joining the points: [cost of a way already walked, softer road costs]. */
-const STYLES: [number, boolean][] = [[8, false], [2, false], [1.3, true]];
+const STYLES: [number, boolean][] = [[8, false], [2, false], [1.3, true], [1, true]];
 const FRESH_PENALTY = 8;
 const TRIES = 50;
 
