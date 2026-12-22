@@ -1,11 +1,12 @@
 #if DEBUG
 import Network
 import UIKit
+import UserNotifications
 import WebKit
 
 /// Debug-only checks run from the command line, so the app can be tested in the simulator without tapping:
 ///   xcrun simctl launch --console-pty <device> sk.turuj.app -spike save -slug krivan
-/// Modes: save, cold, bridge, track, shot (see ios/README.md). Add "-site http://localhost:3210" for a site on this Mac.
+/// Modes: save, cold, bridge, track, shot, page, remind (see ios/README.md). Add "-site http://localhost:3210" for a site on this Mac.
 /// Every result line starts with "SPIKE " and the app quits when the run is over.
 final class SpikeHarness {
     private let controller: WebViewController
@@ -38,6 +39,7 @@ final class SpikeHarness {
                 case "track": try await track()
                 case "shot": try await shot()
                 case "page": try await page()
+                case "remind": try await remind()
                 default: log("unknown mode \(mode)")
                 }
             } catch {
@@ -58,6 +60,26 @@ final class SpikeHarness {
     }
 
     // MARK: Steps
+
+    /// Does this phone really deliver a reminder? Plans one 6 s ahead the way a page does, then asks iPhone for its
+    /// notification settings and for what it has delivered. For a phone where reminders are planned but never seen.
+    private func remind() async throws {
+        let center = UNUserNotificationCenter.current()
+        // Ask first: the 6 s must not run out while the person reads iPhone's question.
+        log("allowed \(try await center.requestAuthorization(options: [.alert, .sound]))")
+        let at = (Date().timeIntervalSince1970 + 6) * 1000
+        let item: [String: Any] = ["kind": "try", "at": at, "title": "Skúška pripomienky", "body": "Ak toto vidíte, pripomienky fungujú.", "url": "/ulozene"]
+        let set = await withCheckedContinuation { done in Reminders.shared.set(group: "spike", items: [item]) { done.resume(returning: "\($0)") } }
+        log("reminders.set \(set)")
+
+        // 0 not supported, 1 off, 2 on. alertStyle: 0 none, 1 banner, 2 stays until dismissed.
+        let s = await center.notificationSettings()
+        log("settings status=\(s.authorizationStatus.rawValue) alert=\(s.alertSetting.rawValue) style=\(s.alertStyle.rawValue) lockScreen=\(s.lockScreenSetting.rawValue) centre=\(s.notificationCenterSetting.rawValue) sound=\(s.soundSetting.rawValue) summary=\(s.scheduledDeliverySetting.rawValue)")
+        log("pending \(await center.pendingNotificationRequests().map(\.identifier))")
+        try await pause(12)
+        log("still pending \(await center.pendingNotificationRequests().map(\.identifier))")
+        log("delivered \(await center.deliveredNotifications().map { "\($0.request.identifier) at \($0.date)" })")
+    }
 
     /// Does the site's offline copy work in the app's web view? Part 1, with network: save a trip the way the page does it.
     @MainActor
