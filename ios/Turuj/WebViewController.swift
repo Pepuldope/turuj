@@ -68,6 +68,26 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         loadFirstPage()
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        clearWindowControls()
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        clearWindowControls()
+    }
+
+    /// On an iPad the app sits in a window whose close and resize dots lie over its top left corner, right on the page's
+    /// back button. The page keeps clear of the safe area already, so the dots' height is added to it.
+    /// Measured on the window: its own safe area doesn't include what is added here, so this can't feed itself.
+    private func clearWindowControls() {
+        guard #available(iOS 26.0, *), let window = view.window else { return }
+        let clear = window.edgeInsets(for: .safeArea(cornerAdaptation: .vertical)).top
+        let extra = max(0, clear - window.safeAreaInsets.top)
+        if abs(additionalSafeAreaInsets.top - extra) > 0.5 { additionalSafeAreaInsets.top = extra }
+    }
+
     private func loadFirstPage() {
         if let path = Reminders.shared.takePendingOpen() ?? Site.firstPath { open(path: path) } else { webView.load(URLRequest(url: Site.home)) }
     }
