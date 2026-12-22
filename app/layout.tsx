@@ -7,7 +7,6 @@ import { AccountSync } from "@/components/AccountSync";
 import { PreviewTestPlan } from "@/components/PreviewTestPlan";
 import { OfflineCopies } from "@/components/OfflineCopies";
 import { StaleCodeReload } from "@/components/StaleCodeReload";
-import { ScrollLog } from "@/components/ScrollLog";
 import { UserLocationProvider } from "@/lib/userLocation";
 import { TripSettingsProvider } from "@/lib/tripSettings";
 import { Analytics } from "@/components/Analytics";
@@ -63,7 +62,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PreviewTestPlan />
         <OfflineCopies />
         <StaleCodeReload />
-        <ScrollLog />
         <LangProvider>
           <UserLocationProvider>
             <TripSettingsProvider>
