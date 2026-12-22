@@ -56,25 +56,29 @@ Našli ste chybu alebo vám niečo chýba? Napíšte nám na info@turuj.sk.
 
 ## Review notes (English, for Apple)
 
-Túruj helps people in Slovakia plan a one-day hike and get back before dark. The app is in Slovak. No account is needed; everything below works signed out.
+Túruj helps people in Slovakia plan a one-day hike and get back before dark. No account is needed; everything below works signed out. The app opens in Slovak. For English, tap the menu (top right) and then "English".
 
 What the app does beyond the website turuj.sk:
 1. Reminders are scheduled on the iPhone as local notifications, so they arrive with no connection: the evening before the trip, when it is time to turn back, and before sunset.
 2. Saved trips (plan, map and route) open with no connection.
 
-How to try the evening reminder:
-1. Open any trip, tap "Naplánovať výlet" (Plan trip) and go through the steps with "Ďalej" (Next). Choose a day at least two days ahead. On the last step tap "Uložiť výlet" (Save trip).
-2. Tap "Zapnúť pripomienku" (Turn on the reminder) and allow notifications.
-3. The reminder arrives at 19:00 Slovak time on the evening before the trip.
+How to save a trip and turn on its reminder (Slovak button names in brackets):
+1. Menu > "English". On the home page, scroll down and open any trip.
+2. Tap "Plan the trip" (Naplánovať výlet) and go through the steps with the blue "Next" button (Ďalej). On the step "When" (Kedy) choose a day at least two days ahead. Then tap "Done: see your day" (Hotovo).
+3. Tap "Save trip" (Uložiť výlet) at the bottom. It changes to "Trip saved".
+4. Scroll down, past the map and the day card, to "Remind you the evening before?". Tap "Turn on the reminder" (Zapnúť pripomienku) and allow notifications.
+5. The reminder is planned for 19:00 Slovak time (CET) on the evening before the trip, so it will not arrive during a short review. The attached video shows one arriving; it was recorded in a test build that shortens the wait to 20 seconds. A tap on the reminder opens the trip.
 
 How to try offline use:
-1. Save a trip and leave it open for about a minute while it is stored.
+1. Save a trip and leave it open for about a minute while its map is stored.
 2. Turn on Airplane Mode, close the app and open it again.
-3. The "Ste bez signálu" (No signal) page lists the saved trips. Tap the trip to open it.
+3. The app says there is no signal and lists the saved trips. Tap the trip to open it. (This page is in Slovak.)
 
 Location is optional. It is used only while the app is open, to show the walker on the map and to find trips nearby. The app has no ads, no tracking and no purchases.
 
-An account is optional. A person signs in by e-mail and can delete the account in the account menu with "Zmazať účet" (Delete account).
+An account is optional. A person signs in by e-mail and can delete the account in the account menu with "Delete account" (Zmazať účet).
+
+The app is made by Peter Nemčok and Radoslav Nemec, who run turuj.sk. Webikon s.r.o. publishes it with their consent: https://turuj.sk/en/podmienky, point 1.3.
 
 ## App Privacy answers
 
@@ -105,4 +109,3 @@ outside the app.
 - Screenshots: 1320 × 2868 (6.9-inch); Apple scales them down for smaller iPhones.
 - Contact name, phone and e-mail for App Review (enter only in App Store Connect; this repo is public).
 - Countries: Slovakia first; add Czechia if you want it.
-- Try the offline steps above on a real iPhone. Until now they were checked only in the simulator.

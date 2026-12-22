@@ -102,6 +102,32 @@ function underBar(el: Element): { box: HTMLElement | null; top: number } {
 }
 
 /**
+ * Keeps the page at its top for a moment. A saved plan is opened by an address with a hash (#vas-den), and the browser
+ * goes looking for that place by itself, after the page has put itself at the top: the plan opened at its last cards
+ * (test of the iPhone app, 22 Dec 2026). Gives way at once to a finger, wheel or key. Returns the stop function.
+ */
+function holdTop(ms = 2000): () => void {
+  const evs = ["wheel", "touchstart", "keydown", "mousedown"];
+  const until = performance.now() + ms;
+  let frame = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    for (const ev of evs) window.removeEventListener(ev, stop);
+  };
+  for (const ev of evs) window.addEventListener(ev, stop, { passive: true });
+  const step = () => {
+    if (window.scrollY > 0) {
+      markAutoScroll(150);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    if (performance.now() < until) frame = requestAnimationFrame(step);
+    else stop();
+  };
+  frame = requestAnimationFrame(step);
+  return stop;
+}
+
+/**
  * Glides to `el` like scrollUnderBar, but follows it: the place it ends at is measured again on every
  * frame, minus the fold still to come. "Ďalej" folds the step above while it scrolls, so a target measured
  * once (before or after the fold) is a stale one and the glide overshoots or lands short. It keeps holding the spot until the fold
@@ -269,17 +295,22 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   };
   useEffect(() => {
     if (!paged) return;
+    let letGo: (() => void) | null = null;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (location.hash.startsWith("#krok-")) showPage(fromHash(), false);
     // A saved plan opened from Moje výlety or the home strip: straight to Váš deň (Peter, 22 Dec 2026).
     else if (location.hash === PLAN_RESULT_HASH) {
       showPage("result", false);
       history.replaceState({ planPage: "result" }, "", `${location.pathname}${location.search}#krok-${steps.length + 1}`);
+      letGo = holdTop();
     }
     else if (page !== "info") history.replaceState({ planPage: page }, "", `${location.pathname}${location.search}#krok-${page === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === page) + 1}`);
     const onPop = () => showPage(fromHash(), false);
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    return () => {
+      letGo?.();
+      window.removeEventListener("popstate", onPop);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paged]);
   // The page as an attribute of the document: app/globals.css shows only what belongs on it (phones only).
