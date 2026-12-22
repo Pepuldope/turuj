@@ -1064,6 +1064,7 @@ export const EN: Record<string, string> = {
   // Footer and info pages
   "O nás": "About",
   "Ako to funguje": "How it works",
+  "Časté otázky": "FAQ",
   "Súkromie": "Privacy",
   "Prístupnosť": "Accessibility",
   "Vyhlásenie o prístupnosti": "Accessibility statement",
