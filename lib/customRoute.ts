@@ -18,6 +18,10 @@ export interface PathData {
   edges: [number, number, number, number, number[], number][];
   /** Places: kind, name, x, y, popularity, 1 = well known (always shown) */
   pts: { k: string; n: string; x: number; y: number; p: number; m: number }[];
+  /** Public car parks round the place (name, spaces when known), for the first step. */
+  parks?: { n: string | null; x: number; y: number; cap: number | null; fee: string | null }[];
+  /** Bus and tram stops round the place. */
+  stops?: { n: string; x: number; y: number; tram: boolean }[];
 }
 
 export interface Walk {
