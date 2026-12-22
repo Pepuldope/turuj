@@ -4,6 +4,9 @@ import type { SavedTrip } from "@/lib/savedTrips";
 
 /** The id of the plan card on the trip page (TripPlanner): where "Otvoriť" in the plan row moves to. */
 export const PLAN_CARD_ID = "vas-plan";
+/** A saved plan opens on its summary, Váš deň (phone step pages; on a computer the page scrolls there), not on the
+ * trip's info page before step 1 (Peter, 22 Dec 2026). */
+export const PLAN_RESULT_HASH = "#vas-den";
 
 type Plan = Pick<SavedTrip, "date" | "time" | "savedAt" | "doneAt">;
 

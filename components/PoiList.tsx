@@ -11,7 +11,8 @@ import { LUNCH, stopFor, useTripStops, visits } from "@/lib/tripStops";
 import type { TripStop } from "@/lib/tripStops";
 import { Reveal } from "@/components/Reveal";
 import { ShowMore, shownRows } from "@/components/ShowMore";
-import { LunchTime, WaySwitch, useAtTurn, useLunchPick } from "@/components/StopsRow";
+import { LunchLength, LunchTime } from "@/components/LunchFields";
+import { WaySwitch, useAtTurn, useLunchPick } from "@/components/StopsRow";
 import { floorTo5 } from "@/lib/days";
 import { formatDurationShort, formatTime as clock } from "@/lib/format";
 import { useLang, useT } from "@/lib/i18n";
@@ -119,10 +120,15 @@ export function PoiList({
           <p className="flex flex-wrap items-baseline justify-between gap-x-3 pb-1 text-sm">
             <span className="font-bold">{t("Vybrané · {n}", { n: stops.stops.length })}</span>
             <span className="text-[var(--muted)]">
-              {t("spolu")} <b className="font-data text-base text-[var(--foreground)]">+{formatDurationShort(stops.minutes)}</b>
+              {/* One stop's minutes are already in its row (Peter, 22 Dec 2026: "+30 min" stood there three times). */}
+              {stops.stops.length > 1 && (
+                <>
+                  {t("spolu")} <b className="font-data text-base text-[var(--foreground)]">+{formatDurationShort(stops.minutes)}</b>
+                  {plan && " · "}
+                </>
+              )}
               {plan && (
                 <>
-                  {" · "}
                   {t("späť")} <b className="font-data text-base text-[var(--foreground)]">{formatTime(plan.hikeEnd)}</b>
                 </>
               )}
@@ -139,8 +145,14 @@ export function PoiList({
                     loop={loop}
                     near={p ? near[p.id] : undefined}
                     lunchTime={
-                      s.id === LUNCH.id && lunch ? (
-                        <LunchTime lunch={lunch} at={s.at} onPick={(at) => stops.patch(LUNCH.id, { at })} />
+                      s.id === LUNCH.id ? (
+                        <>
+                          {lunch && <LunchTime lunch={lunch} at={s.at} onPick={(at) => stops.patch(LUNCH.id, { at })} />}
+                          <LunchLength min={s.min} onSet={(min) => stops.patch(LUNCH.id, { min })} />
+                        </>
+                      ) : p && (p.kind === "obcerstvenie" || p.kind === "chata") ? (
+                        // Lunch at a place: its length without the walk to it.
+                        <LunchLength min={Math.max(0, s.min - (p.detour_min ?? 0))} onSet={(min) => stops.patch(s.id, { min: (p.detour_min ?? 0) + min })} />
                       ) : null
                     }
                     atTurn={atTurn(s.id)}
@@ -353,7 +365,8 @@ function PickedRow({
           </span>
         ) : null}
       </span>
-      <Minutes min={stop.min * visits(stop)} />
+      {/* The length field under the row says the same number, unless the walk there or a second visit adds to it. */}
+      {!(lunchTime && !p?.detour_min && visits(stop) === 1) && <Minutes min={stop.min * visits(stop)} />}
     </>
   );
   return (
@@ -375,7 +388,7 @@ function PickedRow({
           <UiIcon name="check" size={20} />
         </button>
       </div>
-      {lunchTime && <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pb-1 pl-[54px]">{lunchTime}</div>}
+      {lunchTime && <div className="flex flex-wrap items-center gap-x-2 gap-y-1 py-1 pl-[54px]">{lunchTime}</div>}
       {/* Its own line, the width of the row, so a phone fits the three choices (Peter, 29 Nov 2026). */}
       {twoWays && (
         <div className="pt-1 pb-1">

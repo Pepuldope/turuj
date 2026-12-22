@@ -3,6 +3,7 @@
 import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, TESTER_FORM_URL } from "@/lib/site";
 import { useAccount } from "@/lib/account";
 import { LangLink, useLang, useT } from "@/lib/i18n";
+import { useNativeApp } from "@/lib/nativeApp";
 import { UiIcon } from "@/components/UiIcon";
 import { SeasonScene } from "@/components/SeasonScene";
 import { seasonOf } from "@/lib/season";
@@ -68,6 +69,8 @@ export function SiteFooter({ wide = false, sunk = false }: {
   const t = useT();
   const lang = useLang();
   const { account } = useAccount();
+  // In the iPhone app there is nothing to get.
+  const inApp = useNativeApp() !== null;
   // Signed in: also tell the site, so this account's days of use are counted (the form opens as always).
   const joinTesters = () => {
     if (account) void fetch("/api/tester/join", { method: "POST", keepalive: true, credentials: "same-origin" }).catch(() => undefined);
@@ -124,7 +127,7 @@ export function SiteFooter({ wide = false, sunk = false }: {
               <h2 className="pb-1 text-[11px] font-extrabold tracking-[0.07em] text-[var(--foreground)] uppercase">
                 {t(g.title)}
               </h2>
-              {g.links.filter((l) => !l.skOnly || lang === "sk").map((l) =>
+              {g.links.filter((l) => (!l.skOnly || lang === "sk") && !(inApp && l.href === "/aplikacia")).map((l) =>
                 l.external ? (
                   <a
                     key={l.href}

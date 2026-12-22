@@ -1,3 +1,4 @@
+import { TownsIndex } from "@/components/TownsIndex";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -9,4 +10,6 @@ export const metadata = pageMetadata({
   lang: "en",
 });
 
-export { default } from "../../vylety-z/page";
+export default function TownsPage() {
+  return <TownsIndex lang="en" />;
+}

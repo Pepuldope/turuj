@@ -193,6 +193,58 @@ export async function getTownTrips(id: string, lang: Lang = "sk"): Promise<TownT
   }
 }
 
+/** One town on /vylety-z: how much there is around it, the hills it sits by and, for the big towns, a photo. */
+export interface TownCard {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  /** Trips within an hour by car. */
+  hour: number;
+  /** The mountain area most trips within 45 min are in ("Veľká Fatra"); null when none are that close. */
+  area: string | null;
+  photo: { slug: string; name: string; photo: PlacePhoto } | null;
+}
+
+/** Every town for the town list (Peter, 22 Dec 2026: the page was only names; he picked option A). No photo is used twice. */
+export async function getTownCards(): Promise<TownCard[]> {
+  const photos = await getPhotos();
+  const used = new Set<string>();
+  // The big towns first, so they get the first pick of photos.
+  const big = BIG_TOWNS.flatMap((id) => getTown(id) ?? []);
+  const towns = [...big, ...getTowns().filter((t) => !BIG_TOWNS.includes(t.id))];
+  const cards: TownCard[] = [];
+  for (const town of towns) {
+    const reach = await reachable(town.id);
+    const close = reach.filter((r) => r.carMin <= 45);
+    const areas = new Map<string, number>();
+    for (const r of close) areas.set(r.trip.region_name, (areas.get(r.trip.region_name) ?? 0) + 1);
+    const area = [...areas].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+    let photo: TownCard["photo"] = null;
+    if (BIG_TOWNS.includes(town.id)) {
+      const pick = close.find((r) => {
+        const p = photos[r.trip.destination.osm ?? `trip/${r.trip.slug}`];
+        return p && !used.has(p.url);
+      });
+      if (pick) {
+        const p = photos[pick.trip.destination.osm ?? `trip/${pick.trip.slug}`];
+        used.add(p.url);
+        photo = { slug: pick.trip.slug, name: pick.trip.name, photo: p };
+      }
+    }
+    cards.push({
+      id: town.id,
+      name: town.name,
+      lat: town.location.lat,
+      lon: town.location.lon,
+      hour: reach.filter((r) => r.carMin <= 60).length,
+      area,
+      photo,
+    });
+  }
+  return cards;
+}
+
 /** Towns with enough well-known trips close by to earn the home-page button. */
 export async function getKnownTownIds(): Promise<string[]> {
   const trips = await getAllTrips();
