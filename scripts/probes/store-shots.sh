@@ -3,4 +3,4 @@
 set -euo pipefail
 npm i --no-save --prefix "$RUNNER_TEMP/pw" playwright >/dev/null
 (cd "$RUNNER_TEMP/pw" && npx playwright install --with-deps chromium >/dev/null)
-NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/probes/store-shots.js
+BASE="https://project-thread-usl729-turuj.nemcok-peter123.workers.dev" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/probes/store-shots.js
