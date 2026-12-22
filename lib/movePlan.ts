@@ -2,6 +2,8 @@ import { planKey } from "@/lib/savedTrips";
 import { track } from "@/lib/analytics";
 import { planDay } from "@/lib/dayPlan";
 import { eveJobFor, eveWanted } from "@/lib/eve";
+import { EVE_NATIVE_AHEAD_MS, cancelEveOnPhone, plantEveOnPhone } from "@/lib/eveNative";
+import { weatherUrl } from "@/components/WeatherBlock";
 import type { Lang } from "@/lib/lang";
 import type { SavedTrip } from "@/lib/savedTrips";
 import { post, subscribe, support } from "@/components/TrailReminders";
@@ -40,10 +42,15 @@ export function movePlan(trip: SavedTrip, date: string, patch: Patch, lang: Lang
 
 async function replantEve(trip: SavedTrip, lang: Lang) {
   try {
-    if (support() !== "ok" || Notification.permission !== "granted" || eveWanted(trip.date) === null) return;
+    const inApp = support() === "app";
+    const at = eveWanted(trip.date, Date.now(), inApp ? EVE_NATIVE_AHEAD_MS : undefined);
+    // The reminder of the old day must not come any more.
+    if (inApp) await cancelEveOnPhone(planKey(trip));
+    if (at === null || (!inApp && (support() !== "ok" || Notification.permission !== "granted"))) return;
     const plan = savedDayPlan(trip);
     const job = plan ? eveJobFor(trip, plan, trip.sun, lang, trip.closures ?? []) : null;
     if (!job) return;
+    if (inApp) return void (await plantEveOnPhone(planKey(trip), job, at, weatherUrl({ lat: job.lat, lon: job.lon })));
     const sub = await subscribe();
     await post({ action: "eve", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, date: trip.date, job });
   } catch {

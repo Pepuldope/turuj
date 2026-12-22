@@ -19,17 +19,16 @@ export default function HowItWorksPage() {
     >
       <AppScreens />
 
-      <h2>1. Say where you start and when</h2>
+      <h2>1. Say where you start</h2>
       <p>
-        On the home page, enter the town or place you leave from and pick a day: today, tomorrow or another. Túruj sorts
-        thousands of trips by how far they are and how long they take. Trips you could not finish in daylight that day
-        stay in the list, in grey.
+        On the home page, enter the town or place you leave from. Túruj sorts thousands of trips by how far they
+        are and how long they take. You pick the day on the trip page.
       </p>
 
       <h2>2. Find a trip that suits you</h2>
       <p>
-        Search by goal: a peak, castle, waterfall, mountain lake, cave, gorge, viewpoint or mountain hut. Turn on “Bringing
-        kids?” for easier routes and longer walking times. The map shows every trip at once. Larger towns also have
+        Search by destination: a peak, castle, waterfall, mountain lake, cave, gorge, viewpoint or mountain hut. On the trip
+        page you can say you are going with kids, and the walking times get longer. The map shows every trip at once. Larger towns also have
         a page of <LangLink href="/vylety-z">trips around the town</LangLink>.
       </p>
 
