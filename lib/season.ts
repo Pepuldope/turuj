@@ -178,7 +178,8 @@ export function snowSvg(w: number, h: number, seed: number, n = 24, travel = h *
   for (let i = 0; i < n; i++) {
     const x = r() * w;
     const y = r() * h;
-    out += `<circle class="mt-flake" cx="${r1(x)}" cy="${r1(y)}" r="${r1(0.9 + r() * 1.3)}" fill="#fff" opacity=".9"><animate attributeName="cy" from="${r1(y - travel / 2)}" to="${r1(y + travel / 2)}" dur="${r1(5 + r() * 5)}s" repeatCount="indefinite"/></circle>`;
+    // CSS transform, not SVG <animate> (see HeaderSnow in HomeExplorer: iPhone scroll crept with it).
+    out += `<circle class="mt-flake mt-fall" cx="${r1(x)}" cy="${r1(y - travel / 2)}" r="${r1(0.9 + r() * 1.3)}" fill="#fff" opacity=".9" style="--fall:${r1(travel)}px;--dur:${r1(5 + r() * 5)}s"/>`;
   }
   return out;
 }

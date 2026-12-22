@@ -702,6 +702,21 @@ h2,
   }
 }
 
+/* Falling snow (lib/season.ts snowSvg, HomeExplorer HeaderSnow): a transform the compositor moves, so the page is
+   not laid out again every frame (SVG <animate> made iPhone scrolling creep on, Peter 22 Dec 2026). */
+.mt-fall {
+  animation: mt-fall var(--dur, 8s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+@keyframes mt-fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--fall, 100px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mt-flake {
     display: none;

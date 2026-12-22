@@ -1560,7 +1560,9 @@ const SNOW_H = 880;
 /**
  * Falling snow over the home header and, a second copy, behind the page below it (drawn in page pixels so both
  * line up). Every flake falls the whole way, from above the picture to behind the map, so none vanishes mid-air
- * (Peter 1 Dec 2026). Staggered starts spread them out.
+ * (Peter 1 Dec 2026). Staggered starts spread them out. They move by CSS transform, not SVG <animate>: 140 flakes
+ * changing cy every frame kept iPhone Safari laying the page out mid-scroll, and the page crept on after a swipe
+ * at the snow's speed (Peter 22 Dec 2026).
  */
 function HeaderSnow() {
   const r = seeded(13);
@@ -1569,7 +1571,7 @@ function HeaderSnow() {
     const x = (r() * 440).toFixed(1);
     const rad = (0.9 + r() * 1.3).toFixed(1);
     const dur = SNOW_H / (14 + r() * 10);
-    flakes += `<circle class="mt-flake" cx="${x}" cy="-8" r="${rad}" fill="#fff" opacity=".9"><animate attributeName="cy" from="-8" to="${SNOW_H + 8}" dur="${dur.toFixed(1)}s" begin="-${(r() * dur).toFixed(1)}s" repeatCount="indefinite"/></circle>`;
+    flakes += `<circle class="mt-flake mt-fall" cx="${x}" cy="-8" r="${rad}" fill="#fff" opacity=".9" style="--fall:${SNOW_H + 16}px;--dur:${dur.toFixed(1)}s;--delay:-${(r() * dur).toFixed(1)}s"/>`;
   }
   return (
     <svg
