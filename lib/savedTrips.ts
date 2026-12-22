@@ -276,9 +276,11 @@ export function useSavedTrips() {
   return { trips, save, patch, patchRoute, remove };
 }
 
-/** Tells the server to drop this plan's evening reminder for this phone. */
+/** Drops this plan's evening reminder for this phone: on the phone itself in the iPhone app, otherwise on the server. */
 export async function cancelEveFor(key: string): Promise<void> {
   try {
+    const { nativeApp } = await import("@/lib/nativeApp");
+    if (nativeApp()) return await (await import("@/lib/eveNative")).cancelEveOnPhone(key);
     if (!("serviceWorker" in navigator)) return;
     const { currentSub, post } = await import("@/components/TrailReminders");
     const sub = await currentSub();

@@ -1076,6 +1076,7 @@ export const EN: Record<string, string> = {
   "Tento prehliadač sa do štatistík počíta.": "This browser counts in the statistics.",
   "Znova ma počítať": "Count me again",
   "Nepočítať ma": "Don't count me",
+  "Naozaj zmazať účet? Zmažeme meno, email, heslo aj výlety uložené v účte a nedá sa to vrátiť. Výlety v tomto mobile ostanú.": "Delete your account? This deletes your name, email, password and the trips saved in the account, and can't be undone. Trips saved on this phone stay.",
   "Naozaj zmazať účet? Zmažeme meno, email, heslo aj výlety uložené v účte a nedá sa to vrátiť. Výlety v tomto prehliadači ostanú.": "Delete your account? This deletes your name, email, password and the trips saved in the account, and can't be undone. Trips saved in this browser stay.",
   "Výlety sú len na tomto zariadení.": "Trips are only on this device.",
   "Uložené v účte {email}, aj na ďalších zariadeniach.": "Saved in the account {email}, on your other devices too.",

@@ -68,9 +68,9 @@ export function eveJobFor(
 }
 
 /** Can the evening reminder still be sent for this day? Not on the day itself, not past 19:00 the day before, not beyond the horizon. */
-export function eveWanted(date: string, now = Date.now()): number | null {
+export function eveWanted(date: string, now = Date.now(), ahead = EVE_MAX_AHEAD_MS): number | null {
   const at = eveAtFor(date);
-  return at !== null && at > now && at < now + EVE_MAX_AHEAD_MS ? at : null;
+  return at !== null && at > now && at < now + ahead ? at : null;
 }
 
 function dateWords(iso: string, lang: Lang): string {

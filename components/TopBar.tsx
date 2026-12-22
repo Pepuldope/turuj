@@ -309,13 +309,15 @@ export function TopBar() {
 function MenuList() {
   const t = useT();
   const lang = useLang();
+  // In the iPhone app there is nothing to get.
+  const inApp = useNativeApp() !== null;
   const path = usePathname() ?? "/";
   const { trips } = useSavedTrips();
   const other = langOfPath(path) === "en" ? skPath(path) : langPath("en", path);
   const row = "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium hover:bg-[var(--segment-bg)]";
   return (
     <nav aria-label={t("Menu")} className="flex flex-col">
-      {MENU.map((m) => (
+      {MENU.filter((m) => !(inApp && m.href === "/aplikacia")).map((m) => (
         <LangLink key={m.href} href={m.href} className={`${row} ${m.cls ?? ""}`}>
           <span className="text-[var(--muted)]">
             <UiIcon name={m.icon} size={19} />
@@ -393,7 +395,7 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
           type="button"
           disabled={busy}
           onClick={async () => {
-            if (!window.confirm(t("Naozaj zmazať účet? Zmažeme meno, email, heslo aj výlety uložené v účte a nedá sa to vrátiť. Výlety v tomto prehliadači ostanú."))) return;
+            if (!window.confirm(inApp ? t("Naozaj zmazať účet? Zmažeme meno, email, heslo aj výlety uložené v účte a nedá sa to vrátiť. Výlety v tomto mobile ostanú.") : t("Naozaj zmazať účet? Zmažeme meno, email, heslo aj výlety uložené v účte a nedá sa to vrátiť. Výlety v tomto prehliadači ostanú."))) return;
             setBusy(true);
             const ok = await deleteMyAccount();
             setBusy(false);
