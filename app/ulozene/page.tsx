@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SavedTripsList } from "@/components/SavedTripsList";
 import { SyncLine } from "@/components/SyncLine";
+import { RecordedWalks } from "@/components/WalkRecorder";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Here, PageBackLink } from "@/components/CameFrom";
 import { T } from "@/lib/i18n";
@@ -22,6 +23,7 @@ export default function SavedTripsPage() {
         <SyncLine />
       </header>
       <SavedTripsList />
+      <RecordedWalks />
       <SiteFooter wide />
     </main>
   );

@@ -4,8 +4,11 @@ import { UiIcon } from "@/components/UiIcon";
 import { useEffect, useState } from "react";
 import { useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
-import { EVE_MAX_AHEAD_MS, eveAtFor, eveJobFor, eveWanted } from "@/lib/eve";
+import { EVE_MAX_AHEAD_MS, eveAtFor, eveJobFor, eveMessage, eveWanted } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
+import { cancelNativeReminders, eveGroup, nativeNotifications, setNativeReminders } from "@/lib/nativeApp";
+import { weatherUrl } from "@/components/WeatherBlock";
+import type { WeatherForecast } from "@/lib/weather";
 import { appleKind, buildIcs, googleCalendarUrl } from "@/lib/ics";
 import type { IcsTrip } from "@/lib/ics";
 import { track } from "@/lib/analytics";
@@ -67,19 +70,47 @@ export function EveReminder({
     setApple(appleKind(navigator.userAgent, navigator.maxTouchPoints));
   }, []);
 
+  /** Túruj itself can remind here: web push in a browser, or the iPhone app planning it on the phone. */
+  const canRemind = can === "ok" || can === "app";
   const at = eveWanted(trip.date, now);
   // The plan on the page is the saved one only while the day agrees.
   const job: EveJob | null = sun && plan && at !== null ? eveJobFor(trip, plan, sun, lang, closures) : null;
   const jobKey = job ? JSON.stringify([job, trip.date]) : "";
 
+  /**
+   * In the iPhone app the reminder is planned on the phone, for the same 19:00. Its text is written now, from
+   * the forecast as it stands; every later visit to the trip in the app writes it again with the newer forecast.
+   * `soon`: a trial run a few seconds from now.
+   */
+  async function plantOnPhone(soon = false): Promise<"planned" | "denied" | "failed"> {
+    if (!job || at === null) return "failed";
+    let forecast: WeatherForecast | null = null;
+    try {
+      const res = await fetch(weatherUrl({ lat: job.lat, lon: job.lon }));
+      if (res.ok) forecast = (await res.json()) as WeatherForecast;
+    } catch {
+      // No signal: the reminder still comes, without the weather line.
+    }
+    const m = eveMessage(job, forecast);
+    const item = { kind: "eve", at: soon ? Date.now() + 5000 : at, title: m.title, body: m.body, url: m.url };
+    return setNativeReminders(soon ? `test:${job.slug}` : eveGroup(job.slug), [item]);
+  }
+
   /** Tells the server (permission already given). */
   async function register(): Promise<boolean> {
     if (!job) return false;
+    if (can === "app") return (await plantOnPhone()) === "planned";
     const sub = await subscribe();
     return post({ action: "eve", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, date: trip.date, job });
   }
 
   async function plant(): Promise<boolean> {
+    if (can === "app") {
+      // The app asks iPhone's own "allow notifications" question on the first reminder.
+      const got = await plantOnPhone();
+      if (got === "denied") setState("denied");
+      return got === "planned";
+    }
     if (Notification.permission !== "granted" && (await Notification.requestPermission()) !== "granted") {
       setState("denied");
       return false;
@@ -89,19 +120,34 @@ export function EveReminder({
 
   // First time on a device that already allowed notifications: on by default. Later changes of the plan are sent again.
   useEffect(() => {
-    if (can !== "ok" || !job || trip.eve === false || sentFor.get(planKey(trip)) === jobKey) return;
-    if (trip.eve === undefined && Notification.permission !== "granted") return;
-    sentFor.set(planKey(trip), jobKey);
-    register().then(
-      (ok) => {
-        if (!ok) return;
-        if (trip.eve !== true) {
-          onChange(true);
-          track("eve_planned", { trail: trip.slug, how: "auto" });
-        }
-      },
-      () => {}
-    );
+    const key = planKey(trip);
+    if (!canRemind || !job || trip.eve === false || sentFor.get(key) === jobKey) return;
+    const send = () => {
+      sentFor.set(key, jobKey);
+      register().then(
+        (ok) => {
+          if (!ok) return;
+          if (trip.eve !== true) {
+            onChange(true);
+            track("eve_planned", { trail: trip.slug, how: "auto" });
+          }
+        },
+        () => {}
+      );
+    };
+    if (trip.eve === undefined) {
+      if (can === "app") {
+        let gone = false;
+        void nativeNotifications().then((allowed) => {
+          if (!gone && allowed === "granted" && sentFor.get(key) !== jobKey) send();
+        });
+        return () => {
+          gone = true;
+        };
+      }
+      if (Notification.permission !== "granted") return;
+    }
+    send();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [can, jobKey, trip.eve]);
 
@@ -110,8 +156,11 @@ export function EveReminder({
     setState("busy");
     try {
       if (trip.eve === true) {
-        const sub = await currentSub();
-        if (sub) await post({ action: "eve-cancel", sub: sub.toJSON(), slug: planKey(trip) });
+        if (can === "app") await cancelNativeReminders(eveGroup(planKey(trip)));
+        else {
+          const sub = await currentSub();
+          if (sub) await post({ action: "eve-cancel", sub: sub.toJSON(), slug: planKey(trip) });
+        }
         onChange(false);
         setState("idle");
         return false;
@@ -137,8 +186,10 @@ export function EveReminder({
   async function sendTest() {
     if (!job) return;
     try {
-      const sub = await subscribe();
-      const ok = await post({ action: "eve-test", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, job });
+      const ok =
+        can === "app"
+          ? (await plantOnPhone(true)) === "planned"
+          : await post({ action: "eve-test", sub: (await subscribe()).toJSON(), slug: planKey(trip), name: trip.name, lang, job });
       setTest(ok ? t("Skúšobná pripomienka odoslaná.") : t("Skúšobnú pripomienku sa nepodarilo poslať."));
     } catch {
       setTest(t("Skúšobnú pripomienku sa nepodarilo poslať."));
@@ -179,12 +230,12 @@ export function EveReminder({
   }
 
   const on = trip.eve === true;
-  const showSwitch = can === "ok" && job !== null;
+  const showSwitch = canRemind && job !== null;
   // A day the reminder can't reach (19:00 the day before has passed, or more than 8 days ahead): the switch
   // stays, washed out and explained, instead of quietly missing (design brief: impossible choices are shown).
   const evening = eveAtFor(trip.date);
   const offReason =
-    can !== "ok" || job !== null || evening === null
+    !canRemind || job !== null || evening === null
       ? null
       : evening <= now
         ? t("Pripomienka chodí o 19:00 deň pred výletom, na tento deň je už neskoro. Pridajte si výlet do kalendára.")
@@ -195,7 +246,9 @@ export function EveReminder({
 
   const warning =
     state === "denied"
-      ? t("Upozornenia sú v prehliadači zakázané. Povoľte ich v nastaveniach stránky alebo použite kalendár.")
+      ? can === "app"
+        ? t("Upozornenia sú pre Túruj vypnuté v nastaveniach telefónu.")
+        : t("Upozornenia sú v prehliadači zakázané. Povoľte ich v nastaveniach stránky alebo použite kalendár.")
       : state === "noservice"
         ? t("Tento prehliadač teraz upozornenia nastaviť nevie. Použite kalendár alebo iný prehliadač.")
         : state === "failed"

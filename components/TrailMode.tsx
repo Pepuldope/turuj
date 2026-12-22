@@ -5,6 +5,8 @@ import { UiIcon } from "@/components/UiIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TrailMap } from "@/components/TrailMapClient";
 import { TrailReminders, endReminders } from "@/components/TrailReminders";
+import { WalkRecorder } from "@/components/WalkRecorder";
+import { stopRecordingOf } from "@/lib/nativeApp";
 import type { MapMarker, MapTrack } from "@/components/TrailMap";
 import { track } from "@/lib/analytics";
 import { hikeMinutes } from "@/lib/dayPlan";
@@ -218,6 +220,8 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
   const finish = () => {
     writeActive(null);
     endReminders(trip.slug);
+    // In the iPhone app: the trip is over, so is its recording (kept in Moje výlety).
+    void stopRecordingOf(trip.slug);
     onClose();
   };
   const turned = () => {
@@ -337,6 +341,10 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
       </div>
       <section className="max-h-[55dvh] overflow-y-auto border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] text-sm">
         {body}
+        {/* Only in the iPhone app, and whatever the position is doing: the walk can be recorded before the first fix. */}
+        <div className="flex flex-col gap-2.5 pt-2.5 empty:hidden">
+          <WalkRecorder slug={trip.slug} name={trip.name} />
+        </div>
         <p className="pt-3 text-xs text-[var(--muted)]">
           {t("Poloha sa obnovuje, kým je Túruj otvorený. Po zamknutí mobilu ju pri ďalšom otvorení zistíme znova.")}
         </p>
