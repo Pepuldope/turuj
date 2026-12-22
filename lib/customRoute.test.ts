@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { PathPlanner, walkMinutes, type PathData } from "@/lib/customRoute";
+import { densify, EDGE_ALPINE, EDGE_ONEWAY, EDGE_STEPS, PathPlanner, walkMinutes, type PathData } from "@/lib/customRoute";
 
 const data = JSON.parse(readFileSync(join(__dirname, "../public/data/paths/kamzik.json"), "utf8")) as PathData;
 
@@ -66,5 +66,60 @@ describe("custom route planner (Vlastná trasa)", () => {
     const k = node(p, "Koziarka");
     const w = p.oneWay([k])!;
     expect(w.nodes[w.nodes.length - 1]).toBe(k);
+  });
+});
+
+// A square of paths 0-1-2-3 (1 km sides) and a diagonal 0-2, on which each test changes one thing.
+function square(diagFlags?: number, extra: Partial<PathData> = {}): PathData {
+  const edge = (a: number, b: number, len: number, f?: number): PathData["edges"][number] => (f ? [a, b, len, 0, [], 0, f] : [a, b, len, 0, [], 0]);
+  return {
+    v: 1,
+    origin: { lat: 49, lon: 20 },
+    nodes: [[0, 0, 800], [1000, 0, 800], [1000, 1000, 800], [0, 1000, 800]],
+    edges: [edge(0, 1, 1000), edge(1, 2, 1000), edge(2, 3, 1000), edge(3, 0, 1000), edge(0, 2, 1414, diagFlags)],
+    pts: [],
+    ...extra,
+  };
+}
+
+describe("custom route planner: one-way trails, chains, closures (overnight thread, 23 Dec 2026)", () => {
+  it("walks a one-way trail only its own way (Slovenský raj gorges)", () => {
+    const p = new PathPlanner(square(EDGE_ONEWAY));
+    p.setPark(0);
+    // 0 -> 2 may use the diagonal; 2 -> 0 must not
+    expect(p.oneWay([2])!.len).toBeLessThan(1500);
+    p.setPark(2);
+    expect(p.oneWay([0])!.len).toBeGreaterThanOrEqual(2000);
+  });
+
+  it("keeps the one-way flag when long ways are split every 50 m", () => {
+    const d = densify(square(EDGE_ONEWAY | EDGE_STEPS));
+    const diag = d.edges.filter((e) => e[6]);
+    expect(diag.length).toBeGreaterThan(10);
+    expect(diag.every((e) => e[6] === (EDGE_ONEWAY | EDGE_STEPS))).toBe(true);
+  });
+
+  it("takes chains only when they save a lot, and counts their metres", () => {
+    const p = new PathPlanner(square(EDGE_ALPINE));
+    p.setPark(0);
+    const w = p.oneWay([2])!;
+    expect(w.alpine).toBe(0); // 1.4 km of chains cost more than 2 km of path
+    const q = new PathPlanner({ ...square(EDGE_ALPINE), edges: square(EDGE_ALPINE).edges.map((e, k) => (k === 4 ? [0, 2, 500, 0, [], 0, EDGE_ALPINE] : e)) as PathData["edges"] });
+    q.setPark(0);
+    expect(q.oneWay([2])!.alpine).toBe(500);
+  });
+
+  it("leaves out the edges of closures in force and says a pick there is closed", () => {
+    const d = square(undefined, { closures: { "tanap-sezonna-uzavera": [1, 2] } });
+    const open = new PathPlanner(d);
+    expect(open.closedAt(1000, 500)).toBe(false);
+    const winter = new PathPlanner(d, { closedRules: ["tanap-sezonna-uzavera"] });
+    expect(winter.closedAt(1000, 500)).toBe(true);
+    expect(winter.closedAt(0, 500)).toBe(false);
+    winter.setPark(0);
+    const w = winter.oneWay([winter.nearest(1000, 1000)])!;
+    expect(w.edges.size).toBeGreaterThan(0);
+    // node 2 is still reached, by the diagonal
+    expect(w.len).toBeLessThan(1500);
   });
 });
