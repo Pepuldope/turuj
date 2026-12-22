@@ -2,6 +2,7 @@
 # One-off (night test 22-23 Dec 2026): do the iPhone branches that were never compiled build in Xcode?
 # widget (PR 383), live walk (PR 384), Apple Health. Simulator only, never signs, never uploads.
 set -u
+tl() { local s=$1; shift; perl -e 'alarm shift; exec @ARGV' "$s" "$@"; }
 OUT="$PWD/probe-out/ios-branches"; mkdir -p "$OUT"
 XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
 [ -n "$XC" ] && sudo xcode-select -s "$XC"
@@ -22,7 +23,7 @@ for b in project-thread-d3oep4 project-thread-m8bq63 project-thread-9eh1t4; do
   git log -1 --format='%h %s' FETCH_HEAD
   xcodebuild -list -project "$W/ios/Turuj.xcodeproj" 2>&1 | sed -n '/Targets:/,/Build Configurations/p'
   for cfg in Debug Release; do
-    xcodebuild build -project "$W/ios/Turuj.xcodeproj" -scheme Turuj -configuration $cfg -destination "id=$PHONE" \
+    tl 1200 xcodebuild build -project "$W/ios/Turuj.xcodeproj" -scheme Turuj -configuration $cfg -destination "id=$PHONE" \
       -derivedDataPath "$RUNNER_TEMP/dd-$b-$cfg" "${NOSIGN[@]}" > "$OUT/$b-$cfg.log" 2>&1
     code=$?
     echo "--- $b $cfg build exit $code"
@@ -30,7 +31,7 @@ for b in project-thread-d3oep4 project-thread-m8bq63 project-thread-9eh1t4; do
     grep -E "warning:" "$OUT/$b-$cfg.log" | grep -v "appintentsmetadataprocessor\|Run script build phase" | sed "s|$W/||" | sort -u | head -25
   done
   echo "--- $b unit tests"
-  xcodebuild test -project "$W/ios/Turuj.xcodeproj" -scheme Turuj -destination "id=$PHONE" -only-testing:TurujTests \
+  tl 1200 xcodebuild test -project "$W/ios/Turuj.xcodeproj" -scheme Turuj -destination "id=$PHONE" -only-testing:TurujTests \
     -derivedDataPath "$RUNNER_TEMP/dd-$b-Debug" "${NOSIGN[@]}" > "$OUT/$b-test.log" 2>&1
   echo "unit test exit $?"
   grep -E "Test Case .* failed|error:|Executed" "$OUT/$b-test.log" | sed "s|$W/||" | tail -20
