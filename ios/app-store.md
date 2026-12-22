@@ -102,7 +102,7 @@ outside the app.
 
 ## Still needed
 
-- Screenshots at 1206 × 2622, after PR #377.
+- Screenshots at 1206 × 2622.
 - Contact name, phone and e-mail for App Review (enter only in App Store Connect; this repo is public).
 - Countries: Slovakia first; add Czechia if you want it.
 - Try the offline steps above on a real iPhone. Until now they were checked only in the simulator.

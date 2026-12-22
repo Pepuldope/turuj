@@ -1,5 +1,6 @@
 "use client";
 
+import { PLAN_RESULT_HASH } from "@/lib/nextPlan";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ComponentProps, ReactNode } from "react";
@@ -256,6 +257,7 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     }
   };
   const fromHash = () => {
+    if (location.hash === PLAN_RESULT_HASH) return "result";
     const m = /^#krok-(\d+)$/.exec(location.hash);
     const n = m ? Number(m[1]) : 0;
     return n === 0 ? "info" : n > steps.length ? "result" : (steps[n - 1]?.id ?? "info");
@@ -264,6 +266,11 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     if (!paged) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (location.hash.startsWith("#krok-")) showPage(fromHash(), false);
+    // A saved plan opened from Moje výlety or the home strip: straight to Váš deň (Peter, 22 Dec 2026).
+    else if (location.hash === PLAN_RESULT_HASH) {
+      showPage("result", false);
+      history.replaceState({ planPage: "result" }, "", `${location.pathname}${location.search}#krok-${steps.length + 1}`);
+    }
     else if (page !== "info") history.replaceState({ planPage: page }, "", `${location.pathname}${location.search}#krok-${page === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === page) + 1}`);
     const onPop = () => showPage(fromHash(), false);
     window.addEventListener("popstate", onPop);
@@ -1074,7 +1081,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const forward = () => (step ? (next ? api.go(step.id, next.id) : api.toResult(step.id)) : undefined);
   const frac = ids.length > 1 ? Math.max(0, at) / (ids.length - 1) : 0;
   const bottom = (
-    <div ref={foot} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom))] lg:hidden">
+    <div ref={foot} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:hidden">
       <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
         <button
           type="button"

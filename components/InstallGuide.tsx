@@ -5,7 +5,7 @@ import { useState } from "react";
 import { track } from "@/lib/analytics";
 import { useInstalled, useInstallPrompt } from "@/lib/installApp";
 import { useT } from "@/lib/i18n";
-import { canRecord, useNativeApp } from "@/lib/nativeApp";
+import { useNativeApp } from "@/lib/nativeApp";
 import { UiIcon } from "@/components/UiIcon";
 import {
   AndroidAddShot,
@@ -71,8 +71,7 @@ export function InstallIntro() {
 export function InstallGuide() {
   const t = useT();
   const installed = useInstalled();
-  const app = useNativeApp();
-  const inApp = app !== null;
+  const inApp = useNativeApp() !== null;
   const { install } = useInstallPrompt();
   const [done, setDone] = useState(false);
 
@@ -186,14 +185,7 @@ export function InstallGuide() {
       <Section id="co-vie" icon={<UiIcon name="boot" size={22} />} title={t("Čo appka vie")}>
         <ul className="flex flex-col gap-2 !list-none !pl-0">
           <li className="!mt-0"><b>{t("Už teraz:")}</b> {t("otvorí sa celá obrazovka ako appka, uložené výlety (plán, mapa aj trasa) fungujú bez signálu, na trase vidíte, kde práve ste, pripomenieme vám návrat pred západom slnka, večer pred výletom vám pošleme pripomienku s počasím a výlet zdieľate jedným ťuknutím.")}</li>
-          {/* 1.0 records no walks: the page may only promise what this app build can do. */}
-          {inApp && (
-            <li>
-              {canRecord(app)
-                ? t("Appka pre iPhone navyše zaznamená trasu aj so zamknutým mobilom (uložíte si ju ako súbor GPX) a pripomienky v nej prídu aj bez signálu.")
-                : t("V appke pre iPhone prídu pripomienky aj bez signálu.")}
-            </li>
-          )}
+          {inApp && <li>{t("V appke pre iPhone vám pripomienky prídu aj bez signálu.")}</li>}
           <li><b>{t("Pripravujeme:")}</b> {t("denník výletov.")}</li>
         </ul>
       </Section>

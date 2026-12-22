@@ -38,7 +38,7 @@ export async function RoutesCompareView({ slug, lang }: { slug: string; lang: La
   return (
     <main className="flex flex-1 flex-col lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
       <RouteCompare slug={slug} destination={trip.destination.name} goal={trip.destination.location} routes={routes} walks={walks}>
-        <nav aria-label={tr(lang, "Navigácia")} className="flex items-center gap-3">
+        <nav aria-label={tr(lang, "Navigácia")} className="mt-[env(safe-area-inset-top)] flex items-center gap-3 lg:mt-0">
           <Link
             href={langPath(lang, `/trasa/${slug}`)}
             className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-sm font-semibold"

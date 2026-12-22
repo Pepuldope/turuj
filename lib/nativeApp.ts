@@ -74,7 +74,9 @@ export async function setNativeReminders(group: string, items: NativeReminder[])
   const app = nativeApp();
   if (!app) return "failed";
   try {
-    const got = (await app.call("reminders.set", { group, items })) as { permission?: string } | null;
+    const got = (await app.call("reminders.set", { group, items })) as { permission?: string; planned?: number } | null;
+    // Allowed, but the phone took none of them: not planned.
+    if (got?.permission === "granted" && got.planned === 0 && items.length > 0) return "failed";
     return got?.permission === "granted" ? "planned" : got?.permission === "denied" ? "denied" : "failed";
   } catch {
     return "failed";
