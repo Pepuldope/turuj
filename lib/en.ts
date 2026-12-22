@@ -1113,8 +1113,6 @@ export const EN: Record<string, string> = {
   "Poloha je pre Túruj vypnutá v nastaveniach telefónu.": "Location for Túruj is off in your phone's settings.",
   "Záznam je uložený v Mojich výletoch.": "The recording is saved in My trips.",
   "Záznam bol príliš krátky, neuložili sme ho.": "The recording was too short, so we didn't keep it.",
-  "Nechať obrazovku zapnutú": "Keep the screen on",
-  "Míňa viac batérie. Vypne sa po zatvorení výletu.": "Uses more battery. Turns off when you close the trip.",
   "Zaznamenané trasy": "Recorded routes",
   "Uložiť GPX": "Save GPX",
   "Odstrániť záznam výletu {name}?": "Remove the recording of {name}?",

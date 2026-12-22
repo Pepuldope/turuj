@@ -4,7 +4,6 @@ The app shows the pages of turuj.sk in its own window and adds what a browser ta
 
 - **Záznam trasy.** The walk is recorded with the phone locked or the app in the background, kept on the phone, and saved as a GPX file through iPhone's share sheet.
 - **Reminders without signal.** "Kedy sa otočiť", "pred západom slnka" and the evening-before reminder are planned on the phone itself, so they come at their time with no connection. A tap opens the trip.
-- **Nechať obrazovku zapnutú** on the trail screen.
 - **Saved trips without signal**, as in the home-screen web app: the site's service worker runs in the app because the web view is bound to `turuj.sk` (`WKAppBoundDomains`).
 
 The pages find the app at `window.TurujApp` (put there by `Turuj/Bridge.swift` before the page's own scripts) and talk to it with `await window.TurujApp.call("track.start", { slug, name })`. The page side is `lib/nativeApp.ts` and `components/WalkRecorder.tsx`; in a browser `window.TurujApp` is not there and nothing changes.

@@ -5,7 +5,7 @@ import { UiIcon } from "@/components/UiIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TrailMap } from "@/components/TrailMapClient";
 import { TrailReminders, endReminders } from "@/components/TrailReminders";
-import { KeepScreenOn, WalkRecorder } from "@/components/WalkRecorder";
+import { WalkRecorder } from "@/components/WalkRecorder";
 import { stopRecordingOf } from "@/lib/nativeApp";
 import type { MapMarker, MapTrack } from "@/components/TrailMap";
 import { track } from "@/lib/analytics";
@@ -344,7 +344,6 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
         {/* Only in the iPhone app, and whatever the position is doing: the walk can be recorded before the first fix. */}
         <div className="flex flex-col gap-2.5 pt-2.5 empty:hidden">
           <WalkRecorder slug={trip.slug} name={trip.name} />
-          <KeepScreenOn />
         </div>
         <p className="pt-3 text-xs text-[var(--muted)]">
           {t("Poloha sa obnovuje, kým je Túruj otvorený. Po zamknutí mobilu ju pri ďalšom otvorení zistíme znova.")}

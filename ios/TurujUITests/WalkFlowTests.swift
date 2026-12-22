@@ -151,12 +151,7 @@ final class WalkFlowTests: XCTestCase {
         XCTAssertTrue(text("Trasa sa zaznamenáva").waitForExistence(timeout: 20), "the recording was lost in the background")
         screenshot("5-recording")
 
-        // 7. The screen can be kept on.
-        let keepOn = web.switches.matching(NSPredicate(format: "label CONTAINS %@", "Nechať obrazovku zapnutú")).firstMatch
-        tap(keepOn, "Nechať obrazovku zapnutú")
-        XCTAssertEqual(keepOn.value as? String, "1")
-
-        // 8. End the recording: it is kept and listed in Moje výlety.
+        // 7. End the recording: it is kept and listed in Moje výlety.
         tap(button("Ukončiť záznam"), "Ukončiť záznam")
         XCTAssertTrue(text("Záznam je uložený v Mojich výletoch").waitForExistence(timeout: 20), "the recording was not kept")
         tap(button("Moje výlety"), "← Moje výlety")

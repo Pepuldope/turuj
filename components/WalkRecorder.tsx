@@ -140,43 +140,6 @@ export function WalkRecorder({ slug, name }: { slug: string; name: string }) {
   );
 }
 
-/** In the trail screen: the phone's screen stays on while the walker follows the map. Off again when the screen is left. */
-export function KeepScreenOn() {
-  const t = useT();
-  const app = useNativeApp();
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    if (!app) return;
-    return () => {
-      void app.call("screen.keepOn", { on: false }).catch(() => {});
-    };
-  }, [app]);
-
-  if (!app) return null;
-
-  async function toggle() {
-    if (!app) return;
-    try {
-      setOn((await app.call("screen.keepOn", { on: !on })) === true);
-    } catch {
-      // The app did not answer: the switch stays as it was.
-    }
-  }
-
-  return (
-    <div className="flex flex-col gap-1 border-t border-[var(--border)] pt-3">
-      <button type="button" role="switch" aria-checked={on} onClick={toggle} className="flex items-center justify-between gap-3 text-left">
-        <strong>{t("Nechať obrazovku zapnutú")}</strong>
-        <span aria-hidden className={`relative h-6 w-10 shrink-0 rounded-full ${on ? "bg-[var(--accent)]" : "bg-[var(--muted)]"}`}>
-          <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-[var(--card-bg)] transition-all motion-reduce:transition-none ${on ? "left-[18px]" : "left-0.5"}`} />
-        </span>
-      </button>
-      <p className="text-[var(--muted)]">{t("Míňa viac batérie. Vypne sa po zatvorení výletu.")}</p>
-    </div>
-  );
-}
-
 /** On Moje výlety: the walks recorded on this phone, each to save as a GPX file or delete. Nothing when there are none. */
 export function RecordedWalks() {
   const t = useT();
