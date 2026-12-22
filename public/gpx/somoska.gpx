@@ -17,7 +17,8 @@
     <trkpt lat="48.171397" lon="19.855847"><ele>477</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Šomoška</name><desc>somoska-siatorska-bukovinka</desc><trkseg>
-    <trkpt lat="48.184864" lon="19.831413"><ele>316</ele></trkpt>
+    <trkpt lat="48.184920" lon="19.831367"><ele>315</ele></trkpt>
+    <trkpt lat="48.184852" lon="19.831318"><ele>315</ele></trkpt>
     <trkpt lat="48.184933" lon="19.831960"><ele>319</ele></trkpt>
     <trkpt lat="48.184903" lon="19.832199"><ele>321</ele></trkpt>
     <trkpt lat="48.184769" lon="19.832694"><ele>327</ele></trkpt>
@@ -208,7 +209,8 @@
     <trkpt lat="48.184769" lon="19.832694"><ele>327</ele></trkpt>
     <trkpt lat="48.184903" lon="19.832199"><ele>321</ele></trkpt>
     <trkpt lat="48.184933" lon="19.831960"><ele>319</ele></trkpt>
-    <trkpt lat="48.184864" lon="19.831413"><ele>316</ele></trkpt>
+    <trkpt lat="48.184852" lon="19.831318"><ele>315</ele></trkpt>
+    <trkpt lat="48.184920" lon="19.831367"><ele>315</ele></trkpt>
   </trkseg></trk>
   <trk><name>Hrad Šomoška</name><desc>somoska-sovi-hrad</desc><trkseg>
     <trkpt lat="48.225685" lon="19.911700"><ele>228</ele></trkpt>

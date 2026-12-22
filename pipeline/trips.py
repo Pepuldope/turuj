@@ -421,6 +421,21 @@ class TripBuilder:
                     name = near[0].name if near else None
             st = self.make_start(name or "", f.lat, f.lon, ele, f.osm, node)
             st.parking = [(0.0, f)] + [p for p in st.parking if p[1] is not f]
+            if self._top_now:
+                # From the top only the car parks up there that people plan round: not a few spaces by the road
+                # (Peter 18 Dec 2026: "a small 6-spot random one"), not a tower's or a guests' one. A walk found
+                # from a tiny one shows the big one next to it.
+                def big(q):
+                    cap = _cars(q) if q.tags.get("capacity") else None
+                    return (cap is None or cap >= t.get("top_min_cars", 10)) and self._public_score(q) > 0
+                ok = [q for _, q in self._top_now if big(q)]
+                if ok:
+                    if not big(f):
+                        near_ = [q for q in ok if haversine(f.lat, f.lon, q.lat, q.lon) <= 150]
+                        if near_:
+                            st.parking = [(0.0, near_[0])] + [p for p in st.parking if p[1] is not near_[0]]
+                    keep_ = {id(q) for q in ok}
+                    st.parking = [p for p in st.parking if id(p[1]) in keep_]
             if not name:
                 st.name = self.start_label(st)
             out[node] = st
@@ -873,8 +888,11 @@ class TripBuilder:
             for p in r.get("pois", []):
                 p["pop"] = self.poi_pop(p["kind"], self._poi_feat.get(p["osm"])) if p["osm"] in self._poi_feat else 20
         a, b = self.route_pop(main), self.route_pop(loop)
-        swap = not self.main_start.get(dest["osm"]) and loop["duration_min"] >= self.t.get("around_main_min", 90) and (
-            b >= 1.5 * a if dest["kind"] in STRAIGHT_FIRST_KINDS or main.get("_short") else b >= 0.8 * a)
+        # A walk round the top from the car park there is route 1 (Peter 18 Dec 2026: "park as close as possible, but
+        # walk for as long as possible"), except at a castle, cave or tower, whose route 1 is straight there and back.
+        top = loop.get("_top") and dest["kind"] not in STRAIGHT_FIRST_KINDS
+        swap = not self.main_start.get(dest["osm"]) and (top or loop["duration_min"] >= self.t.get("around_main_min", 90) and (
+            b >= 1.5 * a if dest["kind"] in STRAIGHT_FIRST_KINDS or main.get("_short") else b >= 0.8 * a))
         self.report.setdefault("place_loop", []).append((dest["name"], int(a), int(b), swap))
         if not swap:
             self._set_slug(loop, PENDING)
@@ -1255,6 +1273,11 @@ class TripBuilder:
         # The car park everyone uses first, not simply the nearest: at Kamzík the small ones by the TV tower
         # serve the hotel and the restaurant, the public one is a little lower by the bus stop (Peter 9 Dec 2026).
         parks = self._rank_parks(parks, None)
+        if pre == "around_" and getattr(self, "_top_now", None):
+            # From the top car park: a shorter walk that stays up there (Peter 18 Dec 2026).
+            parks = self._top_now
+            top_keys = {"drop_max_m": t.get("top_drop_max_m", 120), "min_min": t.get("top_min_min", 60)}
+            P = lambda k, d, _P=P: top_keys[k] if k in top_keys else _P(k, d)
         for d, f in parks:
             if tried >= P("parks_tried", 2):
                 break
@@ -1312,15 +1335,19 @@ class TripBuilder:
         if dest["kind"] not in set(t.get("around_kinds") or ()) or self.dem is None:
             return None
         cands = []
+        self._top_now = self._top_parks(dest)
         plain = None if exclude else self.loop_walk(main, target, dest, region, lim, pre="around_")
         if plain:
             cands.append((self._walk_score(plain["_full"], [dest["name"]], plain), plain))
-        reach = t.get("place_poi_m", 3500)
-        water = getattr(g, "edge_water", None)
-        pois = []
+        # From the top car park the sights are the ones up there: a stream or a sight far off pulls the walk down
+        # into the valley (Kamzík: every sketch went down to Železná studnička and back).
+        reach = t.get("top_poi_m", 1500) if self._top_now else t.get("place_poi_m", 3500)
+        water = None if self._top_now else getattr(g, "edge_water", None)
+        pois, seen_osm = [], set()
         for kind, f in self.osm.destinations:
-            if f.osm == dest["osm"] or not f.name or f.name in exclude:
-                continue
+            if f.osm == dest["osm"] or not f.name or f.name in exclude or f.osm in seen_osm:
+                continue  # a place in `include:` is listed twice: one sight
+            seen_osm.add(f.osm)
             d = haversine(dest["lat"], dest["lon"], f.lat, f.lon)
             if d > reach or d < 150:
                 continue
@@ -1346,6 +1373,11 @@ class TripBuilder:
                     pois.append((t.get("place_water_points", 3), int(wn[m][j]), None, "voda"))
         parks = self._rank_parks(self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"],
                                             t.get("around_park_max_m", 1500)), None)
+        # A walk round the top may be shorter: staying up there matters more than the hours (Peter 18 Dec 2026).
+        min_m = t.get("top_min_m", 2500) if self._top_now else t.get("around_min_m", 4000)
+        min_min = t.get("top_min_min", 60) if self._top_now else t.get("around_min_min", 90)
+        if self._top_now:
+            parks = self._top_now  # park as near the top as the car goes, walk round there (Peter 18 Dec 2026)
         tried = 0
         rough = []
         limit = t.get("place_search_cost", 12000)
@@ -1372,6 +1404,21 @@ class TripBuilder:
                 KIND_PARKING.get(dest["kind"]) or f"{dest['name']}, parkovisko")
             st = self.make_start(name, f.lat, f.lon, None, f.osm, car)
             st.parking = [(0.0, f)] + [p for p in st.parking if p[1] is not f]
+            if self._top_now:
+                # From the top only the car parks up there that people plan round: not a few spaces by the road
+                # (Peter 18 Dec 2026: "a small 6-spot random one"), not a tower's or a guests' one. A walk found
+                # from a tiny one shows the big one next to it.
+                def big(q):
+                    cap = _cars(q) if q.tags.get("capacity") else None
+                    return (cap is None or cap >= t.get("top_min_cars", 10)) and self._public_score(q) > 0
+                ok = [q for _, q in self._top_now if big(q)]
+                if ok:
+                    if not big(f):
+                        near_ = [q for q in ok if haversine(f.lat, f.lon, q.lat, q.lon) <= 150]
+                        if near_:
+                            st.parking = [(0.0, near_[0])] + [p for p in st.parking if p[1] is not near_[0]]
+                    keep_ = {id(q) for q in ok}
+                    st.parking = [p for p in st.parking if id(p[1]) in keep_]
             seqs = []
             for i in range(len(pois)):
                 a = pois[i]
@@ -1398,11 +1445,23 @@ class TripBuilder:
                     back += l[1:]
                 full = up + back[1:]
                 length = float(g.edge_len[g.edges(full)].sum())
-                if not t.get("around_min_m", 4000) <= length <= t.get("place_max_m", 10000):
+                if not min_m <= length <= t.get("place_max_m", 10000):
                     continue
                 names_ = [dest["name"]] + [x[2] for x in seq if isinstance(x, tuple) and x[2]]
                 pts_ = sum(x[0] for x in seq if isinstance(x, tuple))
-                rough.append((pts_ - abs(length - t.get("around_target_m", 7000)) / 2000, stops, k, names_, pts_, st))
+                low = 0.0
+                if self._top_now and self.dem is not None:
+                    # From the top, sketches that stay up there come first (Peter 18 Dec 2026, Posed).
+                    sub = np.asarray(full[:: max(1, len(full) // 60)])
+                    ele = self.dem.sample(g.lat[sub], g.lon[sub])
+                    ele = ele[np.isfinite(ele)]
+                    if len(ele):
+                        low = max(0.0, float(min(ele[0], ele.max())) - float(ele.min()))
+                        if low > t.get("top_drop_max_m", 120) * 1.5:
+                            continue
+                aim = t.get("top_target_m", 5000) if self._top_now else t.get("around_target_m", 7000)
+                rough.append((pts_ - abs(length - aim) / 2000 - t.get("top_drop_weight", 2.0) * low / 100,
+                              stops, k, names_, pts_, st))
         # The best few, walked again leg by leg with the ways already walked made dearer, so the walk goes out one
         # way and back another instead of doubling back to each sight.
         for _, stops, k, names_, pts_, st in sorted(rough, key=lambda r: -r[0])[: t.get("place_refine", 25)]:
@@ -1438,7 +1497,7 @@ class TripBuilder:
                 if not trip or trip["route"] != "okruh":
                     why["no loop"] = why.get("no loop", 0) + 1
                     continue
-                if not t.get("around_min_min", 90) <= trip["duration_min"] <= t.get("around_max_min", 210):
+                if not min_min <= trip["duration_min"] <= t.get("around_max_min", 210):
                     why[f"time {trip['duration_min']}"] = 1
                     continue
                 town, verdict = self.city_walk(trip["_full"], dest, lim)
@@ -1448,16 +1507,38 @@ class TripBuilder:
                 trip["_known"] = 0
                 trip["_edges"] = self._edge_set(trip["_full"])
                 trip["_sights"] = names_[1:]
+            # From a car park at the top the walk stays up there: nobody drives up and then walks down the hill and
+            # back up (Peter 18 Dec 2026, Posed).
+            if os.environ.get("PLACE_DEBUG") and os.environ["PLACE_DEBUG"] in dest["name"]:
+                e_ = [q[2] for q in trip.get("path", []) if len(q) > 2 and q[2] is not None]
+                print("  CAND", dest["name"], trip["duration_min"], trip["distance_m"], trip["start"]["name"], trip["start"].get("ele_m"),
+                      min(e_) if e_ else None, round(self._figure8(trip["_full"], g.edge_len[g.edges(trip["_full"])]), 3) if trip.get("_full") is not None else None,
+                      file=sys.stderr)
+            if self._top_now and not self._stays_up(trip, dest):
+                why["goes down"] = why.get("goes down", 0) + 1
+                continue
             # The walk as built may cross itself where the sketch did not: a figure 8 only if nothing else fits
             # (Peter 16 Dec 2026, Skalka).
             full_ = trip.get("_full")
             if full_ is not None and len(full_) > 3 and max(self._figure8(
-                    full_, g.edge_len[g.edges(full_)]), _drawn_lobes(trip["path"])) >= t.get("place_lobe_share", 0.25):
+                    full_, g.edge_len[g.edges(full_)]), _drawn_lobes(trip["path"])) >= (
+                    t.get("top_lobe_share", 0.06) if self._top_now else t.get("place_lobe_share", 0.25)):
                 fallback = fallback or trip
                 why["figure 8"] = why.get("figure 8", 0) + 1
                 continue
-            best = trip
-            break
+            if not self._top_now:
+                best = trip
+                break
+            # From the top: of the walks that fit, the one that stays highest wins over a slightly better sketch
+            # (Peter 18 Dec 2026: people walk round the top, not down into the valley).
+            e_ = [q[2] for q in trip.get("path", []) if len(q) > 2 and q[2] is not None]
+            drop = max(0.0, (trip["start"].get("ele_m") or (max(e_) if e_ else 0)) - (min(e_) if e_ else 0))
+            sc_ = sc - t.get("top_drop_weight", 1.0) * drop / 100
+            if best is None or sc_ > best["_sc"]:
+                best = trip
+                best["_sc"] = sc_
+        if best is not None:
+            best.pop("_sc", None)
         # Only figure 8s: none (Peter 16 Dec 2026: use the plain walk round the top or a shorter loop instead).
         self._fig8_only = best is None and fallback is not None
         if os.environ.get("PLACE_DEBUG") and os.environ["PLACE_DEBUG"] in dest["name"]:
@@ -1469,6 +1550,7 @@ class TripBuilder:
             self._note(dest["name"], f"no walk round the place: {len(cands)} tried, {why}")
         if best is not None:
             best["_around"] = True
+            best["_top"] = bool(self._top_now)
             self.report.setdefault("place_walk", []).append((dest["name"], best["duration_min"], best.get("_sights", [])))
         return best
 
@@ -1529,7 +1611,7 @@ class TripBuilder:
         # round a place. A small lobe (a short detour that crosses back) costs a little.
         lobes = self._figure8(full, L)
         crossings = 2 if lobes >= self.t.get("place_lobe_share", 0.25) else 1 if lobes > 0.05 else 0
-        target = self.t.get("around_target_m", 7000)
+        target = self.t.get("top_target_m", 5000) if getattr(self, "_top_now", None) else self.t.get("around_target_m", 7000)
         # A walk round a place goes round something: a round shape, not a zigzag between sights or a long thin
         # out-and-back with a kink (Peter 17 Dec 2026: the long loops look "robotic or random or weird").
         round_ = self._roundness(full)
@@ -1588,6 +1670,54 @@ class TripBuilder:
             inner = float(cum[j] - cum[i]) / total
             worst = max(worst, min(inner, 1 - inner))
         return worst
+
+    def _top_parks(self, dest):
+        """Car parks at the top: at most top_park_max_m from the goal and top_below_max_m below it, the nearest
+        first unless a clearly more public one is a little further (Peter 18 Dec 2026: "park as close as possible,
+        but walk for as long as possible": at Posed and Kamzík people park by the top and walk round there, not
+        hike up from the valley). Empty when the setting is off or the car does not get that close."""
+        t = self.t
+        if not t.get("top_park_max_m") or self.dem is None:
+            return []
+        goal = dest["ele"] if dest.get("ele") is not None else float(self.dem.sample([dest["lat"]], [dest["lon"]])[0])
+        if not np.isfinite(goal):
+            return []
+        near = self._near(self.parking_tree, self.osm.parking, dest["lat"], dest["lon"], t["top_park_max_m"])
+        out = []
+        for d, f in near:
+            if self.car_ok and not self.car_ok(f):
+                continue
+            e = float(self.dem.sample([f.lat], [f.lon])[0])
+            if np.isfinite(e) and goal - e <= t.get("top_below_max_m", 150):
+                out.append((d, f))
+        # The car park everyone uses up there wins over a nearer one by a restaurant or the tower (staff, guests):
+        # Peter 18 Dec 2026, Kamzík and Posed: "the loop one near the bus stop".
+        top = t.get("top_public_score", 5)
+        sc = {id(f): self._public_score(f) for _, f in out}
+        out.sort(key=lambda df: (-min(sc[id(df[1])], top), df[0]))
+        if out and sc[id(out[0][1])] >= top:
+            out = [df for df in out if sc[id(df[1])] > 0]  # bare unnamed points (a tower's, a hotel's) go
+        return out
+
+    def _stays_up(self, trip, dest):
+        """The walk never goes more than top_drop_max_m below the lower of its car park and the goal."""
+        eles = [p[2] for p in trip.get("path", []) if len(p) > 2 and p[2] is not None]
+        if not eles:
+            return True
+        start = trip.get("start", {}).get("ele_m")
+        goal = trip.get("destination", {}).get("ele_m")
+        top = min(x for x in (start, goal, eles[0]) if x is not None)
+        if min(eles) < top - self.t.get("top_drop_max_m", 200):
+            return False
+        # Nor down past a car park well below the one you left: you could have driven there (Peter 18 Dec 2026,
+        # Posed: parked by the top, the walk went down to the car parks at the foot and back up).
+        near, below = self.t.get("top_low_park_m", 150), self.t.get("top_low_park_below_m", 70)
+        for p in trip["path"][:: max(1, len(trip["path"]) // 200)]:
+            for d, f in self._near(self.parking_tree, self.osm.parking, p[1], p[0], near):
+                e = float(self.dem.sample([f.lat], [f.lon])[0])
+                if np.isfinite(e) and e < top - below:
+                    return False
+        return True
 
     def _rank_parks(self, parks, slack_m):
         """Car parks (distance, feature), the ones most surely public first (Peter 9 Dec 2026: "make sure this
@@ -1900,7 +2030,7 @@ class TripBuilder:
             road = r.pop("_road", None)
             if road is not None:  # metres on car roads, kept for the report only (Peter 11 Dec 2026)
                 self.report.setdefault("road", {})[r["slug"]] = dict(road, total=r["distance_m"], main=r is main)
-            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_around", "_sights", "_place", "_walk_xy"):
+            for k in ("_known", "_edges", "_st", "_path", "_alt_of", "_short", "_loop", "_around", "_sights", "_top", "_sc", "_place", "_walk_xy"):
                 r.pop(k, None)
         if out:  # one route only: no route fields at all
             main["route_label"] = "Hlavná cesta"
@@ -2031,9 +2161,16 @@ class TripBuilder:
             # route 1 (Peter 16 Dec 2026: Koliba straight up first, the loop past the tower second).
             walk = self.place_walk(main, d_node, dest, region, {**self.t, **(p.get("route_limits") or {})})
             if walk is not None:
-                self._set_slug(walk, PENDING)
                 walk["_place"], walk["_score"], walk["_known"] = True, 60, main.get("_known", 0)
                 walk.pop("_around", None)
+                if walk.get("_top"):
+                    # Parked at the top, walking round it is route 1 (Peter 18 Dec 2026, Kamzík); the hike up stays.
+                    walk["_others"] = [main] + main.pop("_others")
+                    self._set_slug(walk, p["slug"])
+                    self._set_slug(main, PENDING)
+                    walk["name"] = d["name"]
+                    return walk
+                self._set_slug(walk, PENDING)
                 main["_others"] = main["_others"] + [walk]
         return main
 
@@ -2229,7 +2366,7 @@ class TripBuilder:
             for i, k in sorted(on.items(), key=lambda x: x[1]):
                 f = self.osm.parking[i]
                 d = float(haversine(st.lat, st.lon, f.lat, f.lon))
-                if f.osm in have or d < self.t.get("loop_park_apart_m", 500) or self._public_score(f) < 0 \
+                if f.osm in have or d < self.t.get("loop_park_apart_m", 500) or self._public_score(f) < 1 \
                         or (self.car_ok and not self.car_ok(f)) or not self.in_country(f.lat, f.lon):
                     continue
                 # One car park per stretch of the loop: the next must be well along it.
