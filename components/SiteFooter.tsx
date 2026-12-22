@@ -69,7 +69,7 @@ export function SiteFooter({ wide = false, sunk = false }: {
   const t = useT();
   const lang = useLang();
   const { account } = useAccount();
-  // In the iPhone app there is nothing to get.
+  // In the iPhone app there is nothing to get, and no call for testers: a released app must not look like a trial version.
   const inApp = useNativeApp() !== null;
   // Signed in: also tell the site, so this account's days of use are counted (the form opens as always).
   const joinTesters = () => {
@@ -106,7 +106,7 @@ export function SiteFooter({ wide = false, sunk = false }: {
             </LangLink>
             .
           </p>
-          <a
+          {!inApp && <a
             href={TESTER_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -116,7 +116,7 @@ export function SiteFooter({ wide = false, sunk = false }: {
           >
             <UiIcon name="star" size={15} />
             {t("Chcem testovať")}
-          </a>
+          </a>}
         </div>
         <nav
           aria-label={t("Pätička")}
