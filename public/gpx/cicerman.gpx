@@ -3,8 +3,8 @@
   <metadata><name>Čičerman</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Čičerman</name><desc>cicerman</desc><trkseg>
     <trkpt lat="48.954708" lon="18.515933"><ele>649</ele></trkpt>
-    <trkpt lat="48.954761" lon="18.515982"><ele>649</ele></trkpt>
-    <trkpt lat="48.954696" lon="18.516154"><ele>649</ele></trkpt>
+    <trkpt lat="48.954628" lon="18.515848"><ele>650</ele></trkpt>
+    <trkpt lat="48.954558" lon="18.516009"><ele>650</ele></trkpt>
     <trkpt lat="48.953945" lon="18.515300"><ele>652</ele></trkpt>
     <trkpt lat="48.953271" lon="18.514604"><ele>652</ele></trkpt>
     <trkpt lat="48.953166" lon="18.514612"><ele>652</ele></trkpt>
@@ -226,8 +226,8 @@
     <trkpt lat="48.953166" lon="18.514612"><ele>652</ele></trkpt>
     <trkpt lat="48.953271" lon="18.514604"><ele>652</ele></trkpt>
     <trkpt lat="48.953945" lon="18.515300"><ele>652</ele></trkpt>
-    <trkpt lat="48.954696" lon="18.516154"><ele>649</ele></trkpt>
-    <trkpt lat="48.954761" lon="18.515982"><ele>649</ele></trkpt>
+    <trkpt lat="48.954558" lon="18.516009"><ele>650</ele></trkpt>
+    <trkpt lat="48.954628" lon="18.515848"><ele>650</ele></trkpt>
     <trkpt lat="48.954708" lon="18.515933"><ele>649</ele></trkpt>
   </trkseg></trk>
 </gpx>

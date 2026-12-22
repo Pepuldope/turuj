@@ -587,12 +587,20 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           }
         >
           <NoStartNote>{t("Návrat počítame bez cesty autom.")}</NoStartNote>
+          {/* Phones (Peter, 18 Dec 2026): the places to stop at come first, under the map; the lunch break and the time at
+              the goal follow (app/globals.css orders them by these marks). The computer keeps this order. */}
           {goalKind && stayDefault && (
-            <GoalStayRow min={stayMin} changed={goalStay.changed} fallback={stayDefault} kind={goalKind} onSet={goalStay.set} onReset={goalStay.reset} />
+            <div data-stay className="flex flex-col">
+              <GoalStayRow min={stayMin} changed={goalStay.changed} fallback={stayDefault} kind={goalKind} onSet={goalStay.set} onReset={goalStay.reset} />
+            </div>
           )}
           {placesMap}
-          <StopsRow slug={trip.slug} hasPlaces={hasPlaces} loop={!!walkProfile?.loop} lunch={lunch} />
-          {places}
+          <div data-lunch className="flex flex-col">
+            <StopsRow slug={trip.slug} hasPlaces={hasPlaces} loop={!!walkProfile?.loop} lunch={lunch} />
+          </div>
+          <div data-places-list className="flex flex-col">
+            {places}
+          </div>
         </PlanStep>
 
         <PlanStep id="when" n={whenN} title={t("Kedy")} icon="cal" warn={kedy.warn} summary={kedy.summary}>

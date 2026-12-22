@@ -3,7 +3,7 @@ import { primaryTrailhead, routeWalk, sunLocation } from "@/lib/data";
 import { pickWalk, stopsByWalk } from "@/lib/walkFacts";
 import { gpxUrlFor } from "@/lib/gpx";
 import { GpxDownload } from "@/components/GpxDownload";
-import { getAllTrips, getCarWalks, getRouteWalks, getTerrainBanner, getTownDrives, getTrip, getTripIndex, getTripPhoto, photoSource, withLoopRoutes, englishTripsAhead } from "@/lib/tripFiles";
+import { getAllTrips, getCarWalks, getRouteWalks, getTerrainBanner, getTownDrives, getTrip, getTripIndex, getTripPhoto, getPhotos, photoSource, withLoopRoutes, englishTripsAhead } from "@/lib/tripFiles";
 import type { PlacePhoto } from "@/lib/tripFiles";
 import { aboutTrip } from "@/lib/describeSk";
 import { buildProfile } from "@/lib/tripProfile";
@@ -53,6 +53,7 @@ import { describeTripEn } from "@/lib/tripJsonLdEn";
 import { markSigns } from "@/lib/markSigns";
 import { isShortVisit, startLines, subtitle } from "@/lib/tripAnswers";
 import { photoFocus } from "@/lib/photoFocus";
+import { RouteLegend, SightCards, SightPhotos, pickSights } from "@/components/TripTour";
 import { photoLicenseUrl } from "@/lib/photoLicense";
 import { bannerScene, terrainKeyOf } from "@/lib/terrainScene";
 
@@ -192,8 +193,19 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
   // "O výlete": a few sentences from this trip's own facts, Slovak pages only (lib/describeSk.ts).
   const about =
     lang === "sk" && !loopBack
-      ? aboutTrip({ trip, detail, town, driveMin: town ? ((await getTownDrives(town.id))[trail.slug] ?? null) : null, walk: pickWalk(routeWalk(detail), false, parkingLots.length > 0) })
+      ? aboutTrip({ trip, detail, town, driveMin: town ? ((await getTownDrives(town.id))[trail.slug] ?? null) : null, walk: pickWalk(routeWalk(detail), false, parkingLots.length > 0), routes })
       : [];
+  // The best-known places on the way, with their photos (phones' first page, components/TripTour.tsx).
+  const photoMap = await getPhotos();
+  const sights = pickSights(
+    detail.pois,
+    (p) => {
+      const raw = trip.pois[Number(p.id.split(":poi:")[1])];
+      return raw && raw.name === p.name ? raw.osm : null;
+    },
+    photoMap,
+    trip.destination.name,
+  );
   const description = loopBack
     ? tr(lang, "Okruh zo štartu {start}: hore po trase {up}, dole po trase {down}.", { start: trip.start.name, up: routeName(routes.find((r) => r.slug === trail.slug), lang), down: routeName(loopBack, lang) })
     : lang === "en"
@@ -385,26 +397,44 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             places={<PoiList key="places-list" pois={detail.pois} slug={trail.slug} loop={trip.route === "okruh"} near={near} />}
             intro={
               <>
+                {/* Peter, 18 Dec 2026 12:02: pictures of the place first, then what the place is, then our routes and what
+                    they pass. The big photo above is the goal's; these are the places around it. */}
+                <SightPhotos sights={sights} lang={lang} />
+                {/* 17 Dec 2026 (Peter): the first page carries the trip's story, open, for people and search engines; the one-line description only where there is none.
+                    18 Dec 2026 (Peter, design "photos, text, map, text, sights"): on phones the story is split around the pictures. */}
+                {about.length > 0 ? (
+                  // Wrapped: "Váš deň" shows the intro's [data-trip-about] blocks through their parents (globals.css).
+                  <div>
+                    <div data-trip-about className="flex flex-col gap-2 text-[15px] leading-relaxed">
+                      <p>{about[0]}</p>
+                    </div>
+                  </div>
+                ) : (
+                  description && <p className="text-sm text-[var(--muted)]">{description}</p>
+                )}
+                {/* Phones: the trip on a map, every route in its colour, and which colour is which (Peter, 18 Dec 2026: the first page was a wall of text). */}
+                <div data-info-map className="flex flex-col gap-2 lg:hidden">
+                  <StepMap key="info" {...mapProps} focus="routes" plain />
+                  <RouteLegend routes={routes} lang={lang} loopSuffix={LOOP_SUFFIX} />
+                </div>
                 <div className="flex flex-col gap-2">
                   <TripFacts
                     loop={trip.route === "okruh"}
                     difficulty={trail.difficulty}
                     familyFriendly={trail.family_friendly}
                   />
-                  {/* 17 Dec 2026 (Peter): the first page carries the trip's story, open, for people and search engines; the one-line description only where there is none. */}
-                  {about.length > 0 ? (
+                  {about.length > 1 && (
                     <div data-trip-about className="flex flex-col gap-2 text-[15px] leading-relaxed">
-                      {about.map((p) => (
+                      {about.slice(1).map((p) => (
                         <p key={p}>{p}</p>
                       ))}
                     </div>
-                  ) : (
-                    description && <p className="text-sm text-[var(--muted)]">{description}</p>
                   )}
                   <TripReviews slug={trail.slug} />
                   <PlanRow slug={trail.slug} />
                   <VisitLink slug={trail.slug} place={trip.variant_of ?? trail.slug} routes={routes.length ? routes.map((r) => r.slug).filter((r) => !r.endsWith(LOOP_SUFFIX)) : [trail.slug]} />
                 </div>
+                <SightCards sights={sights} lang={lang} />
                 {routes.length > 1 && <ShorterRouteHint routes={routes} at={routeAt} walks={walks} />}
                 {!loopBack && (
                   <TripHeaderFacts

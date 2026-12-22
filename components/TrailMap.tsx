@@ -19,7 +19,7 @@ import { mapLocale } from "@/lib/mapLocale";
 import { keepMap, mapShown, takeKeptMap } from "@/lib/keptMap";
 import type { KeptLive, KeptMap } from "@/lib/keptMap";
 import { foldAttribution } from "@/lib/mapAttribution";
-import { isHoverablePin, setHoveredPin, setPinOpen, useHoveredPin, useOpenPins } from "@/lib/pinHover";
+import { announcePinOpen, isHoverablePin, setHoveredPin, setPinOpen, useHoveredPin, useOpenPins } from "@/lib/pinHover";
 
 type MapLibre = typeof import("maplibre-gl");
 
@@ -403,6 +403,10 @@ export function TrailMap({
   // The map came from the last page of this place: it is already placed, and a focus request made just before
   // (the route pick) was answered by that page's map.
   const adoptedRef = useRef(false);
+  // The bounds effect has run once since a kept map was adopted.
+  const adoptedFitRef = useRef(false);
+  // Until this time (performance.now) the map keeps a route pick's frame: no settling refits.
+  const holdUntilRef = useRef(0);
   const persistRef = useRef(persistKey);
   const networkRef = useRef(network);
   const boundsRef = useRef<BBox | null>(bounds);
@@ -443,7 +447,9 @@ export function TrailMap({
       const map = e.map;
       // The map sits in flex/sticky containers whose size can change: keep the
       // requested area in view rather than whatever zoom fit the old size.
-      let firstResize = true;
+      // A kept map was sized on adoption already: its first call is a real change (the step turning current), not the
+      // initial size, and skipping it left a small canvas in a bigger box (19 Dec 2026).
+      let firstResize = !adoptedRef.current;
       // A phone step's map grows and shrinks over many frames (the pull tab, Peter 17 Dec 2026). Refitting it on each
       // frame re-zoomed it with fresh tiles and it blinked; a plain resize cleared the canvas for a frame. Now a height
       // change keeps the zoom and the centre and draws at once (redraw), with no blank frame; only a new width (a turned
@@ -463,7 +469,7 @@ export function TrailMap({
         lastW = w;
         clearTimeout(settle);
         settle = setTimeout(() => {
-          if (boundsRef.current && !centredRef.current) fit(map, boundsRef.current, 0, padRef.current);
+          if (boundsRef.current && !centredRef.current && performance.now() > holdUntilRef.current) fit(map, boundsRef.current, 0, padRef.current);
         }, 180);
       });
       observer.observe(e.el);
@@ -753,8 +759,20 @@ export function TrailMap({
     // A step map opened after a parking was picked starts centred on it.
     const first = openOnRef.current;
     centredRef.current = !fittedRef.current && !!first;
-    if (centredRef.current) centreOn(ctx.map, first!.location, first!.context, bounds, 0);
-    else fit(ctx.map, bounds, fittedRef.current && !reducedMotion() ? 600 : 0, padRef.current);
+    // A route pick (focusOnMap with a box) already set the kept map gliding to this route, measured at its full size.
+    // The new route page mounts its step a moment before it is the current one, with a smaller box: fitting then
+    // zoomed out and the next resize snapped back in, so a route switch jumped where a car park pick (same page, no
+    // remount) glides once (Peter, 19 Dec 2026). The pick's glide stands; later resizes keep the frame.
+    const picked = adoptedRef.current && !adoptedFitRef.current ? recentFocus(1500) : null;
+    adoptedFitRef.current = true;
+    if (picked?.fit?.length && !centredRef.current) {
+      fittedRef.current = true;
+      // Nor any refit right after (the settle below, a width change as the step turns current): their frame differs
+      // from the pick's by a little and the map nudged again after gliding (Peter, 19 Dec 2026 12:55).
+      holdUntilRef.current = performance.now() + 2000;
+    } else if (centredRef.current) centreOn(ctx.map, first!.location, first!.context, bounds, 0);
+    // A map kept from the route page before keeps gliding (it may still be on its way to this frame), never snaps.
+    else fit(ctx.map, bounds, (fittedRef.current || adoptedRef.current) && !reducedMotion() ? 600 : 0, padRef.current);
     fittedRef.current = true;
     // The slot can still be settling (a wider layout, a gliding start): once it has, size the map to it and frame the
     // area again, unless the visitor already took the map in hand.
@@ -763,6 +781,7 @@ export function TrailMap({
     const settle = setTimeout(() => {
       if (touchedRef.current || centredRef.current || !boundsRef.current) return;
       map.resize();
+      if (performance.now() < holdUntilRef.current) return;
       fit(map, boundsRef.current, 0, padRef.current);
     }, 900);
     return () => clearTimeout(settle);
@@ -868,6 +887,7 @@ export function TrailMap({
         }
         const popup = new ml.Popup({ offset: 14, closeButton: false }).setDOMContent(popupContent(m.title, m.lines, m.action));
         keepPopupInView(map, popup);
+        if (isHoverablePin(m.id)) popup.on("open", () => announcePinOpen(m.id));
         if (hover && isHoverablePin(m.id)) {
           popup.on("open", () => setPinOpen(m.id, true));
           popup.on("close", () => setPinOpen(m.id, false));
@@ -957,13 +977,10 @@ export function TrailMap({
       if (points?.length) {
         const lons = points.map((p) => p.lon);
         const lats = points.map((p) => p.lat);
-        map.fitBounds(
-          [
-            [Math.min(...lons), Math.min(...lats)],
-            [Math.max(...lons), Math.max(...lats)],
-          ],
-          { padding: 40, maxZoom: CENTRE_MAX_ZOOM, duration }
-        );
+        // The same padding and zoom limit as the page's own fit, so the next route page lands on this very frame and
+        // doesn't jump to correct it (Peter, 19 Dec 2026).
+        fit(map, { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } }, duration, padRef.current);
+        touchedRef.current = false;
         return;
       }
       for (const m of liveRef.current.markers) if (m.getPopup()?.isOpen()) m.togglePopup();

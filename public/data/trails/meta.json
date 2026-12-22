@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-14T22:21:19+00:00",
- "osm_data_at": "2026-12-13T21:20:59Z",
+ "generated_at": "2026-12-21T12:53:25+00:00",
+ "osm_data_at": "2026-12-20T21:21:20Z",
  "attribution": "© OpenStreetMap contributors (ODbL); popularity from Wikipedia page views (Wikimedia, CC0)",
  "grid": {
   "lon0": 16.75,
@@ -80,20 +80,20 @@
   "9_7"
  ],
  "levels": 5,
- "km": 19932,
- "pieces": 72873,
+ "km": 19936,
+ "pieces": 72914,
  "level_km": [
-  7973,
-  4983,
-  3588,
-  2192,
+  7974,
+  4984,
+  3589,
+  2193,
   1196
  ],
  "cuts": [
-  391,
-  1222,
-  3046,
-  10042
+  392,
+  1230,
+  3050,
+  10090
  ],
  "top_goals": [
   {
@@ -207,11 +207,6 @@
    "views": 27478
   },
   {
-   "name": "Gerlachovský štít",
-   "kind": "vrchol",
-   "views": 27028
-  },
-  {
    "name": "Sokolica",
    "kind": "vrchol",
    "views": 24608
@@ -220,6 +215,11 @@
    "name": "Popradské pleso",
    "kind": "pleso",
    "views": 23324
+  },
+  {
+   "name": "Slavkovský štít",
+   "kind": "vrchol",
+   "views": 23156
   }
  ]
 }

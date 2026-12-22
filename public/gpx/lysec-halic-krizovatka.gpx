@@ -658,9 +658,8 @@
     <trkpt lat="48.404964" lon="19.497615"><ele>595</ele></trkpt>
   </trkseg></trk>
   <trk><name>Lysec (Lentvora)</name><desc>lysec-halic-krizovatka-praha-obecny-urad</desc><trkseg>
-    <trkpt lat="48.362775" lon="19.507892"><ele>501</ele></trkpt>
+    <trkpt lat="48.362803" lon="19.507836"><ele>501</ele></trkpt>
     <trkpt lat="48.362665" lon="19.507959"><ele>501</ele></trkpt>
-    <trkpt lat="48.362564" lon="19.507921"><ele>501</ele></trkpt>
     <trkpt lat="48.362164" lon="19.507655"><ele>500</ele></trkpt>
     <trkpt lat="48.361292" lon="19.508533"><ele>499</ele></trkpt>
     <trkpt lat="48.360776" lon="19.508991"><ele>500</ele></trkpt>
@@ -984,8 +983,7 @@
     <trkpt lat="48.360776" lon="19.508991"><ele>500</ele></trkpt>
     <trkpt lat="48.361292" lon="19.508533"><ele>499</ele></trkpt>
     <trkpt lat="48.362164" lon="19.507655"><ele>500</ele></trkpt>
-    <trkpt lat="48.362564" lon="19.507921"><ele>501</ele></trkpt>
     <trkpt lat="48.362665" lon="19.507959"><ele>501</ele></trkpt>
-    <trkpt lat="48.362775" lon="19.507892"><ele>501</ele></trkpt>
+    <trkpt lat="48.362803" lon="19.507836"><ele>501</ele></trkpt>
   </trkseg></trk>
 </gpx>

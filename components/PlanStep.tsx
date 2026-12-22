@@ -8,11 +8,13 @@ import { UiIcon } from "@/components/UiIcon";
 import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
 import { hasKeptMap, keptMapKey } from "@/lib/keptMap";
-import { landAfterRoutePick, noteStepWhileRouteLoads, pickedAnchor, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
+import { justPickedRoute, landAfterRoutePick, pickedScrollY, noteStepWhileRouteLoads, pickedAnchor, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
 import { markAutoScroll } from "@/lib/motion";
+import { PIN_OPEN } from "@/lib/pinHover";
+import { pluralClass } from "@/lib/closedToday";
 import { setRouteStepOpen } from "@/lib/routeHover";
 import type { MapFit } from "@/lib/mapFocus";
-import { useT } from "@/lib/i18n";
+import { LangLink, useT } from "@/lib/i18n";
 import { groupPlanWarnings } from "@/lib/planWarnings";
 import type { PlanWarning } from "@/lib/planWarnings";
 
@@ -176,6 +178,9 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   useLayoutEffect(() => {
     const anchor = landing ? null : pickedAnchor();
     if (anchor === null) return;
+    // Phone step pages keep the scroll as it was (the page effect doesn't reset it after a pick); measuring the step
+    // here, before the page turns into step pages, threw it down and back (Peter, 19 Dec 2026).
+    if (window.matchMedia("(max-width: 1023.98px)").matches) return;
     const hold = () => {
       const el = document.getElementById("plan-step-route")?.closest("section");
       if (!el) return;
@@ -267,6 +272,8 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   }, [paged]);
   // The page as an attribute of the document: app/globals.css shows only what belongs on it (phones only).
   const first = steps[0]?.id;
+  // This page opened from a route pick: its first step page keeps the scroll (only the first run, not later steps).
+  const pickMount = useRef(justPickedRoute());
   useLayoutEffect(() => {
     const root = document.documentElement;
     if (!paged) {
@@ -278,8 +285,16 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     if (page === first) root.dataset.planFirst = "";
     else delete root.dataset.planFirst;
     root.style.removeProperty("--plan-map-h");
+    // A map left grown on the page before held the whole page still (overflow hidden): the info page could not scroll
+    // until the plan was opened and closed again (Peter, 18 Dec 2026).
+    delete root.dataset.mapOpen;
+    delete root.dataset.mapDrag;
+    // A new step page opens at its top; a route pick (a new route page on the same step) stays where it was: it jumped
+    // to the top while the map glided, and back down after (Peter, 19 Dec 2026).
+    const stay = pickMount.current ? pickedScrollY() : null;
+    pickMount.current = false;
     markAutoScroll(150);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: stay ?? 0, behavior: "instant" });
     if (page !== "info" && page !== "result") {
       const fit = fitFor(page);
       if (fit) fitOnMap(fit);
@@ -811,7 +826,18 @@ export function StepInfo({ title, children, extra }: { title: string; children: 
  * mounted only while near the screen, so a page with three open steps never holds more than a
  * couple of MapLibre maps; the fixed height keeps the page from jumping meanwhile.
  */
-export function StepMap({ always = false, joined = false, ...props }: Omit<ComponentProps<typeof PhoneTripMap>, "compact" | "joined"> & { always?: boolean; /** The map is the top of a joined block: no border or rounding of its own. */ joined?: boolean }) {
+export function StepMap({
+  always = false,
+  joined = false,
+  plain = false,
+  ...props
+}: Omit<ComponentProps<typeof PhoneTripMap>, "compact" | "joined"> & {
+  always?: boolean;
+  /** The map is the top of a joined block: no border or rounding of its own. */
+  joined?: boolean;
+  /** The trip page's own map on phones (Peter, 18 Dec 2026: all routes in colour, something to look at): no pull tab. */
+  plain?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   // A parked map of the page just left is taken over at once, so no placeholder shows in between.
   const [near, setNear] = useState(() => hasKeptMap(keptMapKey(props.placeKey, props.focus)));
@@ -835,11 +861,16 @@ export function StepMap({ always = false, joined = false, ...props }: Omit<Compo
   }, [always]);
   return (
     // `always`: the day map under Priebeh dňa is shown on wide screens too (static there, above), a little taller.
-    <div data-step-map={always ? undefined : ""} className={always ? "contents" : "shrink-0 lg:hidden"}>
-      <div ref={ref} inert={always && wide} onPointerDownCapture={always ? undefined : growMap} className={always ? "day-map-static h-[200px] shrink-0" : "step-map-box h-[170px] shrink-0"}>
-        {near ? <PhoneTripMap {...props} compact joined={joined} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
+    <div data-step-map={always || plain ? undefined : ""} className={always ? "contents" : "shrink-0 lg:hidden"}>
+      <div
+        ref={ref}
+        inert={always && wide}
+        onPointerDownCapture={always || plain ? undefined : growMap}
+        className={always ? "day-map-static h-[200px] shrink-0" : plain ? "h-[62vw] max-h-[360px] shrink-0" : "step-map-box h-[170px] shrink-0"}
+      >
+        {near ? <PhoneTripMap {...props} compact joined={joined} allColours={plain} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
       </div>
-      {!always && <PullTab />}
+      {!always && !plain && <PullTab />}
     </div>
   );
 }
@@ -877,10 +908,13 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const foot = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const ro = new ResizeObserver(() => {
+    const measure = () => {
       root.style.setProperty("--plan-head-h", `${head.current?.offsetHeight ?? 0}px`);
       root.style.setProperty("--plan-foot-h", `${foot.current?.offsetHeight ?? 0}px`);
-    });
+    };
+    // At once as well: a new route page drew one frame with the fallback heights, and the map shifted (19 Dec 2026).
+    measure();
+    const ro = new ResizeObserver(measure);
     if (head.current) ro.observe(head.current);
     if (foot.current) ro.observe(foot.current);
     return () => {
@@ -942,6 +976,95 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
     return () => mo.disconnect();
   }, [isResult]);
   const press = (i: 0 | 1) => (document.querySelector("#vas-den [data-save-row]")?.children[i] as HTMLButtonElement | undefined)?.click();
+  // A pin tapped on the step's map (a car park, a restaurant): its row comes up under the map, the map put back to its
+  // resting height first if it was grown (Peter, 18 Dec 2026).
+  useEffect(() => {
+    if (isInfo) return;
+    const onPin = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const row = document.querySelector<HTMLElement>(`[data-step-current] [data-pin-row="${CSS.escape(id)}"], #vas-den [data-pin-row="${CSS.escape(id)}"]`);
+      if (!row) return;
+      const root = document.documentElement;
+      const grown = "mapOpen" in root.dataset;
+      if (grown) setMapH(mapBase());
+      window.setTimeout(
+        () => {
+          const css = getComputedStyle(root);
+          const px = (v: string) => parseFloat(css.getPropertyValue(v)) || 0;
+          const tab = (document.querySelector("[data-step-current] [data-pull-tab]") as HTMLElement | null)?.offsetHeight ?? 24;
+          const under = px("--plan-head-h") + (px("--plan-map-h") || mapBase()) + tab + 12;
+          const y = row.getBoundingClientRect().top + window.scrollY - under;
+          markAutoScroll(700);
+          window.scrollTo({ top: Math.max(0, y), behavior: reduced() ? "instant" : "smooth" });
+        },
+        grown ? 340 : 0
+      );
+    };
+    window.addEventListener(PIN_OPEN, onPin);
+    return () => window.removeEventListener(PIN_OPEN, onPin);
+  }, [isInfo]);
+  // A sign that the step goes on below the bottom bar (Peter, 18 Dec 2026: people missed the car parks and stops further
+  // down). Peter's pick C: a small pill that says how many more places wait below; a tap scrolls down a bit. Gone at
+  // the end of the page and on "Váš deň". `more` is false, or the number of rows still below (0 = only "Viac nižšie").
+  const [more, setMore] = useState<false | number>(false);
+  useEffect(() => {
+    if (isInfo || isResult) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMore(false);
+      return;
+    }
+    const root = document.documentElement;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      if ("mapOpen" in root.dataset || root.scrollHeight - window.innerHeight - window.scrollY <= 40) {
+        setMore(false);
+        return;
+      }
+      const bottomEdge = window.innerHeight - (foot.current?.offsetHeight ?? 0);
+      const rows = document.querySelectorAll("[data-step-current] [data-pin-row]");
+      let below = 0;
+      rows.forEach((r) => {
+        const box = r.getBoundingClientRect();
+        if (box.height > 0 && box.top > bottomEdge - 8) below++;
+      });
+      setMore(below);
+    };
+    const later = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    const ro = new ResizeObserver(later);
+    ro.observe(document.body);
+    const mo = new MutationObserver(later);
+    mo.observe(root, { attributes: true, attributeFilter: ["data-map-open"] });
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      ro.disconnect();
+      mo.disconnect();
+      window.removeEventListener("scroll", later);
+      window.removeEventListener("resize", later);
+    };
+  }, [isInfo, isResult, api.page]);
+  // A tap turns one screen: the first option that isn't fully in view moves up to just under the step map, so nothing is
+  // skipped and a long list (car parks) takes a few taps, not ten (Peter, 18 Dec 2026). Never more than the visible part.
+  const scrollToNext = () => {
+    const bottomEdge = window.innerHeight - (foot.current?.offsetHeight ?? 0);
+    const map = document.querySelector("[data-step-current] [data-step-map]")?.getBoundingClientRect();
+    const topEdge = Math.max(0, map && map.height > 0 ? map.bottom : 0) + 8;
+    const room = Math.max(120, bottomEdge - topEdge - 48);
+    let by = room;
+    for (const r of document.querySelectorAll("[data-step-current] [data-pin-row]")) {
+      const box = r.getBoundingClientRect();
+      if (box.height > 0 && box.bottom > bottomEdge - 48) {
+        by = Math.min(room, Math.round(box.top - topEdge));
+        break;
+      }
+    }
+    window.scrollBy({ top: Math.max(48, by), behavior: reduced() ? "instant" : "smooth" });
+  };
   const ids = [...api.steps.map((s) => s.id), "result"];
   const at = ids.indexOf(api.page);
   const info = api.page === "info";
@@ -952,6 +1075,20 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const frac = ids.length > 1 ? Math.max(0, at) / (ids.length - 1) : 0;
   const bottom = (
     <div ref={foot} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom))] lg:hidden">
+      <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
+        <button
+          type="button"
+          tabIndex={more !== false ? 0 : -1}
+          aria-hidden={more === false}
+          onClick={scrollToNext}
+          className={`flex h-8 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-2.5 pl-3.5 text-[13px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false ? "pointer-events-auto" : ""}`}
+        >
+          {moreLabel(more || 0, t)}
+          <span className="scroll-hint rotate-90">
+            <UiIcon name="chev" size={14} />
+          </span>
+        </button>
+      </div>
       {info ? (
         <button
           type="button"
@@ -1014,13 +1151,22 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
     <>
       <div ref={head} className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--background)] pt-[env(safe-area-inset-top)] lg:hidden">
         <div className="flex items-center gap-2.5 px-3 pt-2 pb-1">
-          <button type="button" onClick={back} aria-label={t("Späť")} className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)]">
-            <UiIcon name="back" size={18} />
+          {/* Back to all trips (Peter, 18 Dec 2026): "Späť" is in the bottom bar, two back buttons were one too many. */}
+          <LangLink
+            href="/"
+            className="inline-flex min-h-11 shrink-0 items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 text-sm font-semibold"
+          >
+            <UiIcon name="back" size={15} className="shrink-0" />
+            {t("Všetky výlety")}
+          </LangLink>
+          {/* The trip's own page from any step (Peter, 18 Dec 2026: only "all trips" or the plan were left). */}
+          <button type="button" onClick={() => onPage("info")} className="flex min-h-11 min-w-0 cursor-pointer flex-col items-start text-left">
+            <span className="w-full truncate text-[17px] leading-tight font-extrabold">{name}</span>
+            <span className="flex items-center gap-0.5 text-[12.5px] font-semibold text-[var(--accent)]">
+              {t("O výlete")}
+              <UiIcon name="chev" size={11} />
+            </span>
           </button>
-          <div className="flex min-w-0 flex-col">
-            <span className="truncate text-[17px] leading-tight font-extrabold">{name}</span>
-            <span className="text-[12.5px] text-[var(--muted)]">{t("Váš plán")}</span>
-          </div>
         </div>
         <nav aria-label={t("Kroky plánu")} className="relative px-3 pt-1.5 pb-2">
           <span aria-hidden className="absolute top-[22px] h-0.5 bg-[var(--border)]" style={{ left: `calc(12px + 50% / ${ids.length} - 12px)`, right: `calc(12px + 50% / ${ids.length} - 12px)` }} />
@@ -1067,11 +1213,21 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
 const mapMax = () => {
   const css = getComputedStyle(document.documentElement);
   const px = (v: string) => parseFloat(css.getPropertyValue(v)) || 0;
-  return Math.max(mapBase(), window.innerHeight - px("--plan-head-h") - px("--plan-foot-h") - 64);
+  // The screen as it is seen (an iPhone's toolbar can cover part of innerHeight), less the bar on top, the bar below and
+  // the pull tab with its title, so the tab never slips under the bottom bar (Peter, 18 Dec 2026).
+  const seen = window.visualViewport?.height ?? window.innerHeight;
+  const tab = (document.querySelector("[data-step-current] [data-pull-tab]") as HTMLElement | null)?.offsetHeight ?? 0;
+  return Math.max(mapBase(), seen - px("--plan-head-h") - px("--plan-foot-h") - Math.max(tab, 56) - 40);
 };
 const mapBase = () => Math.round(window.innerWidth * 0.6);
+let animOff: ReturnType<typeof setTimeout> | undefined;
 const setMapH = (h: number, drag = false) => {
   const root = document.documentElement;
+  // Only a grow or shrink of the map glides (globals.css data-map-anim); a new route page, whose step turns current a
+  // moment after it mounts, takes its height at once (it shrank and grew back on every route switch, Peter 19 Dec 2026).
+  root.dataset.mapAnim = "";
+  clearTimeout(animOff);
+  animOff = setTimeout(() => delete root.dataset.mapAnim, 400);
   root.style.setProperty("--plan-map-h", `${Math.round(h)}px`);
   if (drag) root.dataset.mapDrag = "";
   else delete root.dataset.mapDrag;
@@ -1136,4 +1292,11 @@ function PullTab() {
       </span>
     </button>
   );
+}
+
+/** The scroll pill's words: how many more places wait below the bottom bar, or just "more below". */
+function moreLabel(n: number, t: (sk: string, vars?: Record<string, string | number>) => string): string {
+  if (n <= 0) return t("Viac nižšie");
+  const c = pluralClass(n);
+  return c === "one" ? t("Ešte 1 možnosť nižšie") : c === "few" ? t("Ešte {n} možnosti nižšie", { n }) : t("Ešte {n} možností nižšie", { n });
 }

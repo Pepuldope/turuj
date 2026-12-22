@@ -41,7 +41,7 @@ const KEEP_MS = 5000;
 const parked = new Map<string, KeptMap>();
 
 /** The key of one map slot of one place: the big map, or the map of a plan step. */
-export function keptMapKey(placeKey: string | undefined, focus: MapFit | undefined): string | undefined {
+export function keptMapKey(placeKey: string | undefined, focus: MapFit | "info" | undefined): string | undefined {
   return placeKey ? `${placeKey}:${focus ?? "big"}` : undefined;
 }
 

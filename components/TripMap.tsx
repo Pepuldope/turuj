@@ -35,6 +35,9 @@ import { attachDayWalker } from "@/lib/dayWalker";
 import { formatTime } from "@/lib/format";
 import { thinPois } from "@/lib/mapThin";
 
+/** From this zoom in, every place on the map shows (no "+N" pins). */
+const NEAR_ZOOM = 15;
+
 /** Another route to the same place: drawn faint, a tap opens it. */
 export interface OtherRoute {
   slug: string;
@@ -65,6 +68,8 @@ interface Props {
   focus?: MapFit;
   /** One place's routes share it: the map is kept alive across the soft navigation between their pages (lib/keptMap.ts). */
   placeKey?: string;
+  /** Every route in its list colour, not only the picked one (the trip page's own map on phones, Peter 18 Dec 2026). */
+  allColours?: boolean;
 }
 
 /** How many parking lots or stops the plan offers (ParkingBlock, TransitBlock). */
@@ -94,13 +99,14 @@ const pair = (p: LatLng): [number, number] => [p.lat, p.lon];
  * With a start, the whole way: the drive (dashed) to the chosen parking, the
  * walk from there to the trail (dotted), then the trail itself.
  */
-export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = false, marks, colour: ownColour, focus: focusProp, placeKey }: Props) {
+export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = false, marks, colour: ownColour, focus: focusProp, placeKey, allColours = false }: Props) {
   const t = useT();
   // The day map (under Priebeh dňa) is about your day: your route, the ride's end, your stops, the goal and the walker. Not the other routes or the drive.
   const day = focusProp === "day";
   const others = useMemo(() => (day ? [] : othersProp), [day, othersProp]);
   // The route step's map shows every option at once (quiet grey), a tap on one picks it, as its row in the list does.
   const routesMap = focusProp === "routes";
+  const accessMap = focusProp === "access";
   const dayModel = useDayModel();
   const lang = useLang();
   const { trail, trailheads, pois } = detail;
@@ -169,7 +175,23 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   // Fewer pins: the best known few of each kind off the walk, the rest of that kind as one "+N" pin until it is
   // tapped open (Peter, 16 Dec 2026: ~30 restaurants round Trenčiansky hrad cluttered the map, even on a computer).
   const [openKinds, setOpenKinds] = useState<ReadonlySet<string>>(() => new Set());
-  const thinned = useMemo(() => thinPois(pois, new Set(addedStops.map((s) => s.id)), openKinds), [pois, addedStops, openKinds]);
+  // Zoomed in close, every place shows; zoomed back out, the "+N" pins fold them again, your own stops stay
+  // (Peter, 18 Dec 2026). "Ukázať všetky" opens a kind until the map is zoomed out again.
+  const [near, setNear] = useState(false);
+  const zoomWatch = useCallback((_ml: unknown, map: { getZoom: () => number; on: (e: "zoom", f: () => void) => unknown; off: (e: "zoom", f: () => void) => unknown }) => {
+    const f = () => {
+      const z = map.getZoom();
+      setNear(z >= NEAR_ZOOM);
+      if (z < NEAR_ZOOM - 0.75) setOpenKinds((o) => (o.size ? new Set() : o));
+    };
+    map.on("zoom", f);
+    f();
+    return () => void map.off("zoom", f);
+  }, []);
+  const thinned = useMemo(
+    () => thinPois(pois, new Set(addedStops.map((s) => s.id)), near ? new Set(pois.map((p) => p.kind)) : openKinds),
+    [pois, addedStops, openKinds, near]
+  );
 
   // Side trips to the stops the group added: from where they leave the trail, along the paths.
   const sideStops = useMemo(
@@ -261,9 +283,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "selected" }]
           : o.hoverOnly && !routesMap
             ? []
-            : [{ slug: o.slug, label: o.label, points: pts, color: OTHER_ROUTE_COLOUR, state: "normal" }];
+            : [{ slug: o.slug, label: o.label, points: pts, color: allColours ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" }];
       }),
-    [others, hovered, fullOthers, routesMap]
+    [others, hovered, fullOthers, routesMap, allColours]
   );
   // Each marking sign sits on the drawn line: the trip's path and the GPX line differ by a few
   // metres, and a sign off the line looked lost (Peter, 2026-10-29). Found in walking order; a sign
@@ -450,8 +472,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
             ],
             active: i === choice,
             dimmed: i !== choice,
-            // Tapping another parking picks it (the plan and both routes follow).
-            onClick: i === choice ? undefined : () => (choose(i), focusOnMap({ location: p.location, scope: "access", context: p.join?.location ?? trailStart ?? undefined })),
+            // Peter, 18 Dec 2026: a tap opens the car park's card, as a restaurant's (no pick, no zoom); the card's button picks it.
+            action: i === choice ? undefined : { label: t("Parkovať tu"), onClick: () => choose(i) },
           }))),
       ...(transit && showAccess
         ? stops.map((s, i) => ({
@@ -466,7 +488,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
             ],
             active: i === stopChoice,
             dimmed: i !== stopChoice,
-            onClick: i === stopChoice ? undefined : () => (chooseStop(i), focusOnMap({ location: s.location, scope: "access", context: s.join?.location ?? trailStart ?? undefined })),
+            action: i === stopChoice ? undefined : { label: t("Vystúpiť tu"), onClick: () => chooseStop(i) },
           }))
         : []),
       ...(transit && homeStop
@@ -481,7 +503,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
       // Not on the route step's map: the stops' pins covered the routes you pick from (Peter, 9 Dec 2026, phone).
-      ...(routesMap ? [] : thinned.folded).map((f) => {
+      // Nor on the Cesta step's map: there you pick where to park or get off (Peter, 18 Dec 2026: the stops got in the way).
+      ...(routesMap || accessMap ? [] : thinned.folded).map((f) => {
         const first = pois.find((p) => p.id === f.ids[0])!;
         return {
           id: `more-${f.kind}`,
@@ -496,7 +519,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           action: { label: t("Ukázať všetky"), onClick: () => setOpenKinds((o) => new Set([...o, f.kind])) },
         };
       }),
-      ...(routesMap ? [] : thinned.shown).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
+      ...(routesMap || accessMap ? [] : thinned.shown).filter((p) => !goal || haversineM(p.location, goal) > SAME_PLACE_M).map((p) => ({
         id: `poi-${p.id}`,
         kind: "poi" as const,
         location: p.location,
@@ -529,7 +552,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ]
         : []),
     ],
-    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, trailStart, stops, stopChoice, chooseStop, homeStop, pois, thinned, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap]
+    [showAccess, marks, signs, walked, skip, sideMarks, sideKey, sideLegs, sideStops, trailheads, parkingLots, choice, choose, stops, stopChoice, chooseStop, homeStop, pois, thinned, transit, goal, goalKind, trail.goal_name, trail.name, addedStops, toggleStop, loop, t, lang, routesMap, accessMap]
   );
 
   // Where the ride ends: the chosen parking or stop (the start itself when walking from it).
@@ -592,10 +615,11 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       const pts: LatLng[] = [];
       const corners = (b: BBox | null) => b && pts.push(b.sw, b.ne);
       if (f === "routes") {
-        // Every route of the place, so it opens centred on all of them (Peter, 16 Dec 2026).
+        // This page's route: the main one when a trip opens, the picked one after a pick (Peter, 19 Dec 2026: "I don't
+        // like how it looks zoomed out on all the routes"; replaces 16 Dec's frame round every route). The same box a
+        // route pick glides to (onSelectTrail, RouteRows), so the new page doesn't jump.
         corners(trail.bbox);
-        for (const o of others) for (const [lat, lon] of o.points) pts.push({ lat, lon });
-        if (goal) pts.push(goal);
+        if (pts.length === 0 && goal) pts.push(goal);
       } else if (f === "day") {
         // Only your day: the picked route's own line and the walk from the car, not the place's box with the
         // other routes in it (Peter, 17 Nov, C187: frame tight round the walk).
@@ -627,24 +651,16 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       const box = { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } };
       // The day map is framed tight round the walk (C187): its margins (room for the walker's pill on top) are the
       // map's fit padding, and the time labels move to the side of their pin that has room (TrailMap).
-      if (f !== "routes") return box;
-      // The same set of routes seen from another route's page frames to nearly the same box: rounded outwards
-      // (about 100 m) so opening another route doesn't glide the map back out to the whole set.
-      const r = 1000;
-      return {
-        sw: { lat: Math.floor(box.sw.lat * r) / r, lon: Math.floor(box.sw.lon * r) / r },
-        ne: { lat: Math.ceil(box.ne.lat * r) / r, lon: Math.ceil(box.ne.lon * r) / r },
-      };
+      return box;
     },
-    [trail.bbox, others, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
+    [trail.bbox, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
   );
   const focusBounds = useMemo(() => (focus ? boundsFor(focus) : null), [focus, boundsFor]);
   // Right after a route was picked in the plan (this is that route's page): fit that route, not the whole set (lib/planUi.ts).
   const [routePicked] = useState(() => justPickedRoute());
   const pickedBounds = useMemo<BBox | null>(() => {
     if (!routePicked || !(focusProp === "routes" || (!focusProp && !asked))) return null;
-    const pts: LatLng[] = trail.bbox ? [trail.bbox.sw, trail.bbox.ne] : [];
-    if (goal) pts.push(goal);
+    const pts: LatLng[] = trail.bbox ? [trail.bbox.sw, trail.bbox.ne] : goal ? [goal] : [];
     if (pts.length === 0) return null;
     const lats = pts.map((p) => p.lat);
     const lons = pts.map((p) => p.lon);
@@ -672,7 +688,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       exitLeg={exitLeg}
       sideLegs={sideLegs}
       network={NETWORK_ON && !day && !routesMap ? "context" : undefined}
-      onMap={dayLayer}
+      onMap={dayLayer ?? zoomWatch}
       onSelectTrail={(slug) => {
         const other = others.find((o) => o.slug === slug);
         if (!other) return;
@@ -692,7 +708,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       // The day map ("Priebeh dňa") has no hover at all.
       hover={!day}
       ariaLabel={t("Mapa trasy")}
-      persistKey={keptMapKey(placeKey, focusProp)}
+      // The first page's map (allColours) keeps its own: sharing the route step's key, it took the kept map on the next route
+      // page and the step map started blank, so a route switch blinked instead of gliding (Peter, 19 Dec 2026).
+      persistKey={keptMapKey(placeKey, allColours ? "info" : focusProp)}
     />
   );
 }

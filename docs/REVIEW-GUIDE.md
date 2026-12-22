@@ -1,6 +1,6 @@
 # Review guide for outside reviewers
 
-_Last updated 5 Dec 2026. Written for a person or an AI reviewing Túruj with no other
+_Last updated 19 Dec 2026. Written for a person or an AI reviewing Túruj with no other
 access than this public repository and the live site._
 
 This page gives a reviewer the context that is not obvious from the code: what Túruj
@@ -21,8 +21,10 @@ they found.
 - **Team:** two students (Peter: product, data, code with AI help; Radoslav: marketing and
   testers). It is their school-leaving project for 2026/27, but the goal is a real,
   long-term business. Most code is written by AI coding agents and reviewed by Peter.
-- **Scope is locked:** no navigation, no multi-day trips, no user-drawn routes, no parking
-  prices or fullness, no community feed.
+- **Scope is locked:** no navigation, no multi-day trips, no parking prices or fullness, no
+  community feed. Since 15 Dec 2026 a simple "Vlastná trasa" (build your own route from real
+  stops near a place) is planned on top of the max 3 main routes per place; not built yet.
+  New features are otherwise frozen until 31 Mar 2027.
 - **Slogan:** "Neplánuj. Turuj." UI text is Slovak (formal plural "vy"); `/en` mirrors it.
 
 ## 2. Constraints the code is built around
@@ -61,7 +63,7 @@ These explain many choices that may look odd. Please judge the code against them
 | Rate limits | `wrangler.jsonc` (`ROUTE_LIMIT`, `COUNT_LIMIT`), per-route limit files in `lib/` |
 | Monitoring jobs | `.github/workflows/site-up.yml`, `weekly-red-flags.yml`, `d1-usage.yml`, `seo-check.yml` |
 
-Size: about 63,000 lines of TypeScript/TSX and 9,000 lines of Python; 123 test files
+Size: about 63,000 lines of TypeScript/TSX and 9,000 lines of Python; 132 test files
 (`npm test`, Vitest). Data files under `public/data/` are generated; skip them.
 
 Run it: `npm install && npm run dev` (no keys needed; drive times fall back to the public
@@ -100,13 +102,35 @@ About 160 merged PRs. The parts with the most new risk, in rough order:
 9. **Data**: real start names, walk caps, photo re-check, terrain pictures for places without photos, routing moved to api.heigit.org (#188), TANAP closure chart checker (#224).
 10. **Safety net** (#223): tests gate deploys, previews refuse writes, site-up and red-flag checks.
 
+## 5b. Second review: 5 Dec 2026 (report 35, 64 findings)
+
+An outside AI reviewed the code again on 5 Dec 2026 (findings A1-A64). Fixed on main since,
+mostly in batches: #331 (safety times A6, A7, A20), #337, #342, #349, #352. Still open and
+handed out as a separate job: A26 (run-time `CREATE TABLE` into `migrations/*.sql`), A39
+(map controller refactor), A45 (home list caching), A49 (password pepper), A58 (service
+worker pruning). Don't re-raise those unless you find something new about them.
+
+## 5c. What changed since (PRs #328-#367, 3-18 Dec 2026)
+
+1. **Routes rebuilt** (#332, #335, #355, #357, #363, #365): at most 3 main routes per place
+   (main loop or there-and-back, second most popular, bus); routes avoid car roads and unsafe
+   roads between villages; no figure-8 loops; park near the top and walk round it.
+2. **Bus/train** (#336): own train timetable removed; only links out to cp.sk and the maps.
+3. **Phone trip plan as step pages** (#366, #367): Trasa > Cesta > Zastávky > Kedy > Váš deň,
+   step bar, Späť/Ďalej, a step map with a pull tab; the first page tells the trip story and is
+   the one search engines index. Computer layout unchanged.
+4. **Hub pages** by mountain range and theme (#328); Túruj+ page with planned features (#354).
+5. **Process** (#358, #359, #362): failure emails only when `main` fails; `.githooks/pre-push`
+   runs lint, types and tests; `AGENTS.md` holds the project rules and which test holds each.
+
 ## 6. Where we most want eyes
 
 - Security of accounts, sessions, codes and sync: enumeration, brute force, CSRF, session fixation, the merge logic losing or leaking data, size limits.
 - Anything that could burn a free-tier limit (CPU, D1 writes, emails, ORS) by accident or by abuse.
 - Correctness of safety logic: closures, sunset judgement, time zones, timetable edges.
 - The service worker and cache versioning (stale pages after deploys bit us before).
-- Maintainability: the largest components (`HomeExplorer.tsx` 1,550 lines, `BrowseMap.tsx`, `KedyStep.tsx`, `TrailMap.tsx`), duplication between Slovak and English pages, test gaps.
+- The new route logic in `pipeline/` (#363, #365) and the phone step pages (`PlanStep.tsx`, `globals.css`, history/hash handling).
+- Maintainability: the largest components (`HomeExplorer.tsx`, `BrowseMap.tsx`, `KedyStep.tsx`, `TrailMap.tsx`, `TripPlanner.tsx`), duplication between Slovak and English pages, test gaps.
 - Whether the architecture still fits the free plan as traffic grows (today the traffic is small: a new site, launched 12 Nov 2026).
 
 ## 7. Known trade-offs
@@ -123,4 +147,4 @@ About 160 merged PRs. The parts with the most new risk, in rough order:
 - **Competitors:** Mapy.com (main threat), hiking.sk / TuristickaMapa.sk, kamnavylet.sk, Freemap.sk, Komoot, AllTrails, Outdooractive. None plans the whole day from your door with transit, parking, sunset and closures together.
 - **Testers' behaviour:** many skip "use my location"; the start-town search was easy to miss on phones.
 - **Business model "Free + partners":** no ad networks, ranking never for sale; a clearly labelled partner block ("Na trase a v okolí") from summer 2027; a pay-what-you-want support page planned for early 2027; a paid tier "Túruj+" later.
-- **Key dates:** soft launch 12 Nov 2026, MVP 1 5 Dec 2026, school Demo Day 9 Dec 2026.
+- **Key dates:** soft launch 12 Nov 2026, MVP 1 5 Dec 2026, school Demo Day 9 Dec 2026; MVP 2 by March 2027 (goal: a product good enough that people would pay for it); a free iPhone app is next after the routes.
