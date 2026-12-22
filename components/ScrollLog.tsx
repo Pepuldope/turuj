@@ -75,7 +75,10 @@ export function ScrollLog() {
     document.addEventListener("visibilitychange", onHide);
     const onBlur = () => add(`focus now on ${document.activeElement?.tagName.toLowerCase()}`);
     window.addEventListener("focusin", onBlur);
-    add(`on ${location.pathname}, y ${Math.round(scrollY)}`);
+    const onLoad = () => add("page load event");
+    if (document.readyState === "complete") add("page already loaded");
+    else window.addEventListener("load", onLoad, { once: true });
+    add(`on ${location.pathname}, y ${Math.round(scrollY)}, restore ${history.scrollRestoration}`);
     return () => {
       cancelAnimationFrame(raf);
       attrs.disconnect();

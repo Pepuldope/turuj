@@ -114,7 +114,13 @@ export function SunPull({ season, width, height, sunX, sunY, sunXLg, sunYLg, mov
         state = "refreshing";
         tween(HOLD, 220);
         // Long enough to see the spinner turn before the page reloads.
-        window.setTimeout(() => window.location.reload(), 700);
+        // The page comes back at the top, where the pull happened: no scroll put back by the browser. iPhone Safari
+        // put the old spot (the top) back only once the page had fully loaded, which the home map's late start
+        // delayed, so the page jumped up seconds after the first touch on the map (Peter 22 Dec 2026).
+        window.setTimeout(() => {
+          history.scrollRestoration = "manual";
+          window.location.reload();
+        }, 700);
       } else {
         state = "back";
         tween(0, 260, () => (state = "idle"));
