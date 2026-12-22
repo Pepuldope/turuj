@@ -3,6 +3,7 @@
 The app shows the pages of turuj.sk in its own window and adds what a browser tab can't do:
 
 - **Záznam trasy (OFF in 1.0, back in 1.1).** Switched off by `Bridge.recordingOn = false` (Peter 22 Dec 2026: launch with only what is sure to work); the pages hide it unless `window.TurujApp.features` has `"track"`. To bring it back: set `recordingOn = true`, put `location` back under `UIBackgroundModes` in `Info.plist`, set `recordingInThisVersion = true` in `WalkFlowTests`, and restore the /sukromie lines. When on, the walk is recorded with the phone locked or the app in the background, kept on the phone, and saved as a GPX file through iPhone's share sheet.
+- **Live Activity with the way ahead (OFF, for 1.1 after test walks).** While a walk is recorded, the lock screen and the Dynamic Island show where the trail marking changes colour next ("o 650 m prejdite na zelenú značku"), the next stops (huts, springs, viewpoints, the goal) with distance and time, when to be at the goal and the sunset. The page sends the walk's plan with `track.start` (`lib/wayAhead.ts` `livePlan`); the app places each recorded GPS point on it (`Turuj/WalkGuide.swift`, the same rules as `lib/onTrail.ts`) and updates the Live Activity (`Turuj/LiveWalk.swift`), drawn by `TurujWidgets/TrailActivity.swift` from `Shared/TrailActivityAttributes.swift`. No server, no push; works without signal. Switched by `Bridge.liveActivityOn` (needs `recordingOn`). Design: https://claude.ai/artifact/PmPWQY9PCdmCWdB6A4BT8K.
 - **Reminders without signal.** "Kedy sa otočiť", "pred západom slnka" and the evening-before reminder are planned on the phone itself, so they come at their time with no connection. A tap opens the trip.
 - **Saved trips without signal**, as in the home-screen web app: the site's service worker runs in the app because the web view is bound to `turuj.sk` (`WKAppBoundDomains`).
 
@@ -38,6 +39,7 @@ Or open `ios/Turuj.xcodeproj` in Xcode and press Run. A Debug build takes these 
 | `-site http://localhost:3210` | Show the site on this Mac instead of turuj.sk. Only `localhost` is accepted. |
 | `-open /trasa/sitno` | Start on this page. |
 | `-fastReminders` | Debug builds only: every reminder comes 20 s after it is set (then 40 s, 60 s), to test them without waiting. |
+| `-walkTest` | Debug builds only: switches walk recording and the Live Activity on, for a test walk before they ship. |
 | `-reset` | Start as a freshly installed app: no saved trips, recorded walks or reminders. |
 | `-spike save\|cold\|bridge\|track\|shot\|page` | Scripted checks without tapping; results are printed as `SPIKE …` lines (`xcrun simctl launch --console-pty <device> sk.turuj.ios -spike …`). `save` then `cold` is the saved-trip-without-signal check. |
 

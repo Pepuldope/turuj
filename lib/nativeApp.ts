@@ -29,6 +29,15 @@ export function canRecord(app: NativeApp | null): boolean {
   return !!app?.features?.includes("track");
 }
 
+/**
+ * Whether this app build shows the walk on the lock screen and in the Dynamic Island (a Live Activity, app 1.1 on).
+ * The page then sends the walk's plan with "track.start" (lib/wayAhead.ts livePlan) and "live.turned" when the
+ * group turns back early; the app ends the Live Activity with the recording.
+ */
+export function canLiveActivity(app: NativeApp | null): boolean {
+  return canRecord(app) && !!app?.features?.includes("liveActivity");
+}
+
 /** The app once the page knows it runs inside it; null on the server, in a browser, and for the first render. */
 export function useNativeApp(): NativeApp | null {
   const [app, setApp] = useState<NativeApp | null>(null);

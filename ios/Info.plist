@@ -12,6 +12,9 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta.</string>
 	<!-- 1.0 has no walk recording, so no location with the phone locked (UIBackgroundModes location comes back with it in 1.1, see Bridge.recordingOn). -->
+	<!-- The walk on the lock screen and in the Dynamic Island while it is recorded (Bridge.liveActivityOn, off until tested). -->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

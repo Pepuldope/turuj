@@ -12,9 +12,25 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// Walk recording (background GPS) is switched off for 1.0: Peter 22 Dec 2026 launches with only what is sure to
     /// work (the site + reminders); recording comes back in 1.1 after test walks. Its code stays; flip this to bring it back
     /// (and put "location" back under UIBackgroundModes in Info.plist).
-    static let recordingOn = false
+    static let recordingOn = walkTest
+    /// Debug builds only: "-walkTest" in the scheme's launch arguments switches walk recording and the Live Activity on,
+    /// for test walks before they ship (Release builds never read it). Info-Debug.plist already has background location.
+    static let walkTest: Bool = {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-walkTest")
+        #else
+        return false
+        #endif
+    }()
+    /// The walk on the lock screen and in the Dynamic Island while it is recorded (Live Activity, ios/Turuj/LiveWalk.swift),
+    /// with the way ahead: the next change of trail marking and the next stops. Off until tested on a real walk; it needs
+    /// recordingOn too, because only a recording app gets GPS with the phone locked.
+    static let liveActivityOn = walkTest
     /// What this app can do, for the page (window.TurujApp.features).
-    static var features: [String] { recordingOn ? ["reminders", "track"] : ["reminders"] }
+    static var features: [String] {
+        guard recordingOn else { return ["reminders"] }
+        return liveActivityOn ? ["reminders", "track", "liveActivity"] : ["reminders", "track"]
+    }
     private static var featuresJSON: String { "[" + features.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }
 
     private weak var controller: WebViewController?
@@ -64,7 +80,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         let args = body["args"] as? [String: Any] ?? [:]
         let text = { (key: String) -> String in (args[key] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
 
-        if cmd.hasPrefix("track.") && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
+        if (cmd.hasPrefix("track.") || cmd.hasPrefix("live.")) && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
 
         switch cmd {
         case "info":
@@ -76,9 +92,16 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "track.start":
             let slug = text("slug")
             guard !slug.isEmpty, slug.count <= 120 else { return replyHandler(nil, "no trip") }
-            recorder.start(slug: slug, name: String(text("name").prefix(80))) { state in replyHandler(["state": state, "status": self.recorder.status], nil) }
+            recorder.start(slug: slug, name: String(text("name").prefix(80))) { state in
+                // With the walk's plan (lib/wayAhead.ts livePlan) the walk also shows on the lock screen.
+                let live = state == "recording" && !LiveWalk.shared.running && LiveWalk.shared.start(plan: args["plan"])
+                replyHandler(["state": state, "status": self.recorder.status, "live": live || LiveWalk.shared.running], nil)
+            }
         case "track.stop":
             replyHandler(recorder.stop() ?? ["kept": false], nil)
+        case "live.turned":
+            LiveWalk.shared.turned()
+            replyHandler(true, nil)
         case "track.status":
             replyHandler(recorder.status, nil)
         case "track.list":

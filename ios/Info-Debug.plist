@@ -20,6 +20,9 @@
 	<array>
 		<string>location</string>
 	</array>
+	<!-- The walk on the lock screen and in the Dynamic Island while it is recorded (Bridge.liveActivityOn, off until tested). -->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
