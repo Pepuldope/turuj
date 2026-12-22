@@ -53,7 +53,7 @@ Nothing here has run on a real iPhone or been uploaded. Still to do, most of it 
 4. **A real iPhone:** a walk of an hour or more with the phone locked (battery, gaps in a valley), a reminder with no signal, and the location question on iOS 17 to 26, where the web view asks a second time, naming turuj.sk (iOS 27 asks once).
 5. **Sign-in.** Google sign-in is hidden in the app: Google refuses it inside an app's window, and Apple asks for Sign in with Apple wherever Google is offered (guideline 4.8). People sign in with their e-mail. Bringing Google back means the system sign-in sheet plus Sign in with Apple, on the app and the server.
 6. **Privacy.** Check `Turuj/PrivacyInfo.xcprivacy` and the App Store "App Privacy" answers against `/sukromie`, and add the recorded walk (kept on the phone only) and the on-phone reminders to `/sukromie`.
-7. **Listing.** Name, subtitle, keywords and description drafts are in the research repo (`reports/21-pwa-and-app-store.md` §9.3). Screenshots at 1206×2622 can come from the UI test's attachments.
+7. **Listing.** Texts, review notes, privacy and age rating answers: `ios/app-store.md`. Screenshots: 1320×2868.
 8. **Review notes.** Say what is native in 1.0 (reminders planned on the phone, which arrive without signal; saved trips open without signal), that location is used only while the app is open, and that no account is needed.
 
 ## Known limits
