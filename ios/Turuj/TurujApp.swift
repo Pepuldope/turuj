@@ -42,6 +42,10 @@ enum Site {
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        #if DEBUG
+        // Log line by line, so nothing is lost when the app is swiped away (devicectl --console reads through a pipe).
+        setvbuf(stdout, nil, _IOLBF, 0)
+        #endif
         // Before the first screen: a reminder tapped while the app was closed is delivered right after launch.
         Reminders.shared.activate()
         return true
