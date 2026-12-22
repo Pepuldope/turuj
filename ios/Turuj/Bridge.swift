@@ -9,6 +9,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     static let name = "turuj"
     /// Bump when a command is added, so the site can tell what an older app can't do.
     static let api = 1
+    /// Walk recording (background GPS) is switched off for 1.0: Peter 22 Dec 2026 launches with only what is sure to
+    /// work (the site + reminders); recording comes back in 1.1 after test walks. Its code stays; flip this to bring it back
+    /// (and put "location" back under UIBackgroundModes in Info.plist).
+    static let recordingOn = false
+    /// What this app can do, for the page (window.TurujApp.features).
+    static var features: [String] { recordingOn ? ["reminders", "track"] : ["reminders"] }
+    private static var featuresJSON: String { "[" + features.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }
 
     private weak var controller: WebViewController?
     private let recorder = TrackRecorder.shared
@@ -31,6 +38,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             platform: "ios",
             version: "\(version)",
             api: \(api),
+            features: Object.freeze(\(featuresJSON)),
             call: (cmd, args) => handler.postMessage({ cmd: String(cmd), args: args || {} }),
           });
           // The site's "opened from the home screen" checks hold for the app too.
@@ -56,13 +64,15 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         let args = body["args"] as? [String: Any] ?? [:]
         let text = { (key: String) -> String in (args[key] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
 
+        if cmd.hasPrefix("track.") && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
+
         switch cmd {
         case "info":
             reminders.permission { permission in
                 replyHandler(["platform": "ios", "api": Self.api, "notifications": permission, "recording": self.recorder.status], nil)
             }
 
-        // Recording the walk.
+        // Recording the walk (off in 1.0: see recordingOn and the check above the switch).
         case "track.start":
             let slug = text("slug")
             guard !slug.isEmpty, slug.count <= 120 else { return replyHandler(nil, "no trip") }

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { formatDateSk, formatDistance, formatDurationShort } from "@/lib/format";
 import { useLang, useT } from "@/lib/i18n";
 import { isoDayOf } from "@/lib/eve";
-import { asRecording, asTracks, onNativeEvent, trackMinutes, useNativeApp } from "@/lib/nativeApp";
+import { asRecording, asTracks, canRecord, onNativeEvent, trackMinutes, useNativeApp } from "@/lib/nativeApp";
 import type { NativeApp, NativeTrack, RecordingStatus } from "@/lib/nativeApp";
 import { track } from "@/lib/analytics";
 
@@ -58,7 +58,7 @@ export function WalkRecorder({ slug, name }: { slug: string; name: string }) {
     return () => window.clearInterval(id);
   }, [status.recording]);
 
-  if (!app) return null;
+  if (!app || !canRecord(app)) return null;
 
   async function start() {
     if (!app) return;
@@ -169,7 +169,7 @@ export function RecordedWalks() {
     };
   }, [app, read]);
 
-  if (!app || walks.length === 0) return null;
+  if (!app || !canRecord(app) || walks.length === 0) return null;
 
   async function remove(w: NativeTrack) {
     if (!app || !window.confirm(t("Odstrániť záznam výletu {name}?", { name: w.name }))) return;
