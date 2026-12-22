@@ -20,6 +20,9 @@
 	<array>
 		<string>location</string>
 	</array>
+	<!-- Asked the first time a recorded walk is saved to Health (off until Bridge.healthOn; see ios/HEALTH.md). Write only. -->
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Túruj uloží váš zaznamenaný výlet do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

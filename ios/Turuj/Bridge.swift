@@ -13,13 +13,22 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// work (the site + reminders); recording comes back in 1.1 after test walks. Its code stays; flip this to bring it back
     /// (and put "location" back under UIBackgroundModes in Info.plist).
     static let recordingOn = false
+    /// Saving a finished walk to Apple Health (HealthExport). Off until the HealthKit capability is on for sk.turuj.ios in
+    /// Webikon's account and Turuj.entitlements is wired in (ios/HEALTH.md). Needs recording, so it is off while that is.
+    static let healthOn = false
     /// What this app can do, for the page (window.TurujApp.features).
-    static var features: [String] { recordingOn ? ["reminders", "track"] : ["reminders"] }
+    static var features: [String] {
+        var out = ["reminders"]
+        if recordingOn { out.append("track") }
+        if recordingOn && healthOn { out.append("health") }
+        return out
+    }
     private static var featuresJSON: String { "[" + features.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }
 
     private weak var controller: WebViewController?
     private let recorder = TrackRecorder.shared
     private let reminders = Reminders.shared
+    private let health = HealthExport.shared
 
     init(controller: WebViewController) {
         self.controller = controller
@@ -65,6 +74,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         let text = { (key: String) -> String in (args[key] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
 
         if cmd.hasPrefix("track.") && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
+        if cmd.hasPrefix("health.") && !(Self.recordingOn && Self.healthOn) { return replyHandler(nil, "health is off in this version") }
 
         switch cmd {
         case "info":
@@ -91,6 +101,16 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             guard let file = recorder.store.gpxFile(text("id")) else { return replyHandler(false, nil) }
             controller?.share([file])
             replyHandler(true, nil)
+
+        // A finished walk into Apple Health as a hiking workout (off unless healthOn; write only, never read).
+        case "health.status":
+            let id = text("id")
+            replyHandler(["permission": health.permission, "saved": TrackStore.valid(id) && health.isSaved(id)], nil)
+        case "health.save":
+            let id = text("id")
+            guard let meta = recorder.store.meta(id) else { return replyHandler(["state": "empty"], nil) }
+            if meta.id == recorder.status["id"] as? String { return replyHandler(["state": "running"], nil) }
+            health.save(meta: meta, points: recorder.store.points(id)) { replyHandler(["state": $0], nil) }
 
         // Reminders planned on the phone.
         case "reminders.set":

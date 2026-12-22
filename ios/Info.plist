@@ -12,6 +12,9 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta.</string>
 	<!-- 1.0 has no walk recording, so no location with the phone locked (UIBackgroundModes location comes back with it in 1.1, see Bridge.recordingOn). -->
+	<!-- Asked the first time a recorded walk is saved to Health (off until Bridge.healthOn; see ios/HEALTH.md). Write only. -->
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Túruj uloží váš zaznamenaný výlet do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
