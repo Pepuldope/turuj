@@ -43,6 +43,7 @@ export function EveReminder({
   ask = false,
   onAsked,
   rows = false,
+  noLater = false,
 }: {
   trip: SavedTrip;
   plan: DayPlan | null;
@@ -57,6 +58,8 @@ export function EveReminder({
   onAsked?: () => void;
   /** Rows inside the saved card on a phone's "Váš deň" (Peter's pick P1, 22 Dec 2026): no boxes of its own. */
   rows?: boolean;
+  /** In the sheet after saving: no "Teraz nie", the sheet's own "Hotovo" closes it. */
+  noLater?: boolean;
 }) {
   const t = useT();
   const lang = useLang();
@@ -296,7 +299,7 @@ export function EveReminder({
   // The question in the green box right after saving (Peter, 18 Nov). Where Túruj can send the reminder: one big
   // button; where it can't (an iPhone outside the installed app, a day too near or too far): the calendar instead.
   if (ask) {
-    const later = (
+    const later = noLater ? null : (
       <button type="button" onClick={onAsked} className="min-h-10 px-2 text-sm underline">
         {t("Teraz nie")}
       </button>

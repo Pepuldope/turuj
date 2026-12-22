@@ -346,10 +346,16 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   // A phone's "Váš deň" (Peter's pick S2, 22 Dec 2026): right after saving, the reminder question and "Ako ste sa o Túruj
   // dozvedeli?" come up once in a sheet from the bottom, instead of piling up as boxes under the button; "Hotovo" closes it.
   const paged = usePlanSteps()?.paged ?? false;
-  const sheet = paged && !!saved && status !== "saving" && (askEve || askHeard);
+  // Once up, the sheet stays until "Hotovo" or a tap beside it (Peter, 22 Dec 2026: answering the reminder must not
+  // close it before the feedback question), so it remembers what it opened with.
+  const wantSheet = paged && !!saved && status !== "saving" && (askEve || askHeard);
+  const [held, setHeld] = useState<{ eve: boolean } | null>(null);
+  if (wantSheet && !held) setHeld({ eve: askEve });
+  const sheet = held !== null && !!saved;
   const closeSheet = () => {
     saving.doneAskEve();
     saving.doneAskHeard();
+    setHeld(null);
   };
 
   return (
@@ -487,9 +493,9 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
                   </p>
                 </div>
               </div>
-              {askEve && (
+              {held.eve && (
                 <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
-                  <EveReminder ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
+                  <EveReminder ask noLater trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
                 </div>
               )}
               {askHeard && <HeardFrom onDone={saving.doneAskHeard} />}
