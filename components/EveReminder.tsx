@@ -30,7 +30,7 @@ const compact =
 
 /** The same buttons as soft pills, for the rows in the saved card on a phone. */
 const chip =
-  "inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-3.5 text-[13.5px] font-semibold whitespace-nowrap";
+  "inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-4 text-[13.5px] font-semibold whitespace-nowrap";
 
 type State = "idle" | "busy" | "denied" | "failed" | "noservice";
 
@@ -385,22 +385,31 @@ export function EveReminder({
             <span className="opacity-60">{toggleKnob(false)}</span>
           </button>
         )}
-        <div className={rowCls}>
-          <UiIcon name="cal" size={18} className="shrink-0 text-[var(--muted)]" />
-          <span className="min-w-0 flex-1 text-[15px] font-semibold">{t("Pridať do kalendára")}</span>
-          <a
-            href={typeof window === "undefined" ? "https://calendar.google.com/calendar/render" : googleCalendarUrl(eventOf())}
-            target="_blank"
-            rel="noopener"
-            aria-label={t("Do Google Kalendára")}
-            onClick={() => track("ics_download", { trail: trip.slug, to: "google" })}
-            className={chip}
-          >
-            Google
-          </a>
-          <button type="button" onClick={download} aria-label={apple ? t("Do Apple Kalendára") : t("Do iného kalendára (súbor .ics)")} className={chip}>
-            {apple ? "Apple" : t("Iný")}
-          </button>
+        <div className="flex items-start gap-3 px-3.5 py-3">
+          <UiIcon name="cal" size={18} className="mt-px shrink-0 text-[var(--muted)]" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[15px] leading-tight font-semibold">{t("Pridať do kalendára")}</p>
+            {/* Apple first (the iPhone app), then Google, then any other calendar (Peter, 22 Dec 2026). Apple and Iný
+                both hand over the same .ics file: Apple's calendar opens it, others import it. */}
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button type="button" onClick={download} aria-label={t("Do Apple Kalendára")} className={chip}>
+                Apple
+              </button>
+              <a
+                href={typeof window === "undefined" ? "https://calendar.google.com/calendar/render" : googleCalendarUrl(eventOf())}
+                target="_blank"
+                rel="noopener"
+                aria-label={t("Do Google Kalendára")}
+                onClick={() => track("ics_download", { trail: trip.slug, to: "google" })}
+                className={chip}
+              >
+                Google
+              </a>
+              <button type="button" onClick={download} aria-label={t("Do iného kalendára (súbor .ics)")} className={chip}>
+                {t("Iný")}
+              </button>
+            </div>
+          </div>
         </div>
         {can === "iphone-browser" && (
           <p className="px-3.5 py-2.5 text-xs text-[var(--muted)]">{t("Na iPhone príde pripomienka z kalendára. Upozornenia od Túruja fungujú po pridaní na plochu.")}</p>
