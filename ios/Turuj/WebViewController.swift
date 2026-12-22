@@ -13,6 +13,47 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var downloads: [ObjectIdentifier: URL] = [:]
     /// Called once per finished page load; the test harness waits on it.
     var onFinish: (() -> Void)?
+    private var urlWatch: NSKeyValueObservation?
+    /// The web view's top edge, kept just below the status bar (the screen is shown by SwiftUI with the safe area
+    /// ignored, so the window's own inset is read rather than this view's).
+    private var topEdge: NSLayoutConstraint!
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let top = max(view.window?.safeAreaInsets.top ?? 0, view.safeAreaInsets.top)
+        if topEdge.constant != top { topEdge.constant = top }
+    }
+
+    /// The colour at the top of the page: the home page's sky band (.sky-edge) when it shows, else the first
+    /// element under the top edge with a background colour, else the page's own background. "rgb(r, g, b)".
+    private static let topColorScript = """
+    (function () {
+      var band = document.querySelector('.sky-edge');
+      if (band && getComputedStyle(band).display !== 'none' && getComputedStyle(band).visibility !== 'hidden') {
+        var b = getComputedStyle(band).backgroundColor;
+        if (b && b !== 'rgba(0, 0, 0, 0)') return b;
+      }
+      var e = document.elementFromPoint(window.innerWidth / 2, 1);
+      while (e) {
+        var c = getComputedStyle(e).backgroundColor;
+        if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c;
+        e = e.parentElement;
+      }
+      return getComputedStyle(document.body).backgroundColor;
+    })()
+    """
+
+    /// Paints the strip behind the clock in the colour of the page's top.
+    private func matchTopColor() {
+        webView.evaluateJavaScript(Self.topColorScript) { [weak self] result, _ in
+            guard let self, let css = result as? String else { return }
+            let parts = css.drop(while: { $0 != "(" }).dropFirst().prefix(while: { $0 != ")" })
+                .split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+            guard parts.count >= 3 else { return }
+            let (r, g, b) = (parts[0] / 255, parts[1] / 255, parts[2] / 255)
+            self.view.backgroundColor = UIColor(red: r, green: g, blue: b, alpha: 1)
+        }
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -29,7 +70,6 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.userContentController.addUserScript(WKUserScript(source: Bridge.pageScript, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page))
 
         webView = WKWebView(frame: view.bounds, configuration: config)
-        webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         webView.navigationDelegate = self
         webView.uiDelegate = self
         webView.allowsBackForwardNavigationGestures = true
@@ -40,6 +80,21 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         webView.isInspectable = true
         #endif
         view.addSubview(webView)
+        // The pages are made for Safari, where they start below the clock (env(safe-area-inset-top) is 0 there).
+        // So the web view starts below the status bar too, and the strip behind the clock takes the colour of the
+        // page's top (topColorScript), as Safari paints it. The bottom stays edge to edge: the pages pad it themselves.
+        webView.translatesAutoresizingMaskIntoConstraints = false
+        topEdge = webView.topAnchor.constraint(equalTo: view.topAnchor)
+        NSLayoutConstraint.activate([
+            topEdge,
+            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+        ])
+        // Pages change without a new load (the site moves between pages in place), so follow the address too.
+        urlWatch = webView.observe(\.url, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self?.matchTopColor() }
+        }
 
         // A tapped reminder opens its trip's trail screen.
         Reminders.shared.onOpen = { [weak self] path in self?.open(path: path) }
@@ -123,6 +178,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         noSignal?.removeFromSuperview()
         noSignal = nil
+        matchTopColor()
         onFinish?()
     }
 
