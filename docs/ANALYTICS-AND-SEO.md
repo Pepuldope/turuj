@@ -65,6 +65,8 @@ attribute, or the D1 total stays 0.
 | `trip_done` | a saved trip marked as done: "Už sme tu boli" in Moje výlety or "Áno" to "Boli ste na výlete?" on the trip page ("Ešte nie" afterwards does not take the count back) | `trail`, `how`: list, ask | yes (`how`), from late Nov 2026 |
 | `review_sent` | the quick review was accepted by the server | `trail` | yes (count only), from late Nov 2026 |
 | `on_trail` | "Začať výlet" tapped on a saved trip in Moje výlety (trail mode opens) | `trail` | yes |
+| `walk_record` | iPhone app: "Spustiť záznam" in trail mode started recording the walk | `trail` | |
+| `walk_gpx` | iPhone app: "Uložiť GPX" tapped on a recorded walk in Moje výlety | `trail` | |
 | `transit_open` | a timetable or transit-map link tapped (`data-umami-event`, Umami only) | `app` | |
 | `heard_from` | one-tap "Ako ste sa o nás dozvedeli?" after the first saved trip | `ch`: google, ai, facebook, instagram, tiktok, kamarat, skola, klub, ine | yes |
 | `app_link` | "Získať appku" tapped (home bar or after saving) | `from` | |

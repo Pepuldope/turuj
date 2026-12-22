@@ -9,6 +9,7 @@ import type { MyAccount } from "@/lib/account";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { PREVIEW_MESSAGE } from "@/lib/previewGuard";
 import { langOfPath, langPath, skPath } from "@/lib/lang";
+import { useNativeApp } from "@/lib/nativeApp";
 import { useSavedTrips } from "@/lib/savedTrips";
 import { usePresence } from "@/lib/usePresence";
 import { UiIcon } from "@/components/UiIcon";
@@ -349,6 +350,12 @@ const ERRORS: Record<string, string> = {
   locked: "Priveľa pokusov. Skúste o 15 minút alebo si nastavte nové heslo.",
 };
 
+/** The iPhone app has no Google sign-in, so its messages don't send people there. */
+const APP_ERRORS: Record<string, string> = {
+  today: "Dnes sme už poslali priveľa kódov. Prihláste sa heslom alebo to skúste zajtra.",
+  wrongpw: "Email alebo heslo nesedí. Ak ste sa doteraz prihlasovali inak, nastavte si heslo cez „Zabudli ste heslo?“.",
+};
+
 /** login and signup are the two tabs; reset ("Zabudli ste heslo?") and code (sign in by email code) hang off login. */
 type Mode = "login" | "signup" | "reset" | "code";
 
@@ -358,6 +365,7 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
   const { account } = useAccount();
   const [mode, setMode] = useState<Mode>("login");
   const [verify, setVerify] = useState(false);
+  const inApp = useNativeApp() !== null;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -424,7 +432,7 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
     setBusy(false);
   }
 
-  const fail = (json: Record<string, unknown>) => setError(ERRORS[String(json.error)] ?? ERRORS.off);
+  const fail = (json: Record<string, unknown>) => setError((inApp ? APP_ERRORS[String(json.error)] : undefined) ?? ERRORS[String(json.error)] ?? ERRORS.off);
 
   const sendCode = () =>
     run(async () => {
@@ -575,19 +583,25 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
 
       {(mode === "login" || mode === "signup") && !verify && (
         <>
-          <div className="flex items-center gap-3 text-xs font-semibold text-[var(--muted)]">
-            <span className="h-px flex-1 bg-[var(--border)]" />
-            {t("alebo")}
-            <span className="h-px flex-1 bg-[var(--border)]" />
-          </div>
-          <a
-            href="/api/auth/google"
-            onClick={(e) => (e.currentTarget.href = googleHref())}
-            className="flex items-center justify-center gap-2.5 rounded-full border border-[var(--border)] bg-white px-4 py-2.5 text-[15px] font-bold text-[#1f1f1f] hover:border-[var(--accent)]"
-          >
-            <GoogleG />
-            {t("Pokračovať cez Google")}
-          </a>
+          {/* Not in the iPhone app: Google refuses to sign people in inside an app's own window, and the App Store
+              asks for Sign in with Apple wherever Google is offered. There, people sign in with their email. */}
+          {!inApp && (
+            <>
+              <div className="flex items-center gap-3 text-xs font-semibold text-[var(--muted)]">
+                <span className="h-px flex-1 bg-[var(--border)]" />
+                {t("alebo")}
+                <span className="h-px flex-1 bg-[var(--border)]" />
+              </div>
+              <a
+                href="/api/auth/google"
+                onClick={(e) => (e.currentTarget.href = googleHref())}
+                className="flex items-center justify-center gap-2.5 rounded-full border border-[var(--border)] bg-white px-4 py-2.5 text-[15px] font-bold text-[#1f1f1f] hover:border-[var(--accent)]"
+              >
+                <GoogleG />
+                {t("Pokračovať cez Google")}
+              </a>
+            </>
+          )}
           <p className="px-1 text-center text-xs text-[var(--muted)]">
             {t("Prihlásením súhlasíte s")} <LangLink href="/podmienky" className="underline">{t("podmienkami")}</LangLink>.{" "}
             {t("Ako chránime údaje:")} <LangLink href="/sukromie" className="underline">{t("Súkromie")}</LangLink>.

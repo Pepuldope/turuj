@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Debug builds only. The same as Info.plist, plus a site running on this Mac ("-site http://localhost:3210"):
+	     localhost is bound like turuj.sk and may be loaded over plain http. Keep the two files in step. -->
+	<key>WKAppBoundDomains</key>
+	<array>
+		<string>turuj.sk</string>
+		<string>localhost</string>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta. Keď si zapnete záznam trasy, zapisuje ju aj so zamknutým mobilom.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>sk</string>
+</dict>
+</plist>

@@ -1,4 +1,5 @@
 import { InfoPage } from "@/components/InfoPage";
+import { LeaveInApp } from "@/components/LeaveInApp";
 import { PlusWant } from "@/components/PlusWant";
 import { pageMetadata } from "@/lib/seo";
 import { T } from "@/lib/i18n";
@@ -69,6 +70,7 @@ export default function PlusPage() {
       <p className="text-xs text-[var(--muted)]">
         <T>Túruj+ zatiaľ len pripravujeme a funkcie sa ešte môžu zmeniť. Poradie výletov sa nedá kúpiť, ani s Túruj+, a reklamy v Túruji nie sú pre nikoho.</T>
       </p>
+      <LeaveInApp />
     </InfoPage>
   );
 }

@@ -1,5 +1,5 @@
 import { InfoPage } from "@/components/InfoPage";
-import { InstallGuide } from "@/components/InstallGuide";
+import { InstallGuide, InstallIntro } from "@/components/InstallGuide";
 import { JsonLd } from "@/components/JsonLd";
 import { webApplicationLd } from "@/lib/appScreens";
 import { pageMetadata } from "@/lib/seo";
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 
 export default function AppPage() {
   return (
-    <InfoPage title="Túruj ako appka" intro="Žiadny obchod s aplikáciami: Túruj si pridáte na plochu priamo z prehliadača.">
+    <InfoPage title="Túruj ako appka" intro={<InstallIntro />}>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [webApplicationLd("sk", "/aplikacia")] }} />
       <InstallGuide />
     </InfoPage>

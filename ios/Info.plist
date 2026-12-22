@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The site's own domain: only pages on it get the service worker (saved trips without signal)
+	     and the bridge to the app. Everything else opens in Safari. -->
+	<key>WKAppBoundDomains</key>
+	<array>
+		<string>turuj.sk</string>
+	</array>
+	<!-- Asked when the walker opens the trail screen or starts recording the walk. -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta. Keď si zapnete záznam trasy, zapisuje ju aj so zamknutým mobilom.</string>
+	<!-- The walk is recorded with the phone locked, only while the walker has recording switched on. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<!-- Only HTTPS, as every app uses: no export paperwork. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>sk</string>
+</dict>
+</plist>

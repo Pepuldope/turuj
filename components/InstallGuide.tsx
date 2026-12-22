@@ -5,6 +5,7 @@ import { useState } from "react";
 import { track } from "@/lib/analytics";
 import { useInstalled, useInstallPrompt } from "@/lib/installApp";
 import { useT } from "@/lib/i18n";
+import { useNativeApp } from "@/lib/nativeApp";
 import { UiIcon } from "@/components/UiIcon";
 import {
   AndroidAddShot,
@@ -59,10 +60,18 @@ const ANDROID = (
   </svg>
 );
 
+/** The line under the page's title. Inside the iPhone app it would be wrong (the app did come from a store), so it is left out there. */
+export function InstallIntro() {
+  const t = useT();
+  const inApp = useNativeApp() !== null;
+  return inApp ? null : <>{t("Žiadny obchod s aplikáciami: Túruj si pridáte na plochu priamo z prehliadača.")}</>;
+}
+
 /** /aplikacia: iPhone steps first, then Android, then what the home-screen app does. */
 export function InstallGuide() {
   const t = useT();
   const installed = useInstalled();
+  const inApp = useNativeApp() !== null;
   const { install } = useInstallPrompt();
   const [done, setDone] = useState(false);
 
@@ -78,7 +87,7 @@ export function InstallGuide() {
     <div className="flex flex-col gap-8">
       {installed ? (
         <p role="status" className="rounded-[var(--radius-card)] bg-[var(--ok-bg)] p-4 font-semibold text-[var(--ok)]">
-          {t("Túruj už máte na ploche a práve ho používate ako appku. Nič ďalšie netreba.")}
+          {inApp ? t("Práve používate appku Túruj pre iPhone. Nič ďalšie netreba.") : t("Túruj už máte na ploche a práve ho používate ako appku. Nič ďalšie netreba.")}
         </p>
       ) : (
         <ul className="flex flex-col gap-2 !list-none !pl-0">
@@ -108,6 +117,9 @@ export function InstallGuide() {
         </nav>
       )}
 
+      {/* Inside the iPhone app there is nothing to install: the steps for a browser are left out. */}
+      {!inApp && (
+      <>
       <Section id="iphone" icon={APPLE} title={t("iPhone")} intro={t("Trvá to pol minúty. Návod je pre Safari, ktorý má každý iPhone.")}>
         <ol className="flex flex-col gap-3 !list-none !pl-0">
           <Step n={1} title={t("Otvorte turuj.sk v Safari")} shot={<IosShareShot tap="address" />}>
@@ -167,10 +179,13 @@ export function InstallGuide() {
           {t("Samsung Internet: ťuknite na tri čiarky dole vpravo, potom Pridať stránku do a vyberte Plocha.")}
         </p>
       </Section>
+      </>
+      )}
 
       <Section id="co-vie" icon={<UiIcon name="boot" size={22} />} title={t("Čo appka vie")}>
         <ul className="flex flex-col gap-2 !list-none !pl-0">
           <li className="!mt-0"><b>{t("Už teraz:")}</b> {t("otvorí sa celá obrazovka ako appka, uložené výlety (plán, mapa aj trasa) fungujú bez signálu, na trase vidíte, kde práve ste, pripomenieme vám návrat pred západom slnka, večer pred výletom vám pošleme pripomienku s počasím a výlet zdieľate jedným ťuknutím.")}</li>
+          {inApp && <li>{t("Appka pre iPhone navyše zaznamená trasu aj so zamknutým mobilom (uložíte si ju ako súbor GPX) a pripomienky v nej prídu aj bez signálu.")}</li>}
           <li><b>{t("Pripravujeme:")}</b> {t("denník výletov.")}</li>
         </ul>
       </Section>

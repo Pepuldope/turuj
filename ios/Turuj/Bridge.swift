@@ -1,0 +1,117 @@
+import UIKit
+import WebKit
+
+/// What the site's pages can ask of the app. A page calls
+///   await window.TurujApp.call("track.start", { slug, name })
+/// and gets the answer back as the promise's value. The app tells the page about changes with a
+/// "turujapp" event on window (detail: { type, ... }). Only pages on our own domain can reach this.
+final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
+    static let name = "turuj"
+    /// Bump when a command is added, so the site can tell what an older app can't do.
+    static let api = 1
+
+    private weak var controller: WebViewController?
+    private let recorder = TrackRecorder.shared
+    private let reminders = Reminders.shared
+
+    init(controller: WebViewController) {
+        self.controller = controller
+        super.init()
+        recorder.onChange = { [weak self] status in self?.emit("track", status) }
+    }
+
+    /// Run in every page before its own scripts: the page finds the app at window.TurujApp.
+    static var pageScript: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        return """
+        (() => {
+          const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.\(name);
+          if (!handler || window.TurujApp) return;
+          window.TurujApp = Object.freeze({
+            platform: "ios",
+            version: "\(version)",
+            api: \(api),
+            call: (cmd, args) => handler.postMessage({ cmd: String(cmd), args: args || {} }),
+          });
+          // The site's "opened from the home screen" checks hold for the app too.
+          try { Object.defineProperty(navigator, "standalone", { get: () => true, configurable: true }); } catch (e) {}
+        })();
+        """
+    }
+
+    /// Tells the page something changed (a new point of the walk, the app came back to the front).
+    func emit(_ type: String, _ detail: [String: Any] = [:]) {
+        var body = detail
+        body["type"] = type
+        guard let data = try? JSONSerialization.data(withJSONObject: body), let json = String(data: data, encoding: .utf8) else { return }
+        controller?.webView.evaluateJavaScript("window.dispatchEvent(new CustomEvent('turujapp', { detail: \(json) }))", completionHandler: nil)
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
+        // Only our own pages, and only the page itself (not a frame inside it).
+        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == Site.host || Site.isDevHost(message.frameInfo.securityOrigin.host) else {
+            return replyHandler(nil, "not allowed")
+        }
+        guard let body = message.body as? [String: Any], let cmd = body["cmd"] as? String else { return replyHandler(nil, "bad message") }
+        let args = body["args"] as? [String: Any] ?? [:]
+        let text = { (key: String) -> String in (args[key] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+
+        switch cmd {
+        case "info":
+            reminders.permission { permission in
+                replyHandler(["platform": "ios", "api": Self.api, "notifications": permission, "recording": self.recorder.status], nil)
+            }
+
+        // Recording the walk.
+        case "track.start":
+            let slug = text("slug")
+            guard !slug.isEmpty, slug.count <= 120 else { return replyHandler(nil, "no trip") }
+            recorder.start(slug: slug, name: String(text("name").prefix(80))) { state in replyHandler(["state": state, "status": self.recorder.status], nil) }
+        case "track.stop":
+            replyHandler(recorder.stop() ?? ["kept": false], nil)
+        case "track.status":
+            replyHandler(recorder.status, nil)
+        case "track.list":
+            let running = recorder.status["id"] as? String
+            replyHandler(recorder.store.all().filter { $0.id != running }.map(\.json), nil)
+        case "track.delete":
+            recorder.store.delete(text("id"))
+            replyHandler(true, nil)
+        case "track.share":
+            guard let file = recorder.store.gpxFile(text("id")) else { return replyHandler(false, nil) }
+            controller?.share([file])
+            replyHandler(true, nil)
+
+        // Reminders planned on the phone.
+        case "reminders.set":
+            let group = text("group")
+            guard Self.validGroup(group) else { return replyHandler(nil, "bad group") }
+            let items = (args["items"] as? [[String: Any]] ?? []).prefix(4)
+            reminders.set(group: group, items: Array(items)) { replyHandler($0, nil) }
+        case "reminders.cancel":
+            let group = text("group")
+            guard Self.validGroup(group) else { return replyHandler(nil, "bad group") }
+            let kind = text("kind")
+            reminders.cancel(group: group, kind: kind.isEmpty ? nil : kind) { replyHandler(true, nil) }
+        case "reminders.planned":
+            reminders.planned { replyHandler($0, nil) }
+
+        // The screen stays on while the walker follows the map.
+        case "screen.keepOn":
+            UIApplication.shared.isIdleTimerDisabled = args["on"] as? Bool ?? false
+            replyHandler(UIApplication.shared.isIdleTimerDisabled, nil)
+
+        // iPhone settings for Túruj (location or notifications were turned off there).
+        case "settings.open":
+            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            replyHandler(true, nil)
+
+        default:
+            replyHandler(nil, "unknown command")
+        }
+    }
+
+    private static func validGroup(_ group: String) -> Bool {
+        !group.isEmpty && group.count <= 160 && !group.contains("|")
+    }
+}
