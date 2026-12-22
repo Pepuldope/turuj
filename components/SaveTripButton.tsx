@@ -368,7 +368,52 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
       {showButton && !saved && keepLine}
 
       {/* Order: the green saved block, the reminder question under it, then the first-save question, the error, the switch. */}
-      <Reveal open={!!saved && (askEve || status !== "saving")} className="roll-flex-gap" appear animate={touched}>
+      {/* A phone's "Váš deň" (Peter's pick P1, 22 Dec 2026: the green box, reminder box and calendar buttons looked
+          blocky): one quiet card with rows, like the day card above it; removing is a small line under it. */}
+      {paged && saved && status !== "saving" && (
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col divide-y divide-[var(--card-edge)] overflow-hidden rounded-2xl border-[1.5px] border-[var(--card-edge)] bg-[var(--card-bg)]">
+            <div className="flex items-center gap-3 px-3.5 py-3">
+              <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">
+                <UiIcon name="check" size={16} />
+              </span>
+              <div className="min-w-0 flex-1 leading-tight">
+                <p role="status" className="text-[16px] font-bold">
+                  {saving.autoSaved ? t("Zmena uložená") : t("Uložené")}
+                </p>
+                <p className="text-[13.5px] text-[var(--muted)]">
+                  <span className="whitespace-nowrap">{day ? `${day.word} ${day.date}` : shortDate(saved.date, lang)}</span> ·{" "}
+                  <span className="whitespace-nowrap">
+                    {t(saved.driveMin !== null ? "vyraziť o" : "začať o")} {saved.time}
+                  </span>
+                </p>
+                {saved.offline === "ok" && installed && <p className="mt-0.5 text-[13px] text-[var(--muted)]">{t("Funguje aj bez signálu.")}</p>}
+              </div>
+            </div>
+            <LangLink
+              href="/ulozene"
+              onClick={() => track("my_trips_open", { from: "saved" })}
+              className="flex min-h-14 items-center gap-3 px-3.5 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              <UiIcon name="bookmark" size={18} className="shrink-0 text-[var(--muted)]" />
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block text-[15px] font-semibold">{t("Moje výlety")}</span>
+                <span className="block text-[13px] text-[var(--muted)]">{t("všetky uložené výlety")}</span>
+              </span>
+              <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />
+            </LangLink>
+            {!askEve && <EveReminder rows trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
+          </div>
+          <p className="text-center text-[13px] text-[var(--muted)]">
+            {t("Zmenili ste plány?")}{" "}
+            <button type="button" onClick={remove} className="min-h-10 font-semibold underline underline-offset-[3px]">
+              {t("Odstrániť z Mojich výletov")}
+            </button>
+          </p>
+        </div>
+      )}
+
+      <Reveal open={!paged && !!saved && (askEve || status !== "saving")} className="roll-flex-gap" appear animate={touched}>
         {saved && (
           <div className="overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--ok)_35%,transparent)]">
             <div className="flex items-center gap-2.5 bg-[var(--ok-bg)] px-3 py-2.5 text-[var(--ok)]">
@@ -466,7 +511,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
 
       {!withButton && status !== "saving" && shareButton(true)}
 
-      {saved && status !== "saving" && !askEve && <EveReminder trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
+      {!paged && saved && status !== "saving" && !askEve && <EveReminder trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
     </div>
   );
 }

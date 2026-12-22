@@ -1603,8 +1603,12 @@ export const EN: Record<string, string> = {
   "chôdze": "walking",
   "Pešo zo štartu": "On foot from your start",
   "bez prestávky po ceste": "no breaks on the way",
-  "v cieli": "at the goal",
+  "v cieli": "at the destination",
   "Bez zastávok": "No stops",
   "obed": "lunch",
   "Uložené v Mojich výletoch": "Saved in My trips",
+  "všetky uložené výlety": "all your saved trips",
+  "o 19:00 počasie a kedy vyraziť": "at 19:00: the weather and when to leave",
+  "Zmenili ste plány?": "Change of plans?",
+  "Odstrániť z Mojich výletov": "Remove from My trips",
 };

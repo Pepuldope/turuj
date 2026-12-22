@@ -28,6 +28,10 @@ import { zonedDate } from "@/lib/zoned";
 const compact =
   "inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 text-sm font-semibold whitespace-nowrap hover:border-[var(--accent)]";
 
+/** The same buttons as soft pills, for the rows in the saved card on a phone. */
+const chip =
+  "inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-3.5 text-[13.5px] font-semibold whitespace-nowrap";
+
 type State = "idle" | "busy" | "denied" | "failed" | "noservice";
 
 /** What was last sent to the server per trip, kept across the question and the switch below it (they mount in turn). */
@@ -42,6 +46,7 @@ export function EveReminder({
   onChange,
   ask = false,
   onAsked,
+  rows = false,
 }: {
   trip: SavedTrip;
   plan: DayPlan | null;
@@ -54,6 +59,8 @@ export function EveReminder({
   ask?: boolean;
   /** The question is answered (or there is nothing to ask). */
   onAsked?: () => void;
+  /** Rows inside the saved card on a phone's "Váš deň" (Peter's pick P1, 22 Dec 2026): no boxes of its own. */
+  rows?: boolean;
 }) {
   const t = useT();
   const lang = useLang();
@@ -332,6 +339,73 @@ export function EveReminder({
         {calendarRow}
         <div>{later}</div>
       </div>
+    );
+  }
+
+  if (rows) {
+    const toggleKnob = (lit: boolean) => (
+      <span aria-hidden className={`relative h-6 w-10 shrink-0 rounded-full ${lit ? "bg-[var(--accent)]" : "bg-[var(--muted)]"}`}>
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-[var(--card-bg)] transition-all motion-reduce:transition-none ${lit ? "left-[18px]" : "left-0.5"}`} />
+      </span>
+    );
+    const rowCls = "flex w-full min-h-14 items-center gap-3 px-3.5 py-2.5 text-left";
+    return (
+      <>
+        {showSwitch && (
+          <div>
+            <button type="button" role="switch" aria-checked={on} onClick={toggle} disabled={state === "busy"} className={`${rowCls} disabled:opacity-60`}>
+              <UiIcon name="cal" size={18} className="shrink-0 text-[var(--muted)]" />
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block text-[15px] font-semibold">{t("Pripomenúť večer pred výletom")}</span>
+                <span className="block text-[13px] text-[var(--muted)]">{t("o 19:00 počasie a kedy vyraziť")}</span>
+              </span>
+              {toggleKnob(on)}
+            </button>
+            {warning && (
+              <p className="flex items-start gap-1.5 px-3.5 pb-2.5 text-xs text-[var(--warn)]">
+                <UiIcon name="warn" size={14} className="mt-px" />
+                <span>{warning}</span>
+              </p>
+            )}
+            {testing && on && (
+              <button type="button" onClick={sendTest} className="mx-3.5 mb-2.5 text-xs underline">
+                {t("Poslať skúšobnú pripomienku teraz")}
+              </button>
+            )}
+            {test && <p className="px-3.5 pb-2.5 text-xs text-[var(--muted)]">{test}</p>}
+          </div>
+        )}
+        {offReason && (
+          <button type="button" role="switch" aria-checked={false} aria-disabled disabled className={`${rowCls} text-[var(--muted)]`}>
+            <UiIcon name="cal" size={18} className="shrink-0" />
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block text-[15px] font-semibold">{t("Pripomenúť večer pred výletom")}</span>
+              <span className="block text-[13px]">{offReason}</span>
+            </span>
+            <span className="opacity-60">{toggleKnob(false)}</span>
+          </button>
+        )}
+        <div className={rowCls}>
+          <UiIcon name="cal" size={18} className="shrink-0 text-[var(--muted)]" />
+          <span className="min-w-0 flex-1 text-[15px] font-semibold">{t("Pridať do kalendára")}</span>
+          <a
+            href={typeof window === "undefined" ? "https://calendar.google.com/calendar/render" : googleCalendarUrl(eventOf())}
+            target="_blank"
+            rel="noopener"
+            aria-label={t("Do Google Kalendára")}
+            onClick={() => track("ics_download", { trail: trip.slug, to: "google" })}
+            className={chip}
+          >
+            Google
+          </a>
+          <button type="button" onClick={download} aria-label={apple ? t("Do Apple Kalendára") : t("Do iného kalendára (súbor .ics)")} className={chip}>
+            {apple ? "Apple" : t("Iný")}
+          </button>
+        </div>
+        {can === "iphone-browser" && (
+          <p className="px-3.5 py-2.5 text-xs text-[var(--muted)]">{t("Na iPhone príde pripomienka z kalendára. Upozornenia od Túruja fungujú po pridaní na plochu.")}</p>
+        )}
+      </>
     );
   }
 
