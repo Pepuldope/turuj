@@ -39,7 +39,11 @@ PARK_R = 2500
 ONEWAY_GROW_M = 1500  # widen the map this far round a one-way stretch it cut
 ROUTE_START_R = 700  # car parks and stops this close to a route of the place count too
 PARK_MIN = 10
-PT_SNAP_M = 150  # a place to pick lies this close to a path on the map  # spaces; a named car park counts whatever its size
+PT_SNAP_M = 150
+TOWN_STREET_M = 700  # metres of streets and service roads that make a 250 m cell town
+TOWN_NEAR_M = 500  # town this close to the goal or a route of the place stays on its map
+START_NEAR_M = 300  # ... and this close to one of the trip's own car parks
+START_OFF_M = 250  # other car parks and stops further than this from the map (in town left out) are not offered  # a place to pick lies this close to a path on the map  # spaces; a named car park counts whatever its size
 PARK_DEDUPE_M = 120
 STOP_DEDUPE_M = 250
 SPACE_M2 = 25  # one car space per 25 m² of a car park drawn as an area
@@ -249,14 +253,56 @@ def place_area(net, trip):
     return cells, pts
 
 
-def walkable_piece(net, cells):
+def town_cells(net):
+    """Grid cells that are town: over TOWN_STREET_M of streets and service roads in one 250 m cell (cached)."""
+    got = getattr(net, "_town", None)
+    if got is None:
+        E = net.edges
+        X = net.xy
+        length = defaultdict(float)
+        for e in E:
+            if e[3] >= 2:
+                c = (int(np.floor(X[e[0], 0] / CELL)), int(np.floor(X[e[0], 1] / CELL)))
+                length[c] += e[2]
+        got = net._town = {c for c, L in length.items() if L >= TOWN_STREET_M}
+    return got
+
+
+def street_filter(net, cells, anchors, starts=()):
+    """Edge keys inside `cells`, without town far from the place (Peter 23 Dec 2026: the maps of places on a city's
+    edge were 1-1.6 MB, mostly city streets and pavements nobody walks to a castle or a hill). In a town cell
+    (town_cells) only what lies within TOWN_NEAR_M of the goal or a route of the place (`anchors`, lat/lon) stays;
+    paths and forest roads elsewhere stay whatever."""
+    from scipy.spatial import cKDTree
+
+    E = net.edges
+    town = town_cells(net)
+    X = net.xy
+    anc_tree = cKDTree(net.proj.xy([a[0] for a in anchors], [a[1] for a in anchors]))
+    # car parks and stops in town keep the streets round them, so the walk can start there
+    st_tree = cKDTree(net.proj.xy([a[0] for a in starts], [a[1] for a in starts])) if starts else None
+    out = []
+    for c in cells:
+        ks = net.grid.get(c, ())
+        if not ks:
+            continue
+        if c in town:
+            cx, cy = (c[0] + 0.5) * CELL, (c[1] + 0.5) * CELL
+            if anc_tree.query([cx, cy])[0] > TOWN_NEAR_M + CELL and (
+                    st_tree is None or st_tree.query([cx, cy])[0] > START_NEAR_M + CELL):
+                continue
+        out.extend(ks)
+    return sorted(set(out))
+
+
+def walkable_piece(net, cells, anchors=None, starts=()):
     """Edges inside `cells` that belong to the biggest piece where every node can be reached from every other,
     one-way trails respected (strongly connected). Sets walkable_piece.lost_oneway to the one-way edges left out."""
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import connected_components
 
     E = net.edges
-    ks = sorted({k for c in cells for k in net.grid.get(c, ())})
+    ks = street_filter(net, cells, anchors, starts) if anchors else sorted({k for c in cells for k in net.grid.get(c, ())})
     walkable_piece.lost_oneway = []
     if not ks:
         return None
@@ -278,6 +324,41 @@ def walkable_piece(net, cells):
     return [k for k, ok in zip(ks, keep) if ok]
 
 
+def add_walks(nodes, edges, starts, tree_nodes):
+    """Each car park and stop gets `at`: where it meets the path map (a big car park drawn as an area has its middle
+    up to 300 m from any path) when that is over 30 m off, and `min`: walking minutes from there to the goal by the
+    quickest way (4 km/h plus a minute per 10 m up, as lib/customRoute.ts walkMinutes), for the car park step."""
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import dijkstra
+
+    n = len(nodes)
+    if not n or not starts:
+        return
+    z = np.array([p[2] for p in nodes], float)
+    src, dst, cost = [], [], []
+    for e in edges:
+        a, b, L = e[0], e[1], e[2]
+        one = len(e) > 6 and e[6] & F_ONEWAY
+        for u, v in ((a, b),) if one else ((a, b), (b, a)):
+            src.append(u)
+            dst.append(v)
+            cost.append(max(L * 0.015 + max(0.0, z[v] - z[u]) / 10, 0.001))
+    # minutes from every node TO the goal: search from the goal over the reversed edges
+    G = csr_matrix((cost, (dst, src)), shape=(n, n))
+    goal = int(tree_nodes.query([0, 0])[1])
+    to_goal = dijkstra(G, indices=goal)
+    for s0 in starts:
+        d, i = tree_nodes.query([s0["x"], s0["y"]])
+        if d > START_OFF_M and not s0.get("own"):
+            s0["far"] = True
+            continue
+        if d > 30:
+            s0["at"] = [int(nodes[i][0]), int(nodes[i][1])]
+        m = to_goal[i]
+        if np.isfinite(m):
+            s0["min"] = int(round(m / 5) * 5)
+
+
 def build_place(net, osm_idx, trip, dem, rules=None):
     """The PathData dict for one place."""
     g = trip["destination"]["location"]
@@ -292,7 +373,11 @@ def build_place(net, osm_idx, trip, dem, rules=None):
                                                   and math.hypot(x - a, y - b) <= ROUTE_START_R for a, b in cxy)
 
     E = net.edges
-    ks = walkable_piece(net, cells)
+    anchors = [(glat, glon)] + list(corridor)
+    # the trip's own car parks and stops keep the town round them
+    starts = [(pk["location"]["lat"], pk["location"]["lon"]) for pk in [trip.get("parking"), trip.get("transit")]
+              + list(trip.get("parking_alternatives") or []) + list(trip.get("transit_alternatives") or []) if (pk or {}).get("location")]
+    ks = walkable_piece(net, cells, anchors, starts)
     if ks is None:
         return None
     # A one-way stretch cut by the map's edge (the gorges of Slovenský raj are walked up only) leaves its places
@@ -300,7 +385,11 @@ def build_place(net, osm_idx, trip, dem, rules=None):
     lost = {E[k][i] for k in walkable_piece.lost_oneway for i in (0, 1)}
     if lost:
         cells = cells | net.cells(net.lat[list(lost)], net.lon[list(lost)], ONEWAY_GROW_M)
-        ks = walkable_piece(net, cells)
+        anchors = [(glat, glon)] + list(corridor)
+    # the trip's own car parks and stops keep the town round them
+    starts = [(pk["location"]["lat"], pk["location"]["lon"]) for pk in [trip.get("parking"), trip.get("transit")]
+              + list(trip.get("parking_alternatives") or []) + list(trip.get("transit_alternatives") or []) if (pk or {}).get("location")]
+    ks = walkable_piece(net, cells, anchors, starts)
     local = {}
     nodes = []
 
@@ -399,9 +488,11 @@ def build_place(net, osm_idx, trip, dem, rules=None):
         if not loc:
             continue
         x, y = to_xy(loc["lat"], loc["lon"])
-        if any(math.hypot(x - q["x"], y - q["y"]) < PARK_DEDUPE_M for q in parks):
-            continue
-        parks.append({"n": pk.get("name"), "x": x, "y": y, "cap": None, "fee": "yes" if pk.get("fee") else None})
+        same = [q for q in parks if math.hypot(x - q["x"], y - q["y"]) < PARK_DEDUPE_M]
+        for q in same:
+            q["own"] = True
+        if not same:
+            parks.append({"n": pk.get("name"), "x": x, "y": y, "cap": None, "fee": "yes" if pk.get("fee") else None, "own": True})
     stops = []
     for f in osm_idx.stops_near(glat, glon, reach):
         mode = f.tags.get("_mode")
@@ -414,6 +505,21 @@ def build_place(net, osm_idx, trip, dem, rules=None):
             continue
         stops.append({"n": f.name, "x": x, "y": y, "tram": mode == "elektricka", **({"train": True} if mode == "vlak" else {})})
 
+    # likewise the stops the trip's own routes start from (Železný kopec starts at a bus stop 7 km off, in town)
+    for tp in [trip.get("transit")] + list(trip.get("transit_alternatives") or []):
+        loc = (tp or {}).get("location")
+        if not loc or not tp.get("name"):
+            continue
+        x, y = to_xy(loc["lat"], loc["lon"])
+        same = [q for q in stops if q["n"] == tp["name"] and math.hypot(x - q["x"], y - q["y"]) < STOP_DEDUPE_M]
+        for q in same:
+            q["own"] = True
+        if not same:
+            stops.append({"n": tp["name"], "x": x, "y": y, "tram": tp.get("mode") == "elektricka",
+                          **({"train": True} if tp.get("mode") == "vlak" else {}), "own": True})
+    add_walks(out_nodes, edges, parks + stops, tree_nodes=cKDTree(np.array([p[:2] for p in out_nodes], float)))
+    parks = [{k: v for k, v in p.items() if k != "own"} for p in parks if not p.get("far")]
+    stops = [{k: v for k, v in p.items() if k != "own"} for p in stops if not p.get("far")]
     out = {"v": VERSION, "origin": {"lat": round(glat, 6), "lon": round(glon, 6)}, "nodes": out_nodes, "edges": edges,
            "pts": pts, "parks": parks, "stops": stops}
     if closures:
