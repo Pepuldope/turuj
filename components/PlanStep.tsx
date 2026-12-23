@@ -866,7 +866,9 @@ export function StepMap({
   always?: boolean;
   /** The map is the top of a joined block: no border or rounding of its own. */
   joined?: boolean;
-  /** The trip page's own map on phones (Peter, 18 Dec 2026: all routes in colour, something to look at): no pull tab. */
+  /** The trip page's own map on phones (Peter, 18 Dec 2026: all routes in colour, something to look at): no pull tab.
+      It stands still (Peter, 23 Dec 2026: "we don't want people touching that one"): no drag, zoom, taps or full screen,
+      and a finger on it scrolls the page. */
   plain?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -895,11 +897,11 @@ export function StepMap({
     <div data-step-map={always || plain ? undefined : ""} className={always ? "contents" : "shrink-0 lg:hidden"}>
       <div
         ref={ref}
-        inert={always && wide}
+        inert={(always && wide) || plain}
         onPointerDownCapture={always || plain ? undefined : growMap}
-        className={always ? "day-map-static h-[200px] shrink-0" : plain ? "h-[62vw] max-h-[360px] shrink-0" : "step-map-box h-[170px] shrink-0"}
+        className={always ? "day-map-static h-[200px] shrink-0" : plain ? "pointer-events-none h-[62vw] max-h-[360px] shrink-0 select-none" : "step-map-box h-[170px] shrink-0"}
       >
-        {near ? <PhoneTripMap {...props} compact joined={joined} allColours={plain} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
+        {near ? <PhoneTripMap {...props} compact joined={joined} allColours={plain} still={plain} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
       </div>
       {!always && !plain && <PullTab />}
     </div>

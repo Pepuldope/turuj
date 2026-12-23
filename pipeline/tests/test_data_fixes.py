@@ -126,3 +126,17 @@ def test_hand_kept_start_names_are_real_names():
     for osm, name in cfg["start_names"].items():
         assert re.fullmatch(r"node/\d+", osm), osm
         assert name.strip() and not is_junction_name(name), name
+
+
+def test_stop_names_lose_the_empty_middle_part():
+    from pipeline.osm import clean_name, tidy_name
+    assert tidy_name("Malatiná,,Lata") == "Malatiná, Lata"
+    assert tidy_name("Smolenice, , OcÚ") == "Smolenice, OcÚ"
+    assert tidy_name("Štrbské Pleso, hotel FIS") == "Štrbské Pleso, hotel FIS"
+    assert clean_name({"name": "Cigeľka,,osada"}) == "Cigeľka, osada"
+    assert tidy_name(None) is None
+
+
+def test_crossing_guidepost_is_a_junction():
+    assert is_junction_name("Skalka, križ. S - J okruh")
+    assert not is_junction_name("Križna")  # a peak, no dot

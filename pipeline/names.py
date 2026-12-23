@@ -46,6 +46,7 @@ FOREIGN_LETTERS = set("łśćńźżęąőű")
 FOREIGN_WORDS = {"widok", "schronisko", "przełęcz", "szczyt", "wieża", "kilátó", "tetö", "aussicht"}
 SAME_PLACE_M = 1500  # the same name this close is the same place mapped twice
 VILLAGE_M = 12000
+CATCH_ALL_REGION = "dalsie"  # config regions: the last box, "Ďalšie miesta na Slovensku"
 WELL_KNOWN = 40  # a score this high means a Wikipedia article: people know the hill by its plain name
 VILLAGES = ("village", "town", "city")
 
@@ -156,10 +157,18 @@ def tidy(trips, places, score=lambda t: t.get("_score", 0)):
                 continue
             base = t["name"]
             village = places.nearest(*_loc(t), avoid=base)
+            ele = t["destination"].get("ele_m")
+            # the catch-all region says nothing ("Okrúhlica (Ďalšie miesta na Slovensku)"): village and height first
+            region = None if t.get("region") == CATCH_ALL_REGION else t.get("region_name")
             options = [f"{base} ({village})"] if village else []
-            options += [f"{base} ({t['region_name']})"]
-            if t["destination"].get("ele_m"):
-                options += [f"{base} ({village or t['region_name']}, {t['destination']['ele_m']} m)"]
+            if village and ele:
+                options += [f"{base} ({village}, {ele} m)"]
+            if region:
+                options += [f"{base} ({region})"]
+                if ele:
+                    options += [f"{base} ({region}, {ele} m)"]
+            if ele and not village:
+                options += [f"{base} ({ele} m)"]
             new = next((o for o in options if fold(o) not in taken), f"{base} ({t['slug']})")
             taken.add(fold(new))
             rep["told_apart"].append((base, new, t["slug"]))
