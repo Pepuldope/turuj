@@ -10,7 +10,10 @@ import { keepMapSharp } from "@/lib/mapSharp";
 import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
-import { hikeMinutes } from "@/lib/dayPlan";
+import { hikeMinutes, planDay } from "@/lib/dayPlan";
+import { isoDate } from "@/lib/days";
+import { SunArc } from "@/components/SunArc";
+import type { TripProfile } from "@/lib/tripProfile";
 import { difficultyText } from "@/lib/tripTerrain";
 import type { Difficulty } from "@/lib/tripSchema";
 import { googleMapsUrl, mapyUrl, googleTransitUrl, appleTransitUrl } from "@/lib/links";
@@ -1042,56 +1045,61 @@ export function CustomRoute({
 
   // Step 3 (Peter, 23 Dec 2026): the finished route at a glance, its numbers, the way it climbs, the points in the
   // order you walk them, and how to get to the start.
+  // The sun dial instead of a bare height profile (Peter, 23 Dec 2026): the walk drawn over today's sun, starting at
+  // 9:00 as an example (the real day is picked later in the trip's plan). No drive: the dial starts at the start.
+  const dial = useMemo(() => {
+    if (!walk || !planner || !start || walk.profile.length < 2) return null;
+    const L = walk.len || 1;
+    let top = 0;
+    walk.profile.forEach(([, z], k) => {
+      if (z > walk.profile[top][1]) top = k;
+    });
+    const sunProfile: TripProfile = {
+      points: walk.profile.map(([d, z]) => ({ ele: Math.round(z), at: d / L, colour: null })),
+      goalIndex: top,
+      goalName: routeOrder.length && vias[routeOrder[0]].pt !== undefined ? planner.d.pts[vias[routeOrder[0]].pt!].n : name,
+      goalKind: "vrchol",
+      loop: closed,
+    };
+    const [lon, lat] = planner.toLonLat(start.x, start.y);
+    const plan = planDay({ date: isoDate(new Date()), start: "09:00", driveMin: null, hikeMin: walk.min, location: { lat, lon } });
+    return plan ? { plan, profile: sunProfile, sun: { lat, lon } } : null;
+  }, [walk, planner, start, closed, routeOrder, vias, name]);
+
+  // Prehľad, laid out like the trip pages (Peter, 23 Dec 2026: "a bunch of cards" looked machine-made): one card with
+  // what matters (time, numbers, how hard, the sun dial), the points as a plain timeline, the rest as quiet extras.
   const overview = () => {
     if (!walk || !start) return null;
     const down = walk.profile.reduce((a, [, z], k) => (k && walk.profile[k - 1][1] > z ? a + walk.profile[k - 1][1] - z : a), 0);
     const markedM = marked.reduce((a, k) => a + walk.trail[k], 0);
     const share = walk.len ? Math.round((markedM / walk.len) * 100) : 0;
-    const tiles: [string, string][] = [
-      [t("Čas chôdze"), formatDuration(walk.min)],
-      [t("Dĺžka"), `${km(walk.len, lang)} km`],
-      [t("Stúpanie"), `↑ ${walk.up} m`],
-      [t("Klesanie"), `↓ ${Math.round(down)} m`],
-      [t("Najvyššie"), profile ? `${profile.hi} m` : "–"],
-      [t("Po značke"), `${share} %`],
+    const numbers = [
+      `${km(walk.len, lang)} km`,
+      `↑ ${walk.up} m`,
+      `↓ ${Math.round(down)} m`,
+      ...(profile ? [t("najvyššie {m} m", { m: profile.hi })] : []),
+      t("{p} % po značke", { p: share }),
     ];
     return (
       <>
-        <div className="flex items-center gap-2 text-sm font-bold">
-          {startIcon(mode, 24)}
-          <span className="min-w-0 break-words">
-            {startLabel} · {closed ? t("okruh") : t("bez návratu na štart")}
-          </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          {tiles.map(([label, value]) => (
-            <div key={label} className="flex flex-col gap-0.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2.5">
-              <span className="text-xs font-bold text-[var(--muted)]">{label}</span>
-              <span className="font-data text-xl leading-tight font-extrabold">{value}</span>
+        <section aria-label={t("Vaša trasa")} className="flex flex-col gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex min-w-0 flex-col">
+              <span className="font-data text-[34px] leading-none font-extrabold">{formatDuration(walk.min)}</span>
+              <span className="mt-1 text-sm font-semibold text-[var(--muted)]">
+                {closed ? t("okruh") : t("bez návratu na štart")} · {t("od {name}", { name: startLabel })}
+              </span>
             </div>
-          ))}
-        </div>
-        {facts && (
-          <section aria-label={t("Náročnosť")} className="flex flex-col gap-1 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
-            <p className="text-[15px] leading-snug">{difficultyText(lang, facts.difficulty)}</p>
-            <p className="text-sm text-[var(--muted)]">{t("S deťmi rátajte asi {t}.", { t: formatDuration(hikeMinutes(walk.min, true)) })}</p>
-            {walk.alpine > 0 && <p className="text-sm font-bold">{t("Časť trasy je zaistená reťazami.")}</p>}
-            {walk.steps > 0 && <p className="text-sm">{t("Na trase sú schody alebo rebríky.")}</p>}
-          </section>
-        )}
-        {profile && (
-          <section aria-label={t("Výškový profil trasy")} className="flex flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
-            <h2 className="text-[15px] font-extrabold">{t("Výškový profil")}</h2>
-            <svg viewBox="0 0 320 60" className="h-[72px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
-              <polygon points={profile.area} fill={INK} fillOpacity={0.14} />
-              <polyline points={profile.line} fill="none" stroke={INK} strokeWidth={2} />
-              <text x="0" y="58" fontSize="10" fill="currentColor">
-                {profile.lo} m
-              </text>
-              <text x="320" y="58" fontSize="10" textAnchor="end" fill="currentColor">
-                {t("najvyššie {m} m", { m: profile.hi })}
-              </text>
-            </svg>
+          </div>
+          <p className="font-data text-[17px] leading-snug">{numbers.join(" · ")}</p>
+          {facts && (
+            <p className="text-[15px] leading-snug">
+              {difficultyText(lang, facts.difficulty)} {t("S deťmi rátajte asi {t}.", { t: formatDuration(hikeMinutes(walk.min, true)) })}
+              {walk.alpine > 0 && <strong> {t("Časť trasy je zaistená reťazami.")}</strong>}
+              {walk.steps > 0 && ` ${t("Na trase sú schody alebo rebríky.")}`}
+            </p>
+          )}
+          {(marked.length > 0 || unmarked > 50) && (
             <div className="flex flex-wrap gap-1.5">
               {marked.map((k) => (
                 <span key={k} className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: `${TRAIL_COLOURS[k]}22`, color: k === 4 ? "#6a5200" : (TRAIL_COLOURS[k] as string) }}>
@@ -1100,77 +1108,79 @@ export function CustomRoute({
               ))}
               {unmarked > 50 && <span className="rounded-full bg-[var(--segment-bg)] px-2.5 py-1 text-xs font-bold">{t("neznačené {km} km", { km: km(unmarked, lang) })}</span>}
             </div>
-          </section>
-        )}
-        {facts && (
-          <section aria-label={t("Cestou uvidíte")} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
-            <div className="border-b border-[var(--border)] px-3.5 py-2.5">
-              <h2 className="text-[15px] font-extrabold">{t("Cestou uvidíte ({n})", { n: vias.length })}</h2>
-              <p className="text-xs text-[var(--muted)]">{t("Časy sú približné, od štartu, bez prestávok.")}</p>
+          )}
+          {dial && (
+            <div className="-mx-4 border-t border-[var(--border)] pt-2">
+              <SunArc plan={dial.plan} profile={dial.profile} sun={dial.sun} hasDrive={false} byBus={mode === "bus"} />
+              <p className="px-4 pt-1 text-xs text-[var(--muted)]">{t("Ukážka na dnes so štartom o 9:00. Deň a čas vyberiete v pláne výletu.")}</p>
             </div>
-            <ol>
-              <li className="flex min-h-11 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5">
-                <span className="font-data w-14 shrink-0 text-[15px] text-[var(--muted)]">0 min</span>
+          )}
+        </section>
+
+        {facts && (
+          <section aria-label={t("Cestou uvidíte")} className="flex flex-col gap-1 pt-2">
+            <h2 className="text-lg font-extrabold">{t("Cestou")}</h2>
+            <ol className="relative flex flex-col">
+              <span aria-hidden className="absolute top-4 bottom-4 left-[75px] w-0.5" style={{ background: INK, opacity: 0.25 }} />
+              <li className="relative flex min-h-10 items-center gap-3">
+                <span className="font-data w-14 shrink-0 text-right text-[15px] text-[var(--muted)]">0 min</span>
                 {startIcon(mode, 24)}
-                <span className="min-w-0 flex-1 text-[15px] font-bold break-words">{startLabel}</span>
+                <span className="min-w-0 flex-1 text-[15px] break-words">{startLabel}</span>
               </li>
               {facts.timeline.map((r, n) => (
-                <li key={n} data-cr-row className="flex min-h-11 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5">
-                  <span className="font-data w-14 shrink-0 text-[15px] text-[var(--muted)]">{formatDuration(r.min)}</span>
+                <li key={n} data-cr-row className="relative flex min-h-10 items-center gap-3">
+                  <span className="font-data w-14 shrink-0 text-right text-[15px] text-[var(--muted)]">{formatDuration(r.min)}</span>
                   <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[12px] font-extrabold text-white" style={{ background: INK }}>
                     {n + 1}
                   </span>
-                  <span className="min-w-0 flex-1 text-[15px] font-bold break-words">{r.name}</span>
-                  {r.k && <span className="shrink-0 text-xs text-[var(--muted)]">{kindName(r.k, t)}</span>}
+                  <span className="min-w-0 flex-1 text-[15px] font-bold break-words">
+                    {r.name}
+                    {r.k && <span className="font-normal text-[var(--muted)]"> · {kindName(r.k, t)}</span>}
+                  </span>
                 </li>
               ))}
               {closed && (
-                <li className="flex min-h-11 items-center gap-2.5 px-3.5 py-1.5">
-                  <span className="font-data w-14 shrink-0 text-[15px] text-[var(--muted)]">{formatDuration(walk.min)}</span>
+                <li className="relative flex min-h-10 items-center gap-3">
+                  <span className="font-data w-14 shrink-0 text-right text-[15px] text-[var(--muted)]">{formatDuration(walk.min)}</span>
                   {startIcon(mode, 24)}
-                  <span className="min-w-0 flex-1 text-[15px] font-bold">{mode === "bus" ? t("Späť na zastávke") : t("Späť pri aute")}</span>
+                  <span className="min-w-0 flex-1 text-[15px]">{mode === "bus" ? t("Späť na zastávke") : t("Späť pri aute")}</span>
                 </li>
               )}
             </ol>
+            <p className="text-xs text-[var(--muted)]">{t("Časy sú približné, od štartu, bez prestávok.")}</p>
           </section>
         )}
+
         {facts && facts.near.length > 0 && (
-          <section aria-label={t("Hneď pri trase")} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
-            <div className="border-b border-[var(--border)] px-3.5 py-2.5">
-              <h2 className="text-[15px] font-extrabold">{t("Hneď pri trase")}</h2>
-              <p className="text-xs text-[var(--muted)]">{t("Nevybrali ste ich, ale idete okolo (do 120 m).")}</p>
-            </div>
-            <ul>
+          <section aria-label={t("Hneď pri trase")} className="flex flex-col gap-1.5 pt-2">
+            <h2 className="text-[15px] font-extrabold">{t("Hneď pri trase")}</h2>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
               {facts.near.map(({ p, d }) => {
                 const k = KIND_COLOUR[p.k] ? p.k : "zaujimavost";
                 return (
-                  <li key={`${p.x},${p.y}`} data-cr-row className="flex min-h-11 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5 last:border-b-0">
-                    <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-white text-white shadow" style={{ background: KIND_COLOUR[k] }}>
-                      <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={12} />
+                  <li key={`${p.x},${p.y}`} className="flex items-center gap-1.5">
+                    <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: KIND_COLOUR[k] }} />
+                    <span>
+                      {p.n} <span className="text-[var(--muted)]">({t("po {km} km", { km: km(d, lang) })})</span>
                     </span>
-                    <span className="flex min-w-0 flex-1 flex-col leading-snug">
-                      <span className="text-[15px] font-bold break-words">{p.n}</span>
-                      <span className="text-xs text-[var(--muted)]">{kindName(k, t)}</span>
-                    </span>
-                    <span className="font-data shrink-0 text-sm text-[var(--muted)]">{t("po {km} km", { km: km(d, lang) })}</span>
                   </li>
                 );
               })}
             </ul>
           </section>
         )}
+
         {facts && (
-          <section aria-label={t("Po čom pôjdete")} className="flex flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
-            <h2 className="text-[15px] font-extrabold">{t("Po čom pôjdete")}</h2>
-            <div className="flex h-3 overflow-hidden rounded-full bg-[var(--segment-bg)]" aria-hidden>
-              <span style={{ width: `${facts.surface[0]}%`, background: "#55822b" }} />
-              <span style={{ width: `${facts.surface[1]}%`, background: "#b08a4a" }} />
-              <span style={{ width: `${facts.surface[2]}%`, background: "#7d8794" }} />
-            </div>
-            <p className="text-sm">
-              {t("chodníky {a} %", { a: facts.surface[0] })} · {t("lesné cesty {b} %", { b: facts.surface[1] })} · {t("cesty {c} %", { c: facts.surface[2] })}
-            </p>
-          </section>
+          <p className="pt-1 text-[15px]">
+            <span className="font-extrabold">{t("Po čom pôjdete")}:</span>{" "}
+            {[
+              facts.surface[0] ? t("chodníky {a} %", { a: facts.surface[0] }) : null,
+              facts.surface[1] ? t("lesné cesty {b} %", { b: facts.surface[1] }) : null,
+              facts.surface[2] ? t("cesty {c} %", { c: facts.surface[2] }) : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
         )}
         {startInfo(start, "card")}
         <p className="text-xs text-[var(--muted)]">{saved ? t("Uložené v tomto zariadení.") : t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
@@ -1482,7 +1492,7 @@ export function CustomRoute({
                   onClick={() => savedAt >= 0 && setActiveCustom(slug, savedAt)}
                   className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)]"
                 >
-                  <span className="truncate">{t("Naplánovať deň s touto trasou")}</span>
+                  <span className="truncate">{t("Naplánovať deň")}</span>
                   <UiIcon name="chev" size={16} />
                 </LangLink>
               )}
