@@ -545,12 +545,16 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             card beside the text, with the routes' colours and "Naplánovať výlet" under it; on a step page it fills the
             screen beside the step column (app/globals.css, data-plan-page). */}
         <div data-map-pane className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-1 lg:flex-col lg:border-l lg:border-[var(--border)]">
-          <div data-map-box className="relative min-h-0 flex-1">
-            <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
-          </div>
-          <div data-intro-cta className="hidden flex-col gap-3 p-4">
-            {routes.length > 1 && <RouteLegend routes={routes} lang={lang} loopSuffix={LOOP_SUFFIX} full />}
-            <PlanStartButton />
+          {/* One box only for the intro's card: it is what sticks, so it stops at the end of the text column and never
+              runs down over the footer (a sticky item rides to the end of its parent; Peter, 23 Dec 2026). */}
+          <div data-map-card className="contents">
+            <div data-map-box className="relative min-h-0 flex-1">
+              <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
+            </div>
+            <div data-intro-cta className="hidden flex-col gap-3 p-4">
+              {routes.length > 1 && <RouteLegend routes={routes} lang={lang} loopSuffix={LOOP_SUFFIX} full />}
+              <PlanStartButton />
+            </div>
           </div>
         </div>
       </main>

@@ -1,4 +1,5 @@
 import { KindIcon } from "@/components/KindIcon";
+import { ScrollRow } from "@/components/ScrollRow";
 import { poiIcon, poiLabel } from "@/lib/food";
 import { formatDuration, formatDurationShort } from "@/lib/format";
 import { routeNameIn, tr } from "@/lib/lang";
@@ -66,7 +67,8 @@ export function SightPhotos({ sights, lang }: { sights: Sight[]; lang: Lang }) {
   const shown = sights.filter((s) => s.photo);
   if (shown.length === 0) return null;
   return (
-    <div data-sight-photos className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+    <ScrollRow>
+    <div data-sight-photos className="-mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
       {shown.map(({ poi, photo }) => (
         <figure key={poi.id} className="relative m-0 h-[150px] w-[220px] shrink-0 snap-start overflow-hidden rounded-xl bg-[var(--card-bg)]">
           {/* eslint-disable-next-line @next/next/no-img-element -- small Commons thumbnails, as the page's main photo */}
@@ -81,6 +83,7 @@ export function SightPhotos({ sights, lang }: { sights: Sight[]; lang: Lang }) {
         </figure>
       ))}
     </div>
+    </ScrollRow>
   );
 }
 
@@ -91,7 +94,8 @@ export function SightCards({ sights, lang }: { sights: Sight[]; lang: Lang }) {
     <section data-sights aria-label={tr(lang, "Na trase uvidíte")} className="flex flex-col gap-2">
       <h2 className="text-lg font-extrabold">{tr(lang, "Na trase uvidíte")}</h2>
       {/* Focusable, so the arrow keys scroll a row that has nothing else to focus (axe scrollable-region-focusable, night test 23 Dec 2026). */}
-      <ul tabIndex={0} aria-label={tr(lang, "Na trase uvidíte")} className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+      <ScrollRow>
+      <ul tabIndex={0} aria-label={tr(lang, "Na trase uvidíte")} className="-mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
         {sights.map(({ poi }) => (
           <li key={poi.id} className="flex w-[140px] shrink-0 snap-start flex-col gap-1.5 rounded-xl border border-[var(--card-edge)] bg-[var(--card-bg)] p-3">
             <KindIcon kind={poiIcon(poi)} colour={POI_COLOUR[poi.kind]} size={36} />
@@ -103,6 +107,7 @@ export function SightCards({ sights, lang }: { sights: Sight[]; lang: Lang }) {
           </li>
         ))}
       </ul>
+      </ScrollRow>
     </section>
   );
 }
