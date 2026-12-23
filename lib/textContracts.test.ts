@@ -27,6 +27,12 @@ describe("service worker and app agree", () => {
     }
   });
 
+  it("on what a build file's address looks like", () => {
+    const pattern = (src: string) => /const ASSET = (\/.+\/g);/.exec(src)?.[1];
+    expect(pattern(sw)).toBeTruthy();
+    expect(pattern(sw)).toBe(pattern(read("lib/pageAssets.ts")));
+  });
+
   it("on the address of a trip page, Slovak and English", () => {
     const src = /\/\^\(\?:\\\/en\)\?\\\/trasa\\\/\(\[\^\/\?#\]\+\)\//.exec(sw)?.[0];
     expect(src).toBeTruthy();

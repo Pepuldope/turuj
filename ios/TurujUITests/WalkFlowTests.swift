@@ -48,8 +48,12 @@ final class WalkFlowTests: XCTestCase {
         let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.25))
         let bottom = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.75))
         let screen = app.frame
+        var before = CGFloat.nan
         for _ in 0..<30 {
             let frame = element.frame
+            // A drag that didn't move it: it is pinned (the planner's bottom bar), so it is where it should be.
+            if abs(frame.midY - before) < 2 { break }
+            before = frame.midY
             if frame.midY > screen.height * 0.78 {
                 bottom.press(forDuration: 0.05, thenDragTo: top, withVelocity: .slow, thenHoldForDuration: 0.2)
             } else if frame.midY < screen.height * 0.18 {
@@ -88,9 +92,12 @@ final class WalkFlowTests: XCTestCase {
         // 1. The trip page, shown by the app.
         XCTAssertTrue(text("Sitno").waitForExistence(timeout: 90), "the trip page did not load from \(site)")
 
-        // 2. Save the trip. It is kept on the phone at once; the map copy for no signal goes on in the background.
-        tap(button("Uložiť výlet"), "Uložiť výlet", timeout: 60)
-        XCTAssertTrue(text("Uložené").waitForExistence(timeout: 30), "the trip was not saved")
+        // 2. Plan it: the trip page's button, then the steps one by one to "Váš deň", where the trip is saved.
+        // It is kept on the phone at once; the map copy for no signal goes on in the background.
+        tap(button("Naplánovať výlet"), "Naplánovať výlet", timeout: 60)
+        for step in ["Ďalej: 2", "Ďalej: 3", "Ďalej: 4", "Hotovo"] { tap(button(step), step) }
+        tap(button("Uložiť výlet"), "Uložiť výlet")
+        XCTAssertTrue(web.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Výlet je uložený")).firstMatch.waitForExistence(timeout: 30), "the trip was not saved")
         screenshot("1-saved")
 
         // 3. The evening-before reminder: offered while 19:00 the day before is still ahead. iPhone asks to allow notifications.
