@@ -66,7 +66,7 @@ export function SightPhotos({ sights, lang }: { sights: Sight[]; lang: Lang }) {
       {shown.map(({ poi, photo }) => (
         <figure key={poi.id} className="relative m-0 h-[150px] w-[220px] shrink-0 snap-start overflow-hidden rounded-xl bg-[var(--card-bg)]">
           {/* eslint-disable-next-line @next/next/no-img-element -- small Commons thumbnails, as the page's main photo */}
-          <img src={photo!.url} alt={poi.name} loading="lazy" decoding="async" width={photo!.w} height={photo!.h} style={{ objectPosition: photoFocus(photo!.url) }} className="h-full w-full object-cover" />
+          <img src={photo!.url} alt={poi.name} loading="lazy" decoding="async" width={photo!.w} height={photo!.h} style={{ objectPosition: photoFocus(photo!.url) }} className="h-full w-full object-cover text-transparent" />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2.5 pt-6 pb-1.5 text-white">
             <span className="block text-[13px] font-bold leading-tight">{poi.name}</span>
             <a href={photo!.page} target="_blank" rel="noopener" className="block truncate text-[10px] opacity-80">
