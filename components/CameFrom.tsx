@@ -119,15 +119,21 @@ function openPlain(from: Visit): void {
 /** After a step back: if it did not land on `from`, open that page plainly, so the link never does nothing. */
 function landOrOpen(from: Visit): void {
   let done = false;
-  const check = () => {
-    if (done) return;
+  const stop = () => {
     done = true;
     window.removeEventListener("popstate", check);
+    window.removeEventListener("pagehide", stop);
     window.clearTimeout(timer);
+  };
+  const check = () => {
+    if (done) return;
+    stop();
     if (window.location.pathname !== from.path) openPlain(from);
   };
-  // A step inside the site changes the address at once and says so; a step that reloads the page takes this one away.
+  // A step inside the site changes the address at once and says so; a step that reloads the page takes this one away
+  // (pagehide: if the page is kept and comes back with forward, the timer must not fire then and open `from`).
   window.addEventListener("popstate", check);
+  window.addEventListener("pagehide", stop);
   const timer = window.setTimeout(check, 1200);
 }
 
@@ -150,6 +156,9 @@ export function backClick(e: MouseEvent, from: Visit): void {
         try {
           const step = nav.traverseTo(entries[i].key) as { committed?: Promise<unknown> } | undefined;
           step?.committed?.catch(() => openPlain(from));
+          // A step that neither lands nor fails left the link doing nothing, while the top bar's buttons still worked
+          // (Peter, iPhone app, 23 Dec 2026): the same safety net as the one-step back below.
+          landOrOpen(from);
         } catch {
           openPlain(from);
         }
