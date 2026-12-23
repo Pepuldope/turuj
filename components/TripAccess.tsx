@@ -14,6 +14,7 @@ import { useUserLocation } from "@/lib/userLocation";
 import type { WalkFacts } from "@/lib/walkFacts";
 import type { LatLng, ParkingLot, TransitStop } from "@/lib/types";
 import "@/lib/legacyStorage";
+import { useActiveCustom, type SavedRoute } from "@/lib/customSaved";
 
 /**
  * How the car reaches the trail on the trip page: which parking the visitor
@@ -78,6 +79,13 @@ export interface TripAccess {
    */
   walking: boolean;
   setWalking: (on: boolean) => void;
+  /**
+   * A custom route picked for the plan (Peter 23 Dec 2026: it carries on like a main route). Its walk, start and line
+   * take the route's place; null = the trip's own route.
+   */
+  custom: SavedRoute | null;
+  /** Its place in the saved list (for its row), -1 without one. */
+  customIndex: number;
 }
 
 const Ctx = createContext<TripAccess>({
@@ -109,6 +117,8 @@ const Ctx = createContext<TripAccess>({
   walk: { min: 0, m: 0, ascentM: 0, approachMin: 0, skipped: false },
   walking: false,
   setWalking: () => {},
+  custom: null,
+  customIndex: -1,
 });
 
 // Picks are remembered per trip for this browser session (back and forth between pages).
@@ -208,8 +218,50 @@ export function TripAccessProvider({
   const { travel } = useTripSettings();
   const [walking, setWalking] = useState(false);
   const transit = noCar || (travel === "transit" && !noBus);
+  const active = useActiveCustom(slug);
 
   const value = useMemo<TripAccess>(() => {
+    if (active) {
+      // A custom route: the walk starts and (on a loop) ends at its own car park or stop, its numbers are its own.
+      const c = active.route;
+      const at: LatLng = { lat: c.start[1], lon: c.start[0] };
+      const bus = c.mode === "bus";
+      const parking: ParkingLot | null = bus
+        ? null
+        : { id: "custom", trailhead_id: "custom", name: c.startName ?? "", location: at, surface_type: null, note: null, walk_m: 0, fee: c.fee ?? null, verified_on: null, join: null, walk: null };
+      return {
+        parkingLots: parking ? [parking] : [],
+        choice: 0,
+        choose,
+        parking,
+        trailStart: at,
+        destination: bus ? null : at,
+        rideTo: at,
+        parkingApproachMin: 0,
+        stops: [],
+        stopChoice: 0,
+        chooseStop,
+        stopPick: 0,
+        pickStop,
+        stopTotals: [],
+        stopsPending: false,
+        stop: null,
+        transit: bus,
+        noCar: bus,
+        noBus: !bus,
+        walkFrom: at,
+        walkLine: null,
+        approachMin: 0,
+        trailJoin: at,
+        trailExit: null,
+        skip: null,
+        walk: { min: c.min, m: c.m, ascentM: c.up ?? 0, approachMin: 0, skipped: false },
+        walking: false,
+        setWalking,
+        custom: c,
+        customIndex: active.index,
+      };
+    }
     if (walking) {
       // On foot from the start: the walk begins at the trail's first point, nothing to park or catch.
       return {
@@ -241,6 +293,8 @@ export function TripAccessProvider({
         walk: walkFacts(trail, null),
         walking,
         setWalking,
+        custom: null,
+        customIndex: -1,
       };
     }
     const parking = parkingLots[choice] ?? null;
@@ -277,8 +331,10 @@ export function TripAccessProvider({
       walk,
       walking,
       setWalking,
+      custom: null,
+      customIndex: -1,
     };
-  }, [parkingLots, stops, stopTotals, stopsPending, stopPick, pickStop, choice, choose, stopChoice, chooseStop, trailStart, trail, transit, noCar, noBus, walking]);
+  }, [active, parkingLots, stops, stopTotals, stopsPending, stopPick, pickStop, choice, choose, stopChoice, chooseStop, trailStart, trail, transit, noCar, noBus, walking]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

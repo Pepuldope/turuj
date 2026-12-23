@@ -7,6 +7,8 @@ import type { AlsoHere, RouteBrief } from "@/lib/tripSchema";
 import type { RouteWalk } from "@/lib/walkFacts";
 import { formatDuration } from "@/lib/format";
 import { CustomRouteRows } from "@/components/CustomRouteRows";
+import { useTripAccess } from "@/components/TripAccess";
+import { hikeMinutes } from "@/lib/dayPlan";
 import { KidsRow } from "@/components/FilterChips";
 import { NoStartNote } from "@/components/PlanStartAsk";
 import { PlanStep } from "@/components/PlanStep";
@@ -51,6 +53,7 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
   const t = useT();
   const lang = useLang();
   const { withKids } = useTripSettings();
+  const { custom } = useTripAccess();
   const at = Math.max(0, routes.findIndex((r) => r.slug === slug));
   const numbers = useRouteNumbers(routes, walks, routes[at]?.slug ?? null);
   const place = routes[0]?.slug ?? slug;
@@ -73,10 +76,18 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
       title={t("Kadiaľ pôjdete")}
       icon="boot"
       summary={
+        custom ? (
+          <>
+            {custom.names?.length ? t("Cez {names}", { names: custom.names.slice(0, 2).join(", ") }) : t("Vaša trasa")} ·{" "}
+            <span className="font-data">{formatDuration(hikeMinutes(custom.min, withKids))}</span>
+            {withKids ? ` · ${t("s deťmi")}` : ""}
+          </>
+        ) : (
         <>
           {routeNameIn(lang, routeLabel(current))} · <span className="font-data">{formatDuration(numbers[at].min)}</span>
           {withKids ? ` · ${t("s deťmi")}` : ""}
         </>
+        )
       }
     >
       {/* The first decision of the step: the kids' pace changes every walk time below (Peter, 2026-11-12; first since 2026-11-13). */}

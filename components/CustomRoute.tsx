@@ -1,6 +1,7 @@
 "use client";
 
-import { readSaved, SAVED_KEY, type SavedRoute } from "@/lib/customSaved";
+import { CUSTOM_ROUTE_COLOUR } from "@/lib/palette";
+import { readSaved, SAVED_KEY, setActiveCustom, type SavedRoute } from "@/lib/customSaved";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, SymbolLayerSpecification } from "maplibre-gl";
 import { PathPlanner, type PathData, type Walk } from "@/lib/customRoute";
@@ -44,8 +45,8 @@ interface Via {
   pt?: number;
 }
 
-// Purple: unlike blue (the site's own links and car parks) and the trail sign colours (red, blue, green, yellow).
-const PURPLE = "#7b3fb0";
+// Near-black (lib/palette.ts): unlike blue (the site's own links and car parks) and the trail sign colours (red, blue, green, yellow).
+const INK = CUSTOM_ROUTE_COLOUR;
 const TRAIL_COLOURS = [null, MARKING_COLOR.red, MARKING_COLOR.blue, MARKING_COLOR.green, MARKING_COLOR.yellow];
 const KIND_COLOUR: Record<string, string> = {
   vrchol: "#8a5a2b",
@@ -87,6 +88,20 @@ type T = (s: string, v?: Record<string, string | number>) => string;
 const dist = (m: number, lang: string) => (m < 950 ? `${Math.round(m / 10) * 10} m` : `${km(m, lang)} km`);
 
 /** Written out in full so each line has its English twin in lib/en.ts. */
+/** The walk's line every ~25 m (and its last point), small enough to keep with a saved route. */
+function thinLine(line: [number, number][]): [number, number][] {
+  const out: [number, number][] = [];
+  let last: [number, number] | null = null;
+  for (const p of line) {
+    if (!last || Math.hypot(p[0] - last[0], p[1] - last[1]) >= 25) {
+      out.push(p);
+      last = p;
+    }
+  }
+  if (line.length && out[out.length - 1] !== line[line.length - 1]) out.push(line[line.length - 1]);
+  return out;
+}
+
 function trailText(k: number, len: string, t: T): string {
   if (k === 1) return t("po červenej {km} km", { km: len });
   if (k === 2) return t("po modrej {km} km", { km: len });
@@ -236,6 +251,8 @@ export function CustomRoute({
   const [hist, setHist] = useState<{ vias: Via[]; closed: boolean }[]>([]);
   const [closed, setClosed] = useState(true);
   const [saved, setSaved] = useState(false);
+  /** Where the route sits in the saved list once saved (the plan picks it by that). */
+  const [savedAt, setSavedAt] = useState(-1);
   const [moreStarts, setMoreStarts] = useState(false);
   /** Peter (23 Dec): usually the order doesn't matter, but sometimes you want to walk the points as tapped. */
   const [inOrder, setInOrder] = useState(false);
@@ -329,6 +346,7 @@ export function CustomRoute({
     setVias(back);
     setClosed(e.closed !== false);
     setSaved(true);
+    setSavedAt(r);
     setDir("next");
     setStepNow("done");
   }, [planner, starts]);
@@ -457,7 +475,7 @@ export function CustomRoute({
           },
         });
         m.addLayer({ id: "cr-route-case", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 9 } });
-        m.addLayer({ id: "cr-route", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": PURPLE, "line-width": 5 } });
+        m.addLayer({ id: "cr-route", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": INK, "line-width": 5 } });
         // Where the route follows a marked trail, the sign: white with the trail's colour, as painted on the trees.
         m.addLayer({ id: "cr-marked-white", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 7 } });
         m.addLayer({ id: "cr-marked", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 4 } });
@@ -531,7 +549,7 @@ export function CustomRoute({
           },
           paint: { "icon-opacity": ["case", ["==", ["get", "on"], 1], 1, 0.8] },
         });
-        m.addLayer({ id: "cr-via", type: "circle", source: "cr-vias", paint: { "circle-color": PURPLE, "circle-radius": 12, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
+        m.addLayer({ id: "cr-via", type: "circle", source: "cr-vias", paint: { "circle-color": INK, "circle-radius": 12, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
         m.addLayer({
           id: "cr-via-n",
           type: "symbol",
@@ -648,6 +666,8 @@ export function CustomRoute({
       place: slug,
       mode,
       start: planner.toLonLat(start.x, start.y),
+      startName: startLabel,
+      fee: mode === "car" ? (start.fee === "yes" ? true : start.fee === "no" ? false : null) : null,
       // A place keeps its own spot, so it comes back as that place.
       points: vias.map((v) => (v.pt !== undefined ? planner.toLonLat(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y) : planner.toLonLat(planner.d.nodes[v.node][0], planner.d.nodes[v.node][1]))),
       closed,
@@ -655,10 +675,14 @@ export function CustomRoute({
       m: Math.round(walk.len),
       up: walk.up,
       names: routeOrder.map((k) => (vias[k].pt !== undefined ? planner.d.pts[vias[k].pt!].n : "")).filter(Boolean),
+      line: thinLine(walk.line).map(([x, y]) => planner.toLonLat(x, y).map((v) => Math.round(v * 1e5) / 1e5) as [number, number]),
     };
     try {
       const list = readSaved().filter((e) => JSON.stringify([e.place, e.start, e.points, e.closed]) !== JSON.stringify([entry.place, entry.start, entry.points, entry.closed]));
-      localStorage.setItem(SAVED_KEY, JSON.stringify([...list, entry].slice(-30)));
+      const next = [...list, entry].slice(-30);
+      localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+      window.dispatchEvent(new StorageEvent("storage"));
+      setSavedAt(next.length - 1);
       setSaved(true);
     } catch {
       setSaved(false);
@@ -1023,8 +1047,8 @@ export function CustomRoute({
           <section aria-label={t("Výškový profil trasy")} className="flex flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
             <h2 className="text-[15px] font-extrabold">{t("Výškový profil")}</h2>
             <svg viewBox="0 0 320 60" className="h-[72px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
-              <polygon points={profile.area} fill={PURPLE} fillOpacity={0.14} />
-              <polyline points={profile.line} fill="none" stroke={PURPLE} strokeWidth={2} />
+              <polygon points={profile.area} fill={INK} fillOpacity={0.14} />
+              <polyline points={profile.line} fill="none" stroke={INK} strokeWidth={2} />
               <text x="0" y="58" fontSize="10" fill="currentColor">
                 {profile.lo} m
               </text>
@@ -1057,7 +1081,7 @@ export function CustomRoute({
               {facts.timeline.map((r, n) => (
                 <li key={n} data-cr-row className="flex min-h-11 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5">
                   <span className="font-data w-14 shrink-0 text-[15px] text-[var(--muted)]">{formatDuration(r.min)}</span>
-                  <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[12px] font-extrabold text-white" style={{ background: PURPLE }}>
+                  <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[12px] font-extrabold text-white" style={{ background: INK }}>
                     {n + 1}
                   </span>
                   <span className="min-w-0 flex-1 text-[15px] font-bold break-words">{r.name}</span>
@@ -1204,8 +1228,8 @@ export function CustomRoute({
                     </div>
                     {profile && (
                       <svg viewBox="0 0 320 60" className="h-[60px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
-                        <polygon points={profile.area} fill={PURPLE} fillOpacity={0.14} />
-                        <polyline points={profile.line} fill="none" stroke={PURPLE} strokeWidth={2} />
+                        <polygon points={profile.area} fill={INK} fillOpacity={0.14} />
+                        <polyline points={profile.line} fill="none" stroke={INK} strokeWidth={2} />
                         <text x="0" y="58" fontSize="10" fill="currentColor">
                           {profile.lo} m
                         </text>
@@ -1251,7 +1275,7 @@ export function CustomRoute({
                       const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
                       return (
                         <li key={`${v.node}-${v.pt ?? ""}`} data-cr-row className="flex min-h-14 items-center gap-2 border-b border-[var(--border)] py-1.5 pr-1 pl-3 last:border-b-0">
-                          <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: PURPLE }}>
+                          <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: INK }}>
                             {n + 1}
                           </span>
                           <span className="flex min-w-0 flex-1 flex-col">
@@ -1413,10 +1437,12 @@ export function CustomRoute({
                 </button>
               ) : (
                 <LangLink
-                  href={`/trasa/${slug}`}
+                  href={`/trasa/${slug}#krok-2`}
+                  onClick={() => savedAt >= 0 && setActiveCustom(slug, savedAt)}
                   className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)]"
                 >
-                  <span className="truncate">{t("Hotovo: späť na výlet")}</span>
+                  <span className="truncate">{t("Naplánovať deň s touto trasou")}</span>
+                  <UiIcon name="chev" size={16} />
                 </LangLink>
               )}
             </div>

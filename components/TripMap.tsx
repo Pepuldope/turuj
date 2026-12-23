@@ -1,5 +1,6 @@
 "use client";
 
+import { customColourAt } from "@/lib/customSaved";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { BBox, LatLng, TrailDetail } from "@/lib/types";
@@ -99,7 +100,7 @@ const pair = (p: LatLng): [number, number] => [p.lat, p.lon];
  * With a start, the whole way: the drive (dashed) to the chosen parking, the
  * walk from there to the trail (dotted), then the trail itself.
  */
-export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = false, marks, colour: ownColour, focus: focusProp, placeKey, allColours = false }: Props) {
+export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: ownLoop = false, marks: ownMarks, colour: routeColour, focus: focusProp, placeKey, allColours = false }: Props) {
   const t = useT();
   // The day map (under Priebeh dňa) is about your day: your route, the ride's end, your stops, the goal and the walker. Not the other routes or the drive.
   const day = focusProp === "day";
@@ -111,9 +112,14 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   const lang = useLang();
   const { trail, trailheads, pois } = detail;
   const router = useRouter();
-  const { parkingLots, choice, choose, rideTo: destination, trailJoin, trailExit, trailStart, walkFrom, walkLine, transit, stops, stopChoice, chooseStop, skip, walking } = useTripAccess();
+  const { parkingLots, choice, choose, rideTo: destination, trailJoin, trailExit, trailStart, walkFrom, walkLine, transit, stops, stopChoice, chooseStop, skip, walking, custom, customIndex } = useTripAccess();
   const [gpxPoints, setGpxPoints] = useState<[number, number][]>([]);
-  const points = path ?? gpxPoints;
+  // A custom route picked for the plan draws its own line, purple as on its page, without the trip's signs.
+  const customPoints = useMemo(() => custom?.line?.map(([lon, lat]) => [lat, lon] as [number, number]) ?? null, [custom]);
+  const points = customPoints ?? path ?? gpxPoints;
+  const loop = custom ? custom.closed : ownLoop;
+  const marks = custom ? undefined : ownMarks;
+  const ownColour = custom ? customColourAt(customIndex) : routeColour;
   const { start } = useUserLocation();
   // The big map takes its frame from the plan step the visitor opens; a step's own map keeps the one it was given.
   const [asked, setAsked] = useState<{ focus: MapFit; n: number } | null>(null);

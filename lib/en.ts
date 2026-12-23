@@ -1620,6 +1620,7 @@ export const EN: Record<string, string> = {
   "Okruh späť k autu": "Loop back to the car",
   "Trasa sa vráti na parkovisko": "The route returns to the car park",
   "Trasa končí pri poslednom bode": "The route ends at the last point",
+  "Naplánovať deň s touto trasou": "Plan the day with this route",
   "Uložené v tomto zariadení": "Saved on this device",
   "Uložiť trasu": "Save route",
   "Hneď pri trase": "Right by the route",
