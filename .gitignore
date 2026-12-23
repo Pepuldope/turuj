@@ -65,6 +65,7 @@ public/data/photo-thumbs.json
 public/data/photo-keys.json
 public/data/home-list.json
 /layout-check/
+/regression-check/
 # Trail overview tiles, cut at build time (scripts/line-tiles.mjs)
 public/data/trails/t/
 # Self-hosted Commons photos (scripts/fetch-photos.mjs, CI only)
