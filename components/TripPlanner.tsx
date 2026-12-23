@@ -31,7 +31,7 @@ import { hasLeg, latestSetStart } from "@/lib/kedyTimeline";
 import { NavHandoff } from "@/components/NavHandoff";
 import { AppPromo, SaveTripButton, SharedSave, TripHandoff, useTripSave } from "@/components/SaveTripButton";
 import type { ShareInfo } from "@/components/ShareButton";
-import { PlanStep, PlanStepsProvider, PlanWarningsRecap, StepInfo } from "@/components/PlanStep";
+import { PlanStep, PlanStepsProvider, PlanWarningsRecap, STEP_CARD, StepInfo } from "@/components/PlanStep";
 import type { StepDef } from "@/components/PlanStep";
 import { ParkingOptions, feeLabel, parkingTitle, summaryWalk } from "@/components/ParkingBlock";
 import { NoStartNote, PlanStartAsk } from "@/components/PlanStartAsk";
@@ -633,6 +633,8 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
 
         <PlanStep id="access" n={accessN} title={t("Ako pôjdete")} icon={walking ? "walker" : transit ? "bus" : "car"} summary={accessSummary}>
           <NoStartNote>{t("Bez štartu nepočítame cestu autom ani autobusom.")}</NoStartNote>
+          {/* The choices of the step together in one card, the extras under it (Peter, 23 Dec 2026). */}
+          <div data-step-card className={STEP_CARD}>
           <TravelSwitch roadMin={roadMin} busTotal={stopTotals[stopChoice] ?? null} busPending={stopsPending} noCar={noCar} noBus={noBus} walkMin={walkThere} walking={walking} onWalk={setOnFoot} />
           {/* The sub-heading follows the choice (Peter, 2026-11-13, mockup D1): where to park, or where to get off; on foot there is none. */}
           {!walking && (
@@ -654,8 +656,9 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
               )}
             </h3>
           )}
-          {accessMap}
           {transit ? <StopOptions /> : <ParkingOptions />}
+          </div>
+          {accessMap}
           {transit && <TransitHandoff plan={plan} />}
         </PlanStep>
 
@@ -684,19 +687,22 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           }
         >
           <NoStartNote>{t("Návrat počítame bez cesty autom.")}</NoStartNote>
-          {/* Phones (Peter, 18 Dec 2026): the places to stop at come first, under the map; the lunch break and the time at
-              the goal follow (app/globals.css orders them by these marks). The computer keeps this order. */}
-          {goalKind && stayDefault && (
-            <div data-stay className="flex flex-col">
-              <GoalStayRow min={stayMin} changed={goalStay.changed} fallback={stayDefault} kind={goalKind} onSet={goalStay.set} onReset={goalStay.reset} />
-            </div>
-          )}
+          {/* The places to stop at come first (Peter, 18 Dec 2026: the list was hidden below), then the lunch break and the
+              time at the goal. */}
           {placesMap}
-          <div data-lunch className="flex flex-col">
-            <StopsRow slug={trip.slug} hasPlaces={hasPlaces} loop={!!walkProfile?.loop} lunch={lunch} />
-          </div>
-          <div data-places-list className="flex flex-col">
-            {places}
+          {/* The choices together in one card (Peter, 23 Dec 2026): the places, the lunch break, the time at the goal. */}
+          <div data-step-card className={STEP_CARD}>
+            <div data-places-list className="flex flex-col">
+              {places}
+            </div>
+            <div data-lunch className={`flex flex-col ${hasPlaces ? "border-t border-[var(--border)] pt-3" : ""}`}>
+              <StopsRow slug={trip.slug} hasPlaces={hasPlaces} loop={!!walkProfile?.loop} lunch={lunch} />
+            </div>
+            {goalKind && stayDefault && (
+              <div data-stay className="flex flex-col border-t border-[var(--border)] pt-3">
+                <GoalStayRow min={stayMin} changed={goalStay.changed} fallback={stayDefault} kind={goalKind} onSet={goalStay.set} onReset={goalStay.reset} />
+              </div>
+            )}
           </div>
         </PlanStep>
 
