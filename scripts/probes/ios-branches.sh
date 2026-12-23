@@ -15,7 +15,7 @@ devs=[x for x in d[rts[-1]] if x["name"].startswith("iPhone")]
 print(devs[-1]["udid"])')
 echo "phone $PHONE"
 NOSIGN=(CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=)
-for b in project-thread-d3oep4 project-thread-m8bq63 project-thread-9eh1t4; do
+for b in ${BRANCHES:-project-thread-d3oep4 project-thread-m8bq63 project-thread-9eh1t4}; do
   echo "=================== $b"
   git fetch -q --depth=1 origin "claude/$b" || { echo "fetch failed"; continue; }
   W="$RUNNER_TEMP/w-$b"; rm -rf "$W"; mkdir -p "$W"
