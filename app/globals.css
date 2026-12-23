@@ -1584,7 +1584,31 @@ textarea::placeholder {
     min-height: 340px;
     margin: 0 0 24px;
     border-radius: 24px;
-    overflow: hidden;
+  }
+  /* The back link leaves the photo: a pill above it on the left, level with the menu bar on the right and on the
+     page's left edge (Peter, 23 Dec 2026). The header no longer clips, so its pictures round their own corners. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header {
+    overflow: visible;
+    justify-content: flex-end;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header > :is(img, span, svg) {
+    clip-path: inset(0 round 24px);
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header > nav {
+    position: absolute;
+    top: -68px;
+    left: 0;
+    right: 0;
+    padding: 0;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header > nav > a:first-child {
+    min-height: 56px;
+    padding: 0 22px 0 16px;
+    gap: 6px;
+    font-size: 1rem;
+    border: 0;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-float);
   }
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header h1 {
     font-size: 4rem;
@@ -1607,14 +1631,44 @@ textarea::placeholder {
     top: 80px;
     height: auto;
     overflow: hidden;
-    border: 0;
+    border: 1px solid var(--card-edge);
     border-radius: var(--radius-card);
     background: var(--card-bg);
     box-shadow: var(--shadow-card);
+    width: 100%;
   }
+  /* The routes under the card's map: one per line, names left and times lined up on the right (Peter, 23 Dec 2026). */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-intro-cta] [data-route-legend] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 0;
+    font-size: 0.875rem;
+    color: var(--foreground);
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-intro-cta] [data-route-legend] li {
+    gap: 10px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-intro-cta] [data-legend-time] {
+    margin-left: auto;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-intro-cta] [data-legend-dot] {
+    display: none;
+  }
+  /* The map sits inside its card, inset from every edge with its own corners (Peter, 23 Dec 2026). */
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-box] {
     flex: none;
-    height: 340px;
+    height: 360px;
+    margin: 12px 12px 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--card-edge);
+  }
+  /* The site's floating bar lines up with the page's right edge here, over the map card. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]):has(main[data-trip-main]) [data-topbar] {
+    right: max(32px, calc((100vw - 1304px) / 2 + 32px));
   }
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-intro-cta] {
     display: flex;

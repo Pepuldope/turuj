@@ -5,14 +5,16 @@ import { useT } from "@/lib/i18n";
 
 /**
  * "Naplánovať výlet" under the map card of a trip's own page on a computer (Peter's pick A, 23 Dec 2026). It opens the
- * first step page the way the phone's bottom button does: the address gets #krok-1 and the plan (components/PlanStep.tsx,
- * which listens for popstate) turns to that page.
+ * first step page the way the phone's bottom button does (components/PlanStep.tsx listens for this event, pushes #krok-1
+ * and turns the page). A made-up popstate did that before, but Next.js reads a popstate without its own history state as
+ * a page it doesn't know and reloaded the whole page a second later (Peter, 23 Dec 2026).
  */
+export const PLAN_START_EVENT = "turuj:plan-start";
+
 export function PlanStartButton() {
   const t = useT();
   const start = () => {
-    history.pushState({ planPage: "first" }, "", `${location.pathname}${location.search}#krok-1`);
-    window.dispatchEvent(new PopStateEvent("popstate", { state: { planPage: "first" } }));
+    window.dispatchEvent(new Event(PLAN_START_EVENT));
   };
   return (
     <button

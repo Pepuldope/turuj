@@ -54,6 +54,7 @@ import { describeTripEn } from "@/lib/tripJsonLdEn";
 import { markSigns } from "@/lib/markSigns";
 import { isShortVisit, startLines, subtitle } from "@/lib/tripAnswers";
 import { photoFocus } from "@/lib/photoFocus";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { RouteLegend, SightCards, SightPhotos, pickSights } from "@/components/TripTour";
 import { photoLicenseUrl } from "@/lib/photoLicense";
 import { bannerScene, terrainKeyOf } from "@/lib/terrainScene";
@@ -287,8 +288,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
               <>
                 {/* Plain img, no cookies or referrer to Wikimedia (as on town tiles). */}
                 {/* text-transparent: when Wikimedia refuses the photo, its alt text drew over the iPhone clock (night test 23 Dec 2026); screen readers still read it. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <HeroPhoto
                   src={photo.url}
                   style={{ objectPosition: photoFocus(photo.url) }}
                   alt={trail.name}

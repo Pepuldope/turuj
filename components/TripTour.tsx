@@ -27,7 +27,11 @@ export function RouteLegend({ routes, lang, loopSuffix }: { routes: RouteBrief[]
       {rows.map(({ r, colour }) => (
         <li key={r.slug} className="flex items-center gap-1.5">
           <i aria-hidden className="h-1 w-4 rounded-full" style={{ background: colour }} />
-          {r.route_label ? routeNameIn(lang, r.route_label) : r.start_name} · {formatDurationShort(r.duration_min)}
+          <span data-legend-name>{r.route_label ? routeNameIn(lang, r.route_label) : r.start_name}</span>
+          <span data-legend-time>
+            <span data-legend-dot> · </span>
+            {formatDurationShort(r.duration_min)}
+          </span>
         </li>
       ))}
     </ul>

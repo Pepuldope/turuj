@@ -248,6 +248,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   // page shows, like the phone's first map, since the colours are listed under it.
   const planInfo = usePlanInfo();
   const colourAll = allColours || (!focusProp && planInfo !== false);
+  const introCard = !focusProp && !allColours && planInfo === true;
   const routeHover = !day && (routesMap || (!focusProp && routeStepOpen !== false && (!asked || asked.focus === "routes")));
   const hoveredAny = useHoveredRoute();
   const hovered = routeHover ? hoveredAny : null;
@@ -567,7 +568,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
 
   // The day map's pins: only the ride's end, your stops and the goal, each with the time you are there.
   const dayMarkers = useMemo<MapMarker[]>(() => {
-    if (!day) return markers;
+    // The computer's intro card: a picture of the routes, with only where they start and the goal (Peter, 23 Dec 2026).
+    if (!day) return introCard ? markers.filter((m) => m.kind === "trailhead" || m.kind === "goal") : markers;
     const hhmm = (ms: number) => formatTime(new Date(ms));
     const parkId = transit ? `ts-${stops[stopChoice]?.id}` : `pk-${parkingLots[choice]?.id}`;
     return markers.flatMap((m): MapMarker[] => {
@@ -582,7 +584,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       }
       return [];
     });
-  }, [day, markers, transit, stops, stopChoice, parkingLots, choice, dayModel, addedStops]);
+  }, [day, markers, introCard, transit, stops, stopChoice, parkingLots, choice, dayModel, addedStops]);
   // The walker follows the sun dial's moment (lib/dayClock.ts).
   const dayLayer = useMemo(
     () => (day && dayModel ? (ml: Parameters<typeof attachDayWalker>[0], map: Parameters<typeof attachDayWalker>[1]) => attachDayWalker(ml, map, dayModel, { trail: points, approach: walkLeg, ride: rideAt, drive: driveLeg, side: sideLegs.map((l) => l.points) }) : undefined),

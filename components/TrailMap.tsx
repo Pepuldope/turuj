@@ -294,7 +294,7 @@ function edgePad(map: MlMap) {
   const w = el.clientWidth;
   const h = el.clientHeight;
   // The computer's intro card (400 x 340) has no button over its top: even margins.
-  if (w >= 640 || (w >= 380 && h >= 300)) return FIT_PADDING;
+  if (w >= 640 || (w >= 340 && h >= 300)) return FIT_PADDING;
   // A phone's small map: thin margins, but the top clears the "Celá mapa" button, which covered the top of the trip
   // (Peter, 16 Dec 2026).
   return { top: Math.min(52, Math.floor(h / 4)), bottom: Math.min(16, Math.floor(h / 10)), left: 14, right: 14 };

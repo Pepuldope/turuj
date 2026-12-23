@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, u
 import { createPortal } from "react-dom";
 import type { ComponentProps, ReactNode } from "react";
 import { PhoneTripMap } from "@/components/PhoneTripMap";
+import { PLAN_START_EVENT } from "@/components/PlanStartButton";
 import { UiIcon } from "@/components/UiIcon";
 import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
@@ -283,10 +284,14 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     }
     else if (page !== "info") history.replaceState({ planPage: page }, "", `${location.pathname}${location.search}#krok-${page === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === page) + 1}`);
     const onPop = () => showPage(fromHash(), false);
+    // "Naplánovať výlet" on a computer's intro page (PlanStartButton): the first step, as Ďalej would open it.
+    const onStart = () => showPage(steps[0].id);
     window.addEventListener("popstate", onPop);
+    window.addEventListener(PLAN_START_EVENT, onStart);
     return () => {
       letGo?.();
       window.removeEventListener("popstate", onPop);
+      window.removeEventListener(PLAN_START_EVENT, onStart);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paged]);
