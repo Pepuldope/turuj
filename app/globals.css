@@ -1550,14 +1550,6 @@ textarea::placeholder {
     background: var(--background);
     border-right: 1px solid var(--border);
   }
-  /* The steps fill the screen without scrolling (Peter, 23 Dec 2026): less room under the last card than a phone keeps. */
-  html[data-plan-page]:not([data-plan-page="info"]):not([data-plan-page="result"]) [data-trip-col] {
-    padding-bottom: calc(var(--plan-foot-h, 80px) + 12px);
-  }
-  /* A short window: the step's extra card drops its less needed rows before the page has to scroll (components/StepExtras.tsx). */
-  [data-step-extra][data-tight] [data-optional] {
-    display: none;
-  }
   html[data-plan-page]:not([data-plan-page="info"]) [data-map-pane] {
     position: fixed;
     inset: 0 0 0 var(--plan-col-w);

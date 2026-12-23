@@ -252,12 +252,6 @@ export function appleTransitUrl(to: LatLng, from: LatLng | null): string {
   return `https://maps.apple.com/?${saddr}daddr=${to.lat},${to.lon}&dirflg=r`;
 }
 
-/** Apple Maps driving directions (dirflg=d); without `from` it starts from where the device is. */
-export function appleDriveUrl(to: LatLng, from: LatLng | null): string {
-  const saddr = from ? `saddr=${from.lat},${from.lon}&` : "";
-  return `https://maps.apple.com/?${saddr}daddr=${to.lat},${to.lon}&dirflg=d`;
-}
-
 /** Mapy.com URL API (lon,lat order): a car route when the start is known, else the spot with a pin. */
 export function mapyUrl(to: LatLng, from: LatLng | null): string {
   const p = (x: LatLng) => `${x.lon.toFixed(5)},${x.lat.toFixed(5)}`;

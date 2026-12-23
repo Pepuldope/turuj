@@ -34,7 +34,6 @@ import { TripFacts } from "@/components/TripFacts";
 import { TripMap } from "@/components/TripMap";
 import type { OtherRoute } from "@/components/TripMap";
 import { RoutesStep } from "@/components/RouteChoice";
-import { PlacesStrip, RouteCloseUp } from "@/components/StepExtras";
 import { TripAccessProvider } from "@/components/TripAccess";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackEvent } from "@/components/TrackEvent";
@@ -394,11 +393,10 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             routeCount={routes.length}
             routeName={routes.length > 1 ? (ownLabel ? routeNameIn(lang, ownLabel) : tr(lang, "Hlavná cesta")) : null}
             // Kadiaľ pôjdete is the first step since 2026-11-12 (TripPlanner numbers the others from it).
-            routesStep={routes.length > 1 ? <RoutesStep key="routes-step" n={1} slug={current} routes={routes} walks={walks} alsoHere={alsoHere} map={<StepMap key="routes" {...mapProps} focus="routes" />} extra={<RouteCloseUp key="route-close-up" profile={profile} ascentM={trail.ascent_m} name={ownLabel ? routeNameIn(lang, ownLabel) : tr(lang, "Hlavná cesta")} />} /> : null}
+            routesStep={routes.length > 1 ? <RoutesStep key="routes-step" n={1} slug={current} routes={routes} walks={walks} alsoHere={alsoHere} map={<StepMap key="routes" {...mapProps} focus="routes" />} /> : null}
             accessMap={<StepMap key="access" {...mapProps} focus="access" />}
             placesMap={detail.pois.length > 0 ? <StepMap key="places" {...mapProps} focus="places" /> : null}
             dayMap={<StepMap key="day" {...mapProps} focus="day" always joined />}
-            placesStrip={detail.pois.length > 0 ? <PlacesStrip key="places-strip" profile={profile} pois={detail.pois} slug={trail.slug} /> : null}
             places={<PoiList key="places-list" pois={detail.pois} slug={trail.slug} loop={trip.route === "okruh"} near={near} />}
             intro={
               <>

@@ -30,8 +30,6 @@ interface Props {
   map: ReactNode;
   /** Other places' trips that walk by this goal (the trip file's "also_here"). */
   alsoHere?: AlsoHere[];
-  /** Computers only: the route close up under the list (components/StepExtras.tsx). */
-  extra?: ReactNode;
 }
 
 /**
@@ -47,7 +45,7 @@ interface Props {
  */
 const unfolded = new Set<string>();
 
-export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [], extra }: Props) {
+export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props) {
   const t = useT();
   const lang = useLang();
   const { withKids } = useTripSettings();
@@ -91,7 +89,6 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [], extra }
       {/* The other ways to go, in one small card under the routes (Peter, 23 Dec 2026: the separate link and dropdown
           were too spacious). Custom routes will come in as a row of this card. */}
       <RouteMore slug={slug} alsoHere={alsoHere} />
-      {extra}
     </PlanStep>
   );
 }
