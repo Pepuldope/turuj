@@ -1631,48 +1631,80 @@ textarea::placeholder {
     grid-column: 1 / -1;
     grid-row: 40;
   }
-  /* Peter, 23 Dec 2026 evening: two even halves under the photo. Reading on the left (the place, Dobré vedieť,
-     other trips); on the right what you look at and do: one card with the map and "Naplánujte si výlet" (routes +
-     the page's only "Naplánovať výlet"), the places' photos under it. The right side stays in view while you read
-     ("We are not an info page, we make trips!"). Phones keep the starter card under the photo. */
+  /* Peter, 23 Dec 2026 evening: two even halves under the photo. Left: the place's photos (at most two, filling the
+     width; one is smaller and centred), its text, Dobré vedieť. Right: one card with the map and "Naplánujte si výlet"
+     (routes + the page's only "Naplánovať výlet"), then the other trips and links. The left column spans the right's
+     two rows; the second row is flexible so the other trips sit right under the card. */
   html:is(:not([data-plan-page]), [data-plan-page="info"]) main[data-trip-main] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
   }
-  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-root] > [data-plan-starter],
-  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-intro-photos] {
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-root] {
+    display: block;
+    grid-column: 1;
+    grid-row: 2 / 4;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-root] > :not(:last-child) {
+    margin-bottom: 20px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-root] > [data-plan-starter] {
+    display: none;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-more] {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    grid-column: 2;
+    grid-row: 3;
+    min-width: 0;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-more] > * {
+    margin-top: 0;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > footer,
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > :last-child {
+    grid-row: 4;
+    margin-top: 20px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-sight-photos] {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-sight-photos] > figure {
+    flex: 1 1 0;
+    width: auto;
+    height: 220px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-sight-photos] > figure:only-child {
+    flex: 0 1 62%;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-sight-photos] > figure:nth-child(n + 3) {
     display: none;
   }
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-pane] {
     grid-column: 2;
-    grid-row: 2 / 40;
-    align-self: stretch;
+    grid-row: 2;
+    align-self: start;
     position: static;
     display: block;
-    /* The right side stops this far above the footer's top line, never on it (Peter, 23 Dec 2026). */
-    padding-bottom: 40px;
+    margin-bottom: 20px;
     height: auto;
     border: 0;
     background: none;
     width: 100%;
   }
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-card] {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    position: sticky;
-    top: 80px;
-    height: calc(100dvh - 100px);
-    max-height: 780px;
-    min-height: 560px;
+    display: block;
   }
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-side-card] {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    min-height: 0;
     gap: 16px;
     padding: 12px 12px 20px;
-    overflow: hidden;
     border: 1px solid var(--card-edge);
     border-radius: var(--radius-card);
     background: var(--card-bg);
@@ -1682,13 +1714,9 @@ textarea::placeholder {
     display: flex;
     padding: 0 8px;
   }
-  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-side-photos] {
-    display: block;
-    flex: none;
-  }
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-box] {
-    flex: 1;
-    min-height: 150px;
+    flex: none;
+    height: 340px;
     border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--card-edge);

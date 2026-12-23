@@ -403,7 +403,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
               <>
                 {/* Peter, 18 Dec 2026 12:02: pictures of the place first, then what the place is, then our routes and what
                     they pass. The big photo above is the goal's; these are the places around it. */}
-                {/* On a computer these photos sit on the right, under the planner card (data-side-photos). */}
+                {/* On a computer: at most two, filling the left half's width; one is smaller and centred (Peter, 23 Dec 2026). */}
                 <div data-intro-photos>
                   <SightPhotos sights={sights} lang={lang} />
                 </div>
@@ -508,6 +508,8 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             walk={{ points: trip.path.map(([lon, lat]) => [+lat.toFixed(5), +lon.toFixed(5)]), loop: trip.route === "okruh" }}
           />
 
+          {/* Other trips and links: under the planner card on the right on a computer (Peter, 23 Dec 2026 evening). */}
+          <div data-trip-more className="contents">
           <NearbyTrips lang={lang} items={nearby} walks={nearbyWalks} offered={lang === "en" ? await englishTripsAhead() : undefined} />
 
           {town && (
@@ -541,6 +543,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
           >
             {tr(lang, "Nesedí tu niečo? Nahlásiť chybu")}
           </Link>
+          </div>
 
           <SiteFooter sunk />
         </div>
@@ -559,9 +562,6 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
               </div>
               <PlanStarter side routes={routes} at={Math.max(0, ownIndex)} walks={walks} facts={{ distanceM: trail.distance_m, ascentM: trail.ascent_m, walkMin: trail.duration_min }} />
-            </div>
-            <div data-side-photos className="hidden">
-              <SightPhotos sights={sights} lang={lang} />
             </div>
           </div>
         </div>
