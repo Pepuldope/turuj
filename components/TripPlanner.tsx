@@ -58,6 +58,7 @@ import type { LunchPick } from "@/components/StopsRow";
 import type { PauseAt, TripProfile } from "@/lib/tripProfile";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { tr } from "@/lib/lang";
+import { ParkingCloseUp } from "@/components/StepExtras";
 import type { Lang } from "@/lib/lang";
 import type { SavedTrail } from "@/lib/savedTrips";
 import { useLeave } from "@/lib/usePresence";
@@ -97,6 +98,8 @@ interface Props extends ShareInfo {
   dayMap?: ReactNode;
   /** The places on the way, with their "+" buttons (components/PoiList.tsx). */
   places?: ReactNode;
+  /** Computers only: where the places lie along the walk, under the list (components/StepExtras.tsx). */
+  placesStrip?: ReactNode;
   /** The trip has places on or near the walk that can be added as stops. */
   hasPlaces?: boolean;
   /** The GPX download, an action of the "Navigácia a zdieľanie" card. */
@@ -125,7 +128,7 @@ function meetingAt(date: string, hhmm: string): Date {
   return zonedDate(y, mo, d, h, mi);
 }
 
-export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
+export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, accessMap, placesMap, dayMap, places, placesStrip, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
   const { start } = useUserLocation();
   const { today, update, withKids } = useTripSettings();
   const t = useT();
@@ -626,6 +629,8 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           {accessMap}
           {transit ? <StopOptions /> : <ParkingOptions />}
           {transit && <TransitHandoff plan={plan} />}
+          {/* Computers only: the room under the step shows the picked car park close up (Peter, 23 Dec 2026). */}
+          {!transit && !walking && parking && <ParkingCloseUp parking={parking} from={start} roadMin={roadMin} />}
         </PlanStep>
 
         <PlanStep
@@ -667,6 +672,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           <div data-places-list className="flex flex-col">
             {places}
           </div>
+          {placesStrip}
         </PlanStep>
 
         <PlanStep id="when" n={whenN} title={t("Kedy")} icon="cal" warn={kedy.warn} summary={kedy.summary}>
