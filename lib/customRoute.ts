@@ -984,9 +984,8 @@ export function densify(d: PathData, piece = 50): PathData {
   return { ...d, nodes, edges };
 }
 
-/** Which path file serves a place (the preview carries Kamzík's area; Posed shares it). */
-export const PATH_FILES: Record<string, string> = { kamzik: "kamzik", posed: "kamzik" };
-
+/** Which path file serves a place: the weekly build writes one per main place (public/data/paths/<slug>.json,
+ * pipeline/pathmaps.py). A place with no paths has no file; the page then says the map could not load. */
 export function pathFileFor(placeSlug: string): string | null {
-  return PATH_FILES[placeSlug] ?? null;
+  return placeSlug || null;
 }
