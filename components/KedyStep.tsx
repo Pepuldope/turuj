@@ -189,11 +189,13 @@ function Sky({ kind, night, size, onNight = false }: { kind: SkyKind; night: boo
 }
 
 const WET_WORD: Record<"rain" | "snow" | "sleet", string> = { rain: "dážď", snow: "sneženie", sleet: "dážď so snehom" };
+/** The red label names what the forecast warns of: no "búrky" on a cold day of heavy rain (walk-through, 23 Dec 2026). */
+const STORM_WORD: Record<NonNullable<KedyCard["storm"]>, string> = { thunder: "búrky", heavyrain: "silný dážď", heavysnow: "husté sneženie" };
 
 /** "dážď so snehom na začiatku" / "sucho" / "sucho, po tme": the card's short weather phrase. */
 function phrase(c: KedyCard, t: T): string {
   const parts: string[] = [];
-  if (c.storm) parts.push(t("búrky alebo silný dážď"));
+  if (c.storm) parts.push(t(STORM_WORD[c.storm]));
   else if (c.wet) parts.push(c.wet.atStart ? t("{what} na začiatku", { what: t(WET_WORD[c.wet.kind]) }) : `${t(WET_WORD[c.wet.kind])} ${c.wet.when.replaceAll(":00", "").replace("–", "⁠–⁠")}`);
   else if (c.known) parts.push(t("sucho"));
   if (c.afterSunset) parts.push(t("po tme"));
@@ -203,7 +205,7 @@ function phrase(c: KedyCard, t: T): string {
 /** The consequence line of a card that is not the pick: the wet hours and when you would be home. Null when there is none. */
 function consequence(c: KedyCard, t: T): ReactNode | null {
   if (!c.wet && !c.storm && !c.afterSunset) return null;
-  const wet = c.storm ? t("búrky alebo silný dážď") : c.wet ? `${t(WET_WORD[c.wet.kind])} ${c.wet.when.replaceAll(":00", "").replace("–", "⁠–⁠")}` : null;
+  const wet = c.storm ? t(STORM_WORD[c.storm]) : c.wet ? `${t(WET_WORD[c.wet.kind])} ${c.wet.when.replaceAll(":00", "").replace("–", "⁠–⁠")}` : null;
   return (
     <>
       {wet}
