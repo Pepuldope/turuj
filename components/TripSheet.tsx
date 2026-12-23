@@ -34,6 +34,7 @@ import { TripFacts } from "@/components/TripFacts";
 import { TripMap } from "@/components/TripMap";
 import type { OtherRoute } from "@/components/TripMap";
 import { RoutesStep } from "@/components/RouteChoice";
+import { PlanStarter } from "@/components/PlanStarter";
 import { TripAccessProvider } from "@/components/TripAccess";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackEvent } from "@/components/TrackEvent";
@@ -398,6 +399,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             placesMap={detail.pois.length > 0 ? <StepMap key="places" {...mapProps} focus="places" /> : null}
             dayMap={<StepMap key="day" {...mapProps} focus="day" always joined />}
             places={<PoiList key="places-list" pois={detail.pois} slug={trail.slug} loop={trip.route === "okruh"} near={near} />}
+            starter={<PlanStarter key="plan-starter" routes={routes} at={Math.max(0, ownIndex)} walks={walks} facts={{ distanceM: trail.distance_m, ascentM: trail.ascent_m, walkMin: trail.duration_min }} />}
             intro={
               <>
                 {/* Peter, 18 Dec 2026 12:02: pictures of the place first, then what the place is, then our routes and what
@@ -551,8 +553,8 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             <div data-map-box className="relative min-h-0 flex-1">
               <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
             </div>
+            {/* The routes are picked in the card under the photo now (PlanStarter); the button stays here as the card follows the reading. */}
             <div data-intro-cta className="hidden flex-col gap-3 p-4">
-              {routes.length > 1 && <RouteLegend routes={routes} lang={lang} loopSuffix={LOOP_SUFFIX} full />}
               <PlanStartButton />
             </div>
           </div>

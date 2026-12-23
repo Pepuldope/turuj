@@ -80,6 +80,8 @@ interface Props extends ShareInfo {
   walk: WalkRoute;
   /** Top of the first card: the trail's facts and route choice. */
   intro?: ReactNode;
+  /** Above it, the first thing under the photo: pick a route and start planning (components/PlanStarter.tsx). */
+  starter?: ReactNode;
   /** After the plan card: the quiet "no closure data" note. */
   children?: ReactNode;
   /** Under the plan card, in the last card. */
@@ -125,7 +127,7 @@ function meetingAt(date: string, hhmm: string): Date {
   return zonedDate(y, mo, d, h, mi);
 }
 
-export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
+export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, starter, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
   const { start } = useUserLocation();
   const { today, update, withKids } = useTripSettings();
   const t = useT();
@@ -510,6 +512,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
 
   return (
     <div data-plan-root className="flex flex-col gap-5">
+      {starter}
       {/* The trip's facts: what it is, how others found it, a shorter way and closures. The choices are in the plan card below. */}
       <section data-plan-intro aria-label={t("Plán výletu")} className={part}>
         {intro}
