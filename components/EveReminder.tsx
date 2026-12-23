@@ -9,7 +9,7 @@ import type { EveJob } from "@/lib/eve";
 import { nativeNotifications, setNativeReminders } from "@/lib/nativeApp";
 import { EVE_NATIVE_AHEAD_MS, cancelEveOnPhone, plantEveOnPhone } from "@/lib/eveNative";
 import { weatherUrl } from "@/components/WeatherBlock";
-import { appleKind, buildIcs, googleCalendarUrl } from "@/lib/ics";
+import { buildIcs, googleCalendarUrl } from "@/lib/ics";
 import type { IcsTrip } from "@/lib/ics";
 import { track } from "@/lib/analytics";
 import { currentSub, lastPushError, post, subscribe, support } from "@/components/TrailReminders";
@@ -24,9 +24,9 @@ import { zonedDate } from "@/lib/zoned";
 // "Pridať do kalendára" for everyone. An iPhone outside the installed app has no web push, so it only
 // gets the calendar.
 
-/** A calendar button, small enough for the label and both buttons on one row at 360 px. */
-const compact =
-  "inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 text-sm font-semibold whitespace-nowrap hover:border-[var(--accent)]";
+/** The same buttons as soft pills, for the rows in the saved card on a phone. */
+const chip =
+  "inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-3 text-[13.5px] font-semibold whitespace-nowrap";
 
 type State = "idle" | "busy" | "denied" | "failed" | "noservice";
 
@@ -42,6 +42,8 @@ export function EveReminder({
   onChange,
   ask = false,
   onAsked,
+  rows = false,
+  noLater = false,
 }: {
   trip: SavedTrip;
   plan: DayPlan | null;
@@ -54,6 +56,10 @@ export function EveReminder({
   ask?: boolean;
   /** The question is answered (or there is nothing to ask). */
   onAsked?: () => void;
+  /** Rows inside the saved card on a phone's "Váš deň" (Peter's pick P1, 22 Dec 2026): no boxes of its own. */
+  rows?: boolean;
+  /** In the sheet after saving: no "Teraz nie", the sheet's own "Hotovo" closes it. */
+  noLater?: boolean;
 }) {
   const t = useT();
   const lang = useLang();
@@ -62,12 +68,10 @@ export function EveReminder({
   const [now] = useState(() => Date.now());
   const [test, setTest] = useState<string | null>(null);
   const [detail, setDetail] = useState("");
-  const [apple, setApple] = useState<"iphone" | "mac" | null>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setCan(support());
-    setApple(appleKind(navigator.userAgent, navigator.maxTouchPoints));
   }, []);
 
   /** Túruj itself can remind here: web push in a browser, or the iPhone app planning it on the phone. */
@@ -260,12 +264,13 @@ export function EveReminder({
         : state === "failed"
           ? t("Pripomienku sa teraz nepodarilo nastaviť. Skúste to znova alebo použite kalendár.")
           : null;
-  const calendarRow = (
-    // One row, even at 360 px: the label says what it is, the buttons only say where.
-    <div className="flex items-center gap-2">
-      <span className="min-w-0 flex-1 text-sm font-semibold">{t("Pridať do kalendára")}</span>
-      <button type="button" onClick={download} aria-label={apple ? t("Do Apple Kalendára") : t("Do iného kalendára (súbor .ics)")} className={compact}>
-        {apple ? "Apple" : t("Iný")}
+  // Apple first (the iPhone app), then Google, then any other calendar, the same everywhere (Peter, 22 Dec 2026).
+  // Apple and Iný both hand over the same .ics file: Apple's calendar opens it, others import it. Three equal
+  // buttons in a row, lined up with the label above them.
+  const calendarButtons = (
+    <div className="grid grid-cols-3 gap-2">
+      <button type="button" onClick={download} aria-label={t("Do Apple Kalendára")} className={chip}>
+        Apple
       </button>
       <a
         // Built from the saved day and time on every render (this card only exists in the browser, after a save),
@@ -275,17 +280,26 @@ export function EveReminder({
         rel="noopener"
         aria-label={t("Do Google Kalendára")}
         onClick={() => track("ics_download", { trail: trip.slug, to: "google" })}
-        className={compact}
+        className={chip}
       >
         Google
       </a>
+      <button type="button" onClick={download} aria-label={t("Do iného kalendára (súbor .ics)")} className={chip}>
+        {t("Iný")}
+      </button>
+    </div>
+  );
+  const calendarRow = (
+    <div className="flex flex-col gap-2">
+      <span className="text-sm font-semibold">{t("Pridať do kalendára")}</span>
+      {calendarButtons}
     </div>
   );
 
   // The question in the green box right after saving (Peter, 18 Nov). Where Túruj can send the reminder: one big
   // button; where it can't (an iPhone outside the installed app, a day too near or too far): the calendar instead.
   if (ask) {
-    const later = (
+    const later = noLater ? null : (
       <button type="button" onClick={onAsked} className="min-h-10 px-2 text-sm underline">
         {t("Teraz nie")}
       </button>
@@ -293,12 +307,15 @@ export function EveReminder({
     // Already on (this device allowed notifications before): say so, with the way out.
     if (on)
       return (
+        <div className="flex flex-col gap-3">
         <p>
           {t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.")}{" "}
           <button type="button" disabled={state === "busy"} onClick={() => void toggle().then(() => onAsked?.())} className="underline">
             {t("Zrušiť pripomienku")}
           </button>
         </p>
+        {calendarRow}
+        </div>
       );
     if (showSwitch)
       return (
@@ -317,12 +334,9 @@ export function EveReminder({
             </button>
             {later}
           </div>
-          {warning && (
-            <>
-              <p className="flex items-start gap-1.5 text-xs text-[var(--warn)]"><UiIcon name="warn" size={14} className="mt-px" /><span>{warning}</span></p>
-              {calendarRow}
-            </>
-          )}
+          {warning && <p className="flex items-start gap-1.5 text-xs text-[var(--warn)]"><UiIcon name="warn" size={14} className="mt-px" /><span>{warning}</span></p>}
+          {/* The calendar too, not only when the reminder fails (Peter, 22 Dec 2026: "add it to calendar AND add notification"). */}
+          <div className="mt-1 border-t border-[var(--border)] pt-3">{calendarRow}</div>
         </div>
       );
     return (
@@ -332,6 +346,63 @@ export function EveReminder({
         {calendarRow}
         <div>{later}</div>
       </div>
+    );
+  }
+
+  if (rows) {
+    const toggleKnob = (lit: boolean) => (
+      <span aria-hidden className={`relative h-6 w-10 shrink-0 rounded-full ${lit ? "bg-[var(--accent)]" : "bg-[var(--muted)]"}`}>
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-[var(--card-bg)] transition-all motion-reduce:transition-none ${lit ? "left-[18px]" : "left-0.5"}`} />
+      </span>
+    );
+    const rowCls = "flex w-full min-h-14 items-center gap-3 px-3.5 py-2.5 text-left";
+    return (
+      <>
+        {showSwitch && (
+          <div>
+            <button type="button" role="switch" aria-checked={on} onClick={toggle} disabled={state === "busy"} className={`${rowCls} disabled:opacity-60`}>
+              <UiIcon name="cal" size={18} className="shrink-0 text-[var(--muted)]" />
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block text-[15px] font-semibold">{t("Pripomenúť večer pred výletom")}</span>
+                <span className="block text-[13px] text-[var(--muted)]">{t("o 19:00 počasie a kedy vyraziť")}</span>
+              </span>
+              {toggleKnob(on)}
+            </button>
+            {warning && (
+              <p className="flex items-start gap-1.5 px-3.5 pb-2.5 text-xs text-[var(--warn)]">
+                <UiIcon name="warn" size={14} className="mt-px" />
+                <span>{warning}</span>
+              </p>
+            )}
+            {testing && on && (
+              <button type="button" onClick={sendTest} className="mx-3.5 mb-2.5 text-xs underline">
+                {t("Poslať skúšobnú pripomienku teraz")}
+              </button>
+            )}
+            {test && <p className="px-3.5 pb-2.5 text-xs text-[var(--muted)]">{test}</p>}
+          </div>
+        )}
+        {offReason && (
+          <button type="button" role="switch" aria-checked={false} aria-disabled disabled className={`${rowCls} text-[var(--muted)]`}>
+            <UiIcon name="cal" size={18} className="shrink-0" />
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block text-[15px] font-semibold">{t("Pripomenúť večer pred výletom")}</span>
+              <span className="block text-[13px]">{offReason}</span>
+            </span>
+            <span className="opacity-60">{toggleKnob(false)}</span>
+          </button>
+        )}
+        <div className="flex items-start gap-3 px-3.5 py-3">
+          <UiIcon name="cal" size={18} className="mt-px shrink-0 text-[var(--muted)]" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[15px] leading-tight font-semibold">{t("Pridať do kalendára")}</p>
+            <div className="mt-2.5">{calendarButtons}</div>
+          </div>
+        </div>
+        {can === "iphone-browser" && (
+          <p className="px-3.5 py-2.5 text-xs text-[var(--muted)]">{t("Na iPhone príde pripomienka z kalendára. Upozornenia od Túruja fungujú po pridaní na plochu.")}</p>
+        )}
+      </>
     );
   }
 

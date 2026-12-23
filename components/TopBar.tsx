@@ -144,7 +144,10 @@ export function TopBar() {
       // Everything at the top moves with the bar's easing: a little overshoot coming in, plain going away.
       root.dataset.dock = visible ? "in" : "out";
       root.style.setProperty("--dock-ease", visible ? EASE_IN : EASE_OUT);
-      document.documentElement.style.setProperty("--topbar", phone.matches && visible ? `calc(${BAR_PX}px + env(safe-area-inset-top))` : "0px");
+      // Hidden, the bar still leaves the strip behind the clock: the iPhone app runs edge to edge, and the start
+      // reminder and the search row slid up under the clock and battery (Peter, 22 Dec 2026). Safari's inset is 0.
+      const top = visible ? `calc(${BAR_PX}px + env(safe-area-inset-top))` : "env(safe-area-inset-top)";
+      document.documentElement.style.setProperty("--topbar", phone.matches ? top : "0px");
       dockMoved();
     };
     apply();
