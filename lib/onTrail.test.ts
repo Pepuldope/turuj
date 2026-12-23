@@ -51,6 +51,12 @@ describe("onTrail", () => {
     expect(locate(walk, at(50, 0.003), null).offRoute).toBe(true); // ~220 m
   });
 
+  it("is far off the route only past a kilometre, when times along it mean nothing", () => {
+    expect(locate(walk, at(50, 0.003), null).farOff).toBe(false); // ~220 m
+    expect(locate(walk, at(50, 0.02), null).farOff).toBe(true); // ~1.5 km
+    expect(locate(walk, at(50, 1.8), null).farOff).toBe(true); // ~130 km, at home
+  });
+
   it("times the rest and the latest arrival at the goal", () => {
     const pos = locate(walk, at(50), null);
     const now = new Date("2026-10-29T12:00:00Z");

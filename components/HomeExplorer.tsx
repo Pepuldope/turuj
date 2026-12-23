@@ -62,6 +62,9 @@ interface Props {
   trails: TrailDetail[];
   /** Towns that get the "Výlety okolo …" button (lib/townTrips.ts). */
   knownTowns: string[];
+  /** The day the page was built (Slovak time). Until the browser knows today, the known-trips title uses its month, so the
+   * server's page and the first browser render agree (night test 23 Dec 2026: "na december" against "na január" was React error 418). */
+  builtOn: string;
 }
 
 /** Cards shown at first, and added by each "Ukázať ďalšie". */
@@ -250,7 +253,7 @@ function fitsDay(i: TripCardItem): boolean {
   return !i.closed && (!i.fit || i.fit.status === "fits");
 }
 
-export function HomeExplorer({ trails: initial, knownTowns }: Props) {
+export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
   const trails = useAllTrails(initial);
   // Back on the list: stops added on a trip page don't follow into the next one.
   useEffect(() => clearAllStops(), []);
@@ -1299,7 +1302,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
 
         {/* Known trips on the first phone screen, above the search (C155). Hidden while searching. */}
         {words.length === 0 && (
-          <KnownTripsStrip items={listedAll} month={Number((date ?? isoDate(new Date())).slice(5, 7))} hasStart={!!start} transit={transit} />
+          <KnownTripsStrip items={listedAll} month={Number((date ?? today ?? builtOn).slice(5, 7))} hasStart={!!start} transit={transit} />
         )}
 
         <TownButton start={start} knownTowns={knownTowns} />

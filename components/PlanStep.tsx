@@ -878,7 +878,9 @@ export function StepMap({
   always?: boolean;
   /** The map is the top of a joined block: no border or rounding of its own. */
   joined?: boolean;
-  /** The trip page's own map on phones (Peter, 18 Dec 2026: all routes in colour, something to look at): no pull tab. */
+  /** The trip page's own map on phones (Peter, 18 Dec 2026: all routes in colour, something to look at): no pull tab.
+      It stands still (Peter, 23 Dec 2026: "we don't want people touching that one"): no drag, zoom, taps or full screen,
+      and a finger on it scrolls the page. */
   plain?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -907,11 +909,11 @@ export function StepMap({
     <div data-step-map={always || plain ? undefined : ""} className={always ? "contents" : "shrink-0 lg:hidden"}>
       <div
         ref={ref}
-        inert={always && wide}
+        inert={(always && wide) || plain}
         onPointerDownCapture={always || plain ? undefined : growMap}
-        className={always ? "day-map-static h-[200px] shrink-0" : plain ? "h-[62vw] max-h-[360px] shrink-0" : "step-map-box h-[170px] shrink-0"}
+        className={always ? "day-map-static h-[200px] shrink-0" : plain ? "pointer-events-none h-[62vw] max-h-[360px] shrink-0 select-none" : "step-map-box h-[170px] shrink-0"}
       >
-        {near ? <PhoneTripMap {...props} compact joined={joined} allColours={plain} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
+        {near ? <PhoneTripMap {...props} compact joined={joined} allColours={plain} still={plain} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
       </div>
       {!always && !plain && <PullTab />}
     </div>
@@ -1193,6 +1195,8 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   return createPortal(
     <>
       <div ref={head} className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--background)] pt-[env(safe-area-inset-top)] lg:hidden">
+        {/* The trip page's h1 is hidden on a step page: screen readers still get one heading to start from (night test 23 Dec 2026). */}
+        <h1 className="sr-only">{name}</h1>
         <div className="flex items-center gap-2.5 px-3 pt-2 pb-1">
           {/* Back to all trips (Peter, 18 Dec 2026): "Späť" is in the bottom bar, two back buttons were one too many. */}
           <LangLink
@@ -1224,13 +1228,17 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
               const ok = !cur && (!!done[id] || i < at);
               const bar = BAR[id] ?? { short: api.steps[i]?.title ?? "", icon: "dot" as UiIconName };
               const title = id === "result" ? t("Váš deň") : api.steps[i]?.title;
+              // The name starts with the word on screen ("Cesta: Ako pôjdete"), so voice control finds the step by what
+              // it shows (WCAG 2.5.3; axe night test 22 Dec 2026), and a screen reader still hears the full step title.
+              const short = t(bar.short);
+              const label = !title || title === short ? short : `${short}: ${title}`;
               return (
                 <li key={id} className="flex justify-center">
                   <button
                     type="button"
                     onClick={() => onPage(id)}
                     aria-current={cur ? "step" : undefined}
-                    aria-label={title}
+                    aria-label={label}
                     className="flex min-h-[50px] cursor-pointer flex-col items-center gap-1"
                   >
                     <span
@@ -1238,7 +1246,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
                     >
                       <UiIcon name={ok ? "check" : bar.icon} size={ok ? 14 : 17} />
                     </span>
-                    <span className={`text-[11.5px] whitespace-nowrap ${cur ? "font-extrabold text-[var(--foreground)]" : "font-semibold text-[var(--muted)]"}`}>{t(bar.short)}</span>
+                    <span className={`text-[11.5px] whitespace-nowrap ${cur ? "font-extrabold text-[var(--foreground)]" : "font-semibold text-[var(--muted)]"}`}>{short}</span>
                   </button>
                 </li>
               );
