@@ -197,6 +197,12 @@ trips:
   # route when the hike takes own_parking_main_min or more. Empty the list to turn it off.
   own_parking_main_kinds: [hrad, jaskyna]
   own_parking_main_min: 120
+  # A small sight (not a peak, hut or gorge) whose every hike takes lone_sight_min or more: its short visit from a car
+  # park (up to far_walk_max_m away, see far_sight_min) is the main route (Peter 23 Dec 2026, trip audit A).
+  lone_sight_min: 240
+  # A main route to a peak, viewpoint or castle starting this much above it gives way to a start below, when one
+  # takes at most 2x (+2 h) as long; with none the place keeps it (Peter 23 Dec 2026, trip audit B).
+  start_above_goal_m: 100
   twin_route_m: 30
   twin_route_share: 0.7
   # park near the top and walk round it ("Prechádzka hore", C269): a loop from a car park at most
@@ -310,6 +316,12 @@ include:
   # Posed stays a trip of its own though its walk round the top is Kamzík's (same car park): people search for
   # both (Peter 19 Dec 2026).
   - {osm: node/1305153405, kind: vyhliadka, name: Posed}
+  # Trip audit 22 Dec 2026, Peter 23 Dec "go ahead": the best-known show caves no marked trail reaches, and the most
+  # visited castle in the country (in Bojnice town, like Bratislavský hrad). snap_any: the goal may sit by a plain path
+  # or road. Their own car park's short visit is the main route (own_parking_main_kinds).
+  - {osm: node/5157721740, kind: jaskyna, name: Demänovská ľadová jaskyňa, limits: {snap_any: true, min_marked_share: 0.2, min_round_trip_m: 1000}}
+  - {osm: node/35608658, kind: jaskyna, name: Važecká jaskyňa, limits: {snap_any: true, allow_city: true, min_marked_share: 0, min_round_trip_m: 500}}
+  - {osm: way/117683843, kind: hrad, name: Bojnický zámok, limits: {snap_any: true, allow_city: true, min_ascent_m: 0, min_marked_share: 0, min_round_trip_m: 500}}
 
 # Per-place trip limits for places found automatically (keyed by the goal's OSM id); `include:` entries use their own `limits:`.
 # The whole walk the page shows (trail + 2 x the walk from the car park or stop) must fit max_duration_min.
@@ -392,6 +404,9 @@ watch:
   - Veľký Choč
   - Kľak
   - Klak
+  - Krásna Hôrka
+  - Hrad Krásna Hôrka
+  - Bojnický zámok
   - Sitno
   - Kamzík
   - Devínska Kobyla
