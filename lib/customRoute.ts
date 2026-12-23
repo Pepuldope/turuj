@@ -22,9 +22,11 @@ export interface PathData {
   /** Places: kind, name, x, y, popularity, 1 = well known (always shown) */
   pts: { k: string; n: string; x: number; y: number; p: number; m: number }[];
   /** Public car parks round the place (name, spaces when known), for the first step. */
-  parks?: { n: string | null; x: number; y: number; cap: number | null; fee: string | null }[];
+  parks?: { n: string | null; x: number; y: number; cap: number | null; fee: string | null; at?: [number, number]; min?: number }[];
   /** Bus and tram stops round the place. */
-  stops?: { n: string; x: number; y: number; tram: boolean; train?: boolean }[];
+  stops?: { n: string; x: number; y: number; tram: boolean; train?: boolean; at?: [number, number]; min?: number }[];
+  // parks and stops from pipeline/pathmaps.py: `at` = where they meet the path map when over 30 m off (a big car park
+  // drawn as an area), `min` = walking minutes from there to the goal, the quickest way.
   /** Closure rule id (data/closure-rules.json) -> the edges it covers (built for every place by pipeline/pathmaps.py). */
   closures?: Record<string, number[]>;
 }
@@ -82,6 +84,9 @@ const ALPINE_FACTOR = 3;
 /** The cheapest a metre can cost (a marked path): the search's straight-line estimate. */
 const MIN_COST_PER_M = 0.9;
 const TRIES = 50;
+/** Maps bigger than this many nodes (after splitting) get fewer bent tries, so a tap stays under ~1 s on a phone. */
+const TRIES_NODES = 6000;
+const MIN_TRIES = 15;
 
 /** A binary min-heap of (cost, node) in typed arrays: the route maker runs hundreds of searches a pick (phone time). */
 class Heap {
@@ -599,6 +604,14 @@ export class PathPlanner {
       const k = order.join(",");
       if (tried.has(k)) return;
       tried.add(k);
+      // No walk is shorter than the straight lines between its points, and the score is at best minus its minutes
+      // plus 3 for roundness: an order that can't beat the best so far is not walked (same result, far fewer searches).
+      if (!target && best) {
+        let crow = 0;
+        let at = P;
+        for (const n of [...order, this.park]) { crow += Math.hypot(N[n][0] - at[0], N[n][1] - at[1]); at = N[n]; }
+        if (-((crow / 1000) * 15) + 3 + 2.5 < bs) return;
+      }
       // The points alone are joined every way; bent variants only the usual way (time on a phone).
       for (const [fresh, soft] of bends.length ? STYLES.slice(0, 1) : STYLES) {
         const w = this.walk(order, true, undefined, fresh, soft);
@@ -609,7 +622,8 @@ export class PathPlanner {
     };
     tryOne([], false);
     tryOne([], true);
-    for (let t = 0; t < TRIES; t++) {
+    const tries = Math.max(MIN_TRIES, Math.min(TRIES, Math.round((TRIES * TRIES_NODES) / N.length)));
+    for (let t = 0; t < tries; t++) {
       const nb = 1 + Math.floor(rand() * 3);
       const b: number[] = [];
       for (let j = 0; j < nb && pool.length; j++) b.push(pool[Math.floor(rand() * pool.length)]);
