@@ -36,6 +36,7 @@ describe("holiday block", () => {
     expect(fitsHoliday({ ...ok, carMin: 50 })).toBe(false);
     expect(fitsHoliday({ ...ok, maxEleM: 1200 })).toBe(false);
     expect(fitsHoliday({ ...ok, kind: "roklina" })).toBe(false);
+    expect(fitsHoliday({ ...ok, kind: "jaskyna" })).toBe(false);
     expect(fitsHoliday({ ...ok, hasClosure: true })).toBe(false);
   });
 });

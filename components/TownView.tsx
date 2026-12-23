@@ -161,7 +161,7 @@ export async function TownView({ id, lang }: { id: string; lang: Lang }) {
               </span>
               <span>
                 {tr(lang, "Čas „vyrazte do“ ráta cestu autom {from} a túru detským tempom tak, aby ste boli dole pol hodiny pred západom slnka.", { from: townFrom(lang, town.id, town.name) })}{" "}
-                {tr(lang, "Bez známej uzávery k {date}, stav chodníka neoverený. Hrady a jaskyne môžu mať cez sviatky zatvorené, overte si ich.", { date: dayMonthOf(todayMonthDay(), lang) })}
+                {tr(lang, "Bez známej uzávery k {date}, stav chodníka neoverený. Hrady môžu mať cez sviatky zatvorené, overte si ich.", { date: dayMonthOf(todayMonthDay(), lang) })}
               </span>
             </p>
           </section>

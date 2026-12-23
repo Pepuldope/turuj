@@ -869,7 +869,7 @@ export const EN: Record<string, string> = {
   "Slnko zapadá o": "Sunset is at",
   "Dni sú krátke, z túry buďte dole ešte za svetla.": "The days are short, so finish the hike while it's still light.",
   "Čas „vyrazte do“ ráta cestu autom {from} a túru detským tempom tak, aby ste boli dole pol hodiny pred západom slnka.": "“Leave by” counts the drive {from} and the hike at a child's pace, so you're down half an hour before sunset.",
-  "Bez známej uzávery k {date}, stav chodníka neoverený. Hrady a jaskyne môžu mať cez sviatky zatvorené, overte si ich.": "No known closure as of {date}; trail status not checked. Castles and caves may be closed over the holidays, so check before you go.",
+  "Bez známej uzávery k {date}, stav chodníka neoverený. Hrady môžu mať cez sviatky zatvorené, overte si ich.": "No known closure as of {date}; trail status not checked. Castles may be closed over the holidays, so check before you go.",
 
   // Trip page
   "{name} – výlet {from}: túra, parkovanie": "{name} – day trip {from}: hike, parking",

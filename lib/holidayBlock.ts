@@ -21,8 +21,9 @@ export const HOLIDAY_SUN_DAY = "12-24";
 const MAX_WALK_MIN = 90;
 const MAX_DRIVE_MIN = 45;
 const MAX_ELE_M = 1000;
-/** Gorges have ladders and ice in winter: not a pick for kids at Christmas, however short. */
-const NOT_IN_WINTER: DestinationKind[] = ["roklina"];
+/** Gorges have ladders and ice in winter, and bats sleep in caves until spring (coordinator for Peter, 23 Dec 2026):
+ *  neither is a pick for kids at Christmas, however short. */
+const NOT_IN_WINTER: DestinationKind[] = ["roklina", "jaskyna"];
 
 export const HOLIDAY_TILES = 5;
 /** Fewer fitting trips than this and the town gets no block. */
