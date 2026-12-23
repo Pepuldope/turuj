@@ -302,7 +302,7 @@ export function CustomRoute({
     return () => {
       live = false;
     };
-  }, [file]);
+  }, [file]); // eslint-disable-line react-hooks/exhaustive-deps -- the rules come once from the server page
 
   const goalXY = useMemo(() => (planner ? planner.toXY(goal.lat, goal.lon) : ([0, 0] as [number, number])), [planner, goal.lat, goal.lon]);
 
@@ -313,7 +313,13 @@ export function CustomRoute({
     const [gx, gy] = goalXY;
     for (const p of planner.d.parks ?? []) out.car.push({ name: p.n, x: p.x, y: p.y, cap: p.cap, fee: p.fee, tram: false, far: Math.hypot(p.x - gx, p.y - gy), min: p.min ?? null });
     for (const s of planner.d.stops ?? []) out.bus.push({ name: s.n, x: s.x, y: s.y, cap: null, tram: s.tram, far: Math.hypot(s.x - gx, s.y - gy), min: s.min ?? null });
-    for (const m of ["car", "bus"] as Mode[]) out[m] = out[m].filter((s) => s.far <= START_MAX_M).sort((a, b) => a.far - b.far);
+    // Round a mountain goal the car parks are far below (Ostrý Roháč: Zverovka 6 km off): then the nearest the path map
+    // lists (it keeps those by the trip's routes), so the page never says there is none when the routes have one.
+    for (const m of ["car", "bus"] as Mode[]) {
+      const all = out[m].sort((a, b) => a.far - b.far);
+      const near = all.filter((s) => s.far <= START_MAX_M);
+      out[m] = near.length >= 2 ? near : all.slice(0, Math.max(near.length, 6));
+    }
     // Walking time to the goal (Peter, 23 Dec 2026) where the path file doesn't carry it; the list then goes by it.
     const goalNode = planner.nearest(gx, gy);
     for (const m of ["car", "bus"] as Mode[]) {
@@ -1079,6 +1085,16 @@ export function CustomRoute({
 
   // What the overview tells besides the numbers (Peter, 23 Dec 2026: "too barren"): when you reach each point, what
   // else is right by the route (food, water, shelter, views), what you walk on, and how hard it is.
+  // Picked places behind a closure in force (TANAP's winter closure...): the route stops short of them, and says so.
+  const blocked = useMemo(
+    () => (planner ? vias.filter((v) => v.pt !== undefined && planner.closedAt(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y)).map((v) => planner.d.pts[v.pt!].n || t("bod na mape")) : []),
+    [planner, vias, t],
+  );
+  const blockedNote = blocked.length > 0 && (
+    <p role="note" className="rounded-lg border border-[#b3261e]/40 bg-[#b3261e]/5 px-3 py-2 text-sm leading-snug">
+      <strong>{t("Za uzáverou: {names}.", { names: blocked.join(", ") })}</strong> {t("Uzavretými úsekmi trasa nevedie, preto končí pred nimi.")}
+    </p>
+  );
   const facts = useMemo(() => {
     if (step === "start" || !walk || !planner) return null;
     const L = walk.line;
@@ -1171,6 +1187,7 @@ export function CustomRoute({
               {walk.steps > 0 && ` ${t("Na trase sú schody alebo rebríky.")}`}
             </p>
           )}
+          {blockedNote}
           {(marked.length > 0 || unmarked > 50) && (
             <div className="flex flex-wrap gap-1.5">
               {marked.map((k) => (
@@ -1376,6 +1393,7 @@ export function CustomRoute({
                         {km(walk.len, lang)} km · ↑ {walk.up} m · {closed ? t("okruh") : t("bez návratu na štart")}
                       </span>
                     </div>
+                    {blockedNote}
                     {facts && walk.profile.length > 1 && (
                       <div className="-mx-4 overflow-hidden border-y border-[var(--border)]">
                         <HeightDial
