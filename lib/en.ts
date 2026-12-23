@@ -417,6 +417,8 @@ export const EN: Record<string, string> = {
   "Zastávky pri trase": "Stops along the route",
   "Tam": "There",
   "Späť": "Back",
+  "Posunúť doľava": "Scroll left",
+  "Posunúť doprava": "Scroll right",
   "Tam aj späť": "Both ways",
   "Ktorým smerom:": "Which way:",
   "cestou tam": "on the way there",

@@ -513,10 +513,11 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
 
       {sheet &&
         createPortal(
-          <div className="fixed inset-0 z-[70] flex flex-col justify-end" role="dialog" aria-modal="true" aria-labelledby="saved-sheet-title">
+          <div className="fixed inset-0 z-[70] flex flex-col justify-end lg:items-center lg:justify-center" role="dialog" aria-modal="true" aria-labelledby="saved-sheet-title">
             <div className="absolute inset-0 bg-black/50" onClick={closeSheet} />
-            <div ref={panel} tabIndex={-1} className="relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] outline-none border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
-              <span aria-hidden="true" className="h-1.5 w-10 self-center rounded-full bg-[var(--border)]" />
+            <div ref={panel} tabIndex={-1} className="relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] outline-none border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)] lg:w-[480px] lg:rounded-[22px] lg:border lg:p-5">
+              {/* A computer gets a box in the middle (since 23 Dec 2026 its plan is the phone's pages too): no grab bar there. */}
+              <span aria-hidden="true" className="h-1.5 w-10 self-center rounded-full bg-[var(--border)] lg:hidden" />
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">
                   <UiIcon name="check" size={20} />

@@ -293,13 +293,23 @@ function edgePad(map: MlMap) {
   const el = map.getContainer();
   const w = el.clientWidth;
   const h = el.clientHeight;
-  if (w >= 640) return FIT_PADDING;
+  // The computer's intro card (400 x 340) has no button over its top: even margins.
+  if (w >= 640 || (w >= 340 && h >= 300)) return FIT_PADDING;
   // A phone's small map: thin margins, but the top clears the "Celá mapa" button, which covered the top of the trip
   // (Peter, 16 Dec 2026).
   return { top: Math.min(52, Math.floor(h / 4)), bottom: Math.min(16, Math.floor(h / 10)), left: 14, right: 14 };
 }
 
+/** Size the map's canvas to its box if they differ. A fit made on a stale size frames the wrong area: the computer's
+ * map moves between the intro card and the full pane, and the route sat in a corner (Peter, 23 Dec 2026). */
+function syncSize(map: MlMap) {
+  const el = map.getContainer();
+  const c = map.getCanvas();
+  if (Math.abs(c.clientWidth - el.clientWidth) > 1 || Math.abs(c.clientHeight - el.clientHeight) > 1) map.resize();
+}
+
 function fit(map: MlMap, b: BBox, duration = 0, padding: FitPadding = FIT_PADDING) {
+  syncSize(map);
   if (padding === FIT_PADDING) padding = edgePad(map);
   map.fitBounds(
     [
@@ -321,6 +331,7 @@ const CENTRE_MAX_ZOOM = 16;
  * (the step's default view).
  */
 function centreOn(map: MlMap, item: LatLng, context: LatLng | undefined, floor: BBox | null, duration: number) {
+  syncSize(map);
   let zoom = CENTRE_MAX_ZOOM;
   if (context) {
     const lons = [context.lon, 2 * item.lon - context.lon];
