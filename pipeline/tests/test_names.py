@@ -111,3 +111,18 @@ def test_gorges_do_not_hide_other_goals():
 
 def test_valley_named_like_a_locality_keeps_its_name():
     assert names.normalize("Tichá dolina", "roklina", {"ticha dolina"}) == "Tichá dolina"
+
+
+def test_third_namesake_never_named_after_the_catch_all_region():
+    # Trip audit 22 Dec 2026: "Okrúhlica (Ďalšie miesta na Slovensku)" when "Okrúhlica (Zázrivá)" was taken.
+    p = places(("Zázrivá", 49.30, 19.16, "village"))
+    trips = [trip("okruhlica", "Okrúhlica", "vrchol", 49.31, 19.12, 60, region="Ďalšie miesta na Slovensku", ele=1100),
+             trip("okruhlica-2", "Okrúhlica", "vrchol", 49.32, 19.16, 30, region="Ďalšie miesta na Slovensku", ele=1076),
+             trip("okruhlica-3", "Okrúhlica", "vrchol", 49.32, 19.20, 20, region="Ďalšie miesta na Slovensku", ele=1180)]
+    for t in trips:
+        t["region"] = "dalsie"
+    kept, _ = names.tidy(trips, p)
+    by = {t["slug"]: t["name"] for t in kept}
+    assert by["okruhlica-2"] == "Okrúhlica (Zázrivá)"
+    assert by["okruhlica-3"] == "Okrúhlica (Zázrivá, 1180 m)"
+    assert not any("Ďalšie miesta" in n for n in by.values())
