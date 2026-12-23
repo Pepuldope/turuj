@@ -365,6 +365,12 @@ export function CustomRoute({
       m.on("load", () => {
         if (!m) return;
         hideBasePois(m);
+        // The base map's own footpaths and tracks (white dotted): every walkable one is drawn again by cr-paths, so
+        // only the ones the route may not use vanish, such as the Kamzík bike park trails, foot=no (Peter, 23 Dec 2026).
+        for (const layer of m.getStyle()?.layers ?? []) {
+          const src = (layer as { "source-layer"?: string })["source-layer"];
+          if (layer.type === "line" && src === "transportation" && /path|track|pedestrian|footway|cycleway/.test(layer.id)) m.setLayoutProperty(layer.id, "visibility", "none");
+        }
         for (const pair of pins) for (const p of pair) if (p && !m.hasImage(p.name)) m.addImage(p.name, p.img, { pixelRatio: 2 });
         const empty = { type: "FeatureCollection" as const, features: [] };
         for (const id of ["cr-route", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
