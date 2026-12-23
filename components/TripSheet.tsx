@@ -285,6 +285,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             {photo ? (
               <>
                 {/* Plain img, no cookies or referrer to Wikimedia (as on town tiles). */}
+                {/* text-transparent: when Wikimedia refuses the photo, its alt text drew over the iPhone clock (night test 23 Dec 2026); screen readers still read it. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photo.url}
@@ -296,7 +297,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                   referrerPolicy="no-referrer"
                   width={photo.w}
                   height={photo.h}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full object-cover text-transparent"
                 />
                 <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.25)_0%,rgba(0,0,0,0)_35%,rgba(0,0,0,.55)_100%)]" />
                 <a
@@ -483,7 +484,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 sunAt={sun}
                 walkMin={ownWalk?.min ?? trail.duration_min}
                 pois={detail.pois}
-                terrain={{ path: trip.path, marking_runs: trip.marking_runs, route: trip.route, ascent_m: trip.ascent_m, max_ele_m: trip.max_ele_m, difficulty: trail.difficulty, marked_share: trip.marked_share }}
+                terrain={{ path: trip.path, marking_runs: trip.marking_runs, route: trip.route, ascent_m: trip.ascent_m, max_ele_m: trip.max_ele_m, goal_ele_m: trip.destination.ele_m ?? null, difficulty: trail.difficulty, marked_share: trip.marked_share }}
                 familyFriendly={trail.family_friendly}
                 about={[] /* shown open at the top since 17 Dec 2026, not twice */}
                 region={trail.region_name}

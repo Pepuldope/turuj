@@ -1,3 +1,4 @@
+import { isoDate } from "@/lib/days";
 import { getAllTrails } from "@/lib/tripFiles";
 import { closedLast } from "@/lib/homeOrder";
 import { getKnownTownIds } from "@/lib/townTrips";
@@ -8,7 +9,7 @@ import { webApplicationLd } from "@/lib/appScreens";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
-const TITLE = "Where to go hiking today – a day trip planner for Slovakia";
+const TITLE = "Where to go hiking – day trips in Slovakia, back before dark";
 const DESCRIPTION =
   "Day trips to the mountains and nature in Slovakia: how long the drive takes, where to park, the latest time to set off and be back before dark.";
 
@@ -57,7 +58,7 @@ export default async function EnglishHome() {
           ],
         }}
       />
-      <HomeExplorer trails={trails} knownTowns={knownTowns} />
+      <HomeExplorer trails={trails} knownTowns={knownTowns} builtOn={isoDate(new Date())} />
       <Here label="Všetky výlety" translate />
     </>
   );

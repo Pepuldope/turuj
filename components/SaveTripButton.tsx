@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { UiIcon } from "@/components/UiIcon";
 import { APP_BAR_KEY } from "@/components/AppBar";
 import { useTripStops } from "@/lib/tripStops";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePlanSteps } from "@/components/PlanStep";
 import type { ReactNode } from "react";
@@ -306,7 +306,12 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
                 ? t("Ukladám mapu na cestu bez signálu… ({done}/{total})", { done: progress.done, total: progress.total })
                 : t("Ukladám…")
             : saved
-              ? t("Uložiť zmeny")
+              ? // Nothing changed, only the offline copy didn't finish: "Uložiť zmeny" read as if something was lost (night test 23 Dec 2026).
+                !changed && saved.offline !== "ok"
+                ? saved.offline === "none"
+                  ? t("Uložiť offline")
+                  : t("Skúsiť znova uložiť offline")
+                : t("Uložiť zmeny")
               : saving.movable && date
                 ? t("Uložiť aj na {date}", { date: shortDate(date, lang) })
                 : t("Uložiť výlet")}
@@ -357,6 +362,38 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
     saving.doneAskHeard();
     setHeld(null);
   };
+  // Keyboard and screen readers (night test 22 Dec 2026): focus goes into the sheet when it opens, Tab stays inside it,
+  // Escape closes it like a tap beside it, and focus goes back where it was.
+  const panel = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(closeSheet);
+  useEffect(() => {
+    closeRef.current = closeSheet;
+  });
+  useEffect(() => {
+    if (!sheet) return;
+    const back = document.activeElement as HTMLElement | null;
+    panel.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return closeRef.current();
+      if (e.key !== "Tab" || !panel.current) return;
+      const items = [...panel.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex='-1'])")];
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      back?.focus?.({ preventScroll: true });
+    };
+  }, [sheet]);
 
   return (
     <div className="flex flex-col gap-3">
@@ -478,7 +515,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
         createPortal(
           <div className="fixed inset-0 z-[70] flex flex-col justify-end" role="dialog" aria-modal="true" aria-labelledby="saved-sheet-title">
             <div className="absolute inset-0 bg-black/50" onClick={closeSheet} />
-            <div className="relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
+            <div ref={panel} tabIndex={-1} className="relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] outline-none border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
               <span aria-hidden="true" className="h-1.5 w-10 self-center rounded-full bg-[var(--border)]" />
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">

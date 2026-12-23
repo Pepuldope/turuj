@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FilterSpecification, GeoJSONSource, Map as MlMap, Marker, Popup, StyleSpecification } from "maplibre-gl";
 import type { BBox, LatLng } from "@/lib/types";
-import { MAP_STYLE_URL, mapIconScale, mapPixelRatio } from "@/lib/mapLayers";
+import { MAP_STYLE_URL, slovakLabels, mapIconScale, mapPixelRatio } from "@/lib/mapLayers";
 import { keepMapSharp } from "@/lib/mapSharp";
 import { onMapFocus, recentFocus } from "@/lib/mapFocus";
 import type { MapFocus } from "@/lib/mapFocus";
@@ -513,6 +513,7 @@ export function TrailMap({
         maxPitch: 0,
         pixelRatio: mapPixelRatio(),
       });
+      slovakLabels(map);
       keepMapSharp(map);
       let detachNetwork: (() => void) | null = null;
       let detachLimit: (() => void) | null = null;

@@ -196,6 +196,22 @@ const HOW_KEY = "turuj-visits-how";
 const EVENT = "turuj-visits";
 const EMPTY: Visit[] = [];
 
+/**
+ * A visit every page can draw: one broken entry (null, or without its place and route) took down Moje výlety, every
+ * trip page and the home page (night test, 22 Dec 2026). Such an entry is left out when read.
+ */
+export function isVisit(x: unknown): x is Visit {
+  if (typeof x !== "object" || x === null) return false;
+  const v = x as Record<string, unknown>;
+  return (
+    typeof v.id === "string" &&
+    typeof v.slug === "string" &&
+    typeof v.route === "string" &&
+    typeof v.name === "string" &&
+    (v.date === undefined || typeof v.date === "string")
+  );
+}
+
 let cachedRaw: string | null = null;
 let cachedList: Visit[] = EMPTY;
 
@@ -210,8 +226,8 @@ export function readVisits(): Visit[] {
   if (raw === cachedRaw) return cachedList;
   cachedRaw = raw;
   try {
-    const parsed = raw ? (JSON.parse(raw) as Visit[]) : EMPTY;
-    cachedList = Array.isArray(parsed) ? parsed : EMPTY;
+    const parsed = raw ? (JSON.parse(raw) as unknown) : EMPTY;
+    cachedList = Array.isArray(parsed) ? (parsed.every(isVisit) ? (parsed as Visit[]) : parsed.filter(isVisit)) : EMPTY;
   } catch {
     cachedList = EMPTY;
   }
