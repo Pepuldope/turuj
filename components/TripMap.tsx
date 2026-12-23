@@ -24,7 +24,7 @@ import { stopFor, useTripStops } from "@/lib/tripStops";
 import { focusOnMap, onMapFit } from "@/lib/mapFocus";
 import type { MapFit } from "@/lib/mapFocus";
 import { justPickedRoute, markRoutePicked } from "@/lib/planUi";
-import { setHoveredRoute, useHoveredRoute, useRouteStepOpen } from "@/lib/routeHover";
+import { setHoveredRoute, useHoveredRoute, usePlanInfo, useRouteStepOpen } from "@/lib/routeHover";
 import { NETWORK_ON } from "@/lib/trailNetwork";
 import { useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
@@ -244,6 +244,10 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   // (Peter, 17 Nov, C186: "I don't want a different route showing up when I'm just looking at the one I want to go on").
   // Shutting step 1 by its header asks the map for nothing new, so whether it is open is read too (Peter, 18 Nov).
   const routeStepOpen = useRouteStepOpen();
+  // The big map beside a computer's trip page (no focus of its own): every route in its colour while the trip's own
+  // page shows, like the phone's first map, since the colours are listed under it.
+  const planInfo = usePlanInfo();
+  const colourAll = allColours || (!focusProp && planInfo !== false);
   const routeHover = !day && (routesMap || (!focusProp && routeStepOpen !== false && (!asked || asked.focus === "routes")));
   const hoveredAny = useHoveredRoute();
   const hovered = routeHover ? hoveredAny : null;
@@ -283,9 +287,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
           ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "selected" }]
           : o.hoverOnly && !routesMap
             ? []
-            : [{ slug: o.slug, label: o.label, points: pts, color: allColours ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" }];
+            : [{ slug: o.slug, label: o.label, points: pts, color: colourAll ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" }];
       }),
-    [others, hovered, fullOthers, routesMap, allColours]
+    [others, hovered, fullOthers, routesMap, colourAll]
   );
   // Each marking sign sits on the drawn line: the trip's path and the GPX line differ by a few
   // metres, and a sign off the line looked lost (Peter, 2026-10-29). Found in walking order; a sign

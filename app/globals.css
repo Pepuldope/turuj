@@ -1338,9 +1338,16 @@ textarea::placeholder {
  * Phone plan pages (Peter, 16 Dec 2026, design PWcSG2AQc2niwvXaS1Qpw9): on a phone the plan is a set of pages, one
  * step each, between a fixed header with the step bar and a fixed Späť + Ďalej (components/PlanStep.tsx sets
  * data-plan-page on <html>, phones only). "info" is the trip's own page, the one search engines see; the steps follow.
- * Wide screens never get the attribute and keep the long page with the map beside it.
+ * Since 23 Dec 2026 computers get the pages too (Peter's picks A + A, design AGBpZnXXY1u8z43Lkj1RpY): the step column
+ * sits beside the big map, and the trip's own page is a wide page with the map as a card (the block after this one).
  */
 @media (max-width: 1023.98px) {
+  /* The site's bar stays on a computer: it floats over the map there, out of the step column's way. */
+  html[data-plan-page]:not([data-plan-page="info"]) [data-topbar] {
+    display: none !important;
+  }
+}
+@media all {
   html[data-plan-page] [data-trip-col] {
     padding-bottom: calc(var(--plan-foot-h, 80px) + 40px);
   }
@@ -1348,7 +1355,6 @@ textarea::placeholder {
   html[data-plan-page="info"] [data-plan-extra] {
     display: none;
   }
-  html[data-plan-page]:not([data-plan-page="info"]) [data-topbar],
   html[data-plan-page]:not([data-plan-page="info"]) [data-trip-col] > :not([data-plan-root]),
   html[data-plan-page]:not([data-plan-page="info"]) [data-plan-root] > :not(#vas-plan):not([data-plan-extra]):not([data-plan-intro]):not([data-plan-outro]),
   html[data-plan-page]:not([data-plan-page="info"]):not([data-plan-page="result"]) [data-plan-root] > [data-plan-intro],
@@ -1515,6 +1521,107 @@ textarea::placeholder {
   html[data-map-open] [data-plan-start],
   html[data-map-open] [data-step-current] [data-step-map] ~ * {
     visibility: hidden;
+  }
+}
+
+/*
+ * Computers (Peter's picks A + A, 23 Dec 2026, design AGBpZnXXY1u8z43Lkj1RpY).
+ * Step pages: the phone's step column on the left (header with the step bar, Späť + Ďalej at the bottom, both fixed to
+ * the column, components/PlanStep.tsx PagedChrome), the big map filling the rest of the screen. The window scrolls the
+ * column, as on a phone, so the steps' scroll code is the phone's.
+ * The trip's own page (also before the plan has started in the browser, so the first frame doesn't jump): a wide page,
+ * the photo across the top, the text on the left, the map as a card on the right with "Naplánovať výlet" under it.
+ */
+@media (min-width: 64rem) {
+  :root {
+    --plan-col-w: 500px;
+  }
+  html[data-plan-page]:not([data-plan-page="info"]) main[data-trip-main] {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  html[data-plan-page]:not([data-plan-page="info"]) [data-trip-col] {
+    width: var(--plan-col-w);
+    max-width: none;
+    min-height: 100dvh;
+    overflow: visible;
+    margin: 0;
+    background: var(--background);
+    border-right: 1px solid var(--border);
+  }
+  html[data-plan-page]:not([data-plan-page="info"]) [data-map-pane] {
+    position: fixed;
+    inset: 0 0 0 var(--plan-col-w);
+    height: auto;
+  }
+
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) main[data-trip-main] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    column-gap: 28px;
+    width: 100%;
+    max-width: 1304px;
+    height: auto;
+    margin: 0 auto;
+    padding: 80px 32px 0;
+    box-sizing: border-box;
+    overflow: visible;
+    /* The page's colour out to both edges of the window, past the centred grid. */
+    box-shadow: 0 0 0 100vmax var(--page-sunk);
+    clip-path: inset(0 -100vmax);
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] {
+    display: contents;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > * {
+    grid-column: 1;
+    margin-bottom: 20px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header {
+    grid-column: 1 / -1;
+    min-height: 340px;
+    margin: 0 0 24px;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header h1 {
+    font-size: 4rem;
+  }
+  /* A long name (TripSheet gives it the smaller size on phones) stays on two lines at most. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header h1.text-\[1\.85rem\] {
+    font-size: 2.75rem;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header > div:last-child {
+    padding: 0 32px 28px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > footer,
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > :last-child {
+    grid-column: 1 / -1;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-pane] {
+    grid-column: 2;
+    grid-row: 2 / span 20;
+    position: sticky;
+    top: 80px;
+    height: auto;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-card);
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-box] {
+    flex: none;
+    height: 340px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-intro-cta] {
+    display: flex;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) #vas-plan,
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-extra] {
+    display: none;
   }
 }
 

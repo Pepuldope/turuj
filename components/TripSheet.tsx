@@ -14,6 +14,7 @@ import { seasonOf } from "@/lib/season";
 import { SeasonScene } from "@/components/SeasonScene";
 import { PoiList } from "@/components/PoiList";
 import { StepMap } from "@/components/PlanStep";
+import { PlanStartButton } from "@/components/PlanStartButton";
 import { ShorterRouteHint } from "@/components/RouteRows";
 import { ClosureBanner } from "@/components/ClosureBanner";
 import { isIndexedVariant, variantHeading } from "@/lib/variantTitles";
@@ -276,7 +277,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
 
   return (
     <TripAccessProvider slug={trail.slug} parkingLots={parkingLots} transitStops={transitStops} trailStart={trailStart} trail={trailNumbers}>
-      <main className="flex flex-1 flex-col bg-[var(--page-sunk)] lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
+      <main data-trip-main className="flex flex-1 flex-col bg-[var(--page-sunk)] lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
         <JsonLd data={trailJsonLd(detail, photo, town, lang, about, lang === "en" ? describeTripEn(trip, detail) : null, loopBack ? null : updated, (trip as { name_osm?: string }).name_osm)} />
         <TrackEvent name="trip_open" data={{ trail: trail.slug }} />
         <TripSeenFlag />
@@ -540,8 +541,17 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
           <SiteFooter sunk />
         </div>
 
-        <div className="hidden lg:sticky lg:top-0 lg:block lg:h-dvh lg:flex-1 lg:border-l lg:border-[var(--border)]">
-          <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
+        {/* Computers (Peter's picks A + A, 23 Dec 2026, design AGBpZnXXY1u8z43Lkj1RpY): on the trip's own page the map is a
+            card beside the text, with the routes' colours and "Naplánovať výlet" under it; on a step page it fills the
+            screen beside the step column (app/globals.css, data-plan-page). */}
+        <div data-map-pane className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-1 lg:flex-col lg:border-l lg:border-[var(--border)]">
+          <div data-map-box className="relative min-h-0 flex-1">
+            <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
+          </div>
+          <div data-intro-cta className="hidden flex-col gap-3 p-4">
+            {routes.length > 1 && <RouteLegend routes={routes} lang={lang} loopSuffix={LOOP_SUFFIX} />}
+            <PlanStartButton />
+          </div>
         </div>
       </main>
     </TripAccessProvider>

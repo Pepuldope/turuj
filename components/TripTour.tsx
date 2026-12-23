@@ -13,7 +13,7 @@ import type { RouteBrief } from "@/lib/tripSchema";
 /*
  * The phone trip page's pictures between the text (Peter, 18 Dec 2026, design board "photos, text, map, text, sights"):
  * the routes' colours under the map, a strip of photos of places on the way, and "Na trase uvidíte" cards.
- * Phones only: the computer page stays as it was.
+ * Computers show the legend under their map card (TripSheet, since 23 Dec 2026).
  */
 
 /** Which colour on the map is which route: the same colours and order as the map (TripSheet `others`). */
@@ -23,7 +23,7 @@ export function RouteLegend({ routes, lang, loopSuffix }: { routes: RouteBrief[]
     .filter(({ r }) => !r.slug.endsWith(loopSuffix));
   if (rows.length < 2) return null;
   return (
-    <ul data-route-legend className="flex flex-wrap gap-x-3 gap-y-1 px-1 text-xs text-[var(--muted)] lg:hidden">
+    <ul data-route-legend className="flex flex-wrap gap-x-3 gap-y-1 px-1 text-xs text-[var(--muted)]">
       {rows.map(({ r, colour }) => (
         <li key={r.slug} className="flex items-center gap-1.5">
           <i aria-hidden className="h-1 w-4 rounded-full" style={{ background: colour }} />
