@@ -469,7 +469,8 @@ export function CustomRoute({
           paint: { "text-color": "#ffffff" },
         });
         m.on("click", (e) => tapRef.current(e));
-        for (const l of ["cr-pt", "cr-minor", "cr-via", "cr-start", "cr-group"]) {
+        // Paths too: a tap on one adds a point there.
+        for (const l of ["cr-pt", "cr-minor", "cr-via", "cr-start", "cr-group", "cr-paths", "cr-route"]) {
           m.on("mouseenter", l, () => m && (m.getCanvas().style.cursor = "pointer"));
           m.on("mouseleave", l, () => m && (m.getCanvas().style.cursor = ""));
         }
@@ -1094,7 +1095,7 @@ export function CustomRoute({
   return (
     <div
       data-custom-route
-      className="flex flex-col lg:h-dvh lg:flex-row lg:overflow-hidden lg:bg-[var(--page-sunk)]"
+      className="flex flex-col lg:h-dvh lg:flex-row lg:overflow-hidden lg:bg-[var(--page-sunk)] [&_a]:cursor-pointer [&_button:not(:disabled)]:cursor-pointer [&_button:disabled]:cursor-not-allowed"
     >
       {/* On a computer the trip page's layout (Peter, 23 Dec 2026): a 460 px column of step cards on the left that
           scrolls by itself, the map edge to edge on the right. On a phone the column melts away (display: contents)
