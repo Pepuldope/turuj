@@ -1137,6 +1137,7 @@ export const EN: Record<string, string> = {
   "Polohu sa nepodarilo zistiť. Skúste to znova pod holým nebom.": "Couldn't get your location. Try again under open sky.",
   "{done} z {total}": "{done} of {total}",
   "Ste asi {m} od trasy.": "You're about {m} off the route.",
+  "Čas do cieľa ukážeme, keď budete na trase.": "We'll show the time to the destination once you're on the route.",
   "Teraz {mark}": "Now {mark}",
   "O {m} ďalej {mark}": "In {m}, carry on {mark}",
   "Do konca bez zmeny značky": "Same marking to the end",

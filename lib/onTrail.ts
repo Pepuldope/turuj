@@ -9,6 +9,8 @@ import type { LatLng } from "@/lib/types";
 
 /** Further than this from the route, the visitor is off it (GPS in a forest is often 20-50 m out). */
 export const OFF_ROUTE_M = 150;
+/** Further than this from the route, times "to the goal" and the share walked mean nothing yet (night test 23 Dec 2026: 132.9 km away it still said "K cieľu asi 1 h 19"). */
+export const FAR_OFF_M = 1000;
 /** This close to the goal counts as having reached it: from here on we are on the way back. */
 export const AT_GOAL_M = 80;
 /** A fix this close to another stretch of the walk may be either: the one next in walking order wins. */
@@ -72,6 +74,8 @@ export interface OnTrail {
   /** Straight line from the fix to the route, metres. */
   offM: number;
   offRoute: boolean;
+  /** Too far from the route for times along it (FAR_OFF_M). */
+  farOff: boolean;
   doneM: number;
   totalM: number;
   /** Share of the walking time behind the visitor, 0..1. */
@@ -148,6 +152,7 @@ export function locate(walk: Walk, fix: LatLng, prevAt: number | null): OnTrail 
     snapped,
     offM: pick.d,
     offRoute: pick.d > OFF_ROUTE_M,
+    farOff: pick.d > FAR_OFF_M,
     doneM,
     totalM: walk.m[walk.m.length - 1],
     doneShare: hAt / totalH,
