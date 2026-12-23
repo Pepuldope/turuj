@@ -26,6 +26,8 @@ interface Start {
   tram: boolean;
   /** Straight line to the goal, m. */
   far: number;
+  /** Walking minutes to the goal, the quickest way (from the path file, or worked out here). */
+  min: number | null;
 }
 
 interface Via {
@@ -221,9 +223,19 @@ export function CustomRoute({
     const out: Record<Mode, Start[]> = { car: [], bus: [] };
     if (!planner) return out;
     const [gx, gy] = goalXY;
-    for (const p of planner.d.parks ?? []) out.car.push({ name: p.n, x: p.x, y: p.y, cap: p.cap, tram: false, far: Math.hypot(p.x - gx, p.y - gy) });
-    for (const s of planner.d.stops ?? []) out.bus.push({ name: s.n, x: s.x, y: s.y, cap: null, tram: s.tram, far: Math.hypot(s.x - gx, s.y - gy) });
+    for (const p of planner.d.parks ?? []) out.car.push({ name: p.n, x: p.x, y: p.y, cap: p.cap, tram: false, far: Math.hypot(p.x - gx, p.y - gy), min: p.min ?? null });
+    for (const s of planner.d.stops ?? []) out.bus.push({ name: s.n, x: s.x, y: s.y, cap: null, tram: s.tram, far: Math.hypot(s.x - gx, s.y - gy), min: s.min ?? null });
     for (const m of ["car", "bus"] as Mode[]) out[m] = out[m].filter((s) => s.far <= START_MAX_M).sort((a, b) => a.far - b.far);
+    // Walking time to the goal (Peter, 23 Dec 2026) where the path file doesn't carry it; the list then goes by it.
+    const goalNode = planner.nearest(gx, gy);
+    for (const m of ["car", "bus"] as Mode[]) {
+      for (const s of out[m]) {
+        if (s.min !== null) continue;
+        planner.setPark(planner.nearest(s.x, s.y));
+        s.min = planner.oneWay([goalNode])?.min ?? null;
+      }
+      out[m].sort((a, b) => (a.min ?? 1e9) - (b.min ?? 1e9) || a.far - b.far);
+    }
     return out;
   }, [planner, goalXY]);
 
@@ -436,7 +448,7 @@ export function CustomRoute({
           source: "cr-starts",
           layout: {
             "icon-image": ["case", ["==", ["get", "bus"], 1], "cr-bus", "cr-car"],
-            "icon-size": ["case", ["==", ["get", "on"], 1], 1, 0.8],
+            "icon-size": ["interpolate", ["linear"], ["zoom"], 12, ["case", ["==", ["get", "on"], 1], 0.85, 0.5], 15, ["case", ["==", ["get", "on"], 1], 1, 0.8]],
             "icon-allow-overlap": true,
             "symbol-sort-key": ["get", "on"],
           },
@@ -650,8 +662,13 @@ export function CustomRoute({
     else window.scrollBy({ top: by, behavior: smooth });
   };
   // A start picked on the map: its row comes into view under the map.
+  const pickSeen = useRef(-2);
   useEffect(() => {
     if (step !== "start") return;
+    // Not on the page's first draw: then the list starts at the top.
+    const first = pickSeen.current === -2 || pickSeen.current === -1;
+    pickSeen.current = picked[mode];
+    if (first) return;
     const row = bodyRef.current?.querySelector<HTMLElement>(`[data-cr-row="${picked[mode]}"]`);
     if (!row) return;
     const box = row.getBoundingClientRect();
@@ -760,7 +777,7 @@ export function CustomRoute({
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="text-[15px] font-bold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
                       <span className="text-xs text-[var(--muted)]">
-                        {t("{m} od cieľa", { m: `${km(s.far, lang)} km` })}
+                        {s.min !== null ? t("{t} pešo do cieľa", { t: formatDuration(s.min) }) : t("{m} od cieľa", { m: `${km(s.far, lang)} km` })}
                         {mode === "car" && s.name && s.cap ? ` · ${t("{n} miest", { n: s.cap })}` : ""}
                         {mode === "bus" && s.tram ? ` · ${t("aj električka")}` : ""}
                       </span>

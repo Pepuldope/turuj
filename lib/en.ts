@@ -1628,6 +1628,7 @@ export const EN: Record<string, string> = {
   "Náučný chodník": "Nature trail",
   "Parkovisko · {n} miest": "Car park · {n} spaces",
   "Kroky": "Steps",
+  "{t} pešo do cieľa": "{t} on foot to the goal",
   "Pri tomto mieste sme nenašli parkovisko.": "We found no car park near this place.",
   "Pri tomto mieste sme nenašli zastávku.": "We found no stop near this place.",
   "Zobraziť ďalšie parkoviská ({n})": "Show more car parks ({n})",
