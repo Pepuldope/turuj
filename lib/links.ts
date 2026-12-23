@@ -18,12 +18,14 @@ export function startTown(start: Pick<StartPoint, "label" | "source"> | null, gp
 }
 
 /**
- * Query keys of a shared plan: /trasa/pajstun?den=2026-10-17&stretnutie=09:40&deti=1&p=1
- * Friends leave from different places, so the link carries the meeting time where the walk starts
- * (the parking, the stop, or the trail itself) and each friend's page works out their own departure.
- * Also the kids pace and the parking or stop picked (an index, 0 = ours, left out when 0; `cesta=bus`
- * says it is a stop). Links from before 2026-10-22 carry the sender's departure (`odchod`) and town (`z`).
+ * A shared plan rides in one short query key (22 Dec 2026, Peter: the message looked heavy with the long link):
+ * /trasa/pajstun?d=261017-0940, then "-d" for the kids pace and "-p1" (parking) or "-s2" (stop, by bus or train;
+ * "-b" alone for our default stop). Friends leave from different places, so the link carries the meeting time where
+ * the walk starts (the parking, the stop, or the trail itself) and each friend's page works out their own departure.
+ * Links sent before then still open: den=2026-10-17&stretnutie=09:40&cesta=bus&deti=1&p=1|s=2, and from before
+ * 2026-10-22 the sender's departure (`odchod`) and town (`z`).
  */
+export const SHARE_KEY = "d";
 export const SHARE_PARAMS = { date: "den", meet: "stretnutie", time: "odchod", from: "z", travel: "cesta", kids: "deti", parking: "p", stop: "s" } as const;
 
 export interface SharedPlan {
@@ -40,11 +42,27 @@ export interface SharedPlan {
 }
 
 export function sharePath(slug: string, plan: Pick<SharedPlan, "date" | "transit" | "withKids" | "pick"> & { meet: string }, lang: Lang = "sk"): string {
-  const q = new URLSearchParams({ [SHARE_PARAMS.date]: plan.date, [SHARE_PARAMS.meet]: plan.meet });
-  if (plan.transit) q.set(SHARE_PARAMS.travel, "bus");
-  if (plan.withKids) q.set(SHARE_PARAMS.kids, "1");
-  if (plan.pick > 0) q.set(plan.transit ? SHARE_PARAMS.stop : SHARE_PARAMS.parking, String(plan.pick));
-  return `${lang === "en" ? "/en" : ""}/trasa/${slug}?${q.toString()}`;
+  const parts = [plan.date.slice(2).replaceAll("-", ""), plan.meet.replace(":", "")];
+  if (plan.withKids) parts.push("d");
+  if (plan.pick > 0) parts.push(`${plan.transit ? "s" : "p"}${plan.pick}`);
+  else if (plan.transit) parts.push("b");
+  return `${lang === "en" ? "/en" : ""}/trasa/${slug}?${SHARE_KEY}=${parts.join("-")}`;
+}
+
+/** The short form (see SHARE_KEY) as the older query keys, so one reader checks both. */
+function longForm(q: URLSearchParams): URLSearchParams {
+  const m = /^(\d{2})(\d{2})(\d{2})-(\d{2})(\d{2})((?:-(?:d|b|[ps]\d{1,2}))*)$/.exec(q.get(SHARE_KEY) ?? "");
+  if (!m) return q;
+  const out = new URLSearchParams({ [SHARE_PARAMS.date]: `20${m[1]}-${m[2]}-${m[3]}`, [SHARE_PARAMS.meet]: `${m[4]}:${m[5]}` });
+  for (const flag of m[6].split("-").filter(Boolean)) {
+    if (flag === "d") out.set(SHARE_PARAMS.kids, "1");
+    else if (flag === "b") out.set(SHARE_PARAMS.travel, "bus");
+    else if (flag[0] === "s") {
+      out.set(SHARE_PARAMS.travel, "bus");
+      out.set(SHARE_PARAMS.stop, flag.slice(1));
+    } else out.set(SHARE_PARAMS.parking, flag.slice(1));
+  }
+  return out;
 }
 
 /** "2026-10-17", and a day the calendar has (not 2026-02-30). */
@@ -64,7 +82,7 @@ function realTime(time: string): boolean {
 
 /** Reads a shared plan from a query string; null unless the day and a meeting time (or an older link's departure) are valid. */
 export function readSharedPlan(search: string): SharedPlan | null {
-  const q = new URLSearchParams(search);
+  const q = longForm(new URLSearchParams(search));
   const date = q.get(SHARE_PARAMS.date) ?? "";
   const meet = q.get(SHARE_PARAMS.meet) ?? "";
   const time = q.get(SHARE_PARAMS.time) ?? "";
@@ -104,22 +122,21 @@ export interface ShareTextInput {
 }
 
 /**
- * Chat-ready message: the title line, one line of walk facts and the trip's link (Peter, 15 Nov 2026: the longer message
- * with the meeting place and times was confusing; the trip page holds the plan. 21 Nov, C78 + C74: length, walking time
- * and climb come back as one line, because they are true whoever receives it: a friend, family, or someone only told
- * where the group is going). No times and nothing about the reader. The closure warning stays on a closed day, because
- * closure data is safety data.
+ * Chat-ready message in two lines: what, when and how long, then the link (Peter, 22 Dec 2026: "simplify it even more";
+ * before: 15 Nov the meeting place and times were confusing, 21 Nov C78 + C74 length and walking time came back because
+ * they are true whoever receives it). No label before the link: chat apps show the link's own preview. No times and
+ * nothing about the reader. The closure warning stays on a closed day, because closure data is safety data.
  */
 export function shareText(i: ShareTextInput, lang: Lang = "sk"): string {
   const t = (sk: string) => tr(lang, sk);
+  // Plain spaces: chat apps show a non-breaking space as an odd gap or break the line at it anyway.
+  const facts = i.facts
+    ? ` (${formatDistance(i.facts.distanceM, lang)}, ${formatDuration(i.facts.walkMin)})`.replaceAll("\u00a0", " ")
+    : "";
   return [
-    `${i.name} · ${i.dayLabel}${i.withKids ? t(" (s deťmi)") : ""}`,
+    `${i.name}, ${i.dayLabel}${i.withKids ? t(", s deťmi") : ""}${facts}`,
     ...(i.closedOnDay ? [t("Pozor, chodník je v tento deň uzavretý.")] : []),
-    // Plain spaces: chat apps show a non-breaking space as an odd gap or break the line at it anyway.
-    ...(i.facts
-      ? [tr(lang, "{km} · {t} chôdze · +{up} m", { km: formatDistance(i.facts.distanceM, lang), t: formatDuration(i.facts.walkMin), up: String(i.facts.ascentM) }).replaceAll("\u00a0", " ")]
-      : []),
-    `${t("Výlet je na turuj.sk:")} ${i.url}`,
+    i.url,
   ].join("\n");
 }
 

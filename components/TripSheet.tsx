@@ -389,6 +389,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             closures={closures}
             hasPlaces={detail.pois.length > 0}
             routeCount={routes.length}
+            routeName={routes.length > 1 ? (ownLabel ? routeNameIn(lang, ownLabel) : tr(lang, "Hlavná cesta")) : null}
             // Kadiaľ pôjdete is the first step since 2026-11-12 (TripPlanner numbers the others from it).
             routesStep={routes.length > 1 ? <RoutesStep key="routes-step" n={1} slug={current} routes={routes} walks={walks} alsoHere={alsoHere} map={<StepMap key="routes" {...mapProps} focus="routes" />} /> : null}
             accessMap={<StepMap key="access" {...mapProps} focus="access" />}

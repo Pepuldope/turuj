@@ -5,6 +5,8 @@ import { UiIcon } from "@/components/UiIcon";
 import { APP_BAR_KEY } from "@/components/AppBar";
 import { useTripStops } from "@/lib/tripStops";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { usePlanSteps } from "@/components/PlanStep";
 import type { ReactNode } from "react";
 import type { BBox, Closure, LatLng } from "@/lib/types";
 import type { TripProfile } from "@/lib/tripProfile";
@@ -341,6 +343,20 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
       />
     );
   const withButton = showButton && !(saved && status === "saving");
+  // A phone's "Váš deň" (Peter's pick S2, 22 Dec 2026): right after saving, the reminder question and "Ako ste sa o Túruj
+  // dozvedeli?" come up once in a sheet from the bottom, instead of piling up as boxes under the button; "Hotovo" closes it.
+  const paged = usePlanSteps()?.paged ?? false;
+  // Once up, the sheet stays until "Hotovo" or a tap beside it (Peter, 22 Dec 2026: answering the reminder must not
+  // close it before the feedback question), so it remembers what it opened with.
+  const wantSheet = paged && !!saved && status !== "saving" && (askEve || askHeard);
+  const [held, setHeld] = useState<{ eve: boolean } | null>(null);
+  if (wantSheet && !held) setHeld({ eve: askEve });
+  const sheet = held !== null && !!saved;
+  const closeSheet = () => {
+    saving.doneAskEve();
+    saving.doneAskHeard();
+    setHeld(null);
+  };
 
   return (
     <div className="flex flex-col gap-3">
@@ -358,7 +374,52 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
       {showButton && !saved && keepLine}
 
       {/* Order: the green saved block, the reminder question under it, then the first-save question, the error, the switch. */}
-      <Reveal open={!!saved && (askEve || status !== "saving")} className="roll-flex-gap" appear animate={touched}>
+      {/* A phone's "Váš deň" (Peter's pick P1, 22 Dec 2026: the green box, reminder box and calendar buttons looked
+          blocky): one quiet card with rows, like the day card above it; removing is a small line under it. */}
+      {paged && saved && status !== "saving" && (
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col divide-y divide-[var(--card-edge)] overflow-hidden rounded-2xl border-[1.5px] border-[var(--card-edge)] bg-[var(--card-bg)]">
+            <div className="flex items-center gap-3 px-3.5 py-3">
+              <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">
+                <UiIcon name="check" size={16} />
+              </span>
+              <div className="min-w-0 flex-1 leading-tight">
+                <p role="status" className="text-[16px] font-bold">
+                  {saving.autoSaved ? t("Zmena uložená") : t("Uložené")}
+                </p>
+                <p className="text-[13.5px] text-[var(--muted)]">
+                  <span className="whitespace-nowrap">{day ? `${day.word} ${day.date}` : shortDate(saved.date, lang)}</span> ·{" "}
+                  <span className="whitespace-nowrap">
+                    {t(saved.driveMin !== null ? "vyraziť o" : "začať o")} {saved.time}
+                  </span>
+                </p>
+                {saved.offline === "ok" && installed && <p className="mt-0.5 text-[13px] text-[var(--muted)]">{t("Funguje aj bez signálu.")}</p>}
+              </div>
+            </div>
+            <LangLink
+              href="/ulozene"
+              onClick={() => track("my_trips_open", { from: "saved" })}
+              className="flex min-h-14 items-center gap-3 px-3.5 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              <UiIcon name="bookmark" size={18} className="shrink-0 text-[var(--muted)]" />
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block text-[15px] font-semibold">{t("Moje výlety")}</span>
+                <span className="block text-[13px] text-[var(--muted)]">{t("všetky uložené výlety")}</span>
+              </span>
+              <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />
+            </LangLink>
+            {!askEve && <EveReminder rows trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
+          </div>
+          <p className="text-center text-[13px] text-[var(--muted)]">
+            {t("Zmenili ste plány?")}{" "}
+            <button type="button" onClick={remove} className="min-h-10 font-semibold underline underline-offset-[3px]">
+              {t("Odstrániť z Mojich výletov")}
+            </button>
+          </p>
+        </div>
+      )}
+
+      <Reveal open={!paged && !!saved && (askEve || status !== "saving")} className="roll-flex-gap" appear animate={touched}>
         {saved && (
           <div className="overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--ok)_35%,transparent)]">
             <div className="flex items-center gap-2.5 bg-[var(--ok-bg)] px-3 py-2.5 text-[var(--ok)]">
@@ -401,7 +462,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
         )}
       </Reveal>
 
-      <Reveal open={!!saved && askEve} className="roll-flex-gap" appear animate={touched}>
+      <Reveal open={!!saved && askEve && !sheet} className="roll-flex-gap" appear animate={touched}>
         {saved && (
           <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
             <EveReminder ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
@@ -411,7 +472,40 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
 
       {showButton && saved && status === "saving" && saveButton}
 
-      {saved && askHeard && <HeardFrom onDone={saving.doneAskHeard} />}
+      {saved && askHeard && !sheet && <HeardFrom onDone={saving.doneAskHeard} />}
+
+      {sheet &&
+        createPortal(
+          <div className="fixed inset-0 z-[70] flex flex-col justify-end" role="dialog" aria-modal="true" aria-labelledby="saved-sheet-title">
+            <div className="absolute inset-0 bg-black/50" onClick={closeSheet} />
+            <div className="relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
+              <span aria-hidden="true" className="h-1.5 w-10 self-center rounded-full bg-[var(--border)]" />
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">
+                  <UiIcon name="check" size={20} />
+                </span>
+                <div className="min-w-0 flex-1 leading-tight">
+                  <p id="saved-sheet-title" className="text-lg font-bold">
+                    {t("Uložené v Mojich výletoch")}
+                  </p>
+                  <p className="text-[14px] text-[var(--muted)]">
+                    {day ? `${day.word} ${day.date}` : shortDate(saved.date, lang)} · {t(saved.driveMin !== null ? "vyraziť o" : "začať o")} {saved.time}
+                  </p>
+                </div>
+              </div>
+              {held.eve && (
+                <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
+                  <EveReminder ask noLater trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
+                </div>
+              )}
+              {askHeard && <HeardFrom onDone={saving.doneAskHeard} />}
+              <button type="button" onClick={closeSheet} className={primary}>
+                {t("Hotovo")}
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* A browser tab is promised nothing about working without signal (C224), so a failed copy is only said in the installed app. */}
       {status === "error" && installed && (
@@ -423,7 +517,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
 
       {!withButton && status !== "saving" && shareButton(true)}
 
-      {saved && status !== "saving" && !askEve && <EveReminder trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
+      {!paged && saved && status !== "saving" && !askEve && <EveReminder trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
     </div>
   );
 }
