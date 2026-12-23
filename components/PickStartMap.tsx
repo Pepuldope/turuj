@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as MlMap } from "maplibre-gl";
 import { pageLang } from "@/lib/lang";
 import { mapLocale } from "@/lib/mapLocale";
-import { MAP_STYLE_URL, mapPixelRatio } from "@/lib/mapLayers";
+import { MAP_STYLE_URL, slovakLabels, mapPixelRatio } from "@/lib/mapLayers";
 import { keepMapSharp } from "@/lib/mapSharp";
 import { keepInSlovakia } from "@/lib/slovakia";
 import { useUserLocation } from "@/lib/userLocation";
@@ -55,6 +55,7 @@ export function PickStartMap({ onClose }: { onClose: (picked: boolean) => void }
         locale: mapLocale(pageLang()),
         ...(s ? { center: [s.lon, s.lat] as [number, number], zoom: 11 } : { bounds: SLOVAKIA }),
       });
+      slovakLabels(m);
       keepMapSharp(m);
       detach = keepInSlovakia(m);
       setMap(m);

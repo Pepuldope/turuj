@@ -307,7 +307,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
                 : t("Ukladám…")
             : saved
               ? // Nothing changed, only the offline copy didn't finish: "Uložiť zmeny" read as if something was lost (night test 23 Dec 2026).
-                !changed && sameStops && saved.offline !== "ok"
+                !changed && saved.offline !== "ok"
                 ? saved.offline === "none"
                   ? t("Uložiť offline")
                   : t("Skúsiť znova uložiť offline")

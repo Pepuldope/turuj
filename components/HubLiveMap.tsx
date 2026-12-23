@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Map as MlMap, GeoJSONSource } from "maplibre-gl";
-import { MAP_STYLE_URL, mapPixelRatio } from "@/lib/mapLayers";
+import { MAP_STYLE_URL, slovakLabels, mapPixelRatio } from "@/lib/mapLayers";
 import { keepMapSharp } from "@/lib/mapSharp";
 import { fetchLines } from "@/lib/packedLines";
 import { mapLocale } from "@/lib/mapLocale";
@@ -52,6 +52,7 @@ export function HubLiveMap({ points, top, area, bounds }: { points: HubPoint[]; 
         cooperativeGestures: true,
         locale: mapLocale("sk"),
       });
+      slovakLabels(map);
       map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
       keepMapSharp(map);
       const m = map;

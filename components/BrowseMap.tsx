@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ExpressionSpecification, GeoJSONSource, LineLayerSpecification, Map as MlMap, MapMouseEvent, Marker } from "maplibre-gl";
 import type { LatLng } from "@/lib/types";
 import type { DestinationKind } from "@/lib/tripSchema";
-import { MAP_STYLE_URL, mapIconScale, mapPixelRatio } from "@/lib/mapLayers";
+import { MAP_STYLE_URL, slovakLabels, mapIconScale, mapPixelRatio } from "@/lib/mapLayers";
 import { keepMapSharp } from "@/lib/mapSharp";
 import { keepInSlovakia } from "@/lib/slovakia";
 import { GOAL_COLOUR, POPULARITY_DASH, POPULARITY_RAMP, POPULARITY_TOP_OUTLINE, QUIET_THREAD, desaturate } from "@/lib/palette";
@@ -458,6 +458,7 @@ export function BrowseMap({
         minZoom: 5,
         pixelRatio: mapPixelRatio(),
       });
+      slovakLabels(map);
       keepMapSharp(map);
       map.touchZoomRotate.disableRotation();
       map.addControl(new ml.NavigationControl({ showCompass: false }), "bottom-right");
