@@ -192,6 +192,9 @@ export interface ReadyRoute {
 }
 /** A ready route counts as starting at the picked place when its start is this close. */
 const READY_NEAR_M = 350;
+// The three steps: where you start, the route, and an overview once it's done (Peter, 23 Dec 2026).
+type Step = "start" | "route" | "done";
+const STEPS: Step[] = ["start", "route", "done"];
 
 export function CustomRoute({
   slug,
@@ -212,7 +215,18 @@ export function CustomRoute({
   const lang = useLang();
   const [planner, setPlanner] = useState<PathPlanner | null>(null);
   const [failed, setFailed] = useState(false);
-  const [step, setStep] = useState<"start" | "route">("start");
+  const [step, setStepNow] = useState<Step>("start");
+  // Which way the last step change went, so the new step slides in from that side.
+  const [dir, setDir] = useState<"next" | "back">("next");
+  const setStep = (next: Step) => {
+    if (next === step) return;
+    setDir(STEPS.indexOf(next) > STEPS.indexOf(step) ? "next" : "back");
+    setStepNow(next);
+    // A new step starts at its top: the window on a phone, the column on a computer.
+    const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    if (window.matchMedia("(min-width: 1024px)").matches) colRef.current?.scrollTo({ top: 0, behavior: smooth });
+    else if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: smooth });
+  };
   const [mode, setMode] = useState<Mode>("car");
   const [pick, setPick] = useState<Record<Mode, number>>({ car: -1, bus: -1 });
   const [vias, setVias] = useState<Via[]>([]);
@@ -320,6 +334,7 @@ export function CustomRoute({
       [e.point.x - 14, e.point.y - 14],
       [e.point.x + 14, e.point.y + 14],
     ];
+    if (step === "done") return;
     if (step === "start") {
       const s = m.queryRenderedFeatures(box, { layers: ["cr-start"] })[0];
       if (s) choose(mode, Number(s.properties?.i));
@@ -514,7 +529,7 @@ export function CustomRoute({
     if (!m || !mapReady || !planner) return;
     const ll = (x: number, y: number) => planner.toLonLat(x, y);
     const set = (id: string, features: GeoJSON.Feature[]) => (m.getSource(id) as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features });
-    const onRoute = step === "route";
+    const onRoute = step !== "start";
     set("cr-goal", [{ type: "Feature", properties: { n: name }, geometry: { type: "Point", coordinates: [goal.lon, goal.lat] } }]);
     set("cr-route", onRoute && walk ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: walk.line.map(([x, y]) => ll(x, y)) } }] : []);
     set(
@@ -525,7 +540,7 @@ export function CustomRoute({
     );
     const pickedPts = new Set(vias.map((v) => v.pt).filter((v): v is number => v !== undefined));
     const anchors = [...pickedPts].map((i) => planner.d.pts[i]);
-    const shown = planner.d.pts.map((p, id) => ({ p, id })).filter(({ id }) => onRoute && !pickedPts.has(id));
+    const shown = planner.d.pts.map((p, id) => ({ p, id })).filter(({ id }) => step === "route" && !pickedPts.has(id));
     const always = ({ p }: { p: PathData["pts"][number] }) => p.m === 1 || anchors.some((a) => Math.hypot(a.x - p.x, a.y - p.y) < NEAR_M);
     const feature = ({ p, id }: { p: PathData["pts"][number]; id: number }): GeoJSON.Feature => ({
       type: "Feature",
@@ -556,6 +571,20 @@ export function CustomRoute({
         .map(({ s, i }) => ({ type: "Feature", properties: { i, on: i === picked[mode] ? 1 : 0, bus: mode === "bus" ? 1 : 0 }, geometry: { type: "Point", coordinates: ll(s.x, s.y) } })),
     );
   }, [walk, vias, step, mode, starts, picked, planner, mapReady, name, goal.lat, goal.lon, inOrder]);
+
+  // The overview frames the whole route.
+  useEffect(() => {
+    const m = mapRef.current;
+    if (!m || !mapReady || !planner || step !== "done" || !walk) return;
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of walk.line) {
+      x0 = Math.min(x0, x);
+      y0 = Math.min(y0, y);
+      x1 = Math.max(x1, x);
+      y1 = Math.max(y1, y);
+    }
+    m.fitBounds([planner.toLonLat(x0 - 60, y1 + 60), planner.toLonLat(x1 + 60, y0 - 60)], { padding: 24, duration: 400 });
+  }, [step, mapReady, planner]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Into step 2: frame the chosen start and the goal. Only when the step or the start changes, not on every tap.
   useEffect(() => {
@@ -790,7 +819,7 @@ export function CustomRoute({
     </span>
   );
   // The picked start in detail, then the trip's own routes from there (Peter, 23 Dec 2026: the step looked empty).
-  const startInfo = (s: Start) => {
+  const startInfo = (s: Start, withReady = true) => {
     if (!planner) return null;
     const [lon, lat] = planner.toLonLat(s.x, s.y);
     const at = { lat, lon };
@@ -836,7 +865,7 @@ export function CustomRoute({
             </div>
           </div>
         </section>
-        {ready.length > 0 && (
+        {withReady && ready.length > 0 && (
           <section aria-label={t("Hotové trasy odtiaľto")} className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
             <div className="px-3.5 pt-3 pb-2">
               <h2 className="text-[15px] font-extrabold">{t("Hotové trasy odtiaľto")}</h2>
@@ -864,9 +893,87 @@ export function CustomRoute({
     );
   };
 
+  // Step 3 (Peter, 23 Dec 2026): the finished route at a glance, its numbers, the way it climbs, the points in the
+  // order you walk them, and how to get to the start.
+  const overview = () => {
+    if (!walk || !start) return null;
+    const down = walk.profile.reduce((a, [, z], k) => (k && walk.profile[k - 1][1] > z ? a + walk.profile[k - 1][1] - z : a), 0);
+    const markedM = marked.reduce((a, k) => a + walk.trail[k], 0);
+    const share = walk.len ? Math.round((markedM / walk.len) * 100) : 0;
+    const tiles: [string, string][] = [
+      [t("Čas chôdze"), formatDuration(walk.min)],
+      [t("Dĺžka"), `${km(walk.len, lang)} km`],
+      [t("Stúpanie"), `↑ ${walk.up} m`],
+      [t("Klesanie"), `↓ ${Math.round(down)} m`],
+      [t("Najvyššie"), profile ? `${profile.hi} m` : "–"],
+      [t("Po značke"), `${share} %`],
+    ];
+    return (
+      <>
+        <div className="flex items-center gap-2 text-sm font-bold">
+          {startIcon(mode, 24)}
+          <span className="min-w-0 break-words">
+            {startLabel} · {closed ? t("okruh") : t("bez návratu na štart")}
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {tiles.map(([label, value]) => (
+            <div key={label} className="flex flex-col gap-0.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2.5">
+              <span className="text-xs font-bold text-[var(--muted)]">{label}</span>
+              <span className="font-data text-xl leading-tight font-extrabold">{value}</span>
+            </div>
+          ))}
+        </div>
+        {profile && (
+          <section aria-label={t("Výškový profil trasy")} className="flex flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
+            <h2 className="text-[15px] font-extrabold">{t("Výškový profil")}</h2>
+            <svg viewBox="0 0 320 60" className="h-[72px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
+              <polygon points={profile.area} fill={PURPLE} fillOpacity={0.14} />
+              <polyline points={profile.line} fill="none" stroke={PURPLE} strokeWidth={2} />
+              <text x="0" y="58" fontSize="10" fill="currentColor">
+                {profile.lo} m
+              </text>
+              <text x="320" y="58" fontSize="10" textAnchor="end" fill="currentColor">
+                {t("najvyššie {m} m", { m: profile.hi })}
+              </text>
+            </svg>
+            <div className="flex flex-wrap gap-1.5">
+              {marked.map((k) => (
+                <span key={k} className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: `${TRAIL_COLOURS[k]}22`, color: k === 4 ? "#6a5200" : (TRAIL_COLOURS[k] as string) }}>
+                  {trailText(k, km(walk.trail[k], lang), t)}
+                </span>
+              ))}
+              {unmarked > 50 && <span className="rounded-full bg-[var(--segment-bg)] px-2.5 py-1 text-xs font-bold">{t("neznačené {km} km", { km: km(unmarked, lang) })}</span>}
+            </div>
+          </section>
+        )}
+        <section aria-label={t("Cestou uvidíte")} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+          <h2 className="border-b border-[var(--border)] px-3.5 py-2.5 text-[15px] font-extrabold">{t("Cestou uvidíte ({n})", { n: vias.length })}</h2>
+          <ol>
+            {routeOrder.map((k, n) => {
+              const v = vias[k];
+              const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
+              return (
+                <li key={`${v.node}-${v.pt ?? ""}`} data-cr-row className="flex min-h-12 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5 last:border-b-0">
+                  <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: PURPLE }}>
+                    {n + 1}
+                  </span>
+                  <span className="min-w-0 flex-1 text-[15px] font-bold break-words">{p ? p.n : t("Bod na chodníku")}</span>
+                  {p && <span className="shrink-0 text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+        {startInfo(start, false)}
+        <p className="text-xs text-[var(--muted)]">{saved ? t("Uložené v tomto zariadení.") : t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
+      </>
+    );
+  };
+
   const body = (
-        <div ref={bodyRef} className="order-3 lg:order-none flex flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:-mt-3 lg:rounded-b-[14px] lg:border-2 lg:border-t-0 lg:border-[var(--accent)] lg:bg-[var(--card-bg)] lg:px-3 lg:pt-3 lg:pb-0 lg:shadow-[var(--shadow-float)]">
-          <h1 className="text-2xl font-extrabold lg:hidden">{step === "start" ? t("Odkiaľ pôjdete?") : t("Kadiaľ pôjdete?")}</h1>
+        <div key={step} ref={bodyRef} data-dir={dir} className="cr-step order-3 lg:order-none flex flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:-mt-3 lg:rounded-b-[14px] lg:border-2 lg:border-t-0 lg:border-[var(--accent)] lg:bg-[var(--card-bg)] lg:px-3 lg:pt-3 lg:pb-0 lg:shadow-[var(--shadow-float)]">
+          <h1 className="text-2xl font-extrabold lg:hidden">{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</h1>
 
           {step === "start" ? (
             <>
@@ -932,7 +1039,7 @@ export function CustomRoute({
               )}
               {start && planner && startInfo(start)}
             </>
-          ) : (
+          ) : step === "route" ? (
             <>
               <div className="flex items-center gap-2 text-sm font-bold">
                 {startIcon(mode, 24)}
@@ -1104,6 +1211,8 @@ export function CustomRoute({
                 )}
               </section>
             </>
+          ) : (
+            overview()
           )}
 
           {/* Späť and Ďalej always in reach: fixed at the bottom on a phone, at the foot of the column on a computer. */}
@@ -1116,7 +1225,7 @@ export function CustomRoute({
                 onClick={scrollOn}
                 className={`flex h-9 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-3 pl-4 text-[14px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false ? "pointer-events-auto" : ""}`}
               >
-                {moreLabel(more || 0, t)}
+                {step === "done" ? t("Viac nižšie") : moreLabel(more || 0, t)}
                 <span className="scroll-hint rotate-90">
                   <UiIcon name="chev" size={15} />
                 </span>
@@ -1128,7 +1237,7 @@ export function CustomRoute({
                   ‹ {t("Späť")}
                 </LangLink>
               ) : (
-                <button type="button" onClick={() => setStep("start")} className="min-h-[52px] w-[104px] shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
+                <button type="button" onClick={() => setStep(step === "done" ? "route" : "start")} className="min-h-[52px] w-[104px] shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
                   ‹ {t("Späť")}
                 </button>
               )}
@@ -1142,33 +1251,46 @@ export function CustomRoute({
                   <span className="truncate">{t("Ďalej: 2. Trasa")}</span>
                   <UiIcon name="chev" size={16} />
                 </button>
-              ) : (
+              ) : step === "route" ? (
                 <button
                   type="button"
-                  onClick={save}
+                  onClick={() => {
+                    save();
+                    setStep("done");
+                  }}
                   disabled={!walk || !vias.length}
                   className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
                 >
-                  <span className="truncate">{saved ? t("Uložené") : t("Uložiť trasu")}</span>
+                  <span className="truncate">{t("Uložiť: 3. Prehľad")}</span>
+                  <UiIcon name="chev" size={16} />
                 </button>
+              ) : (
+                <LangLink
+                  href={`/trasa/${slug}`}
+                  className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)]"
+                >
+                  <span className="truncate">{t("Hotovo: späť na výlet")}</span>
+                </LangLink>
               )}
             </div>
           </div>
         </div>
   );
   // A step's card head on a computer, like the trip plan's steps: number (a tick when done), name, what was picked.
-  const stepCard = (id: "start" | "route") => {
-    const k = id === "start" ? 1 : 2;
+  const stepCard = (id: Step) => {
+    const k = STEPS.indexOf(id) + 1;
     const open = step === id;
-    const done = id === "start" && step === "route";
+    const done = STEPS.indexOf(id) < STEPS.indexOf(step);
     const summary =
       id === "start"
         ? start ? `${mode === "bus" ? t("Autobusom") : t("Autom")} · ${startLabel}` : t("Parkovisko alebo zastávka")
-        : walk && vias.length ? `${formatDuration(walk.min)} · ${km(walk.len, lang)} km` : t("Ťuknite na miesta na mape");
+        : id === "route"
+          ? walk && vias.length ? `${formatDuration(walk.min)} · ${km(walk.len, lang)} km` : t("Ťuknite na miesta na mape")
+          : t("Čísla, profil a cesta na štart");
     return (
       <button
         type="button"
-        disabled={id === "route" && !start}
+        disabled={(id === "route" && !start) || (id === "done" && (!walk || !vias.length))}
         onClick={() => setStep(id)}
         aria-expanded={open}
         className={`hidden min-h-[56px] w-full shrink-0 items-center gap-2.5 bg-[var(--card-bg)] px-3 py-2.5 text-left lg:flex ${
@@ -1182,7 +1304,7 @@ export function CustomRoute({
           {done ? <UiIcon name="check" size={16} /> : k}
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[17px] leading-tight font-bold">{id === "start" ? t("Odkiaľ pôjdete") : t("Trasa")}</span>
+          <span className="text-[17px] leading-tight font-bold">{id === "start" ? t("Odkiaľ pôjdete") : id === "route" ? t("Trasa") : t("Prehľad")}</span>
           <span className="truncate text-[13.5px] leading-snug font-semibold text-[var(--muted)]">{summary}</span>
         </span>
         {!open && <span className="shrink-0 text-[13.5px] font-bold text-[var(--accent)]">{t("Zmeniť")}</span>}
@@ -1193,7 +1315,7 @@ export function CustomRoute({
   return (
     <div
       data-custom-route
-      className="flex flex-col lg:h-dvh lg:flex-row lg:overflow-hidden lg:bg-[var(--page-sunk)] [&_a]:cursor-pointer [&_button:not(:disabled)]:cursor-pointer [&_button:disabled]:cursor-not-allowed"
+      className="flex flex-col overflow-x-clip lg:h-dvh lg:flex-row lg:overflow-hidden lg:bg-[var(--page-sunk)] [&_a]:cursor-pointer [&_button:not(:disabled)]:cursor-pointer [&_button:disabled]:cursor-not-allowed"
     >
       {/* On a computer the trip page's layout (Peter, 23 Dec 2026): a 460 px column of step cards on the left that
           scrolls by itself, the map edge to edge on the right. On a phone the column melts away (display: contents)
@@ -1205,19 +1327,19 @@ export function CustomRoute({
           {t("Vlastná trasa")} · {name}
         </p>
         <ol className="mt-2 flex items-start" aria-label={t("Kroky")}>
-          {([["start", t("Štart")], ["route", t("Trasa")]] as const).map(([id, label], k) => {
+          {([["start", t("Štart")], ["route", t("Trasa")], ["done", t("Prehľad")]] as const).map(([id, label], k) => {
             const on = step === id;
-            const done = step === "route" && id === "start";
+            const done = k < STEPS.indexOf(step);
             return (
               <li key={id} className="flex flex-1 flex-col items-center gap-1">
                 <div className="relative flex w-full justify-center">
-                  {k === 0 && <span aria-hidden className={`absolute top-1/2 left-1/2 h-[3px] w-full -translate-y-1/2 rounded-full ${step === "route" ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`} />}
+                  {k < 2 && <span aria-hidden className={`absolute top-1/2 left-1/2 h-[3px] w-full -translate-y-1/2 rounded-full transition-colors duration-300 ${k < STEPS.indexOf(step) ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`} />}
                   <button
                     type="button"
-                    disabled={id === "route" && !start}
+                    disabled={(id === "route" && !start) || (id === "done" && (!walk || !vias.length))}
                     onClick={() => setStep(id)}
                     aria-current={on ? "step" : undefined}
-                    className={`relative z-[1] grid h-8 place-items-center rounded-full text-sm font-extrabold ${on ? "w-12 bg-[var(--accent)] text-[var(--accent-contrast)]" : done ? "w-8 bg-[var(--accent)] text-[var(--accent-contrast)]" : "w-8 bg-[var(--segment-bg)] text-[var(--muted)]"}`}
+                    className={`relative z-[1] grid h-8 place-items-center rounded-full text-sm font-extrabold transition-[width,background-color] duration-300 ${on ? "w-12 bg-[var(--accent)] text-[var(--accent-contrast)]" : done ? "w-8 bg-[var(--accent)] text-[var(--accent-contrast)]" : "w-8 bg-[var(--segment-bg)] text-[var(--muted)]"}`}
                   >
                     {done ? <UiIcon name="check" size={16} /> : k + 1}
                   </button>
@@ -1240,6 +1362,8 @@ export function CustomRoute({
       {step === "start" && body}
       {stepCard("route")}
       {step === "route" && body}
+      {stepCard("done")}
+      {step === "done" && body}
       </div>
 
       {/* The map: held under the step bar on a phone (0.6 of the width), the whole right side on a computer. */}
