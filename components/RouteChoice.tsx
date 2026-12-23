@@ -87,7 +87,7 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
       </ul>
       <div className="flex flex-col gap-1">
         <ShowMore kind="routes" hidden={routes.length - shown.length} open={all} onToggle={() => setAll((v) => !v)} />
-        <LangLink href={`/trasa/${slug}/cesty`} className="flex min-h-10 w-fit self-end items-center gap-1.5 text-sm font-bold whitespace-nowrap text-[var(--accent)]">
+        <LangLink href={`/trasa/${slug}/cesty`} className="accent-on-sunk flex min-h-10 w-fit self-end items-center gap-1.5 text-sm font-bold whitespace-nowrap">
           {t("Porovnať na mape")} ›
         </LangLink>
       </div>
@@ -118,7 +118,7 @@ export function AlsoHereList({ trips }: { trips: AlsoHere[] }) {
         <span>
           {t("Tadiaľto vedú aj iné výlety")} <span className="font-normal text-[var(--muted)]">({trips.length})</span>
         </span>
-        <span className="shrink-0 text-sm text-[var(--accent)]">{open ? `${t("Skryť")} ▴` : `${t("Ukázať")} ▾`}</span>
+        <span className="accent-on-sunk shrink-0 text-sm">{open ? `${t("Skryť")} ▴` : `${t("Ukázať")} ▾`}</span>
       </button>
       {/* Rolls out like the other folded parts of the plan (components/Reveal.tsx; Peter, 10 Dec: "add an animation"). */}
       <Reveal open={open}>

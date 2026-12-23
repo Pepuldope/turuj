@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OG_IMAGE_EN, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { default: `Where to go hiking today in Slovakia | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
+  title: { default: `Where to go hiking in Slovakia | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   description: "Day trips to the mountains and nature in Slovakia: how long the drive takes, where to park, the latest time to set off and be back before dark.",
   openGraph: { type: "website", locale: "en_GB", siteName: SITE_NAME, images: [OG_IMAGE_EN] },
 };

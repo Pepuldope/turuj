@@ -8,7 +8,7 @@ import { webApplicationLd } from "@/lib/appScreens";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
-const TITLE = "Where to go hiking today – a day trip planner for Slovakia";
+const TITLE = "Where to go hiking – day trips in Slovakia, back before dark";
 const DESCRIPTION =
   "Day trips to the mountains and nature in Slovakia: how long the drive takes, where to park, the latest time to set off and be back before dark.";
 

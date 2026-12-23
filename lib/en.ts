@@ -882,6 +882,8 @@ export const EN: Record<string, string> = {
   "Uložiť výlet": "Save trip",
   "Uložiť a zdieľať": "Save and share",
   "Uložiť zmeny": "Save changes",
+  "Skúsiť znova uložiť offline": "Try saving for offline again",
+  "Uložiť offline": "Save for offline",
   "Uložiť aj na {date}": "Save for {date} too",
   "Plán na {date} zostane.": "Your plan for {date} stays.",
   "Radšej ho presunúť sem": "Move it here instead",

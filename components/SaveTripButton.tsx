@@ -306,7 +306,12 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
                 ? t("Ukladám mapu na cestu bez signálu… ({done}/{total})", { done: progress.done, total: progress.total })
                 : t("Ukladám…")
             : saved
-              ? t("Uložiť zmeny")
+              ? // Nothing changed, only the offline copy didn't finish: "Uložiť zmeny" read as if something was lost (night test 23 Dec 2026).
+                !changed && sameStops && saved.offline !== "ok"
+                ? saved.offline === "none"
+                  ? t("Uložiť offline")
+                  : t("Skúsiť znova uložiť offline")
+                : t("Uložiť zmeny")
               : saving.movable && date
                 ? t("Uložiť aj na {date}", { date: shortDate(date, lang) })
                 : t("Uložiť výlet")}
