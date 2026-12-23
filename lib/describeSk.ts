@@ -5,6 +5,7 @@ import { townFrom } from "@/lib/townNames";
 import { regionGenitive } from "@/lib/regionNames";
 import { closurePeriod, closureManager } from "@/lib/closures";
 import type { WalkFacts } from "@/lib/walkFacts";
+import { stopsByWalk } from "@/lib/walkFacts";
 import { isShortVisit } from "@/lib/tripAnswers";
 import { haversineM } from "@/lib/geo";
 import { LOOP_SUFFIX } from "@/lib/loopRoute";
@@ -158,7 +159,10 @@ export function aboutTrip({ trip, detail, town, driveMin, walk: facts, routes }:
         : `Najbližšie parkovisko${p.name ? ` (${p.name})` : ""} je ${formatWalk(p.walk_m)} od štartu${fee}.`
     );
   }
-  const t = trip.transit;
+  // The stop and its distance as "Dobré vedieť" gives them (lib/tripAnswers.ts transitTeaser): the trip file's own
+  // number measured to another point, and the page said "50 m" and "6 m" for one stop (walk-through, 23 Dec 2026).
+  const near = stopsByWalk(detail.transitStops ?? [])[0];
+  const t = near ? { mode: near.mode, name: near.name, walk_m: near.join?.walk_m ?? near.distance_m } : trip.transit;
   if (t) {
     const [by, stop] = BY[t.mode];
     there.push(`${by}: ${stop} ${t.name} je ${formatWalk(t.walk_m)} od štartu.`);
