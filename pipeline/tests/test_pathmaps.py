@@ -90,4 +90,6 @@ def test_car_parks_and_places_off_the_paths():
               ("vyhliadka", Feature("node/5", "Ďaleko", lat(250), lon(500), {}))]  # 177 m off the nearest path
     _, d = build(o)
     assert [p["cap"] for p in d["parks"]] == [40]
+    # 1.4 km along the flat diagonal to the goal: 21 minutes, rounded to 5
+    assert d["parks"][0]["min"] == 20 and "at" not in d["parks"][0]
     assert [p["n"] for p in d["pts"]] == ["Cieľ", "Studnička"]
