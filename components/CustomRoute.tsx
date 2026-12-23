@@ -11,6 +11,8 @@ import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
 import { hikeMinutes } from "@/lib/dayPlan";
+import { closureRulesStale, isClosureActive } from "@/lib/closures";
+import { todayIso } from "@/lib/homeOrder";
 import { HeightDial } from "@/components/HeightDial";
 import { difficultyText } from "@/lib/tripTerrain";
 import type { Difficulty } from "@/lib/tripSchema";
@@ -90,6 +92,30 @@ const dist = (m: number, lang: string) => (m < 950 ? `${Math.round(m / 10) * 10}
 
 /** Written out in full so each line has its English twin in lib/en.ts. */
 /** The walk's line every ~25 m (and its last point), small enough to keep with a saved route. */
+/** A closure rule's dates (data/closure-rules.json), as the page gets them. */
+export interface ClosureDates {
+  id: string;
+  kind: "rocna" | "jednorazova";
+  starts_on: string;
+  ends_on: string;
+  verified_on: string;
+}
+
+/**
+ * The rules whose stretches no custom route may use: in force today or within the next 30 days (the day is picked
+ * later, usually soon), and every rule not checked for 13 months (missing or old data never reads as open).
+ */
+export function closedRuleIds(rules: ClosureDates[], now: Date = new Date()): string[] {
+  const today = todayIso(now);
+  const soon = todayIso(new Date(now.getTime() + 30 * 86400000));
+  return rules
+    .filter((r) => {
+      const c = { ...r, trail_id: "", reason: "", source_url: "" };
+      return isClosureActive(c, today) || isClosureActive(c, soon) || closureRulesStale(r.verified_on, today);
+    })
+    .map((r) => r.id);
+}
+
 function thinLine(line: [number, number][]): [number, number][] {
   const out: [number, number][] = [];
   let last: [number, number] | null = null;
@@ -222,6 +248,7 @@ export function CustomRoute({
   goal,
   suggested,
   routes = [],
+  rules = [],
 }: {
   slug: string;
   name: string;
@@ -229,6 +256,7 @@ export function CustomRoute({
   goal: { lat: number; lon: number };
   suggested: { lat: number; lon: number } | null;
   routes?: ReadyRoute[];
+  rules?: ClosureDates[];
 }) {
   const t = useT();
   const lang = useLang();
@@ -268,7 +296,7 @@ export function CustomRoute({
     fetch(`/data/paths/${file}.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: PathData) => {
-        if (live) setPlanner(new PathPlanner(d));
+        if (live) setPlanner(new PathPlanner(d, { closedRules: closedRuleIds(rules) }));
       })
       .catch(() => live && setFailed(true));
     return () => {

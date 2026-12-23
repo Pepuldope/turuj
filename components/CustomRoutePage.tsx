@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { getTrip } from "@/lib/tripFiles";
+import { getClosureRules } from "@/lib/trips";
 import { pathFileFor } from "@/lib/customRoute";
 import { CustomRoute } from "@/components/CustomRoute";
 import { tr, type Lang } from "@/lib/lang";
@@ -40,5 +41,7 @@ export async function CustomRoutePage({ slug, lang }: { slug: string; lang: Lang
       car: r.parking,
       bus: r.transit,
     }));
-  return <CustomRoute slug={slug} name={trip.name} file={file} goal={goal} suggested={suggested} routes={routes} />;
+  // Every closure rule's dates: the page drops the stretches of the ones in force (the path map lists them per rule).
+  const rules = getClosureRules().map((r) => ({ id: r.id, kind: r.kind, starts_on: r.starts_on, ends_on: r.ends_on, verified_on: r.verified_on }));
+  return <CustomRoute slug={slug} name={trip.name} file={file} goal={goal} suggested={suggested} routes={routes} rules={rules} />;
 }

@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { densify, EDGE_ALPINE, EDGE_ONEWAY, EDGE_STEPS, PathPlanner, walkMinutes, type PathData } from "@/lib/customRoute";
 
-const data = JSON.parse(readFileSync(join(__dirname, "../public/data/paths/kamzik.json"), "utf8")) as PathData;
+// A frozen copy of the first Kamzík path map (22 Dec 2026): the weekly build rewrites public/data/paths/, the tests need fixed places.
+const data = JSON.parse(readFileSync(join(__dirname, "testdata/kamzik-paths.json"), "utf8")) as PathData;
 
 function planner() {
   const p = new PathPlanner(data);

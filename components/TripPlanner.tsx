@@ -299,7 +299,9 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
       marking_runs: [],
       turnaround_index: !custom.closed ? line.length - 1 : custom.goalAt !== undefined && custom.goalAt < line.length ? custom.goalAt : Math.floor((line.length - 1) / 2),
       route: "okruh",
-      duration_min: custom.min,
+      // One way by car: the walk back to the car is counted in, so the trail screen's "be at the goal by" (the end of
+      // the line) leaves time for it, on the safe side.
+      duration_min: custom.min + (custom.closed || custom.mode !== "car" ? 0 : (custom.backMin ?? 0)),
       goal: custom.goalName ?? custom.names?.[0] ?? trip.name,
       bbox: { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } },
     };
