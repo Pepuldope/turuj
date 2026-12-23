@@ -365,11 +365,6 @@ export function CustomRoute({
       m.on("load", () => {
         if (!m) return;
         hideBasePois(m);
-        // The base map's own footpaths and tracks (white dotted) would double our path lines (Peter, 23 Dec 2026).
-        for (const layer of m.getStyle()?.layers ?? []) {
-          const src = (layer as { "source-layer"?: string })["source-layer"];
-          if (layer.type === "line" && src === "transportation" && /path|track|pedestrian|footway/.test(layer.id)) m.setLayoutProperty(layer.id, "visibility", "none");
-        }
         for (const pair of pins) for (const p of pair) if (p && !m.hasImage(p.name)) m.addImage(p.name, p.img, { pixelRatio: 2 });
         const empty = { type: "FeatureCollection" as const, features: [] };
         for (const id of ["cr-route", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
@@ -385,15 +380,16 @@ export function CustomRoute({
           layout: { "line-join": "round", "line-cap": "round" },
           paint: {
             "line-color": ["case", ["==", ["get", "c"], ""], PATH_COLOUR, ["get", "c"]],
-            "line-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.45, 15, 0.75],
-            "line-width": ["case", ["==", ["get", "c"], ""], ["interpolate", ["linear"], ["zoom"], 12, 0.7, 14, 1.3, 17, 2.6], ["interpolate", ["linear"], ["zoom"], 12, 1.2, 14, 2, 17, 3.4]],
+            "line-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.35, 15, 0.6],
+            "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 14, 1.2, 17, 2.4],
+            "line-dasharray": [2, 1.5],
           },
         });
         m.addLayer({ id: "cr-route-case", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 9 } });
         m.addLayer({ id: "cr-route", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": PURPLE, "line-width": 5 } });
         // Where the route follows a marked trail, the sign: white with the trail's colour, as painted on the trees.
-        m.addLayer({ id: "cr-marked-white", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 3.6 } });
-        m.addLayer({ id: "cr-marked", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 1.8 } });
+        m.addLayer({ id: "cr-marked-white", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 7 } });
+        m.addLayer({ id: "cr-marked", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 4 } });
         m.addLayer({
           id: "cr-group",
           type: "circle",
