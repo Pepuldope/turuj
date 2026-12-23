@@ -10,10 +10,8 @@ import { keepMapSharp } from "@/lib/mapSharp";
 import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
-import { hikeMinutes, planDay } from "@/lib/dayPlan";
-import { isoDate } from "@/lib/days";
-import { SunArc } from "@/components/SunArc";
-import type { TripProfile } from "@/lib/tripProfile";
+import { hikeMinutes } from "@/lib/dayPlan";
+import { HeightDial } from "@/components/HeightDial";
 import { difficultyText } from "@/lib/tripTerrain";
 import type { Difficulty } from "@/lib/tripSchema";
 import { googleMapsUrl, mapyUrl, googleTransitUrl, appleTransitUrl } from "@/lib/links";
@@ -996,7 +994,7 @@ export function CustomRoute({
   // What the overview tells besides the numbers (Peter, 23 Dec 2026: "too barren"): when you reach each point, what
   // else is right by the route (food, water, shelter, views), what you walk on, and how hard it is.
   const facts = useMemo(() => {
-    if (step !== "done" || !walk || !planner) return null;
+    if (step === "start" || !walk || !planner) return null;
     const L = walk.line;
     const cum = [0];
     for (let i = 1; i < L.length; i++) cum.push(cum[i - 1] + Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]));
@@ -1017,7 +1015,8 @@ export function CustomRoute({
       const v = vias[k];
       const p = v.pt !== undefined ? planner.d.pts[v.pt] : undefined;
       const [x, y] = p ? [p.x, p.y] : planner.d.nodes[v.node];
-      return { name: p ? p.n : t("Bod na chodníku"), k: p ? (KIND_COLOUR[p.k] ? p.k : "zaujimavost") : null, min: minAt(along(x, y).d) };
+      const d = along(x, y).d;
+      return { name: p ? p.n : t("Bod na chodníku"), k: p ? (KIND_COLOUR[p.k] ? p.k : "zaujimavost") : null, min: minAt(d), d };
     });
     const NEAR_KINDS = new Set(["jedlo", "pramen", "voda", "besiedka", "vyhliadka", "vrchol"]);
     const near = planner.d.pts
@@ -1040,32 +1039,19 @@ export function CustomRoute({
     const surface = by.map((m) => Math.round((m / sum) * 100));
     // The pipeline's rule for the trips' own difficulty (pipeline/trips.py), chains counting as hard.
     const difficulty: Difficulty = walk.min >= 360 || walk.up >= 1000 || walk.alpine > 0 ? "tazka" : walk.min <= 180 && walk.up <= 400 ? "lahka" : "stredna";
-    return { timeline, near, surface, difficulty };
+    // The marked stretches by distance along the walk, for the height picture's trail colours.
+    const marks = walk.marked
+      .map((r) => {
+        const a = along(r.line[0][0], r.line[0][1]).d;
+        const b = along(r.line[r.line.length - 1][0], r.line[r.line.length - 1][1]).d;
+        return { from: Math.min(a, b), to: Math.max(a, b), colour: TRAIL_COLOURS[r.colour] as string };
+      })
+      .filter((m) => m.colour && m.to > m.from);
+    return { timeline, near, surface, difficulty, marks };
   }, [step, walk, planner, vias, routeOrder, t]);
 
   // Step 3 (Peter, 23 Dec 2026): the finished route at a glance, its numbers, the way it climbs, the points in the
   // order you walk them, and how to get to the start.
-  // The sun dial instead of a bare height profile (Peter, 23 Dec 2026): the walk drawn over today's sun, starting at
-  // 9:00 as an example (the real day is picked later in the trip's plan). No drive: the dial starts at the start.
-  const dial = useMemo(() => {
-    if (!walk || !planner || !start || walk.profile.length < 2) return null;
-    const L = walk.len || 1;
-    let top = 0;
-    walk.profile.forEach(([, z], k) => {
-      if (z > walk.profile[top][1]) top = k;
-    });
-    const sunProfile: TripProfile = {
-      points: walk.profile.map(([d, z]) => ({ ele: Math.round(z), at: d / L, colour: null })),
-      goalIndex: top,
-      goalName: routeOrder.length && vias[routeOrder[0]].pt !== undefined ? planner.d.pts[vias[routeOrder[0]].pt!].n : name,
-      goalKind: "vrchol",
-      loop: closed,
-    };
-    const [lon, lat] = planner.toLonLat(start.x, start.y);
-    const plan = planDay({ date: isoDate(new Date()), start: "09:00", driveMin: null, hikeMin: walk.min, location: { lat, lon } });
-    return plan ? { plan, profile: sunProfile, sun: { lat, lon } } : null;
-  }, [walk, planner, start, closed, routeOrder, vias, name]);
-
   // Prehľad, laid out like the trip pages (Peter, 23 Dec 2026: "a bunch of cards" looked machine-made): one card with
   // what matters (time, numbers, how hard, the sun dial), the points as a plain timeline, the rest as quiet extras.
   const overview = () => {
@@ -1109,10 +1095,16 @@ export function CustomRoute({
               {unmarked > 50 && <span className="rounded-full bg-[var(--segment-bg)] px-2.5 py-1 text-xs font-bold">{t("neznačené {km} km", { km: km(unmarked, lang) })}</span>}
             </div>
           )}
-          {dial && (
-            <div className="-mx-4 border-t border-[var(--border)] pt-2">
-              <SunArc plan={dial.plan} profile={dial.profile} sun={dial.sun} hasDrive={false} byBus={mode === "bus"} />
-              <p className="px-4 pt-1 text-xs text-[var(--muted)]">{t("Ukážka na dnes so štartom o 9:00. Deň a čas vyberiete v pláne výletu.")}</p>
+          {facts && walk.profile.length > 1 && (
+            <div className="-mx-4 -mb-4 overflow-hidden rounded-b-2xl border-t border-[var(--border)] pb-3">
+              <HeightDial
+                  profile={walk.profile}
+                  len={walk.len}
+                  min={walk.min}
+                  marks={facts.marks}
+                  points={facts.timeline.map((r) => ({ d: r.d, min: r.min, name: r.name }))}
+                  ink={INK}
+                />
             </div>
           )}
         </section>
@@ -1277,17 +1269,17 @@ export function CustomRoute({
                         {km(walk.len, lang)} km · ↑ {walk.up} m · {closed ? t("okruh") : t("bez návratu na štart")}
                       </span>
                     </div>
-                    {profile && (
-                      <svg viewBox="0 0 320 60" className="h-[60px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
-                        <polygon points={profile.area} fill={INK} fillOpacity={0.14} />
-                        <polyline points={profile.line} fill="none" stroke={INK} strokeWidth={2} />
-                        <text x="0" y="58" fontSize="10" fill="currentColor">
-                          {profile.lo} m
-                        </text>
-                        <text x="320" y="58" fontSize="10" textAnchor="end" fill="currentColor">
-                          {t("najvyššie {m} m", { m: profile.hi })}
-                        </text>
-                      </svg>
+                    {facts && walk.profile.length > 1 && (
+                      <div className="-mx-4 overflow-hidden border-y border-[var(--border)]">
+                        <HeightDial
+                        profile={walk.profile}
+                        len={walk.len}
+                        min={walk.min}
+                        marks={facts.marks}
+                        points={facts.timeline.map((r) => ({ d: r.d, min: r.min, name: r.name }))}
+                        ink={INK}
+                      />
+                      </div>
                     )}
                     <div className="flex flex-wrap gap-1.5">
                       {marked.map((k) => (
