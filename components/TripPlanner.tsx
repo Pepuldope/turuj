@@ -491,7 +491,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
           · <span className="font-data whitespace-nowrap">{formatKm(onFoot.m, lang)}</span> · <span className="font-data whitespace-nowrap">+{onFoot.ascentM} m</span>
         </>
       ),
-      sub: [routeChoice ? routeName : null, withKids ? t("s deťmi") : null].filter(Boolean).join(" · ") || undefined,
+      sub: [custom ? t("Vlastná trasa") : routeChoice ? routeName : null, withKids ? t("s deťmi") : null].filter(Boolean).join(" · ") || undefined,
       step: routeChoice ? "route" : undefined,
     },
     {
