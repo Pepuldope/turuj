@@ -1,6 +1,6 @@
 import { KindIcon } from "@/components/KindIcon";
 import { poiIcon, poiLabel } from "@/lib/food";
-import { formatDurationShort } from "@/lib/format";
+import { formatDuration, formatDurationShort } from "@/lib/format";
 import { routeNameIn, tr } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 import { POI_COLOUR, ROUTE_COLOURS } from "@/lib/palette";
@@ -17,7 +17,7 @@ import type { RouteBrief } from "@/lib/tripSchema";
  */
 
 /** Which colour on the map is which route: the same colours and order as the map (TripSheet `others`). */
-export function RouteLegend({ routes, lang, loopSuffix }: { routes: RouteBrief[]; lang: Lang; loopSuffix: string }) {
+export function RouteLegend({ routes, lang, loopSuffix, full = false }: { routes: RouteBrief[]; lang: Lang; loopSuffix: string; full?: boolean }) {
   const rows = routes
     .map((r, i) => ({ r, colour: ROUTE_COLOURS[i % ROUTE_COLOURS.length] }))
     .filter(({ r }) => !r.slug.endsWith(loopSuffix));
@@ -30,7 +30,7 @@ export function RouteLegend({ routes, lang, loopSuffix }: { routes: RouteBrief[]
           <span data-legend-name>{r.route_label ? routeNameIn(lang, r.route_label) : r.start_name}</span>
           <span data-legend-time>
             <span data-legend-dot> · </span>
-            {formatDurationShort(r.duration_min)}
+            {full ? formatDuration(r.duration_min) : formatDurationShort(r.duration_min)}
           </span>
         </li>
       ))}

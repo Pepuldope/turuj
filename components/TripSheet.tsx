@@ -549,7 +549,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
           </div>
           <div data-intro-cta className="hidden flex-col gap-3 p-4">
-            {routes.length > 1 && <RouteLegend routes={routes} lang={lang} loopSuffix={LOOP_SUFFIX} />}
+            {routes.length > 1 && <RouteLegend routes={routes} lang={lang} loopSuffix={LOOP_SUFFIX} full />}
             <PlanStartButton />
           </div>
         </div>

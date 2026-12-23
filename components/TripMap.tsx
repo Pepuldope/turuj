@@ -401,6 +401,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
   // and on the step maps too, where a stretch past a grey "no marking" sign was drawn in the trail's colour
   // (Peter, 15 Nov, C168). With several routes the picked one too (Peter, 16 Nov); the others keep their list colours.
   const drawnTracks = useMemo<MapTrack[]>(() => {
+    // The computer's intro card: only the routes on offer, each whole in its own list colour (Peter, 23 Dec 2026).
+    if (introCard) return tracks.map((tk) => (tk.state === "dimmed" ? tk : { ...tk, state: "selected" as const, arrows: false }));
     if (!marks || points.length < 3) return tracks;
     // Cut exactly at the signs (lib/markSigns.ts). Parked up the trail: the skipped stretches keep their marking
     // colours too, only faint (Peter, 17 Nov: with the nearer parking the whole line came out in the route's own colour).
@@ -414,7 +416,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
     // The step maps keep the other routes around the picked one.
     const own = (slug: string) => slug === trail.slug || slug.startsWith(`${trail.slug}-skipped-`);
     return day ? runs : tracks.flatMap((tk) => (tk.slug === trail.slug ? runs : own(tk.slug) ? [] : [tk]));
-  }, [day, marks, cut, points, loop, signs, tracks, trail.slug]);
+  }, [day, marks, cut, points, loop, signs, tracks, trail.slug, introCard]);
 
   const goal = trail.goal_location;
   const goalKind = trail.goal ?? "ine";
@@ -568,8 +570,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
 
   // The day map's pins: only the ride's end, your stops and the goal, each with the time you are there.
   const dayMarkers = useMemo<MapMarker[]>(() => {
-    // The computer's intro card: a picture of the routes, with only where they start and the goal (Peter, 23 Dec 2026).
-    if (!day) return introCard ? markers.filter((m) => m.kind === "trailhead" || m.kind === "goal") : markers;
+    // The computer's intro card: a picture of the routes on offer and nothing else (Peter, 23 Dec 2026).
+    if (!day) return introCard ? [] : markers;
     const hhmm = (ms: number) => formatTime(new Date(ms));
     const parkId = transit ? `ts-${stops[stopChoice]?.id}` : `pk-${parkingLots[choice]?.id}`;
     return markers.flatMap((m): MapMarker[] => {
@@ -625,6 +627,8 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
         // like how it looks zoomed out on all the routes"; replaces 16 Dec's frame round every route). The same box a
         // route pick glides to (onSelectTrail, RouteRows), so the new page doesn't jump.
         corners(trail.bbox);
+        // The computer's intro card shows every route, so it frames them all (Peter, 23 Dec 2026).
+        if (introCard) for (const o of others) for (const [lat, lon] of o.points) pts.push({ lat, lon });
         if (pts.length === 0 && goal) pts.push(goal);
       } else if (f === "day") {
         // Only your day: the picked route's own line and the walk from the car, not the place's box with the
@@ -659,7 +663,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop = 
       // map's fit padding, and the time labels move to the side of their pin that has room (TrailMap).
       return box;
     },
-    [trail.bbox, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg]
+    [trail.bbox, goal, trailStart, walking, start, transit, stops, parkingLots, pois, rideAt, addedStops, points, walkLeg, exitLeg, introCard, others]
   );
   const focusBounds = useMemo(() => (focus ? boundsFor(focus) : null), [focus, boundsFor]);
   // Right after a route was picked in the plan (this is that route's page): fit that route, not the whole set (lib/planUi.ts).
