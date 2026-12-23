@@ -15,7 +15,7 @@ import { PIN_OPEN } from "@/lib/pinHover";
 import { pluralClass } from "@/lib/closedToday";
 import { setPlanInfo, setRouteStepOpen } from "@/lib/routeHover";
 import type { MapFit } from "@/lib/mapFocus";
-import { LangLink, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { groupPlanWarnings } from "@/lib/planWarnings";
 import type { PlanWarning } from "@/lib/planWarnings";
 
@@ -295,6 +295,8 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   // This page opened from a route pick: its first step page keeps the scroll (only the first run, not later steps).
   const pickMount = useRef(justPickedRoute());
   const shownPage = useRef<string | null>(null);
+  // Mounted while the page itself was loading (true), or by a route pick inside the open page (false).
+  const hydratedAtMount = useRef(!hydrated);
   useLayoutEffect(() => {
     const root = document.documentElement;
     if (!paged) {
@@ -316,22 +318,35 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     pickMount.current = false;
     markAutoScroll(150);
     window.scrollTo({ top: stay ?? 0, behavior: "instant" });
-    if (page !== "info" && page !== "result") {
-      const fit = fitFor(page);
+    if (page !== "info") {
+      // Váš deň: the big map beside it shows the whole day, not the last stop looked at.
+      const fit = page === "result" ? "day" : fitFor(page);
       if (fit) fitOnMap(fit);
     }
-    // Back on the trip's own page from a step (computers): the big map is a card again, framed on the routes once it
-    // has taken its new size; it kept the step's close-up otherwise.
+    // Computers: between the trip's own page and a step the big map changes size (a card there, the whole right side
+    // here). A fit asked for at once is worked out on the old size and left the route in the map's top left corner
+    // (Peter, 23 Dec 2026), so the map is framed again once it has its new size. The same on a fresh load straight onto
+    // a step: the first frame draws the trip's own page. A route pick (a new page, same step) keeps its size: no refit.
     const was = shownPage.current;
     shownPage.current = page;
-    if (page === "info" && was && was !== "info") {
-      const later = setTimeout(() => fitOnMap("routes"), 250);
+    const resized = page === "info" ? !!was && was !== "info" : was === "info" || (was === null && hydratedAtMount.current);
+    if (resized) {
+      const fit = page === "info" ? "routes" : page === "result" ? "day" : (fitFor(page) ?? "routes");
+      const later = setTimeout(() => fitOnMap(fit), 250);
       return () => clearTimeout(later);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paged, page, first]);
-  useEffect(() => setPlanInfo(page === "info"), [page]);
-  useEffect(
+  // The trip's own page on a computer: its map card is a picture to look at, not to move (Peter, 23 Dec 2026); the
+  // steps' map works as ever. `inert` keeps its pins out of the Tab order too.
+  useEffect(() => {
+    setPlanInfo(page === "info");
+    const box = document.querySelector<HTMLElement>("[data-map-box]");
+    if (box) box.inert = page === "info";
+  }, [page]);
+  // A layout effect: a route pick mounts the next page's plan in the same commit, and its layout effect must set the
+  // page after this one has cleared it (a passive cleanup ran later and wiped it).
+  useLayoutEffect(
     () => () => {
       setPlanInfo(null);
       delete document.documentElement.dataset.planPage;
@@ -908,11 +923,21 @@ export function StepMap({
   );
 }
 
-/** False on the server and in the first frame, true once the page runs in the browser. */
+/** True once the page has loaded in the browser (set by the first useMounted). */
+let hydrated = false;
+
+/**
+ * False on the server and in the first frame, true once the page runs in the browser. A plan mounted later (a route
+ * pick opens the next route's page) is true at once, so its first frame already has the step layout: it drew the trip's
+ * own page for a frame, and the big map shrank to a card and back.
+ */
 function useMounted(): boolean {
-  const [on, setOn] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setOn(true), []);
+  const [on, setOn] = useState(() => hydrated);
+  useEffect(() => {
+    hydrated = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOn(true);
+  }, []);
   return on;
 }
 
@@ -1038,7 +1063,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   // the end of the page and on "Váš deň". `more` is false, or the number of rows still below (0 = only "Viac nižšie").
   const [more, setMore] = useState<false | number>(false);
   useEffect(() => {
-    if (isInfo || isResult) {
+    if (isInfo) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMore(false);
       return;
@@ -1049,6 +1074,11 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
       frame = 0;
       if ("mapOpen" in root.dataset || root.scrollHeight - window.innerHeight - window.scrollY <= 40) {
         setMore(false);
+        return;
+      }
+      // "Váš deň" (Peter, 23 Dec 2026): only "Viac nižšie" while the day goes on below (the map, the dial, what to know).
+      if (isResult) {
+        setMore(0);
         return;
       }
       const bottomEdge = window.innerHeight - (foot.current?.offsetHeight ?? 0);
@@ -1184,22 +1214,21 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
         {/* The trip page's h1 is hidden on a step page: screen readers still get one heading to start from (night test 23 Dec 2026). */}
         <h1 className="sr-only">{name}</h1>
         <div className="flex items-center gap-2.5 px-3 pt-2 pb-1">
-          {/* Back to all trips (Peter, 18 Dec 2026): "Späť" is in the bottom bar, two back buttons were one too many. */}
-          <LangLink
-            href="/"
-            className="inline-flex min-h-11 shrink-0 items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 text-sm font-semibold"
+          {/* Back to the trip's own page (Peter, 23 Dec 2026): from there "Všetky výlety" leads on to all trips. One round
+              button and the trip's name beside it; the pill, the name and "O výlete ›" under it looked off together. */}
+          <button
+            type="button"
+            onClick={() => onPage("info")}
+            aria-label={t("O výlete")}
+            title={t("O výlete")}
+            className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            <UiIcon name="back" size={15} className="shrink-0" />
-            {t("Všetky výlety")}
-          </LangLink>
-          {/* The trip's own page from any step (Peter, 18 Dec 2026: only "all trips" or the plan were left). */}
-          <button type="button" onClick={() => onPage("info")} className="flex min-h-11 min-w-0 cursor-pointer flex-col items-start text-left">
-            <span className="w-full truncate text-[17px] leading-tight font-extrabold">{name}</span>
-            <span className="flex items-center gap-0.5 text-[12.5px] font-semibold text-[var(--accent)]">
-              {t("O výlete")}
-              <UiIcon name="chev" size={11} />
-            </span>
+            <UiIcon name="back" size={18} />
           </button>
+          <div aria-hidden className="flex min-h-11 min-w-0 flex-col justify-center">
+            <span className="truncate text-[17px] leading-tight font-extrabold">{name}</span>
+            <span className="text-[12.5px] leading-tight font-semibold text-[var(--muted)]">{t("Plán výletu")}</span>
+          </div>
         </div>
         <nav aria-label={t("Kroky plánu")} className="relative px-3 pt-1.5 pb-2">
           <span aria-hidden className="absolute top-[22px] h-0.5 bg-[var(--border)]" style={{ left: `calc(12px + 50% / ${ids.length} - 12px)`, right: `calc(12px + 50% / ${ids.length} - 12px)` }} />

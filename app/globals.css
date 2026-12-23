@@ -1619,6 +1619,10 @@ textarea::placeholder {
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-intro-cta] {
     display: flex;
   }
+  /* The card's map is a picture here (PlanStep makes it inert): no zoom or other map buttons on it. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-box] :is(button, .maplibregl-control-container) {
+    display: none;
+  }
   html:is(:not([data-plan-page]), [data-plan-page="info"]) #vas-plan,
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-extra] {
     display: none;

@@ -62,7 +62,7 @@ export function SightPhotos({ sights, lang }: { sights: Sight[]; lang: Lang }) {
   const shown = sights.filter((s) => s.photo);
   if (shown.length === 0) return null;
   return (
-    <div data-sight-photos className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:hidden">
+    <div data-sight-photos className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
       {shown.map(({ poi, photo }) => (
         <figure key={poi.id} className="relative m-0 h-[150px] w-[220px] shrink-0 snap-start overflow-hidden rounded-xl bg-[var(--card-bg)]">
           {/* eslint-disable-next-line @next/next/no-img-element -- small Commons thumbnails, as the page's main photo */}
@@ -84,7 +84,7 @@ export function SightPhotos({ sights, lang }: { sights: Sight[]; lang: Lang }) {
 export function SightCards({ sights, lang }: { sights: Sight[]; lang: Lang }) {
   if (sights.length === 0) return null;
   return (
-    <section data-sights aria-label={tr(lang, "Na trase uvidíte")} className="flex flex-col gap-2 lg:hidden">
+    <section data-sights aria-label={tr(lang, "Na trase uvidíte")} className="flex flex-col gap-2">
       <h2 className="text-lg font-extrabold">{tr(lang, "Na trase uvidíte")}</h2>
       {/* Focusable, so the arrow keys scroll a row that has nothing else to focus (axe scrollable-region-focusable, night test 23 Dec 2026). */}
       <ul tabIndex={0} aria-label={tr(lang, "Na trase uvidíte")} className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
