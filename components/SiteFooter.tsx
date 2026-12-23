@@ -37,6 +37,7 @@ const GROUPS: { title: string; links: FooterLink[]; cls?: string }[] = [
     cls: "@md:col-start-3 @md:row-span-2 @md:row-start-1",
     links: [
       { href: "/ako-to-funguje", label: "Ako to funguje", icon: "help" },
+      { href: "/caste-otazky", label: "Časté otázky", icon: "list" },
       { href: "/o-nas", label: "O nás", icon: "person" },
       { href: "/sukromie", label: "Súkromie", icon: "lock" },
       { href: "/pristupnost", label: "Prístupnosť", icon: "access" },
