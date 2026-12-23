@@ -18,6 +18,7 @@ export function PlanStarter({
   at,
   walks,
   facts,
+  side = false,
 }: {
   routes: RouteBrief[];
   /** The route on this page, in `routes`. */
@@ -25,35 +26,36 @@ export function PlanStarter({
   walks: Record<string, RouteWalk>;
   /** A place with one route: its numbers, said in one line instead of a list. */
   facts: { distanceM: number; ascentM: number; walkMin: number };
+  /** In the computer's right-hand card under the map: no card of its own. */
+  side?: boolean;
 }) {
   const t = useT();
   const lang = useLang();
   const several = routes.length > 1;
   return (
-    <section data-plan-starter aria-label={t("Naplánujte si výlet")} className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-card)] lg:p-5">
-      <div className="flex flex-col gap-0.5">
-        <h2 className="text-[1.35rem] leading-tight font-extrabold">{t("Naplánujte si výlet")}</h2>
-        <p className="text-[14px] leading-snug text-[var(--muted)]">
-          {several ? t("Vyberte trasu. V ďalších krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.") : t("V pár krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.")}
-        </p>
-      </div>
-      <div className={`flex flex-col gap-3 ${several ? "lg:grid lg:grid-cols-[minmax(0,1fr)_240px] lg:items-end lg:gap-5" : ""}`}>
-        {several ? (
-          // The rows follow the card's corners (12 px minus the 1 px border), so their hover outline isn't cut off.
-          <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)] [&>li:first-child_a]:rounded-t-[11px] [&>li:last-child_a]:rounded-b-[11px]">
-            <RouteRows routes={routes} at={at} walks={walks} />
-          </ul>
-        ) : (
-          <p className="font-data text-[17px]">
-            {formatDuration(facts.walkMin)} · {formatKm(facts.distanceM, lang)} · +{facts.ascentM} m
+    <section data-plan-starter aria-label={t("Naplánujte si výlet")} className={side ? "hidden flex-col gap-3" : "flex flex-col gap-3 rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-card)] lg:p-5"}>
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h2 className="text-[1.35rem] leading-tight font-extrabold">{t("Naplánujte si výlet")}</h2>
+          <p className="text-[14px] leading-snug text-[var(--muted)]">
+            {several ? t("Vyberte trasu. V ďalších krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.") : t("V pár krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.")}
           </p>
-        )}
-        {/* Phones have the same button fixed at the bottom of the screen already. */}
-        <div className="hidden flex-col gap-1.5 lg:flex">
+        </div>
+        {/* The page's one "Naplánovať výlet" on a computer, by the heading; phones have it fixed at the bottom of the screen. */}
+        <div className="hidden w-[220px] shrink-0 lg:block">
           <PlanStartButton />
-          <span className="text-center text-[12.5px] text-[var(--muted)]">{t("5 krokov, plán si potom uložíte alebo pošlete")}</span>
         </div>
       </div>
+      {several ? (
+        // The rows follow the card's corners (12 px minus the 1 px border), so their hover outline isn't cut off.
+        <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)] [&>li:first-child_a]:rounded-t-[11px] [&>li:last-child_a]:rounded-b-[11px]">
+          <RouteRows routes={routes} at={at} walks={walks} />
+        </ul>
+      ) : (
+        <p className="font-data text-[17px]">
+          {formatDuration(facts.walkMin)} · {formatKm(facts.distanceM, lang)} · +{facts.ascentM} m
+        </p>
+      )}
     </section>
   );
 }

@@ -421,7 +421,6 @@ export const EN: Record<string, string> = {
   "Naplánujte si výlet": "Plan your trip",
   "Vyberte trasu. V ďalších krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.": "Pick a route. The next steps add the way there, stops and when to set off, so you're back in daylight.",
   "V pár krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.": "In a few steps we add the way there, stops and when to set off, so you're back in daylight.",
-  "5 krokov, plán si potom uložíte alebo pošlete": "5 steps, then save your plan or send it",
   "Posunúť doprava": "Scroll right",
   "Tam aj späť": "Both ways",
   "Ktorým smerom:": "Which way:",
