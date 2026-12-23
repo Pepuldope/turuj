@@ -1600,7 +1600,15 @@ function SkyEdge({ colour }: { colour: string }) {
   const c = top ? colour : "var(--background)";
   // At the top it lies over the (see-through) phone top bar, so iOS finds the sky there and not the
   // bar; scrolled, under it, so the white bar coming in on the way up shows (Peter, 2026-11-05).
-  return <div aria-hidden="true" className="sky-edge" style={{ background: `linear-gradient(${c}, ${c} 25%, transparent)`, zIndex: top ? 41 : undefined }} />;
+  return (
+    <>
+      <div aria-hidden="true" className="sky-edge" style={{ background: `linear-gradient(${c}, ${c} 25%, transparent)`, zIndex: top ? 41 : undefined }} />
+      {/* Scrolled, the whole strip behind the clock gets the page colour, above the start reminder and the search
+          row: the iPhone app runs edge to edge and the trip cards showed through under the clock (Peter, 22 Dec
+          2026). Its height is the clock inset, 0 in Safari, so the browser is unchanged. */}
+      {!top && <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[35] h-[env(safe-area-inset-top)] bg-[var(--background)] lg:hidden" />}
+    </>
+  );
 }
 
 /**
