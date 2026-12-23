@@ -881,7 +881,9 @@ export function CustomRoute({
     </span>
   );
   // The picked start in detail, then the trip's own routes from there (Peter, 23 Dec 2026: the step looked empty).
-  const startInfo = (s: Start, withReady = true) => {
+  // The picked start: "card" = its own box (Prehľad), "inline" = info inside the start step's card, "ready" = the
+  // trip's ready routes from there, shown apart under that card (Peter 23 Dec 2026: choices look like choices, info like info).
+  const startInfo = (s: Start, part: "card" | "inline" | "ready") => {
     if (!planner) return null;
     const [lon, lat] = planner.toLonLat(s.x, s.y);
     const at = { lat, lon };
@@ -893,6 +895,13 @@ export function CustomRoute({
     });
     // Missing fee data never reads as free.
     const fee = mode === "car" ? (s.fee === "yes" ? t("platené") : s.fee === "no" ? t("zadarmo") : t("poplatok neuvádzajú")) : null;
+    const rows: [string, string][] = [
+      ...(s.min !== null ? [[t("Pešo do cieľa"), formatDuration(s.min)] as [string, string]] : []),
+      ...(mode === "car" && s.cap ? [[t("Miesta"), String(s.cap)] as [string, string]] : []),
+      ...(fee ? [[t("Poplatok"), s.fee === "yes" ? t("platené") : s.fee === "no" ? t("zadarmo") : t("neuvádzajú")] as [string, string]] : []),
+      ...(ele !== undefined && Number.isFinite(ele) ? [[t("Výška"), t("{m} m n. m.", { m: Math.round(ele) })] as [string, string]] : []),
+      ...(mode === "bus" && s.tram ? [[t("Električka"), t("áno")] as [string, string]] : []),
+    ];
     const facts = [
       s.min !== null ? t("{t} pešo do cieľa", { t: formatDuration(s.min) }) : null,
       mode === "car" && s.cap ? t("{n} miest", { n: s.cap }) : null,
@@ -904,30 +913,9 @@ export function CustomRoute({
       mode === "car"
         ? [["Apple Maps", `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d`], ["Google Maps", googleMapsUrl(at)], ["Mapy.com", mapyUrl(at, null)]]
         : [["Apple Maps", appleTransitUrl(at, null)], ["Google Maps", googleTransitUrl(at, null)]];
-    return (
-      <>
-        <section aria-label={t("Vybraný štart")} className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
-          <div className="flex items-center gap-3">
-            {startIcon(mode, 36)}
-            <span className="flex min-w-0 flex-col">
-              <span className="text-xs font-bold text-[var(--muted)]">{mode === "car" ? t("Vybrané parkovisko") : t("Vybraná zastávka")}</span>
-              <span className="text-[17px] leading-tight font-extrabold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
-            </span>
-          </div>
-          <p className="text-[14px] font-semibold">{facts.join(" · ")}</p>
-          {/* Three (or two) equal buttons in a row under their label, like the calendar row (Peter, 23 Dec 2026). */}
-          <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3">
-            <span className="text-sm font-semibold">{mode === "car" ? t("Navigovať autom") : t("Spojenie hľadať v")}</span>
-            <div className={`grid gap-2 ${links.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-              {links.map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="grid min-h-11 place-items-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-2 text-center text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent-soft)]">
-                  {label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-        {withReady && ready.length > 0 && (
+    if (part === "ready") {
+      if (!ready.length) return null;
+      return (
           <section aria-label={t("Hotové trasy odtiaľto")} className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
             <div className="px-3.5 pt-3 pb-2">
               <h2 className="text-[15px] font-extrabold">{t("Hotové trasy odtiaľto")}</h2>
@@ -950,8 +938,55 @@ export function CustomRoute({
               ))}
             </ul>
           </section>
-        )}
-      </>
+      );
+    }
+    if (part === "inline")
+      return (
+        <section aria-label={t("Vybraný štart")} className="flex flex-col gap-3 border-t border-[var(--border)] pt-3">
+          <span className="text-xs font-bold tracking-wide text-[var(--muted)] uppercase">{mode === "car" ? t("Vybrané parkovisko") : t("Vybraná zastávka")}</span>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
+            {rows.map(([k, v]) => (
+              <div key={k} className="flex flex-col">
+                <dt className="text-xs text-[var(--muted)]">{k}</dt>
+                <dd className="text-[15px] font-bold">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {/* Three (or two) equal buttons in a row under their label, like the calendar row (Peter, 23 Dec 2026). */}
+          <div className="flex flex-col gap-2">
+            <span className="text-sm font-semibold">{mode === "car" ? t("Navigovať autom") : t("Spojenie hľadať v")}</span>
+            <div className={`grid gap-2 ${links.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+              {links.map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="grid min-h-11 place-items-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-2 text-center text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent-soft)]">
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    return (
+        <section aria-label={t("Vybraný štart")} className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
+          <div className="flex items-center gap-3">
+            {startIcon(mode, 36)}
+            <span className="flex min-w-0 flex-col">
+              <span className="text-xs font-bold text-[var(--muted)]">{mode === "car" ? t("Vybrané parkovisko") : t("Vybraná zastávka")}</span>
+              <span className="text-[17px] leading-tight font-extrabold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
+            </span>
+          </div>
+          <p className="text-[14px] font-semibold">{facts.join(" · ")}</p>
+          {/* Three (or two) equal buttons in a row under their label, like the calendar row (Peter, 23 Dec 2026). */}
+          <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3">
+            <span className="text-sm font-semibold">{mode === "car" ? t("Navigovať autom") : t("Spojenie hľadať v")}</span>
+            <div className={`grid gap-2 ${links.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+              {links.map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="grid min-h-11 place-items-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-2 text-center text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent-soft)]">
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
     );
   };
 
@@ -1137,7 +1172,7 @@ export function CustomRoute({
             </p>
           </section>
         )}
-        {startInfo(start, false)}
+        {startInfo(start, "card")}
         <p className="text-xs text-[var(--muted)]">{saved ? t("Uložené v tomto zariadení.") : t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
       </>
     );
@@ -1149,6 +1184,8 @@ export function CustomRoute({
 
           {step === "start" ? (
             <>
+              {/* One card: how you go, the choices, then the picked one's facts; the ready routes sit apart under it. */}
+              <section className="flex flex-col gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-3">
               <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[var(--segment-bg)] p-1" role="radiogroup" aria-label={t("Ako sa tam dostanete")}>
                 {(["car", "bus"] as Mode[]).map((m) => (
                   <button
@@ -1168,15 +1205,21 @@ export function CustomRoute({
                   </button>
                 ))}
               </div>
-              <ul className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+              <span className="text-xs font-bold tracking-wide text-[var(--muted)] uppercase">{mode === "car" ? t("Vyberte parkovisko") : t("Vyberte zastávku")}</span>
+              <ul className="flex flex-col gap-2" role="radiogroup" aria-label={mode === "car" ? t("Vyberte parkovisko") : t("Vyberte zastávku")}>
                 {shownStarts.map((s, i) => (
-                  <li key={i} data-cr-row={i} className="border-b border-[var(--border)] last:border-b-0">
+                  <li key={i} data-cr-row={i}>
                     <button
                       type="button"
+                      role="radio"
                       onClick={() => choose(mode, i)}
-                      aria-pressed={i === picked[mode]}
-                      className={`flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left ${i === picked[mode] ? "bg-[var(--accent-soft)]" : ""}`}
+                      aria-checked={i === picked[mode]}
+                      className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition-colors ${i === picked[mode] ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--border)] bg-[var(--card-bg)] hover:border-[var(--accent)]"}`}
                     >
+                      {/* A radio circle: these are choices, unlike the facts under the list. */}
+                      <span aria-hidden className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${i === picked[mode] ? "border-[var(--accent)]" : "border-[var(--muted)]"}`}>
+                        {i === picked[mode] && <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />}
+                      </span>
                       {startIcon(mode, 30)}
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span className="text-[15px] font-bold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
@@ -1186,15 +1229,10 @@ export function CustomRoute({
                           {mode === "bus" && s.tram ? ` · ${t("aj električka")}` : ""}
                         </span>
                       </span>
-                      {i === picked[mode] && (
-                        <span aria-hidden className="text-[var(--accent)]">
-                          <UiIcon name="check" size={20} />
-                        </span>
-                      )}
                     </button>
                   </li>
                 ))}
-                {!starts[mode].length && planner && <li className="p-3 text-[15px]">{mode === "car" ? t("Pri tomto mieste sme nenašli parkovisko.") : t("Pri tomto mieste sme nenašli zastávku.")}</li>}
+                {!starts[mode].length && planner && <li className="rounded-xl border border-dashed border-[var(--border)] p-3 text-[15px]">{mode === "car" ? t("Pri tomto mieste sme nenašli parkovisko.") : t("Pri tomto mieste sme nenašli zastávku.")}</li>}
               </ul>
               {hiddenStarts > 0 && (
                 <button type="button" onClick={() => setMoreStarts(true)} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
@@ -1209,7 +1247,9 @@ export function CustomRoute({
                   {t("Zobraziť len najbližšie")}
                 </button>
               )}
-              {start && planner && startInfo(start)}
+              {start && planner && startInfo(start, "inline")}
+              </section>
+              {start && planner && startInfo(start, "ready")}
             </>
           ) : step === "route" ? (
             <>
