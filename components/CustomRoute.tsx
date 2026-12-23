@@ -365,6 +365,11 @@ export function CustomRoute({
       m.on("load", () => {
         if (!m) return;
         hideBasePois(m);
+        // The base map's own footpaths and tracks (white dotted) would double our path lines (Peter, 23 Dec 2026).
+        for (const layer of m.getStyle()?.layers ?? []) {
+          const src = (layer as { "source-layer"?: string })["source-layer"];
+          if (layer.type === "line" && src === "transportation" && /path|track|pedestrian|footway/.test(layer.id)) m.setLayoutProperty(layer.id, "visibility", "none");
+        }
         for (const pair of pins) for (const p of pair) if (p && !m.hasImage(p.name)) m.addImage(p.name, p.img, { pixelRatio: 2 });
         const empty = { type: "FeatureCollection" as const, features: [] };
         for (const id of ["cr-route", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
@@ -380,9 +385,8 @@ export function CustomRoute({
           layout: { "line-join": "round", "line-cap": "round" },
           paint: {
             "line-color": ["case", ["==", ["get", "c"], ""], PATH_COLOUR, ["get", "c"]],
-            "line-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.35, 15, 0.6],
-            "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 14, 1.2, 17, 2.4],
-            "line-dasharray": [2, 1.5],
+            "line-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.45, 15, 0.75],
+            "line-width": ["case", ["==", ["get", "c"], ""], ["interpolate", ["linear"], ["zoom"], 12, 0.7, 14, 1.3, 17, 2.6], ["interpolate", ["linear"], ["zoom"], 12, 1.2, 14, 2, 17, 3.4]],
           },
         });
         m.addLayer({ id: "cr-route-case", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 9 } });
@@ -626,12 +630,30 @@ export function CustomRoute({
       }
       return best;
     };
-    return planner.d.pts
+    // Picked first; then popular and close (Peter, 23 Dec 2026). A gentle tip for a few right by the route: something
+    // well known, or food when none is picked yet on a walk over an hour.
+    const picked = new Set(vias.map((v) => v.pt).filter((v): v is number => v !== undefined));
+    const pickedKinds = new Set([...picked].map((i) => planner.d.pts[i].k));
+    const rows = planner.d.pts
       .map((p, id) => ({ id, p, k: KIND_COLOUR[p.k] ? p.k : "zaujimavost" }))
       .filter(({ p, k }) => (!kindFilter || k === kindFilter) && (!q || fold(p.n).includes(q) || fold(kindName(k, t)).includes(q)))
-      .map(({ id, p }) => ({ id, p, d: near(p.x, p.y) }))
-      .sort((a, b) => a.d - b.d);
-  }, [planner, query, kindFilter, walk, start, t]);
+      .map(({ id, p, k }) => {
+        const d = near(p.x, p.y);
+        const pop = (p.p + (p.m === 1 ? 3 : 0)) / 13;
+        const value = (0.25 + pop) * Math.exp(-d / (walk ? 250 : 600));
+        let tip: "" | "food" | "popular" = "";
+        if (walk && !picked.has(id) && d < 150) {
+          if (k === "jedlo" && !pickedKinds.has("jedlo") && walk.min >= 60) tip = "food";
+          else if (pop >= 0.6) tip = "popular";
+        }
+        return { id, p, d, value: value + (tip ? 0.3 : 0), on: picked.has(id), tip };
+      })
+      .sort((a, b) => Number(b.on) - Number(a.on) || b.value - a.value);
+    // At most two tips, so they stay suggestions.
+    let tips = 0;
+    for (const r of rows) if (r.tip && ++tips > 2) r.tip = "";
+    return rows;
+  }, [planner, query, kindFilter, walk, start, t, vias]);
   const togglePlace = (id: number) => {
     if (!planner) return;
     if (vias.some((v) => v.pt === id)) change(vias.filter((v) => v.pt !== id));
@@ -997,7 +1019,7 @@ export function CustomRoute({
                 ))}
               </div>
               <ul className="-mx-4 flex flex-col">
-                {places.slice(0, morePlaces ? places.length : 6).map(({ id, p, d }) => {
+                {places.slice(0, morePlaces ? places.length : 6).map(({ id, p, d, tip }) => {
                   const on = vias.some((v) => v.pt === id);
                   const k = KIND_COLOUR[p.k] ? p.k : "zaujimavost";
                   return (
@@ -1009,6 +1031,9 @@ export function CustomRoute({
                           </span>
                           <span className="flex min-w-0 flex-col">
                             <span className="text-[15px] font-bold break-words">{p.n}</span>
+                            {tip && (
+                              <span className="text-xs font-bold text-[var(--accent)]">{tip === "food" ? t("Tip: na prestávku, hneď pri trase") : t("Tip: obľúbené miesto pri trase")}</span>
+                            )}
                             <span className="text-xs text-[var(--muted)]">
                               {kindName(k, t)} · {walk ? (d < 60 ? t("na trase") : t("{m} od trasy", { m: dist(d, lang) })) : t("{m} od štartu", { m: dist(d, lang) })}
                             </span>
@@ -1034,33 +1059,6 @@ export function CustomRoute({
                 </button>
               )}
             </section>
-            <details className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3">
-              <summary className="min-h-6 cursor-pointer text-sm font-bold">{t("Čo je na mape")}</summary>
-              <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 text-[13px]" aria-label={t("Čo znamenajú farby")}>
-                {kinds.map((k) => (
-                  <li key={k} className="flex items-center gap-2">
-                    <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-white text-white shadow" style={{ background: KIND_COLOUR[k] }}>
-                      <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={13} />
-                    </span>
-                    {kindName(k, t)}
-                  </li>
-                ))}
-                <li className="flex items-center gap-2">
-                  <span aria-hidden className="grid h-6 min-w-6 shrink-0 place-items-center rounded-full border-2 border-white px-1 text-[10px] font-bold text-white shadow" style={{ background: GROUP_FILL }}>
-                    3+
-                  </span>
-                  {t("Viac miest, priblížte")}
-                </li>
-                <li className="flex items-center gap-2">
-                  <span aria-hidden className="h-0 w-6 shrink-0 border-t-2 border-dashed" style={{ borderColor: PATH_COLOUR }} />
-                  {t("Chodník, dá sa naň ťuknúť")}
-                </li>
-                <li className="flex items-center gap-2">
-                  <span aria-hidden className="h-1.5 w-6 shrink-0 rounded-full" style={{ background: PURPLE }} />
-                  {t("Vaša trasa")}
-                </li>
-              </ul>
-            </details>
           </>
         )}
 

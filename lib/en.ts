@@ -1631,6 +1631,8 @@ export const EN: Record<string, string> = {
   "Náučný chodník": "Nature trail",
   "Parkovisko · {n} miest": "Car park · {n} spaces",
   "Kroky": "Steps",
+  "Tip: na prestávku, hneď pri trase": "Tip: a break stop right by the route",
+  "Tip: obľúbené miesto pri trase": "Tip: a popular spot by the route",
   "Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh.": "Tap the places you want to see, or anywhere on a path. Túruj makes a loop through them.",
   "Vaše body": "Your points",
   "Vaše body ({n})": "Your points ({n})",

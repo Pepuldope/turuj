@@ -73,7 +73,7 @@ export interface Walk {
 }
 
 // How much a stretch of each class costs to walk: paths are best, car roads worst (as on the trip pages).
-const FACTOR = [1, 1.15, 2.4, 4, 6, 10];
+const FACTOR = [1, 1.15, 2.4, 2.2, 6, 10];
 /** Gentler costs, tried as well: a short stretch of road or back the same way can beat a long detour (Peter, 22 Dec). */
 const SOFT_FACTOR = [1, 1.1, 1.5, 2, 2.5, 3.5];
 /** Ways of joining the points: [cost of a way already walked, softer road costs]. */
@@ -344,12 +344,12 @@ export class PathPlanner {
       const cum = [0];
       for (const st of steps) cum.push(cum[cum.length - 1] + D.edges[st[2]][2]);
       let done = false;
-      // Two places on the walk 150-800 m apart along it, but close in a straight line (60 m, or under 0.3 of the way).
+      // Two places on the walk 80-800 m apart along it, but close in a straight line (60 m, or under 0.3 of the way).
       const cands: [number, number][] = [];
       for (let i = 0; i < at.length; i++) {
         for (let j = i + 2; j < at.length && cum[j] - cum[i] <= 800; j++) {
           const along = cum[j] - cum[i];
-          if (along < 150) continue;
+          if (along < 80) continue;
           if (Math.hypot(N[at[i]][0] - N[at[j]][0], N[at[i]][1] - N[at[j]][1]) < Math.max(60, 0.3 * along)) cands.push([i, j]);
         }
       }
@@ -699,7 +699,36 @@ export class PathPlanner {
   oneWay(nodeList: number[]): Walk | null {
     const sorted = [...new Set(nodeList)].sort((a, b) => a - b);
     if (!sorted.length) return null;
-    return this.walk(this.bestOrder(sorted, false).map((k) => sorted[k]), false);
+    const key = `${this.park}|${sorted.join(",")}|one`;
+    if (this.loopCache.has(key)) return this.loopCache.get(key)!;
+    // Judged like a loop (Peter, 23 Dec 2026: with "Okruh späť k autu" off he got figure 8s): the cheapest few orders,
+    // each joined every way, and the best shape wins, not just the shortest legs.
+    const all = [this.park, ...sorted];
+    const C = all.map((x) => { const m = this.costsFrom(x); return all.map((y) => m.get(y) ?? 1e9); });
+    const cost = (o: number[]) => o.reduce((t, k, i) => t + C[i ? o[i - 1] + 1 : 0][k + 1], 0);
+    const orders: number[][] = [];
+    const idx = sorted.map((_, k) => k);
+    if (idx.length <= 6) {
+      const perm = (rest: number[], acc: number[]) => {
+        if (!rest.length) orders.push(acc);
+        for (let i = 0; i < rest.length; i++) perm([...rest.slice(0, i), ...rest.slice(i + 1)], [...acc, rest[i]]);
+      };
+      perm(idx, []);
+    } else orders.push(this.bestOrder(sorted, false));
+    orders.sort((x, y) => cost(x) - cost(y));
+    const keep = new Set([this.park, ...sorted]);
+    let best: Walk | null = null;
+    let bs = -Infinity;
+    for (const o of orders.slice(0, 8)) {
+      for (const [fresh, soft] of STYLES) {
+        const w = this.walk(o.map((k) => sorted[k]), false, undefined, fresh, soft, keep);
+        if (!w) continue;
+        const sc = this.score(w, null);
+        if (sc > bs) { bs = sc; best = w; }
+      }
+    }
+    this.loopCache.set(key, best);
+    return best;
   }
 
   /**
