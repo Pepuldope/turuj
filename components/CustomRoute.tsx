@@ -8,6 +8,8 @@ import { keepMapSharp } from "@/lib/mapSharp";
 import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
+import { googleMapsUrl, mapyUrl, googleTransitUrl, appleTransitUrl } from "@/lib/links";
+import { routeNameIn } from "@/lib/lang";
 import { hideBasePois } from "@/components/TrailMap";
 import { UiIcon } from "@/components/UiIcon";
 import { UI_ICON } from "@/lib/uiIcons";
@@ -28,6 +30,8 @@ interface Start {
   far: number;
   /** Walking minutes to the goal, the quickest way (from the path file, or worked out here). */
   min: number | null;
+  /** Car parks: "yes" paid, "no" free, null when the map data doesn't say. */
+  fee?: string | null;
 }
 
 interface Via {
@@ -173,18 +177,36 @@ function parkName(s: Start, t: T): string {
  * the goal). Step 2: tap places (or any path) on the map; the phone makes a clean loop through them
  * (lib/customRoute.ts). Only which places are picked matters, never the order.
  */
+/** One of the trip's own routes, offered on the start step when it starts at the picked car park or stop. */
+export interface ReadyRoute {
+  slug: string;
+  label: string | null;
+  start: string;
+  min: number;
+  m: number;
+  up: number;
+  loop: boolean;
+  at: { lat: number; lon: number };
+  car: boolean;
+  bus: boolean;
+}
+/** A ready route counts as starting at the picked place when its start is this close. */
+const READY_NEAR_M = 350;
+
 export function CustomRoute({
   slug,
   name,
   file,
   goal,
   suggested,
+  routes = [],
 }: {
   slug: string;
   name: string;
   file: string;
   goal: { lat: number; lon: number };
   suggested: { lat: number; lon: number } | null;
+  routes?: ReadyRoute[];
 }) {
   const t = useT();
   const lang = useLang();
@@ -224,7 +246,7 @@ export function CustomRoute({
     const out: Record<Mode, Start[]> = { car: [], bus: [] };
     if (!planner) return out;
     const [gx, gy] = goalXY;
-    for (const p of planner.d.parks ?? []) out.car.push({ name: p.n, x: p.x, y: p.y, cap: p.cap, tram: false, far: Math.hypot(p.x - gx, p.y - gy), min: p.min ?? null });
+    for (const p of planner.d.parks ?? []) out.car.push({ name: p.n, x: p.x, y: p.y, cap: p.cap, fee: p.fee, tram: false, far: Math.hypot(p.x - gx, p.y - gy), min: p.min ?? null });
     for (const s of planner.d.stops ?? []) out.bus.push({ name: s.n, x: s.x, y: s.y, cap: null, tram: s.tram, far: Math.hypot(s.x - gx, s.y - gy), min: s.min ?? null });
     for (const m of ["car", "bus"] as Mode[]) out[m] = out[m].filter((s) => s.far <= START_MAX_M).sort((a, b) => a.far - b.far);
     // Walking time to the goal (Peter, 23 Dec 2026) where the path file doesn't carry it; the list then goes by it.
@@ -773,6 +795,80 @@ export function CustomRoute({
       <Picto svg={m === "bus" ? UI_ICON.bus : UI_ICON.car} size={Math.round(size * 0.6)} />
     </span>
   );
+  // The picked start in detail, then the trip's own routes from there (Peter, 23 Dec 2026: the step looked empty).
+  const startInfo = (s: Start) => {
+    if (!planner) return null;
+    const [lon, lat] = planner.toLonLat(s.x, s.y);
+    const at = { lat, lon };
+    const ele = planner.d.nodes[planner.nearest(s.x, s.y)]?.[2];
+    const ready = routes.filter((r) => {
+      if (mode === "car" ? !r.car : !r.bus) return false;
+      const [rx, ry] = planner.toXY(r.at.lat, r.at.lon);
+      return Math.hypot(rx - s.x, ry - s.y) <= READY_NEAR_M;
+    });
+    // Missing fee data never reads as free.
+    const fee = mode === "car" ? (s.fee === "yes" ? t("platené") : s.fee === "no" ? t("zadarmo") : t("poplatok neuvádzajú")) : null;
+    const facts = [
+      s.min !== null ? t("{t} pešo do cieľa", { t: formatDuration(s.min) }) : null,
+      mode === "car" && s.cap ? t("{n} miest", { n: s.cap }) : null,
+      fee,
+      ele !== undefined && Number.isFinite(ele) ? t("{m} m n. m.", { m: Math.round(ele) }) : null,
+      mode === "bus" && s.tram ? t("aj električka") : null,
+    ].filter(Boolean);
+    const links: [string, string][] =
+      mode === "car"
+        ? [["Google Maps", googleMapsUrl(at)], ["Apple Maps", `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d`], ["Mapy.com", mapyUrl(at, null)]]
+        : [["Google Maps", googleTransitUrl(at, null)], ["Apple Maps", appleTransitUrl(at, null)]];
+    return (
+      <>
+        <section aria-label={t("Vybraný štart")} className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
+          <div className="flex items-center gap-3">
+            {startIcon(mode, 36)}
+            <span className="flex min-w-0 flex-col">
+              <span className="text-xs font-bold text-[var(--muted)]">{mode === "car" ? t("Vybrané parkovisko") : t("Vybraná zastávka")}</span>
+              <span className="text-[17px] leading-tight font-extrabold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
+            </span>
+          </div>
+          <p className="text-[14px] font-semibold">{facts.join(" · ")}</p>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-bold text-[var(--muted)]">{mode === "car" ? t("Navigovať autom") : t("Spojenie hľadať v")}</span>
+            <div className="flex flex-wrap gap-2">
+              {links.map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--accent)] px-3.5 text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent-soft)]">
+                  {label} <span aria-hidden>↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+        {ready.length > 0 && (
+          <section aria-label={t("Hotové trasy odtiaľto")} className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+            <div className="px-3.5 pt-3 pb-2">
+              <h2 className="text-[15px] font-extrabold">{t("Hotové trasy odtiaľto")}</h2>
+              <p className="text-xs text-[var(--muted)]">{t("Nechce sa vám kresliť? Tieto sme pripravili my.")}</p>
+            </div>
+            <ul className="flex flex-col divide-y divide-[var(--border)] border-t border-[var(--border)]">
+              {ready.map((r) => (
+                <li key={r.slug}>
+                  <LangLink href={`/trasa/${r.slug}`} className="flex min-h-14 items-center gap-2.5 px-3.5 py-2 hover:bg-[var(--segment-bg)]">
+                    <span className="flex min-w-0 flex-1 flex-col leading-snug">
+                      <span className="text-[15px] font-bold break-words">{r.label ? routeNameIn(lang, r.label) : r.start}</span>
+                      <span className="text-[13px] text-[var(--muted)]">
+                        {km(r.m, lang)} km · ↑ {r.up} m · {r.loop ? t("okruh") : t("tam a späť")}
+                      </span>
+                    </span>
+                    <span className="font-data shrink-0 text-[16px]">{formatDuration(r.min)}</span>
+                    <span aria-hidden className="text-[var(--muted)]">›</span>
+                  </LangLink>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </>
+    );
+  };
+
   const body = (
         <div ref={bodyRef} className="order-3 lg:order-none flex flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:-mt-3 lg:rounded-b-[14px] lg:border-2 lg:border-t-0 lg:border-[var(--accent)] lg:bg-[var(--card-bg)] lg:px-3 lg:pt-3 lg:pb-0 lg:shadow-[var(--shadow-float)]">
           <h1 className="text-2xl font-extrabold lg:hidden">{step === "start" ? t("Odkiaľ pôjdete?") : t("Kadiaľ pôjdete?")}</h1>
@@ -839,6 +935,7 @@ export function CustomRoute({
                   {t("Zobraziť len najbližšie")}
                 </button>
               )}
+              {start && planner && startInfo(start)}
             </>
           ) : (
             <>

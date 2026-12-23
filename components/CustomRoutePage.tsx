@@ -23,5 +23,20 @@ export async function CustomRoutePage({ slug }: { slug: string; lang: Lang }) {
   if (!file || !trip) notFound();
   const goal = { lat: trip.destination.location.lat, lon: trip.destination.location.lon };
   const suggested = trip.parking ? { lat: trip.parking.location.lat, lon: trip.parking.location.lon } : null;
-  return <CustomRoute slug={slug} name={trip.name} file={file} goal={goal} suggested={suggested} />;
+  // The trip's own routes, for "ready-made routes from here" on the start step (Peter, 23 Dec 2026).
+  const routes = (trip.routes ?? [])
+    .filter((r) => r.up?.length)
+    .map((r) => ({
+      slug: r.slug,
+      label: r.route_label,
+      start: r.start_name,
+      min: r.duration_min,
+      m: r.distance_m,
+      up: r.ascent_m,
+      loop: r.up[0][0] === r.up[r.up.length - 1][0] && r.up[0][1] === r.up[r.up.length - 1][1],
+      at: { lon: r.up[0][0], lat: r.up[0][1] },
+      car: r.parking,
+      bus: r.transit,
+    }));
+  return <CustomRoute slug={slug} name={trip.name} file={file} goal={goal} suggested={suggested} routes={routes} />;
 }
