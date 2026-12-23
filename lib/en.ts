@@ -1094,7 +1094,7 @@ export const EN: Record<string, string> = {
   "Zdroje": "Sources",
   "Zdroje a mapy": "Sources and maps",
   "Túto stránku sme nenašli": "We couldn't find this page",
-  "Možno sa trasa premenovala alebo odkaz nie je celý. Všetky výlety nájdete v zozname.": "The route may have been renamed, or the link is incomplete. Every trip is in the list.",
+  "Možno sa trasa premenovala alebo link nie je celý. Všetky výlety nájdete v zozname.": "The route may have been renamed, or the link is incomplete. Every trip is in the list.",
 
   // Trail screen: "Začať výlet" on Moje výlety (C10)
   "Začať výlet": "Start trip",
