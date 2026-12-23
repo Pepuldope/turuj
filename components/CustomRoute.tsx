@@ -387,12 +387,6 @@ export function CustomRoute({
       m.on("load", () => {
         if (!m) return;
         hideBasePois(m);
-        // The base map's own footpaths and tracks (white dotted): every walkable one is drawn again by cr-paths, so
-        // only the ones the route may not use vanish, such as the Kamzík bike park trails, foot=no (Peter, 23 Dec 2026).
-        for (const layer of m.getStyle()?.layers ?? []) {
-          const src = (layer as { "source-layer"?: string })["source-layer"];
-          if (layer.type === "line" && src === "transportation" && /path|track|pedestrian|footway|cycleway/.test(layer.id)) m.setLayoutProperty(layer.id, "visibility", "none");
-        }
         for (const pair of pins) for (const p of pair) if (p && !m.hasImage(p.name)) m.addImage(p.name, p.img, { pixelRatio: 2 });
         const empty = { type: "FeatureCollection" as const, features: [] };
         for (const id of ["cr-route", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
@@ -817,8 +811,8 @@ export function CustomRoute({
     ].filter(Boolean);
     const links: [string, string][] =
       mode === "car"
-        ? [["Google Maps", googleMapsUrl(at)], ["Apple Maps", `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d`], ["Mapy.com", mapyUrl(at, null)]]
-        : [["Google Maps", googleTransitUrl(at, null)], ["Apple Maps", appleTransitUrl(at, null)]];
+        ? [["Apple Maps", `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d`], ["Google Maps", googleMapsUrl(at)], ["Mapy.com", mapyUrl(at, null)]]
+        : [["Apple Maps", appleTransitUrl(at, null)], ["Google Maps", googleTransitUrl(at, null)]];
     return (
       <>
         <section aria-label={t("Vybraný štart")} className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
@@ -830,12 +824,13 @@ export function CustomRoute({
             </span>
           </div>
           <p className="text-[14px] font-semibold">{facts.join(" · ")}</p>
-          <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-bold text-[var(--muted)]">{mode === "car" ? t("Navigovať autom") : t("Spojenie hľadať v")}</span>
-            <div className="flex flex-wrap gap-2">
+          {/* Three (or two) equal buttons in a row under their label, like the calendar row (Peter, 23 Dec 2026). */}
+          <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3">
+            <span className="text-sm font-semibold">{mode === "car" ? t("Navigovať autom") : t("Spojenie hľadať v")}</span>
+            <div className={`grid gap-2 ${links.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
               {links.map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--accent)] px-3.5 text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent-soft)]">
-                  {label} <span aria-hidden>↗</span>
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="grid min-h-11 place-items-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-2 text-center text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent-soft)]">
+                  {label}
                 </a>
               ))}
             </div>
