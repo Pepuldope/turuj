@@ -53,3 +53,25 @@ def test_a_castle_or_cave_main_is_the_visit_from_its_own_car_park():
     assert tb._short_main(hike, dict(osm="node/1", kind="hrad"), 7) is hike
     hike, short = trips(390, 15)  # a waterfall still keeps its hike
     assert tb._short_main(hike, dict(osm="node/1", kind="vodopad"), 7) is hike
+
+
+def test_a_small_sight_with_only_long_hikes_gets_its_car_park_visit_as_main():
+    # Peter 23 Dec 2026 (trip audit A): Hrhovský vodopád showed 8 h 30 min, 30 min from its car park
+    tb = builder()
+    tb.t |= {"lone_sight_min": 240}
+    hike, short = trips(510, 30)
+    assert tb._short_main(hike, dict(osm="node/1", kind="vodopad"), 7) is short
+    assert tb.report["lone_sight"]
+    hike, short = trips(510, 30)  # a peak keeps its hike: the climb is the trip
+    assert tb._short_main(hike, dict(osm="node/1", kind="vrchol"), 7) is hike
+    hike, short = trips(200, 30)  # a 3 h 20 min hike is a real day out: stays main
+    assert tb._short_main(hike, dict(osm="node/1", kind="vodopad"), 7) is hike
+
+
+def test_a_walk_round_the_place_beats_the_short_look_for_a_lone_sight():
+    tb = builder()
+    tb.t |= {"lone_sight_min": 240}
+    short = dict(slug=PENDING, duration_min=30, _short=True)
+    loop = dict(slug=PENDING, duration_min=120, _loop=True)
+    hike = dict(slug="vyhliadka", duration_min=315, _known=1, _others=[short, loop])
+    assert tb._short_main(hike, dict(osm="node/1", kind="vyhliadka"), 7) is loop  # Liptovské Revúce
