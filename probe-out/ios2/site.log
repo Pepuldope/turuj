@@ -1,0 +1,21 @@
+▲ Next.js 16.3.8
+- Local:         http://localhost:3210
+- Network:       http://192.168.64.4:3210
+✓ Ready in 784ms
+✓ Running next.config.ts took 118ms
+*** Fatal uncaught kj::Exception: workerd/util/sqlite.c++:901: failed: SQLite failed; dbErrorMessage(prepareResult, db) = database is locked: SQLITE_BUSY (extended: SQLITE_BUSY_RECOVERY)
+stack: 107d0b2cb 107d0f3d1 10684d389 1068c4c9c 1068c4430 10686d5bc 10686ce10 106811b9c 1068bcdbf 1068c13c8 1067cb67a 109edccdb 109edca51 1067c9acd 109e9e2ed 106771554 106773e29 106764645 10676465b 109f1dc0a 1067646cb /usr/lib/dyld@652f
+*** Fatal uncaught kj::Exception: workerd/util/sqlite.c++:901: failed: SQLite failed; dbErrorMessage(prepareResult, db) = database is locked: SQLITE_BUSY (extended: SQLITE_BUSY_RECOVERY)
+stack: 102d122cb 102d163d1 101854389 1018cbc9c 1018cb430 1018745bc 101873e10 101818b9c 1018c3dbf 1018c83c8 1017d267a 104ee3cdb 104ee3a51 1017d0acd 104ea52ed 101778554 10177ae29 10176b645 10176b65b 104f24c0a 10176b6cb /usr/lib/dyld@652f
+[review] summary failed: TypeError: fetch failed
+    at async c (.next/server/chunks/_0k4wlpt._.js:2:980)
+    at async (.next/server/chunks/_0j4pzbj._.js:1:1031)
+    at async r (.next/server/chunks/[root-of-the-server]__1ub-agm._.js:1:1635)
+    at async Z (.next/server/chunks/_0j4pzbj._.js:1:4391) {
+  [cause]: Error: read ECONNRESET
+      at ignore-listed frames {
+    errno: -54,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+}
