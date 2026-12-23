@@ -8,6 +8,11 @@ import { keepMapSharp } from "@/lib/mapSharp";
 import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
+import { hideBasePois } from "@/components/TrailMap";
+import { UiIcon } from "@/components/UiIcon";
+import { UI_ICON } from "@/lib/uiIcons";
+import { KIND_ICON } from "@/lib/kindIcons";
+import { moreLabel } from "@/components/PlanStep";
 
 type Mode = "car" | "bus";
 
@@ -43,6 +48,23 @@ const KIND_COLOUR: Record<string, string> = {
   naucny: "#6b5bb5",
   ihrisko: "#d0478a",
 };
+/** The site's own pictograms (lib/kindIcons.ts) inside each dot, so a kind never depends on its colour alone. */
+const KIND_PICTO: Record<string, string> = {
+  vrchol: KIND_ICON.vrchol,
+  vyhliadka: KIND_ICON.vyhliadka,
+  jedlo: KIND_ICON.restauracia,
+  besiedka: KIND_ICON.utulna,
+  pramen: KIND_ICON.pramen,
+  voda: KIND_ICON.pleso,
+  zaujimavost: KIND_ICON.ine,
+  naucny: UI_ICON.book,
+  ihrisko: KIND_ICON.ihrisko,
+};
+const GROUP_FILL = "#33443a";
+/** Pins shrink as you zoom out, so the paths between close places stay visible (Peter, 23 Dec 2026). */
+const PIN_SIZE: ["interpolate", ["linear"], ["zoom"], ...number[]] = ["interpolate", ["linear"], ["zoom"], 12, 0.55, 14, 0.75, 16, 1];
+/** The place's own walkable paths, drawn faintly under everything: these are what a tap can add. */
+const PATH_COLOUR = "#6b5a3e";
 const CAR_BLUE = "#1f5fbf";
 const BUS_GREEN = "#2f8f5b";
 /** Lesser-known places show once a place within this many metres is picked. */
@@ -85,6 +107,59 @@ function kindName(k: string, t: T): string {
   }
 }
 
+/** A round map pin: the colour, a white ring and the pictogram in white (drawn at 2x for sharp screens). */
+function pinImage(colour: string, svg: string, px: number): Promise<{ name: string; img: HTMLImageElement } | null> {
+  const r = px / 2;
+  const icon = px * 0.6;
+  const markup =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${px * 2}" height="${px * 2}" viewBox="0 0 ${px} ${px}">` +
+    `<circle cx="${r}" cy="${r}" r="${r - 1.5}" fill="${colour}" stroke="#fff" stroke-width="2.5"/>` +
+    `<svg x="${(px - icon) / 2}" y="${(px - icon) / 2}" width="${icon}" height="${icon}" viewBox="0 0 24 24" color="#fff" style="color:#fff">${svg}</svg></svg>`;
+  return new Promise((done) => {
+    const img = new Image(px * 2, px * 2);
+    img.onload = () => done({ name: "", img });
+    img.onerror = () => done(null);
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+  });
+}
+
+/** The path file's ways as faint lines (marked ones in their sign colour) for the map. */
+function pathLines(planner: PathPlanner): GeoJSON.FeatureCollection {
+  const d = planner.d;
+  return {
+    type: "FeatureCollection",
+    features: d.edges.map((e) => {
+      const pts: [number, number][] = [[d.nodes[e[0]][0], d.nodes[e[0]][1]]];
+      for (let q = 0; q + 1 < e[4].length; q += 2) pts.push([e[4][q], e[4][q + 1]]);
+      pts.push([d.nodes[e[1]][0], d.nodes[e[1]][1]]);
+      return {
+        type: "Feature",
+        properties: { c: e[5] ? (TRAIL_COLOURS[e[5]] ?? "") : "" },
+        geometry: { type: "LineString", coordinates: pts.map((q) => planner.toLonLat(q[0], q[1])) },
+      };
+    }),
+  };
+}
+
+/** A site pictogram (constant markup from lib/kindIcons.ts or lib/uiIcons.ts). */
+function Picto({ svg, size }: { svg: string; size: number }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="shrink-0" dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
+function Switch({ on, title, note, onFlip }: { on: boolean; title: string; note: string; onFlip: () => void }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} onClick={onFlip} className="flex min-h-11 items-center gap-3 text-left">
+      <span className="flex flex-1 flex-col">
+        <span className="text-[15px] font-bold">{title}</span>
+        <span className="text-xs text-[var(--muted)]">{note}</span>
+      </span>
+      <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`}>
+        <span className={`absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow transition-[left] ${on ? "left-[23px]" : "left-[3px]"}`} />
+      </span>
+    </button>
+  );
+}
+
 function parkName(s: Start, t: T): string {
   if (s.name) return s.name;
   return s.cap ? t("Parkovisko · {n} miest", { n: s.cap }) : t("Parkovisko");
@@ -119,6 +194,9 @@ export function CustomRoute({
   const [hist, setHist] = useState<{ vias: Via[]; closed: boolean }[]>([]);
   const [closed, setClosed] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [moreStarts, setMoreStarts] = useState(false);
+  /** Peter (23 Dec): usually the order doesn't matter, but sometimes you want to walk the points as tapped. */
+  const [inOrder, setInOrder] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [mapReady, setMapReady] = useState(false);
@@ -177,8 +255,9 @@ export function CustomRoute({
     if (!planner || startNode < 0 || !vias.length) return null;
     planner.setPark(startNode);
     const nodes = vias.map((v) => v.node);
+    if (inOrder) return planner.walk(nodes, closed);
     return closed ? planner.loop(nodes) : planner.oneWay(nodes);
-  }, [planner, startNode, vias, closed]);
+  }, [planner, startNode, vias, closed, inOrder]);
 
   const change = useCallback(
     (next: Via[], nextClosed = closed) => {
@@ -191,6 +270,7 @@ export function CustomRoute({
   );
 
   const choose = (m: Mode, i: number) => {
+    if (i >= 4) setMoreStarts(true);
     setPick((p) => ({ ...p, [m]: i }));
     setSaved(false);
   };
@@ -221,7 +301,7 @@ export function CustomRoute({
       m.easeTo({ center: group.geometry.coordinates as [number, number], zoom: m.getZoom() + 1.6 });
       return;
     }
-    const place = m.queryRenderedFeatures(box, { layers: ["cr-pt"] })[0];
+    const place = m.queryRenderedFeatures(box, { layers: ["cr-pt", "cr-minor"] })[0];
     if (place) {
       const id = Number(place.properties?.id);
       if (vias.some((v) => v.pt === id)) return;
@@ -259,13 +339,39 @@ export function CustomRoute({
         fitBoundsOptions: { padding: 16 },
       });
       keepMapSharp(m);
+      const pins = await Promise.all([
+        ...Object.entries(KIND_COLOUR).map(async ([k, c]) => {
+          const big = await pinImage(c, KIND_PICTO[k] ?? KIND_PICTO.zaujimavost, 26);
+          const small = await pinImage(c, KIND_PICTO[k] ?? KIND_PICTO.zaujimavost, 21);
+          return [big && { ...big, name: `cr-${k}` }, small && { ...small, name: `cr-${k}-s` }];
+        }),
+        Promise.all([pinImage(CAR_BLUE, UI_ICON.car, 28), pinImage(BUS_GREEN, UI_ICON.bus, 28)]).then(([car, bus]) => [car && { ...car, name: "cr-car" }, bus && { ...bus, name: "cr-bus" }]),
+      ]);
+      if (!live) return;
       m.addControl(new ml.NavigationControl({ showCompass: false }), "bottom-right");
       m.on("load", () => {
         if (!m) return;
+        hideBasePois(m);
+        for (const pair of pins) for (const p of pair) if (p && !m.hasImage(p.name)) m.addImage(p.name, p.img, { pixelRatio: 2 });
         const empty = { type: "FeatureCollection" as const, features: [] };
         for (const id of ["cr-route", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
         // Places merge into "N+" bubbles when zoomed out (Peter, 22 Dec: bigger dots, grouped when far).
-        m.addSource("cr-pts", { type: "geojson", data: empty, cluster: true, clusterRadius: 34, clusterMaxZoom: 15 });
+        m.addSource("cr-pts", { type: "geojson", data: empty, cluster: true, clusterRadius: 16, clusterMaxZoom: 13 });
+        // Lesser-known places: shown once zoomed in close (and always round a picked place, in cr-pts).
+        m.addSource("cr-minor", { type: "geojson", data: empty });
+        m.addSource("cr-paths", { type: "geojson", data: pathLines(planner) });
+        m.addLayer({
+          id: "cr-paths",
+          type: "line",
+          source: "cr-paths",
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: {
+            "line-color": ["case", ["==", ["get", "c"], ""], PATH_COLOUR, ["get", "c"]],
+            "line-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.35, 15, 0.6],
+            "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 14, 1.2, 17, 2.4],
+            "line-dasharray": [2, 1.5],
+          },
+        });
         m.addLayer({ id: "cr-route-case", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 9 } });
         m.addLayer({ id: "cr-route", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": PURPLE, "line-width": 5 } });
         // Where the route follows a marked trail, the sign: white with the trail's colour, as painted on the trees.
@@ -276,7 +382,7 @@ export function CustomRoute({
           type: "circle",
           source: "cr-pts",
           filter: ["has", "point_count"],
-          paint: { "circle-color": "#ffffff", "circle-radius": 15, "circle-stroke-color": "#4a5a4f", "circle-stroke-width": 2 },
+          paint: { "circle-color": GROUP_FILL, "circle-radius": 14, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 },
         });
         m.addLayer({
           id: "cr-group-n",
@@ -284,21 +390,28 @@ export function CustomRoute({
           source: "cr-pts",
           filter: ["has", "point_count"],
           layout: { "text-field": ["concat", ["to-string", ["get", "point_count"]], "+"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true },
-          paint: { "text-color": "#17251c" },
+          paint: { "text-color": "#ffffff" },
+        });
+        m.addLayer({
+          id: "cr-minor",
+          type: "symbol",
+          source: "cr-minor",
+          minzoom: 15,
+          layout: { "icon-image": ["concat", "cr-", ["get", "k"], "-s"], "icon-allow-overlap": true, "icon-size": PIN_SIZE },
         });
         m.addLayer({
           id: "cr-pt",
-          type: "circle",
+          type: "symbol",
           source: "cr-pts",
           filter: ["!", ["has", "point_count"]],
-          paint: { "circle-color": ["get", "c"], "circle-radius": ["case", ["==", ["get", "m"], 1], 9, 7], "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 },
+          layout: { "icon-image": ["case", ["==", ["get", "m"], 1], ["concat", "cr-", ["get", "k"]], ["concat", "cr-", ["get", "k"], "-s"]], "icon-allow-overlap": true, "icon-size": PIN_SIZE },
         });
         m.addLayer({
           id: "cr-pt-label",
           type: "symbol",
           source: "cr-pts",
           filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "m"], 1]],
-          layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-optional": true },
+          layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
           paint: { "text-color": "#17251c", "text-halo-color": "#ffffff", "text-halo-width": 1.6 },
         });
         m.addLayer({ id: "cr-goal", type: "circle", source: "cr-goal", paint: { "circle-color": "#17251c", "circle-radius": 7, "circle-stroke-color": "#ffffff", "circle-stroke-width": 3 } });
@@ -309,24 +422,25 @@ export function CustomRoute({
           layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.2], "text-anchor": "top" },
           paint: { "text-color": "#17251c", "text-halo-color": "#ffffff", "text-halo-width": 1.8 },
         });
+        // The chosen start ringed and on top; the others a little smaller and lighter.
         m.addLayer({
-          id: "cr-start",
+          id: "cr-start-ring",
           type: "circle",
           source: "cr-starts",
-          paint: {
-            "circle-color": ["case", ["==", ["get", "bus"], 1], BUS_GREEN, CAR_BLUE],
-            "circle-opacity": ["case", ["==", ["get", "on"], 1], 1, 0.72],
-            "circle-radius": ["case", ["==", ["get", "on"], 1], 14, 10],
-            "circle-stroke-color": "#ffffff",
-            "circle-stroke-width": ["case", ["==", ["get", "on"], 1], 3.5, 2],
-          },
+          filter: ["==", ["get", "on"], 1],
+          paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": 19, "circle-stroke-color": ["case", ["==", ["get", "bus"], 1], BUS_GREEN, CAR_BLUE], "circle-stroke-width": 3 },
         });
         m.addLayer({
-          id: "cr-start-p",
+          id: "cr-start",
           type: "symbol",
           source: "cr-starts",
-          layout: { "text-field": ["case", ["==", ["get", "bus"], 1], "B", "P"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true },
-          paint: { "text-color": "#ffffff" },
+          layout: {
+            "icon-image": ["case", ["==", ["get", "bus"], 1], "cr-bus", "cr-car"],
+            "icon-size": ["case", ["==", ["get", "on"], 1], 1, 0.8],
+            "icon-allow-overlap": true,
+            "symbol-sort-key": ["get", "on"],
+          },
+          paint: { "icon-opacity": ["case", ["==", ["get", "on"], 1], 1, 0.8] },
         });
         m.addLayer({ id: "cr-via", type: "circle", source: "cr-vias", paint: { "circle-color": PURPLE, "circle-radius": 12, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
         m.addLayer({
@@ -337,7 +451,7 @@ export function CustomRoute({
           paint: { "text-color": "#ffffff" },
         });
         m.on("click", (e) => tapRef.current(e));
-        for (const l of ["cr-pt", "cr-via", "cr-start", "cr-group"]) {
+        for (const l of ["cr-pt", "cr-minor", "cr-via", "cr-start", "cr-group"]) {
           m.on("mouseenter", l, () => m && (m.getCanvas().style.cursor = "pointer"));
           m.on("mouseleave", l, () => m && (m.getCanvas().style.cursor = ""));
         }
@@ -370,22 +484,18 @@ export function CustomRoute({
     );
     const pickedPts = new Set(vias.map((v) => v.pt).filter((v): v is number => v !== undefined));
     const anchors = [...pickedPts].map((i) => planner.d.pts[i]);
-    set(
-      "cr-pts",
-      !onRoute
-        ? []
-        : planner.d.pts
-            .map((p, id) => ({ p, id }))
-            .filter(({ p, id }) => !pickedPts.has(id) && (p.m || anchors.some((a) => Math.hypot(a.x - p.x, a.y - p.y) < NEAR_M)))
-            .map(({ p, id }) => ({
-              type: "Feature",
-              properties: { id, n: p.n, m: p.m, c: KIND_COLOUR[p.k] ?? KIND_COLOUR.zaujimavost },
-              geometry: { type: "Point", coordinates: ll(p.x, p.y) },
-            })),
-    );
+    const shown = planner.d.pts.map((p, id) => ({ p, id })).filter(({ id }) => onRoute && !pickedPts.has(id));
+    const always = ({ p }: { p: PathData["pts"][number] }) => p.m === 1 || anchors.some((a) => Math.hypot(a.x - p.x, a.y - p.y) < NEAR_M);
+    const feature = ({ p, id }: { p: PathData["pts"][number]; id: number }): GeoJSON.Feature => ({
+      type: "Feature",
+      properties: { id, n: p.n, m: p.m, k: KIND_COLOUR[p.k] ? p.k : "zaujimavost" },
+      geometry: { type: "Point", coordinates: ll(p.x, p.y) },
+    });
+    set("cr-pts", shown.filter(always).map(feature));
+    set("cr-minor", shown.filter((x) => !always(x)).map(feature));
     // Numbers follow the route; a place's number sits on the place.
     const order = vias.map((_, k) => k);
-    if (walk) order.sort((a, b) => walk.nodes.indexOf(vias[a].node) - walk.nodes.indexOf(vias[b].node));
+    if (walk && !inOrder) order.sort((a, b) => walk.nodes.indexOf(vias[a].node) - walk.nodes.indexOf(vias[b].node));
     set(
       "cr-vias",
       !onRoute
@@ -404,7 +514,7 @@ export function CustomRoute({
         .filter(({ i }) => !onRoute || i === picked[mode])
         .map(({ s, i }) => ({ type: "Feature", properties: { i, on: i === picked[mode] ? 1 : 0, bus: mode === "bus" ? 1 : 0 }, geometry: { type: "Point", coordinates: ll(s.x, s.y) } })),
     );
-  }, [walk, vias, step, mode, starts, picked, planner, mapReady, name, goal.lat, goal.lon]);
+  }, [walk, vias, step, mode, starts, picked, planner, mapReady, name, goal.lat, goal.lon, inOrder]);
 
   // Into step 2: frame the chosen start and the goal. Only when the step or the start changes, not on every tap.
   useEffect(() => {
@@ -464,170 +574,359 @@ export function CustomRoute({
   const kinds = useMemo(() => (planner ? Object.keys(KIND_COLOUR).filter((k) => planner.d.pts.some((p) => p.k === k)) : []), [planner]);
   const startLabel = start ? (mode === "bus" ? start.name ?? "" : parkName(start, t)) : "";
 
+  const headRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const footRef = useRef<HTMLDivElement>(null);
+  const [headH, setHeadH] = useState(96);
+  // Heights of the step bar and the bottom bar, so the map sits under one and the list ends above the other.
+  useEffect(() => {
+    const measure = () => {
+      setHeadH(headRef.current?.offsetHeight ?? 96);
+      document.documentElement.style.setProperty("--cr-foot", `${footRef.current?.offsetHeight ?? 84}px`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (headRef.current) ro.observe(headRef.current);
+    if (footRef.current) ro.observe(footRef.current);
+    return () => {
+      ro.disconnect();
+      document.documentElement.style.removeProperty("--cr-foot");
+    };
+  }, []);
+  // The map follows its box (phone vs computer layout, rotating the phone).
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box || !mapReady) return;
+    const ro = new ResizeObserver(() => mapRef.current?.resize());
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [mapReady]);
+  // A pill above the bottom bar while the step goes on below it (Peter, 23 Dec 2026: "better indicator of scrolling"),
+  // counting the car parks or stops still out of sight. On a computer the column scrolls, on a phone the page.
+  const [more, setMore] = useState<false | number>(false);
+  const wide = () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const body = bodyRef.current;
+      const foot = footRef.current;
+      if (!body || !foot) return;
+      const left = wide() ? body.scrollHeight - body.clientHeight - body.scrollTop : document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      if (left <= 40) {
+        setMore(false);
+        return;
+      }
+      const edge = foot.getBoundingClientRect().top;
+      let below = 0;
+      body.querySelectorAll("[data-cr-row]").forEach((r) => {
+        if (r.getBoundingClientRect().top > edge - 8) below++;
+      });
+      setMore(below);
+    };
+    const later = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    const body = bodyRef.current;
+    const ro = new ResizeObserver(later);
+    if (body) ro.observe(body);
+    window.addEventListener("scroll", later, { passive: true });
+    body?.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      ro.disconnect();
+      window.removeEventListener("scroll", later);
+      body?.removeEventListener("scroll", later);
+      window.removeEventListener("resize", later);
+    };
+  }, [step, mode, moreStarts, vias.length]);
+  const scrollOn = () => {
+    const by = Math.max(120, Math.round(window.innerHeight * 0.4));
+    const body = bodyRef.current;
+    const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    if (wide() && body) body.scrollBy({ top: by, behavior: smooth });
+    else window.scrollBy({ top: by, behavior: smooth });
+  };
+  // A start picked on the map: its row comes into view under the map.
+  useEffect(() => {
+    if (step !== "start") return;
+    const row = bodyRef.current?.querySelector<HTMLElement>(`[data-cr-row="${picked[mode]}"]`);
+    if (!row) return;
+    const box = row.getBoundingClientRect();
+    const foot = footRef.current?.getBoundingClientRect().top ?? window.innerHeight;
+    if (box.bottom > foot || box.top < 0) row.scrollIntoView({ block: "center", behavior: "smooth" });
+    // Only when the pick changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [picked[mode]]);
+
+  const shownStarts = moreStarts ? starts[mode] : starts[mode].slice(0, 4);
+  const hiddenStarts = starts[mode].length - shownStarts.length;
+  const startIcon = (m: Mode, size: number) => (
+    <span aria-hidden className="grid shrink-0 place-items-center rounded-full text-white" style={{ background: m === "bus" ? BUS_GREEN : CAR_BLUE, width: size, height: size }}>
+      <Picto svg={m === "bus" ? UI_ICON.bus : UI_ICON.car} size={Math.round(size * 0.6)} />
+    </span>
+  );
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-3 pb-10 pt-3">
-      <div className="flex items-center gap-2">
-        {step === "route" ? (
-          <button type="button" onClick={() => setStep("start")} className="flex min-h-10 items-center text-sm font-bold text-[var(--accent)]">
-            ‹ {t("Zmeniť štart")}
-          </button>
-        ) : (
-          <LangLink href={`/trasa/${slug}`} className="flex min-h-10 items-center text-sm font-bold text-[var(--accent)]">
-            ‹ {name}
-          </LangLink>
-        )}
-      </div>
-      <div>
-        <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{step === "start" ? t("Vlastná trasa · krok 1 z 2") : t("Vlastná trasa · krok 2 z 2")}</p>
-        <h1 className="text-2xl font-extrabold">{step === "start" ? t("Odkiaľ pôjdete?") : t("Kadiaľ pôjdete?")}</h1>
-      </div>
+    <div
+      data-custom-route
+      className="mx-auto w-full max-w-[1400px] lg:grid lg:h-[100dvh] lg:grid-cols-[minmax(360px,420px)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-4 lg:px-4 lg:pt-[76px] lg:pb-4"
+    >
+      {/* Step bar, like the trip's phone steps (7A): names on a line that fills as you go, the current step a wide pill. */}
+      <header ref={headRef} className="sticky top-[var(--topbar,0px)] z-20 border-b border-[var(--border)] bg-[var(--background)] px-4 pt-2 pb-2.5 lg:static lg:col-start-1 lg:row-start-1 lg:border-0 lg:px-0 lg:pt-0">
+        <p className="truncate text-xs font-bold text-[var(--muted)]">
+          {t("Vlastná trasa")} · {name}
+        </p>
+        <ol className="mt-2 flex items-start" aria-label={t("Kroky")}>
+          {([["start", t("Štart")], ["route", t("Trasa")]] as const).map(([id, label], k) => {
+            const on = step === id;
+            const done = step === "route" && id === "start";
+            return (
+              <li key={id} className="flex flex-1 flex-col items-center gap-1">
+                <div className="relative flex w-full justify-center">
+                  {k === 0 && <span aria-hidden className={`absolute top-1/2 left-1/2 h-[3px] w-full -translate-y-1/2 rounded-full ${step === "route" ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`} />}
+                  <button
+                    type="button"
+                    disabled={id === "route" && !start}
+                    onClick={() => setStep(id)}
+                    aria-current={on ? "step" : undefined}
+                    className={`relative z-[1] grid h-8 place-items-center rounded-full text-sm font-extrabold ${on ? "w-12 bg-[var(--accent)] text-[var(--accent-contrast)]" : done ? "w-8 bg-[var(--accent)] text-[var(--accent-contrast)]" : "w-8 bg-[var(--segment-bg)] text-[var(--muted)]"}`}
+                  >
+                    {done ? <UiIcon name="check" size={16} /> : k + 1}
+                  </button>
+                </div>
+                <span className={`text-xs font-bold ${on ? "text-[var(--foreground)]" : "text-[var(--muted)]"}`}>{label}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </header>
 
-      {step === "start" ? (
-        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[var(--segment-bg)] p-1" role="radiogroup" aria-label={t("Ako sa tam dostanete")}>
-          {(["car", "bus"] as Mode[]).map((m) => (
-            <button
-              key={m}
-              type="button"
-              role="radio"
-              aria-checked={mode === m}
-              onClick={() => {
-                setMode(m);
-                setSaved(false);
-              }}
-              className={`min-h-14 rounded-xl text-lg font-extrabold ${mode === m ? "bg-[var(--card-bg)] text-[var(--accent)] shadow" : "text-[var(--muted)]"}`}
-            >
-              {m === "car" ? `🚗 ${t("Autom")}` : `🚌 ${t("Autobusom")}`}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <p className="text-[15px] text-[var(--muted)]">{t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh. Na poradí nezáleží.")}</p>
-      )}
-
-      <div className="relative h-[52vh] min-h-[300px] overflow-hidden rounded-xl border border-[var(--border)]">
+      {/* The map: held under the step bar on a phone (0.6 of the width), the whole right side on a computer. */}
+      <div
+        className="sticky z-10 h-[min(60vw,340px)] min-h-[220px] border-b border-[var(--border)] bg-[var(--segment-bg)] lg:relative lg:top-auto! lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto lg:overflow-hidden lg:rounded-xl lg:border"
+        style={{ top: `calc(var(--topbar, 0px) + ${headH}px)` }}
+      >
         <div ref={boxRef} className="h-full w-full" />
         {!planner && !failed && <p className="absolute inset-0 grid place-items-center text-sm text-[var(--muted)]">{t("Načítavam mapu chodníkov…")}</p>}
         {failed && <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm">{t("Mapu chodníkov sa nepodarilo načítať.")}</p>}
         {planner && step === "route" && (
-          <div className="absolute right-2 top-2 flex flex-col gap-2">
-            <button type="button" onClick={undo} disabled={!hist.length} aria-label={t("Krok späť")} className="grid h-11 w-11 place-items-center rounded-full bg-white text-lg shadow disabled:opacity-40">
-              ↶
+          <div className="absolute top-2 right-2 flex flex-col gap-2">
+            <button type="button" onClick={undo} disabled={!hist.length} aria-label={t("Krok späť")} className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] shadow disabled:opacity-40">
+              <UiIcon name="undo" size={20} />
             </button>
-            <button type="button" onClick={() => change([])} disabled={!vias.length} aria-label={t("Vymazať trasu")} className="grid h-11 w-11 place-items-center rounded-full bg-white text-base shadow disabled:opacity-40">
-              🗑
+            <button type="button" onClick={() => change([])} disabled={!vias.length} aria-label={t("Vymazať trasu")} className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] shadow disabled:opacity-40">
+              <UiIcon name="trash" size={20} />
             </button>
           </div>
         )}
       </div>
 
-      {step === "route" && (
-        <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-[13px]" aria-label={t("Čo znamenajú farby")}>
-          {kinds.map((k) => (
-            <li key={k} className="flex items-center gap-1.5">
-              <span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-white shadow" style={{ background: KIND_COLOUR[k] }} />
-              {kindName(k, t)}
-            </li>
-          ))}
-          <li className="flex items-center gap-1.5">
-            <span aria-hidden className="grid h-5 min-w-5 place-items-center rounded-full border border-[#4a5a4f] bg-white px-1 text-[10px] font-bold">3+</span>
-            {t("Viac miest, priblížte")}
-          </li>
-          <li className="flex items-center gap-1.5">
-            <span aria-hidden className="h-1.5 w-5 rounded-full" style={{ background: PURPLE }} />
-            {t("Vaša trasa")}
-          </li>
-        </ul>
-      )}
+      <div ref={bodyRef} className="flex flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:col-start-1 lg:row-start-2 lg:overflow-y-auto lg:px-0 lg:pb-0">
+        <h1 className="text-2xl font-extrabold">{step === "start" ? t("Odkiaľ pôjdete?") : t("Kadiaľ pôjdete?")}</h1>
 
-      {step === "start" ? (
-        <div className="flex flex-col gap-2">
-          <ul className="flex max-h-[34vh] flex-col overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
-            {starts[mode].map((s, i) => (
-              <li key={i}>
+        {step === "start" ? (
+          <>
+            <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[var(--segment-bg)] p-1" role="radiogroup" aria-label={t("Ako sa tam dostanete")}>
+              {(["car", "bus"] as Mode[]).map((m) => (
                 <button
+                  key={m}
                   type="button"
-                  onClick={() => choose(mode, i)}
-                  aria-pressed={i === picked[mode]}
-                  className={`flex min-h-12 w-full items-center gap-3 border-b border-[var(--border)] px-3 py-2 text-left ${i === picked[mode] ? "bg-[var(--segment-bg)]" : ""}`}
+                  role="radio"
+                  aria-checked={mode === m}
+                  onClick={() => {
+                    setMode(m);
+                    setMoreStarts(false);
+                    setSaved(false);
+                  }}
+                  className={`flex min-h-14 items-center justify-center gap-2 rounded-xl text-lg font-extrabold ${mode === m ? "bg-[var(--card-bg)] text-[var(--accent)] shadow" : "text-[var(--muted)]"}`}
                 >
-                  <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-extrabold text-white" style={{ background: mode === "bus" ? BUS_GREEN : CAR_BLUE }}>
-                    {mode === "bus" ? "B" : "P"}
-                  </span>
-                  <span className="flex flex-1 flex-col">
-                    <span className="text-[15px] font-bold">{mode === "bus" ? s.name : parkName(s, t)}</span>
-                    <span className="text-xs text-[var(--muted)]">
-                      {t("{m} od cieľa", { m: `${km(s.far, lang)} km` })}
-                      {mode === "car" && s.name && s.cap ? ` · ${t("{n} miest", { n: s.cap })}` : ""}
-                      {mode === "bus" && s.tram ? ` · ${t("aj električka")}` : ""}
-                    </span>
-                  </span>
-                  {i === picked[mode] && (
-                    <span aria-hidden className="text-lg text-[var(--accent)]">
-                      ✓
-                    </span>
-                  )}
+                  <UiIcon name={m === "car" ? "car" : "bus"} size={22} />
+                  {m === "car" ? t("Autom") : t("Autobusom")}
                 </button>
-              </li>
-            ))}
-          </ul>
-          <button type="button" disabled={!start} onClick={() => setStep("route")} className="min-h-12 rounded-xl bg-[var(--accent)] font-bold text-white disabled:opacity-40">
-            {t("Ďalej: trasa")}
-          </button>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
-          <p className="text-sm font-bold">{mode === "bus" ? `🚌 ${startLabel}` : `🚗 ${startLabel}`}</p>
-          {walk && vias.length ? (
-            <>
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <span className="font-data text-2xl font-extrabold">{formatDuration(walk.min)}</span>
-                <span className="text-sm text-[var(--muted)]">
-                  {km(walk.len, lang)} km · ↑ {walk.up} m · {closed ? t("okruh") : t("bez návratu na štart")}
-                </span>
-              </div>
-              {profile && (
-                <svg viewBox="0 0 320 60" className="h-[60px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
-                  <polygon points={profile.area} fill={PURPLE} fillOpacity={0.14} />
-                  <polyline points={profile.line} fill="none" stroke={PURPLE} strokeWidth={2} />
-                  <text x="0" y="58" fontSize="10" fill="currentColor">
-                    {profile.lo} m
-                  </text>
-                  <text x="320" y="58" fontSize="10" textAnchor="end" fill="currentColor">
-                    {t("najvyššie {m} m", { m: profile.hi })}
-                  </text>
-                </svg>
-              )}
-              <div className="flex flex-wrap gap-1.5">
-                {marked.map((k) => (
-                  <span
-                    key={k}
-                    className="rounded-full px-2.5 py-1 text-xs font-bold"
-                    style={{ background: `${TRAIL_COLOURS[k]}22`, color: k === 4 ? "#6a5200" : (TRAIL_COLOURS[k] as string) }}
+              ))}
+            </div>
+            <ul className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+              {shownStarts.map((s, i) => (
+                <li key={i} data-cr-row={i} className="border-b border-[var(--border)] last:border-b-0">
+                  <button
+                    type="button"
+                    onClick={() => choose(mode, i)}
+                    aria-pressed={i === picked[mode]}
+                    className={`flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left ${i === picked[mode] ? "bg-[var(--accent-soft)]" : ""}`}
                   >
-                    {trailText(k, km(walk.trail[k], lang), t)}
-                  </span>
+                    {startIcon(mode, 30)}
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-[15px] font-bold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
+                      <span className="text-xs text-[var(--muted)]">
+                        {t("{m} od cieľa", { m: `${km(s.far, lang)} km` })}
+                        {mode === "car" && s.name && s.cap ? ` · ${t("{n} miest", { n: s.cap })}` : ""}
+                        {mode === "bus" && s.tram ? ` · ${t("aj električka")}` : ""}
+                      </span>
+                    </span>
+                    {i === picked[mode] && (
+                      <span aria-hidden className="text-[var(--accent)]">
+                        <UiIcon name="check" size={20} />
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+              {!starts[mode].length && planner && <li className="p-3 text-[15px]">{mode === "car" ? t("Pri tomto mieste sme nenašli parkovisko.") : t("Pri tomto mieste sme nenašli zastávku.")}</li>}
+            </ul>
+            {hiddenStarts > 0 && (
+              <button type="button" onClick={() => setMoreStarts(true)} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
+                {mode === "car" ? t("Zobraziť ďalšie parkoviská ({n})", { n: hiddenStarts }) : t("Zobraziť ďalšie zastávky ({n})", { n: hiddenStarts })}
+                <span className="rotate-90">
+                  <UiIcon name="chev" size={14} />
+                </span>
+              </button>
+            )}
+            {moreStarts && starts[mode].length > 4 && (
+              <button type="button" onClick={() => setMoreStarts(false)} className="min-h-11 text-sm font-bold text-[var(--muted)]">
+                {t("Zobraziť len najbližšie")}
+              </button>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="flex items-center gap-2 text-sm font-bold">
+              {startIcon(mode, 24)}
+              <span className="min-w-0 break-words">{startLabel}</span>
+            </div>
+            <p className="text-[15px] text-[var(--muted)]">
+              {inOrder
+                ? t("Ťuknite na miesta v poradí, v akom ich chcete prejsť.")
+                : t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh. Na poradí nezáleží.")}
+            </p>
+            <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+              {walk && vias.length ? (
+                <>
+                  <div className="flex flex-wrap items-baseline gap-x-3">
+                    <span className="font-data text-2xl font-extrabold">{formatDuration(walk.min)}</span>
+                    <span className="text-sm text-[var(--muted)]">
+                      {km(walk.len, lang)} km · ↑ {walk.up} m · {closed ? t("okruh") : t("bez návratu na štart")}
+                    </span>
+                  </div>
+                  {profile && (
+                    <svg viewBox="0 0 320 60" className="h-[60px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
+                      <polygon points={profile.area} fill={PURPLE} fillOpacity={0.14} />
+                      <polyline points={profile.line} fill="none" stroke={PURPLE} strokeWidth={2} />
+                      <text x="0" y="58" fontSize="10" fill="currentColor">
+                        {profile.lo} m
+                      </text>
+                      <text x="320" y="58" fontSize="10" textAnchor="end" fill="currentColor">
+                        {t("najvyššie {m} m", { m: profile.hi })}
+                      </text>
+                    </svg>
+                  )}
+                  <div className="flex flex-wrap gap-1.5">
+                    {marked.map((k) => (
+                      <span key={k} className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: `${TRAIL_COLOURS[k]}22`, color: k === 4 ? "#6a5200" : (TRAIL_COLOURS[k] as string) }}>
+                        {trailText(k, km(walk.trail[k], lang), t)}
+                      </span>
+                    ))}
+                    {unmarked > 50 && <span className="rounded-full bg-[var(--segment-bg)] px-2.5 py-1 text-xs font-bold">{t("neznačené {km} km", { km: km(unmarked, lang) })}</span>}
+                  </div>
+                </>
+              ) : (
+                <p className="text-[15px]">{t("Zatiaľ žiadna trasa. Ťuknite na mape na vrchol, vyhliadku alebo bufet.")}</p>
+              )}
+              <Switch
+                on={closed}
+                title={mode === "bus" ? t("Okruh späť na zastávku") : t("Okruh späť k autu")}
+                note={closed ? t("Trasa sa vráti na štart") : t("Trasa končí pri poslednom bode")}
+                onFlip={() => change(vias, !closed)}
+              />
+              <Switch
+                on={inOrder}
+                title={t("V poradí, ako ťukám")}
+                note={inOrder ? t("Trasa ide cez body presne v tomto poradí") : t("Túruj nájde najlepšie poradie")}
+                onFlip={() => setInOrder(!inOrder)}
+              />
+              {saved && <p className="text-sm font-bold text-[var(--accent)]">{t("Uložené v tomto zariadení")}</p>}
+              <p className="text-xs text-[var(--muted)]">{t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
+            </div>
+            <details className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3" open>
+              <summary className="min-h-6 cursor-pointer text-sm font-bold">{t("Čo je na mape")}</summary>
+              <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 text-[13px]" aria-label={t("Čo znamenajú farby")}>
+                {kinds.map((k) => (
+                  <li key={k} className="flex items-center gap-2">
+                    <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-white text-white shadow" style={{ background: KIND_COLOUR[k] }}>
+                      <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={13} />
+                    </span>
+                    {kindName(k, t)}
+                  </li>
                 ))}
-                {unmarked > 50 && <span className="rounded-full bg-[var(--segment-bg)] px-2.5 py-1 text-xs font-bold">{t("neznačené {km} km", { km: km(unmarked, lang) })}</span>}
-              </div>
-            </>
-          ) : (
-            <p className="text-[15px]">{t("Zatiaľ žiadna trasa. Ťuknite na mape na vrchol, vyhliadku alebo bufet.")}</p>
-          )}
-          <button type="button" role="switch" aria-checked={closed} onClick={() => change(vias, !closed)} className="flex items-center gap-3 text-left">
-            <span className="flex flex-1 flex-col">
-              <span className="text-[15px] font-bold">{mode === "bus" ? t("Okruh späť na zastávku") : t("Okruh späť k autu")}</span>
-              <span className="text-xs text-[var(--muted)]">{closed ? t("Trasa sa vráti na štart") : t("Trasa končí pri poslednom bode")}</span>
-            </span>
-            <span className={`relative h-7 w-12 shrink-0 rounded-full ${closed ? "bg-[#7b3fb0]" : "bg-[var(--border)]"}`}>
-              <span className={`absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow ${closed ? "left-[23px]" : "left-[3px]"}`} />
-            </span>
-          </button>
-          <button type="button" onClick={save} disabled={!walk || !vias.length} className="min-h-12 rounded-xl bg-[#7b3fb0] font-bold text-white disabled:opacity-40">
-            {saved ? t("Uložené v tomto zariadení") : t("Uložiť trasu")}
-          </button>
-          <p className="text-xs text-[var(--muted)]">{t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
+                <li className="flex items-center gap-2">
+                  <span aria-hidden className="grid h-6 min-w-6 shrink-0 place-items-center rounded-full border-2 border-white px-1 text-[10px] font-bold text-white shadow" style={{ background: GROUP_FILL }}>
+                    3+
+                  </span>
+                  {t("Viac miest, priblížte")}
+                </li>
+                <li className="flex items-center gap-2">
+                  <span aria-hidden className="h-0 w-6 shrink-0 border-t-2 border-dashed" style={{ borderColor: PATH_COLOUR }} />
+                  {t("Chodník, dá sa naň ťuknúť")}
+                </li>
+                <li className="flex items-center gap-2">
+                  <span aria-hidden className="h-1.5 w-6 shrink-0 rounded-full" style={{ background: PURPLE }} />
+                  {t("Vaša trasa")}
+                </li>
+              </ul>
+            </details>
+          </>
+        )}
+
+        {/* Späť and Ďalej always in reach: fixed at the bottom on a phone, at the foot of the column on a computer. */}
+        <div ref={footRef} className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:sticky lg:inset-x-auto lg:bottom-0 lg:mt-auto lg:px-0 lg:pb-1">
+          <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
+            <button
+              type="button"
+              tabIndex={more !== false ? 0 : -1}
+              aria-hidden={more === false}
+              onClick={scrollOn}
+              className={`flex h-9 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-3 pl-4 text-[14px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false ? "pointer-events-auto" : ""}`}
+            >
+              {moreLabel(more || 0, t)}
+              <span className="scroll-hint rotate-90">
+                <UiIcon name="chev" size={15} />
+              </span>
+            </button>
+          </div>
+          <div className="flex gap-2">
+            {step === "start" ? (
+              <LangLink href={`/trasa/${slug}`} className="grid min-h-[52px] w-[104px] shrink-0 place-items-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
+                ‹ {t("Späť")}
+              </LangLink>
+            ) : (
+              <button type="button" onClick={() => setStep("start")} className="min-h-[52px] w-[104px] shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
+                ‹ {t("Späť")}
+              </button>
+            )}
+            {step === "start" ? (
+              <button
+                type="button"
+                disabled={!start}
+                onClick={() => setStep("route")}
+                className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
+              >
+                <span className="truncate">{t("Ďalej: 2. Trasa")}</span>
+                <UiIcon name="chev" size={16} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={save}
+                disabled={!walk || !vias.length}
+                className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
+              >
+                <span className="truncate">{saved ? t("Uložené") : t("Uložiť trasu")}</span>
+              </button>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

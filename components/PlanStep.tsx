@@ -1333,7 +1333,7 @@ function PullTab() {
 }
 
 /** The scroll pill's words: how many more places wait below the bottom bar, or just "more below". */
-function moreLabel(n: number, t: (sk: string, vars?: Record<string, string | number>) => string): string {
+export function moreLabel(n: number, t: (sk: string, vars?: Record<string, string | number>) => string): string {
   if (n <= 0) return t("Viac nižšie");
   const c = pluralClass(n);
   return c === "one" ? t("Ešte 1 možnosť nižšie") : c === "few" ? t("Ešte {n} možnosti nižšie", { n }) : t("Ešte {n} možností nižšie", { n });
