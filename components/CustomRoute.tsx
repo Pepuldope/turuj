@@ -667,6 +667,7 @@ export function CustomRoute({
   const headRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const footRef = useRef<HTMLDivElement>(null);
+  const colRef = useRef<HTMLDivElement>(null);
   const [headH, setHeadH] = useState(96);
   // Heights of the step bar and the bottom bar, so the map sits under one and the list ends above the other.
   useEffect(() => {
@@ -702,7 +703,8 @@ export function CustomRoute({
       const body = bodyRef.current;
       const foot = footRef.current;
       if (!body || !foot) return;
-      const left = wide() ? body.scrollHeight - body.clientHeight - body.scrollTop : document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      const col = colRef.current;
+      const left = wide() && col ? col.scrollHeight - col.clientHeight - col.scrollTop : document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
       if (left <= 40) {
         setMore(false);
         return;
@@ -719,24 +721,25 @@ export function CustomRoute({
     };
     check();
     const body = bodyRef.current;
+    const col = colRef.current;
     const ro = new ResizeObserver(later);
     if (body) ro.observe(body);
     window.addEventListener("scroll", later, { passive: true });
-    body?.addEventListener("scroll", later, { passive: true });
+    col?.addEventListener("scroll", later, { passive: true });
     window.addEventListener("resize", later);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       ro.disconnect();
       window.removeEventListener("scroll", later);
-      body?.removeEventListener("scroll", later);
+      col?.removeEventListener("scroll", later);
       window.removeEventListener("resize", later);
     };
   }, [step, mode, moreStarts, vias.length]);
   const scrollOn = () => {
     const by = Math.max(120, Math.round(window.innerHeight * 0.4));
-    const body = bodyRef.current;
+    const col = colRef.current;
     const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-    if (wide() && body) body.scrollBy({ top: by, behavior: smooth });
+    if (wide() && col) col.scrollBy({ top: by, behavior: smooth });
     else window.scrollBy({ top: by, behavior: smooth });
   };
   // A start picked on the map: its row comes into view under the map.
@@ -763,13 +766,342 @@ export function CustomRoute({
       <Picto svg={m === "bus" ? UI_ICON.bus : UI_ICON.car} size={Math.round(size * 0.6)} />
     </span>
   );
+  const body = (
+        <div ref={bodyRef} className="order-3 lg:order-none flex flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:-mt-3 lg:rounded-b-[14px] lg:border-2 lg:border-t-0 lg:border-[var(--accent)] lg:bg-[var(--card-bg)] lg:px-3 lg:pt-3 lg:pb-0 lg:shadow-[var(--shadow-float)]">
+          <h1 className="text-2xl font-extrabold lg:hidden">{step === "start" ? t("Odkiaľ pôjdete?") : t("Kadiaľ pôjdete?")}</h1>
+
+          {step === "start" ? (
+            <>
+              <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[var(--segment-bg)] p-1" role="radiogroup" aria-label={t("Ako sa tam dostanete")}>
+                {(["car", "bus"] as Mode[]).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="radio"
+                    aria-checked={mode === m}
+                    onClick={() => {
+                      setMode(m);
+                      setMoreStarts(false);
+                      setSaved(false);
+                    }}
+                    className={`flex min-h-14 items-center justify-center gap-2 rounded-xl text-lg font-extrabold ${mode === m ? "bg-[var(--card-bg)] text-[var(--accent)] shadow" : "text-[var(--muted)]"}`}
+                  >
+                    <UiIcon name={m === "car" ? "car" : "bus"} size={22} />
+                    {m === "car" ? t("Autom") : t("Autobusom")}
+                  </button>
+                ))}
+              </div>
+              <ul className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+                {shownStarts.map((s, i) => (
+                  <li key={i} data-cr-row={i} className="border-b border-[var(--border)] last:border-b-0">
+                    <button
+                      type="button"
+                      onClick={() => choose(mode, i)}
+                      aria-pressed={i === picked[mode]}
+                      className={`flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left ${i === picked[mode] ? "bg-[var(--accent-soft)]" : ""}`}
+                    >
+                      {startIcon(mode, 30)}
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="text-[15px] font-bold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
+                        <span className="text-xs text-[var(--muted)]">
+                          {s.min !== null ? t("{t} pešo do cieľa", { t: formatDuration(s.min) }) : t("{m} od cieľa", { m: `${km(s.far, lang)} km` })}
+                          {mode === "car" && s.name && s.cap ? ` · ${t("{n} miest", { n: s.cap })}` : ""}
+                          {mode === "bus" && s.tram ? ` · ${t("aj električka")}` : ""}
+                        </span>
+                      </span>
+                      {i === picked[mode] && (
+                        <span aria-hidden className="text-[var(--accent)]">
+                          <UiIcon name="check" size={20} />
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                ))}
+                {!starts[mode].length && planner && <li className="p-3 text-[15px]">{mode === "car" ? t("Pri tomto mieste sme nenašli parkovisko.") : t("Pri tomto mieste sme nenašli zastávku.")}</li>}
+              </ul>
+              {hiddenStarts > 0 && (
+                <button type="button" onClick={() => setMoreStarts(true)} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
+                  {mode === "car" ? t("Zobraziť ďalšie parkoviská ({n})", { n: hiddenStarts }) : t("Zobraziť ďalšie zastávky ({n})", { n: hiddenStarts })}
+                  <span className="rotate-90">
+                    <UiIcon name="chev" size={14} />
+                  </span>
+                </button>
+              )}
+              {moreStarts && starts[mode].length > 4 && (
+                <button type="button" onClick={() => setMoreStarts(false)} className="min-h-11 text-sm font-bold text-[var(--muted)]">
+                  {t("Zobraziť len najbližšie")}
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="flex items-center gap-2 text-sm font-bold">
+                {startIcon(mode, 24)}
+                <span className="min-w-0 break-words">{startLabel}</span>
+              </div>
+              <p className="text-[15px] text-[var(--muted)]">{t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh.")}</p>
+              <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+                {walk && vias.length ? (
+                  <>
+                    <div className="flex flex-wrap items-baseline gap-x-3">
+                      <span className="font-data text-2xl font-extrabold">{formatDuration(walk.min)}</span>
+                      <span className="text-sm text-[var(--muted)]">
+                        {km(walk.len, lang)} km · ↑ {walk.up} m · {closed ? t("okruh") : t("bez návratu na štart")}
+                      </span>
+                    </div>
+                    {profile && (
+                      <svg viewBox="0 0 320 60" className="h-[60px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
+                        <polygon points={profile.area} fill={PURPLE} fillOpacity={0.14} />
+                        <polyline points={profile.line} fill="none" stroke={PURPLE} strokeWidth={2} />
+                        <text x="0" y="58" fontSize="10" fill="currentColor">
+                          {profile.lo} m
+                        </text>
+                        <text x="320" y="58" fontSize="10" textAnchor="end" fill="currentColor">
+                          {t("najvyššie {m} m", { m: profile.hi })}
+                        </text>
+                      </svg>
+                    )}
+                    <div className="flex flex-wrap gap-1.5">
+                      {marked.map((k) => (
+                        <span key={k} className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: `${TRAIL_COLOURS[k]}22`, color: k === 4 ? "#6a5200" : (TRAIL_COLOURS[k] as string) }}>
+                          {trailText(k, km(walk.trail[k], lang), t)}
+                        </span>
+                      ))}
+                      {unmarked > 50 && <span className="rounded-full bg-[var(--segment-bg)] px-2.5 py-1 text-xs font-bold">{t("neznačené {km} km", { km: km(unmarked, lang) })}</span>}
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-[15px]">{t("Zatiaľ žiadna trasa. Ťuknite na mape na vrchol, vyhliadku alebo bufet.")}</p>
+                )}
+                <Switch
+                  on={closed}
+                  title={mode === "bus" ? t("Okruh späť na zastávku") : t("Okruh späť k autu")}
+                  note={closed ? t("Trasa sa vráti na štart") : t("Trasa končí pri poslednom bode")}
+                  onFlip={() => change(vias, !closed)}
+                />
+                {saved && <p className="text-sm font-bold text-[var(--accent)]">{t("Uložené v tomto zariadení")}</p>}
+                <p className="text-xs text-[var(--muted)]">{t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
+              </div>
+              {vias.length > 0 && (
+                <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]" aria-label={t("Vaše body")}>
+                  <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-2.5">
+                    <h2 className="flex-1 text-[15px] font-extrabold">{t("Vaše body ({n})", { n: vias.length })}</h2>
+                    {inOrder && (
+                      <button type="button" onClick={() => setInOrder(false)} className="min-h-10 text-sm font-bold text-[var(--accent)]">
+                        {t("Najlepšie poradie")}
+                      </button>
+                    )}
+                  </div>
+                  <ol>
+                    {routeOrder.map((k, n) => {
+                      const v = vias[k];
+                      const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
+                      return (
+                        <li key={`${v.node}-${v.pt ?? ""}`} data-cr-row className="flex min-h-14 items-center gap-2 border-b border-[var(--border)] py-1.5 pr-1 pl-3 last:border-b-0">
+                          <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: PURPLE }}>
+                            {n + 1}
+                          </span>
+                          <span className="flex min-w-0 flex-1 flex-col">
+                            <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod na chodníku")}</span>
+                            {p && <span className="text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
+                          </span>
+                          {routeOrder.length > 1 && (
+                            <>
+                              <button type="button" onClick={() => move(n, -1)} disabled={n === 0} aria-label={t("Posunúť skôr")} className="grid h-11 w-9 place-items-center text-[var(--muted)] disabled:opacity-30">
+                                <span className="-rotate-90">
+                                  <UiIcon name="chev" size={18} />
+                                </span>
+                              </button>
+                              <button type="button" onClick={() => move(n, 1)} disabled={n === routeOrder.length - 1} aria-label={t("Posunúť neskôr")} className="grid h-11 w-9 place-items-center text-[var(--muted)] disabled:opacity-30">
+                                <span className="rotate-90">
+                                  <UiIcon name="chev" size={18} />
+                                </span>
+                              </button>
+                            </>
+                          )}
+                          <button type="button" onClick={() => change(vias.filter((_, j) => j !== k))} aria-label={t("Odobrať")} className="grid h-11 w-11 place-items-center text-[var(--muted)]">
+                            <UiIcon name="close" size={18} />
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  {routeOrder.length > 1 && (
+                    <p className="px-4 pb-3 text-xs text-[var(--muted)]">
+                      {inOrder ? t("Trasa ide cez body v tomto poradí.") : t("Poradie vyberá Túruj. Šípkami ho zmeníte.")}
+                    </p>
+                  )}
+                </section>
+              )}
+              <section className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3" aria-label={t("Miesta v okolí")}>
+                <h2 className="text-[15px] font-extrabold">{t("Miesta v okolí")}</h2>
+                <label className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3">
+                  <UiIcon name="search" size={18} className="text-[var(--muted)]" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={t("Hľadať, napr. bufet, prameň")}
+                    className="min-w-0 flex-1 bg-transparent py-2 text-[16px] outline-none"
+                  />
+                </label>
+                <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1" role="group" aria-label={t("Druh miesta")}>
+                  {["", ...kinds].map((k) => (
+                    <button
+                      key={k || "all"}
+                      type="button"
+                      aria-pressed={kindFilter === k}
+                      onClick={() => setKindFilter(k)}
+                      className={`flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-bold ${kindFilter === k ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]" : "border-[var(--border)] bg-[var(--background)]"}`}
+                    >
+                      {k && (
+                        <span aria-hidden className="grid h-5 w-5 place-items-center rounded-full text-white" style={{ background: KIND_COLOUR[k] }}>
+                          <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={11} />
+                        </span>
+                      )}
+                      {k ? kindName(k, t) : t("Všetko")}
+                    </button>
+                  ))}
+                </div>
+                <ul className="-mx-4 flex flex-col">
+                  {places.slice(0, morePlaces ? places.length : 6).map(({ id, p, d, tip }) => {
+                    const on = vias.some((v) => v.pt === id);
+                    const k = KIND_COLOUR[p.k] ? p.k : "zaujimavost";
+                    return (
+                      <li key={id} data-cr-row className="border-t border-[var(--border)]">
+                        <div className="flex min-h-14 items-center gap-2 py-1.5 pr-2 pl-4">
+                          <button type="button" onClick={() => showPlace(id)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={t("Ukázať na mape: {name}", { name: p.n })}>
+                            <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-white text-white shadow" style={{ background: KIND_COLOUR[k] }}>
+                              <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={14} />
+                            </span>
+                            <span className="flex min-w-0 flex-col">
+                              <span className="text-[15px] font-bold break-words">{p.n}</span>
+                              {tip && (
+                                <span className="text-xs font-bold text-[var(--accent)]">{tip === "food" ? t("Tip: na prestávku, hneď pri trase") : t("Tip: obľúbené miesto pri trase")}</span>
+                              )}
+                              <span className="text-xs text-[var(--muted)]">
+                                {kindName(k, t)} · {walk ? (d < 60 ? t("na trase") : t("{m} od trasy", { m: dist(d, lang) })) : t("{m} od štartu", { m: dist(d, lang) })}
+                              </span>
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => togglePlace(id)}
+                            aria-pressed={on}
+                            className={`min-h-10 shrink-0 rounded-full px-3.5 text-sm font-bold ${on ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "border border-[var(--accent)] text-[var(--accent)]"}`}
+                          >
+                            {on ? `✓ ${t("Pridané")}` : `+ ${t("Pridať")}`}
+                          </button>
+                        </div>
+                      </li>
+                    );
+                  })}
+                  {!places.length && <li className="border-t border-[var(--border)] px-4 py-3 text-[15px] text-[var(--muted)]">{t("Nič sa nenašlo.")}</li>}
+                </ul>
+                {places.length > 6 && (
+                  <button type="button" onClick={() => setMorePlaces(!morePlaces)} className="min-h-11 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
+                    {morePlaces ? t("Zobraziť menej") : t("Zobraziť ďalšie miesta ({n})", { n: places.length - 6 })}
+                  </button>
+                )}
+              </section>
+            </>
+          )}
+
+          {/* Späť and Ďalej always in reach: fixed at the bottom on a phone, at the foot of the column on a computer. */}
+          <div ref={footRef} className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:sticky lg:inset-x-auto lg:bottom-0 lg:-mx-3 lg:mt-auto lg:rounded-b-[12px] lg:bg-[var(--card-bg)] lg:px-3 lg:pb-3">
+            <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
+              <button
+                type="button"
+                tabIndex={more !== false ? 0 : -1}
+                aria-hidden={more === false}
+                onClick={scrollOn}
+                className={`flex h-9 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-3 pl-4 text-[14px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false ? "pointer-events-auto" : ""}`}
+              >
+                {moreLabel(more || 0, t)}
+                <span className="scroll-hint rotate-90">
+                  <UiIcon name="chev" size={15} />
+                </span>
+              </button>
+            </div>
+            <div className="flex gap-2">
+              {step === "start" ? (
+                <LangLink href={`/trasa/${slug}`} className="grid min-h-[52px] w-[104px] shrink-0 place-items-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
+                  ‹ {t("Späť")}
+                </LangLink>
+              ) : (
+                <button type="button" onClick={() => setStep("start")} className="min-h-[52px] w-[104px] shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
+                  ‹ {t("Späť")}
+                </button>
+              )}
+              {step === "start" ? (
+                <button
+                  type="button"
+                  disabled={!start}
+                  onClick={() => setStep("route")}
+                  className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
+                >
+                  <span className="truncate">{t("Ďalej: 2. Trasa")}</span>
+                  <UiIcon name="chev" size={16} />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={save}
+                  disabled={!walk || !vias.length}
+                  className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
+                >
+                  <span className="truncate">{saved ? t("Uložené") : t("Uložiť trasu")}</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+  );
+  // A step's card head on a computer, like the trip plan's steps: number (a tick when done), name, what was picked.
+  const stepCard = (id: "start" | "route") => {
+    const k = id === "start" ? 1 : 2;
+    const open = step === id;
+    const done = id === "start" && step === "route";
+    const summary =
+      id === "start"
+        ? start ? `${mode === "bus" ? t("Autobusom") : t("Autom")} · ${startLabel}` : t("Parkovisko alebo zastávka")
+        : walk && vias.length ? `${formatDuration(walk.min)} · ${km(walk.len, lang)} km` : t("Ťuknite na miesta na mape");
+    return (
+      <button
+        type="button"
+        disabled={id === "route" && !start}
+        onClick={() => setStep(id)}
+        aria-expanded={open}
+        className={`hidden min-h-[56px] w-full shrink-0 items-center gap-2.5 bg-[var(--card-bg)] px-3 py-2.5 text-left lg:flex ${
+          open ? "rounded-t-[14px] border-2 border-b-0 border-[var(--accent)] bg-[var(--accent-soft)]" : "rounded-[14px] border-[1.5px] border-[var(--card-edge)] hover:bg-[var(--segment-bg)] disabled:opacity-50"
+        }`}
+      >
+        <span
+          aria-hidden
+          className={`font-data grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full text-[15px] font-extrabold ${done || open ? "bg-[var(--accent)] text-[var(--accent-contrast)]" : "bg-[var(--accent-soft)] text-[var(--accent)]"}`}
+        >
+          {done ? <UiIcon name="check" size={16} /> : k}
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-[17px] leading-tight font-bold">{id === "start" ? t("Odkiaľ pôjdete") : t("Trasa")}</span>
+          <span className="truncate text-[13.5px] leading-snug font-semibold text-[var(--muted)]">{summary}</span>
+        </span>
+        {!open && <span className="shrink-0 text-[13.5px] font-bold text-[var(--accent)]">{t("Zmeniť")}</span>}
+      </button>
+    );
+  };
+
   return (
     <div
       data-custom-route
-      className="mx-auto w-full max-w-[1400px] lg:grid lg:h-[100dvh] lg:grid-cols-[minmax(360px,420px)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-4 lg:px-4 lg:pt-[76px] lg:pb-4"
+      className="flex flex-col lg:h-dvh lg:flex-row lg:overflow-hidden lg:bg-[var(--page-sunk)]"
     >
+      {/* On a computer the trip page's layout (Peter, 23 Dec 2026): a 460 px column of step cards on the left that
+          scrolls by itself, the map edge to edge on the right. On a phone the column melts away (display: contents)
+          and its parts stack round the map by their order. */}
+      <div ref={colRef} className="contents lg:order-1 lg:flex lg:w-[460px] lg:shrink-0 lg:flex-col lg:gap-3 lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain lg:px-4 lg:pt-4 lg:pb-0">
       {/* Step bar, like the trip's phone steps (7A): names on a line that fills as you go, the current step a wide pill. */}
-      <header ref={headRef} className="sticky top-[var(--topbar,0px)] z-20 border-b border-[var(--border)] bg-[var(--background)] px-4 pt-2 pb-2.5 lg:static lg:col-start-1 lg:row-start-1 lg:border-0 lg:px-0 lg:pt-0">
+      <header ref={headRef} className="order-1 sticky top-[var(--topbar,0px)] z-20 border-b border-[var(--border)] bg-[var(--background)] px-4 pt-2 pb-2.5 lg:hidden">
         <p className="truncate text-xs font-bold text-[var(--muted)]">
           {t("Vlastná trasa")} · {name}
         </p>
@@ -798,16 +1130,29 @@ export function CustomRoute({
         </ol>
       </header>
 
+      {/* Computer: the trip's name and back link, then the steps as cards like the trip's plan. */}
+      <div className="hidden lg:flex lg:flex-col lg:gap-1">
+        <LangLink href={`/trasa/${slug}`} className="w-fit text-sm font-bold text-[var(--accent-on-sunk,var(--accent))] hover:underline">
+          ‹ {name}
+        </LangLink>
+        <h1 className="text-[28px] leading-tight font-extrabold">{t("Vlastná trasa")}</h1>
+      </div>
+      {stepCard("start")}
+      {step === "start" && body}
+      {stepCard("route")}
+      {step === "route" && body}
+      </div>
+
       {/* The map: held under the step bar on a phone (0.6 of the width), the whole right side on a computer. */}
       <div
-        className="sticky z-10 h-[min(60vw,340px)] min-h-[220px] border-b border-[var(--border)] bg-[var(--segment-bg)] lg:relative lg:top-auto! lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto lg:overflow-hidden lg:rounded-xl lg:border"
+        className="order-2 sticky z-10 h-[min(60vw,340px)] min-h-[220px] border-b border-[var(--border)] bg-[var(--segment-bg)] lg:relative lg:top-auto! lg:h-auto lg:min-h-0 lg:flex-1 lg:border-0"
         style={{ top: `calc(var(--topbar, 0px) + ${headH}px)` }}
       >
         <div ref={boxRef} className="h-full w-full" />
         {!planner && !failed && <p className="absolute inset-0 grid place-items-center text-sm text-[var(--muted)]">{t("Načítavam mapu chodníkov…")}</p>}
         {failed && <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm">{t("Mapu chodníkov sa nepodarilo načítať.")}</p>}
         {planner && step === "route" && (
-          <div className="absolute top-2 right-2 flex flex-col gap-2">
+          <div className="absolute top-2 right-2 flex flex-col gap-2 lg:top-[84px] lg:right-3">
             <button type="button" onClick={undo} disabled={!hist.length} aria-label={t("Krok späť")} className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] shadow disabled:opacity-40">
               <UiIcon name="undo" size={20} />
             </button>
@@ -818,295 +1163,6 @@ export function CustomRoute({
         )}
       </div>
 
-      <div ref={bodyRef} className="flex flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:col-start-1 lg:row-start-2 lg:overflow-y-auto lg:px-0 lg:pb-0">
-        <h1 className="text-2xl font-extrabold">{step === "start" ? t("Odkiaľ pôjdete?") : t("Kadiaľ pôjdete?")}</h1>
-
-        {step === "start" ? (
-          <>
-            <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[var(--segment-bg)] p-1" role="radiogroup" aria-label={t("Ako sa tam dostanete")}>
-              {(["car", "bus"] as Mode[]).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  role="radio"
-                  aria-checked={mode === m}
-                  onClick={() => {
-                    setMode(m);
-                    setMoreStarts(false);
-                    setSaved(false);
-                  }}
-                  className={`flex min-h-14 items-center justify-center gap-2 rounded-xl text-lg font-extrabold ${mode === m ? "bg-[var(--card-bg)] text-[var(--accent)] shadow" : "text-[var(--muted)]"}`}
-                >
-                  <UiIcon name={m === "car" ? "car" : "bus"} size={22} />
-                  {m === "car" ? t("Autom") : t("Autobusom")}
-                </button>
-              ))}
-            </div>
-            <ul className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
-              {shownStarts.map((s, i) => (
-                <li key={i} data-cr-row={i} className="border-b border-[var(--border)] last:border-b-0">
-                  <button
-                    type="button"
-                    onClick={() => choose(mode, i)}
-                    aria-pressed={i === picked[mode]}
-                    className={`flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left ${i === picked[mode] ? "bg-[var(--accent-soft)]" : ""}`}
-                  >
-                    {startIcon(mode, 30)}
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="text-[15px] font-bold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
-                      <span className="text-xs text-[var(--muted)]">
-                        {s.min !== null ? t("{t} pešo do cieľa", { t: formatDuration(s.min) }) : t("{m} od cieľa", { m: `${km(s.far, lang)} km` })}
-                        {mode === "car" && s.name && s.cap ? ` · ${t("{n} miest", { n: s.cap })}` : ""}
-                        {mode === "bus" && s.tram ? ` · ${t("aj električka")}` : ""}
-                      </span>
-                    </span>
-                    {i === picked[mode] && (
-                      <span aria-hidden className="text-[var(--accent)]">
-                        <UiIcon name="check" size={20} />
-                      </span>
-                    )}
-                  </button>
-                </li>
-              ))}
-              {!starts[mode].length && planner && <li className="p-3 text-[15px]">{mode === "car" ? t("Pri tomto mieste sme nenašli parkovisko.") : t("Pri tomto mieste sme nenašli zastávku.")}</li>}
-            </ul>
-            {hiddenStarts > 0 && (
-              <button type="button" onClick={() => setMoreStarts(true)} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
-                {mode === "car" ? t("Zobraziť ďalšie parkoviská ({n})", { n: hiddenStarts }) : t("Zobraziť ďalšie zastávky ({n})", { n: hiddenStarts })}
-                <span className="rotate-90">
-                  <UiIcon name="chev" size={14} />
-                </span>
-              </button>
-            )}
-            {moreStarts && starts[mode].length > 4 && (
-              <button type="button" onClick={() => setMoreStarts(false)} className="min-h-11 text-sm font-bold text-[var(--muted)]">
-                {t("Zobraziť len najbližšie")}
-              </button>
-            )}
-          </>
-        ) : (
-          <>
-            <div className="flex items-center gap-2 text-sm font-bold">
-              {startIcon(mode, 24)}
-              <span className="min-w-0 break-words">{startLabel}</span>
-            </div>
-            <p className="text-[15px] text-[var(--muted)]">{t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh.")}</p>
-            <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
-              {walk && vias.length ? (
-                <>
-                  <div className="flex flex-wrap items-baseline gap-x-3">
-                    <span className="font-data text-2xl font-extrabold">{formatDuration(walk.min)}</span>
-                    <span className="text-sm text-[var(--muted)]">
-                      {km(walk.len, lang)} km · ↑ {walk.up} m · {closed ? t("okruh") : t("bez návratu na štart")}
-                    </span>
-                  </div>
-                  {profile && (
-                    <svg viewBox="0 0 320 60" className="h-[60px] w-full" role="img" aria-label={t("Výškový profil trasy")}>
-                      <polygon points={profile.area} fill={PURPLE} fillOpacity={0.14} />
-                      <polyline points={profile.line} fill="none" stroke={PURPLE} strokeWidth={2} />
-                      <text x="0" y="58" fontSize="10" fill="currentColor">
-                        {profile.lo} m
-                      </text>
-                      <text x="320" y="58" fontSize="10" textAnchor="end" fill="currentColor">
-                        {t("najvyššie {m} m", { m: profile.hi })}
-                      </text>
-                    </svg>
-                  )}
-                  <div className="flex flex-wrap gap-1.5">
-                    {marked.map((k) => (
-                      <span key={k} className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: `${TRAIL_COLOURS[k]}22`, color: k === 4 ? "#6a5200" : (TRAIL_COLOURS[k] as string) }}>
-                        {trailText(k, km(walk.trail[k], lang), t)}
-                      </span>
-                    ))}
-                    {unmarked > 50 && <span className="rounded-full bg-[var(--segment-bg)] px-2.5 py-1 text-xs font-bold">{t("neznačené {km} km", { km: km(unmarked, lang) })}</span>}
-                  </div>
-                </>
-              ) : (
-                <p className="text-[15px]">{t("Zatiaľ žiadna trasa. Ťuknite na mape na vrchol, vyhliadku alebo bufet.")}</p>
-              )}
-              <Switch
-                on={closed}
-                title={mode === "bus" ? t("Okruh späť na zastávku") : t("Okruh späť k autu")}
-                note={closed ? t("Trasa sa vráti na štart") : t("Trasa končí pri poslednom bode")}
-                onFlip={() => change(vias, !closed)}
-              />
-              {saved && <p className="text-sm font-bold text-[var(--accent)]">{t("Uložené v tomto zariadení")}</p>}
-              <p className="text-xs text-[var(--muted)]">{t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
-            </div>
-            {vias.length > 0 && (
-              <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]" aria-label={t("Vaše body")}>
-                <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-2.5">
-                  <h2 className="flex-1 text-[15px] font-extrabold">{t("Vaše body ({n})", { n: vias.length })}</h2>
-                  {inOrder && (
-                    <button type="button" onClick={() => setInOrder(false)} className="min-h-10 text-sm font-bold text-[var(--accent)]">
-                      {t("Najlepšie poradie")}
-                    </button>
-                  )}
-                </div>
-                <ol>
-                  {routeOrder.map((k, n) => {
-                    const v = vias[k];
-                    const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
-                    return (
-                      <li key={`${v.node}-${v.pt ?? ""}`} data-cr-row className="flex min-h-14 items-center gap-2 border-b border-[var(--border)] py-1.5 pr-1 pl-3 last:border-b-0">
-                        <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: PURPLE }}>
-                          {n + 1}
-                        </span>
-                        <span className="flex min-w-0 flex-1 flex-col">
-                          <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod na chodníku")}</span>
-                          {p && <span className="text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
-                        </span>
-                        {routeOrder.length > 1 && (
-                          <>
-                            <button type="button" onClick={() => move(n, -1)} disabled={n === 0} aria-label={t("Posunúť skôr")} className="grid h-11 w-9 place-items-center text-[var(--muted)] disabled:opacity-30">
-                              <span className="-rotate-90">
-                                <UiIcon name="chev" size={18} />
-                              </span>
-                            </button>
-                            <button type="button" onClick={() => move(n, 1)} disabled={n === routeOrder.length - 1} aria-label={t("Posunúť neskôr")} className="grid h-11 w-9 place-items-center text-[var(--muted)] disabled:opacity-30">
-                              <span className="rotate-90">
-                                <UiIcon name="chev" size={18} />
-                              </span>
-                            </button>
-                          </>
-                        )}
-                        <button type="button" onClick={() => change(vias.filter((_, j) => j !== k))} aria-label={t("Odobrať")} className="grid h-11 w-11 place-items-center text-[var(--muted)]">
-                          <UiIcon name="close" size={18} />
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
-                {routeOrder.length > 1 && (
-                  <p className="px-4 pb-3 text-xs text-[var(--muted)]">
-                    {inOrder ? t("Trasa ide cez body v tomto poradí.") : t("Poradie vyberá Túruj. Šípkami ho zmeníte.")}
-                  </p>
-                )}
-              </section>
-            )}
-            <section className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3" aria-label={t("Miesta v okolí")}>
-              <h2 className="text-[15px] font-extrabold">{t("Miesta v okolí")}</h2>
-              <label className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3">
-                <UiIcon name="search" size={18} className="text-[var(--muted)]" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t("Hľadať, napr. bufet, prameň")}
-                  className="min-w-0 flex-1 bg-transparent py-2 text-[16px] outline-none"
-                />
-              </label>
-              <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1" role="group" aria-label={t("Druh miesta")}>
-                {["", ...kinds].map((k) => (
-                  <button
-                    key={k || "all"}
-                    type="button"
-                    aria-pressed={kindFilter === k}
-                    onClick={() => setKindFilter(k)}
-                    className={`flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-bold ${kindFilter === k ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]" : "border-[var(--border)] bg-[var(--background)]"}`}
-                  >
-                    {k && (
-                      <span aria-hidden className="grid h-5 w-5 place-items-center rounded-full text-white" style={{ background: KIND_COLOUR[k] }}>
-                        <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={11} />
-                      </span>
-                    )}
-                    {k ? kindName(k, t) : t("Všetko")}
-                  </button>
-                ))}
-              </div>
-              <ul className="-mx-4 flex flex-col">
-                {places.slice(0, morePlaces ? places.length : 6).map(({ id, p, d, tip }) => {
-                  const on = vias.some((v) => v.pt === id);
-                  const k = KIND_COLOUR[p.k] ? p.k : "zaujimavost";
-                  return (
-                    <li key={id} data-cr-row className="border-t border-[var(--border)]">
-                      <div className="flex min-h-14 items-center gap-2 py-1.5 pr-2 pl-4">
-                        <button type="button" onClick={() => showPlace(id)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={t("Ukázať na mape: {name}", { name: p.n })}>
-                          <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-white text-white shadow" style={{ background: KIND_COLOUR[k] }}>
-                            <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={14} />
-                          </span>
-                          <span className="flex min-w-0 flex-col">
-                            <span className="text-[15px] font-bold break-words">{p.n}</span>
-                            {tip && (
-                              <span className="text-xs font-bold text-[var(--accent)]">{tip === "food" ? t("Tip: na prestávku, hneď pri trase") : t("Tip: obľúbené miesto pri trase")}</span>
-                            )}
-                            <span className="text-xs text-[var(--muted)]">
-                              {kindName(k, t)} · {walk ? (d < 60 ? t("na trase") : t("{m} od trasy", { m: dist(d, lang) })) : t("{m} od štartu", { m: dist(d, lang) })}
-                            </span>
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => togglePlace(id)}
-                          aria-pressed={on}
-                          className={`min-h-10 shrink-0 rounded-full px-3.5 text-sm font-bold ${on ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "border border-[var(--accent)] text-[var(--accent)]"}`}
-                        >
-                          {on ? `✓ ${t("Pridané")}` : `+ ${t("Pridať")}`}
-                        </button>
-                      </div>
-                    </li>
-                  );
-                })}
-                {!places.length && <li className="border-t border-[var(--border)] px-4 py-3 text-[15px] text-[var(--muted)]">{t("Nič sa nenašlo.")}</li>}
-              </ul>
-              {places.length > 6 && (
-                <button type="button" onClick={() => setMorePlaces(!morePlaces)} className="min-h-11 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
-                  {morePlaces ? t("Zobraziť menej") : t("Zobraziť ďalšie miesta ({n})", { n: places.length - 6 })}
-                </button>
-              )}
-            </section>
-          </>
-        )}
-
-        {/* Späť and Ďalej always in reach: fixed at the bottom on a phone, at the foot of the column on a computer. */}
-        <div ref={footRef} className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:sticky lg:inset-x-auto lg:bottom-0 lg:mt-auto lg:px-0 lg:pb-1">
-          <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
-            <button
-              type="button"
-              tabIndex={more !== false ? 0 : -1}
-              aria-hidden={more === false}
-              onClick={scrollOn}
-              className={`flex h-9 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-3 pl-4 text-[14px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false ? "pointer-events-auto" : ""}`}
-            >
-              {moreLabel(more || 0, t)}
-              <span className="scroll-hint rotate-90">
-                <UiIcon name="chev" size={15} />
-              </span>
-            </button>
-          </div>
-          <div className="flex gap-2">
-            {step === "start" ? (
-              <LangLink href={`/trasa/${slug}`} className="grid min-h-[52px] w-[104px] shrink-0 place-items-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
-                ‹ {t("Späť")}
-              </LangLink>
-            ) : (
-              <button type="button" onClick={() => setStep("start")} className="min-h-[52px] w-[104px] shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[15px] font-bold">
-                ‹ {t("Späť")}
-              </button>
-            )}
-            {step === "start" ? (
-              <button
-                type="button"
-                disabled={!start}
-                onClick={() => setStep("route")}
-                className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
-              >
-                <span className="truncate">{t("Ďalej: 2. Trasa")}</span>
-                <UiIcon name="chev" size={16} />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={save}
-                disabled={!walk || !vias.length}
-                className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
-              >
-                <span className="truncate">{saved ? t("Uložené") : t("Uložiť trasu")}</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

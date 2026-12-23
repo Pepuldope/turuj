@@ -157,6 +157,9 @@ export class PathPlanner {
   private ek: Int32Array;
   private costHard: Float64Array;
   private costSoft: Float64Array;
+  private costFlat: Float64Array;
+  /** Straighten short detours in walk(); off while loop() and oneWay() search, on for the walk they return. */
+  private polish = true;
   private dist: Float64Array;
   private prevN: Int32Array;
   private prevE: Int32Array;
@@ -174,7 +177,7 @@ export class PathPlanner {
     // Edges of closures in force are dropped before splitting, so no route can use them.
     const shut = new Set<number>();
     for (const id of opts.closedRules ?? []) for (const k of raw.closures?.[id] ?? []) shut.add(k);
-    const d = densify(shut.size ? { ...raw, edges: raw.edges.filter((_, k) => !shut.has(k)) } : raw);
+    const d = densify(joinGaps(shut.size ? { ...raw, edges: raw.edges.filter((_, k) => !shut.has(k)) } : raw));
     for (const k of shut) {
       // a point every 20 m along the closed line, for closedAt()
       const e = raw.edges[k];
@@ -204,7 +207,8 @@ export class PathPlanner {
     const m = d.edges.length;
     this.costHard = new Float64Array(m);
     this.costSoft = new Float64Array(m);
-    for (let k = 0; k < m; k++) { this.costHard[k] = this.step(k); this.costSoft[k] = this.step(k, true); }
+    this.costFlat = new Float64Array(m);
+    for (let k = 0; k < m; k++) { this.costHard[k] = this.step(k); this.costSoft[k] = this.step(k, true); this.costFlat[k] = this.flatStep(k); }
     this.dist = new Float64Array(n);
     this.prevN = new Int32Array(n);
     this.prevE = new Int32Array(n);
@@ -258,6 +262,12 @@ export class PathPlanner {
     this.loopCache.clear();
   }
 
+  // Metres as walked: paths and forest or service roads alike, car roads still avoided. For straightening short detours.
+  private flatStep(k: number): number {
+    const e = this.d.edges[k];
+    return e[2] * (e[3] >= 4 ? FACTOR[e[3]] : 1) * (flagsOf(e) & EDGE_ALPINE ? ALPINE_FACTOR : 1);
+  }
+
   private step(k: number, soft = false): number {
     const e = this.d.edges[k];
     // A marked trail along a forest or service road is a hiking way: it costs little more than a path (Peter, 23 Dec
@@ -293,10 +303,10 @@ export class PathPlanner {
   }
 
   /** Shortest steps from s to t; ways already walked (this.used) cost more, so the walk comes back another way. */
-  private route(s: number, t: number, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false): [number, number, number][] | null {
+  private route(s: number, t: number, avoid?: Set<number>, fresh = FRESH_PENALTY, soft: boolean | "flat" = false): [number, number, number][] | null {
     if (s === t) return [];
     const { off, to, ek, dist, prevN, prevE, used } = this;
-    const cost = soft ? this.costSoft : this.costHard;
+    const cost = soft === "flat" ? this.costFlat : soft ? this.costSoft : this.costHard;
     dist.fill(Infinity);
     const h = this.heap;
     h.clear();
@@ -378,6 +388,52 @@ export class PathPlanner {
     return steps;
   }
 
+  /**
+   * Short detours: where a stretch of 40-400 m has a way at least a quarter and 25 m shorter, counting forest and
+   * service roads like paths, take it (Peter, 23 Dec 2026: the route went round the building at Hrubý Kolešavec
+   * instead of along the short road in front of it).
+   */
+  private straighten(steps: [number, number, number][], keep: Set<number>): [number, number, number][] {
+    const D = this.d;
+    for (let pass = 0; pass < 6; pass++) {
+      const at = [steps.length ? steps[0][0] : -1, ...steps.map((st) => st[1])];
+      const cum = [0];
+      for (const st of steps) cum.push(cum[cum.length - 1] + D.edges[st[2]][2]);
+      let done = false;
+      const N = D.nodes;
+      // Only stretches whose ends are close in a straight line can hide a much shorter way; widest first.
+      const cands: [number, number][] = [];
+      for (let i = 0; i < at.length; i++) {
+        for (let j = i + 2; j < at.length && cum[j] - cum[i] <= 400; j++) {
+          const along = cum[j] - cum[i];
+          if (along < 40) continue;
+          if (Math.hypot(N[at[i]][0] - N[at[j]][0], N[at[i]][1] - N[at[j]][1]) < 0.6 * along) cands.push([i, j]);
+        }
+      }
+      cands.sort((a, b) => cum[b[1]] - cum[b[0]] - (cum[a[1]] - cum[a[0]]));
+      let tries = 0;
+      for (const [i, j] of cands) {
+        if (done || ++tries > 30) break;
+        const along = cum[j] - cum[i];
+        let skips = false;
+        for (let q = i + 1; q < j; q++) if (keep.has(at[q])) skips = true;
+        if (skips) continue;
+        const inside = new Set(steps.slice(i, j).map((st) => st[2]));
+        this.used.fill(0);
+        steps.forEach((st, q) => { if (q < i || q >= j) this.used[st[2]] = 1; });
+        const short = this.route(at[i], at[j], undefined, 1000, "flat");
+        if (!short) continue;
+        if (short.some((st) => this.used[st[2]] && !inside.has(st[2]))) continue;
+        const len = short.reduce((a, st) => a + D.edges[st[2]][2], 0);
+        if (len > 0.75 * along || along - len < 25) continue;
+        steps = [...steps.slice(0, i), ...short, ...steps.slice(j)];
+        done = true;
+      }
+      if (!done) break;
+    }
+    return steps;
+  }
+
   /** Walk from the car park through the nodes in this order (closed: back to the car park). */
   walk(order: number[], closed: boolean, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false, keep?: Set<number>): Walk | null {
     const D = this.d;
@@ -405,6 +461,7 @@ export class PathPlanner {
     }
     // Only the picked points must stay on the walk (bends added to shape a loop may go).
     all = this.unhook(all, keep ?? new Set(seq));
+    if (this.polish) all = this.straighten(all, keep ?? new Set(seq));
     {
       const steps = all;
       for (const [from, to, k] of steps) {
@@ -657,6 +714,8 @@ export class PathPlanner {
     let bs = -Infinity;
     const tried = new Set<string>();
     const keepSet = new Set([this.park, ...must]);
+    let how: [number[], number, boolean] | null = null;
+    this.polish = false;
     const tryOne = (bends: number[], byAngle: boolean) => {
       const nodes = [...must, ...bends];
       const idx = byAngle
@@ -679,7 +738,7 @@ export class PathPlanner {
         const w = this.walk(order, true, undefined, fresh, soft, keepSet);
         if (!w) continue;
         const sc = this.score(w, target);
-        if (sc > bs) { bs = sc; best = w; }
+        if (sc > bs) { bs = sc; best = w; how = [order, fresh, soft]; }
       }
     };
     tryOne([], false);
@@ -690,6 +749,12 @@ export class PathPlanner {
       const b: number[] = [];
       for (let j = 0; j < nb && pool.length; j++) b.push(pool[Math.floor(rand() * pool.length)]);
       tryOne(b, rand() < 0.5);
+    }
+    this.polish = true;
+    if (how && best) {
+      // The straightened walk only if it adds no crossing.
+      const w = this.walk(how[0], true, undefined, how[1], how[2], keepSet);
+      if (w && w.cross <= (best as Walk).cross) best = w;
     }
     this.loopCache.set(key, best);
     return best;
@@ -719,13 +784,22 @@ export class PathPlanner {
     const keep = new Set([this.park, ...sorted]);
     let best: Walk | null = null;
     let bs = -Infinity;
+    let how: [number[], number, boolean] | null = null;
+    this.polish = false;
     for (const o of orders.slice(0, 8)) {
       for (const [fresh, soft] of STYLES) {
-        const w = this.walk(o.map((k) => sorted[k]), false, undefined, fresh, soft, keep);
+        const order = o.map((k) => sorted[k]);
+        const w = this.walk(order, false, undefined, fresh, soft, keep);
         if (!w) continue;
         const sc = this.score(w, null);
-        if (sc > bs) { bs = sc; best = w; }
+        if (sc > bs) { bs = sc; best = w; how = [order, fresh, soft]; }
       }
+    }
+    this.polish = true;
+    if (how && best) {
+      // The straightened walk only if it adds no crossing.
+      const w = this.walk(how[0], false, undefined, how[1], how[2], keep);
+      if (w && w.cross <= (best as Walk).cross) best = w;
     }
     this.loopCache.set(key, best);
     return best;
@@ -772,6 +846,99 @@ function segmentsCross(a: [number, number], b: [number, number], c: [number, num
  * Splits long ways into pieces of about 50 m, so a tap on a path lands on that path (Peter, 22 Dec: points snapped to
  * another path), and so a point can sit part way along a way. Heights in between are interpolated.
  */
+/**
+ * Ways in the map data often stop a few metres short of the way they meet, without a shared point, so a route could
+ * not step across (Peter, 23 Dec 2026: at Hrubý Kolešavec it went round the building because the path in front ended
+ * 4 m from the next one). A loose end within GAP_M of another way is joined to it, splitting that way if needed.
+ */
+const GAP_M = 6;
+export function joinGaps(d: PathData): PathData {
+  const nodes = d.nodes.slice();
+  const edges = d.edges.slice();
+  const deg = new Uint16Array(nodes.length);
+  for (const e of edges) { deg[e[0]]++; deg[e[1]]++; }
+  const lineOf = (e: PathData["edges"][number]) => {
+    const pts: number[] = [nodes[e[0]][0], nodes[e[0]][1], ...e[4], nodes[e[1]][0], nodes[e[1]][1]];
+    return pts;
+  };
+  // Segments in a 20 m grid.
+  const G = 20;
+  const grid = new Map<string, number[]>();
+  const add = (k: number) => {
+    const L = lineOf(edges[k]);
+    for (let q = 0; q + 3 < L.length; q += 2) {
+      const x0 = Math.floor(Math.min(L[q], L[q + 2]) / G), x1 = Math.floor(Math.max(L[q], L[q + 2]) / G);
+      const y0 = Math.floor(Math.min(L[q + 1], L[q + 3]) / G), y1 = Math.floor(Math.max(L[q + 1], L[q + 3]) / G);
+      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+        const key = x + "," + y;
+        const cell = grid.get(key);
+        if (cell) { if (cell[cell.length - 1] !== k) cell.push(k); } else grid.set(key, [k]);
+      }
+    }
+  };
+  for (let k = 0; k < edges.length; k++) add(k);
+  const ends: number[] = [];
+  for (let i = 0; i < nodes.length; i++) if (deg[i] === 1) ends.push(i);
+  for (const i of ends) {
+    if (deg[i] !== 1) continue;
+    const [px, py] = nodes[i];
+    let best = GAP_M, bk = -1, bq = 0, bt = 0;
+    const seen = new Set<number>();
+    for (let x = Math.floor((px - GAP_M) / G); x <= Math.floor((px + GAP_M) / G); x++) {
+      for (let y = Math.floor((py - GAP_M) / G); y <= Math.floor((py + GAP_M) / G); y++) {
+        for (const k of grid.get(x + "," + y) ?? []) {
+          if (seen.has(k)) continue;
+          seen.add(k);
+          const e = edges[k];
+          if (e[0] === i || e[1] === i) continue;
+          const L = lineOf(e);
+          for (let q = 0; q + 3 < L.length; q += 2) {
+            const dx = L[q + 2] - L[q], dy = L[q + 3] - L[q + 1];
+            const l2 = dx * dx + dy * dy;
+            const t = l2 ? Math.max(0, Math.min(1, ((px - L[q]) * dx + (py - L[q + 1]) * dy) / l2)) : 0;
+            const dd = Math.hypot(L[q] + t * dx - px, L[q + 1] + t * dy - py);
+            if (dd < best) { best = dd; bk = k; bq = q; bt = t; }
+          }
+        }
+      }
+    }
+    if (bk < 0) continue;
+    const e = edges[bk];
+    const L = lineOf(e);
+    const fl = flagsOf(e);
+    const cx = L[bq] + bt * (L[bq + 2] - L[bq]), cy = L[bq + 1] + bt * (L[bq + 3] - L[bq + 1]);
+    let to: number;
+    const nearA = Math.hypot(nodes[e[0]][0] - cx, nodes[e[0]][1] - cy), nearB = Math.hypot(nodes[e[1]][0] - cx, nodes[e[1]][1] - cy);
+    if (nearA < 2) to = e[0];
+    else if (nearB < 2) to = e[1];
+    else {
+      // Split the way at the closest point; its length shared out by distance along its line.
+      let along = 0, total = 0;
+      for (let q = 0; q + 3 < L.length; q += 2) {
+        const seg = Math.hypot(L[q + 2] - L[q], L[q + 3] - L[q + 1]);
+        if (q < bq) along += seg;
+        else if (q === bq) along += seg * bt;
+        total += seg;
+      }
+      const f = total > 0 ? along / total : 0.5;
+      to = nodes.length;
+      nodes.push([cx, cy, nodes[e[0]][2] + (nodes[e[1]][2] - nodes[e[0]][2]) * f]);
+      const inner = e[4];
+      const midA = inner.slice(0, bq), midB = inner.slice(bq);
+      const a: PathData["edges"][number] = fl ? [e[0], to, e[2] * f, e[3], midA, e[5], fl] : [e[0], to, e[2] * f, e[3], midA, e[5]];
+      const b: PathData["edges"][number] = fl ? [to, e[1], e[2] * (1 - f), e[3], midB, e[5], fl] : [to, e[1], e[2] * (1 - f), e[3], midB, e[5]];
+      edges[bk] = a;
+      edges.push(b);
+      add(bk);
+      add(edges.length - 1);
+    }
+    const mine = edges.find((x) => x[0] === i || x[1] === i)!;
+    edges.push([i, to, Math.max(best, 1), mine[3], [], 0]);
+    deg[i]++;
+  }
+  return { ...d, nodes, edges };
+}
+
 export function densify(d: PathData, piece = 50): PathData {
   const nodes = d.nodes.slice();
   const edges: PathData["edges"] = [];
