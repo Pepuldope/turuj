@@ -78,13 +78,18 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
       }
     >
       {/* The first decision of the step: the kids' pace changes every walk time below (Peter, 2026-11-12; first since 2026-11-13). */}
-      <KidsRow boxed />
       <NoStartNote>{t("Časy trás platia od parkoviska, cestu k nemu bez štartu nepočítame.")}</NoStartNote>
       {map}
-      {/* The first and last rows follow the list's corners (12 px card minus the 1 px border), so their hover outline isn't cut off. */}
-      <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)] [&>li:first-child_a]:rounded-t-[11px] [&>li:last-child_a]:rounded-b-[11px]">
-        <RouteRows routes={routes} at={at} walks={walks} shown={shown} />
-      </ul>
+      {/* The step's choices in one card (Peter, 23 Dec 2026): with kids or not, then the routes. The last row follows the
+          card's corners (12 px minus the 1 px border), so its hover outline isn't cut off. */}
+      <div data-step-card className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+        <div className="border-b border-[var(--border)] px-3 py-3">
+          <KidsRow />
+        </div>
+        <ul className="flex flex-col divide-y divide-[var(--border)] [&>li:last-child_a]:rounded-b-[11px]">
+          <RouteRows routes={routes} at={at} walks={walks} shown={shown} />
+        </ul>
+      </div>
       <ShowMore kind="routes" hidden={routes.length - shown.length} open={all} onToggle={() => setAll((v) => !v)} />
       {/* The other ways to go, in one small card under the routes (Peter, 23 Dec 2026: the separate link and dropdown
           were too spacious). Custom routes will come in as a row of this card. */}

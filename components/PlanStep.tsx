@@ -862,6 +862,12 @@ function FadeOnToggle({ on, className, children }: { on: boolean; className?: st
 }
 
 /** A fact that is not a choice (a trip with a single route): title and plain text, no frame, no Zmeniť. */
+/**
+ * A step's card (Peter, 23 Dec 2026): what matters to know in one card, the choices in another, the extras loose
+ * under them (a card of their own only when there are many).
+ */
+export const STEP_CARD = "flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3";
+
 export function StepInfo({ title, children, extra }: { title: string; children: ReactNode; /** More content under the line (the kids switch of a one-route trip). */ extra?: ReactNode }) {
   return (
     <div data-step-info className="flex flex-col px-1">
