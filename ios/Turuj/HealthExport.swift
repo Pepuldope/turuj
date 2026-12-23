@@ -139,7 +139,7 @@ final class HealthExport {
     }
 
     /// Turns HealthKit's (Bool, Error?) completion into async/await.
-    private func step(_ call: (@escaping (Bool, Error?) -> Void) -> Void) async throws {
+    private func step(_ call: (@escaping @Sendable (Bool, Error?) -> Void) -> Void) async throws {
         try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
             call { ok, error in
                 if let error { c.resume(throwing: error) } else if !ok { c.resume(throwing: HealthMath.Failed()) } else { c.resume() }
