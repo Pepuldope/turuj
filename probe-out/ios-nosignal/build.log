@@ -1,0 +1,438 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild build -project ios/Turuj.xcodeproj -scheme Turuj -configuration Debug -destination id=15ADD702-F910-4481-A923-7A030B0B44DB -derivedDataPath /Users/runner/work/_temp/dbg CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Turuj' in project 'Turuj' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/turuj/turuj/ios/Turuj/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 22701f494ccdab88e566de2ef30f7aff
+Build description path: /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/XCBuildData/22701f494ccdab88e566de2ef30f7aff.xcbuilddata
+CreateBuildDirectory /Users/runner/work/_temp/dbg/Build/Products
+    cd /Users/runner/work/turuj/turuj/ios/Turuj.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/dbg/Build/Products
+
+CreateBuildDirectory /Users/runner/work/_temp/dbg/Build/Intermediates.noindex
+    cd /Users/runner/work/turuj/turuj/ios/Turuj.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/dbg/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/runner/work/_temp/dbg/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+    cd /Users/runner/work/turuj/turuj/ios/Turuj.xcodeproj
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/runner/work/_temp/dbg/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/turuj/turuj/ios/Turuj.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/turuj/turuj/ios/Turuj.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj-e259fc82b70001d977853680d9c92b4d-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/turuj/turuj/ios/Turuj.xcodeproj
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj-e259fc82b70001d977853680d9c92b4d-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/turuj/turuj/ios/Turuj.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/turuj/turuj/ios/Turuj.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.hmap (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.DependencyStaticMetadataFileList (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.DependencyMetadataFileList (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-project-headers.hmap (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-own-target-headers.hmap (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-generated-files.hmap (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-all-target-headers.hmap (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-all-non-framework-target-headers.hmap (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-DebugDylibPath-normal-x86_64.txt (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-DebugDylibInstallName-normal-x86_64.txt (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_const_extract_protocols.json (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftFileList (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftConstValuesFileList (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.LinkFileList (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-OutputFileMap.json (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    write-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-OutputFileMap.json
+
+MkDir /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /bin/mkdir -p /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app
+
+Ld /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/__preview.dylib normal (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -install_name @rpath/Turuj.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_dependency_info.dat -o /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/__preview.dylib
+
+MkDir /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/thinned (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /bin/mkdir -p /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/unthinned (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /bin/mkdir -p /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/turuj/turuj/ios/Turuj/Assets.xcassets (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/turuj/turuj/ios/Turuj/Assets.xcassets --compile /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region sk --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier sk.turuj.ios --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/PrivacyInfo.xcprivacy /Users/runner/work/turuj/turuj/ios/Turuj/PrivacyInfo.xcprivacy (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/turuj/turuj/ios/Turuj/PrivacyInfo.xcprivacy /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app /Users/runner/work/turuj/turuj/ios/Turuj/Assets.xcassets (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/turuj/turuj/ios/Turuj/Assets.xcassets --compile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone17,1 --filter-for-device-os-version 26.2 --development-region sk --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Turuj normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Turuj -Onone -enforce-exclusivity\=checked @/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/dbg/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64 -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/dbg/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/dbg/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-generated-files.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-project-headers.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-Swift.h -working-directory /Users/runner/work/turuj/turuj/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/ptrauth-AA3YSV306EAWLRELYYZSJ8GC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_float-9V57SP8JCXX7S2848SUGFYIY3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_SwiftConcurrencyShims-E4ZFK23VY9Y0OKNTC9DGIH6V1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_AvailabilityInternal-4C1Q14W6XX5OWJZNR2MEPZJ2Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/SwiftShims-ESCOSKXKE8TFLKRTM1C7E4XK7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/DeveloperToolsSupport-7F922UQQZLWOJH809WVLNB9JP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_stdarg-BLKA6ZP42FYA5NLSCMUXUFVQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_stdbool-CIP8CD6U56J47F7N3Q9TFXM34.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_stddef-5H7NTS4EZPK3PP5QO4C29CLHG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/ptrcheck-73SCSW7JCXML0T5BQJKDOTI36.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_DarwinFoundation1-539SL3IKOP3ZB6VROCJFQ7TZL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_DarwinFoundation2-B0EZLCQV6K06H0IRYZVWXYENE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_limits-45HTCK0ZSBW62HFMBGF8CTLKE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_tgmath-T68ZM8E2IDA4PAJBYMVOPQKK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/sys_types-3DO83C7JECSD1LLKGYVBYV601.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_stdint-96EGP3VC5K6BHI3JIG4JDLQN7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_stdatomic-8M7NZHTOLBJ98HEO43CLIVNAQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_DarwinFoundation3-5VIEU8J4S3JHNGY9TCIPH61S7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_intrinsics-95WKP1OKPQWH1N96GJ3GWD5KO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_Builtin_inttypes-A35PZS1QPU2A73HC455YPPFXI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Darwin-31LSNH2BMN9Y2LU9OHD9VUFPZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/ObjectiveC-4MVFV93OY4X4L9FFHXKWB48IC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/MachO-D97YP9KUH1W5A26DDA1U0RE9V.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/os_object-6F0IXBJ4JY7Q0W5NBCKASLY1A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/os_workgroup-EP5N8RWXM30HELCO3N5715V48.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Dispatch-97B7JIXHGL8VQMBAR24TTO8W5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CoreFoundation-7IBONF1YJG3UADR0I155M8BIF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/XPC-3AIXCWASBJHDZ02US30LUGRTD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/dnssd-ETFC7S6J4Q1LU0KZXLNYBT96O.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/simd-OCHMQCNK7UVH7HWD71TQ2ATI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/os-8M880WWXB1DQCE4QVP8V25LUW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CoreGraphics-CFZ5X75WQAVVG86BYQYDKU8FF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Security-7CUJJYFSZ37NNSFVOXXM98Q73.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CFNetwork-67ERAMM93KAH0KCPNSOTS3CWE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CoreText-AEYYPF483SKTW3ZIYVAN9HVK4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/ImageIO-D1X555Z3J6G2EAF3R12668ZO1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Foundation-C8IKP3R5TWAZRWI4ZQJCXUKW4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CoreTransferable-EWU244QTQ3KE9L45VLMCQZ2FZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Symbols-A7VSE85XCTSJ8VPLBXWAEIPZK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/IOSurface-1TGDEPYNWB2GVGGCCVUGWHOO8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Accessibility-9TD80XWMGVZNSEWMM6TD5FOG5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Network-5UDIS4KHF4F3GCC1RK55W0HOM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Spatial-9IT832MGLI4I03URG0642DSEP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/OpenGLES-F4LJDDOG3E2KV91TCGPU20OF9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/UserNotifications-3SUN39E1LGR839W7V5OEMUIS9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/DataDetection-DC4E0FOHVPXCMVWX3T470IYPQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CoreData-9W2MX95C0V3EV9MMQJQEPMUZK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/OSLog-4JE3G9QD5X59R9SL73VVDESYU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/Metal-5J832SAPWX6SS8RCB7HET3BGJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/UIUtilities-41D3N9YW7FC50E02ESU1I0P31.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/FileProvider-5K08ELIPQ6OG7EAOQ5SO21WRH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/_LocationEssentials-SCJJGPOJCU6T4C1W5QWF0U25.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/UniformTypeIdentifiers-7YCA70B4MFVF8PS66B2DFQ6WP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CoreLocation-1YE17L1MSJI2481YVUUOCMFTB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CoreVideo-BU7O4D87NYXDC3Z5ULHU7MZIR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/QuartzCore-3EQFWURVH82NRS10VOL1339F8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/CoreImage-2B7FQ9L9M7HQOWOZC542SQOCA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/SwiftUICore-ANH2S7NO8NX6XF98L3ASDAY6G.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/UIKit-8UP6S9QAGGX9W9RCVG5TTTZ03.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/SwiftUI-D7O5EZ62LQCYK9K6QAWUJWBCU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/dbg/ModuleCache.noindex/WebKit-5BHP0WJ3QU1DLLK8931CGGA2W.pcm
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Turuj (in target 'Turuj' from project 'Turuj')
+
+EmitSwiftModule normal x86_64 (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ Track.swift,\ TrackRecorder.swift /Users/runner/work/turuj/turuj/ios/Turuj/Track.swift /Users/runner/work/turuj/turuj/ios/Turuj/TrackRecorder.swift (in target 'Turuj' from project 'Turuj')
+
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/Track.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/TrackRecorder.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ TrackStore.swift,\ TurujApp.swift /Users/runner/work/turuj/turuj/ios/Turuj/TrackStore.swift /Users/runner/work/turuj/turuj/ios/Turuj/TurujApp.swift (in target 'Turuj' from project 'Turuj')
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/TrackStore.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/TurujApp.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ WebViewController.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/turuj/turuj/ios/Turuj/WebViewController.swift /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Turuj' from project 'Turuj')
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/WebViewController.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Turuj (in target 'Turuj' from project 'Turuj')
+
+SwiftDriver\ Compilation\ Requirements Turuj normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Turuj -Onone -enforce-exclusivity\=checked @/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/dbg/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64 -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/dbg/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/dbg/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-generated-files.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-project-headers.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-Swift.h -working-directory /Users/runner/work/turuj/turuj/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Track.swift, TrackRecorder.swift (in target 'Turuj' from project 'Turuj')
+
+SwiftCompile normal x86_64 Compiling\ Bridge.swift,\ Reminders.swift,\ SpikeHarness.swift /Users/runner/work/turuj/turuj/ios/Turuj/Bridge.swift /Users/runner/work/turuj/turuj/ios/Turuj/Reminders.swift /Users/runner/work/turuj/turuj/ios/Turuj/SpikeHarness.swift (in target 'Turuj' from project 'Turuj')
+
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/Bridge.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/Reminders.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/SpikeHarness.swift (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/Turuj-Swift.h /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-Swift.h (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-swiftHeaderTool -arch x86_64 /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-Swift.h -o /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/Turuj-Swift.h
+
+Copy /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftmodule (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftmodule /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftdoc (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftdoc /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.abi.json (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.abi.json /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftsourceinfo (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftsourceinfo /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+LinkAssetCatalog /Users/runner/work/turuj/turuj/ios/Turuj/Assets.xcassets (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app --plist-output /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/AppIcon60x60@2x.png (in target 'Turuj' from project 'Turuj')
+note: Emplaced /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Assets.car (in target 'Turuj' from project 'Turuj')
+note: Emplaced /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/AppIcon76x76@2x~ipad.png (in target 'Turuj' from project 'Turuj')
+
+ProcessInfoPlistFile /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Info.plist /Users/runner/work/turuj/turuj/ios/Info-Debug.plist (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-infoPlistUtility /Users/runner/work/turuj/turuj/ios/Info-Debug.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/assetcatalog_generated_info.plist -o /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Info.plist
+
+SwiftDriverJobDiscovery normal x86_64 Compiling TrackStore.swift, TurujApp.swift (in target 'Turuj' from project 'Turuj')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Bridge.swift, Reminders.swift, SpikeHarness.swift (in target 'Turuj' from project 'Turuj')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling WebViewController.swift, GeneratedAssetSymbols.swift (in target 'Turuj' from project 'Turuj')
+
+SwiftDriver\ Compilation Turuj normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Turuj -Onone -enforce-exclusivity\=checked @/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/dbg/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64 -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/dbg/SDKStatCaches.noindex/iphonesimulator26.2-23C57-e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/dbg/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/dbg/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-generated-files.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-project-headers.hmap -Xcc -I/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-Swift.h -working-directory /Users/runner/work/turuj/turuj/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Turuj.debug.dylib normal (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.LinkFileList -install_name @rpath/Turuj.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.swiftmodule @/Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Turuj.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-ExecutorLinkFileList-normal-x86_64.txt (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    construct-stub-executor-link-file-list /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Turuj.debug.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'Turuj' from project 'Turuj')
+
+Ld /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Turuj normal (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Turuj.debug.dylib -o /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Turuj
+
+CopySwiftLibs /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Turuj.debug.dylib --scan-folder /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Frameworks --scan-folder /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/PlugIns --scan-folder /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/SystemExtensions --scan-folder /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Turuj --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier sk.turuj.ios --output /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Turuj --dependency-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftFileList --metadata-file-list /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Objects-normal/x86_64/Turuj.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-23 01:18:09.496 appintentsmetadataprocessor[2718:11219] Starting appintentsmetadataprocessor export
+2026-12-23 01:18:09.506 appintentsmetadataprocessor[2718:11219] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Info.plist --temp-dir-path /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/ssu --bundle-id sk.turuj.ios --product-path /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app --extracted-metadata-path /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/dbg/Build/Intermediates.noindex/Turuj.build/Debug-iphonesimulator/Turuj.build/Turuj.DependencyMetadataFileList --archive-ssu-assets
+2026-12-23 01:18:09.565 appintentsnltrainingprocessor[2724:11232] Parsing options for appintentsnltrainingprocessor
+2026-12-23 01:18:09.567 appintentsnltrainingprocessor[2724:11232] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app
+
+Validate /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-validationUtility /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app (in target 'Turuj' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /usr/bin/touch -c /Users/runner/work/_temp/dbg/Build/Products/Debug-iphonesimulator/Turuj.app
+
+** BUILD SUCCEEDED **
+
