@@ -261,7 +261,8 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
     const walkMin = hikeMinutes(trail!.duration_min, trip.withKids ?? false);
     const now = new Date();
     const w = wallClock(now);
-    const sunset = getSunTimes(new Date(Date.UTC(w.y, w.mo - 1, w.d)), fix.lat, fix.lon)?.sunset ?? null;
+    // Sunset on the route, not where the phone is: 130 km away it was 10 min later (night test 23 Dec 2026). On the route they're the same.
+    const sunset = getSunTimes(new Date(Date.UTC(w.y, w.mo - 1, w.d)), pos.snapped.lat, pos.snapped.lon)?.sunset ?? null;
     const time = timing(pos, walkMin, now, sunset);
     const toGoal = Math.round(walkMin * pos.toGoalShare);
     // On the way there, past the latest time to be at the goal: say when they'd be back if they turned now.
