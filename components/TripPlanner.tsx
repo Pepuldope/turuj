@@ -125,7 +125,7 @@ function meetingAt(date: string, hhmm: string): Date {
   return zonedDate(y, mo, d, h, mi);
 }
 
-export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
+export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
   const { start } = useUserLocation();
   const { today, update, withKids } = useTripSettings();
   const t = useT();
@@ -135,6 +135,9 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   // with or without a start: the walk back to the car must fit the light too. Parked up the trail, the
   // stretch below is skipped both ways.
   const baseHikeMin = onFoot.min;
+  // A custom route walks its own way: the main route's profile (goal time, stay at the goal, lunch spot, places
+  // passed) would place things on a path the walk doesn't take, so the day goes without one (review 23 Dec 2026).
+  const fullProfile = custom ? null : routeProfile;
   // The walk to the trail comes first and last, so the goal time counts it too.
   const walkProfile = useMemo(() => {
     const trail = fullProfile && skip ? trimProfile(fullProfile, skip.skip_out, skip.skip_back) : fullProfile;

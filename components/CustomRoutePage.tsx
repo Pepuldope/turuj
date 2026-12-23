@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { getTrip } from "@/lib/tripFiles";
 import { pathFileFor } from "@/lib/customRoute";
@@ -17,10 +17,12 @@ export async function customRouteMetadata(slug: string, lang: Lang): Promise<Met
 }
 
 /** "Vlastná trasa": where to start, then the place's own path map to make a loop on (preview: places with a path file). */
-export async function CustomRoutePage({ slug }: { slug: string; lang: Lang }) {
+export async function CustomRoutePage({ slug, lang }: { slug: string; lang: Lang }) {
   const file = pathFileFor(slug);
   const trip = await load(slug);
   if (!file || !trip) notFound();
+  // A variant's address (old link): its place's page, where the path map and the saved routes are.
+  if (trip.variant_of) redirect(`${lang === "en" ? "/en" : ""}/trasa/${trip.variant_of}/vlastna`);
   const goal = { lat: trip.destination.location.lat, lon: trip.destination.location.lon };
   const suggested = trip.parking ? { lat: trip.parking.location.lat, lon: trip.parking.location.lon } : null;
   // The trip's own routes, for "ready-made routes from here" on the start step (Peter, 23 Dec 2026).

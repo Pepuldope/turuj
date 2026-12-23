@@ -101,7 +101,7 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
         </div>
         <ul className="flex flex-col divide-y divide-[var(--border)] [&>li:last-child_a]:rounded-b-[11px]">
           <RouteRows routes={routes} at={at} walks={walks} shown={shown} />
-          {pathFileFor(slug) && <CustomRouteRows page={slug} slugs={routes.map((r) => r.slug)} />}
+          {pathFileFor(place) && <CustomRouteRows page={place} here={slug} slugs={routes.map((r) => r.slug)} />}
         </ul>
       </div>
       <ShowMore kind="routes" hidden={routes.length - shown.length} open={all} onToggle={() => setAll((v) => !v)} />

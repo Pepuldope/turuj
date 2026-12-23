@@ -1,7 +1,7 @@
 "use client";
 
 import { CUSTOM_ROUTE_COLOUR } from "@/lib/palette";
-import { readSaved, SAVED_KEY, setActiveCustom, type SavedRoute } from "@/lib/customSaved";
+import { clearAllActiveCustom, readSaved, SAVED_KEY, setActiveCustom, type SavedRoute } from "@/lib/customSaved";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, SymbolLayerSpecification } from "maplibre-gl";
 import { PathPlanner, type PathData, type Walk } from "@/lib/customRoute";
@@ -325,9 +325,11 @@ export function CustomRoute({
   useEffect(() => {
     if (restored.current || !planner || !starts.car.length) return;
     restored.current = true;
-    const r = Number(new URLSearchParams(window.location.search).get("r"));
+    // No ?r= ("+ Vlastná trasa"): a blank map. A saved route opens only on its own place's map.
+    const raw = new URLSearchParams(window.location.search).get("r");
+    const r = raw === null || raw === "" ? NaN : Number(raw);
     const e = Number.isInteger(r) ? readSaved()[r] : undefined;
-    if (!e || !Array.isArray(e.points)) return;
+    if (!e || !Array.isArray(e.points) || e.place !== slug) return;
     const m: Mode = e.mode === "bus" ? "bus" : "car";
     const [sx, sy] = planner.toXY(e.start[1], e.start[0]);
     let best = -1;
@@ -350,7 +352,7 @@ export function CustomRoute({
     setSavedAt(r);
     setDir("next");
     setStepNow("done");
-  }, [planner, starts]);
+  }, [planner, starts, slug]);
   const startNode = useMemo(() => (planner && start ? planner.nearest(start.x, start.y) : -1), [planner, start]);
 
   const walk: Walk | null = useMemo(() => {
@@ -662,6 +664,7 @@ export function CustomRoute({
 
   const save = () => {
     if (!walk || !planner || !start) return;
+    const backToCar = ([x, y]: [number, number]) => planner.walk([planner.nearest(x, y)], false)?.min ?? 0;
     // Only the route's own points (start and picks): nothing about the visitor.
     const entry: SavedRoute = {
       place: slug,
@@ -674,6 +677,9 @@ export function CustomRoute({
       points: vias.map((v) => (v.pt !== undefined ? planner.toLonLat(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y) : planner.toLonLat(planner.d.nodes[v.node][0], planner.d.nodes[v.node][1]))),
       closed,
       min: walk.min,
+      // One way by car: the walk back to the car belongs to the day too (it must fit the light), so the shortest
+      // way back from the last point is kept with it (review 23 Dec 2026).
+      ...(!closed && mode === "car" && walk.line.length ? { backMin: backToCar(walk.line[walk.line.length - 1]) } : {}),
       m: Math.round(walk.len),
       up: walk.up,
       names: routeOrder.map((k) => (vias[k].pt !== undefined ? planner.d.pts[vias[k].pt!].n : "")).filter(Boolean),
@@ -683,6 +689,7 @@ export function CustomRoute({
       const list = readSaved().filter((e) => JSON.stringify([e.place, e.start, e.points, e.closed]) !== JSON.stringify([entry.place, entry.start, entry.points, entry.closed]));
       const next = [...list, entry].slice(-30);
       localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+      clearAllActiveCustom();
       window.dispatchEvent(new StorageEvent("storage"));
       setSavedAt(next.length - 1);
       setSaved(true);

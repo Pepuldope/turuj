@@ -12,7 +12,9 @@ import { useTripAccess } from "@/components/TripAccess";
  * purple like the route page draws them, then "+ Vlastná trasa". Saved routes are read after the first draw
  * (localStorage), so the server and the first client draw agree.
  */
-export function CustomRouteRows({ page, slugs }: { page: string; slugs: string[] }) {
+/** `page` is the place (main route's slug: path maps and saved routes are kept per place); `here` is the page open now,
+ * a variant's slug on a variant page. */
+export function CustomRouteRows({ page, here, slugs }: { page: string; here: string; slugs: string[] }) {
   const t = useT();
   const { customIndex } = useTripAccess();
   const text = useSavedText();
@@ -41,7 +43,7 @@ export function CustomRouteRows({ page, slugs }: { page: string; slugs: string[]
               onClick={(ev) => {
                 setActiveCustom(e.place, i);
                 // Already on its trip page: picking it is enough, nothing to load.
-                if (e.place === page) ev.preventDefault();
+                if (e.place === here) ev.preventDefault();
               }}
               className={`flex min-w-0 flex-1 items-center gap-2.5 py-2 pr-1 pl-3 select-none ${on ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--segment-bg)]"}`}
             >

@@ -255,7 +255,7 @@ export function TripAccessProvider({
         trailJoin: at,
         trailExit: null,
         skip: null,
-        walk: { min: c.min, m: c.m, ascentM: c.up ?? 0, approachMin: 0, skipped: false },
+        walk: { min: c.min + (c.closed || c.mode !== "car" ? 0 : (c.backMin ?? 0)), m: c.m, ascentM: c.up ?? 0, approachMin: 0, skipped: false },
         walking: false,
         setWalking,
         custom: c,

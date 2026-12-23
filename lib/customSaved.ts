@@ -21,6 +21,8 @@ export interface SavedRoute {
   points: [number, number][];
   closed: boolean;
   min: number;
+  /** One way by car: minutes from the last point back to the car park (counted in the day). */
+  backMin?: number;
   m: number;
   up?: number;
   /** Names of the picked places, in walking order. */
@@ -90,6 +92,12 @@ export function setActiveCustom(place: string, index: number | null) {
     // Storage blocked: nothing is picked.
   }
   window.dispatchEvent(new Event(ACTIVE_EVENT));
+}
+
+/** Forget every pick: saved routes are picked by their place in the list, and saving rewrites the list (an older copy
+ * of the same route goes, the list keeps 30), so an old pick could point at another route (review 23 Dec 2026). */
+export function clearAllActiveCustom() {
+  clearActiveCustom(Object.keys(readActive()));
 }
 
 /** Back to the trip's own routes on all these trip pages. */

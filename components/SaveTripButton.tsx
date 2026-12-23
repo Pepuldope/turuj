@@ -126,9 +126,14 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
   const movable = saved ? null : (others.find((t) => planKey(t) === opened) ?? (today ? nextPlan(others, today) : null) ?? others[0] ?? null);
   // A closed day: Save steps back to the secondary look; the one primary button is "Nájsť iný výlet" in the red closure box.
   const closedDay = date !== null && activeClosures(closures, date).length > 0;
+  // Another route than the saved plan's (a custom route picked, or back to a main one): "Uložiť zmeny" saves the whole
+  // trip again; it never autosaves, which would keep the old route's line and name (review 23 Dec 2026).
+  const routeChanged =
+    saved !== null && ((saved.route !== undefined && saved.route !== route) || JSON.stringify(saved.custom?.line ?? null) !== JSON.stringify(custom?.line ?? null));
   const changed =
     saved !== null &&
-    (saved.date !== date ||
+    (routeChanged ||
+      saved.date !== date ||
       saved.time !== time ||
       (saved.start?.label ?? null) !== (start?.label ?? null) ||
       (saved.transit ?? false) !== transit ||
@@ -144,7 +149,7 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
   const [editing, setEditing] = useState<string | null>(null);
   if (savedKey && !changed && sameStops && !loading && editing !== savedKey) setEditing(savedKey);
   const [autoSaved, setAutoSaved] = useState(0);
-  const autoKey = saved && editing === savedKey && (changed || !sameStops) && saved.date === date && !loading && status !== "saving" ? savedKey : null;
+  const autoKey = saved && editing === savedKey && !routeChanged && (changed || !sameStops) && saved.date === date && !loading && status !== "saving" ? savedKey : null;
   useEffect(() => {
     if (!autoKey || !time) return;
     const id = window.setTimeout(() => {
