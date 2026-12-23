@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { AlsoHere, RouteBrief } from "@/lib/tripSchema";
 import type { RouteWalk } from "@/lib/walkFacts";
 import { formatDuration } from "@/lib/format";
+import { CustomRouteRows } from "@/components/CustomRouteRows";
 import { KidsRow } from "@/components/FilterChips";
 import { NoStartNote } from "@/components/PlanStartAsk";
 import { PlanStep } from "@/components/PlanStep";
@@ -85,22 +86,10 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
       {/* The first and last rows follow the list's corners (12 px card minus the 1 px border), so their hover outline isn't cut off. */}
       <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)] [&>li:first-child_a]:rounded-t-[11px] [&>li:last-child_a]:rounded-b-[11px]">
         <RouteRows routes={routes} at={at} walks={walks} shown={shown} />
+        {pathFileFor(slug) && <CustomRouteRows page={slug} slugs={routes.map((r) => r.slug)} />}
       </ul>
       <div className="flex flex-col gap-1">
         <ShowMore kind="routes" hidden={routes.length - shown.length} open={all} onToggle={() => setAll((v) => !v)} />
-        {pathFileFor(slug) && (
-          <LangLink
-            href={`/trasa/${slug}/vlastna`}
-            className="flex min-h-12 items-center gap-3 rounded-xl border border-dashed border-[#7b3fb0] px-3 py-2 text-[#7b3fb0]"
-          >
-            <span aria-hidden className="text-xl font-extrabold">+</span>
-            <span className="flex flex-1 flex-col">
-              <span className="text-[15px] font-bold">{t("Vlastná trasa")}</span>
-              <span className="text-xs text-[var(--muted)]">{t("Vyberte si miesta na mape a Túruj z nich spraví okruh")}</span>
-            </span>
-            <span aria-hidden>›</span>
-          </LangLink>
-        )}
         <LangLink href={`/trasa/${slug}/cesty`} className="accent-on-sunk flex min-h-10 w-fit self-end items-center gap-1.5 text-sm font-bold whitespace-nowrap">
           {t("Porovnať na mape")} ›
         </LangLink>

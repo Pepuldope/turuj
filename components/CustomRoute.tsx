@@ -1,5 +1,6 @@
 "use client";
 
+import { readSaved, SAVED_KEY, type SavedRoute } from "@/lib/customSaved";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, SymbolLayerSpecification } from "maplibre-gl";
 import { PathPlanner, type PathData, type Walk } from "@/lib/customRoute";
@@ -8,6 +9,9 @@ import { keepMapSharp } from "@/lib/mapSharp";
 import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
+import { hikeMinutes } from "@/lib/dayPlan";
+import { difficultyText } from "@/lib/tripTerrain";
+import type { Difficulty } from "@/lib/tripSchema";
 import { googleMapsUrl, mapyUrl, googleTransitUrl, appleTransitUrl } from "@/lib/links";
 import { routeNameIn } from "@/lib/lang";
 import { hideBasePois } from "@/components/TrailMap";
@@ -77,7 +81,6 @@ const BUS_GREEN = "#2f8f5b";
 const NEAR_M = 450;
 /** Starts offered in the first step: this far from the goal at most. */
 const START_MAX_M = 2500;
-const SAVED_KEY = "turuj-custom-routes";
 
 const km = (m: number, lang: string) => (Math.round(m / 100) / 10).toLocaleString(lang === "en" ? "en-GB" : "sk-SK");
 type T = (s: string, v?: Record<string, string | number>) => string;
@@ -298,6 +301,37 @@ export function CustomRoute({
   }, [pick, starts, suggested, planner]);
 
   const start: Start | null = starts[mode][picked[mode]] ?? null;
+
+  // Opened from a saved route's row on the trip page (?r=<its place in the saved list>): that route, on its overview.
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current || !planner || !starts.car.length) return;
+    restored.current = true;
+    const r = Number(new URLSearchParams(window.location.search).get("r"));
+    const e = Number.isInteger(r) ? readSaved()[r] : undefined;
+    if (!e || !Array.isArray(e.points)) return;
+    const m: Mode = e.mode === "bus" ? "bus" : "car";
+    const [sx, sy] = planner.toXY(e.start[1], e.start[0]);
+    let best = -1;
+    let bd = Infinity;
+    starts[m].forEach((st, i) => {
+      const d = Math.hypot(st.x - sx, st.y - sy);
+      if (d < bd) [bd, best] = [d, i];
+    });
+    if (best < 0) return;
+    const back: Via[] = e.points.map(([lon, lat]) => {
+      const [x, y] = planner.toXY(lat, lon);
+      const pt = planner.d.pts.findIndex((p) => Math.hypot(p.x - x, p.y - y) < 3);
+      return { node: planner.nearest(x, y), pt: pt >= 0 ? pt : undefined };
+    });
+    setMode(m);
+    setPick((p) => ({ ...p, [m]: best }));
+    setVias(back);
+    setClosed(e.closed !== false);
+    setSaved(true);
+    setDir("next");
+    setStepNow("done");
+  }, [planner, starts]);
   const startNode = useMemo(() => (planner && start ? planner.nearest(start.x, start.y) : -1), [planner, start]);
 
   const walk: Walk | null = useMemo(() => {
@@ -610,17 +644,20 @@ export function CustomRoute({
   const save = () => {
     if (!walk || !planner || !start) return;
     // Only the route's own points (start and picks): nothing about the visitor.
-    const entry = {
+    const entry: SavedRoute = {
       place: slug,
       mode,
       start: planner.toLonLat(start.x, start.y),
-      points: vias.map((v) => planner.toLonLat(planner.d.nodes[v.node][0], planner.d.nodes[v.node][1])),
+      // A place keeps its own spot, so it comes back as that place.
+      points: vias.map((v) => (v.pt !== undefined ? planner.toLonLat(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y) : planner.toLonLat(planner.d.nodes[v.node][0], planner.d.nodes[v.node][1]))),
       closed,
       min: walk.min,
       m: Math.round(walk.len),
+      up: walk.up,
+      names: routeOrder.map((k) => (vias[k].pt !== undefined ? planner.d.pts[vias[k].pt!].n : "")).filter(Boolean),
     };
     try {
-      const list = JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]") as unknown[];
+      const list = readSaved().filter((e) => JSON.stringify([e.place, e.start, e.points, e.closed]) !== JSON.stringify([entry.place, entry.start, entry.points, entry.closed]));
       localStorage.setItem(SAVED_KEY, JSON.stringify([...list, entry].slice(-30)));
       setSaved(true);
     } catch {
@@ -893,6 +930,56 @@ export function CustomRoute({
     );
   };
 
+  // What the overview tells besides the numbers (Peter, 23 Dec 2026: "too barren"): when you reach each point, what
+  // else is right by the route (food, water, shelter, views), what you walk on, and how hard it is.
+  const facts = useMemo(() => {
+    if (step !== "done" || !walk || !planner) return null;
+    const L = walk.line;
+    const cum = [0];
+    for (let i = 1; i < L.length; i++) cum.push(cum[i - 1] + Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]));
+    const total = cum[cum.length - 1] || 1;
+    const along = (x: number, y: number) => {
+      let bd = Infinity;
+      let at = 0;
+      for (let i = 0; i < L.length; i++) {
+        const d = Math.hypot(L[i][0] - x, L[i][1] - y);
+        if (d < bd) [bd, at] = [d, i];
+      }
+      return { d: cum[at], off: bd };
+    };
+    // Rough time at a distance: the walk's minutes spread over its length.
+    const minAt = (d: number) => Math.round(((walk.min * d) / total) / 5) * 5;
+    const picks = new Set(vias.map((v) => v.pt));
+    const timeline = routeOrder.map((k) => {
+      const v = vias[k];
+      const p = v.pt !== undefined ? planner.d.pts[v.pt] : undefined;
+      const [x, y] = p ? [p.x, p.y] : planner.d.nodes[v.node];
+      return { name: p ? p.n : t("Bod na chodníku"), k: p ? (KIND_COLOUR[p.k] ? p.k : "zaujimavost") : null, min: minAt(along(x, y).d) };
+    });
+    const NEAR_KINDS = new Set(["jedlo", "pramen", "voda", "besiedka", "vyhliadka", "vrchol"]);
+    const near = planner.d.pts
+      .map((p, id) => ({ p, id }))
+      .filter(({ p, id }) => !picks.has(id) && NEAR_KINDS.has(p.k) && p.n)
+      .map(({ p }) => ({ p, ...along(p.x, p.y) }))
+      .filter((x) => x.off <= 120)
+      .sort((a, b) => (b.p.p ?? 0) - (a.p.p ?? 0))
+      // At most 3 of a kind, so ten buffets by the top don't hide the spring.
+      .filter((x, _, all) => all.filter((y) => y.p.k === x.p.k).indexOf(x) < 3)
+      .slice(0, 8)
+      .sort((a, b) => a.d - b.d);
+    // What you walk on: paths, forest roads, roads (by the path map's classes).
+    const by = [0, 0, 0];
+    walk.uses.forEach((n, e) => {
+      const c = planner.d.edges[e][3];
+      by[c <= 1 ? 0 : c <= 3 ? 1 : 2] += planner.d.edges[e][2] * n;
+    });
+    const sum = by[0] + by[1] + by[2] || 1;
+    const surface = by.map((m) => Math.round((m / sum) * 100));
+    // The pipeline's rule for the trips' own difficulty (pipeline/trips.py), chains counting as hard.
+    const difficulty: Difficulty = walk.min >= 360 || walk.up >= 1000 || walk.alpine > 0 ? "tazka" : walk.min <= 180 && walk.up <= 400 ? "lahka" : "stredna";
+    return { timeline, near, surface, difficulty };
+  }, [step, walk, planner, vias, routeOrder, t]);
+
   // Step 3 (Peter, 23 Dec 2026): the finished route at a glance, its numbers, the way it climbs, the points in the
   // order you walk them, and how to get to the start.
   const overview = () => {
@@ -924,6 +1011,14 @@ export function CustomRoute({
             </div>
           ))}
         </div>
+        {facts && (
+          <section aria-label={t("Náročnosť")} className="flex flex-col gap-1 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
+            <p className="text-[15px] leading-snug">{difficultyText(lang, facts.difficulty)}</p>
+            <p className="text-sm text-[var(--muted)]">{t("S deťmi rátajte asi {t}.", { t: formatDuration(hikeMinutes(walk.min, true)) })}</p>
+            {walk.alpine > 0 && <p className="text-sm font-bold">{t("Časť trasy je zaistená reťazami.")}</p>}
+            {walk.steps > 0 && <p className="text-sm">{t("Na trase sú schody alebo rebríky.")}</p>}
+          </section>
+        )}
         {profile && (
           <section aria-label={t("Výškový profil trasy")} className="flex flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
             <h2 className="text-[15px] font-extrabold">{t("Výškový profil")}</h2>
@@ -947,24 +1042,76 @@ export function CustomRoute({
             </div>
           </section>
         )}
-        <section aria-label={t("Cestou uvidíte")} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
-          <h2 className="border-b border-[var(--border)] px-3.5 py-2.5 text-[15px] font-extrabold">{t("Cestou uvidíte ({n})", { n: vias.length })}</h2>
-          <ol>
-            {routeOrder.map((k, n) => {
-              const v = vias[k];
-              const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
-              return (
-                <li key={`${v.node}-${v.pt ?? ""}`} data-cr-row className="flex min-h-12 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5 last:border-b-0">
-                  <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: PURPLE }}>
+        {facts && (
+          <section aria-label={t("Cestou uvidíte")} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+            <div className="border-b border-[var(--border)] px-3.5 py-2.5">
+              <h2 className="text-[15px] font-extrabold">{t("Cestou uvidíte ({n})", { n: vias.length })}</h2>
+              <p className="text-xs text-[var(--muted)]">{t("Časy sú približné, od štartu, bez prestávok.")}</p>
+            </div>
+            <ol>
+              <li className="flex min-h-11 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5">
+                <span className="font-data w-14 shrink-0 text-[15px] text-[var(--muted)]">0 min</span>
+                {startIcon(mode, 24)}
+                <span className="min-w-0 flex-1 text-[15px] font-bold break-words">{startLabel}</span>
+              </li>
+              {facts.timeline.map((r, n) => (
+                <li key={n} data-cr-row className="flex min-h-11 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5">
+                  <span className="font-data w-14 shrink-0 text-[15px] text-[var(--muted)]">{formatDuration(r.min)}</span>
+                  <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[12px] font-extrabold text-white" style={{ background: PURPLE }}>
                     {n + 1}
                   </span>
-                  <span className="min-w-0 flex-1 text-[15px] font-bold break-words">{p ? p.n : t("Bod na chodníku")}</span>
-                  {p && <span className="shrink-0 text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
+                  <span className="min-w-0 flex-1 text-[15px] font-bold break-words">{r.name}</span>
+                  {r.k && <span className="shrink-0 text-xs text-[var(--muted)]">{kindName(r.k, t)}</span>}
                 </li>
-              );
-            })}
-          </ol>
-        </section>
+              ))}
+              {closed && (
+                <li className="flex min-h-11 items-center gap-2.5 px-3.5 py-1.5">
+                  <span className="font-data w-14 shrink-0 text-[15px] text-[var(--muted)]">{formatDuration(walk.min)}</span>
+                  {startIcon(mode, 24)}
+                  <span className="min-w-0 flex-1 text-[15px] font-bold">{mode === "bus" ? t("Späť na zastávke") : t("Späť pri aute")}</span>
+                </li>
+              )}
+            </ol>
+          </section>
+        )}
+        {facts && facts.near.length > 0 && (
+          <section aria-label={t("Hneď pri trase")} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+            <div className="border-b border-[var(--border)] px-3.5 py-2.5">
+              <h2 className="text-[15px] font-extrabold">{t("Hneď pri trase")}</h2>
+              <p className="text-xs text-[var(--muted)]">{t("Nevybrali ste ich, ale idete okolo (do 120 m).")}</p>
+            </div>
+            <ul>
+              {facts.near.map(({ p, d }) => {
+                const k = KIND_COLOUR[p.k] ? p.k : "zaujimavost";
+                return (
+                  <li key={`${p.x},${p.y}`} data-cr-row className="flex min-h-11 items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-1.5 last:border-b-0">
+                    <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-white text-white shadow" style={{ background: KIND_COLOUR[k] }}>
+                      <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={12} />
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col leading-snug">
+                      <span className="text-[15px] font-bold break-words">{p.n}</span>
+                      <span className="text-xs text-[var(--muted)]">{kindName(k, t)}</span>
+                    </span>
+                    <span className="font-data shrink-0 text-sm text-[var(--muted)]">{t("po {km} km", { km: km(d, lang) })}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+        {facts && (
+          <section aria-label={t("Po čom pôjdete")} className="flex flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3.5">
+            <h2 className="text-[15px] font-extrabold">{t("Po čom pôjdete")}</h2>
+            <div className="flex h-3 overflow-hidden rounded-full bg-[var(--segment-bg)]" aria-hidden>
+              <span style={{ width: `${facts.surface[0]}%`, background: "#55822b" }} />
+              <span style={{ width: `${facts.surface[1]}%`, background: "#b08a4a" }} />
+              <span style={{ width: `${facts.surface[2]}%`, background: "#7d8794" }} />
+            </div>
+            <p className="text-sm">
+              {t("chodníky {a} %", { a: facts.surface[0] })} · {t("lesné cesty {b} %", { b: facts.surface[1] })} · {t("cesty {c} %", { c: facts.surface[2] })}
+            </p>
+          </section>
+        )}
         {startInfo(start, false)}
         <p className="text-xs text-[var(--muted)]">{saved ? t("Uložené v tomto zariadení.") : t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
       </>
