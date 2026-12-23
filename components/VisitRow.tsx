@@ -178,7 +178,7 @@ export function VisitRow({
 
   return (
     <>
-      <section id={VISIT_CARD_ID} aria-label={t("Vaše návštevy")} data-nosnippet className={card}>
+      <section id={VISIT_CARD_ID} aria-label={t("Vaše návštevy")} data-nosnippet data-visit-offer className={card}>
           <p className={rowClass}>
           {/* One control across the row: the circle and the question open the window too. The button sits at the
               row's right end (Peter, 27 Nov 2026, under Save: "the boli sme tu button should be on the right"; on
