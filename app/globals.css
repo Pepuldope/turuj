@@ -1534,12 +1534,12 @@ textarea::placeholder {
  */
 @media (min-width: 64rem) {
   :root {
-    --plan-col-w: 560px;
+    --plan-col-w: 500px;
   }
   /* Peter, 23 Dec 2026: the steps stay roomy, only their options are a bit bigger and easier to read on a computer.
-     The whole step is drawn 12 % larger, so the phone's sizes keep their proportions (560 px column = 500 px of step). */
+     The whole step is drawn 6 % larger, so the phone's sizes keep their proportions (Peter's pick: the 500 px column stays). */
   html[data-plan-page]:not([data-plan-page="info"]):not([data-plan-page="result"]) #vas-plan {
-    zoom: 1.12;
+    zoom: 1.06;
   }
   html[data-plan-page]:not([data-plan-page="info"]) main[data-trip-main] {
     display: block;
