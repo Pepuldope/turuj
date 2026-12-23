@@ -20,9 +20,9 @@ export const SITE_NAME = "Túruj";
  */
 export const EN_TRIPS_AHEAD = 1500;
 
-// Planning ahead, not only for today (Peter 2026-10-29): "5 minút" is the pitch. Same words as the
-// home h1 ("Kam na výlet?") so search engines read one topic.
-export const SITE_TITLE = "Kam na výlet do hôr – jednodňová túra naplánovaná za 5 minút";
+// Planning ahead, not only for today. Same words as the home h1 ("Kam na výlet?") so search engines read one topic.
+// "za 5 minút" is the school pitch only; the site says "na víkend" (Peter agreed 23 Dec 2026, night test).
+export const SITE_TITLE = "Kam na výlet do hôr – jednodňová túra na víkend, späť za svetla";
 
 export const SITE_DESCRIPTION =
   "Výlety do hôr a prírody na Slovensku na jeden deň: koľko trvá cesta, kde zaparkovať, autobus či vlak a kedy najneskôr vyraziť, aby ste stihli návrat za svetla.";

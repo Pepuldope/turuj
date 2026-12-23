@@ -7,7 +7,7 @@ import { KIND_ICON } from "@/lib/kindIcons";
 import { routeNameIn } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 import { LOOP_SUFFIX } from "@/lib/loopRoute";
-import { MAP_STYLE_URL, mapPixelRatio } from "@/lib/mapLayers";
+import { MAP_STYLE_URL, slovakLabels, mapPixelRatio } from "@/lib/mapLayers";
 import { GOAL_COLOUR, ROUTE_COLOURS } from "@/lib/palette";
 import { routeSketch, SKETCH_MAX_H, SKETCH_MIN_H } from "@/lib/routeSketch";
 import type { DestinationKind, GeoPoint, RouteBrief } from "@/lib/tripSchema";
@@ -108,6 +108,7 @@ function RouteSketch({ data, value, onPick }: { data: RoutePickData; value: stri
           center: [v.lon, v.lat],
           zoom: v.zoom,
         });
+        slovakLabels(m);
         // Without signal the style or a tile does not come: the drawing stays alone, and nothing is logged.
         m.on("error", () => {});
         m.once("load", () => {

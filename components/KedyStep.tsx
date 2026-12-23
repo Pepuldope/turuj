@@ -735,7 +735,8 @@ function HourRow({ plan, cells }: { plan: DayPlan; cells: RowCell[] }) {
         key={c.t}
         className={`flex min-w-0 flex-col items-center gap-1 py-1.5 ${style} ${c.state === "ring" ? "ring-2 ring-[var(--sun)] ring-inset" : ""}`}
       >
-        <span className="font-data text-[12px] leading-none font-semibold opacity-80">{c.h}</span>
+        {/* Full colour (night test 23 Dec 2026): at 80 % the 12 px hours were 3.6:1 on the strip, under the 4.5:1 WCAG asks. */}
+        <span className="font-data text-[12px] leading-none font-semibold">{c.h}</span>
         {c.kind ? <Sky kind={c.kind} night={c.dark} size={18} onNight={c.dark} /> : <span className="h-[18px]" />}
         {/* A plain hyphen: the true minus sign made "−10°" too wide for an hour cell. */}
         <span className={`font-data h-[13px] text-[12px] leading-none font-bold tracking-[-0.04em] whitespace-nowrap ${tempInk}`}>{/* "-10°" and colder don't fit a cell with the degree sign. */}

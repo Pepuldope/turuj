@@ -17,12 +17,17 @@ export interface TerrainInput {
   route: "tam-a-spat" | "okruh";
   ascent_m: number;
   max_ele_m: number | null;
+  /** The destination's own mapped height (OSM ele), when the walk reaches it: the page shows that one number, not the terrain model's. */
+  goal_ele_m?: number | null;
   difficulty: Difficulty;
   /** 0..1 */
   marked_share: number;
 }
 
 const round = (n: number, to: number) => Math.round(n / to) * to;
+/** How far the mapped goal height may sit under / over the terrain model's top and still be the walk's top (the model smooths summits down). */
+const GOAL_BELOW_M = 15;
+const GOAL_ABOVE_M = 60;
 
 /** Distance from the start to every path point, metres. */
 export function cumulative(path: readonly PathPoint[]): number[] {
@@ -140,9 +145,13 @@ export interface Terrain {
 export function terrainOf(t: TerrainInput): Terrain {
   const start = t.path[0]?.[2] ?? null;
   const peak = t.max_ele_m ?? t.path.reduce<number | null>((m, p) => (p[2] !== null && (m === null || p[2] > m) ? p[2] : m), null);
+  // Sitno read 1011 m on the summit chip and 1005 m here (night test 23 Dec 2026): the terrain model's top, rounded,
+  // sits a few metres under the mapped summit. A mapped height close to the model's top is the walk's top, as it is.
+  const goal = t.goal_ele_m ?? null;
+  const top = goal !== null && peak !== null && goal >= peak - GOAL_BELOW_M && goal - peak <= GOAL_ABOVE_M ? goal : peak === null ? null : round(peak, 5);
   return {
     startM: start === null ? null : round(start, 5),
-    topM: peak === null ? null : round(peak, 5),
+    topM: top,
     climbM: round(t.ascent_m, 10),
     steepest: steepestStretch(t.path),
     marking: markingOrder(t.path, t.marking_runs),

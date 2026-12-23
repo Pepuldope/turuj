@@ -11,6 +11,7 @@ import { EVE_NATIVE_AHEAD_MS, cancelEveOnPhone, plantEveOnPhone } from "@/lib/ev
 import { weatherUrl } from "@/components/WeatherBlock";
 import { buildIcs, googleCalendarUrl } from "@/lib/ics";
 import type { IcsTrip } from "@/lib/ics";
+import { dayEndMs } from "@/lib/ics";
 import { track } from "@/lib/analytics";
 import { currentSub, lastPushError, post, subscribe, support } from "@/components/TrailReminders";
 import type { Support } from "@/components/TrailReminders";
@@ -211,7 +212,7 @@ export function EveReminder({
     const [y, m, d] = trip.date.split("-").map(Number);
     const [hh, mm] = trip.time.split(":").map(Number);
     const start = Number.isFinite(hh) ? zonedDate(y, m, d, hh, mm).getTime() : null;
-    const end = plan && sameDay(plan.hikeStart, trip.date) ? plan.hikeEnd.getTime() : null;
+    const end = plan && sameDay(plan.hikeStart, trip.date) ? dayEndMs(plan) : null;
     return {
       name: trip.name,
       url: `${window.location.origin}${langPath(lang, `/trasa/${trip.slug}`)}`,

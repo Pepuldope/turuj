@@ -90,3 +90,19 @@ describe("ics", () => {
     expect(appleKind("Mozilla/5.0 (Windows NT 10.0)", 0)).toBeNull();
   });
 });
+
+// Night test 22 Dec 2026: the event ran from the departure to the end of the walk, leaving out the drive home.
+describe("dayEndMs", () => {
+  it("ends the day back home, after the last leg", async () => {
+    const { dayEndMs } = await import("@/lib/ics");
+    const at = (h: number, m = 0) => new Date(Date.UTC(2027, 0, 1, h - 1, m));
+    const plan = { hikeEnd: at(13), segments: [{ end: at(10, 30) }, { end: at(13) }, { end: at(15, 30) }] };
+    expect(dayEndMs(plan)).toBe(at(15, 30).getTime());
+  });
+  it("is the end of the walk without a ride", async () => {
+    const { dayEndMs } = await import("@/lib/ics");
+    const end = new Date(Date.UTC(2027, 0, 1, 12));
+    expect(dayEndMs({ hikeEnd: end, segments: [] })).toBe(end.getTime());
+    expect(dayEndMs({ hikeEnd: end, segments: [{ end }] })).toBe(end.getTime());
+  });
+});
