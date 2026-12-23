@@ -1632,6 +1632,8 @@ textarea::placeholder {
     align-self: stretch;
     position: static;
     display: block;
+    /* The card stops this far above the footer's top line, never on it (Peter, 23 Dec 2026). */
+    padding-bottom: 40px;
     height: auto;
     border: 0;
     background: none;
