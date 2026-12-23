@@ -36,7 +36,7 @@ export function SavedCustomRoutes() {
       </div>
       <ul className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
         {saved.map(({ e, i }) => {
-          const label = e.names?.length ? t("Cez {names}", { names: e.names.slice(0, 2).join(", ") }) : t("Vaša trasa");
+          const label = e.names?.length ? t("Body: {names}", { names: e.names.slice(0, 3).join(" → ") }) : t("Vaša trasa");
           // Routes saved before placeName existed show their trip's address, capitalised.
           const place = e.placeName ?? e.place.charAt(0).toUpperCase() + e.place.slice(1).replace(/-/g, " ");
           return (

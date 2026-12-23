@@ -78,7 +78,7 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
       summary={
         custom ? (
           <>
-            {custom.names?.length ? t("Cez {names}", { names: custom.names.slice(0, 2).join(", ") }) : t("Vaša trasa")} ·{" "}
+            {custom.names?.length ? t("Body: {names}", { names: custom.names.slice(0, 3).join(" → ") }) : t("Vaša trasa")} ·{" "}
             <span className="font-data">{formatDuration(hikeMinutes(custom.min, withKids))}</span>
             {withKids ? ` · ${t("s deťmi")}` : ""}
           </>

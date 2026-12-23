@@ -387,7 +387,7 @@ function TripCard({
                 <span aria-hidden className="h-3 w-3 shrink-0 rounded-full border-[3px] border-[#7b3fb0] bg-[var(--card-bg)]" />
                 <span className="truncate">
                   {t("Vlastná trasa")}
-                  {trip.custom.names?.length ? `: ${t("Cez {names}", { names: trip.custom.names.slice(0, 2).join(", ") })}` : ""}
+                  {trip.custom.names?.length ? `: ${t("Body: {names}", { names: trip.custom.names.slice(0, 3).join(" → ") })}` : ""}
                 </span>
               </p>
             )}

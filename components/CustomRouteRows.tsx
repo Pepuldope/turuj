@@ -50,7 +50,7 @@ export function CustomRouteRows({ page, here, slugs }: { page: string; here: str
               <span aria-hidden className="h-3.5 w-3.5 shrink-0 rounded-full border-[3.5px] bg-[var(--card-bg)]" style={{ borderColor: customColourAt(i) }} />
               <span className="flex min-w-0 flex-1 flex-col leading-snug">
                 <span className="flex flex-wrap items-center gap-x-1.5 text-[15px] font-bold">
-                  {e.names?.length ? t("Cez {names}", { names: e.names.slice(0, 2).join(", ") }) : t("Vaša trasa")}
+                  {e.names?.length ? t("Body: {names}", { names: e.names.slice(0, 3).join(" → ") }) : t("Vaša trasa")}
                   <span className="rounded-full bg-[#7b3fb0]/12 px-1.5 py-px text-[11px] font-extrabold text-[#7b3fb0]">{t("vlastná")}</span>
                 </span>
                 <span className="text-[13px] text-[var(--muted)]">

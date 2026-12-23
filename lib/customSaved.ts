@@ -30,6 +30,14 @@ export interface SavedRoute {
   /** The start's name (car park or stop) and, for a car park, whether it's paid (null: the map data doesn't say). */
   startName?: string;
   fee?: boolean | null;
+  /** The day's goal on the line (index) and its name: the trip's own goal when the walk passes it, else the best-known
+   * picked place. Older saves don't have it. */
+  goalAt?: number;
+  /** The same goal as a share of the way, 0..1. */
+  goalShare?: number;
+  goalName?: string;
+  /** Height along the walk: [share of the way 0..1, metres], about 80 points (older saves don't have it). */
+  ele?: [number, number][];
   /** The walk's line, [lon, lat] every ~25 m, so the trip page can draw it without the path map. */
   line?: [number, number][];
 }

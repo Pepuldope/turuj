@@ -137,7 +137,20 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   const baseHikeMin = onFoot.min;
   // A custom route walks its own way: the main route's profile (goal time, stay at the goal, lunch spot, places
   // passed) would place things on a path the walk doesn't take, so the day goes without one (review 23 Dec 2026).
-  const fullProfile = custom ? null : routeProfile;
+  // With its heights saved, the custom route gets a profile of its own: its own goal (the trip's goal when it passes it,
+  // else its best-known place) and no marking colours. Without them (older saves), no profile.
+  const customProfile = useMemo<TripProfile | null>(() => {
+    if (!custom?.ele || custom.ele.length < 2) return null;
+    const points = custom.ele.map(([at, ele]) => ({ ele, at, colour: null }));
+    const share = custom.goalShare ?? (custom.closed ? 0.5 : 1);
+    let goalIndex = 0;
+    points.forEach((p, i) => {
+      if (Math.abs(p.at - share) < Math.abs(points[goalIndex].at - share)) goalIndex = i;
+    });
+    const own = custom.goalName === undefined || custom.goalName === trip.name;
+    return { points, goalIndex, goalName: custom.goalName ?? trip.name, goalKind: own ? (routeProfile?.goalKind ?? "ine") : "ine", loop: custom.closed };
+  }, [custom, routeProfile?.goalKind, trip.name]);
+  const fullProfile = custom ? customProfile : routeProfile;
   // The walk to the trail comes first and last, so the goal time counts it too.
   const walkProfile = useMemo(() => {
     const trail = fullProfile && skip ? trimProfile(fullProfile, skip.skip_out, skip.skip_back) : fullProfile;
@@ -165,7 +178,8 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   const goalKind = fullProfile?.goalKind ?? null;
   const stayDefault = goalKind ? goalStayDefault(goalKind, goal?.name) : null;
   const goalStay = useGoalStay(trip.slug, stayDefault?.min ?? 0);
-  const stayMin = goalKind ? goalStay.min : 0;
+  // A custom route stays at the goal only when it is the trip's own goal (a picked café isn't a summit to look round).
+  const stayMin = goalKind && (!custom || customProfile?.goalName === trip.name) ? goalStay.min : 0;
   const tripPlan = useTripPlan(sun, rideTo, baseHikeMin, transitAccess, trip.slug, walking ? walkThere : null, stayMin);
   const { plan, date, time, driveMin, roadMin, driveApprox, driveStatus } = tripPlan;
   // A railway station by the trail shows the train sign; the ride itself is an estimate either way (no own timetable).
@@ -283,10 +297,10 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
     return {
       path: line.map(([lon, lat]) => [lon, lat, null]),
       marking_runs: [],
-      turnaround_index: custom.closed ? Math.floor((line.length - 1) / 2) : line.length - 1,
+      turnaround_index: !custom.closed ? line.length - 1 : custom.goalAt !== undefined && custom.goalAt < line.length ? custom.goalAt : Math.floor((line.length - 1) / 2),
       route: "okruh",
       duration_min: custom.min,
-      goal: custom.names?.[0] ?? trip.name,
+      goal: custom.goalName ?? custom.names?.[0] ?? trip.name,
       bbox: { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } },
     };
   }, [custom, trip.name]);
@@ -299,7 +313,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
     bbox,
     sun,
     tripPlan,
-    profile: custom ? null : profile,
+    profile,
     trail: custom ? customTrail : trail,
     custom,
     closures,

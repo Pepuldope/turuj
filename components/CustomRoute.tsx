@@ -1,7 +1,7 @@
 "use client";
 
 import { CUSTOM_ROUTE_COLOUR } from "@/lib/palette";
-import { clearAllActiveCustom, readSaved, SAVED_KEY, setActiveCustom, type SavedRoute } from "@/lib/customSaved";
+import { clearAllActiveCustom, readSaved, removeSaved, SAVED_KEY, setActiveCustom, type SavedRoute } from "@/lib/customSaved";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, SymbolLayerSpecification } from "maplibre-gl";
 import { PathPlanner, type PathData, type Walk } from "@/lib/customRoute";
@@ -252,6 +252,8 @@ export function CustomRoute({
   const [hist, setHist] = useState<{ vias: Via[]; closed: boolean }[]>([]);
   const [closed, setClosed] = useState(true);
   const [saved, setSaved] = useState(false);
+  // The overview's bin asks once more before the route goes (Peter 23 Dec 2026: an easier way to delete a route you made).
+  const [askDelete, setAskDelete] = useState(false);
   /** Where the route sits in the saved list once saved (the plan picks it by that). */
   const [savedAt, setSavedAt] = useState(-1);
   const [moreStarts, setMoreStarts] = useState(false);
@@ -638,7 +640,8 @@ export function CustomRoute({
       x1 = Math.max(x1, x);
       y1 = Math.max(y1, y);
     }
-    m.fitBounds([planner.toLonLat(x0 - 60, y1 + 60), planner.toLonLat(x1 + 60, y0 - 60)], { padding: 24, duration: 400 });
+    // The map's own buttons sit along the top: keep the route clear of them (walk-through 23 Dec 2026).
+    m.fitBounds([planner.toLonLat(x0 - 60, y1 + 60), planner.toLonLat(x1 + 60, y0 - 60)], { padding: { top: 72, bottom: 24, left: 24, right: 24 }, duration: 400 });
   }, [step, mapReady, planner]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Into step 2: frame the chosen start and the goal. Only when the step or the start changes, not on every tap.
@@ -665,6 +668,39 @@ export function CustomRoute({
   const save = () => {
     if (!walk || !planner || !start) return;
     const backToCar = ([x, y]: [number, number]) => planner.walk([planner.nearest(x, y)], false)?.min ?? 0;
+    // Where the day's "cieľ" is (Peter 23 Dec 2026): the trip's own goal when the walk passes within 200 m of it, else
+    // the most popular place picked; the saved trip turns there. Index into the saved line.
+    const goalOf = (line: [number, number][]): { goalAt?: number; goalShare?: number; goalName?: string } => {
+      const share = (i: number) => {
+        let to = 0;
+        let all = 0;
+        for (let k = 1; k < line.length; k++) {
+          const d = Math.hypot(line[k][0] - line[k - 1][0], line[k][1] - line[k - 1][1]);
+          all += d;
+          if (k <= i) to += d;
+        }
+        return all > 0 ? Math.round((to / all) * 1000) / 1000 : 0.5;
+      };
+      const near = (x: number, y: number) => {
+        let bi = -1;
+        let bd = Infinity;
+        line.forEach(([lx, ly], i) => {
+          const d = Math.hypot(lx - x, ly - y);
+          if (d < bd) [bd, bi] = [d, i];
+        });
+        return { i: bi, d: bd };
+      };
+      const [gx, gy] = planner.toXY(goal.lat, goal.lon);
+      const own = near(gx, gy);
+      if (own.i >= 0 && own.d <= 200) return { goalAt: own.i, goalShare: share(own.i), goalName: name };
+      const best = vias
+        .filter((v) => v.pt !== undefined && planner.d.pts[v.pt].n)
+        .map((v) => planner.d.pts[v.pt!])
+        .sort((a, b) => b.p - a.p)[0];
+      if (!best) return {};
+      const at = near(best.x, best.y);
+      return at.i >= 0 ? { goalAt: at.i, goalShare: share(at.i), goalName: best.n } : {};
+    };
     // Only the route's own points (start and picks): nothing about the visitor.
     const entry: SavedRoute = {
       place: slug,
@@ -683,6 +719,11 @@ export function CustomRoute({
       m: Math.round(walk.len),
       up: walk.up,
       names: routeOrder.map((k) => (vias[k].pt !== undefined ? planner.d.pts[vias[k].pt!].n : "")).filter(Boolean),
+      ...goalOf(thinLine(walk.line)),
+      // The height along the walk (share of the way, metres), for the day's sun dial: about 80 points.
+      ele: walk.profile
+        .filter((_, i, all) => i % Math.max(1, Math.ceil(all.length / 80)) === 0 || i === all.length - 1)
+        .map(([d, e]) => [Math.round((d / Math.max(1, walk.len)) * 1000) / 1000, Math.round(e)] as [number, number]),
       line: thinLine(walk.line).map(([x, y]) => planner.toLonLat(x, y).map((v) => Math.round(v * 1e5) / 1e5) as [number, number]),
     };
     try {
@@ -785,6 +826,16 @@ export function CustomRoute({
     if (!wide()) window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const startLabel = start ? (mode === "bus" ? start.name ?? "" : parkName(start, t)) : "";
+  // "okruh z parkoviska (50 miest)", not "okruh · od Parkovisko · 50 miest" (walk-through 23 Dec 2026).
+  const startFrom = !start
+    ? ""
+    : mode === "bus"
+      ? t("zo zastávky {name}", { name: start.name ?? "" })
+      : start.name
+        ? t("z parkoviska {name}", { name: start.name })
+        : start.cap
+          ? t("z parkoviska ({n} miest)", { n: start.cap })
+          : t("z parkoviska");
 
   const headRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -1080,7 +1131,7 @@ export function CustomRoute({
             <div className="flex min-w-0 flex-col">
               <span className="font-data text-[34px] leading-none font-extrabold">{formatDuration(walk.min)}</span>
               <span className="mt-1 text-sm font-semibold text-[var(--muted)]">
-                {closed ? t("okruh") : t("bez návratu na štart")} · {t("od {name}", { name: startLabel })}
+                {closed ? t("okruh {from}", { from: startFrom }) : t("{from}, bez návratu na štart", { from: startFrom })}
               </span>
             </div>
           </div>
@@ -1182,7 +1233,28 @@ export function CustomRoute({
           </p>
         )}
         {startInfo(start, "card")}
-        <p className="text-xs text-[var(--muted)]">{saved ? t("Uložené v tomto zariadení.") : t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs text-[var(--muted)]">{saved ? t("Uložené v tomto zariadení.") : t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
+          {saved && savedAt >= 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                if (!askDelete) return setAskDelete(true);
+                removeSaved(savedAt);
+                setAskDelete(false);
+                setSaved(false);
+                setSavedAt(-1);
+                // Back to drawing, with the same points: a new try, or leave.
+                setStep("route");
+              }}
+              onBlur={() => setAskDelete(false)}
+              className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-sm font-bold ${askDelete ? "border-[#b3261e] bg-[#b3261e] text-white" : "border-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)]"}`}
+            >
+              <UiIcon name="trash" size={16} />
+              {askDelete ? t("Naozaj zmazať?") : t("Zmazať trasu")}
+            </button>
+          )}
+        </div>
       </>
     );
   };
@@ -1508,13 +1580,14 @@ export function CustomRoute({
       {/* On a computer the trip's step pages (Peter, 23 Dec 2026): one step at a time in the plan's column on the left
           that scrolls by itself, the map edge to edge on the right. On a phone the column melts away (display: contents)
           and its parts stack round the map by their order. */}
-      <div ref={colRef} className="contents lg:order-1 lg:flex lg:w-[var(--plan-col-w,500px)] lg:shrink-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain lg:border-r lg:border-[var(--border)] lg:bg-[var(--background)]">
+      <div ref={colRef} role="main" className="contents lg:order-1 lg:flex lg:w-[var(--plan-col-w,500px)] lg:shrink-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain lg:border-r lg:border-[var(--border)] lg:bg-[var(--background)]">
       {/* Step bar, like the trip's phone steps (7A): names on a line that fills as you go, the current step a wide pill. */}
       <header ref={headRef} className="order-1 sticky top-[var(--topbar,0px)] z-20 border-b border-[var(--border)] bg-[var(--background)] px-3 pt-2 pb-2.5 lg:order-none lg:top-0">
         {/* Like the trip's step pages (desktop and phone alike, Peter 23 Dec 2026): a round button back to the trip, its name beside it. */}
         <div className="flex items-center gap-2.5">
           <LangLink
-            href={`/trasa/${slug}#krok-2`}
+            // Back to the route step where "+ Vlastná trasa" was (Peter 23 Dec 2026), not the next step.
+            href={`/trasa/${slug}#krok-1`}
             aria-label={name}
             title={name}
             className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)]"
