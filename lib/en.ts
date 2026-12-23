@@ -1624,6 +1624,7 @@ export const EN: Record<string, string> = {
   "Trasa končí pri poslednom bode": "The route ends at the last point",
   "Naplánovať deň s touto trasou": "Plan the day with this route",
   "Vlastné trasy": "Your own routes",
+  "Trasy, ktoré ste si nakreslili na mape. Ešte to nie sú výlety: deň s trasou naplánujete, keď na ňu ťuknete.": "Routes you drew on the map. They aren't trips yet: tap one to plan a day with it.",
   "Zmazať": "Delete",
   "Zmazať trasu: {name}": "Delete route: {name}",
   "Naozaj zmazať: {name}": "Really delete: {name}",

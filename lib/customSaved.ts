@@ -150,3 +150,21 @@ export function removeSaved(index: number) {
   clearActiveCustom([...new Set(list.map((e) => e.place))]);
   window.dispatchEvent(new StorageEvent("storage"));
 }
+
+/** Picks `route` on its trip: the same route already in the list, or a copy of it put back at the end. */
+export function pickCustom(route: SavedRoute) {
+  const same = (e: SavedRoute) => JSON.stringify([e.place, e.start, e.points, e.closed]) === JSON.stringify([route.place, route.start, route.points, route.closed]);
+  const list = readSaved();
+  let index = list.findIndex(same);
+  if (index < 0) {
+    const next = [...list, route].slice(-30);
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+    } catch {
+      return;
+    }
+    index = next.length - 1;
+    window.dispatchEvent(new StorageEvent("storage"));
+  }
+  setActiveCustom(route.place, index);
+}

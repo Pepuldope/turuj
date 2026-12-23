@@ -1144,8 +1144,8 @@ export function CustomRoute({
   };
 
   const body = (
-        <div key={step} ref={bodyRef} data-dir={dir} className="cr-step order-3 lg:order-none flex flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:-mt-3 lg:rounded-b-[14px] lg:border-2 lg:border-t-0 lg:border-[var(--accent)] lg:bg-[var(--card-bg)] lg:px-3 lg:pt-3 lg:pb-0 lg:shadow-[var(--shadow-float)]">
-          <h1 className="text-2xl font-extrabold lg:hidden">{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</h1>
+        <div key={step} ref={bodyRef} data-dir={dir} className="cr-step order-3 lg:order-none flex flex-1 flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:pb-0">
+          <h1 className="text-2xl font-extrabold">{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</h1>
 
           {step === "start" ? (
             <>
@@ -1388,7 +1388,7 @@ export function CustomRoute({
           )}
 
           {/* Späť and Ďalej always in reach: fixed at the bottom on a phone, at the foot of the column on a computer. */}
-          <div ref={footRef} className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:sticky lg:inset-x-auto lg:bottom-0 lg:-mx-3 lg:mt-auto lg:rounded-b-[12px] lg:bg-[var(--card-bg)] lg:px-3 lg:pb-3">
+          <div ref={footRef} className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:sticky lg:inset-x-auto lg:bottom-0 lg:-mx-4 lg:mt-auto lg:px-4 lg:pb-3">
             <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
               <button
                 type="button"
@@ -1451,55 +1451,32 @@ export function CustomRoute({
         </div>
   );
   // A step's card head on a computer, like the trip plan's steps: number (a tick when done), name, what was picked.
-  const stepCard = (id: Step) => {
-    const k = STEPS.indexOf(id) + 1;
-    const open = step === id;
-    const done = STEPS.indexOf(id) < STEPS.indexOf(step);
-    const summary =
-      id === "start"
-        ? start ? `${mode === "bus" ? t("Autobusom") : t("Autom")} · ${startLabel}` : t("Parkovisko alebo zastávka")
-        : id === "route"
-          ? walk && vias.length ? `${formatDuration(walk.min)} · ${km(walk.len, lang)} km` : t("Ťuknite na miesta na mape")
-          : t("Čísla, profil a cesta na štart");
-    return (
-      <button
-        type="button"
-        disabled={(id === "route" && !start) || (id === "done" && (!walk || !vias.length))}
-        onClick={() => setStep(id)}
-        aria-expanded={open}
-        className={`hidden min-h-[56px] w-full shrink-0 items-center gap-2.5 bg-[var(--card-bg)] px-3 py-2.5 text-left lg:flex ${
-          open ? "rounded-t-[14px] border-2 border-b-0 border-[var(--accent)] bg-[var(--accent-soft)]" : "rounded-[14px] border-[1.5px] border-[var(--card-edge)] hover:bg-[var(--segment-bg)] disabled:opacity-50"
-        }`}
-      >
-        <span
-          aria-hidden
-          className={`font-data grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full text-[15px] font-extrabold ${done || open ? "bg-[var(--accent)] text-[var(--accent-contrast)]" : "bg-[var(--accent-soft)] text-[var(--accent)]"}`}
-        >
-          {done ? <UiIcon name="check" size={16} /> : k}
-        </span>
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[17px] leading-tight font-bold">{id === "start" ? t("Odkiaľ pôjdete") : id === "route" ? t("Trasa") : t("Prehľad")}</span>
-          <span className="truncate text-[13.5px] leading-snug font-semibold text-[var(--muted)]">{summary}</span>
-        </span>
-        {!open && <span className="shrink-0 text-[13.5px] font-bold text-[var(--accent)]">{t("Zmeniť")}</span>}
-      </button>
-    );
-  };
-
   return (
     <div
       data-custom-route
       className="flex flex-col overflow-x-clip lg:h-dvh lg:flex-row lg:overflow-hidden lg:bg-[var(--page-sunk)] [&_a]:cursor-pointer [&_button:not(:disabled)]:cursor-pointer [&_button:disabled]:cursor-not-allowed"
     >
-      {/* On a computer the trip page's layout (Peter, 23 Dec 2026): a 460 px column of step cards on the left that
-          scrolls by itself, the map edge to edge on the right. On a phone the column melts away (display: contents)
+      {/* On a computer the trip's step pages (Peter, 23 Dec 2026): one step at a time in the plan's column on the left
+          that scrolls by itself, the map edge to edge on the right. On a phone the column melts away (display: contents)
           and its parts stack round the map by their order. */}
-      <div ref={colRef} className="contents lg:order-1 lg:flex lg:w-[460px] lg:shrink-0 lg:flex-col lg:gap-3 lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain lg:px-4 lg:pt-4 lg:pb-0">
+      <div ref={colRef} className="contents lg:order-1 lg:flex lg:w-[var(--plan-col-w,500px)] lg:shrink-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain lg:border-r lg:border-[var(--border)] lg:bg-[var(--background)]">
       {/* Step bar, like the trip's phone steps (7A): names on a line that fills as you go, the current step a wide pill. */}
-      <header ref={headRef} className="order-1 sticky top-[var(--topbar,0px)] z-20 border-b border-[var(--border)] bg-[var(--background)] px-4 pt-2 pb-2.5 lg:hidden">
-        <p className="truncate text-xs font-bold text-[var(--muted)]">
-          {t("Vlastná trasa")} · {name}
-        </p>
+      <header ref={headRef} className="order-1 sticky top-[var(--topbar,0px)] z-20 border-b border-[var(--border)] bg-[var(--background)] px-3 pt-2 pb-2.5 lg:order-none lg:top-0">
+        {/* Like the trip's step pages (desktop and phone alike, Peter 23 Dec 2026): a round button back to the trip, its name beside it. */}
+        <div className="flex items-center gap-2.5">
+          <LangLink
+            href={`/trasa/${slug}#krok-2`}
+            aria-label={name}
+            title={name}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)]"
+          >
+            <UiIcon name="back" size={18} />
+          </LangLink>
+          <div className="flex min-h-11 min-w-0 flex-col justify-center">
+            <span className="truncate text-[17px] leading-tight font-extrabold">{name}</span>
+            <span className="text-[12.5px] leading-tight font-semibold text-[var(--muted)]">{t("Vlastná trasa")}</span>
+          </div>
+        </div>
         <ol className="mt-2 flex items-start" aria-label={t("Kroky")}>
           {([["start", t("Štart")], ["route", t("Trasa")], ["done", t("Prehľad")]] as const).map(([id, label], k) => {
             const on = step === id;
@@ -1525,19 +1502,7 @@ export function CustomRoute({
         </ol>
       </header>
 
-      {/* Computer: the trip's name and back link, then the steps as cards like the trip's plan. */}
-      <div className="hidden lg:flex lg:flex-col lg:gap-1">
-        <LangLink href={`/trasa/${slug}`} className="w-fit text-sm font-bold text-[var(--accent-on-sunk,var(--accent))] hover:underline">
-          ‹ {name}
-        </LangLink>
-        <h1 className="text-[28px] leading-tight font-extrabold">{t("Vlastná trasa")}</h1>
-      </div>
-      {stepCard("start")}
-      {step === "start" && body}
-      {stepCard("route")}
-      {step === "route" && body}
-      {stepCard("done")}
-      {step === "done" && body}
+      {body}
       </div>
 
       {/* The map: held under the step bar on a phone (0.6 of the width), the whole right side on a computer. */}

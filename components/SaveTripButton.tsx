@@ -1,5 +1,6 @@
 "use client";
 
+import type { SavedRoute } from "@/lib/customSaved";
 import { Reveal } from "@/components/Reveal";
 import { UiIcon } from "@/components/UiIcon";
 import { APP_BAR_KEY } from "@/components/AppBar";
@@ -48,6 +49,8 @@ interface SaveInput {
   profile: TripProfile | null;
   /** The walk, kept with the saved trip for the trail screen. */
   trail?: SavedTrail;
+  /** The custom route the day is planned on, if one is picked. */
+  custom?: SavedRoute | null;
   /** The trail's closure rules, for the evening-before reminder (empty when none is known). */
   closures?: Closure[];
   /** The trip page's forecast: the trip day's part is kept with the saved trip, so its card shows the weather offline. */
@@ -95,7 +98,7 @@ const secondary =
  * Saving one trip, once per trip page: the page has two places to tap it (the save block at the end of the day card and,
  * on a friend's shared link, the box at the top; C91), and both show the same progress and result.
  */
-export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripPlan, profile, trail, closures = [], weather = null }: SaveInput) {
+export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripPlan, profile, trail, custom = null, closures = [], weather = null }: SaveInput) {
   const { trips, save, patch, remove } = useSavedTrips();
   const { start } = useUserLocation();
   const { travel, today } = useTripSettings();
@@ -202,7 +205,8 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       profile,
       stops,
       trail,
-      gpx: gpxUrl,
+      ...(custom ? { custom } : {}),
+      gpx: custom ? null : gpxUrl,
       closures,
       eve: base?.eve,
       weather: weather?.urls

@@ -130,7 +130,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   const { today, update, withKids } = useTripSettings();
   const t = useT();
   const lang = useLang();
-  const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, pickStop, stopChoice, stopTotals, stopsPending, setWalking } = useTripAccess();
+  const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, pickStop, stopChoice, stopTotals, stopsPending, setWalking, custom } = useTripAccess();
   // The walk from the parking (by car) or the stop (by train/bus) to the trail and back belongs to the day,
   // with or without a start: the walk back to the car must fit the light too. Parked up the trail, the
   // stretch below is skipped both ways.
@@ -270,7 +270,38 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   );
 
   // One save for the page: the save block of the day card and the box of a friend's shared plan both use it.
-  const saving = useTripSave({ slug: trip.slug, place, route, name: trip.name, gpxUrl, bbox, sun, tripPlan, profile, trail, closures, weather });
+  // A day on a custom route (Peter 23 Dec 2026): saved as a trip with that route's own line, so it sits with the
+  // other trips and the trail screen walks it; no height profile is kept for it (the sun dial goes without).
+  const customTrail = useMemo<SavedTrail | undefined>(() => {
+    if (!custom?.line?.length) return undefined;
+    const line = custom.line;
+    const lons = line.map((p) => p[0]);
+    const lats = line.map((p) => p[1]);
+    return {
+      path: line.map(([lon, lat]) => [lon, lat, null]),
+      marking_runs: [],
+      turnaround_index: custom.closed ? Math.floor((line.length - 1) / 2) : line.length - 1,
+      route: "okruh",
+      duration_min: custom.min,
+      goal: custom.names?.[0] ?? trip.name,
+      bbox: { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } },
+    };
+  }, [custom, trip.name]);
+  const saving = useTripSave({
+    slug: trip.slug,
+    place,
+    route: custom ? `${trip.slug}/vlastna` : route,
+    name: trip.name,
+    gpxUrl,
+    bbox,
+    sun,
+    tripPlan,
+    profile: custom ? null : profile,
+    trail: custom ? customTrail : trail,
+    custom,
+    closures,
+    weather,
+  });
 
   // A shared link opens the sender's day, kids pace and parking or stop (once, then it's ours to change).
   // Friends leave from different places, so it brings a meeting time where the walk starts and this

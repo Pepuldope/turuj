@@ -27,8 +27,13 @@ export function SavedCustomRoutes() {
   );
   if (!saved.length) return null;
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="vlastne-trasy">
-      <h2 id="vlastne-trasy" className="text-base font-bold">{t("Vlastné trasy")}</h2>
+    <section className="mt-4 flex flex-col gap-3 border-t-2 border-[var(--border)] pt-6" aria-labelledby="vlastne-trasy">
+      {/* Apart from the planned trips (Peter 23 Dec 2026: "it really is not the same"): a drawn route has no day yet.
+          A day planned on one and saved with "Uložiť výlet" is a trip, and sits with the trips above. */}
+      <div className="flex flex-col gap-0.5">
+        <h2 id="vlastne-trasy" className="text-lg font-extrabold">{t("Vlastné trasy")}</h2>
+        <p className="text-[13.5px] text-[var(--muted)]">{t("Trasy, ktoré ste si nakreslili na mape. Ešte to nie sú výlety: deň s trasou naplánujete, keď na ňu ťuknete.")}</p>
+      </div>
       <ul className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
         {saved.map(({ e, i }) => {
           const label = e.names?.length ? t("Cez {names}", { names: e.names.slice(0, 2).join(", ") }) : t("Vaša trasa");

@@ -24,8 +24,8 @@ export default function SavedTripsPage() {
         <SyncLine />
       </header>
       <SavedTripsList />
-      <SavedCustomRoutes />
       <RecordedWalks />
+      <SavedCustomRoutes />
       <SiteFooter wide />
     </main>
   );
