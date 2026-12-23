@@ -81,6 +81,8 @@ const STYLES: [number, boolean][] = [[8, false], [2, false], [1.3, true], [1, tr
 const FRESH_PENALTY = 8;
 /** Chains and scrambling cost three times their length: walked to reach a picked place, never as a shortcut. */
 const ALPINE_FACTOR = 3;
+/** Most a marked trail on a residential or service road costs a metre (paths cost 1). */
+const MARKED_ROAD_FACTOR = 1.3;
 /** The cheapest a metre can cost (a marked path): the search's straight-line estimate. */
 const MIN_COST_PER_M = 0.9;
 const TRIES = 50;
@@ -258,7 +260,11 @@ export class PathPlanner {
 
   private step(k: number, soft = false): number {
     const e = this.d.edges[k];
-    return e[2] * (soft ? SOFT_FACTOR : FACTOR)[e[3]] * (e[5] ? 0.9 : 1) * (flagsOf(e) & EDGE_ALPINE ? ALPINE_FACTOR : 1);
+    // A marked trail along a forest or service road is a hiking way: it costs little more than a path (Peter, 23 Dec
+    // 2026: on Kamzík the route left the green-marked road for a V of paths beside it).
+    const f = (soft ? SOFT_FACTOR : FACTOR)[e[3]];
+    const cls = e[5] && e[3] >= 2 && e[3] <= 3 ? Math.min(f, MARKED_ROAD_FACTOR) : f;
+    return e[2] * cls * (e[5] ? 0.9 : 1) * (flagsOf(e) & EDGE_ALPINE ? ALPINE_FACTOR : 1);
   }
 
   /** Walking cost from one node to every other (cached). */
@@ -325,8 +331,55 @@ export class PathPlanner {
     return steps.reverse();
   }
 
+  /**
+   * Hooks out (Peter, 23 Dec 2026: "it really likes this detour"): where the walk turns sharply and comes back within a
+   * few dozen metres of where it was a little earlier, the short way between those two places replaces the hook, as
+   * long as it walks nothing the rest of the walk uses and skips none of the picked points.
+   */
+  private unhook(steps: [number, number, number][], keep: Set<number>): [number, number, number][] {
+    const D = this.d;
+    const N = D.nodes;
+    for (let pass = 0; pass < 4; pass++) {
+      const at = [steps.length ? steps[0][0] : -1, ...steps.map((st) => st[1])];
+      const cum = [0];
+      for (const st of steps) cum.push(cum[cum.length - 1] + D.edges[st[2]][2]);
+      let done = false;
+      // Two places on the walk 150-800 m apart along it, but close in a straight line (60 m, or under 0.3 of the way).
+      const cands: [number, number][] = [];
+      for (let i = 0; i < at.length; i++) {
+        for (let j = i + 2; j < at.length && cum[j] - cum[i] <= 800; j++) {
+          const along = cum[j] - cum[i];
+          if (along < 150) continue;
+          if (Math.hypot(N[at[i]][0] - N[at[j]][0], N[at[i]][1] - N[at[j]][1]) < Math.max(60, 0.3 * along)) cands.push([i, j]);
+        }
+      }
+      // Widest first, so one shortcut takes the whole hook.
+      cands.sort((a, b) => cum[b[1]] - cum[b[0]] - (cum[a[1]] - cum[a[0]]));
+      for (const best of cands) {
+        if (done) break;
+        if (!best) continue;
+        const [i, j] = best;
+        let skips = false;
+        for (let q = i + 1; q < j; q++) if (keep.has(at[q])) skips = true;
+        if (skips) continue;
+        const inside = new Set(steps.slice(i, j).map((st) => st[2]));
+        this.used.fill(0);
+        steps.forEach((st, q) => { if (q < i || q >= j) this.used[st[2]] = 1; });
+        const short = this.route(at[i], at[j], undefined, 50);
+        if (!short) continue;
+        const shortLen = short.reduce((a, st) => a + D.edges[st[2]][2], 0);
+        if (short.some((st) => this.used[st[2]] && !inside.has(st[2]))) continue;
+        if (shortLen > 0.6 * (cum[j] - cum[i])) continue;
+        steps = [...steps.slice(0, i), ...short, ...steps.slice(j)];
+        done = true;
+      }
+      if (!done) break;
+    }
+    return steps;
+  }
+
   /** Walk from the car park through the nodes in this order (closed: back to the car park). */
-  walk(order: number[], closed: boolean, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false): Walk | null {
+  walk(order: number[], closed: boolean, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false, keep?: Set<number>): Walk | null {
     const D = this.d;
     const seq = [this.park, ...order, ...(closed && order.length ? [this.park] : [])];
     const used = new Set<number>();
@@ -343,9 +396,17 @@ export class PathPlanner {
     let stepsM = 0;
     let last = D.nodes[seq[0]][2];
     let runEnd = -1;
+    let all: [number, number, number][] = [];
     for (let i = 0; i < seq.length - 1; i++) {
       const steps = this.route(seq[i], seq[i + 1], avoid, fresh, soft);
       if (!steps) return null;
+      for (const st of steps) this.used[st[2]] = 1;
+      all.push(...steps);
+    }
+    // Only the picked points must stay on the walk (bends added to shape a loop may go).
+    all = this.unhook(all, keep ?? new Set(seq));
+    {
+      const steps = all;
       for (const [from, to, k] of steps) {
         const e = D.edges[k];
         used.add(k);
@@ -595,6 +656,7 @@ export class PathPlanner {
     let best: Walk | null = null;
     let bs = -Infinity;
     const tried = new Set<string>();
+    const keepSet = new Set([this.park, ...must]);
     const tryOne = (bends: number[], byAngle: boolean) => {
       const nodes = [...must, ...bends];
       const idx = byAngle
@@ -614,7 +676,7 @@ export class PathPlanner {
       }
       // The points alone are joined every way; bent variants only the usual way (time on a phone).
       for (const [fresh, soft] of bends.length ? STYLES.slice(0, 1) : STYLES) {
-        const w = this.walk(order, true, undefined, fresh, soft);
+        const w = this.walk(order, true, undefined, fresh, soft, keepSet);
         if (!w) continue;
         const sc = this.score(w, target);
         if (sc > bs) { bs = sc; best = w; }

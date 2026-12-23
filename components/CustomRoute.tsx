@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { GeoJSONSource, Map as MlMap, MapMouseEvent } from "maplibre-gl";
+import type { GeoJSONSource, Map as MlMap, MapMouseEvent, SymbolLayerSpecification } from "maplibre-gl";
 import { PathPlanner, type PathData, type Walk } from "@/lib/customRoute";
 import { MAP_STYLE_URL, MARKING_COLOR, mapPixelRatio } from "@/lib/mapLayers";
 import { keepMapSharp } from "@/lib/mapSharp";
@@ -77,6 +77,7 @@ const SAVED_KEY = "turuj-custom-routes";
 
 const km = (m: number, lang: string) => (Math.round(m / 100) / 10).toLocaleString(lang === "en" ? "en-GB" : "sk-SK");
 type T = (s: string, v?: Record<string, string | number>) => string;
+const dist = (m: number, lang: string) => (m < 950 ? `${Math.round(m / 10) * 10} m` : `${km(m, lang)} km`);
 
 /** Written out in full so each line has its English twin in lib/en.ts. */
 function trailText(k: number, len: string, t: T): string {
@@ -426,6 +427,11 @@ export function CustomRoute({
           layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
           paint: { "text-color": "#17251c", "text-halo-color": "#ffffff", "text-halo-width": 1.6 },
         });
+        // Names of the smaller places once zoomed in (Peter, 23 Dec 2026: they never showed).
+        const smallLabel = { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true, "text-max-width": 8 } satisfies SymbolLayerSpecification["layout"];
+        const smallPaint = { "text-color": "#33443a", "text-halo-color": "#ffffff", "text-halo-width": 1.5 };
+        m.addLayer({ id: "cr-pt-label-s", type: "symbol", source: "cr-pts", minzoom: 15, filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "m"], 1]], layout: smallLabel, paint: smallPaint });
+        m.addLayer({ id: "cr-minor-label", type: "symbol", source: "cr-minor", minzoom: 15.5, layout: smallLabel, paint: smallPaint });
         m.addLayer({ id: "cr-goal", type: "circle", source: "cr-goal", paint: { "circle-color": "#17251c", "circle-radius": 7, "circle-stroke-color": "#ffffff", "circle-stroke-width": 3 } });
         m.addLayer({
           id: "cr-goal-n",
@@ -584,6 +590,60 @@ export function CustomRoute({
   const marked = walk ? [1, 2, 3, 4].filter((k) => (walk.trail[k] ?? 0) > 50) : [];
   const unmarked = walk ? walk.len - marked.reduce((a, k) => a + walk.trail[k], 0) : 0;
   const kinds = useMemo(() => (planner ? Object.keys(KIND_COLOUR).filter((k) => planner.d.pts.some((p) => p.k === k)) : []), [planner]);
+  // The picks in the order the route walks them (or as the visitor arranged them).
+  const routeOrder = useMemo(() => {
+    const o = vias.map((_, k) => k);
+    if (walk && !inOrder) o.sort((a, b) => walk.nodes.indexOf(vias[a].node) - walk.nodes.indexOf(vias[b].node));
+    return o;
+  }, [vias, walk, inOrder]);
+  // Peter (23 Dec 2026): no switch for the order. Moving a point in the list fixes the order from then on.
+  const move = (n: number, by: -1 | 1) => {
+    const list = routeOrder.map((k) => vias[k]);
+    const j = n + by;
+    if (j < 0 || j >= list.length) return;
+    [list[n], list[j]] = [list[j], list[n]];
+    change(list);
+    setInOrder(true);
+  };
+  // All places, filtered by kind and a search, nearest to the route first (or to the start before there is one).
+  const [query, setQuery] = useState("");
+  const [kindFilter, setKindFilter] = useState("");
+  const [morePlaces, setMorePlaces] = useState(false);
+  const places = useMemo(() => {
+    if (!planner) return [];
+    const fold = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const q = fold(query.trim());
+    const line = walk?.line ?? (start ? [[start.x, start.y]] : []);
+    const near = (x: number, y: number) => {
+      let best = Infinity;
+      for (let i = 0; i < line.length; i++) {
+        const [ax, ay] = line[i];
+        const [bx, by] = line[i + 1] ?? line[i];
+        const dx = bx - ax, dy = by - ay;
+        const L = dx * dx + dy * dy;
+        const u = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0;
+        best = Math.min(best, Math.hypot(ax + u * dx - x, ay + u * dy - y));
+      }
+      return best;
+    };
+    return planner.d.pts
+      .map((p, id) => ({ id, p, k: KIND_COLOUR[p.k] ? p.k : "zaujimavost" }))
+      .filter(({ p, k }) => (!kindFilter || k === kindFilter) && (!q || fold(p.n).includes(q) || fold(kindName(k, t)).includes(q)))
+      .map(({ id, p }) => ({ id, p, d: near(p.x, p.y) }))
+      .sort((a, b) => a.d - b.d);
+  }, [planner, query, kindFilter, walk, start, t]);
+  const togglePlace = (id: number) => {
+    if (!planner) return;
+    if (vias.some((v) => v.pt === id)) change(vias.filter((v) => v.pt !== id));
+    else change([...vias, { node: planner.nearest(planner.d.pts[id].x, planner.d.pts[id].y), pt: id }]);
+  };
+  const showPlace = (id: number) => {
+    const m = mapRef.current;
+    if (!m || !planner) return;
+    const p = planner.d.pts[id];
+    m.easeTo({ center: planner.toLonLat(p.x, p.y), zoom: Math.max(m.getZoom(), 16), duration: 500 });
+    if (!wide()) window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const startLabel = start ? (mode === "bus" ? start.name ?? "" : parkName(start, t)) : "";
 
   const headRef = useRef<HTMLElement>(null);
@@ -812,11 +872,7 @@ export function CustomRoute({
               {startIcon(mode, 24)}
               <span className="min-w-0 break-words">{startLabel}</span>
             </div>
-            <p className="text-[15px] text-[var(--muted)]">
-              {inOrder
-                ? t("Ťuknite na miesta v poradí, v akom ich chcete prejsť.")
-                : t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh. Na poradí nezáleží.")}
-            </p>
+            <p className="text-[15px] text-[var(--muted)]">{t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh.")}</p>
             <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
               {walk && vias.length ? (
                 <>
@@ -856,16 +912,129 @@ export function CustomRoute({
                 note={closed ? t("Trasa sa vráti na štart") : t("Trasa končí pri poslednom bode")}
                 onFlip={() => change(vias, !closed)}
               />
-              <Switch
-                on={inOrder}
-                title={t("V poradí, ako ťukám")}
-                note={inOrder ? t("Trasa ide cez body presne v tomto poradí") : t("Túruj nájde najlepšie poradie")}
-                onFlip={() => setInOrder(!inOrder)}
-              />
               {saved && <p className="text-sm font-bold text-[var(--accent)]">{t("Uložené v tomto zariadení")}</p>}
               <p className="text-xs text-[var(--muted)]">{t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
             </div>
-            <details className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3" open>
+            {vias.length > 0 && (
+              <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]" aria-label={t("Vaše body")}>
+                <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-2.5">
+                  <h2 className="flex-1 text-[15px] font-extrabold">{t("Vaše body ({n})", { n: vias.length })}</h2>
+                  {inOrder && (
+                    <button type="button" onClick={() => setInOrder(false)} className="min-h-10 text-sm font-bold text-[var(--accent)]">
+                      {t("Najlepšie poradie")}
+                    </button>
+                  )}
+                </div>
+                <ol>
+                  {routeOrder.map((k, n) => {
+                    const v = vias[k];
+                    const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
+                    return (
+                      <li key={`${v.node}-${v.pt ?? ""}`} data-cr-row className="flex min-h-14 items-center gap-2 border-b border-[var(--border)] py-1.5 pr-1 pl-3 last:border-b-0">
+                        <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: PURPLE }}>
+                          {n + 1}
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod na chodníku")}</span>
+                          {p && <span className="text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
+                        </span>
+                        {routeOrder.length > 1 && (
+                          <>
+                            <button type="button" onClick={() => move(n, -1)} disabled={n === 0} aria-label={t("Posunúť skôr")} className="grid h-11 w-9 place-items-center text-[var(--muted)] disabled:opacity-30">
+                              <span className="-rotate-90">
+                                <UiIcon name="chev" size={18} />
+                              </span>
+                            </button>
+                            <button type="button" onClick={() => move(n, 1)} disabled={n === routeOrder.length - 1} aria-label={t("Posunúť neskôr")} className="grid h-11 w-9 place-items-center text-[var(--muted)] disabled:opacity-30">
+                              <span className="rotate-90">
+                                <UiIcon name="chev" size={18} />
+                              </span>
+                            </button>
+                          </>
+                        )}
+                        <button type="button" onClick={() => change(vias.filter((_, j) => j !== k))} aria-label={t("Odobrať")} className="grid h-11 w-11 place-items-center text-[var(--muted)]">
+                          <UiIcon name="close" size={18} />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+                {routeOrder.length > 1 && (
+                  <p className="px-4 pb-3 text-xs text-[var(--muted)]">
+                    {inOrder ? t("Trasa ide cez body v tomto poradí.") : t("Poradie vyberá Túruj. Šípkami ho zmeníte.")}
+                  </p>
+                )}
+              </section>
+            )}
+            <section className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3" aria-label={t("Miesta v okolí")}>
+              <h2 className="text-[15px] font-extrabold">{t("Miesta v okolí")}</h2>
+              <label className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3">
+                <UiIcon name="search" size={18} className="text-[var(--muted)]" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t("Hľadať, napr. bufet, prameň")}
+                  className="min-w-0 flex-1 bg-transparent py-2 text-[16px] outline-none"
+                />
+              </label>
+              <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1" role="group" aria-label={t("Druh miesta")}>
+                {["", ...kinds].map((k) => (
+                  <button
+                    key={k || "all"}
+                    type="button"
+                    aria-pressed={kindFilter === k}
+                    onClick={() => setKindFilter(k)}
+                    className={`flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-bold ${kindFilter === k ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]" : "border-[var(--border)] bg-[var(--background)]"}`}
+                  >
+                    {k && (
+                      <span aria-hidden className="grid h-5 w-5 place-items-center rounded-full text-white" style={{ background: KIND_COLOUR[k] }}>
+                        <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={11} />
+                      </span>
+                    )}
+                    {k ? kindName(k, t) : t("Všetko")}
+                  </button>
+                ))}
+              </div>
+              <ul className="-mx-4 flex flex-col">
+                {places.slice(0, morePlaces ? places.length : 6).map(({ id, p, d }) => {
+                  const on = vias.some((v) => v.pt === id);
+                  const k = KIND_COLOUR[p.k] ? p.k : "zaujimavost";
+                  return (
+                    <li key={id} data-cr-row className="border-t border-[var(--border)]">
+                      <div className="flex min-h-14 items-center gap-2 py-1.5 pr-2 pl-4">
+                        <button type="button" onClick={() => showPlace(id)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={t("Ukázať na mape: {name}", { name: p.n })}>
+                          <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-white text-white shadow" style={{ background: KIND_COLOUR[k] }}>
+                            <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={14} />
+                          </span>
+                          <span className="flex min-w-0 flex-col">
+                            <span className="text-[15px] font-bold break-words">{p.n}</span>
+                            <span className="text-xs text-[var(--muted)]">
+                              {kindName(k, t)} · {walk ? (d < 60 ? t("na trase") : t("{m} od trasy", { m: dist(d, lang) })) : t("{m} od štartu", { m: dist(d, lang) })}
+                            </span>
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => togglePlace(id)}
+                          aria-pressed={on}
+                          className={`min-h-10 shrink-0 rounded-full px-3.5 text-sm font-bold ${on ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "border border-[var(--accent)] text-[var(--accent)]"}`}
+                        >
+                          {on ? `✓ ${t("Pridané")}` : `+ ${t("Pridať")}`}
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+                {!places.length && <li className="border-t border-[var(--border)] px-4 py-3 text-[15px] text-[var(--muted)]">{t("Nič sa nenašlo.")}</li>}
+              </ul>
+              {places.length > 6 && (
+                <button type="button" onClick={() => setMorePlaces(!morePlaces)} className="min-h-11 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
+                  {morePlaces ? t("Zobraziť menej") : t("Zobraziť ďalšie miesta ({n})", { n: places.length - 6 })}
+                </button>
+              )}
+            </section>
+            <details className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3">
               <summary className="min-h-6 cursor-pointer text-sm font-bold">{t("Čo je na mape")}</summary>
               <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 text-[13px]" aria-label={t("Čo znamenajú farby")}>
                 {kinds.map((k) => (
