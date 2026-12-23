@@ -86,7 +86,8 @@ export function SightCards({ sights, lang }: { sights: Sight[]; lang: Lang }) {
   return (
     <section data-sights aria-label={tr(lang, "Na trase uvidíte")} className="flex flex-col gap-2 lg:hidden">
       <h2 className="text-lg font-extrabold">{tr(lang, "Na trase uvidíte")}</h2>
-      <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+      {/* Focusable, so the arrow keys scroll a row that has nothing else to focus (axe scrollable-region-focusable, night test 23 Dec 2026). */}
+      <ul tabIndex={0} aria-label={tr(lang, "Na trase uvidíte")} className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
         {sights.map(({ poi }) => (
           <li key={poi.id} className="flex w-[140px] shrink-0 snap-start flex-col gap-1.5 rounded-xl border border-[var(--card-edge)] bg-[var(--card-bg)] p-3">
             <KindIcon kind={poiIcon(poi)} colour={POI_COLOUR[poi.kind]} size={36} />

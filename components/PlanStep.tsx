@@ -1193,6 +1193,8 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   return createPortal(
     <>
       <div ref={head} className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--background)] pt-[env(safe-area-inset-top)] lg:hidden">
+        {/* The trip page's h1 is hidden on a step page: screen readers still get one heading to start from (night test 23 Dec 2026). */}
+        <h1 className="sr-only">{name}</h1>
         <div className="flex items-center gap-2.5 px-3 pt-2 pb-1">
           {/* Back to all trips (Peter, 18 Dec 2026): "Späť" is in the bottom bar, two back buttons were one too many. */}
           <LangLink
