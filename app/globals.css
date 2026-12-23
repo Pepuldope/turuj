@@ -1439,6 +1439,41 @@ textarea::placeholder {
   html[data-plan-page="result"] section[data-step] > button > span:last-child > span:last-child {
     display: none;
   }
+  /*
+   * Váš deň, Peter's picks of 22 Dec 2026 (design D28n8R2oKisnpM3P8P59pj): R2, the trip's facts in one card
+   * (components/DayFacts.tsx) instead of the step recaps; M2, the times on a line under the sun dial (DayTicks)
+   * instead of their own row, the legend inside the map's card, and no "Boli sme tu" offer here (the question
+   * after the trip day stays).
+   */
+  html[data-plan-page="result"] section[data-step],
+  html[data-plan-page="result"] [data-day-times],
+  html[data-plan-page="result"] [data-visit-offer] {
+    display: none !important;
+  }
+  /* The save row sits in the bottom bar here: no empty divider where it was. */
+  html[data-plan-page="result"] [data-save-wrap] {
+    border-top: 0;
+    padding-top: 0;
+  }
+  html[data-plan-page="result"] [data-day-facts],
+  html[data-plan-page="result"] [data-day-ticks] {
+    display: flex;
+  }
+  html[data-plan-page="result"] [data-day-card] {
+    gap: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--card-edge);
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    padding-bottom: 12px;
+  }
+  html[data-plan-page="result"] [data-day-card] > :first-child {
+    border: 0;
+    border-radius: 0;
+  }
+  html[data-plan-page="result"] [data-day-card] > :not(:first-child) {
+    padding-inline: 14px;
+  }
   [data-step-current] .pull-tab {
     display: flex;
   }

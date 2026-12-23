@@ -62,6 +62,11 @@ let keptPage = "info";
 
 const StepsContext = createContext<StepsApi | null>(null);
 
+/** The plan's steps from inside PlanStepsProvider (the day's facts open a step with it). */
+export function usePlanSteps(): StepsApi | null {
+  return useContext(StepsContext);
+}
+
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The gap kept between what a scroll brings up and the edge above it. */
