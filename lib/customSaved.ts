@@ -13,6 +13,8 @@ export const SAVED_KEY = "turuj-custom-routes";
 export interface SavedRoute {
   /** The trip page the route was made on. */
   place: string;
+  /** That trip's name, for "Moje výlety" (older saves don't have it). */
+  placeName?: string;
   mode: "car" | "bus";
   /** [lon, lat] */
   start: [number, number];
@@ -133,4 +135,18 @@ export function customColourAt(index: number): string {
     .reverse()
     .findIndex(({ i }) => i === index);
   return CUSTOM_ROUTE_COLOURS[Math.max(0, rank) % CUSTOM_ROUTE_COLOURS.length];
+}
+
+/** Deletes saved route `index` (as readSaved counts) and forgets any pick on that trip, whose indexes just moved. */
+export function removeSaved(index: number) {
+  const list = readSaved();
+  const gone = list[index];
+  if (!gone) return;
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(list.filter((_, i) => i !== index)));
+  } catch {
+    return;
+  }
+  clearActiveCustom([...new Set(list.map((e) => e.place))]);
+  window.dispatchEvent(new StorageEvent("storage"));
 }

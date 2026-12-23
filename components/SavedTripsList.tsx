@@ -21,6 +21,7 @@ import { clock } from "@/lib/zoned";
 import { useShareSend } from "@/components/ShareButton";
 import { VERDICT_SHORT, formatDateSk, formatDuration, formatTime } from "@/lib/format";
 import { useSavedTrips, keySlug, planKey } from "@/lib/savedTrips";
+import { useSavedText } from "@/lib/customSaved";
 import { noteOpenedPlan } from "@/lib/openPlan";
 import { markVisited, useVisits } from "@/lib/visits";
 import type { SavedTrip } from "@/lib/savedTrips";
@@ -49,6 +50,7 @@ function byKey(trips: SavedTrip[], key: string): SavedTrip | undefined {
 
 export function SavedTripsList() {
   const { trips, remove, patch, patchRoute } = useSavedTrips();
+  const customSaved = useSavedText().length > 2;
   const { visits } = useVisits();
   // Only the installed app talks about working without signal (Peter, 25 Nov 2026); in a browser tab it read as if the website needed no internet.
   const installed = useInstalled();
@@ -129,7 +131,8 @@ export function SavedTripsList() {
   if (trips.length === 0) {
     return (
       <>
-        {empty}
+        {/* Only custom routes saved: they are listed just below, so no "nothing here yet" note. */}
+        {!customSaved && empty}
         <VisitedList />
       </>
     );

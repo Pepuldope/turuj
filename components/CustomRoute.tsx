@@ -664,6 +664,7 @@ export function CustomRoute({
     // Only the route's own points (start and picks): nothing about the visitor.
     const entry: SavedRoute = {
       place: slug,
+      placeName: name,
       mode,
       start: planner.toLonLat(start.x, start.y),
       startName: startLabel,
