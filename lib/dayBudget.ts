@@ -41,6 +41,40 @@ export async function spendBudget(d: D1Like, scope: string, by = 1, now = Date.n
   return n;
 }
 
+/**
+ * Takes up to `want` of today's `cap` for this scope in one statement and answers how much it got (0 when
+ * the cap is already reached). Past the cap nothing is written at all, so a counter can't spend the
+ * database writes it guards, and parallel calls can't both see the same room: each one's share is
+ * counted before it does anything. Give back what wasn't used with returnBudget.
+ */
+export async function takeBudget(d: D1Like, scope: string, want: number, cap: number, now = Date.now()): Promise<number> {
+  if (want <= 0 || cap <= 0) return 0;
+  await table(d);
+  const day = utcDay(now);
+  const row = await d
+    .prepare(`INSERT INTO day_budget (day, scope, n) VALUES (?1, ?2, ?3) ON CONFLICT (day, scope) DO UPDATE SET n = n + ?3 WHERE n < ?4 RETURNING n`)
+    .bind(day, scope, want, cap)
+    .first<{ n: number }>();
+  if (!row) return 0;
+  if (row.n === want && scope.endsWith(":all")) await d.prepare(`DELETE FROM day_budget WHERE day < ?1`).bind(day).run();
+  const got = Math.max(0, want - Math.max(0, row.n - cap));
+  // The count may now stand above the cap by what this call couldn't get: put that back straight away.
+  if (got < want) await returnBudget(d, scope, want - got, now);
+  return got;
+}
+
+/** Gives back part of what takeBudget took (a call that wrote less than it reserved). */
+export async function returnBudget(d: D1Like, scope: string, by: number, now = Date.now()): Promise<void> {
+  if (by <= 0) return;
+  await table(d);
+  await d.prepare(`UPDATE day_budget SET n = MAX(0, n - ?3) WHERE day = ?1 AND scope = ?2`).bind(utcDay(now), scope, by).run();
+}
+
+/** One more for this scope today; false (and nothing written) once `cap` is reached. */
+export async function takeOne(d: D1Like, scope: string, cap: number, now = Date.now()): Promise<boolean> {
+  return (await takeBudget(d, scope, 1, cap, now)) === 1;
+}
+
 /** Emails a day: the free plan sends 100; a few are kept back for other mail. */
 export const MAIL_ALL = 90;
 /** Codes to one address a day (a person who lost five codes can still use the password or Google). */
@@ -55,9 +89,9 @@ export const MAIL_FROM = 20;
  */
 export async function spendMail(d: D1Like | null, to: string, from: string, now = Date.now()): Promise<boolean> {
   if (!d) return true;
-  if ((await spendBudget(d, `mail:to:${to}`, 1, now)) > MAIL_TO) return false;
-  if ((await spendBudget(d, `mail:from:${from}`, 1, now)) > MAIL_FROM) return false;
-  return (await spendBudget(d, "mail:all", 1, now)) <= MAIL_ALL;
+  if (!(await takeOne(d, `mail:to:${to}`, MAIL_TO, now))) return false;
+  if (!(await takeOne(d, `mail:from:${from}`, MAIL_FROM, now))) return false;
+  return takeOne(d, "mail:all", MAIL_ALL, now);
 }
 
 /** Row writes one account's sync may make in a day: a busy day of planning is a few hundred. */

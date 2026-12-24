@@ -2,11 +2,10 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
-import { approachMin } from "@/lib/dayPlan";
 import { useTripSettings } from "@/lib/tripSettings";
 import type { TrailJoin } from "@/lib/trailJoin";
 import type { WalkLine } from "@/lib/tripSchema";
-import { stopsByWalk, walkFacts } from "@/lib/walkFacts";
+import { approachFor, stopsByWalk, walkFacts } from "@/lib/walkFacts";
 import { pickPosition, rankStops } from "@/lib/stopPick";
 import type { StopTotal } from "@/lib/stopPick";
 import { useStopRides } from "@/lib/useStopRides";
@@ -300,7 +299,7 @@ export function TripAccessProvider({
     const parking = parkingLots[choice] ?? null;
     const stop = stops[stopChoice] ?? null;
     const walk = walkFacts(trail, transit ? stop : parking);
-    const parkingApproach = parking ? approachMin(parking.join?.walk_m ?? parking.walk_m) : 0;
+    const parkingApproach = approachFor(parking);
     const join = transit ? (stop?.join ?? null) : (parking?.join ?? null);
     return {
       parkingLots,
