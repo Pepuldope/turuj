@@ -90,6 +90,7 @@ export function SightPhotos({ sights, lang }: { sights: Sight[]; lang: Lang }) {
 /**
  * "Na trase uvidíte": a row of places, each with where it is (on the walk, or the side trip's minutes). Plain, with no
  * box: as boxed cards they looked like buttons, and a lone card most of all (a tester, Peter's pick C, 24 Dec 2026).
+ * A thin line between two places keeps them apart (Peter: with no separators it looked weird).
  */
 export function SightCards({ sights, lang }: { sights: Sight[]; lang: Lang }) {
   if (sights.length === 0) return null;
@@ -98,9 +99,9 @@ export function SightCards({ sights, lang }: { sights: Sight[]; lang: Lang }) {
       <h2 className="text-lg font-extrabold">{tr(lang, "Na trase uvidíte")}</h2>
       {/* Focusable, so the arrow keys scroll a row that has nothing else to focus (axe scrollable-region-focusable, night test 23 Dec 2026). */}
       <ScrollRow>
-      <ul tabIndex={0} aria-label={tr(lang, "Na trase uvidíte")} className="-mx-4 flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+      <ul tabIndex={0} aria-label={tr(lang, "Na trase uvidíte")} className="-mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
         {sights.map(({ poi }) => (
-          <li key={poi.id} className="flex w-[132px] shrink-0 snap-start flex-col gap-1 py-1">
+          <li key={poi.id} className="flex w-[132px] shrink-0 snap-start flex-col gap-1 py-1 [&+li]:w-[149px] [&+li]:border-l [&+li]:border-[var(--border)] [&+li]:pl-4">
             <KindIcon kind={poiIcon(poi)} colour={POI_COLOUR[poi.kind]} size={36} />
             <span className="line-clamp-2 text-sm font-bold leading-tight">{poi.name}</span>
             <span className="text-xs text-[var(--muted)]">{tr(lang, poiLabel(poi))}</span>
