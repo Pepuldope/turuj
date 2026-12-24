@@ -94,7 +94,13 @@ describe("weather notes", () => {
     const notes = weatherNotes(below, top, from, to);
     expect(notes.map((n) => n.strong)).toEqual([true, false, false]);
     expect(notes[0].text).toContain("Búrky");
+    expect(notes[0].danger).toBe("thunder");
     expect(notes.some((n) => n.text.startsWith("Silný dážď"))).toBe(false);
+  });
+  it("names heavy rain as heavy rain, so a cold rainy day isn't labelled storms (walk-through, 23 Dec 2026)", () => {
+    const f = day([[8, "heavyrain", 6, 3, 3], [13, "cloudy", 0, 3, 3]]);
+    const strong = weatherNotes(f, null, from, to).filter((n) => n.strong);
+    expect(strong.map((n) => n.danger)).toEqual(["heavyrain"]);
   });
   it("warns about heavy rain by amount even without a heavy symbol", () => {
     const f = day([[8, "rain", 4.5, 3, 9], [9, "rain", 1, 3, 9], [13, "cloudy", 0, 3, 9]]);

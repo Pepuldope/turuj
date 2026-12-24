@@ -23,6 +23,7 @@ import { swapRoute } from "@/components/CameFrom";
 import { langPath } from "@/lib/lang";
 import { VisitMark } from "@/components/VisitMark";
 import { useWalkedRoutes } from "@/lib/visits";
+import { clearActiveCustom } from "@/lib/customSaved";
 
 export interface RouteNumbers {
   min: number;
@@ -37,18 +38,19 @@ export interface RouteNumbers {
  */
 export function useRouteNumbers(routes: RouteBrief[], walks: Record<string, RouteWalk>, current: string | null): RouteNumbers[] {
   const { travel, withKids } = useTripSettings();
-  const { walk } = useTripAccess();
+  const { walk, custom } = useTripAccess();
   const lang = useLang();
   // Memoised: the comparison map re-adds its pins when their lines change.
   return useMemo(
     () =>
       routes.map((r) => {
-        const w = r.slug === current ? walk : pickWalk(walks[r.slug], travel === "transit", r.parking);
+        // With a custom route picked, the walk in the plan is that route's: the rows keep their own numbers.
+        const w = r.slug === current && !custom ? walk : pickWalk(walks[r.slug], travel === "transit", r.parking);
         return w
           ? { min: walkMinutes(w, withKids), km: formatKm(w.m, lang), ascentM: w.ascentM }
           : { min: r.duration_min, km: formatKm(r.distance_m, lang), ascentM: r.ascent_m };
       }),
-    [routes, walks, current, walk, travel, withKids, lang]
+    [routes, walks, current, walk, custom, travel, withKids, lang]
   );
 }
 
@@ -64,6 +66,7 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
   const day = usePlanDay();
   // A check by the name of a route the visitor walked (Peter, 25 Nov 2026, C213).
   const walked = useWalkedRoutes();
+  const { custom } = useTripAccess();
   // The tapped row is marked at once; the new page (a server render) takes a moment and only then changes `at`.
   const [tapped, setTapped] = useState<{ slug: string; at: number } | null>(null);
   const picked = tapped && tapped.at === at ? tapped.slug : null;
@@ -79,7 +82,7 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
         // English copies of the other routes are not offered to search engines (noindex, lib/seo.ts): don't send them there.
         rel={lang === "en" && r.variant_of ? "nofollow" : undefined}
         prefetch={i !== at && ++ahead <= PREFETCH_MAX ? true : undefined}
-        aria-current={(picked ? r.slug === picked : i === at) ? "page" : undefined}
+        aria-current={!custom && (picked ? r.slug === picked : i === at) ? "page" : undefined}
         scroll={false}
         // Another route of the same trip takes this page's place: trying routes never piles up pages to go back through (Peter, 1 Dec 2026).
         replace
@@ -92,6 +95,8 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
         onPointerLeave={(e) => e.pointerType === "mouse" && setHoveredRoute(null)}
         onClick={(e) => {
           setHoveredRoute(null);
+          // A main route picked: a custom route picked before steps aside.
+          clearActiveCustom(routes.map((x) => x.slug));
           if (i !== at) setTapped({ slug: r.slug, at });
           if (i !== at) swapRoute(langPath(lang, `/trasa/${r.slug}`));
           // The page changes to that route's, the plan card stays as it is (lib/planUi.ts).
@@ -101,7 +106,7 @@ export function RouteRows({ routes, at, walks, shown }: { routes: RouteBrief[]; 
           const lats = r.up.map((p) => p[1]);
           if (r.up.length > 1) focusOnMap({ scope: "routes", location: { lat: lats[0], lon: lons[0] }, fit: [{ lat: Math.min(...lats), lon: Math.min(...lons) }, { lat: Math.max(...lats), lon: Math.max(...lons) }] });
         }}
-        className={`flex flex-col px-3 py-2 select-none outline-offset-[-2px] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${(picked ? r.slug === picked : i === at) ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--segment-bg)]"} ${
+        className={`flex flex-col px-3 py-2 select-none outline-offset-[-2px] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${!custom && (picked ? r.slug === picked : i === at) ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--segment-bg)]"} ${
           hovered === r.slug ? "outline-2 outline-[var(--accent)] outline" : ""
         }`}
       >

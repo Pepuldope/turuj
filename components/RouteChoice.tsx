@@ -1,10 +1,14 @@
 "use client";
 
+import { pathFileFor } from "@/lib/customRoute";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { AlsoHere, RouteBrief } from "@/lib/tripSchema";
 import type { RouteWalk } from "@/lib/walkFacts";
 import { formatDuration } from "@/lib/format";
+import { CustomRouteRows } from "@/components/CustomRouteRows";
+import { useTripAccess } from "@/components/TripAccess";
+import { hikeMinutes } from "@/lib/dayPlan";
 import { KidsRow } from "@/components/FilterChips";
 import { NoStartNote } from "@/components/PlanStartAsk";
 import { PlanStep } from "@/components/PlanStep";
@@ -49,6 +53,7 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
   const t = useT();
   const lang = useLang();
   const { withKids } = useTripSettings();
+  const { custom } = useTripAccess();
   const at = Math.max(0, routes.findIndex((r) => r.slug === slug));
   const numbers = useRouteNumbers(routes, walks, routes[at]?.slug ?? null);
   const place = routes[0]?.slug ?? slug;
@@ -71,23 +76,32 @@ export function RoutesStep({ n, slug, routes, walks, map, alsoHere = [] }: Props
       title={t("Kadiaľ pôjdete")}
       icon="boot"
       summary={
+        custom ? (
+          <>
+            {custom.names?.length ? t("Body: {names}", { names: custom.names.slice(0, 3).join(" → ") }) : t("Vaša trasa")} ·{" "}
+            <span className="font-data">{formatDuration(hikeMinutes(custom.min, withKids))}</span>
+            {withKids ? ` · ${t("s deťmi")}` : ""}
+          </>
+        ) : (
         <>
           {routeNameIn(lang, routeLabel(current))} · <span className="font-data">{formatDuration(numbers[at].min)}</span>
           {withKids ? ` · ${t("s deťmi")}` : ""}
         </>
+        )
       }
     >
       {/* The first decision of the step: the kids' pace changes every walk time below (Peter, 2026-11-12; first since 2026-11-13). */}
       <NoStartNote>{t("Časy trás platia od parkoviska, cestu k nemu bez štartu nepočítame.")}</NoStartNote>
       {map}
-      {/* The step's choices in one card (Peter, 23 Dec 2026): with kids or not, then the routes. The last row follows the
-          card's corners (12 px minus the 1 px border), so its hover outline isn't cut off. */}
+      {/* The step's choices in one card (Peter, 23 Dec 2026): with kids or not, then the routes, then the custom routes
+          (saved ones and "+ Vlastná trasa"). The last row follows the card's corners (12 px minus the 1 px border). */}
       <div data-step-card className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
         <div className="border-b border-[var(--border)] px-3 py-3">
           <KidsRow />
         </div>
         <ul className="flex flex-col divide-y divide-[var(--border)] [&>li:last-child_a]:rounded-b-[11px]">
           <RouteRows routes={routes} at={at} walks={walks} shown={shown} />
+          {pathFileFor(place) && <CustomRouteRows page={place} here={slug} slugs={routes.map((r) => r.slug)} />}
         </ul>
       </div>
       <ShowMore kind="routes" hidden={routes.length - shown.length} open={all} onToggle={() => setAll((v) => !v)} />

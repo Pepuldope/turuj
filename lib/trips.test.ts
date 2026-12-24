@@ -60,7 +60,7 @@ describe("trip data", () => {
     expect(await getTownDrives("no-such-town")).toEqual({});
   });
 
-  it("lists every trip for the home page, filling in what the list leaves out", () => {
+  it("lists every trip for the home page, filling in what the list leaves out", async () => {
     const listed = (list as unknown as TripList).trips;
     // One trip per place: other routes to it are only on its trip page.
     expect(listed.map((t) => t.slug)).toEqual(trips.filter((t) => !t.variant_of).map((t) => t.slug));
@@ -76,11 +76,18 @@ describe("trip data", () => {
       destination: { ...trips[0].destination, osm: null },
       start: { ...trips[0].start, osm: null },
       parking: trips[0].parking && { ...trips[0].parking, osm: null },
-      transit: trips[0].transit && { ...trips[0].transit, osm: null },
       // Home list only (scripts/list-joins.ts).
       shorter: full.shorter,
       longer: full.longer,
+      // The home list starts by bus from the stop the trip page starts from (shortest walk to the trail, list-joins),
+      // which isn't always the nearest one the index keeps: checked below to be one of the trip's own stops.
+      transit: full.transit,
     });
+    if (full.transit) {
+      const d = await getTrip(trips[0].slug);
+      const own = [d!.transit, ...(d!.transit_alternatives ?? [])].filter((s) => s != null).map((s) => s!.name);
+      expect(own).toContain(full.transit.name);
+    }
   });
 
   it("refuses slugs that could leave the data folder", async () => {

@@ -2,6 +2,21 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Chorepa - výhľadový bod</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Chorepa - výhľadový bod</name><desc>chorepa-vyhladovy-bod</desc><trkseg>
+    <trkpt lat="48.594362" lon="19.860390"><ele>549</ele></trkpt>
+    <trkpt lat="48.594245" lon="19.860539"><ele>551</ele></trkpt>
+    <trkpt lat="48.594029" lon="19.860928"><ele>555</ele></trkpt>
+    <trkpt lat="48.593814" lon="19.861409"><ele>556</ele></trkpt>
+    <trkpt lat="48.593211" lon="19.862565"><ele>556</ele></trkpt>
+    <trkpt lat="48.592998" lon="19.863609"><ele>560</ele></trkpt>
+    <trkpt lat="48.592843" lon="19.863845"><ele>560</ele></trkpt>
+    <trkpt lat="48.592998" lon="19.863609"><ele>560</ele></trkpt>
+    <trkpt lat="48.593211" lon="19.862565"><ele>556</ele></trkpt>
+    <trkpt lat="48.593814" lon="19.861409"><ele>556</ele></trkpt>
+    <trkpt lat="48.594029" lon="19.860928"><ele>555</ele></trkpt>
+    <trkpt lat="48.594245" lon="19.860539"><ele>551</ele></trkpt>
+    <trkpt lat="48.594362" lon="19.860390"><ele>549</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Chorepa - výhľadový bod</name><desc>chorepa-vyhladovy-bod-hnusta</desc><trkseg>
     <trkpt lat="48.577102" lon="19.957237"><ele>296</ele></trkpt>
     <trkpt lat="48.577312" lon="19.957169"><ele>296</ele></trkpt>
     <trkpt lat="48.577368" lon="19.956783"><ele>296</ele></trkpt>
@@ -824,20 +839,5 @@
     <trkpt lat="48.515107" lon="19.906397"><ele>278</ele></trkpt>
     <trkpt lat="48.514796" lon="19.906444"><ele>273</ele></trkpt>
     <trkpt lat="48.514545" lon="19.906435"><ele>271</ele></trkpt>
-  </trkseg></trk>
-  <trk><name>Chorepa - výhľadový bod</name><desc>chorepa-vyhladovy-bod-od-auta</desc><trkseg>
-    <trkpt lat="48.594362" lon="19.860390"><ele>549</ele></trkpt>
-    <trkpt lat="48.594245" lon="19.860539"><ele>551</ele></trkpt>
-    <trkpt lat="48.594029" lon="19.860928"><ele>555</ele></trkpt>
-    <trkpt lat="48.593814" lon="19.861409"><ele>556</ele></trkpt>
-    <trkpt lat="48.593211" lon="19.862565"><ele>556</ele></trkpt>
-    <trkpt lat="48.592998" lon="19.863609"><ele>560</ele></trkpt>
-    <trkpt lat="48.592843" lon="19.863845"><ele>560</ele></trkpt>
-    <trkpt lat="48.592998" lon="19.863609"><ele>560</ele></trkpt>
-    <trkpt lat="48.593211" lon="19.862565"><ele>556</ele></trkpt>
-    <trkpt lat="48.593814" lon="19.861409"><ele>556</ele></trkpt>
-    <trkpt lat="48.594029" lon="19.860928"><ele>555</ele></trkpt>
-    <trkpt lat="48.594245" lon="19.860539"><ele>551</ele></trkpt>
-    <trkpt lat="48.594362" lon="19.860390"><ele>549</ele></trkpt>
   </trkseg></trk>
 </gpx>
