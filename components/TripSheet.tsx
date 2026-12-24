@@ -186,7 +186,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
   const current = loopBack ? `${trail.slug}${LOOP_SUFFIX}` : trail.slug;
   const walks = routes.length > 1 ? await getRouteWalks(routes.map((r) => r.slug)) : {};
   // The place's photo from Wikimedia Commons, when there is one (Peter, 2026-10-22: photos on the planner).
-  const photo = await getTripPhoto(trail.slug, trip.destination.osm);
+  const photo = await getTripPhoto(trail.slug, trip.destination.osm, trip.variant_of);
   // No photo: the real terrain around the place, drawn here at build time from data/terrain.json (C201), no extra request.
   const terrainKey = terrainKeyOf({ destination: trip.destination, variant_of: trip.variant_of, slug: trail.slug });
   const terrain = photo ? null : await getTerrainBanner(terrainKey);
