@@ -275,9 +275,6 @@ export function CustomRoute({
   /** Where the route sits in the saved list once saved (the plan picks it by that). */
   const [savedAt, setSavedAt] = useState(-1);
   const [moreStarts, setMoreStarts] = useState(false);
-  // The start list is folded to the picked one at first (Peter, 24 Dec 2026: the list was open by default); "Vybrať iné
-  // parkovisko" opens the nearest four, then all of them. A pick folds it again.
-  const [listOpen, setListOpen] = useState(false);
   /** Peter (23 Dec): usually the order doesn't matter, but sometimes you want to walk the points as tapped. */
   const [inOrder, setInOrder] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -409,8 +406,7 @@ export function CustomRoute({
   );
 
   const choose = (m: Mode, i: number) => {
-    if (i >= 4) setMoreStarts(true);
-    setListOpen(false);
+    if (i >= 3) setMoreStarts(true);
     setPick((p) => ({ ...p, [m]: i }));
     setSaved(false);
   };
@@ -1048,7 +1044,8 @@ export function CustomRoute({
   }, [picked[mode]]);
 
   const allStarts = starts[mode].map((s, i) => [s, i] as const);
-  const shownStarts = !listOpen && picked[mode] >= 0 ? allStarts.filter(([, i]) => i === picked[mode]) : moreStarts ? allStarts : allStarts.slice(0, 4);
+  // The three nearest, plus the picked one if it is further (Peter, 24 Dec 2026), then "show more" for all of them.
+  const shownStarts = moreStarts ? allStarts : allStarts.filter(([, i]) => i < 3 || i === picked[mode]);
   const hiddenStarts = starts[mode].length - shownStarts.length;
   const startIcon = (m: Mode, size: number) => (
     <span aria-hidden className="grid shrink-0 place-items-center rounded-full text-white" style={{ background: m === "bus" ? BUS_GREEN : CAR_BLUE, width: size, height: size }}>
@@ -1415,7 +1412,6 @@ export function CustomRoute({
                     onClick={() => {
                       setMode(m);
                       setMoreStarts(false);
-                      setListOpen(false);
                       setSaved(false);
                     }}
                     className={`flex min-h-14 items-center justify-center gap-2 rounded-xl text-lg font-extrabold ${mode === m ? "bg-[var(--card-bg)] text-[var(--accent)] shadow" : "text-[var(--muted)]"}`}
@@ -1455,23 +1451,16 @@ export function CustomRoute({
                 {!starts[mode].length && planner && <li className="rounded-xl border border-dashed border-[var(--border)] p-3 text-[15px]">{mode === "car" ? t("Pri tomto mieste sme nenašli parkovisko.") : t("Pri tomto mieste sme nenašli zastávku.")}</li>}
               </ul>
               {hiddenStarts > 0 && (
-                <button type="button" onClick={() => (listOpen ? setMoreStarts(true) : setListOpen(true))} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
-                  {!listOpen ? (mode === "car" ? t("Vybrať iné parkovisko") : t("Vybrať inú zastávku")) : mode === "car" ? t("Zobraziť ďalšie parkoviská ({n})", { n: hiddenStarts }) : t("Zobraziť ďalšie zastávky ({n})", { n: hiddenStarts })}
+                <button type="button" onClick={() => setMoreStarts(true)} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
+                  {mode === "car" ? t("Zobraziť ďalšie parkoviská ({n})", { n: hiddenStarts }) : t("Zobraziť ďalšie zastávky ({n})", { n: hiddenStarts })}
                   <span className="rotate-90">
                     <UiIcon name="chev" size={14} />
                   </span>
                 </button>
               )}
-              {listOpen && picked[mode] >= 0 && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setListOpen(false);
-                    setMoreStarts(false);
-                  }}
-                  className="min-h-11 text-sm font-bold text-[var(--muted)]"
-                >
-                  {t("Zbaliť zoznam")}
+              {moreStarts && starts[mode].length > 3 && (
+                <button type="button" onClick={() => setMoreStarts(false)} className="min-h-11 text-sm font-bold text-[var(--muted)]">
+                  {t("Zobraziť len najbližšie")}
                 </button>
               )}
               {start && planner && startInfo(start, "inline")}
