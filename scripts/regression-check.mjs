@@ -571,7 +571,7 @@ const CHECKS = [
       return { ok, detail: m.bottom === null ? "NO BIG BUTTON" : `button ends at ${m.bottom} px of 643; map ${m.map} px tall` };
     },
   },  {
-    id: "R25",
+    id: "R26",
     said: "24 Dec 2026 (a tester, via Peter): on the trip page \"Áno, zapísať\" does nothing when tapped, and the \"Na trase uvidíte\" cards are not clickable either.",
     title: "Trip intro: \"Áno, zapísať\" opens the visit window and a sight card opens the stops step",
     async run() {
@@ -608,6 +608,17 @@ const CHECKS = [
         await v.close();
       }
       return { ok, detail: out.join("; ") };
+    },
+  },
+  {
+    id: "R25",
+    said: "24 Dec 2026: the intro map must show the destination, so the routes don't look like they lead to nothing.",
+    title: "Computer intro: the map card shows the trip's goal pin",
+    async run() {
+      const v = await open(`/trasa/${TRIP}`, { vp: { width: 1440, height: 790, isMobile: false, hasTouch: false }, wait: 2500 });
+      const n = await v.page.evaluate(() => document.querySelectorAll('[data-side-card] [data-map-box] [data-kind="goal"]').length);
+      await v.close();
+      return { ok: n === 1, detail: `${n} goal pin(s) on the intro map` };
     },
   },
 ];
