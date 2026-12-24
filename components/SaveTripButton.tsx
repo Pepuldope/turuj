@@ -16,7 +16,8 @@ import { newPlanKey, planKey, useSavedTrips } from "@/lib/savedTrips";
 import { openedPlanKey } from "@/lib/openPlan";
 import { nextPlan } from "@/lib/nextPlan";
 import type { SavedTrail, SavedTrip } from "@/lib/savedTrips";
-import { useInstalled } from "@/lib/installApp";
+import { useInstalled, useIosBrowser } from "@/lib/installApp";
+import { APP_STORE_URL } from "@/lib/appStore";
 import { useTripSettings } from "@/lib/tripSettings";
 import type { TripPlan } from "@/lib/useTripPlan";
 import { useUserLocation } from "@/lib/userLocation";
@@ -624,6 +625,8 @@ export function SharedSave({ saving, plan, sun, closures = [], where = null }: {
   );
 }
 
+const PROMO_BUTTON = "shrink-0 rounded-[var(--radius-chip)] bg-[var(--accent)] px-3 py-2 font-bold whitespace-nowrap text-[var(--accent-contrast)]";
+
 /**
  * "Získať appku": the one-time offer to put the saved trip on the home screen. A card of its own under the
  * "Navigácia a zdieľanie" card, so it doesn't mix with saving, sharing and navigating.
@@ -631,6 +634,8 @@ export function SharedSave({ saving, plan, sun, closures = [], where = null }: {
 export function AppPromo() {
   const t = useT();
   const installed = useInstalled();
+  // iPhone and iPad: the offer is the App Store app (24 Dec 2026), also for a home-screen copy of the site.
+  const ios = useIosBrowser();
   // Closed once (here or on the home page's bar), the app offer stays away. Hidden until the browser has been asked.
   const [appClosed, setAppClosed] = useState(true);
   useEffect(() => {
@@ -647,17 +652,21 @@ export function AppPromo() {
       localStorage.setItem(APP_BAR_KEY, "closed");
     } catch {}
   }
-  if (installed || appClosed) return null;
+  if ((installed && !ios) || appClosed) return null;
   return (
         <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-[var(--sun-soft)] p-3 text-sm">
-          <span className="min-w-0 flex-1">{t("Hore na kopci bez signálu? Uložený výlet otvoríte najrýchlejšie z ikony na ploche.")}</span>
-          <LangLink
-            href="/aplikacia"
-            onClick={() => track("app_link", { from: "saved" })}
-            className="shrink-0 rounded-[var(--radius-chip)] bg-[var(--accent)] px-3 py-2 font-bold whitespace-nowrap text-[var(--accent-contrast)]"
-          >
-            {t("Získať appku")}
-          </LangLink>
+          <span className="min-w-0 flex-1">
+            {ios ? t("Hore na kopci bez signálu? Appka Túruj pre iPhone vám pripomenie návrat aj bez signálu.") : t("Hore na kopci bez signálu? Uložený výlet otvoríte najrýchlejšie z ikony na ploche.")}
+          </span>
+          {ios ? (
+            <a href={APP_STORE_URL} onClick={() => track("app_store", { from: "saved" })} className={PROMO_BUTTON}>
+              {t("Získať appku")}
+            </a>
+          ) : (
+            <LangLink href="/aplikacia" onClick={() => track("app_link", { from: "saved" })} className={PROMO_BUTTON}>
+              {t("Získať appku")}
+            </LangLink>
+          )}
           <button type="button" onClick={closeApp} aria-label={t("Zavrieť")} className="-mr-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-xl leading-none text-[var(--muted)]">
             ×
           </button>

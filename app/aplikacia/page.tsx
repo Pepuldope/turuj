@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Získať appku",
-  description: "Ako si dať Túruj na plochu iPhonu alebo Androidu: krok za krokom, s obrázkami.",
+  description: "Túruj pre iPhone zadarmo v App Store, na Android priamo z prehliadača: krok za krokom, s obrázkami.",
   path: "/aplikacia",
 });
 

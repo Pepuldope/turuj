@@ -107,7 +107,7 @@ export const FAQ_SK: FaqGroup[] = [
       },
       {
         q: "Má Túruj aplikáciu?",
-        a: "Túruj si pridáte na plochu mobilu priamo z prehliadača, bez obchodu s aplikáciami. Appku pre iPhone pripravujeme.",
+        a: "Áno. Na iPhone je appka Túruj zadarmo v App Store. Na Androide si Túruj pridáte na plochu priamo z prehliadača, bez obchodu s aplikáciami.",
         link: { label: "Získať appku", href: "/aplikacia" },
         webOnly: true,
       },
@@ -231,7 +231,7 @@ export const FAQ_EN: FaqGroup[] = [
       },
       {
         q: "Is there a Túruj app?",
-        a: "You can add Túruj to your phone's home screen straight from the browser, with no app store. An iPhone app is on the way.",
+        a: "Yes. On iPhone the Túruj app is free on the App Store. On Android you add Túruj to your home screen straight from the browser, with no app store.",
         link: { label: "Get the app", href: "/aplikacia" },
         webOnly: true,
       },
