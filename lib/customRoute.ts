@@ -65,6 +65,8 @@ export interface Walk {
   uses: Map<number, number>;
   round: number;
   again: number;
+  /** A loop's stem: metres walked out from the car and back the same way before and after the circle (a "pinhead"). */
+  stem: number;
   /** Times the walk crosses or touches itself (a figure 8's waist). */
   cross: number;
   /** Metres on marked T4-T5 trails (chains) and on steps or ladders, for a one-line note on the page. */
@@ -505,6 +507,7 @@ export class PathPlanner {
       uses,
       round: 0,
       again: 0,
+      stem: 0,
       cross: 0,
       alpine: Math.round(alpine),
       steps: Math.round(stepsM),
@@ -515,7 +518,21 @@ export class PathPlanner {
 
   /** Round (area against a circle of the same length: a figure 8's lobes cancel out), not walked twice, not beside itself. */
   private judge(w: Walk) {
-    const L = w.line;
+    const all = w.line;
+    // Pinhead (Peter, 24 Dec 2026): a loop may go out from the car and back on the same path, then circle in the good
+    // area. The stem is the start walked again, in reverse, at the end; roundness is judged on the circle alone.
+    let stem = 0;
+    let a = 0;
+    let b = all.length - 1;
+    const isLoop = all.length > 2 && Math.hypot(all[0][0] - all[b][0], all[0][1] - all[b][1]) < 30;
+    if (isLoop) {
+      while (a + 1 < b - 1 && Math.hypot(all[a + 1][0] - all[b - 1][0], all[a + 1][1] - all[b - 1][1]) < 15) {
+        stem += Math.hypot(all[a + 1][0] - all[a][0], all[a + 1][1] - all[a][1]);
+        a++;
+        b--;
+      }
+    }
+    const L = stem > 0 ? all.slice(a, b + 1) : all;
     let A = 0;
     let P = 0;
     for (let i = 0; i < L.length - 1; i++) {
@@ -550,8 +567,12 @@ export class PathPlanner {
       }
       if (hit) near += cum[n] - cum[n - 1];
     }
-    w.again = Math.max(again, near / 2);
-    w.cross = this.crossings(w, cum);
+    // The stem is walked twice on purpose: it is not "again" (it still costs its walking time).
+    w.stem = stem;
+    w.again = Math.max(0, Math.max(again, near / 2) - stem);
+    const cumAll = [0];
+    for (let j = 1; j < all.length; j++) cumAll.push(cumAll[j - 1] + Math.hypot(all[j][0] - all[j - 1][0], all[j][1] - all[j - 1][1]));
+    w.cross = this.crossings(w, cumAll);
   }
 
   /** Where the line crosses itself (segments at least 150 m apart along the walk), plus junctions passed twice on four different ways. */
@@ -612,7 +633,11 @@ export class PathPlanner {
     const minutes = target ? Math.abs(w.min - target) : w.min;
     // Back the same way for a short bit is fine; a walk that is mostly there and back again is not a loop.
     const share = w.len ? w.again / w.len : 0;
-    return -minutes - (w.again / 1000) * 15 * (1 + 2 * share) - w.cross * 30 + 3 * w.round;
+    // A stem longer than the circle is mostly there and back: it counts as walked twice after all (about as before).
+    const circle = w.len - 2 * w.stem;
+    // And only a real circle earns it: spurs off a stem (a tree, round near 0) are just there and back again.
+    const stemCost = w.stem > circle || w.round < 0.2 ? (w.stem / 1000) * 15 * 2 : (w.stem / 1000) * 3;
+    return -minutes - (w.again / 1000) * 15 * (1 + 2 * share) - stemCost - w.cross * 30 + 3 * w.round;
   }
 
   /** The shortest order to visit the nodes from the car park (closed: back to it). Indexes into `nodes`. */
