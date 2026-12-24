@@ -44,7 +44,7 @@ script, ~~struck through~~ here) instead of bending it.
 | R23 | 24 Dec 2026: other routes of a place had no photo at the top | Kamzík's three routes all show the same place photo |
 | R24 | 24 Dec 2026: big "Naplánovať výlet" on the first screen, full map under it | Computer intro at 1366x643: the big button ends inside the window, map at least 300 px |
 | R25 | 24 Dec 2026: intro map showed the routes but not where they lead | The map card shows the goal pin (`[data-kind="goal"]`) |
-| R26 | 24 Dec 2026 (a tester): "Áno, zapísať" did nothing; the "Na trase uvidíte" cards looked tappable but were not | Kamzík intro, phone and computer: the link opens the visit window, a sight card turns to the stops step |
+| R26 | 24 Dec 2026 (a tester): "Áno, zapísať" did nothing; the "Na trase uvidíte" cards looked tappable but were not | Kamzík intro, phone and computer: the link opens the visit window; the sights have no box and no button (Peter's pick C) |
 | S01 | 29 Nov 2026: "link", NEVER "odkaz" | No "odkaz" anywhere in site text (3 pages fixed when this was added) |
 | ~~S02~~ | AGENTS.md: no green "stihnete" verdicts on saved plans | Retired 23 Dec 2026 before it ran: "Stihnete to za svetla" is right on the live planner; the rule is only about saved plans, which a text search can't tell apart |
 | S03 | positioning rule | The site never promises a "bezpečný výlet / túra / trasa" |

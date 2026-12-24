@@ -573,7 +573,7 @@ const CHECKS = [
   },  {
     id: "R26",
     said: "24 Dec 2026 (a tester, via Peter): on the trip page \"Áno, zapísať\" does nothing when tapped, and the \"Na trase uvidíte\" cards are not clickable either.",
-    title: "Trip intro: \"Áno, zapísať\" opens the visit window and a sight card opens the stops step",
+    title: "Trip intro: \"Áno, zapísať\" opens the visit window and the sights are plain information",
     async run() {
       const out = [];
       let ok = true;
@@ -594,17 +594,12 @@ const CHECKS = [
           ok = false;
           out.push(`${name}: NO "Áno, zapísať" LINK`);
         }
-        const card = v.page.locator("[data-sight-open]:visible").first();
-        if (await card.count()) {
-          await tap(card);
-          await v.page.waitForTimeout(1500);
-          const page = await planPage(v.page);
-          if (page !== "places") ok = false;
-          out.push(`${name}: sight card -> ${page === "places" ? "stops step" : `PAGE ${page}`}`);
-        } else {
-          ok = false;
-          out.push(`${name}: NO TAPPABLE SIGHT CARD`);
-        }
+        // Peter's pick C (24 Dec 2026): the places are plain information, not boxes that look like buttons.
+        const boxed = await v.page.evaluate(() =>
+          [...document.querySelectorAll("[data-sights] li")].filter((li) => li.offsetParent && (parseFloat(getComputedStyle(li).borderTopWidth) > 0 || li.querySelector("button, a"))).length,
+        );
+        if (boxed) ok = false;
+        out.push(`${name}: sights ${boxed ? `${boxed} LOOK LIKE BUTTONS` : "plain"}`);
         await v.close();
       }
       return { ok, detail: out.join("; ") };
