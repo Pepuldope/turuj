@@ -1725,6 +1725,7 @@ export const EN: Record<string, string> = {
   "Vaše body ({n})": "Your points ({n})",
   "Najlepšie poradie": "Best order",
   "Bod na chodníku": "Point on a path",
+  "Bod {n} na chodníku": "Point {n} on a path",
   "Posunúť skôr": "Move earlier",
   "Posunúť neskôr": "Move later",
   "Odobrať": "Remove",

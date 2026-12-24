@@ -67,6 +67,8 @@ export interface Walk {
   again: number;
   /** A loop's stem: metres walked out from the car and back the same way before and after the circle (a "pinhead"). */
   stem: number;
+  /** Where the circle starts and ends in `line` (the whole line when there is no stem), for direction arrows. */
+  circle: [number, number];
   /** Times the walk crosses or touches itself (a figure 8's waist). */
   cross: number;
   /** Metres on marked T4-T5 trails (chains) and on steps or ladders, for a one-line note on the page. */
@@ -91,6 +93,8 @@ const TRIES = 50;
 /** Maps bigger than this many nodes (after splitting) get fewer bent tries, so a tap stays under ~1 s on a phone. */
 const TRIES_NODES = 6000;
 const MIN_TRIES = 15;
+/** A pinhead is chosen over a loop that is at most this many minutes shorter. */
+const PIN_SLACK_MIN = 10;
 
 /** A binary min-heap of (cost, node) in typed arrays: the route maker runs hundreds of searches a pick (phone time). */
 class Heap {
@@ -518,6 +522,7 @@ export class PathPlanner {
       round: 0,
       again: 0,
       stem: 0,
+      circle: [0, Math.max(0, line.length - 1)],
       cross: 0,
       alpine: Math.round(alpine),
       steps: Math.round(stepsM),
@@ -579,6 +584,7 @@ export class PathPlanner {
     }
     // The stem is walked twice on purpose: it is not "again" (it still costs its walking time).
     w.stem = stem;
+    w.circle = [a, b];
     w.again = Math.max(0, Math.max(again, near / 2) - stem);
     const cumAll = [0];
     for (let j = 1; j < all.length; j++) cumAll.push(cumAll[j - 1] + Math.hypot(all[j][0] - all[j - 1][0], all[j][1] - all[j - 1][1]));
@@ -750,6 +756,11 @@ export class PathPlanner {
     const tried = new Set<string>();
     const keepSet = new Set([this.park, ...must]);
     let how: [number[], number, boolean, number] | null = null;
+    // The best pinhead too: one way is easier to read than a loop that is only a little shorter (Peter, 24 Dec 2026:
+    // two nearly equal castle routes, one back the same way and one round by the river, made no sense side by side).
+    let pin: Walk | null = null;
+    let ps = -Infinity;
+    let pinHow: [number[], number, boolean, number] | null = null;
     this.polish = false;
     // Stay close to the route on screen (Peter, 24 Dec 2026: one more point changed parts of the route far away):
     // a walk earns back the share of the previous route it keeps.
@@ -787,6 +798,7 @@ export class PathPlanner {
         if (!w) continue;
         const sc = this.score(w, target) + keeps(w);
         if (sc > bs) { bs = sc; best = w; how = [order, fresh, soft, hub]; }
+        if (this.isPinhead(w) && sc > ps) { ps = sc; pin = w; pinHow = [order, fresh, soft, hub]; }
       }
     };
     tryOne([], false);
@@ -805,6 +817,10 @@ export class PathPlanner {
       const near = pool.filter((n) => Math.hypot(N[n][0] - N[hub][0], N[n][1] - N[hub][1]) < 700);
       for (let t = 0; t < 4 && near.length; t++) tryOne([near[Math.floor(rand() * near.length)]], rand() < 0.5, hub);
     }
+    if (pin && pinHow && best && (pin as Walk).min <= (best as Walk).min + PIN_SLACK_MIN && (pin as Walk).cross <= (best as Walk).cross) {
+      best = pin;
+      how = pinHow;
+    }
     this.polish = true;
     if (how && best) {
       // The straightened walk only if it adds no crossing.
@@ -813,6 +829,12 @@ export class PathPlanner {
     }
     this.loopCache.set(key, best);
     return best;
+  }
+
+  /** A loop with a real stem out from the car and a clean circle at the far end. */
+  private isPinhead(w: Walk): boolean {
+    const circle = w.len - 2 * w.stem;
+    return w.stem >= 200 && circle >= 400 && w.stem <= 2 * circle && w.round >= 0.2 && w.again < 0.1 * w.len;
   }
 
   /** Junctions along the shortest way from the car park towards the points (30-90 % of it), a pinhead's possible hubs. */

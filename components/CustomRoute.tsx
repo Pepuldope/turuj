@@ -489,7 +489,25 @@ export function CustomRoute({
         hideBasePois(m);
         for (const pair of pins) for (const p of pair) if (p && !m.hasImage(p.name)) m.addImage(p.name, p.img, { pixelRatio: 2 });
         const empty = { type: "FeatureCollection" as const, features: [] };
-        for (const id of ["cr-route", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
+        for (const id of ["cr-route", "cr-circle", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
+        // A small white chevron for the way round (Peter, 24 Dec 2026: subtle arrows on the round part).
+        if (!m.hasImage("cr-arrow")) {
+          const cv = document.createElement("canvas");
+          cv.width = cv.height = 24;
+          const g = cv.getContext("2d");
+          if (g) {
+            g.strokeStyle = "#ffffff";
+            g.lineWidth = 3;
+            g.lineCap = "round";
+            g.lineJoin = "round";
+            g.beginPath();
+            g.moveTo(8, 6);
+            g.lineTo(15, 12);
+            g.lineTo(8, 18);
+            g.stroke();
+            m.addImage("cr-arrow", g.getImageData(0, 0, 24, 24), { pixelRatio: 2 });
+          }
+        }
         // Places merge into "N+" bubbles when zoomed out (Peter, 22 Dec: bigger dots, grouped when far).
         m.addSource("cr-pts", { type: "geojson", data: empty, cluster: true, clusterRadius: 16, clusterMaxZoom: 13 });
         // Lesser-known places: shown once zoomed in close (and always round a picked place, in cr-pts).
@@ -509,6 +527,13 @@ export function CustomRoute({
         });
         m.addLayer({ id: "cr-route-case", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 9 } });
         m.addLayer({ id: "cr-route", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": INK, "line-width": 5 } });
+        m.addLayer({
+          id: "cr-arrows",
+          type: "symbol",
+          source: "cr-circle",
+          layout: { "symbol-placement": "line", "symbol-spacing": 90, "icon-image": "cr-arrow", "icon-size": 0.9, "icon-allow-overlap": true, "icon-rotation-alignment": "map" },
+          paint: { "icon-opacity": 0.85 },
+        });
         // Where the route follows a marked trail, the sign: white with the trail's colour, as painted on the trees.
         m.addLayer({ id: "cr-marked-white", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 7 } });
         m.addLayer({ id: "cr-marked", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 4 } });
@@ -617,6 +642,13 @@ export function CustomRoute({
     const onRoute = step !== "start";
     set("cr-goal", [{ type: "Feature", properties: { n: name }, geometry: { type: "Point", coordinates: [goal.lon, goal.lat] } }]);
     set("cr-route", onRoute && walk ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: walk.line.map(([x, y]) => ll(x, y)) } }] : []);
+    // Arrows only on the round part of a loop (a stem out and back has no one direction).
+    set(
+      "cr-circle",
+      onRoute && walk && closed && walk.circle[1] - walk.circle[0] > 1
+        ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: walk.line.slice(walk.circle[0], walk.circle[1] + 1).map(([x, y]) => ll(x, y)) } }]
+        : [],
+    );
     set(
       "cr-marked",
       onRoute && walk
@@ -655,7 +687,7 @@ export function CustomRoute({
         .filter(({ i }) => !onRoute || i === picked[mode])
         .map(({ s, i }) => ({ type: "Feature", properties: { i, on: i === picked[mode] ? 1 : 0, bus: mode === "bus" ? 1 : 0 }, geometry: { type: "Point", coordinates: ll(s.x, s.y) } })),
     );
-  }, [walk, vias, step, mode, starts, picked, planner, mapReady, name, goal.lat, goal.lon, inOrder]);
+  }, [walk, vias, step, mode, starts, picked, planner, mapReady, name, goal.lat, goal.lon, inOrder, closed]);
 
   // The overview frames the whole route.
   useEffect(() => {
@@ -1107,12 +1139,12 @@ export function CustomRoute({
     // Rough time at a distance: the walk's minutes spread over its length.
     const minAt = (d: number) => Math.round(((walk.min * d) / total) / 5) * 5;
     const picks = new Set(vias.map((v) => v.pt));
-    const timeline = routeOrder.map((k) => {
+    const timeline = routeOrder.map((k, n) => {
       const v = vias[k];
       const p = v.pt !== undefined ? planner.d.pts[v.pt] : undefined;
       const [x, y] = p ? [p.x, p.y] : planner.d.nodes[v.node];
       const d = along(x, y).d;
-      return { name: p ? p.n : t("Bod na chodníku"), k: p ? (KIND_COLOUR[p.k] ? p.k : "zaujimavost") : null, min: minAt(d), d };
+      return { name: p ? p.n : t("Bod {n} na chodníku", { n: n + 1 }), k: p ? (KIND_COLOUR[p.k] ? p.k : "zaujimavost") : null, min: minAt(d), d };
     });
     const NEAR_KINDS = new Set(["jedlo", "pramen", "voda", "besiedka", "vyhliadka", "vrchol"]);
     const near = planner.d.pts
@@ -1452,7 +1484,7 @@ export function CustomRoute({
                             {n + 1}
                           </span>
                           <span className="flex min-w-0 flex-1 flex-col">
-                            <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod na chodníku")}</span>
+                            <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod {n} na chodníku", { n: n + 1 })}</span>
                             {p && <span className="text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
                           </span>
                           {routeOrder.length > 1 && (
