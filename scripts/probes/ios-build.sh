@@ -2,6 +2,9 @@
 # iPhone app: unit tests (Debug) and a Release build on the simulator, unsigned. Run with runner=macos-15-intel.
 set -o pipefail
 cd ios
+# The app needs the iOS 26 SDK (WebViewController uses UIWindow.edgeInsets): pick the newest Xcode 26.
+X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+[ -n "$X" ] && sudo xcode-select -s "$X"
 xcodebuild -version
 DEST_ID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
