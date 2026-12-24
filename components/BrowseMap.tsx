@@ -89,7 +89,7 @@ interface Props {
   onTrailTap: (tap: { nearby: { slug: string; km: number }[]; x: number; y: number }) => void;
   /** Phones keep the bottom of the map free for the preview. */
   bottomInset: number;
-  /** Phones: start the map after the page has loaded and gone idle, or on the first scroll or touch (see whenUsed). */
+  /** Phones: start the map after the page has loaded and gone idle, or on the first scroll, key or (a second after) tap (see whenUsed). */
   waitForUse?: boolean;
   ariaLabel: string;
 }
@@ -97,7 +97,14 @@ interface Props {
 // Whether the map may start: the visitor scrolled, touched or typed, or the page
 // finished loading and sat idle (kept across pages).
 let used = false;
-const USE_EVENTS = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
+const USE_EVENTS = ["wheel", "keydown"] as const;
+// A tap starts the map only once the tap is over. Started on touchstart/pointerdown, MapLibre loaded and drew in
+// the middle of the tap, and iPhone Safari (and the app) dropped that tap: the button showed it was pressed but did
+// nothing, on the first tap after every load or refresh (Peter, 24 Dec 2026). WebKit cancels a tap when the page
+// visibly changes while it is being made, also through short timers set during it, so the wait is well past that.
+const TAP_EVENTS = ["touchend", "pointerup"] as const;
+/** After a tap ends: this long before the map starts, so the tap's own click comes first. */
+const TAP_START_MS = 1000;
 /** After the page's load event: this long, then the first idle moment. */
 const IDLE_START_MS = 5000;
 
@@ -116,13 +123,20 @@ function whenUsed(go: () => void): () => void {
     return () => {};
   }
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let afterTap: ReturnType<typeof setTimeout> | undefined;
   let idle: number | undefined;
   const off = () => {
     USE_EVENTS.forEach((e) => window.removeEventListener(e, start, true));
+    TAP_EVENTS.forEach((e) => window.removeEventListener(e, tapped, true));
+    window.removeEventListener("scroll", start);
     window.removeEventListener("load", afterLoad);
     clearTimeout(timer);
+    clearTimeout(afterTap);
     if (idle !== undefined) window.cancelIdleCallback?.(idle);
   };
+  function tapped() {
+    if (afterTap === undefined) afterTap = setTimeout(start, TAP_START_MS);
+  }
   function start() {
     if (used) return;
     used = true;
@@ -136,6 +150,10 @@ function whenUsed(go: () => void): () => void {
     }, IDLE_START_MS);
   }
   USE_EVENTS.forEach((e) => window.addEventListener(e, start, { capture: true, passive: true }));
+  TAP_EVENTS.forEach((e) => window.addEventListener(e, tapped, { capture: true, passive: true }));
+  // Only the page's own scroll: caught on the way down, the home's strips that the page scrolls sideways by
+  // itself started the map half a second after every load with a saved start, under the first tap too.
+  window.addEventListener("scroll", start, { passive: true });
   if (document.readyState === "complete") afterLoad();
   else window.addEventListener("load", afterLoad, { once: true });
   return off;

@@ -503,6 +503,36 @@ const CHECKS = [
       const uniq = [...new Set(bad)];
       return { ok: !uniq.length, detail: uniq.length ? uniq.slice(0, 8).join("; ") : "all 44 px or more" };
     },
+  },  {
+    id: "R22",
+    said: "24 Dec 2026 (iPhone app and web): after loading or refreshing, the first tap shows the button pressed but does nothing.",
+    title: "Phone home: the first tap does its job and the map waits until the tap is over",
+    async run() {
+      // The phone home starts its map on first use. Started inside the tap, iPhone Safari dropped the tap (WebKit
+      // cancels a tap when the page changes under it). A desktop browser can't show the drop, so this checks the cause:
+      // no map is being made right after the tap, the tap worked, and the map still comes a moment later.
+      // The map also starts on its own a few seconds after the page goes quiet; a slow load can get there first, so try again.
+      let detail = "map already there before the first tap, three times";
+      for (let round = 0; round < 3; round++) {
+        const v = await open("/", { vp: PHONE, wait: 1500 });
+        const kids = v.page.locator("button[aria-pressed]:visible").filter({ hasText: /deťmi/ }).first();
+        const canvas = () => v.page.evaluate(() => !!document.querySelector(".maplibregl-canvas"));
+        if (await canvas()) {
+          await v.close();
+          continue;
+        }
+        await kids.tap();
+        await v.page.waitForTimeout(300);
+        const during = await canvas();
+        const pressed = await kids.getAttribute("aria-pressed");
+        await v.page.waitForTimeout(4000);
+        const after = await canvas();
+        await v.close();
+        detail = `${pressed === "true" ? "tap worked" : "TAP IGNORED"}; map ${during ? "STARTED DURING THE TAP" : "waited"}; ${after ? "map came after" : "MAP NEVER CAME"}`;
+        return { ok: !during && pressed === "true" && after, detail };
+      }
+      return { ok: false, detail };
+    },
   },
 ];
 

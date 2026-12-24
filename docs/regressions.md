@@ -40,6 +40,7 @@ script, ~~struck through~~ here) instead of bending it.
 | R19 | 23 Dec 2026 (React key warning), 22 Oct (buggy first visit) | No script errors or React warnings on 9 page loads |
 | R20 🟡 | 23 Dec 2026 16:59: computer steps fit the screen, scroll only for long lists | Steps 1-4 at 1366x860 don't scroll (soft: a long list may) |
 | R21 | 16 Dec 2026: 44 px tap targets | Phone step pages: Späť, Ďalej and the round back button are 44 px or more (the step bar's dots and the "Ešte N nižšie" pill were Peter's own smaller picks) |
+| R22 | 24 Dec 2026 (iPhone app and web): the first tap after a load or refresh does nothing | Phone home: the first tap works, the map starts only after the tap is over and still comes |
 | S01 | 29 Nov 2026: "link", NEVER "odkaz" | No "odkaz" anywhere in site text (3 pages fixed when this was added) |
 | ~~S02~~ | AGENTS.md: no green "stihnete" verdicts on saved plans | Retired 23 Dec 2026 before it ran: "Stihnete to za svetla" is right on the live planner; the rule is only about saved plans, which a text search can't tell apart |
 | S03 | positioning rule | The site never promises a "bezpečný výlet / túra / trasa" |
