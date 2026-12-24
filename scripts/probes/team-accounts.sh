@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
-# How many accounts are marked as team (counts only: the log is public).
-set -euo pipefail
-npx -y wrangler@4 d1 execute mountour-visits --remote --command "SELECT COUNT(*) AS accounts, SUM(team = 1) AS team, SUM(team = 1 AND pw IS NOT NULL) AS team_pw, SUM(team = 1 AND google IS NOT NULL) AS team_google FROM account"
+# Stats access (24 Dec 2026): the one team account today (Peter's) may see /statistiky. Counts only in the log.
+set -uo pipefail
+npx -y wrangler@4 d1 execute mountour-visits --remote --command "ALTER TABLE account ADD COLUMN stats INTEGER NOT NULL DEFAULT 0" || echo "column already there"
+set -e
+npx -y wrangler@4 d1 execute mountour-visits --remote --command "UPDATE account SET stats = 1 WHERE team = 1"
+npx -y wrangler@4 d1 execute mountour-visits --remote --command "SELECT SUM(stats = 1) AS stats, SUM(team = 1) AS team FROM account"
