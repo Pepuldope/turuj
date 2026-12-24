@@ -1,5 +1,6 @@
 "use client";
 
+import type { SavedRoute } from "@/lib/customSaved";
 import type { TripStop } from "@/lib/tripStops";
 import { useCallback, useSyncExternalStore } from "react";
 import type { Closure, LatLng } from "@/lib/types";
@@ -53,6 +54,8 @@ export interface SavedTrip {
   reviewed?: boolean;
   /** The walk itself, for the trail screen ("Začať výlet"); missing on trips saved before it existed. */
   trail?: SavedTrail;
+  /** A day planned on a custom route (Vlastná trasa): that route, so the card names it and Otvoriť picks it again. */
+  custom?: SavedRoute;
   /** The trail's GPX file address, so another device can make its offline copy; missing on trips saved before account sync. */
   gpx?: string | null;
   /** The trail's closure rules at save time, so the list can warn about a closed day offline; missing on trips saved before it existed. */

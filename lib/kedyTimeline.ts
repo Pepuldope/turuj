@@ -338,8 +338,8 @@ export interface KedyCard {
   best: boolean;
   /** Rain, snow or sleet in the walk: "when" is the span ("8:00–10:00"), atStart when it begins with the walk. */
   wet: { kind: WetKind; when: string; atStart: boolean } | null;
-  /** A storm or heavy rain: shown red. */
-  storm: boolean;
+  /** A storm, heavy rain or heavy snow in the walk (the first one the forecast warns of): shown red. Null when none. */
+  storm: "thunder" | "heavyrain" | "heavysnow" | null;
   /** The forecast covers the walk (else no "sucho"). */
   known: boolean;
   /** The walk ends after sunset. */
@@ -397,7 +397,7 @@ export function describeCandidate(input: KedyCardInput, c: KedyCandidate, select
   const w = windowFor(plan, c.date, c.start);
   const sun = c.date === date ? { sunrise: plan.sunrise, sunset: plan.sunset } : input.sunFor(c.date);
   const report = forecast.below ? tripWeatherReport(forecast.below, forecast.above, w.start, w.end, { from: w.start, to: w.end }) : null;
-  const storm = !!forecast.below && !!report && weatherNotes(forecast.below, forecast.above, w.start, w.end).some((n) => n.strong);
+  const storm = (forecast.below && report ? weatherNotes(forecast.below, forecast.above, w.start, w.end).find((n) => n.strong)?.danger : null) ?? null;
   const wet = report?.wet
     ? {
         kind: (report.wet.snow ? "snow" : report.wet.sleet ? "sleet" : "rain") as WetKind,

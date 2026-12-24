@@ -35,8 +35,8 @@ const SLUG = /^[a-z0-9][a-z0-9-]{0,119}$/;
 const PLAN_KEY = /^[a-z0-9][a-z0-9-]{0,119}(--[0-9a-z]{1,12})?$/;
 // The key of a visit holds the route walked, which can be "<slug>/okruh" for a loop.
 const VISIT_KEY = /^[pm]:[A-Za-z0-9:_/-]{1,160}$/;
-/** The route of a visit: a trip's own slug, or that slug and "/okruh" for the loop. Empty when the visitor did not know which route it was. */
-const ROUTE = /^[a-z0-9][a-z0-9-]{0,119}(\/okruh)?$/;
+/** The route of a visit: a trip's own slug, or that slug and "/okruh" for the loop ("/vlastna": a custom route there). Empty when the visitor did not know which route it was. */
+const ROUTE = /^[a-z0-9][a-z0-9-]{0,119}(\/okruh|\/vlastna)?$/;
 /** The day of a visit: a full day, a year, a year and season (sp, su, au, wi), or empty when not known. */
 export const VISIT_DATE = /^(\d{4}(-(\d{2}-\d{2}|sp|su|au|wi))?)?$/;
 /** Plan fields that describe one device only (offline copy, evening reminder, forecast copy). */

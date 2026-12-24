@@ -125,16 +125,32 @@ function meetingAt(date: string, hhmm: string): Date {
   return zonedDate(y, mo, d, h, mi);
 }
 
-export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
+export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
   const { start } = useUserLocation();
   const { today, update, withKids } = useTripSettings();
   const t = useT();
   const lang = useLang();
-  const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, pickStop, stopChoice, stopTotals, stopsPending, setWalking } = useTripAccess();
+  const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, pickStop, stopChoice, stopTotals, stopsPending, setWalking, custom } = useTripAccess();
   // The walk from the parking (by car) or the stop (by train/bus) to the trail and back belongs to the day,
   // with or without a start: the walk back to the car must fit the light too. Parked up the trail, the
   // stretch below is skipped both ways.
   const baseHikeMin = onFoot.min;
+  // A custom route walks its own way: the main route's profile (goal time, stay at the goal, lunch spot, places
+  // passed) would place things on a path the walk doesn't take, so the day goes without one (review 23 Dec 2026).
+  // With its heights saved, the custom route gets a profile of its own: its own goal (the trip's goal when it passes it,
+  // else its best-known place) and no marking colours. Without them (older saves), no profile.
+  const customProfile = useMemo<TripProfile | null>(() => {
+    if (!custom?.ele || custom.ele.length < 2) return null;
+    const points = custom.ele.map(([at, ele]) => ({ ele, at, colour: null }));
+    const share = custom.goalShare ?? (custom.closed ? 0.5 : 1);
+    let goalIndex = 0;
+    points.forEach((p, i) => {
+      if (Math.abs(p.at - share) < Math.abs(points[goalIndex].at - share)) goalIndex = i;
+    });
+    const own = custom.goalName === undefined || custom.goalName === trip.name;
+    return { points, goalIndex, goalName: custom.goalName ?? trip.name, goalKind: own ? (routeProfile?.goalKind ?? "ine") : "ine", loop: custom.closed };
+  }, [custom, routeProfile?.goalKind, trip.name]);
+  const fullProfile = custom ? customProfile : routeProfile;
   // The walk to the trail comes first and last, so the goal time counts it too.
   const walkProfile = useMemo(() => {
     const trail = fullProfile && skip ? trimProfile(fullProfile, skip.skip_out, skip.skip_back) : fullProfile;
@@ -162,7 +178,8 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   const goalKind = fullProfile?.goalKind ?? null;
   const stayDefault = goalKind ? goalStayDefault(goalKind, goal?.name) : null;
   const goalStay = useGoalStay(trip.slug, stayDefault?.min ?? 0);
-  const stayMin = goalKind ? goalStay.min : 0;
+  // A custom route stays at the goal only when it is the trip's own goal (a picked café isn't a summit to look round).
+  const stayMin = goalKind && (!custom || customProfile?.goalName === trip.name) ? goalStay.min : 0;
   const tripPlan = useTripPlan(sun, rideTo, baseHikeMin, transitAccess, trip.slug, walking ? walkThere : null, stayMin);
   const { plan, date, time, driveMin, roadMin, driveApprox, driveStatus } = tripPlan;
   // A railway station by the trail shows the train sign; the ride itself is an estimate either way (no own timetable).
@@ -270,7 +287,40 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
   );
 
   // One save for the page: the save block of the day card and the box of a friend's shared plan both use it.
-  const saving = useTripSave({ slug: trip.slug, place, route, name: trip.name, gpxUrl, bbox, sun, tripPlan, profile, trail, closures, weather });
+  // A day on a custom route (Peter 23 Dec 2026): saved as a trip with that route's own line, so it sits with the
+  // other trips and the trail screen walks it; no height profile is kept for it (the sun dial goes without).
+  const customTrail = useMemo<SavedTrail | undefined>(() => {
+    if (!custom?.line?.length) return undefined;
+    const line = custom.line;
+    const lons = line.map((p) => p[0]);
+    const lats = line.map((p) => p[1]);
+    return {
+      path: line.map(([lon, lat]) => [lon, lat, null]),
+      marking_runs: [],
+      turnaround_index: !custom.closed ? line.length - 1 : custom.goalAt !== undefined && custom.goalAt < line.length ? custom.goalAt : Math.floor((line.length - 1) / 2),
+      route: "okruh",
+      // One way by car: the walk back to the car is counted in, so the trail screen's "be at the goal by" (the end of
+      // the line) leaves time for it, on the safe side.
+      duration_min: custom.min + (custom.closed || custom.mode !== "car" ? 0 : (custom.backMin ?? 0)),
+      goal: custom.goalName ?? custom.names?.[0] ?? trip.name,
+      bbox: { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } },
+    };
+  }, [custom, trip.name]);
+  const saving = useTripSave({
+    slug: trip.slug,
+    place,
+    route: custom ? `${trip.slug}/vlastna` : route,
+    name: trip.name,
+    gpxUrl,
+    bbox,
+    sun,
+    tripPlan,
+    profile,
+    trail: custom ? customTrail : trail,
+    custom,
+    closures,
+    weather,
+  });
 
   // A shared link opens the sender's day, kids pace and parking or stop (once, then it's ours to change).
   // Friends leave from different places, so it brings a meeting time where the walk starts and this
@@ -457,7 +507,7 @@ export function TripPlanner({ sun, goal, profile: fullProfile, gpxUrl, gpxAction
           · <span className="font-data whitespace-nowrap">{formatKm(onFoot.m, lang)}</span> · <span className="font-data whitespace-nowrap">+{onFoot.ascentM} m</span>
         </>
       ),
-      sub: [routeChoice ? routeName : null, withKids ? t("s deťmi") : null].filter(Boolean).join(" · ") || undefined,
+      sub: [custom ? t("Vlastná trasa") : routeChoice ? routeName : null, withKids ? t("s deťmi") : null].filter(Boolean).join(" · ") || undefined,
       step: routeChoice ? "route" : undefined,
     },
     {

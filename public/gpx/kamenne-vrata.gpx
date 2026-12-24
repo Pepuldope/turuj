@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Kamenné vráta</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Kamenné vráta</name><desc>kamenne-vrata</desc><trkseg>
+  <metadata><name>Kamenné vráta (Omšenie)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Kamenné vráta (Omšenie)</name><desc>kamenne-vrata</desc><trkseg>
     <trkpt lat="48.912797" lon="18.207063"><ele>439</ele></trkpt>
     <trkpt lat="48.912847" lon="18.207639"><ele>444</ele></trkpt>
     <trkpt lat="48.912916" lon="18.207808"><ele>446</ele></trkpt>
@@ -194,7 +194,7 @@
     <trkpt lat="48.912734" lon="18.207066"><ele>438</ele></trkpt>
     <trkpt lat="48.912797" lon="18.207063"><ele>439</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Kamenné vráta</name><desc>kamenne-vrata-omsenie</desc><trkseg>
+  <trk><name>Kamenné vráta (Omšenie)</name><desc>kamenne-vrata-omsenie</desc><trkseg>
     <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
     <trkpt lat="48.901682" lon="18.227384"><ele>327</ele></trkpt>
     <trkpt lat="48.901802" lon="18.227816"><ele>329</ele></trkpt>
@@ -303,7 +303,7 @@
     <trkpt lat="48.901682" lon="18.227384"><ele>327</ele></trkpt>
     <trkpt lat="48.901652" lon="18.227006"><ele>326</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Kamenné vráta</name><desc>kamenne-vrata-trencianske-teplice-ina-cesta</desc><trkseg>
+  <trk><name>Kamenné vráta (Omšenie)</name><desc>kamenne-vrata-trencianske-teplice-ina-cesta</desc><trkseg>
     <trkpt lat="48.905514" lon="18.188019"><ele>320</ele></trkpt>
     <trkpt lat="48.905545" lon="18.188394"><ele>322</ele></trkpt>
     <trkpt lat="48.905605" lon="18.188578"><ele>319</ele></trkpt>
