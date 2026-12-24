@@ -30,6 +30,15 @@ interface Props {
 
 const ease = (f: number) => 1 - Math.pow(1 - f, 3);
 
+/** True when `el` sits in a box below the page that scrolls by itself (a results list, a sheet), or in a listbox or menu. */
+function scrollsInside(el: Element): boolean {
+  if (el.closest('[role="listbox"], [role="menu"]')) return true;
+  for (let box: Element | null = el; box && box !== document.body && box !== document.documentElement; box = box.parentElement) {
+    if (box.scrollHeight > box.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(box).overflowY)) return true;
+  }
+  return false;
+}
+
 /**
  * The header's sun, which doubles as pull-to-refresh on phones: pulling the
  * page down from the top shows the sky above the header, the sun rises to
@@ -133,6 +142,12 @@ export function SunPull({ season, width, height, sunX, sunY, sunXLg, sunYLg, mov
       if (state !== "idle" || !phone.matches || e.touches.length !== 1 || window.scrollY > 0) return;
       // Dialogs and the map handle their own drags.
       if (target?.closest('[role="dialog"], .maplibregl-map')) return;
+      // So do lists that scroll inside themselves (the search's results): pulling one back up reloaded the whole
+      // page (Peter, iPhone app, 23 Dec 2026: "random refresh" after searching for Sitno). And while a text field is
+      // being typed in, a drag is never meant as a reload.
+      if (target && scrollsInside(target)) return;
+      const typing = document.activeElement;
+      if (typing instanceof HTMLElement && typing.matches("input, textarea, select, [contenteditable]")) return;
       startY = e.touches[0].clientY;
     };
     const onMove = (e: TouchEvent) => {

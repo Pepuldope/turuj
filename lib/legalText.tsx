@@ -41,6 +41,15 @@ const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map
 
 export function LegalText({ text, blocks = {} }: { text: string; blocks?: Record<string, ReactNode> }) {
   const out: ReactNode[] = [];
+  // Several headings can start with the same word ("Čo je zatvorené", "Čo zostáva otvorené"): the first keeps the
+  // plain anchor (old links still land), the next get "-2", "-3", so no id is on the page twice.
+  const used = new Map<string, number>();
+  const uniqueAnchor = (heading: string) => {
+    const id = anchor(heading);
+    const n = (used.get(id) ?? 0) + 1;
+    used.set(id, n);
+    return n === 1 ? id : `${id}-${n}`;
+  };
   const parts = text.split(/\n\s*\n/);
   parts.forEach((raw, n) => {
     const part = raw.trim();
@@ -49,7 +58,7 @@ export function LegalText({ text, blocks = {} }: { text: string; blocks?: Record
     if (only && blocks[only[1]] !== undefined) return void out.push(<Fragment key={key}>{blocks[only[1]]}</Fragment>);
     const body = fillFacts(part);
     if (body.startsWith("#### ")) return void out.push(<h3 key={key} className="pt-1 font-semibold">{inline(body.slice(5), key)}</h3>);
-    if (body.startsWith("### ")) return void out.push(<h2 key={key} id={anchor(body.slice(4))}>{inline(body.slice(4), key)}</h2>);
+    if (body.startsWith("### ")) return void out.push(<h2 key={key} id={uniqueAnchor(body.slice(4))}>{inline(body.slice(4), key)}</h2>);
     const lines = body.split("\n");
     if (lines.every((l) => l.startsWith("|"))) {
       const [head, , ...rows] = lines;

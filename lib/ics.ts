@@ -28,6 +28,16 @@ export interface IcsTrip {
 
 const enc = new TextEncoder();
 
+/**
+ * When the calendar event ends: back home (the end of the day's last leg), like the page's "doma"; without a ride, the
+ * end of the walk. The event starts at the departure, so ending it at the end of the walk left the drive back out
+ * (night test 22 Dec 2026: 08:00 to 13:00 for a day that ends at home at 15:30).
+ */
+export function dayEndMs(plan: { hikeEnd: Date; segments: { end: Date }[] }): number {
+  const last = plan.segments[plan.segments.length - 1]?.end ?? plan.hikeEnd;
+  return Math.max(last.getTime(), plan.hikeEnd.getTime());
+}
+
 /** Text values: backslash, semicolon, comma and line breaks escaped (RFC 5545 3.3.11). */
 export function icsEscape(s: string): string {
   return s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");

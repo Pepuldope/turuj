@@ -68,7 +68,7 @@ def read(path):
     for n in fp:
         t = dict(n.tags)
         mode = osm_mod.stop_mode(t)
-        name = (t.get("name") or "").strip()
+        name = osm_mod.tidy_name((t.get("name") or "").strip())
         if not mode or not name:
             continue
         stops.append(dict(name=name, mode=mode, lat=n.location.lat, lon=n.location.lon, lines=lines.get(n.id, set())))

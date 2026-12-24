@@ -61,14 +61,14 @@ export function StopOptions() {
       {options.length === 0 && <p className="text-sm">{t("Pri trase sme nenašli zastávku vlaku ani autobusu.")}</p>}
       {timed && <p className="text-xs text-[var(--muted)]">{t("Čas od vášho štartu po začiatok túry, najrýchlejšie prvé. ~ je odhad.")}</p>}
       {options.length > 0 && (
-        <ul className="-mt-1.5 flex flex-col" role="radiogroup" aria-label={t("Zastávka")}>
+        <div className="-mt-1.5 flex flex-col" role="radiogroup" aria-label={t("Zastávka")}>
           {options.map((s, i) => {
             const selected = i === stopChoice;
             const row = pinRow(`ts-${s.id}`);
             const total = stopTotals[i];
             return (
               // The extra rows roll out under "Zobraziť ďalšie" (Peter, 17 Nov); the gap above a row is inside the reveal.
-              <Reveal as="li" key={s.id} open={rows.includes(i)}>
+              <Reveal key={s.id} open={rows.includes(i)}>
                 <div className="pt-1.5">
                 <button
                   {...row.handlers}
@@ -104,7 +104,7 @@ export function StopOptions() {
               </Reveal>
             );
           })}
-        </ul>
+        </div>
       )}
       <ShowMore kind="stops" hidden={options.length - rows.length} open={all} onToggle={() => setAll((v) => !v)} />
     </div>

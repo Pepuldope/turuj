@@ -36,6 +36,12 @@ const ZOOM_MIN_H = 6;
 const LENS_WALK = 0.66;
 /** A short trip's dial shows at least this many hours. */
 const LENS_MIN_H = 1.5;
+/**
+ * A walk that starts at least this far above its lowest point (down to a waterfall, a gorge, a hut below a ridge
+ * road) stands its start on the horizon and dips into a valley below it (Peter, 23 Dec 2026): drawn from the lowest
+ * point up, it showed a sheer wall where the car stopped.
+ */
+const DIP_MIN_M = 100;
 /** A trip window wider than this share of the whole day shows the whole day. */
 const ZOOM_UNDER = 0.7;
 /** How long "Play" takes to run through the whole day, ms. */
@@ -219,12 +225,15 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
     const mx = Math.max(...eles);
     // Capped so the walker on a summit stays below the sun at its highest, not inside its glow.
     const rise = Math.max(26, Math.min(84, ((mx - mn) / 1300) * 104));
+    // The horizon is the start's height when the walk goes down first, else the walk's lowest point.
+    const base = profile && points[0].ele - mn >= DIP_MIN_M ? points[0].ele : mn;
+    const dip = ((base - mn) / (mx - mn || 1)) * rise;
     const walk: WalkPoint[] = points.map((p) => {
       const t = hs + p.at * (he - hs);
       return {
         t,
         x: x(t),
-        y: HOR - ((p.ele - mn) / (mx - mn || 1)) * rise,
+        y: HOR - ((p.ele - base) / (mx - mn || 1)) * rise,
         ele: p.ele,
         colour: p.colour ? MARKING_COLOR[p.colour] : UNMARKED,
       };
@@ -266,6 +275,15 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
       `M${walk[0].x.toFixed(1)},${HOR}` +
       walk.map((p) => `L${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("") +
       `L${walk[walk.length - 1].x.toFixed(1)},${HOR}Z`;
+    // Below the horizon: the valley the walk dips into, and the ground's front edge following it down.
+    const valley = dip ? hill : null;
+    const bank = dip
+      ? "M" +
+        walk.map((p) => `${p.x.toFixed(1)},${Math.max(HOR, p.y).toFixed(1)}`).join("L") +
+        "L" +
+        [...walk].reverse().map((p) => `${p.x.toFixed(1)},${(Math.max(HOR, p.y) + 9).toFixed(1)}`).join("L") +
+        "Z"
+      : null;
 
     // The ruler: whole hours; with the lens a tick every quarter hour along the walk, a label every half
     // hour, and the departure and home times at the edges.
@@ -344,7 +362,7 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
     // The flag stands in the middle of the time spent at the goal (C190), not at its start (Peter, 17 Nov).
     const goalStay = pauses.find((pa) => pa.goal);
     const flag = goalStay ? { x: goalStay.x, y: goalStay.y } : { x: walk[goalIndex].x, y: walk[goalIndex].y };
-    return { lo, hi, x, tAt, y, arcX, sunY, walk, pauses, sky, flag, goal: walk[goalIndex], goalT: walk[goalIndex].t, arc, dash, ridge, hill, ticks, breaks, season, deco, capY, capEdge };
+    return { lo, hi, x, tAt, y, arcX, sunY, walk, pauses, sky, flag, goal: walk[goalIndex], goalT: walk[goalIndex].t, arc, dash, ridge, hill, valley, bank, dip, ticks, breaks, season, deco, capY, capEdge };
   }, [first, home, hs, he, sunrise, sunset, dusk, plan.dawn, profile, sun.lat, sun.lon, weather]);
   const land = LAND[scene.season];
   const sunR = 8.5 * land.sunScale;
@@ -588,6 +606,8 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const skyId = `sunarc-sky-${uid}`;
   const capId = `sunarc-cap-${uid}`;
+  // The time ruler sits lower when the walk dips into a valley below the horizon.
+  const ruler = RULER + scene.dip;
   const label = (x: number) => Math.max(34, Math.min(W - 34, x));
   const ground = "Figtree, system-ui, sans-serif";
 
@@ -600,7 +620,7 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
       <div className="relative">
       <svg
         ref={svgRef}
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={`0 0 ${W} ${H + scene.dip}`}
         className="block h-auto w-full cursor-ew-resize touch-pan-y"
         // A slider for keyboards and screen readers: arrows move through the day, the time and what happens are read out.
         role="slider"
@@ -642,10 +662,23 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
         <clipPath id={capId}>
           <path d={scene.capEdge} />
         </clipPath>
-        <path d={scene.hill} fill={land.hill} />
-        {(scene.season === "zima" || scene.season === "jar") && <path d={scene.hill} fill="#fff" clipPath={`url(#${capId})`} />}
-        <rect x={0} y={HOR} width={W} height={H - HOR} fill="var(--card-bg)" />
+        <clipPath id={`${capId}-up`}>
+          <rect x={0} y={0} width={W} height={HOR} />
+        </clipPath>
+        <path d={scene.hill} fill={land.hill} clipPath={`url(#${capId}-up)`} />
+        {(scene.season === "zima" || scene.season === "jar") && (
+          <g clipPath={`url(#${capId}-up)`}>
+            <path d={scene.hill} fill="#fff" clipPath={`url(#${capId})`} />
+          </g>
+        )}
+        <rect x={0} y={HOR} width={W} height={H + scene.dip - HOR} fill="var(--card-bg)" />
         <rect x={0} y={HOR} width={W} height={9} fill={land.front} />
+        {scene.valley && scene.bank && (
+          <>
+            <path d={scene.valley} fill={skyBottom} opacity={0.75} />
+            <path d={scene.bank} fill={land.front} />
+          </>
+        )}
         <g dangerouslySetInnerHTML={{ __html: scene.deco }} />
 
         {hasDrive &&
@@ -730,7 +763,7 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
         })}
 
         {/* The moment shown: a slim line from the sky down to the hour ruler. */}
-        <line x1={sx} x2={sx} y1={4} y2={RULER} stroke={INK} strokeWidth={1} opacity={0.45} />
+        <line x1={sx} x2={sx} y1={4} y2={ruler} stroke={INK} strokeWidth={1} opacity={0.45} />
         <path d={scene.arc} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.75} />
         <path d={scene.arc} fill="none" stroke="#e08a00" strokeWidth={1.7} strokeDasharray={`${scene.dash.toFixed(2)} ${scene.dash.toFixed(2)}`} strokeLinecap="round" />
         <g transform={`translate(${sx} ${sy})`} opacity={alt > -1 ? sunShows : 0}>
@@ -795,16 +828,16 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
           </g>
         ))}
 
-        <line x1={PAD} x2={W - PAD} y1={RULER} y2={RULER} stroke="var(--muted)" strokeWidth={0.8} opacity={0.6} />
+        <line x1={PAD} x2={W - PAD} y1={ruler} y2={ruler} stroke="var(--muted)" strokeWidth={0.8} opacity={0.6} />
         {scene.ticks.map((tk) => {
           const x = scene.x(tk.t);
           return (
             <g key={tk.t}>
-              <line x1={x} x2={x} y1={RULER} y2={RULER + (tk.major ? 5 : 3)} stroke="var(--muted)" />
+              <line x1={x} x2={x} y1={ruler} y2={ruler + (tk.major ? 5 : 3)} stroke="var(--muted)" />
               {tk.text && (
                 <text
                   x={x}
-                  y={RULER + 17}
+                  y={ruler + 17}
                   textAnchor={x > W - 22 ? "end" : x < 22 ? "start" : "middle"}
                   fontSize={12}
                   fontWeight={tk.bold ? 700 : 600}
@@ -818,7 +851,7 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
           );
         })}
         {scene.breaks.map((bx) => (
-          <path key={bx} d={`M${bx - 4},${RULER + 4}l4,-8M${bx},${RULER + 4}l4,-8`} fill="none" stroke="var(--muted)" strokeWidth={1.3} />
+          <path key={bx} d={`M${bx - 4},${ruler + 4}l4,-8M${bx},${ruler + 4}l4,-8`} fill="none" stroke="var(--muted)" strokeWidth={1.3} />
         ))}
 
         {/* Who is where: the car on the road, the walker on the trail (the place's pin at a stop), a dot at home. */}

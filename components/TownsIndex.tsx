@@ -31,7 +31,6 @@ export async function TownsIndex({ lang }: { lang: Lang }) {
   const big = towns.filter((t) => BIG_TOWNS.includes(t.id));
   const rest = towns.filter((t) => !BIG_TOWNS.includes(t.id));
   const letters = byLetter(rest);
-  const most = Math.max(1, ...rest.map((t) => t.hour));
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 lg:max-w-4xl lg:gap-8 lg:px-6">
       <div className="flex items-center justify-between gap-3">
@@ -96,23 +95,43 @@ export async function TownsIndex({ lang }: { lang: Lang }) {
             </a>
           ))}
         </nav>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           {letters.map((g) => (
-            <div key={g.letter} id={`mesta-${g.anchor}`} className="flex scroll-mt-20 flex-col gap-1">
+            <div key={g.letter} id={`mesta-${g.anchor}`} className="flex scroll-mt-20 flex-col gap-1.5">
               <h3 className="font-data text-[15px] tracking-wider text-[var(--accent)]">{g.letter}</h3>
-              <ul className="grid overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-flow-row-dense grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                 {g.towns.map((t) => (
-                  <li key={t.id} className="-mt-px border-t border-[var(--segment-bg)] sm:-ml-px sm:border-l">
-                    <LangLink href={`/vylety-z/${t.id}`} className="group flex min-h-13 items-center gap-3 px-3.5 py-1.5 hover:bg-[var(--background)]">
-                      <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="text-[16px] leading-tight font-semibold group-hover:text-[var(--accent)]">{t.name}</span>
-                        {t.area && <span className="truncate text-[12px] text-[var(--muted)]">{t.area}</span>}
-                      </span>
-                      <span className="flex w-16 shrink-0 flex-col items-end gap-1" title={tripsCount(t.hour, lang)}>
-                        <span className="font-data text-[18px] leading-none">{t.hour}</span>
-                        <span aria-hidden className="block h-1.5 w-16 overflow-hidden rounded-full bg-[var(--accent-soft)]">
-                          <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${Math.max(6, Math.round((100 * t.hour) / most))}%` }} />
+                  <li key={t.id} className={t.photo ? "row-span-2" : ""}>
+                    <LangLink
+                      href={`/vylety-z/${t.id}`}
+                      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)] hover:border-[var(--accent)]"
+                    >
+                      {t.photo && (
+                        <span className="relative block min-h-24 flex-1 overflow-hidden bg-[var(--accent-soft)]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={t.photo.photo.url}
+                            alt=""
+                            width={t.photo.photo.w}
+                            height={t.photo.photo.h}
+                            loading="lazy"
+                            decoding="async"
+                            crossOrigin="anonymous"
+                            referrerPolicy="no-referrer"
+                            style={{ objectPosition: photoFocus(t.photo.photo.url) }}
+                            className="absolute inset-0 h-full w-full object-cover transition-transform group-hover:scale-105 motion-reduce:transition-none"
+                          />
+                          <span className="absolute bottom-1.5 left-1.5 max-w-[calc(100%-0.75rem)] truncate rounded-full bg-[#14233b]/85 px-2 py-0.5 text-[11px] font-semibold text-white">{t.photo.name}</span>
                         </span>
+                      )}
+                      <span className="flex min-h-13 flex-col justify-center px-3 py-1.5">
+                        <span className="flex items-baseline justify-between gap-2">
+                          <span className="text-[15px] leading-tight font-semibold group-hover:text-[var(--accent)]">{t.name}</span>
+                          <span className="font-data shrink-0 text-[13px] text-[var(--muted)]" title={tripsCount(t.hour, lang)}>
+                            {t.hour}
+                          </span>
+                        </span>
+                        {t.area && <span className="truncate text-[12px] text-[var(--muted)]">{t.area}</span>}
                       </span>
                     </LangLink>
                   </li>
@@ -122,7 +141,7 @@ export async function TownsIndex({ lang }: { lang: Lang }) {
           ))}
         </div>
       </section>
-      <PhotoCredits items={big.flatMap((t) => (t.photo ? [{ key: t.id, name: t.photo.name, photo: t.photo.photo }] : []))} lang={lang} />
+      <PhotoCredits items={towns.flatMap((t) => (t.photo ? [{ key: t.id, name: t.photo.name, photo: t.photo.photo }] : []))} lang={lang} />
       <SiteFooter wide />
     </main>
   );

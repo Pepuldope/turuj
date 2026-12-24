@@ -45,3 +45,22 @@ describe.each([
     expect(EN).not.toMatch(/\{\{(CONTROLLERS|DB_ACCESS|OPERATORS|OPERATORS_SHORT)\}\}/);
   });
 });
+
+// Night test 22 Dec 2026: /uzavery/tanap had id="co" three times ("Čo je zatvorené", "Čo zostáva otvorené"…).
+describe("LegalText heading anchors", () => {
+  it("are unique on the page; the first keeps the plain anchor", async () => {
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { LegalText } = await import("@/lib/legalText");
+    const { TANAP_CLOSURE_SK } = await import("@/content/uzavery-tanap");
+    const { TANAP_CLOSURE_EN } = await import("@/content/uzavery-tanap-en");
+    for (const text of [TANAP_CLOSURE_SK, TANAP_CLOSURE_EN, PRIVACY_SK, TERMS_SK]) {
+      const ids = [...renderToStaticMarkup(createElement(LegalText, { text })).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+    const html = renderToStaticMarkup(createElement(LegalText, { text: "### Čo je zatvorené\n\n### Čo zostáva otvorené\n\n### Výnimky" }));
+    expect(html).toContain('id="co"');
+    expect(html).toContain('id="co-2"');
+    expect(html).toContain('id="vynimky"');
+  });
+});

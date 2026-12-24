@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Ako Túruj funguje",
   description:
-    "Ako s Túruj naplánujete jednodňový výlet do hôr za 5 minút: výber túry, parkovanie, autobus či vlak, čas chôdze a kedy najneskôr vyraziť.",
+    "Ako s Túruj naplánujete jednodňový výlet do hôr: výber túry, parkovanie, autobus či vlak, čas chôdze a kedy najneskôr vyraziť.",
   path: "/ako-to-funguje",
 });
 

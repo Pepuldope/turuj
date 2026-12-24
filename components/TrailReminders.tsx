@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LangLink, useLang, useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
+import { APP_STORE_URL } from "@/lib/appStore";
+import { track } from "@/lib/analytics";
 import { SUNSET_LEAD_MIN, messageFor } from "@/lib/pushPlan";
 import type { ReminderKind } from "@/lib/pushPlan";
 import { cancelNativeReminders, nativeApp, setNativeReminders, walkGroup } from "@/lib/nativeApp";
@@ -200,10 +202,10 @@ export function TrailReminders({
       <div className={row}>
         <strong>{t("Pripomienky počas výletu")}</strong>
         <p className="text-[var(--muted)]">
-          {t("Na iPhone fungujú len v appke z plochy.")}{" "}
-          <LangLink href="/aplikacia" className="font-semibold text-[var(--accent)] underline">
+          {t("Na iPhone fungujú v appke Túruj z App Store.")}{" "}
+          <a href={APP_STORE_URL} onClick={() => track("app_store", { from: "reminders" })} className="font-semibold text-[var(--accent)] underline">
             {t("Získať appku")}
-          </LangLink>
+          </a>
         </p>
       </div>
     );

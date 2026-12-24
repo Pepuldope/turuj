@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Get the app",
-  description: "How to put Túruj on your iPhone or Android home screen: step by step, with pictures.",
+  description: "Túruj for iPhone, free on the App Store; on Android straight from the browser: step by step, with pictures.",
   path: "/aplikacia",
   lang: "en",
 });

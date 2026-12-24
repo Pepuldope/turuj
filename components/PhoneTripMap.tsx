@@ -32,6 +32,7 @@ export function PhoneTripMap({
   compact = false,
   joined = false,
   allColours = false,
+  still = false,
 }: {
   detail: TrailDetail;
   gpxUrl: string | null;
@@ -50,6 +51,8 @@ export function PhoneTripMap({
   joined?: boolean;
   /** Every route in its list colour (TripMap). */
   allColours?: boolean;
+  /** A picture only (the trip page's first map): no "Celá mapa" button. */
+  still?: boolean;
 }) {
   const [full, setFull] = useState(false);
   const t = useT();
@@ -84,15 +87,17 @@ export function PhoneTripMap({
     >
       <TripMap detail={detail} gpxUrl={gpxUrl} path={path} others={others} loop={loop} marks={marks} colour={colour} focus={focus} placeKey={placeKey} allColours={allColours} />
       {/* Top left: the map's zoom buttons sit top right. */}
-      <MapExpandButton
-        side="left"
-        small
-        full={full}
-        onClick={() => {
-          setFull((f) => !f);
-          setTab(false);
-        }}
-      />
+      {!still && (
+        <MapExpandButton
+          side="left"
+          small
+          full={full}
+          onClick={() => {
+            setFull((f) => !f);
+            setTab(false);
+          }}
+        />
+      )}
       {full && pois.length > 0 && (
         <div className="absolute inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-[6] flex flex-col items-start gap-2">
           {tab && (

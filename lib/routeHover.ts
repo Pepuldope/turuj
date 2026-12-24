@@ -45,3 +45,26 @@ export function useRouteStepOpen(): boolean | null {
     () => null
   );
 }
+
+// Whether the plan shows the trip's own page (not a step), so the big map on a computer draws every route in its colour
+// there, matching the colours listed under it (Peter's pick A, 23 Dec 2026). Null before the plan runs and on pages
+// without it: the trip's own page is what a computer shows first.
+let planInfo: boolean | null = null;
+const infoListeners = new Set<() => void>();
+
+export function setPlanInfo(on: boolean | null) {
+  if (on === planInfo) return;
+  planInfo = on;
+  for (const l of infoListeners) l();
+}
+
+export function usePlanInfo(): boolean | null {
+  return useSyncExternalStore(
+    (l) => {
+      infoListeners.add(l);
+      return () => infoListeners.delete(l);
+    },
+    () => planInfo,
+    () => null
+  );
+}

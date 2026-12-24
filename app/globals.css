@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
+/* The hand cursor on everything you can click (Peter, 23 Dec 2026; regression check R14). Tailwind 4 gives
+   buttons the arrow; in the base layer, so a `cursor-*` class on one element still wins. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="switch"],
+  [role="tab"],
+  summary,
+  label:has(> input[type="checkbox"], > input[type="radio"]) {
+    cursor: pointer;
+  }
+}
+
 /* Brand tokens v2 "Jasný deň" (Feel Lab, 2026-10-11; strategy/12-feel/).
    Light and sky-blue instead of night blue on paper: the sky and the season
    carry the mood, colour is kept for things that mean something (goal kinds
@@ -1338,9 +1351,16 @@ textarea::placeholder {
  * Phone plan pages (Peter, 16 Dec 2026, design PWcSG2AQc2niwvXaS1Qpw9): on a phone the plan is a set of pages, one
  * step each, between a fixed header with the step bar and a fixed Späť + Ďalej (components/PlanStep.tsx sets
  * data-plan-page on <html>, phones only). "info" is the trip's own page, the one search engines see; the steps follow.
- * Wide screens never get the attribute and keep the long page with the map beside it.
+ * Since 23 Dec 2026 computers get the pages too (Peter's picks A + A, design AGBpZnXXY1u8z43Lkj1RpY): the step column
+ * sits beside the big map, and the trip's own page is a wide page with the map as a card (the block after this one).
  */
 @media (max-width: 1023.98px) {
+  /* The site's bar stays on a computer: it floats over the map there, out of the step column's way. */
+  html[data-plan-page]:not([data-plan-page="info"]) [data-topbar] {
+    display: none !important;
+  }
+}
+@media all {
   html[data-plan-page] [data-trip-col] {
     padding-bottom: calc(var(--plan-foot-h, 80px) + 40px);
   }
@@ -1348,7 +1368,6 @@ textarea::placeholder {
   html[data-plan-page="info"] [data-plan-extra] {
     display: none;
   }
-  html[data-plan-page]:not([data-plan-page="info"]) [data-topbar],
   html[data-plan-page]:not([data-plan-page="info"]) [data-trip-col] > :not([data-plan-root]),
   html[data-plan-page]:not([data-plan-page="info"]) [data-plan-root] > :not(#vas-plan):not([data-plan-extra]):not([data-plan-intro]):not([data-plan-outro]),
   html[data-plan-page]:not([data-plan-page="info"]):not([data-plan-page="result"]) [data-plan-root] > [data-plan-intro],
@@ -1439,6 +1458,41 @@ textarea::placeholder {
   html[data-plan-page="result"] section[data-step] > button > span:last-child > span:last-child {
     display: none;
   }
+  /*
+   * Váš deň, Peter's picks of 22 Dec 2026 (design D28n8R2oKisnpM3P8P59pj): R2, the trip's facts in one card
+   * (components/DayFacts.tsx) instead of the step recaps; M2, the times on a line under the sun dial (DayTicks)
+   * instead of their own row, the legend inside the map's card, and no "Boli sme tu" offer here (the question
+   * after the trip day stays).
+   */
+  html[data-plan-page="result"] section[data-step],
+  html[data-plan-page="result"] [data-day-times],
+  html[data-plan-page="result"] [data-visit-offer] {
+    display: none !important;
+  }
+  /* The save row sits in the bottom bar here: no empty divider where it was. */
+  html[data-plan-page="result"] [data-save-wrap] {
+    border-top: 0;
+    padding-top: 0;
+  }
+  html[data-plan-page="result"] [data-day-facts],
+  html[data-plan-page="result"] [data-day-ticks] {
+    display: flex;
+  }
+  html[data-plan-page="result"] [data-day-card] {
+    gap: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--card-edge);
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    padding-bottom: 12px;
+  }
+  html[data-plan-page="result"] [data-day-card] > :first-child {
+    border: 0;
+    border-radius: 0;
+  }
+  html[data-plan-page="result"] [data-day-card] > :not(:first-child) {
+    padding-inline: 14px;
+  }
   [data-step-current] .pull-tab {
     display: flex;
   }
@@ -1483,7 +1537,261 @@ textarea::placeholder {
   }
 }
 
+/*
+ * Computers (Peter's picks A + A, 23 Dec 2026, design AGBpZnXXY1u8z43Lkj1RpY).
+ * Step pages: the phone's step column on the left (header with the step bar, Späť + Ďalej at the bottom, both fixed to
+ * the column, components/PlanStep.tsx PagedChrome), the big map filling the rest of the screen. The window scrolls the
+ * column, as on a phone, so the steps' scroll code is the phone's.
+ * The trip's own page (also before the plan has started in the browser, so the first frame doesn't jump): a wide page,
+ * the photo across the top, the text on the left, the map as a card on the right with "Naplánovať výlet" under it.
+ */
+@media (min-width: 64rem) {
+  :root {
+    --plan-col-w: 500px;
+  }
+  /* Peter, 23 Dec 2026: the steps stay roomy, only their options are a bit bigger and easier to read on a computer.
+     The whole step is drawn 6 % larger, so the phone's sizes keep their proportions (Peter's pick: the 500 px column stays). */
+  html[data-plan-page]:not([data-plan-page="info"]):not([data-plan-page="result"]) #vas-plan {
+    zoom: 1.06;
+  }
+  html[data-plan-page]:not([data-plan-page="info"]) main[data-trip-main] {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  html[data-plan-page]:not([data-plan-page="info"]) [data-trip-col] {
+    width: var(--plan-col-w);
+    max-width: none;
+    min-height: 100dvh;
+    overflow: visible;
+    margin: 0;
+    background: var(--background);
+    border-right: 1px solid var(--border);
+  }
+  html[data-plan-page]:not([data-plan-page="info"]) [data-map-pane] {
+    position: fixed;
+    inset: 0 0 0 var(--plan-col-w);
+    height: auto;
+  }
+
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) main[data-trip-main] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    column-gap: 28px;
+    width: 100%;
+    max-width: 1304px;
+    height: auto;
+    margin: 0 auto;
+    padding: 80px 32px 0;
+    box-sizing: border-box;
+    overflow: visible;
+    /* The page's colour out to both edges of the window, past the centred grid. */
+    box-shadow: 0 0 0 100vmax var(--page-sunk);
+    clip-path: inset(0 -100vmax);
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] {
+    display: contents;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > * {
+    grid-column: 1;
+    margin-bottom: 20px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header {
+    grid-column: 1 / -1;
+    min-height: 340px;
+    margin: 0 0 24px;
+    border-radius: 24px;
+  }
+  /* The back link leaves the photo: a pill above it on the left, level with the menu bar on the right and on the
+     page's left edge (Peter, 23 Dec 2026). The header no longer clips, so its pictures round their own corners. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header {
+    overflow: visible;
+    justify-content: flex-end;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header > :is(img, span, svg) {
+    clip-path: inset(0 round 24px);
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header > nav {
+    position: absolute;
+    top: -68px;
+    left: 0;
+    right: 0;
+    padding: 0;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header > nav > a:first-child {
+    min-height: 56px;
+    padding: 0 22px 0 16px;
+    gap: 6px;
+    font-size: 1rem;
+    border: 0;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-float);
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header h1 {
+    font-size: 4rem;
+  }
+  /* A long name (TripSheet gives it the smaller size on phones) stays on two lines at most. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header h1.text-\[1\.85rem\] {
+    font-size: 2.75rem;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > header > div:last-child {
+    padding: 0 32px 28px;
+  }
+  /* The footer gets a row of its own below the map card's rows, so the sticky card stops above it (Peter, 23 Dec 2026). */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > footer,
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > :last-child {
+    grid-column: 1 / -1;
+    grid-row: 40;
+  }
+  /* Peter, 23 Dec 2026 evening: two even halves under the photo. Left: the place's photos (at most two, filling the
+     width; one is smaller and centred), its text, Dobré vedieť. Right: one card with the map and "Naplánujte si výlet"
+     (routes + the page's only "Naplánovať výlet"), then the other trips and links. The left column spans the right's
+     two rows; the second row is flexible so the other trips sit right under the card. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) main[data-trip-main] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-root] {
+    display: block;
+    grid-column: 1;
+    grid-row: 2 / 4;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-root] > :not(:last-child) {
+    margin-bottom: 20px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-root] > [data-plan-starter] {
+    display: none;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-more] {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    grid-column: 2;
+    grid-row: 3;
+    min-width: 0;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-more] > * {
+    margin-top: 0;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > footer,
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-trip-col] > :last-child {
+    grid-row: 4;
+    margin-top: 20px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-sight-photos] {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-sight-photos] > figure {
+    flex: 1 1 0;
+    width: auto;
+    height: 220px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-sight-photos] > figure:only-child {
+    flex: 0 1 62%;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-sight-photos] > figure:nth-child(n + 3) {
+    display: none;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-pane] {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    position: static;
+    display: block;
+    margin-bottom: 20px;
+    height: auto;
+    border: 0;
+    background: none;
+    width: 100%;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-card] {
+    display: block;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-side-card] {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px 12px 20px;
+    border: 1px solid var(--card-edge);
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-card);
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-side-card] > [data-intro-start] {
+    display: block;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-side-card] > [data-plan-starter] {
+    display: flex;
+    padding: 0 8px;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-box] {
+    flex: none;
+    height: 340px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--card-edge);
+  }
+  /* The site's floating bar lines up with the page's right edge here, over the map card. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]):has(main[data-trip-main]) [data-topbar] {
+    right: max(32px, calc((100vw - 1304px) / 2 + 32px));
+  }
+  /* The card's map is a picture here (PlanStep makes it inert): no zoom or other map buttons on it. */
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-map-box] :is(button, .maplibregl-control-container) {
+    display: none;
+  }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) #vas-plan,
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-plan-extra] {
+    display: none;
+  }
+}
+
 @keyframes scroll-hint {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 3px; }
+}
+
+/* Custom route steps (Peter, 23 Dec 2026): on a phone the new step slides in from the side it comes from, like
+   turning a page; on a computer the opened step card rolls out under its head. Reduced motion: a short fade. */
+.cr-step {
+  animation: cr-step-next 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.cr-step[data-dir="back"] {
+  animation-name: cr-step-back;
+}
+@keyframes cr-step-next {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+@keyframes cr-step-back {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+@media (min-width: 64rem) {
+  .cr-step,
+  .cr-step[data-dir="back"] {
+    animation-name: cr-step-roll;
+    transform-origin: top;
+  }
+}
+@keyframes cr-step-roll {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr-step,
+  .cr-step[data-dir="back"] {
+    animation: reveal-fade 150ms ease-out;
+  }
 }

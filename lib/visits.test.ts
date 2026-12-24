@@ -100,6 +100,7 @@ describe("visits by hand, fixed and removed", () => {
   it("finds a place's visits, the latest first, also those that have no place yet", () => {
     expect(routeTrip("rysy/okruh")).toBe("rysy");
     expect(routeTrip("rysy")).toBe("rysy");
+    expect(routeTrip("rysy/vlastna")).toBe("rysy");
     let data = addHandVisit(empty, { slug: "krivan", route: "krivan-z-juhu", name: "Kriváň", date: "2024-su" }, "m:a", 1);
     data = addHandVisit(data, { slug: "krivan", route: "krivan", name: "Kriváň", date: "2026-08-15" }, "m:b", 2);
     data = addPlanVisit(data, { slug: "krivan-z-juhu", name: "Kriváň", date: "2025-07-01" }, 3); // no place

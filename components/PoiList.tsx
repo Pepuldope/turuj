@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { markAutoScroll } from "@/lib/motion";
 import { KindIcon } from "@/components/KindIcon";
 import { poiIcon, poiLabel } from "@/lib/food";
 import { focusOnMap } from "@/lib/mapFocus";
@@ -78,6 +79,50 @@ export function PoiList({
     const later = setTimeout(() => setListed(chosen), 400);
     return () => clearTimeout(later);
   }, [leavingCount, chosen]);
+  // A stop just added, from this list or from a pin on the map, goes into "Vybrané" at the top of the list: when that is
+  // above the screen, the page scrolls back up to it, so you see it was added (Peter, 23 Dec 2026).
+  const pickedBox = useRef<HTMLElement>(null);
+  const seenIds = useRef<Set<string> | null>(null);
+  const bornAt = useRef(0);
+  useEffect(() => {
+    bornAt.current = performance.now();
+  }, []);
+  const chosenKey = chosen.map((s) => s.id).join();
+  useEffect(() => {
+    const ids = new Set(chosenKey ? chosenKey.split(",") : []);
+    const before = seenIds.current;
+    seenIds.current = ids;
+    // The stops read from storage after the page loads are no pick.
+    if (!before || performance.now() - bornAt.current < 1500) return;
+    if (![...ids].some((id) => !before.has(id))) return;
+    // Once the list has settled (the new row moves up 400 ms after the pick and "Vybrané" opens), and once more after
+    // the glide, since the rows that move can shift the page under it.
+    const place = (smooth: boolean): boolean => {
+      const el = pickedBox.current;
+      if (!el || el.getClientRects().length === 0) return false;
+      const css = getComputedStyle(document.documentElement);
+      const head = parseFloat(css.getPropertyValue("--plan-head-h")) || 0;
+      // Under the phone's step map, which stays at the top of the screen.
+      const map = document.querySelector("[data-step-current] [data-step-map]")?.getBoundingClientRect();
+      const edge = Math.max(head, map && map.height > 0 ? map.bottom : 0) + 12;
+      const top = el.getBoundingClientRect().top;
+      // The first look moves only up to the list; the check after it also sets right a glide that went too far.
+      if (top >= edge - 4 && (smooth || top <= edge + 4)) return false;
+      markAutoScroll(smooth ? 800 : 150);
+      window.scrollTo({ top: Math.max(0, top + window.scrollY - edge), behavior: smooth ? "smooth" : "instant" });
+      return true;
+    };
+    const glide = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let fix: ReturnType<typeof setTimeout> | undefined;
+    const later = setTimeout(() => {
+      // Only a list that was scrolled up to is checked again.
+      if (place(glide)) fix = setTimeout(() => place(false), 900);
+    }, 450);
+    return () => {
+      clearTimeout(later);
+      clearTimeout(fix);
+    };
+  }, [chosenKey]);
   if (pois.length === 0 && stops.stops.length === 0 && withLeaving.length === 0) return null;
 
   const poiOf = (id: string) => pois.find((p) => p.id === id);
@@ -116,7 +161,7 @@ export function PoiList({
   return (
     <div className="flex flex-col gap-4">
       <Reveal open={chosen.length > 0} appear={touched} animate={touched}>
-        <section aria-label={t("Vybrané zastávky")} className="rounded-xl bg-[var(--accent-soft)] px-3 py-2">
+        <section ref={pickedBox} aria-label={t("Vybrané zastávky")} className="rounded-xl bg-[var(--accent-soft)] px-3 py-2">
           <p className="flex flex-wrap items-baseline justify-between gap-x-3 pb-1 text-sm">
             <span className="font-bold">{t("Vybrané · {n}", { n: stops.stops.length })}</span>
             <span className="text-[var(--muted)]">
