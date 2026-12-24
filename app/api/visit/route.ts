@@ -1,6 +1,6 @@
 import { refuseOnPreview } from "@/lib/previewGuard";
 import { fromOtherSite, overCallLimit } from "@/lib/routeGuard";
-import { clientIp, fromDataCentre, isBot, localDay, requestAsn, visitorHash } from "@/lib/visitDays";
+import { clientIp, fromDataCentre, fromIosApp, isBot, localDay, requestAsn, visitorHash } from "@/lib/visitDays";
 import { monthSalt, recordVisitDay } from "@/lib/visitStore";
 
 // Records "this visitor came today" (one row per visitor per day) so
@@ -33,7 +33,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const day = localDay(new Date());
     const salt = await monthSalt(day.slice(0, 7));
-    if (salt) await recordVisitDay(await visitorHash(salt, day, ip, userAgent), day, new URL(request.url).searchParams.get("used") === "1");
+    if (salt) await recordVisitDay(await visitorHash(salt, day, ip, userAgent), day, new URL(request.url).searchParams.get("used") === "1", fromIosApp(userAgent));
   } catch (err) {
     console.warn("[visit] not recorded:", err);
   }

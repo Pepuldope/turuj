@@ -1513,6 +1513,8 @@ export const EN: Record<string, string> = {
   "Každá návšteva sa počíta raz (do 8. 11. 2026 sa počítalo každé načítanie stránky).": "Each visit counts once (until 8 Nov 2026 every page load counted).",
   "Ktorý deň si vybrali": "Which day they picked",
   "Posledných 14 dní": "The last 14 days",
+  "iPhone appka": "iPhone app",
+  "Tí istí ľudia a akcie ako vyššie, ale len v appke Túruj pre iPhone (počíta sa od 24. 12. 2026). V číslach vyššie sú tiež. Kto má appku aj prehliadač, počíta sa ako dvaja.": "The same people and actions as above, but only in the Túruj iPhone app (counted from 24 Dec 2026). They are in the numbers above too. Someone using both the app and a browser counts as two.",
   "Počty po dňoch, na porovnanie pred zmenou stránky a po nej. Dni bez jedinej akcie chýbajú.": "Counts per day, to compare before and after a change to the site. Days without a single action are left out.",
   "Deň": "Day",
   "Hľadanie": "Search",

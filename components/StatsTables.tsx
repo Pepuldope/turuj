@@ -33,6 +33,9 @@ const DAY_PICK: [string, string][] = [
   ["iny", "Iný deň"],
 ];
 
+/** The first month with iPhone app counts (the app came out on 24 Dec 2026). */
+const APP_FROM = "2026-12";
+
 /** Tables with many columns: inside a sideways-scrolling box on a phone, with a gap between columns. */
 const WIDE_TABLE = "w-full text-left text-sm [&_td]:pr-3 [&_th]:pr-3 [&_th]:align-bottom";
 
@@ -97,6 +100,47 @@ export function StatsTables() {
         </table>
       )}
       <p className="text-sm opacity-70">{t("Počítame len prehliadače, v ktorých človek klikol, ťukol, posunul stránku alebo pohol myšou, a nie roboty ani cloudové servery (od 15. 12. 2026). 14. 12. 2026 prišlo asi 5 100 automatických „návštev“ za jeden deň: z decembra sú vyradené.")}</p>
+      {rows && rows.some((r) => r.month >= APP_FROM) && (
+        <>
+          <h2>{t("iPhone appka")}</h2>
+          <p className="text-sm">{t("Tí istí ľudia a akcie ako vyššie, ale len v appke Túruj pre iPhone (počíta sa od 24. 12. 2026). V číslach vyššie sú tiež. Kto má appku aj prehliadač, počíta sa ako dvaja.")}</p>
+          <div className="overflow-x-auto">
+            <table className={WIDE_TABLE}>
+              <thead>
+                <tr className="border-b border-[var(--border)]">
+                  <th className="py-2">{t("Mesiac")}</th>
+                  <th>{t("Ľudia")}</th>
+                  <th>{t("2+ dni")}</th>
+                  <th>{t("4+ dni")}</th>
+                  <th>{t("Otvorené výlety")}</th>
+                  <th>{t("Naplánované")}</th>
+                  <th>{t("Uložené")}</th>
+                  <th>{t("Začaté výlety")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows
+                  .filter((r) => r.month >= APP_FROM)
+                  .map((r) => {
+                    const app = events?.find((e) => e.month === r.month)?.app ?? {};
+                    return (
+                      <tr key={r.month} className="border-b border-[var(--border)]">
+                        <td className="py-2">{r.month}</td>
+                        <td className="font-semibold">{r.app_visitors ?? 0}</td>
+                        <td>{r.app_visitors_2plus_days ?? 0}</td>
+                        <td className="font-semibold">{r.app_visitors_4plus_days ?? 0}</td>
+                        <td>{app.trip_open ?? 0}</td>
+                        <td className="font-semibold">{app.plan_commit ?? 0}</td>
+                        <td>{app.trip_saved ?? 0}</td>
+                        <td>{app.on_trail ?? 0}</td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
       {events && events.length > 0 && (
         <>
           <h2>{t("Plány")}</h2>
