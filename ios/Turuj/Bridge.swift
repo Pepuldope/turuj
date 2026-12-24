@@ -29,16 +29,23 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// with the way ahead: the next change of trail marking and the next stops. Off until tested on a real walk; it needs
     /// recordingOn too, because only a recording app gets GPS with the phone locked.
     static let liveActivityOn = walkTest
+    /// Saving a finished walk to Apple Health (HealthExport). Off until the HealthKit capability is on for sk.turuj.ios in
+    /// Webikon's account and the HealthKit keys are in Turuj.entitlements (ios/HEALTH.md). Needs recording, so it is off while that is.
+    static let healthOn = false
     /// What this app can do, for the page (window.TurujApp.features).
     static var features: [String] {
-        guard recordingOn else { return ["reminders", "widget"] }
-        return liveActivityOn ? ["reminders", "widget", "track", "liveActivity"] : ["reminders", "widget", "track"]
+        var out = ["reminders", "widget"]
+        if recordingOn { out.append("track") }
+        if recordingOn && liveActivityOn { out.append("liveActivity") }
+        if recordingOn && healthOn { out.append("health") }
+        return out
     }
     private static var featuresJSON: String { "[" + features.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }
 
     private weak var controller: WebViewController?
     private let recorder = TrackRecorder.shared
     private let reminders = Reminders.shared
+    private let health = HealthExport.shared
 
     init(controller: WebViewController) {
         self.controller = controller
@@ -84,6 +91,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         let text = { (key: String) -> String in (args[key] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
 
         if (cmd.hasPrefix("track.") || cmd.hasPrefix("live.")) && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
+        if cmd.hasPrefix("health.") && !(Self.recordingOn && Self.healthOn) { return replyHandler(nil, "health is off in this version") }
 
         switch cmd {
         case "info":
@@ -117,6 +125,16 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             guard let file = recorder.store.gpxFile(text("id")) else { return replyHandler(false, nil) }
             controller?.share([file])
             replyHandler(true, nil)
+
+        // A finished walk into Apple Health as a hiking workout (off unless healthOn; write only, never read).
+        case "health.status":
+            let id = text("id")
+            replyHandler(["permission": health.permission, "saved": TrackStore.valid(id) && health.isSaved(id)], nil)
+        case "health.save":
+            let id = text("id")
+            guard let meta = recorder.store.meta(id) else { return replyHandler(["state": "empty"], nil) }
+            if meta.id == recorder.status["id"] as? String { return replyHandler(["state": "running"], nil) }
+            health.save(meta: meta, points: recorder.store.points(id)) { replyHandler(["state": $0], nil) }
 
         // Reminders planned on the phone.
         case "reminders.set":

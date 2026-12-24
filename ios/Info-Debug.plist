@@ -23,6 +23,9 @@
 	<!-- The walk on the lock screen and in the Dynamic Island while it is recorded (Bridge.liveActivityOn, off until tested). -->
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<!-- Asked the first time a recorded walk is saved to Health (off until Bridge.healthOn; see ios/HEALTH.md). Write only. -->
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Túruj uloží váš zaznamenaný výlet do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
