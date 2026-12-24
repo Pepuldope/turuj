@@ -1723,6 +1723,9 @@ textarea::placeholder {
     background: var(--card-bg);
     box-shadow: var(--shadow-card);
   }
+  html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-side-card] > [data-intro-start] {
+    display: block;
+  }
   html:is(:not([data-plan-page]), [data-plan-page="info"]) [data-side-card] > [data-plan-starter] {
     display: flex;
     padding: 0 8px;

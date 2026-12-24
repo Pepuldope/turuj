@@ -534,6 +534,43 @@ const CHECKS = [
       return { ok: false, detail };
     },
   },
+  {
+    id: "R23",
+    said: "24 Dec 2026: when switching routes on the intro page, the photo is only on the main route and the others have none.",
+    title: "Every route of a place shows the place's photo at the top",
+    async run() {
+      const out = [];
+      const srcs = new Set();
+      let ok = true;
+      for (const slug of [TRIP, `${TRIP}-koliba`, `${TRIP}-zelezna-studnicka`]) {
+        const v = await open(`/trasa/${slug}`, { vp: DESKTOP, wait: 1500 });
+        const src = await v.page.evaluate(() => [...document.querySelectorAll("main img")].map((i) => i.getAttribute("src") || "").find((s) => /wikimedia|\/photos\//.test(s)) ?? null);
+        await v.close();
+        if (!src) ok = false;
+        else srcs.add(src.replace(/\/\d+px-/, "/"));
+        out.push(`${slug}: ${src ? "photo" : "NO PHOTO"}`);
+      }
+      if (srcs.size > 1) ok = false;
+      return { ok, detail: out.join("; ") + (srcs.size > 1 ? "; DIFFERENT PHOTOS" : "") };
+    },
+  },
+  {
+    id: "R24",
+    said: "24 Dec 2026: the big \"Naplánovať výlet\" must show on the first screen of small laptops, with the full map under it.",
+    title: "Computer intro: the big plan button is on the first screen of a 1366x768 laptop window",
+    async run() {
+      // A 1366x768 laptop shows about 643 px of page once tabs, the address bar and the taskbar are counted.
+      const v = await open(`/trasa/${TRIP}`, { vp: { width: 1366, height: 643, isMobile: false, hasTouch: false }, wait: 1500 });
+      const m = await v.page.evaluate(() => {
+        const b = document.querySelector("[data-intro-start] button");
+        const map = document.querySelector("[data-side-card] [data-map-box]");
+        return { bottom: b ? Math.round(b.getBoundingClientRect().bottom) : null, map: map ? Math.round(map.getBoundingClientRect().height) : 0 };
+      });
+      await v.close();
+      const ok = m.bottom !== null && m.bottom <= 643 && m.map >= 300;
+      return { ok, detail: m.bottom === null ? "NO BIG BUTTON" : `button ends at ${m.bottom} px of 643; map ${m.map} px tall` };
+    },
+  },
 ];
 
 /** R05/R06: Ďalej, then Späť, then Ďalej and the browser's own Back, must each land on the step asked for. */

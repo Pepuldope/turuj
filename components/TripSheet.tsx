@@ -34,6 +34,7 @@ import { TripMap } from "@/components/TripMap";
 import type { OtherRoute } from "@/components/TripMap";
 import { RoutesStep } from "@/components/RouteChoice";
 import { PlanStarter } from "@/components/PlanStarter";
+import { PlanStartButton } from "@/components/PlanStartButton";
 import { TripAccessProvider } from "@/components/TripAccess";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackEvent } from "@/components/TrackEvent";
@@ -185,7 +186,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
   const current = loopBack ? `${trail.slug}${LOOP_SUFFIX}` : trail.slug;
   const walks = routes.length > 1 ? await getRouteWalks(routes.map((r) => r.slug)) : {};
   // The place's photo from Wikimedia Commons, when there is one (Peter, 2026-10-22: photos on the planner).
-  const photo = await getTripPhoto(trail.slug, trip.destination.osm);
+  const photo = await getTripPhoto(trail.slug, trip.destination.osm, trip.variant_of);
   // No photo: the real terrain around the place, drawn here at build time from data/terrain.json (C201), no extra request.
   const terrainKey = terrainKeyOf({ destination: trip.destination, variant_of: trip.variant_of, slug: trail.slug });
   const terrain = photo ? null : await getTerrainBanner(terrainKey);
@@ -558,6 +559,10 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             {/* The trip's own page on a computer: map and "Naplánujte si výlet" in one card, photos under it. On a step
                 page both wrappers are "contents" and the extras are hidden, so the map fills the pane. */}
             <div data-side-card className="contents">
+              {/* The intro's main action, first in the card (Peter, 24 Dec 2026): shown only on the trip's own page on a computer. */}
+              <div data-intro-start className="hidden">
+                <PlanStartButton big />
+              </div>
               <div data-map-box className="relative min-h-0 flex-1">
                 <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
               </div>
