@@ -16,15 +16,18 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// work (the site + reminders); recording comes back in 1.1 after test walks. Its code stays; flip this to bring it back
     /// (and put "location" back under UIBackgroundModes in Info.plist).
     static let recordingOn = walkTest
-    /// Debug builds only: "-walkTest" in the scheme's launch arguments switches walk recording and the Live Activity on,
-    /// for test walks before they ship (Release builds never read it). Info-Debug.plist already has background location.
+    /// Test walks before recording and the Live Activity ship: on in TestFlight builds (testers only) and in Debug builds
+    /// started with "-walkTest"; never in a build installed from the App Store. To ship them, set recordingOn and
+    /// liveActivityOn to true (ios/HANDOFF-1.1.md, "Shipping to the App Store").
     static let walkTest: Bool = {
         #if DEBUG
-        return ProcessInfo.processInfo.arguments.contains("-walkTest")
-        #else
-        return false
+        if ProcessInfo.processInfo.arguments.contains("-walkTest") { return true }
         #endif
+        return isTestFlight
     }()
+    /// Installed from TestFlight: its receipt is a sandbox one ("sandboxReceipt"); App Store installs have "receipt",
+    /// and a build run from Xcode has none.
+    static let isTestFlight: Bool = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
     /// The walk on the lock screen and in the Dynamic Island while it is recorded (Live Activity, ios/Turuj/LiveWalk.swift),
     /// with the way ahead: the next change of trail marking and the next stops. Off until tested on a real walk; it needs
     /// recordingOn too, because only a recording app gets GPS with the phone locked.

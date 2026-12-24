@@ -1,5 +1,7 @@
 # Túruj for iPhone
 
+**Building 1.1? Start with [HANDOFF-1.1.md](HANDOFF-1.1.md)** (Apple account steps, TestFlight, what to check).
+
 The app shows the pages of turuj.sk in its own window and adds what a browser tab can't do:
 
 - **Záznam trasy (OFF in 1.0, back in 1.1).** Switched off by `Bridge.recordingOn = false` (Peter 22 Dec 2026: launch with only what is sure to work); the pages hide it unless `window.TurujApp.features` has `"track"`. To bring it back: set `recordingOn = true`, put `location` back under `UIBackgroundModes` in `Info.plist`, set `recordingInThisVersion = true` in `WalkFlowTests`, and restore the /sukromie lines. When on, the walk is recorded with the phone locked or the app in the background, kept on the phone, and saved as a GPX file through iPhone's share sheet.
