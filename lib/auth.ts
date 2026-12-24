@@ -281,7 +281,9 @@ export function safeNext(raw: string | null | undefined): string {
     const base = "https://turuj.invalid";
     const u = new URL(raw, base);
     if (u.origin !== base) return "/";
-    return (u.pathname + u.search + u.hash).slice(0, 300);
+    const out = (u.pathname + u.search + u.hash).slice(0, 300);
+    // "/.//example.com" parses to the path "//example.com", which a browser reads as another site (review, Dec 2026).
+    return out.startsWith("//") ? "/" : out;
   } catch {
     return "/";
   }
