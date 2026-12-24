@@ -41,10 +41,13 @@ export function PlanStarter({
             {several ? t("Vyberte trasu. V ďalších krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.") : t("V pár krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.")}
           </p>
         </div>
-        {/* The page's one "Naplánovať výlet" on a computer, by the heading; phones have it fixed at the bottom of the screen. */}
-        <div className="hidden w-[220px] shrink-0 lg:block">
-          <PlanStartButton />
-        </div>
+        {/* On a computer the card's big "Naplánovať výlet" sits above the map (TripSheet, data-intro-start); phones have
+            it fixed at the bottom of the screen. Only the starter outside the side card keeps a button by its heading. */}
+        {side ? null : (
+          <div className="hidden w-[220px] shrink-0 lg:block">
+            <PlanStartButton />
+          </div>
+        )}
       </div>
       {several ? (
         // The rows follow the card's corners (12 px minus the 1 px border), so their hover outline isn't cut off.
