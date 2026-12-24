@@ -1795,3 +1795,12 @@ textarea::placeholder {
     animation: reveal-fade 150ms ease-out;
   }
 }
+/* The custom route's phone steps hide the site's bar like the trip's step pages (Peter, 24 Dec 2026: the top was too tall). */
+@media (max-width: 1023.98px) {
+  html:has([data-custom-route]) {
+    --topbar: 0px !important;
+  }
+  html:has([data-custom-route]) [data-topbar] {
+    display: none !important;
+  }
+}
