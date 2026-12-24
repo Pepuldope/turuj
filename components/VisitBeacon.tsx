@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { applyOptOut, countsHere, whenPerson } from "@/lib/analytics";
+import { applyOptOut, countsHere, track, whenPerson } from "@/lib/analytics";
+import { nativeApp } from "@/lib/nativeApp";
+
+/** Set on the first counted page load inside the iPhone app; the app's storage goes when the app is deleted. */
+const APP_FIRST = "turuj-app-first";
 import { whenAccountKnown } from "@/lib/account";
 
 /**
@@ -23,6 +27,15 @@ export function VisitBeacon() {
           }
         } catch {
           // Counting must never break the app.
+        }
+        // First time inside the iPhone app on this phone: about one download (a reinstall counts again).
+        try {
+          if (nativeApp() && !localStorage.getItem(APP_FIRST)) {
+            localStorage.setItem(APP_FIRST, "1");
+            track("app_first_open");
+          }
+        } catch {
+          // Storage blocked: not counted.
         }
       });
     });

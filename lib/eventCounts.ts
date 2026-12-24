@@ -29,6 +29,8 @@ export const COUNTED: Record<string, readonly string[]> = {
   trip_search: ["hit", "miss"],
   // How long a planned trip took after landing (every plan_commit, whatever the action).
   plan_took: ["0-2 min", "2-5 min", "5-15 min", "15+ min"],
+  // The iPhone app opened for the first time on a phone (about one per download; a reinstall counts again).
+  app_first_open: [""],
   heard_from: ["google", "ai", "facebook", "instagram", "tiktok", "kamarat", "skola", "klub", "ine"],
 };
 
@@ -70,6 +72,23 @@ export async function countEvent(day: string, name: string, detail: string): Pro
       )
       .bind(day, name, detail),
   ]);
+}
+
+/**
+ * The same action from inside the iPhone app gets a second counter in the month table only
+ * (name "app", detail = the action), so /statistiky can show the app on its own. Month only: one
+ * write more per app action, none per day.
+ */
+export async function countAppEvent(day: string, name: string): Promise<void> {
+  const db = await getDb();
+  if (!db) return;
+  await db
+    .prepare(
+      `INSERT INTO event_month (month, name, detail, n) VALUES (?1, 'app', ?2, 1)
+       ON CONFLICT (month, name, detail) DO UPDATE SET n = n + 1`
+    )
+    .bind(day.slice(0, 7), name)
+    .run();
 }
 
 export interface DayEvents {
@@ -137,6 +156,8 @@ export interface MonthEvents {
   searchMiss: number;
   /** "Ako ste sa o nás dozvedeli?" answers by channel. */
   heardFrom: Record<string, number>;
+  /** The actions above counted inside the iPhone app, by action name (from 24 Dec 2026); already in the totals above too. */
+  app: Record<string, number>;
 }
 
 interface CountRow {
@@ -164,7 +185,7 @@ export function monthTotals(rows: readonly CountRow[]): MonthEvents[] {
   for (const r of rows) {
     const m =
       months.get(r.month) ??
-      { month: r.month, starts: 0, startHow: {}, opened: 0, saved: 0, sent: 0, sentFast: 0, friendOpens: 0, navigations: 0, plusWant: 0, plusNo: 0, planned: 0, plannedTimed: 0, plannedFast: 0, gpx: 0, onTrail: 0, listEmpty: 0, done: 0, doneHow: {}, reviews: 0, dayPick: {}, searchHit: 0, searchMiss: 0, heardFrom: {} };
+      { month: r.month, starts: 0, startHow: {}, opened: 0, saved: 0, sent: 0, sentFast: 0, friendOpens: 0, navigations: 0, plusWant: 0, plusNo: 0, planned: 0, plannedTimed: 0, plannedFast: 0, gpx: 0, onTrail: 0, listEmpty: 0, done: 0, doneHow: {}, reviews: 0, dayPick: {}, searchHit: 0, searchMiss: 0, heardFrom: {}, app: {} };
     months.set(r.month, m);
     if (r.name === "start_set") {
       m.starts += r.n;
@@ -194,6 +215,7 @@ export function monthTotals(rows: readonly CountRow[]): MonthEvents[] {
       if (r.detail === "hit") m.searchHit += r.n;
       else m.searchMiss += r.n;
     } else if (r.name === "heard_from") m.heardFrom[r.detail] = (m.heardFrom[r.detail] ?? 0) + r.n;
+    else if (r.name === "app") m.app[r.detail] = (m.app[r.detail] ?? 0) + r.n;
   }
   return [...months.values()];
 }

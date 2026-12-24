@@ -13,23 +13,34 @@ export interface MonthStats {
   avg_days: number;
   /** 4+ days on which the visitor opened a trip page or saved a trip. */
   visitors_4plus_use_days: number;
+  /** The same people counted inside the iPhone app (its browser name carries "TurujApp/"); 0 for months before 24 Dec 2026. */
+  app_visitors?: number;
+  app_visitors_2plus_days?: number;
+  app_visitors_4plus_days?: number;
 }
 
 const SCHEMA = [
   // One row per visitor per day; visitor = hash(month salt, IP, browser).
-  `CREATE TABLE IF NOT EXISTS visit_day (visitor TEXT NOT NULL, day TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor, day)) WITHOUT ROWID`,
+  // app = 1: the visit came from the iPhone app. The visitor hash includes the browser name, so one visitor is always app or always web.
+  `CREATE TABLE IF NOT EXISTS visit_day (visitor TEXT NOT NULL, day TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, app INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor, day)) WITHOUT ROWID`,
   // A random key per month, created here and deleted when the month is over,
   // so old hashes can never be recomputed, not even by us.
   `CREATE TABLE IF NOT EXISTS visit_salt (month TEXT PRIMARY KEY, salt TEXT NOT NULL)`,
   // Totals of finished months; the raw rows behind them are deleted.
-  `CREATE TABLE IF NOT EXISTS visit_month (month TEXT PRIMARY KEY, visitors INTEGER NOT NULL, visitors_2plus_days INTEGER NOT NULL, visitors_4plus_days INTEGER NOT NULL, avg_days REAL NOT NULL, visitors_4plus_use_days INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS visit_month (month TEXT PRIMARY KEY, visitors INTEGER NOT NULL, visitors_2plus_days INTEGER NOT NULL, visitors_4plus_days INTEGER NOT NULL, avg_days REAL NOT NULL, visitors_4plus_use_days INTEGER NOT NULL DEFAULT 0, app_visitors INTEGER NOT NULL DEFAULT 0, app_visitors_2plus_days INTEGER NOT NULL DEFAULT 0, app_visitors_4plus_days INTEGER NOT NULL DEFAULT 0)`,
 ];
 
-// Tables made before use days existed get the column added (the error for "already there" is fine).
+// Tables made before use days (and app counts, 24 Dec 2026) existed get the columns added (the error for "already there" is fine).
 const ADD_COLUMNS = [
   `ALTER TABLE visit_day ADD COLUMN used INTEGER NOT NULL DEFAULT 0`,
   `ALTER TABLE visit_month ADD COLUMN visitors_4plus_use_days INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE visit_day ADD COLUMN app INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE visit_month ADD COLUMN app_visitors INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE visit_month ADD COLUMN app_visitors_2plus_days INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE visit_month ADD COLUMN app_visitors_4plus_days INTEGER NOT NULL DEFAULT 0`,
 ];
+
+const MONTH_COLUMNS = "month, visitors, visitors_2plus_days, visitors_4plus_days, avg_days, visitors_4plus_use_days, app_visitors, app_visitors_2plus_days, app_visitors_4plus_days";
 
 const MONTH_TOTALS = `
   SELECT month,
@@ -37,8 +48,11 @@ const MONTH_TOTALS = `
          SUM(days >= 2) AS visitors_2plus_days,
          SUM(days >= 4) AS visitors_4plus_days,
          ROUND(AVG(days), 2) AS avg_days,
-         SUM(use_days >= 4) AS visitors_4plus_use_days
-  FROM (SELECT substr(day, 1, 7) AS month, visitor, COUNT(*) AS days, SUM(used) AS use_days FROM visit_day GROUP BY 1, 2)`;
+         SUM(use_days >= 4) AS visitors_4plus_use_days,
+         SUM(app = 1) AS app_visitors,
+         SUM(app = 1 AND days >= 2) AS app_visitors_2plus_days,
+         SUM(app = 1 AND days >= 4) AS app_visitors_4plus_days
+  FROM (SELECT substr(day, 1, 7) AS month, visitor, COUNT(*) AS days, SUM(used) AS use_days, MAX(app) AS app FROM visit_day GROUP BY 1, 2)`;
 
 let ready: Promise<void> | null = null;
 let lastCloseOut = "";
@@ -75,7 +89,7 @@ export async function closeOutFinishedMonths(db: D1Like, currentMonth: string): 
   await db.batch([
     // OR IGNORE: a month is closed once. A visit that slipped in just after
     // midnight on another server must not replace the month's totals.
-    db.prepare(`INSERT OR IGNORE INTO visit_month ${MONTH_TOTALS} WHERE month < ?1 GROUP BY month`).bind(currentMonth),
+    db.prepare(`INSERT OR IGNORE INTO visit_month (${MONTH_COLUMNS}) ${MONTH_TOTALS} WHERE month < ?1 GROUP BY month`).bind(currentMonth),
     db.prepare(`DELETE FROM visit_day WHERE substr(day, 1, 7) < ?1`).bind(currentMonth),
     db.prepare(`DELETE FROM visit_salt WHERE month < ?1`).bind(currentMonth),
   ]);
@@ -107,16 +121,16 @@ export async function monthSalt(month: string): Promise<string | null> {
   return row.salt;
 }
 
-/** `used`: the visitor opened a trip page or saved a trip today. A repeat plain visit writes nothing. */
-export async function recordVisitDay(visitor: string, day: string, used = false): Promise<void> {
+/** `used`: the visitor opened a trip page or saved a trip today. `app`: from the iPhone app. A repeat plain visit writes nothing. */
+export async function recordVisitDay(visitor: string, day: string, used = false, app = false): Promise<void> {
   const db = await getDb();
   if (!db) return;
   await db
     .prepare(
-      `INSERT INTO visit_day (visitor, day, used) VALUES (?1, ?2, ?3)
+      `INSERT INTO visit_day (visitor, day, used, app) VALUES (?1, ?2, ?3, ?4)
        ON CONFLICT (visitor, day) DO UPDATE SET used = 1 WHERE excluded.used = 1 AND used = 0`,
     )
-    .bind(visitor, day, used ? 1 : 0)
+    .bind(visitor, day, used ? 1 : 0, app ? 1 : 0)
     .run();
 }
 
@@ -130,7 +144,7 @@ export async function monthlyStats(): Promise<MonthStats[] | null> {
     .prepare(
       `${MONTH_TOTALS} WHERE month NOT IN (SELECT month FROM visit_month) GROUP BY month
        UNION ALL
-       SELECT month, visitors, visitors_2plus_days, visitors_4plus_days, avg_days, visitors_4plus_use_days FROM visit_month
+       SELECT ${MONTH_COLUMNS} FROM visit_month
        ORDER BY month DESC`,
     )
     .all<MonthStats>();
