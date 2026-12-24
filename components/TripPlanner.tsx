@@ -318,7 +318,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
     sun,
     tripPlan,
     profile,
-    trail: custom ? customTrail : trail,
+    trail: custom ? customTrail : trail && { ...trail, back_min: approachMin },
     custom,
     closures,
     weather,
