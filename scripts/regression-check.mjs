@@ -570,6 +570,45 @@ const CHECKS = [
       const ok = m.bottom !== null && m.bottom <= 643 && m.map >= 300;
       return { ok, detail: m.bottom === null ? "NO BIG BUTTON" : `button ends at ${m.bottom} px of 643; map ${m.map} px tall` };
     },
+  },  {
+    id: "R25",
+    said: "24 Dec 2026 (a tester, via Peter): on the trip page \"Áno, zapísať\" does nothing when tapped, and the \"Na trase uvidíte\" cards are not clickable either.",
+    title: "Trip intro: \"Áno, zapísať\" opens the visit window and a sight card opens the stops step",
+    async run() {
+      const out = [];
+      let ok = true;
+      for (const vp of [PHONE, DESKTOP]) {
+        const name = vp === PHONE ? "phone" : "computer";
+        const v = await open(`/trasa/${TRIP}`, { vp });
+        const tap = (l) => (vp.hasTouch ? l.tap() : l.click());
+        const link = v.page.locator("button:visible", { hasText: "Áno, zapísať" }).first();
+        if (await link.count()) {
+          await tap(link);
+          await v.page.waitForTimeout(800);
+          const dialog = await v.page.locator("[role=dialog]:visible, dialog[open]").count();
+          if (!dialog) ok = false;
+          out.push(`${name}: Áno, zapísať ${dialog ? "opens the window" : "DOES NOTHING"}`);
+          await v.page.keyboard.press("Escape");
+          await v.page.waitForTimeout(500);
+        } else {
+          ok = false;
+          out.push(`${name}: NO "Áno, zapísať" LINK`);
+        }
+        const card = v.page.locator("[data-sight-open]:visible").first();
+        if (await card.count()) {
+          await tap(card);
+          await v.page.waitForTimeout(1500);
+          const page = await planPage(v.page);
+          if (page !== "places") ok = false;
+          out.push(`${name}: sight card -> ${page === "places" ? "stops step" : `PAGE ${page}`}`);
+        } else {
+          ok = false;
+          out.push(`${name}: NO TAPPABLE SIGHT CARD`);
+        }
+        await v.close();
+      }
+      return { ok, detail: out.join("; ") };
+    },
   },
 ];
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
 import { track } from "@/lib/analytics";
 import { useLang, useT } from "@/lib/i18n";
@@ -23,6 +24,11 @@ const focus = "focus-visible:outline-2 focus-visible:outline-[var(--accent)]";
 const rowClass = "flex min-h-10 items-center gap-2 text-[14.5px]";
 /** The row's place: the last row of the plan card, under Save; `VisitLink` scrolls here. */
 export const VISIT_CARD_ID = "navstevy";
+/**
+ * VisitLink asks the row to open its window itself when the row is not on the page shown: the plan card (and the row
+ * in it) is hidden on the trip's own page, so the link scrolled to nothing (a tester, 24 Dec 2026).
+ */
+export const VISIT_OPEN_EVENT = "turuj:visit-open";
 const card = "scroll-mt-[calc(64px+env(safe-area-inset-top))] border-t border-[var(--border)] pt-3 lg:scroll-mt-3";
 const textLink = `-my-2 -mr-2 shrink-0 py-2 pr-2 pl-1 text-sm font-bold text-[var(--accent)] underline underline-offset-[3px] ${focus}`;
 
@@ -93,8 +99,16 @@ export function VisitRow({
   const reviewSlug = walked && routes.includes(walked) ? walked : slug;
   const reviewed = !!trips.find((x) => x.slug === reviewSlug)?.reviewed || reviewedMap[reviewSlug] !== undefined;
   const close = () => setOpen(null);
+  const hasVisits = mine.length > 0;
 
-  const dialogs = (
+  useEffect(() => {
+    const onOpen = () => setOpen(hasVisits ? "list" : "hand");
+    window.addEventListener(VISIT_OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(VISIT_OPEN_EVENT, onOpen);
+  }, [hasVisits]);
+
+  // On <body>: the row can sit in a hidden card (the trip's own page) while its window is open.
+  const dialogs = open && createPortal(
     <>
       {open === "ask" && saved && (
         <VisitSheet name={name} slug={slug} plan={{ date: saved.date }} reviewed={reviewed} onSave={(date) => confirmPlanVisit(saved, date, patch, "ask")} onClose={close} />
@@ -124,7 +138,8 @@ export function VisitRow({
           }}
         />
       )}
-    </>
+    </>,
+    document.body,
   );
 
   if (!today) return null;
