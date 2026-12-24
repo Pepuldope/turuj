@@ -380,6 +380,8 @@ export function CustomRoute({
   }, [planner, starts, slug]);
   const startNode = useMemo(() => (planner && start ? planner.nearest(start.x, start.y) : -1), [planner, start]);
 
+  // The route on screen when the points last changed: the next one keeps to it where it can (Peter, 24 Dec 2026).
+  const [prevEdges, setPrevEdges] = useState<Set<number> | null>(null);
   const walk: Walk | null = useMemo(() => {
     if (!planner || startNode < 0 || !vias.length) return null;
     planner.setPark(startNode);
@@ -387,17 +389,18 @@ export function CustomRoute({
     const nodes = vias.filter((v) => v.pt === undefined || !planner.closedAt(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y)).map((v) => v.node);
     if (!nodes.length) return null;
     if (inOrder) return planner.walk(nodes, closed);
-    return closed ? planner.loop(nodes) : planner.oneWay(nodes);
-  }, [planner, startNode, vias, closed, inOrder]);
+    return closed ? planner.loop(nodes, null, prevEdges ?? undefined) : planner.oneWay(nodes);
+  }, [planner, startNode, vias, closed, inOrder, prevEdges]);
 
   const change = useCallback(
     (next: Via[], nextClosed = closed) => {
       setHist((h) => [...h, { vias, closed }]);
+      setPrevEdges(walk?.edges ?? null);
       setVias(next);
       setClosed(nextClosed);
       setSaved(false);
     },
-    [vias, closed],
+    [vias, closed, walk],
   );
 
   const choose = (m: Mode, i: number) => {
