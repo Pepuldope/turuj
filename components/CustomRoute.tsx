@@ -11,7 +11,7 @@ import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
 import { hikeMinutes } from "@/lib/dayPlan";
-import { closedRuleIds, type ClosureDates } from "@/lib/customClosures";
+import { closedRuleIds, crossedRules, type ClosureDates } from "@/lib/customClosures";
 import { HeightDial } from "@/components/HeightDial";
 import { difficultyText } from "@/lib/tripTerrain";
 import type { Difficulty } from "@/lib/tripSchema";
@@ -234,7 +234,7 @@ export function CustomRoute({
   goal: { lat: number; lon: number };
   suggested: { lat: number; lon: number } | null;
   routes?: ReadyRoute[];
-  rules?: ClosureDates[];
+  rules?: (ClosureDates & { reason?: string; source_url?: string })[];
   whole?: (ClosureDates & { reason: string })[];
 }) {
   const t = useT();
@@ -277,6 +277,8 @@ export function CustomRoute({
   /** Peter (23 Dec): usually the order doesn't matter, but sometimes you want to walk the points as tapped. */
   const [inOrder, setInOrder] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
+  /** The path map as loaded: its closure rules name its own edges (lib/customClosures.ts crossedRules). */
+  const rawRef = useRef<PathData | null>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [mapReady, setMapReady] = useState(false);
 
@@ -285,7 +287,9 @@ export function CustomRoute({
     fetch(`/data/paths/${file}.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: PathData) => {
-        if (live) setPlanner(new PathPlanner(d, { closedRules: closedRuleIds(rules) }));
+        if (!live) return;
+        rawRef.current = d;
+        setPlanner(new PathPlanner(d, { closedRules: closedRuleIds(rules) }));
       })
       .catch(() => live && setFailed(true));
     return () => {
@@ -750,6 +754,13 @@ export function CustomRoute({
         .filter((_, i, all) => i % Math.max(1, Math.ceil(all.length / 80)) === 0 || i === all.length - 1)
         .map(([d, e]) => [Math.round((d / Math.max(1, walk.len)) * 1000) / 1000, Math.round(e)] as [number, number]),
       line: thinLine(walk.line).map(([x, y]) => planner.toLonLat(x, y).map((v) => Math.round(v * 1e5) / 1e5) as [number, number]),
+      // Every closure rule the walk uses, so a plan for any later day warns (review, Dec 2026).
+      closures: rawRef.current
+        ? crossedRules(rawRef.current, walk.line).flatMap((id) => {
+            const r = rules.find((x) => x.id === id);
+            return r ? [{ id: r.id, trail_id: slug, kind: r.kind, starts_on: r.starts_on, ends_on: r.ends_on, reason: r.reason ?? "", source_url: r.source_url ?? "", verified_on: r.verified_on }] : [];
+          })
+        : [],
     };
     try {
       const list = readSaved().filter((e) => JSON.stringify([e.place, e.start, e.points, e.closed]) !== JSON.stringify([entry.place, entry.start, entry.points, entry.closed]));
