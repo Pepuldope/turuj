@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { closedRuleIds } from "@/components/CustomRoute";
+import { closedRuleIds, unmappedTrailRules } from "@/lib/customClosures";
+import { getClosureRules } from "@/lib/trips";
 
 // Custom routes never use a closed stretch (outside review, Dec 2026): which rules close their stretches.
 describe("custom route closures", () => {
@@ -18,5 +19,12 @@ describe("custom route closures", () => {
   });
   it("opens a rule once it is over", () => {
     expect(closedRuleIds([winter], at("2026-07-15"))).toEqual([]);
+  });
+  it("a whole-valley trail closure with no mapped stretches shuts the place's custom routes (Juráňova dolina)", () => {
+    const shut = unmappedTrailRules(["tanap-juranova-dolina", "ssj-harmanecka", "hrad-spissky-zima"], getClosureRules());
+    // A cave or castle shut for the season does not count.
+    expect(shut.map((r) => r.id)).toEqual(["tanap-juranova-dolina"]);
+    expect(closedRuleIds(shut, new Date("2026-12-24T09:00:00Z"))).toEqual(["tanap-juranova-dolina"]);
+    expect(closedRuleIds(shut, new Date("2027-07-01T09:00:00Z"))).toEqual([]);
   });
 });

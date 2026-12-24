@@ -1607,6 +1607,8 @@ export const EN: Record<string, string> = {
   "po zelenej {km} km": "{km} km on green",
   "po žltej {km} km": "{km} km on yellow",
   "Vlastná trasa": "Your own route",
+  "Vlastnú trasu tu teraz nenaplánujete: chodníky sú uzavreté.": "You can't plan your own route here right now: the trails are closed.",
+  "Späť na trasy výletu": "Back to the trip's routes",
   "Za uzáverou: {names}.": "Behind a closure: {names}.",
   "Uzavretými úsekmi trasa nevedie, preto končí pred nimi.": "The route never takes closed stretches, so it stops short of them.",
   "Zmazať trasu": "Delete route",

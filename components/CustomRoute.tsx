@@ -2,7 +2,7 @@
 
 import { CUSTOM_ROUTE_COLOUR } from "@/lib/palette";
 import { clearAllActiveCustom, readSaved, removeSaved, SAVED_KEY, setActiveCustom, type SavedRoute } from "@/lib/customSaved";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, SymbolLayerSpecification } from "maplibre-gl";
 import { PathPlanner, type PathData, type Walk } from "@/lib/customRoute";
 import { MAP_STYLE_URL, MARKING_COLOR, mapPixelRatio } from "@/lib/mapLayers";
@@ -11,8 +11,7 @@ import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
 import { hikeMinutes } from "@/lib/dayPlan";
-import { closureRulesStale, isClosureActive } from "@/lib/closures";
-import { todayIso } from "@/lib/homeOrder";
+import { closedRuleIds, type ClosureDates } from "@/lib/customClosures";
 import { HeightDial } from "@/components/HeightDial";
 import { difficultyText } from "@/lib/tripTerrain";
 import type { Difficulty } from "@/lib/tripSchema";
@@ -92,29 +91,7 @@ const dist = (m: number, lang: string) => (m < 950 ? `${Math.round(m / 10) * 10}
 
 /** Written out in full so each line has its English twin in lib/en.ts. */
 /** The walk's line every ~25 m (and its last point), small enough to keep with a saved route. */
-/** A closure rule's dates (data/closure-rules.json), as the page gets them. */
-export interface ClosureDates {
-  id: string;
-  kind: "rocna" | "jednorazova";
-  starts_on: string;
-  ends_on: string;
-  verified_on: string;
-}
-
-/**
- * The rules whose stretches no custom route may use: in force today or within the next 30 days (the day is picked
- * later, usually soon), and every rule not checked for 13 months (missing or old data never reads as open).
- */
-export function closedRuleIds(rules: ClosureDates[], now: Date = new Date()): string[] {
-  const today = todayIso(now);
-  const soon = todayIso(new Date(now.getTime() + 30 * 86400000));
-  return rules
-    .filter((r) => {
-      const c = { ...r, trail_id: "", reason: "", source_url: "" };
-      return isClosureActive(c, today) || isClosureActive(c, soon) || closureRulesStale(r.verified_on, today);
-    })
-    .map((r) => r.id);
-}
+const noSubscribe = () => () => {};
 
 function thinLine(line: [number, number][]): [number, number][] {
   const out: [number, number][] = [];
@@ -249,6 +226,7 @@ export function CustomRoute({
   suggested,
   routes = [],
   rules = [],
+  whole = [],
 }: {
   slug: string;
   name: string;
@@ -257,8 +235,19 @@ export function CustomRoute({
   suggested: { lat: number; lon: number } | null;
   routes?: ReadyRoute[];
   rules?: ClosureDates[];
+  whole?: (ClosureDates & { reason: string })[];
 }) {
   const t = useT();
+  // A trail closure the path map cannot draw (TANAP's winter closure of a whole valley) in force: no custom route here.
+  // Checked in the browser (the page is built ahead); a string keeps the snapshot stable.
+  const shutText = useSyncExternalStore(
+    noSubscribe,
+    () => {
+      const ids = new Set(closedRuleIds(whole));
+      return whole.filter((r) => ids.has(r.id)).map((r) => r.reason).join("\n");
+    },
+    () => "",
+  );
   const lang = useLang();
   const [planner, setPlanner] = useState<PathPlanner | null>(null);
   const [failed, setFailed] = useState(false);
@@ -1308,7 +1297,17 @@ export function CustomRoute({
         <div key={step} ref={bodyRef} data-dir={dir} className="cr-step order-3 lg:order-none flex flex-1 flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:pb-0">
           <h1 className="text-2xl font-extrabold">{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</h1>
 
-          {step === "start" ? (
+          {shutText ? (
+            <section role="note" className="flex flex-col gap-2 rounded-2xl border border-[#b3261e]/40 bg-[#b3261e]/5 p-4 text-[15px] leading-snug">
+              <strong>{t("Vlastnú trasu tu teraz nenaplánujete: chodníky sú uzavreté.")}</strong>
+              {shutText.split("\n").map((r) => (
+                <span key={r}>{r}</span>
+              ))}
+              <LangLink href={`/trasa/${slug}#krok-1`} className="font-bold text-[var(--accent)] underline">
+                {t("Späť na trasy výletu")}
+              </LangLink>
+            </section>
+          ) : step === "start" ? (
             <>
               {/* One card: how you go, the choices, then the picked one's facts; the ready routes sit apart under it. */}
               <section className="flex flex-col gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-3">
@@ -1583,7 +1582,7 @@ export function CustomRoute({
               {step === "start" ? (
                 <button
                   type="button"
-                  disabled={!start}
+                  disabled={!start || !!shutText}
                   onClick={() => setStep("route")}
                   className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
                 >
@@ -1597,7 +1596,7 @@ export function CustomRoute({
                     save();
                     setStep("done");
                   }}
-                  disabled={!walk || !vias.length}
+                  disabled={!walk || !vias.length || !!shutText}
                   className="flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:opacity-40"
                 >
                   <span className="truncate">{t("Uložiť: 3. Prehľad")}</span>
