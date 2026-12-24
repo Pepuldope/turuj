@@ -571,6 +571,17 @@ const CHECKS = [
       return { ok, detail: m.bottom === null ? "NO BIG BUTTON" : `button ends at ${m.bottom} px of 643; map ${m.map} px tall` };
     },
   },
+  {
+    id: "R25",
+    said: "24 Dec 2026: the intro map must show the destination, so the routes don't look like they lead to nothing.",
+    title: "Computer intro: the map card shows the trip's goal pin",
+    async run() {
+      const v = await open(`/trasa/${TRIP}`, { vp: { width: 1440, height: 790, isMobile: false, hasTouch: false }, wait: 2500 });
+      const n = await v.page.evaluate(() => document.querySelectorAll('[data-side-card] [data-map-box] [data-kind="goal"]').length);
+      await v.close();
+      return { ok: n === 1, detail: `${n} goal pin(s) on the intro map` };
+    },
+  },
 ];
 
 /** R05/R06: Ďalej, then Späť, then Ďalej and the browser's own Back, must each land on the step asked for. */
