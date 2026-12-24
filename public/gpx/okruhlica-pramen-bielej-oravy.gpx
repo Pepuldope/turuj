@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Okrúhlica (Ďalšie miesta na Slovensku)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Okrúhlica (Ďalšie miesta na Slovensku)</name><desc>okruhlica-pramen-bielej-oravy</desc><trkseg>
+  <metadata><name>Okrúhlica (Zázrivá, 1166 m)</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Okrúhlica (Zázrivá, 1166 m)</name><desc>okruhlica-pramen-bielej-oravy</desc><trkseg>
     <trkpt lat="49.297762" lon="19.186008"><ele>678</ele></trkpt>
     <trkpt lat="49.298710" lon="19.186332"><ele>702</ele></trkpt>
     <trkpt lat="49.299032" lon="19.186227"><ele>710</ele></trkpt>
@@ -126,7 +126,7 @@
     <trkpt lat="49.298710" lon="19.186332"><ele>702</ele></trkpt>
     <trkpt lat="49.297762" lon="19.186008"><ele>678</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Okrúhlica (Ďalšie miesta na Slovensku)</name><desc>okruhlica-pramen-bielej-oravy-oravska-lesna-beskyd</desc><trkseg>
+  <trk><name>Okrúhlica (Zázrivá, 1166 m)</name><desc>okruhlica-pramen-bielej-oravy-oravska-lesna-beskyd</desc><trkseg>
     <trkpt lat="49.359350" lon="19.149100"><ele>844</ele></trkpt>
     <trkpt lat="49.359239" lon="19.149472"><ele>845</ele></trkpt>
     <trkpt lat="49.359035" lon="19.149900"><ele>848</ele></trkpt>
@@ -445,7 +445,7 @@
     <trkpt lat="49.359239" lon="19.149472"><ele>845</ele></trkpt>
     <trkpt lat="49.359350" lon="19.149100"><ele>844</ele></trkpt>
   </trkseg></trk>
-  <trk><name>Okrúhlica (Ďalšie miesta na Slovensku)</name><desc>okruhlica-pramen-bielej-oravy-zazriva-ustredie</desc><trkseg>
+  <trk><name>Okrúhlica (Zázrivá, 1166 m)</name><desc>okruhlica-pramen-bielej-oravy-zazriva-ustredie</desc><trkseg>
     <trkpt lat="49.277281" lon="19.155495"><ele>601</ele></trkpt>
     <trkpt lat="49.278200" lon="19.153970"><ele>609</ele></trkpt>
     <trkpt lat="49.278228" lon="19.153727"><ele>610</ele></trkpt>

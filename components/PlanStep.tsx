@@ -5,17 +5,18 @@ import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, u
 import { createPortal } from "react-dom";
 import type { ComponentProps, ReactNode } from "react";
 import { PhoneTripMap } from "@/components/PhoneTripMap";
+import { PLAN_START_EVENT } from "@/components/PlanStartButton";
 import { UiIcon } from "@/components/UiIcon";
 import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
 import { hasKeptMap, keptMapKey } from "@/lib/keptMap";
-import { justPickedRoute, landAfterRoutePick, pickedScrollY, noteStepWhileRouteLoads, pickedAnchor, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
+import { justPickedRoute, landAfterRoutePick, pickedScrollY, noteStepWhileRouteLoads, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
 import { markAutoScroll } from "@/lib/motion";
 import { PIN_OPEN } from "@/lib/pinHover";
 import { pluralClass } from "@/lib/closedToday";
-import { setRouteStepOpen } from "@/lib/routeHover";
+import { setPlanInfo, setRouteStepOpen } from "@/lib/routeHover";
 import type { MapFit } from "@/lib/mapFocus";
-import { LangLink, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { groupPlanWarnings } from "@/lib/planWarnings";
 import type { PlanWarning } from "@/lib/planWarnings";
 
@@ -61,6 +62,11 @@ let keptDone: Record<string, boolean> = {};
 let keptPage = "info";
 
 const StepsContext = createContext<StepsApi | null>(null);
+
+/** The plan's steps from inside PlanStepsProvider (the day's facts open a step with it). */
+export function usePlanSteps(): StepsApi | null {
+  return useContext(StepsContext);
+}
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -179,7 +185,9 @@ function glideUnderBar(el: Element, holdMs: number, folding: Element | null, onF
  * from the server) so "Ďalej" can fold one and open the next. Nothing is remembered across visits.
  */
 export function PlanStepsProvider({ steps, resultId, name, children }: { steps: StepDef[]; resultId: string; /** The trip's name, for the phone pages' header. */ name?: string; children: ReactNode }) {
-  const paged = usePhone();
+  // Pages on every screen since 23 Dec 2026 (Peter's picks A + A, design AGBpZnXXY1u8z43Lkj1RpY): the computer gets the
+  // phone's step pages too, in a column beside the big map. False on the server and in the first frame.
+  const paged = useMounted();
   const [page, setPage] = useState<string>(() => (stepsKeptFromRoutePick() && keptPage ? keptPage : "info"));
   // A step the visitor headed to after picking a route, while the route's page was still on its way (lib/planUi.ts).
   const [landing] = useState(landAfterRoutePick);
@@ -199,31 +207,6 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   useEffect(() => {
     keptDone = done;
   }, [done]);
-  // The new route's page may be taller or shorter above the plan: put the route step back where it stood in the window,
-  // so a pick doesn't move the visitor.
-  // Not when the visitor already went on to another step: the glide below takes them there instead.
-  useLayoutEffect(() => {
-    const anchor = landing ? null : pickedAnchor();
-    if (anchor === null) return;
-    // Phone step pages keep the scroll as it was (the page effect doesn't reset it after a pick); measuring the step
-    // here, before the page turns into step pages, threw it down and back (Peter, 19 Dec 2026).
-    if (window.matchMedia("(max-width: 1023.98px)").matches) return;
-    const hold = () => {
-      const el = document.getElementById("plan-step-route")?.closest("section");
-      if (!el) return;
-      const by = el.getBoundingClientRect().top - anchor;
-      if (Math.abs(by) < 1) return;
-      let box: HTMLElement | null = el.parentElement;
-      while (box && box !== document.body && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement;
-      markAutoScroll();
-      if (box && box !== document.body) box.scrollTop += by;
-      else window.scrollBy(0, by);
-    };
-    hold();
-    const later = setTimeout(hold, 400);
-    return () => clearTimeout(later);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   // Landing after a route pick, the first run of the effect below glides on to the step the visitor headed to.
   const pending = useRef<{ to: string; from: string; forward: boolean } | null>(landing ? { to: landing.to, from: landing.to, forward: false } : null);
   // Steps that open or fold without their roll, because they do it off the screen (Peter, 17 Nov).
@@ -301,10 +284,14 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     }
     else if (page !== "info") history.replaceState({ planPage: page }, "", `${location.pathname}${location.search}#krok-${page === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === page) + 1}`);
     const onPop = () => showPage(fromHash(), false);
+    // "Naplánovať výlet" on a computer's intro page (PlanStartButton): the first step, as Ďalej would open it.
+    const onStart = () => showPage(steps[0].id);
     window.addEventListener("popstate", onPop);
+    window.addEventListener(PLAN_START_EVENT, onStart);
     return () => {
       letGo?.();
       window.removeEventListener("popstate", onPop);
+      window.removeEventListener(PLAN_START_EVENT, onStart);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paged]);
@@ -312,6 +299,9 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   const first = steps[0]?.id;
   // This page opened from a route pick: its first step page keeps the scroll (only the first run, not later steps).
   const pickMount = useRef(justPickedRoute());
+  const shownPage = useRef<string | null>(null);
+  // Mounted while the page itself was loading (true), or by a route pick inside the open page (false).
+  const hydratedAtMount = useRef(!hydrated);
   useLayoutEffect(() => {
     const root = document.documentElement;
     if (!paged) {
@@ -333,14 +323,37 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     pickMount.current = false;
     markAutoScroll(150);
     window.scrollTo({ top: stay ?? 0, behavior: "instant" });
-    if (page !== "info" && page !== "result") {
-      const fit = fitFor(page);
+    if (page !== "info") {
+      // Váš deň: the big map beside it shows the whole day, not the last stop looked at.
+      const fit = page === "result" ? "day" : fitFor(page);
       if (fit) fitOnMap(fit);
+    }
+    // Computers: between the trip's own page and a step the big map changes size (a card there, the whole right side
+    // here). A fit asked for at once is worked out on the old size and left the route in the map's top left corner
+    // (Peter, 23 Dec 2026), so the map is framed again once it has its new size. The same on a fresh load straight onto
+    // a step: the first frame draws the trip's own page. A route pick (a new page, same step) keeps its size: no refit.
+    const was = shownPage.current;
+    shownPage.current = page;
+    const resized = page === "info" ? !!was && was !== "info" : was === "info" || (was === null && hydratedAtMount.current);
+    if (resized) {
+      const fit = page === "info" ? "routes" : page === "result" ? "day" : (fitFor(page) ?? "routes");
+      const later = setTimeout(() => fitOnMap(fit), 250);
+      return () => clearTimeout(later);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paged, page, first]);
-  useEffect(
+  // The trip's own page on a computer: its map card is a picture to look at, not to move (Peter, 23 Dec 2026); the
+  // steps' map works as ever. `inert` keeps its pins out of the Tab order too.
+  useEffect(() => {
+    setPlanInfo(page === "info");
+    const box = document.querySelector<HTMLElement>("[data-map-box]");
+    if (box) box.inert = page === "info";
+  }, [page]);
+  // A layout effect: a route pick mounts the next page's plan in the same commit, and its layout effect must set the
+  // page after this one has cleared it (a passive cleanup ran later and wiped it).
+  useLayoutEffect(
     () => () => {
+      setPlanInfo(null);
       delete document.documentElement.dataset.planPage;
       delete document.documentElement.dataset.planFirst;
     },
@@ -849,6 +862,12 @@ function FadeOnToggle({ on, className, children }: { on: boolean; className?: st
 }
 
 /** A fact that is not a choice (a trip with a single route): title and plain text, no frame, no Zmeniť. */
+/**
+ * A step's card (Peter, 23 Dec 2026): what matters to know in one card, the choices in another, the extras loose
+ * under them (a card of their own only when there are many).
+ */
+export const STEP_CARD = "flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-3";
+
 export function StepInfo({ title, children, extra }: { title: string; children: ReactNode; /** More content under the line (the kids switch of a one-route trip). */ extra?: ReactNode }) {
   return (
     <div data-step-info className="flex flex-col px-1">
@@ -873,7 +892,9 @@ export function StepMap({
   always?: boolean;
   /** The map is the top of a joined block: no border or rounding of its own. */
   joined?: boolean;
-  /** The trip page's own map on phones (Peter, 18 Dec 2026: all routes in colour, something to look at): no pull tab. */
+  /** The trip page's own map on phones (Peter, 18 Dec 2026: all routes in colour, something to look at): no pull tab.
+      It stands still (Peter, 23 Dec 2026: "we don't want people touching that one"): no drag, zoom, taps or full screen,
+      and a finger on it scrolls the page. */
   plain?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -902,28 +923,33 @@ export function StepMap({
     <div data-step-map={always || plain ? undefined : ""} className={always ? "contents" : "shrink-0 lg:hidden"}>
       <div
         ref={ref}
-        inert={always && wide}
+        inert={(always && wide) || plain}
         onPointerDownCapture={always || plain ? undefined : growMap}
-        className={always ? "day-map-static h-[200px] shrink-0" : plain ? "h-[62vw] max-h-[360px] shrink-0" : "step-map-box h-[170px] shrink-0"}
+        className={always ? "day-map-static h-[200px] shrink-0" : plain ? "pointer-events-none h-[62vw] max-h-[360px] shrink-0 select-none" : "step-map-box h-[170px] shrink-0"}
       >
-        {near ? <PhoneTripMap {...props} compact joined={joined} allColours={plain} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
+        {near ? <PhoneTripMap {...props} compact joined={joined} allColours={plain} still={plain} /> : <div className={`h-full bg-[var(--segment-bg)] ${joined ? "" : "rounded-xl border border-[var(--border)]"}`} />}
       </div>
       {!always && !plain && <PullTab />}
     </div>
   );
 }
 
-/** True on a phone-sized screen (the layout without the big map beside the plan); false on the server. */
-function usePhone(): boolean {
-  const [phone, setPhone] = useState(false);
+/** True once the page has loaded in the browser (set by the first useMounted). */
+let hydrated = false;
+
+/**
+ * False on the server and in the first frame, true once the page runs in the browser. A plan mounted later (a route
+ * pick opens the next route's page) is true at once, so its first frame already has the step layout: it drew the trip's
+ * own page for a frame, and the big map shrank to a card and back.
+ */
+function useMounted(): boolean {
+  const [on, setOn] = useState(() => hydrated);
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023.98px)");
-    const on = () => setPhone(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
+    hydrated = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOn(true);
   }, []);
-  return phone;
+  return on;
 }
 
 /** Short names and icons of the phone step bar (design 7A, Peter 16 Dec 2026). */
@@ -1030,7 +1056,9 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
           const css = getComputedStyle(root);
           const px = (v: string) => parseFloat(css.getPropertyValue(v)) || 0;
           const tab = (document.querySelector("[data-step-current] [data-pull-tab]") as HTMLElement | null)?.offsetHeight ?? 24;
-          const under = px("--plan-head-h") + (px("--plan-map-h") || mapBase()) + tab + 12;
+          // Computers have no step map over the step: the big map is beside it.
+          const wide = window.matchMedia("(min-width: 64rem)").matches;
+          const under = wide ? px("--plan-head-h") + 12 : px("--plan-head-h") + (px("--plan-map-h") || mapBase()) + tab + 12;
           const y = row.getBoundingClientRect().top + window.scrollY - under;
           markAutoScroll(700);
           window.scrollTo({ top: Math.max(0, y), behavior: reduced() ? "instant" : "smooth" });
@@ -1046,7 +1074,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   // the end of the page and on "Váš deň". `more` is false, or the number of rows still below (0 = only "Viac nižšie").
   const [more, setMore] = useState<false | number>(false);
   useEffect(() => {
-    if (isInfo || isResult) {
+    if (isInfo) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMore(false);
       return;
@@ -1057,6 +1085,11 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
       frame = 0;
       if ("mapOpen" in root.dataset || root.scrollHeight - window.innerHeight - window.scrollY <= 40) {
         setMore(false);
+        return;
+      }
+      // "Váš deň" (Peter, 23 Dec 2026): only "Viac nižšie" while the day goes on below (the map, the dial, what to know).
+      if (isResult) {
+        setMore(0);
         return;
       }
       const bottomEdge = window.innerHeight - (foot.current?.offsetHeight ?? 0);
@@ -1091,7 +1124,8 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const scrollToNext = () => {
     const bottomEdge = window.innerHeight - (foot.current?.offsetHeight ?? 0);
     const map = document.querySelector("[data-step-current] [data-step-map]")?.getBoundingClientRect();
-    const topEdge = Math.max(0, map && map.height > 0 ? map.bottom : 0) + 8;
+    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--plan-head-h")) || 0;
+    const topEdge = Math.max(head, map && map.height > 0 ? map.bottom : 0) + 8;
     const room = Math.max(120, bottomEdge - topEdge - 48);
     let by = room;
     for (const r of document.querySelectorAll("[data-step-current] [data-pin-row]")) {
@@ -1112,7 +1146,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const forward = () => (step ? (next ? api.go(step.id, next.id) : api.toResult(step.id)) : undefined);
   const frac = ids.length > 1 ? Math.max(0, at) / (ids.length - 1) : 0;
   const bottom = (
-    <div ref={foot} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:hidden">
+    <div ref={foot} className={`fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:right-auto lg:w-[var(--plan-col-w)] ${info ? "lg:hidden" : ""}`}>
       <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
         <button
           type="button"
@@ -1187,24 +1221,25 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   if (info) return createPortal(bottom, document.body);
   return createPortal(
     <>
-      <div ref={head} className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--background)] pt-[env(safe-area-inset-top)] lg:hidden">
+      <div ref={head} className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--background)] pt-[env(safe-area-inset-top)] lg:right-auto lg:w-[var(--plan-col-w)]">
+        {/* The trip page's h1 is hidden on a step page: screen readers still get one heading to start from (night test 23 Dec 2026). */}
+        <h1 className="sr-only">{name}</h1>
         <div className="flex items-center gap-2.5 px-3 pt-2 pb-1">
-          {/* Back to all trips (Peter, 18 Dec 2026): "Späť" is in the bottom bar, two back buttons were one too many. */}
-          <LangLink
-            href="/"
-            className="inline-flex min-h-11 shrink-0 items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 text-sm font-semibold"
+          {/* Back to the trip's own page (Peter, 23 Dec 2026): from there "Všetky výlety" leads on to all trips. One round
+              button and the trip's name beside it; the pill, the name and "O výlete ›" under it looked off together. */}
+          <button
+            type="button"
+            onClick={() => onPage("info")}
+            aria-label={t("O výlete")}
+            title={t("O výlete")}
+            className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            <UiIcon name="back" size={15} className="shrink-0" />
-            {t("Všetky výlety")}
-          </LangLink>
-          {/* The trip's own page from any step (Peter, 18 Dec 2026: only "all trips" or the plan were left). */}
-          <button type="button" onClick={() => onPage("info")} className="flex min-h-11 min-w-0 cursor-pointer flex-col items-start text-left">
-            <span className="w-full truncate text-[17px] leading-tight font-extrabold">{name}</span>
-            <span className="flex items-center gap-0.5 text-[12.5px] font-semibold text-[var(--accent)]">
-              {t("O výlete")}
-              <UiIcon name="chev" size={11} />
-            </span>
+            <UiIcon name="back" size={18} />
           </button>
+          <div aria-hidden className="flex min-h-11 min-w-0 flex-col justify-center">
+            <span className="truncate text-[17px] leading-tight font-extrabold">{name}</span>
+            <span className="text-[12.5px] leading-tight font-semibold text-[var(--muted)]">{t("Plán výletu")}</span>
+          </div>
         </div>
         <nav aria-label={t("Kroky plánu")} className="relative px-3 pt-1.5 pb-2">
           <span aria-hidden className="absolute top-[22px] h-0.5 bg-[var(--border)]" style={{ left: `calc(12px + 50% / ${ids.length} - 12px)`, right: `calc(12px + 50% / ${ids.length} - 12px)` }} />
@@ -1219,13 +1254,17 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
               const ok = !cur && (!!done[id] || i < at);
               const bar = BAR[id] ?? { short: api.steps[i]?.title ?? "", icon: "dot" as UiIconName };
               const title = id === "result" ? t("Váš deň") : api.steps[i]?.title;
+              // The name starts with the word on screen ("Cesta: Ako pôjdete"), so voice control finds the step by what
+              // it shows (WCAG 2.5.3; axe night test 22 Dec 2026), and a screen reader still hears the full step title.
+              const short = t(bar.short);
+              const label = !title || title === short ? short : `${short}: ${title}`;
               return (
                 <li key={id} className="flex justify-center">
                   <button
                     type="button"
                     onClick={() => onPage(id)}
                     aria-current={cur ? "step" : undefined}
-                    aria-label={title}
+                    aria-label={label}
                     className="flex min-h-[50px] cursor-pointer flex-col items-center gap-1"
                   >
                     <span
@@ -1233,7 +1272,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
                     >
                       <UiIcon name={ok ? "check" : bar.icon} size={ok ? 14 : 17} />
                     </span>
-                    <span className={`text-[11.5px] whitespace-nowrap ${cur ? "font-extrabold text-[var(--foreground)]" : "font-semibold text-[var(--muted)]"}`}>{t(bar.short)}</span>
+                    <span className={`text-[11.5px] whitespace-nowrap ${cur ? "font-extrabold text-[var(--foreground)]" : "font-semibold text-[var(--muted)]"}`}>{short}</span>
                   </button>
                 </li>
               );
@@ -1333,7 +1372,7 @@ function PullTab() {
 }
 
 /** The scroll pill's words: how many more places wait below the bottom bar, or just "more below". */
-function moreLabel(n: number, t: (sk: string, vars?: Record<string, string | number>) => string): string {
+export function moreLabel(n: number, t: (sk: string, vars?: Record<string, string | number>) => string): string {
   if (n <= 0) return t("Viac nižšie");
   const c = pluralClass(n);
   return c === "one" ? t("Ešte 1 možnosť nižšie") : c === "few" ? t("Ešte {n} možnosti nižšie", { n }) : t("Ešte {n} možností nižšie", { n });

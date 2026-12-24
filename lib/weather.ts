@@ -212,6 +212,8 @@ export interface WeatherNote {
   strong: boolean;
   /** The frost note (it can turn into the all-day one: frostAllDay). */
   frost?: boolean;
+  /** Which danger a strong note is about, for short labels that must not say "búrky" on a 3 °C day (walk-through, 23 Dec 2026). */
+  danger?: "thunder" | "heavyrain" | "heavysnow";
 }
 
 const hhmm = clockShort;
@@ -241,11 +243,11 @@ export function weatherNotes(below: WeatherForecast, top: WeatherForecast | null
 
   const out: WeatherNote[] = [];
   const thunder = when((s) => kind(s) === "thunder");
-  if (thunder) out.push({ text: tr(lang, "Búrky {when}. Na hrebeni a vrchole nebezpečné, buďte dole skôr.", { when: thunder }), strong: true });
+  if (thunder) out.push({ text: tr(lang, "Búrky {when}. Na hrebeni a vrchole nebezpečné, buďte dole skôr.", { when: thunder }), strong: true, danger: "thunder" });
   const heavy = when((s) => kind(s) === "heavyrain" || s.rain / s.hours >= 4);
-  if (heavy && !thunder) out.push({ text: tr(lang, "Silný dážď {when}. Chodník bude šmykľavý.", { when: heavy }), strong: true });
+  if (heavy && !thunder) out.push({ text: tr(lang, "Silný dážď {when}. Chodník bude šmykľavý.", { when: heavy }), strong: true, danger: "heavyrain" });
   const snow = when((s) => kind(s) === "heavysnow");
-  if (snow) out.push({ text: tr(lang, "Husté sneženie {when}, značky aj chodník môžu zmiznúť pod snehom.", { when: snow }), strong: true });
+  if (snow) out.push({ text: tr(lang, "Husté sneženie {when}, značky aj chodník môžu zmiznúť pod snehom.", { when: snow }), strong: true, danger: "heavysnow" });
 
   const up = top ? during(top) : [];
   const all = up.length ? up : steps;

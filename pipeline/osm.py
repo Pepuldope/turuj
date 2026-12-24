@@ -161,7 +161,14 @@ def clean_name(t):
     name = t.get("name:sk") or t.get("name")
     if name and " / " in name:
         name = name.split(" / ")[0].strip()
-    return name
+    return tidy_name(name)
+
+
+def tidy_name(name):
+    """Bus stop names keep the timetable's empty middle part ("Malatiná,,Lata", "Smolenice,,OcÚ"): one comma."""
+    if not name:
+        return name
+    return __import__("re").sub(r"\s*,(\s*,)+\s*", ", ", name).strip()
 
 
 # Gorges people walk through: Jánošíkove diery, Zejmarská roklina, Prielom Hornádu, Kyseľ (tiesňava).

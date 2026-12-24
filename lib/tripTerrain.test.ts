@@ -50,6 +50,15 @@ describe("terrainOf", () => {
     const t = terrainOf({ path: line(5, (i) => 1203 + i), marking_runs: [], route: "tam-a-spat", ascent_m: 803, max_ele_m: 2014, difficulty: "tazka", marked_share: 0.6 });
     expect(t).toMatchObject({ startM: 1205, topM: 2015, climbM: 800 });
   });
+
+  it("takes the mapped summit height when the walk reaches it, as the summit chip shows it", () => {
+    const base = { path: line(5, (i) => 700 + i), marking_runs: [], route: "tam-a-spat" as const, ascent_m: 330, difficulty: "stredna" as const, marked_share: 1 };
+    expect(terrainOf({ ...base, max_ele_m: 1007, goal_ele_m: 1011 }).topM).toBe(1011); // Sitno
+    expect(terrainOf({ ...base, max_ele_m: 1007, goal_ele_m: null }).topM).toBe(1005);
+    // A goal far off the model's top (a lookout below a higher ridge, a wrong tag): the walk's own top stays.
+    expect(terrainOf({ ...base, max_ele_m: 1007, goal_ele_m: 850 }).topM).toBe(1005);
+    expect(terrainOf({ ...base, max_ele_m: 1007, goal_ele_m: 1200 }).topM).toBe(1005);
+  });
 });
 
 describe("steepestText", () => {

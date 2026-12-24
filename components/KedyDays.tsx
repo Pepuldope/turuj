@@ -86,9 +86,10 @@ export function KedyDays({ tiles, current }: { tiles: DayTile[]; current: string
                   <span className={`text-[13.5px] font-bold ${x.selected ? "text-[var(--accent)]" : ""}`}>{label}</span>
                   <span className="text-[12px] whitespace-nowrap text-[var(--muted)]">{date}</span>
                 </span>
-                <span className={`flex flex-col items-center gap-0.5 ${washed ? "opacity-45" : ""}`}>
-                  {x.kind ? <DaySky kind={x.kind} /> : <span className="h-6" />}
-                  <span className="font-data h-[18px] text-[16px] leading-[18px] font-semibold">{x.tempMax !== null ? `${String(x.tempMax).replace("-", "−")}°` : ""}</span>
+                {/* A day that doesn't fit washes its sky; its temperature turns muted, not see-through (2.8:1 at 45 %, night test 23 Dec 2026). */}
+                <span className="flex flex-col items-center gap-0.5">
+                  {x.kind ? <span className={`block ${washed ? "opacity-45" : ""}`}><DaySky kind={x.kind} /></span> : <span className="h-6" />}
+                  <span className={`font-data h-[18px] text-[16px] leading-[18px] font-semibold ${washed ? "text-[var(--muted)]" : ""}`}>{x.tempMax !== null ? `${String(x.tempMax).replace("-", "−")}°` : ""}</span>
                 </span>
                 <span className="flex min-h-[20px] items-center">
                   {x.best ? (

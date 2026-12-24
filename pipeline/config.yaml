@@ -13,7 +13,9 @@ regions:
   - id: mala-fatra
     name: Malá Fatra
     protected_area: NP Malá Fatra
-    bboxes: [[18.95, 49.13, 19.17, 49.26], [18.68, 48.98, 18.92, 49.14]]
+    # Third box: Strečno, Starhrad and the Domašín meander (were "Kysuce a Javorníky"); fourth: Terchová and Zázrivá
+    # side (were "Ďalšie miesta"); the third reaches down to Zniev (trip audit 22 Dec 2026, C48)
+    bboxes: [[18.95, 49.13, 19.17, 49.26], [18.68, 48.98, 18.92, 49.14], [18.75, 48.94, 18.92, 48.98], [18.80, 49.14, 18.95, 49.20], [18.95, 49.26, 19.12, 49.31]]
   - id: male-karpaty
     name: Malé Karpaty
     protected_area: CHKO Malé Karpaty
@@ -26,7 +28,7 @@ regions:
   - id: velka-fatra
     name: Veľká Fatra
     protected_area: NP Veľká Fatra
-    bboxes: [[18.85, 48.75, 19.35, 49.12]]
+    bboxes: [[18.85, 48.75, 19.35, 49.12], [19.10, 49.12, 19.16, 49.13]]  # second: Ľubochňa's Fatra and Grúň (trip audit 22 Dec 2026)
   # Before Nízke Tatry: Muráň and Stolica lie in the overlap and are not NAPANT (report 37 L20, 11 Dec 2026)
   - id: polana-muran
     name: Poľana a Muránska planina
@@ -35,11 +37,15 @@ regions:
   - id: nizke-tatry
     name: Nízke Tatry
     protected_area: NAPANT
-    bboxes: [[19.15, 48.75, 20.25, 49.02]]
+    # Second box: the Liptov side under the main ridge and Kozie chrbty (Poludnica, Demänovská hora, Pavčina
+    # Lehota, Svit), which fell between this box and the Tatras (trip audit 22 Dec 2026)
+    bboxes: [[19.15, 48.75, 20.25, 49.02], [19.15, 49.02, 20.40, 49.05], [19.55, 49.05, 20.40, 49.07]]
   - id: chocske-vrchy-orava
     name: Chočské vrchy a Orava
     protected_area: null
-    bboxes: [[19.15, 49.08, 19.45, 49.20], [19.25, 49.20, 19.75, 49.50]]
+    # Third box: Prosiecka and Kvačianska dolina, Brehučná (were "Tatry" with TANAP); fourth: Zázrivá and the Oravská
+    # Magura side; fifth: Pilsko and the Babia hora side (were "Ďalšie miesta") (trip audit 22 Dec 2026, C48)
+    bboxes: [[19.15, 49.08, 19.45, 49.20], [19.25, 49.20, 19.75, 49.50], [19.45, 49.07, 19.56, 49.19], [19.13, 49.26, 19.25, 49.55], [19.25, 49.50, 19.75, 49.62]]
   - id: pieniny
     name: Pieniny
     protected_area: PIENAP
@@ -52,15 +58,18 @@ regions:
   - id: kysuce-javorniky
     name: Kysuce a Javorníky
     protected_area: null
-    bboxes: [[18.20, 49.15, 19.00, 49.55]]
+    # Second box: Vychylovka and Oščadnica's hills east to the Orava line (were "Ďalšie miesta") (trip audit 22 Dec 2026)
+    bboxes: [[18.15, 49.15, 19.00, 49.55], [19.00, 49.31, 19.13, 49.55]]
+  # Before Biele Karpaty: the Inovec north end east of the Váh (Inovec, Beckov, Inovecká chata) read "Biele Karpaty" and
+  # "CHKO Biele Karpaty" (C48, trip audit 22 Dec 2026). West of 17.88 the box stays Biele Karpaty's.
+  - id: inovec-tribec-vtacnik
+    name: Považský Inovec, Tribeč a Vtáčnik
+    protected_area: null
+    bboxes: [[17.80, 48.30, 18.80, 48.76], [17.88, 48.76, 18.80, 48.85]]
   - id: biele-karpaty
     name: Biele Karpaty
     protected_area: CHKO Biele Karpaty
     bboxes: [[17.40, 48.76, 18.25, 49.15]]
-  - id: inovec-tribec-vtacnik
-    name: Považský Inovec, Tribeč a Vtáčnik
-    protected_area: null
-    bboxes: [[17.80, 48.30, 18.80, 48.85]]
   - id: stiavnicke-kremnicke-vrchy
     name: Štiavnické a Kremnické vrchy
     protected_area: CHKO Štiavnické vrchy
@@ -76,7 +85,8 @@ regions:
   - id: vychod
     name: Slanské vrchy, Vihorlat a Poloniny
     protected_area: null
-    bboxes: [[21.30, 48.55, 22.60, 49.25]]
+    # Second box: Svidník, Dukla, Medzilaborce (were "Ďalšie miesta") (trip audit 22 Dec 2026)
+    bboxes: [[21.30, 48.55, 22.60, 49.25], [21.30, 49.25, 22.60, 49.50]]
   # Everything the boxes above miss, so every marked trail in Slovakia can give trips.
   - id: zahorie-podunajsko
     name: Podunajsko
@@ -94,6 +104,10 @@ regions:
     name: Ďalšie miesta na Slovensku
     protected_area: null
     bboxes: [[16.80, 47.70, 22.60, 49.65]]
+
+# Custom routes ("Vlastná trasa", Dec 2026): write a footpath map per place to public/data/paths/ (pipeline/pathmaps.py).
+# On since 24 Dec 2026 (Peter): one file per main place, ~210 MB, about 2,137 files next to the deploy's ~12,300 of 20,000.
+path_maps: true
 
 trips:
   # Walking cost per kind of way (Peter 11 Dec 2026: routes run on car roads, should use footpaths).
@@ -187,6 +201,12 @@ trips:
   # route when the hike takes own_parking_main_min or more. Empty the list to turn it off.
   own_parking_main_kinds: [hrad, jaskyna]
   own_parking_main_min: 120
+  # A small sight (not a peak, hut or gorge) whose every hike takes lone_sight_min or more: its short visit from a car
+  # park (up to far_walk_max_m away, see far_sight_min) is the main route (Peter 23 Dec 2026, trip audit A).
+  lone_sight_min: 240
+  # A main route to a peak, viewpoint or castle starting this much above it gives way to a start below, when one
+  # takes at most 2x (+2 h) as long; with none the place keeps it (Peter 23 Dec 2026, trip audit B).
+  start_above_goal_m: 100
   twin_route_m: 30
   twin_route_share: 0.7
   # park near the top and walk round it ("Prechádzka hore", C269): a loop from a car park at most
@@ -300,6 +320,12 @@ include:
   # Posed stays a trip of its own though its walk round the top is Kamzík's (same car park): people search for
   # both (Peter 19 Dec 2026).
   - {osm: node/1305153405, kind: vyhliadka, name: Posed}
+  # Trip audit 22 Dec 2026, Peter 23 Dec "go ahead": the best-known show caves no marked trail reaches, and the most
+  # visited castle in the country (in Bojnice town, like Bratislavský hrad). snap_any: the goal may sit by a plain path
+  # or road. Their own car park's short visit is the main route (own_parking_main_kinds).
+  - {osm: node/5157721740, kind: jaskyna, name: Demänovská ľadová jaskyňa, limits: {snap_any: true, min_marked_share: 0.2, min_round_trip_m: 1000}}
+  - {osm: node/35608658, kind: jaskyna, name: Važecká jaskyňa, limits: {snap_any: true, allow_city: true, min_marked_share: 0, min_round_trip_m: 500}}
+  - {osm: way/117683843, kind: hrad, name: Bojnický zámok, limits: {snap_any: true, allow_city: true, min_ascent_m: 0, min_marked_share: 0, min_round_trip_m: 500}}
 
 # Per-place trip limits for places found automatically (keyed by the goal's OSM id); `include:` entries use their own `limits:`.
 # The whole walk the page shows (trail + 2 x the walk from the car park or stop) must fit max_duration_min.
@@ -328,6 +354,12 @@ start_names:
   node/293567036: Horský hotel Poľana    # Vrchdetva, rázc. (same car park); was "Zánemecká, okolie"
   node/1984751977: Suchý vrch, parkovisko  # Suchý vrch, odb. na vyhliadku (above B. Bystrica-Radvaň); was "Malachov, okolie"; Peter 23 Nov
   node/14200746857: Sidorovo, pod vrcholom  # Sidorovo 10 min. (car park at Hotel Skalka); was "Vlkolínec, okolie"; Peter 23 Nov
+  # Trip audit 22 Dec 2026: guideposts whose own name means nothing to someone driving there
+  node/6779649133: Skalka pri Kremnici      # "Skalka, križ. S - J okruh" (13 routes start here)
+  node/14140220872: Jasná, Priehyba         # "Priehyba, rázcestie" by Hotel Priehyba; was "Jasná, okolie" (Chopok)
+  node/5966328551: Tri Studničky            # "Nad bytom", 600 m up the road from the Tri Studničky car park (Kmeťov vodopád)
+  node/264011919: Tatranská Lomnica, pod Štartom  # "Pod Štartom" (Skalnaté pleso, Veľká Svišťovka)
+  node/14116262389: Šumiac, Krížová cesta      # "Krížová cesta" above Šumiac (Kráľova hoľa main route)
   node/12515219770: Novoť – Glinka, hranica  # Bacówka Krawcowy Wierch 30 min (in Poland, car park at the old customs); was "Novoť, okolie"; Peter 23 Nov
 
 # Slugs to re-point (old: new). Every pinned slug of the place and of its other routes (`<old>-<start>`) changes, and the
@@ -376,6 +408,9 @@ watch:
   - Veľký Choč
   - Kľak
   - Klak
+  - Krásna Hôrka
+  - Hrad Krásna Hôrka
+  - Bojnický zámok
   - Sitno
   - Kamzík
   - Devínska Kobyla

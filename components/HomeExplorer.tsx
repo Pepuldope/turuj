@@ -62,6 +62,9 @@ interface Props {
   trails: TrailDetail[];
   /** Towns that get the "Výlety okolo …" button (lib/townTrips.ts). */
   knownTowns: string[];
+  /** The day the page was built (Slovak time). Until the browser knows today, the known-trips title uses its month, so the
+   * server's page and the first browser render agree (night test 23 Dec 2026: "na december" against "na január" was React error 418). */
+  builtOn: string;
 }
 
 /** Cards shown at first, and added by each "Ukázať ďalšie". */
@@ -250,7 +253,7 @@ function fitsDay(i: TripCardItem): boolean {
   return !i.closed && (!i.fit || i.fit.status === "fits");
 }
 
-export function HomeExplorer({ trails: initial, knownTowns }: Props) {
+export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
   const trails = useAllTrails(initial);
   // Back on the list: stops added on a trip page don't follow into the next one.
   useEffect(() => clearAllStops(), []);
@@ -1299,7 +1302,7 @@ export function HomeExplorer({ trails: initial, knownTowns }: Props) {
 
         {/* Known trips on the first phone screen, above the search (C155). Hidden while searching. */}
         {words.length === 0 && (
-          <KnownTripsStrip items={listedAll} month={Number((date ?? isoDate(new Date())).slice(5, 7))} hasStart={!!start} transit={transit} />
+          <KnownTripsStrip items={listedAll} month={Number((date ?? today ?? builtOn).slice(5, 7))} hasStart={!!start} transit={transit} />
         )}
 
         <TownButton start={start} knownTowns={knownTowns} />
@@ -1600,7 +1603,15 @@ function SkyEdge({ colour }: { colour: string }) {
   const c = top ? colour : "var(--background)";
   // At the top it lies over the (see-through) phone top bar, so iOS finds the sky there and not the
   // bar; scrolled, under it, so the white bar coming in on the way up shows (Peter, 2026-11-05).
-  return <div aria-hidden="true" className="sky-edge" style={{ background: `linear-gradient(${c}, ${c} 25%, transparent)`, zIndex: top ? 41 : undefined }} />;
+  return (
+    <>
+      <div aria-hidden="true" className="sky-edge" style={{ background: `linear-gradient(${c}, ${c} 25%, transparent)`, zIndex: top ? 41 : undefined }} />
+      {/* Scrolled, the whole strip behind the clock gets the page colour, above the start reminder and the search
+          row: the iPhone app runs edge to edge and the trip cards showed through under the clock (Peter, 22 Dec
+          2026). Its height is the clock inset, 0 in Safari, so the browser is unchanged. */}
+      {!top && <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[35] h-[env(safe-area-inset-top)] bg-[var(--background)] lg:hidden" />}
+    </>
+  );
 }
 
 /**

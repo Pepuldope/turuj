@@ -14,6 +14,7 @@ import { VisitBeacon } from "@/components/VisitBeacon";
 import { TopBar } from "@/components/TopBar";
 import { SkipToTrips } from "@/components/SkipToTrips";
 import { LangProvider } from "@/lib/i18n";
+import { APP_STORE_ID } from "@/lib/appStore";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -35,6 +36,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   formatDetection: { telephone: false },
+  // Safari on iPhone shows its own small "open in App Store" strip; the app's own window and other browsers ignore it.
+  itunes: { appId: APP_STORE_ID },
 };
 
 export const viewport: Viewport = {

@@ -220,7 +220,7 @@ export async function HubView({ path }: { path: string }) {
       <header className="relative -mx-4 overflow-hidden text-white sm:mx-0 sm:rounded-3xl" style={{ background: GOAL_COLOUR[hero?.destination.kind ?? "vrchol"] }}>
         {heroPhoto && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={heroPhoto.url} alt={hero!.name} width={heroPhoto.w} height={heroPhoto.h} crossOrigin="anonymous" referrerPolicy="no-referrer" fetchPriority="high" style={{ objectPosition: photoFocus(heroPhoto.url) }} className="absolute inset-0 h-full w-full object-cover" />
+          <img src={heroPhoto.url} alt={hero!.name} width={heroPhoto.w} height={heroPhoto.h} crossOrigin="anonymous" referrerPolicy="no-referrer" fetchPriority="high" style={{ objectPosition: photoFocus(heroPhoto.url) }} className="absolute inset-0 h-full w-full object-cover text-transparent" />
         )}
         <div className="relative flex min-h-[260px] flex-col justify-end gap-1.5 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pt-24 pb-5 sm:px-6 lg:min-h-[340px]">
           <h1 className="max-w-[18ch] text-[2.2rem] leading-[1.02] font-extrabold tracking-tight [text-shadow:0_1px_12px_rgba(0,0,0,.4)] lg:text-[2.9rem]">{title}</h1>

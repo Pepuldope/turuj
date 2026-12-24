@@ -78,6 +78,10 @@ SHORT_LABEL = "Krátko od auta"  # a car park by the goal: look round the castle
 SHORT_KINDS = {"hrad", "jaskyna"}
 # Never a "small sight" for the temporary far-sight walk (C283): a peak or a hut is the hike itself.
 FAR_SKIP_KINDS = {"vrchol", "chata"}
+# the walk is the trip: a peak, a hut, a gorge (Prielom Hornádu) keep their hike as the main route (trip audit A)
+LONE_SKIP_KINDS = FAR_SKIP_KINDS | {"roklina"}
+# goals you climb to: a main route that starts well above one is odd (trip audit B)
+DOWNHILL_ODD_KINDS = {"vrchol", "vyhliadka", "hrad"}
 # Park near the top and walk round it (C269, Peter 9 Dec 2026: testers like parking at Kamzík's top and walking
 # about there more than going up and back): a loop from a car park by the goal, past it and back to the car.
 LOOP_LABEL = "Prechádzka hore"
@@ -118,9 +122,10 @@ def is_generic_parking(name):
     """True for no name or a name that only says "car park" ("Parkovisko", "TANAP parking")."""
     return not (name or "").strip() or bool(GENERIC_PARKING.match(name))
 # A guidepost named for a junction or a walking time ("Odbočka na Urpín, vyhliadku", "Rázcestie Šindľovec",
-# "Hradište pod Vrátnom, rázc.", "Suchý vrch, odb. na vyhliadku", "Vyhliadka 8 min.", "Dva stromy 35'") says where
+# "Hradište pod Vrátnom, rázc.", "Suchý vrch, odb. na vyhliadku", "Skalka, križ. S - J okruh", "Vyhliadka 8 min.",
+# "Dva stromy 35'") says where
 # a path forks, not where people start: such a start is labelled by what is round it (start_label).
-JUNCTION_NAME = re.compile(r"\b(rázcestie|rázc\b\.?|odbočka|odb\.)|\d+\s?min\.?\s*$|\d+['\u2019\u2032]\s*$", re.I)
+JUNCTION_NAME = re.compile(r"\b(rázcestie|rázc\b\.?|odbočka|odb\.|križ\.)|\d+\s?min\.?\s*$|\d+['\u2019\u2032]\s*$", re.I)
 
 
 @dataclass
@@ -378,11 +383,13 @@ class TripBuilder:
             if node is None or node in out:
                 continue
             st = self.make_start(f.name, f.lat, f.lon, _num(f.tags.get("ele")), f.osm, node)
-            if is_junction_name(f.name):
+            hand = (self.cfg.get("start_names") or {}).get(f.osm)
+            if hand or is_junction_name(f.name):
                 st.guidepost = f.name
                 # hand-kept name first (config `start_names:`): the nearest village in a straight line
-                # can lie in the next valley, with no road to this start
-                st.name = (self.cfg.get("start_names") or {}).get(f.osm) or self.start_label(st)
+                # can lie in the next valley, with no road to this start; it also renames a guidepost whose own
+                # name means nothing to someone driving there ("Nad bytom" at Tri Studničky)
+                st.name = hand or self.start_label(st)
                 self.report.setdefault("start_labels", {})[f.osm] = (f.name, st.name)
             near_stop = any(d <= self.t["trailhead_needs_stop_max_m"] for d, _ in st.stops)
             if self.t.get("park_starts") and not near_stop and any(
@@ -480,7 +487,10 @@ class TripBuilder:
                 continue
             # A castle, waterfall or lake is a sight you see from the trail; a peak you stand on.
             snap_m = self.t["destination_snap_m"] if kind in ("vrchol", "vyhliadka") else self.t.get("sight_snap_m", 350)
-            node = self.g.snap(f.lat, f.lon, snap_m, marked_only=True)
+            # A hand-picked show cave or castle with `limits: {snap_any: true}` sits by a road or a plain path, not
+            # on a marked trail (Demänovská ľadová jaskyňa, Važecká jaskyňa: Peter 23 Dec 2026, trip audit C)
+            any_path = bool(e and (e.get("limits") or {}).get("snap_any"))
+            node = self.g.snap(f.lat, f.lon, snap_m, marked_only=not any_path)
             if node is None:
                 self._note(f.name, f"no marked trail within {snap_m} m")
                 continue
@@ -989,12 +999,23 @@ class TripBuilder:
         # is the main route once the hike takes own_parking_main_min or more (report 37 L5-L7: Zborov, Domica, Driny).
         own = dest.get("kind") in (self.t.get("own_parking_main_kinds") or ()) and \
             main["duration_min"] >= self.t.get("own_parking_main_min", 120)
+        # A small sight (not a peak or a hut) whose every walk is a long hike while a car park lies by it: the visit
+        # from the car park is the main route, the hike another one (Peter 23 Dec 2026, trip audit A: Hrhovský
+        # vodopád showed 8 h 30 min, 30 min from its car park).
+        hikes = [main["duration_min"]] + [r["duration_min"] for r in main["_others"]
+                                          if not (r.get("_short") or r.get("_loop"))]
+        lone = bool(self.t.get("lone_sight_min")) and dest.get("kind") not in LONE_SKIP_KINDS and \
+            min(hikes) >= self.t["lone_sight_min"]
         short = [r for r in main["_others"] if (r.get("_short") or r.get("_loop"))
-                 and (own and r.get("_short") or r["duration_min"] >= self.t.get("short_main_min_min", 60))]
+                 and ((own or lone) and r.get("_short") or r["duration_min"] >= self.t.get("short_main_min_min", 60))]
         if not short:
             return main
-        best = min(short, key=lambda r: r["duration_min"])
-        if not (own and best.get("_short")) and (
+        real = [r for r in short if r["duration_min"] >= self.t.get("short_main_min_min", 60)]
+        # a walk round the place of an hour or more still beats a 15-minute look where there is one
+        best = min(real if lone and real else short, key=lambda r: r["duration_min"])
+        if lone:
+            self.report.setdefault("lone_sight", []).append((dest.get("name"), main["duration_min"], best["duration_min"]))
+        if not (lone or (own and best.get("_short"))) and (
                 main["duration_min"] < self.t.get("short_main_ratio", 3) * best["duration_min"] or
                 main["duration_min"] - best["duration_min"] < self.t.get("short_main_gap_min", 120)):
             return main
@@ -1227,7 +1248,26 @@ class TripBuilder:
         shortest = min(r["duration_min"] for r in with_parking)
         # A big car park at an aquapark must not send people on a walk two hours longer (Veľký Choč).
         ok = [r for r in with_parking if r["duration_min"] <= min(1.5 * shortest, shortest + 60)]
+        if ok and all(self._starts_above(r) for r in ok):
+            # Walking down to a hill and back up reads as nonsense (Dolný chlm from Skalka, 1,195 m down to 809 m):
+            # a start below the goal wins when there is one, a little longer allowed. With none, the place keeps its
+            # route: you do sometimes go down first, and the page shows it (Peter 23 Dec 2026, trip audit B).
+            up = [r for r in with_parking if not self._starts_above(r)
+                  and r["duration_min"] <= min(2 * shortest, shortest + 120)]
+            if up:
+                self.report.setdefault("start_below", []).append(
+                    (ok[0]["destination"].get("name"), ok[0]["start"].get("name"), up[0]["start"].get("name")))
+                ok = up
         return max(ok, key=lambda r: (r["_known"] - (r["duration_min"] - shortest) / 10, -r["duration_min"]))
+
+    def _starts_above(self, r):
+        """A route to a peak, viewpoint or castle that starts start_above_goal_m or more above it."""
+        lim = self.t.get("start_above_goal_m")
+        dest, st = r.get("destination") or {}, r.get("start") or {}
+        if not lim or dest.get("kind") not in DOWNHILL_ODD_KINDS:
+            return False
+        se, de = st.get("ele_m"), dest.get("ele_m")
+        return se is not None and de is not None and se - de >= lim
 
     def _keep_starts(self, others):
         """The other starts a place keeps: a hand-picked route always, then the best-known."""

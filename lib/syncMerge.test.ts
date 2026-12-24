@@ -86,6 +86,7 @@ describe("cleanItem visit body", () => {
     expect(ok({ slug: "rysy", name: "R", date: "", from: "plan" })).toBeNull();
     expect(ok({ ...visit, route: 3 })).toBeNull();
     expect(ok({ ...visit, route: "rysy/okruh" })).not.toBeNull();
+    expect(ok({ ...visit, route: "rysy/vlastna" })).not.toBeNull();
     expect(ok({ ...visit, route: "rysy/okruh2" })).toBeNull();
     expect(ok({ ...visit, route: "rysy/other" })).toBeNull();
     expect(ok({ ...visit, route: "rysy/okruh/okruh" })).toBeNull();

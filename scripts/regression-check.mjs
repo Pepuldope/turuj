@@ -1,0 +1,632 @@
+// Regression check (Peter, 23 Dec 2026): every clear bug Peter has reported on a preview or the live site
+// becomes a check here, so the same mistake can't come back unnoticed on another page or in a later change.
+// The full list, with his words and the date, is docs/regressions.md; matters of taste are a checklist in
+// docs/taste-checklist.md (a browser can't judge "too cramped"). Runs against a running site:
+//
+//   node scripts/regression-check.mjs https://<preview>.workers.dev   (preview.yml does this)
+//   node scripts/regression-check.mjs http://localhost:3000
+//   node scripts/regression-check.mjs http://localhost:3000 R05 R08   (only these checks)
+//
+// Writes regression-check/report.md and a screenshot per failing check; exits 1 when a check fails.
+// preview.yml turns a failure into a yellow warning + run summary (no failed run, so no email to Peter):
+// a thread reads the summary and fixes every red row before showing Peter the preview.
+//
+// Adding a check: give it the next free id, Peter's words and the date in `said`, and add the same row to
+// docs/regressions.md. When Peter changes his mind, the newest comment wins: retire the old check
+// (`retired: "<date>, why"`) instead of bending it.
+import { chromium } from "playwright";
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const BASE = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
+const ONLY = process.argv.slice(3);
+const OUT = "regression-check";
+mkdirSync(OUT, { recursive: true });
+
+// Kamzík: several routes, car parks and stops near Bratislava. Poprad: a town page with long rows.
+const TRIP = "kamzik";
+const TOWN = "poprad";
+const LONG = "Vyhliadková veža na Veľkej Javorine nad Starou Turou a Myjavou cez Lubinu";
+const BA = { lat: 48.1486, lon: 17.1077, label: "Bratislava" };
+
+const PHONE = { width: 390, height: 844, isMobile: true, hasTouch: true };
+const DESKTOP = { width: 1366, height: 860, isMobile: false, hasTouch: false };
+const IPAD_LANDSCAPE = { width: 1180, height: 820, isMobile: true, hasTouch: true };
+
+const browser = await chromium.launch();
+
+/** A fresh visitor (no service worker, Slovak) with the given screen; `storage` goes into localStorage first. */
+async function open(path, { vp = PHONE, storage = { "turuj-start": BA }, wait = 2500 } = {}) {
+  const ctx = await browser.newContext({
+    viewport: { width: vp.width, height: vp.height },
+    isMobile: vp.isMobile,
+    hasTouch: vp.hasTouch,
+    serviceWorkers: "block",
+    locale: "sk-SK",
+  });
+  // Tests never land in the visit counts (live-browser-check.md): answer Umami locally.
+  await ctx.route(/umami/, (r) => r.fulfill({ status: 204, body: "" }));
+  await ctx.addInitScript((s) => {
+    try {
+      for (const [k, v] of Object.entries(s)) localStorage.setItem(k, JSON.stringify(v));
+    } catch {
+      // Storage blocked: the page starts empty.
+    }
+  }, storage);
+  const page = await ctx.newPage();
+  const logs = [];
+  page.on("console", (m) => logs.push({ type: m.type(), text: m.text() }));
+  page.on("pageerror", (e) => logs.push({ type: "error", text: String(e) }));
+  await page.goto(BASE + path, { waitUntil: "load", timeout: 60000 });
+  await page.waitForTimeout(wait);
+  return { page, ctx, logs, close: () => ctx.close() };
+}
+
+/** Runs in the page: is this element on the screen for a person (not hidden, folded or see-through)? */
+const SHOWN = `(el) => {
+  const r = el.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return false;
+  for (let e = el; e; e = e.parentElement) {
+    const s = getComputedStyle(e);
+    if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false;
+    if (e !== el && e.getAttribute("aria-hidden") === "true") return false;
+    if (e.tagName === "DETAILS" && !e.open && !el.closest("summary")) return false;
+  }
+  return r.bottom > 0 && r.right > 0 && r.top < innerHeight * 3 && r.left < innerWidth;
+}`;
+const label = `(el) => "<" + el.tagName.toLowerCase() + "> \\"" + (el.getAttribute("aria-label") || el.textContent || el.placeholder || "").trim().replace(/\\s+/g, " ").slice(0, 40) + "\\""`;
+
+/** The visible button whose text starts with `text` (several copies exist for phone and computer layouts). */
+async function clickText(page, re) {
+  const loc = page.locator("button, a").filter({ hasText: re });
+  const n = await loc.count();
+  for (let i = 0; i < n; i++) {
+    if (await loc.nth(i).isVisible()) {
+      await loc.nth(i).click();
+      return true;
+    }
+  }
+  return false;
+}
+const hash = (page) => page.evaluate(() => location.hash);
+const planPage = (page) => page.evaluate(() => document.documentElement.getAttribute("data-plan-page"));
+
+/**
+ * Each check returns { ok, detail } (detail says what was found). `soft` checks measure one of Peter's
+ * layout rules that has exceptions: a miss is reported, a person looks.
+ */
+const CHECKS = [
+  {
+    id: "R01",
+    said: "8 Nov 2026 (C118): tapping the search bar on the phone zooms the site in, which spoils the rest of the visit.",
+    title: "Every text field on a phone is at least 16 px (iPhone zooms into smaller ones)",
+    async run() {
+      const bad = [];
+      for (const path of ["/", `/trasa/${TRIP}`, `/trasa/${TRIP}#krok-1`, `/trasa/${TRIP}/cesty`, "/ulozene", `/vylety-z/${TOWN}`]) {
+        const v = await open(path);
+        const found = await v.page.evaluate(`(() => { const shown = ${SHOWN}; const label = ${label};
+          return [...document.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]), select, textarea")]
+            .filter((el) => getComputedStyle(el).display !== "none")
+            .filter((el) => parseFloat(getComputedStyle(el).fontSize) < 16)
+            .map((el) => label(el) + " " + getComputedStyle(el).fontSize); })()`);
+        found.forEach((f) => bad.push(`${path}: ${f}`));
+        await v.close();
+      }
+      return { ok: !bad.length, detail: bad.length ? bad.slice(0, 8).join("; ") : "all fields 16 px or more" };
+    },
+  },
+  {
+    id: "R02",
+    said: "8 Nov 2026 (C101): the trip search placeholder \"Hľadať výlet alebo pohorie\" was cut off at 360 and 390 px.",
+    title: "Search placeholders fit their box on small phones",
+    async run() {
+      const bad = [];
+      // 360 and 390 px are what Peter reported; 320 px (the first iPhone SE) is the layout check's job.
+      for (const width of [360, 390]) {
+        const v = await open("/", { vp: { ...PHONE, width } });
+        const found = await v.page.evaluate(`(() => { const shown = ${SHOWN};
+          const c = document.createElement("canvas").getContext("2d");
+          return [...document.querySelectorAll("input[placeholder]")].filter(shown).map((el) => {
+            const s = getComputedStyle(el); c.font = s.font;
+            const need = c.measureText(el.placeholder).width;
+            const room = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+            return need > room + 1 ? "\\"" + el.placeholder + "\\" needs " + Math.round(need) + " px, has " + Math.round(room) : null;
+          }).filter(Boolean); })()`);
+        found.forEach((f) => bad.push(`${width} px: ${f}`));
+        await v.close();
+      }
+      return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "placeholders fit at 360 and 390 px" };
+    },
+  },
+  {
+    id: "R03",
+    said: "10 Dec 2026 (C278): \"I can't swipe left to go back on the webpage.\"",
+    title: "Computers: nothing blocks the sideways swipe back (no overscroll-behavior-x none/contain on the page or its columns)",
+    async run() {
+      const bad = [];
+      for (const path of ["/", `/trasa/${TRIP}`, `/trasa/${TRIP}#krok-1`, `/trasa/${TRIP}/cesty`]) {
+        const v = await open(path, { vp: DESKTOP });
+        const found = await v.page.evaluate(`(() => { const label = ${label};
+          const big = (el) => el.getBoundingClientRect().height > innerHeight * 0.5;
+          return [document.documentElement, document.body, ...document.querySelectorAll("body *")]
+            .filter((el) => el === document.documentElement || el === document.body || (["auto", "scroll"].includes(getComputedStyle(el).overflowY) && big(el)))
+            .filter((el) => !el.closest(".maplibregl-map"))
+            .filter((el) => ["none", "contain"].includes(getComputedStyle(el).overscrollBehaviorX))
+            .map(label); })()`);
+        found.forEach((f) => bad.push(`${path}: ${f}`));
+        await v.close();
+      }
+      return { ok: !bad.length, detail: bad.length ? bad.slice(0, 6).join("; ") : "swipe back is free on home, trip, steps and compare" };
+    },
+  },
+  {
+    id: "R04",
+    said: "1 Dec 2026 (C260): iPad landscape: the left panel wobbled sideways and rubber-banded though nothing is there.",
+    title: "iPad landscape: no panel can be dragged sideways",
+    async run() {
+      const bad = [];
+      for (const path of ["/", `/trasa/${TRIP}`, `/trasa/${TRIP}#krok-1`, `/trasa/${TRIP}/cesty`]) {
+        const v = await open(path, { vp: IPAD_LANDSCAPE });
+        const found = await v.page.evaluate(`(() => { const label = ${label}; const shown = ${SHOWN};
+          const out = [];
+          const root = document.documentElement;
+          if (root.scrollWidth > root.clientWidth + 1) out.push("page is " + root.scrollWidth + " px wide on " + root.clientWidth);
+          for (const el of document.querySelectorAll("body *")) {
+            if (el.closest(".maplibregl-map") || !shown(el)) continue;
+            const s = getComputedStyle(el);
+            // Tall panels only: photo and place rows scroll sideways on purpose.
+            if (!["auto", "scroll"].includes(s.overflowY) || ["hidden", "clip"].includes(s.overflowX) || el.clientHeight < innerHeight * 0.5) continue;
+            if (el.scrollWidth > el.clientWidth + 1) out.push(label(el) + " " + el.scrollWidth + " in " + el.clientWidth);
+          }
+          return out; })()`);
+        found.forEach((f) => bad.push(`${path}: ${f}`));
+        await v.close();
+      }
+      return { ok: !bad.length, detail: bad.length ? bad.slice(0, 6).join("; ") : "no sideways scroll in tall panels" };
+    },
+  },
+  {
+    id: "R05",
+    said: "16 Dec 2026 (step pages) and again 23 Dec 2026: back must go to the previous step, not somewhere else.",
+    title: "Phone: Späť and the phone's own Back both go one step back",
+    run: () => stepBack(PHONE),
+  },
+  {
+    id: "R06",
+    said: "23 Dec 2026 (desktop step pages): the same back rules as the phone.",
+    title: "Computer: Späť and the browser's Back both go one step back",
+    run: () => stepBack(DESKTOP),
+  },
+  {
+    id: "R07",
+    said: "23 Dec 2026: the compare page's Späť and \"Vybrať túto cestu\" have to lead back to the route step (the back-button mistake was fixed on one page and still on another).",
+    title: "Compare page (/cesty): Späť leads to the route step",
+    async run() {
+      const v = await open(`/trasa/${TRIP}/cesty`, { vp: PHONE });
+      const hrefs = await v.page.evaluate(() => [...document.querySelectorAll("a")].filter((a) => /Späť/.test(a.textContent)).map((a) => a.getAttribute("href")));
+      const wrong = hrefs.filter((h) => !/#krok-1$/.test(h ?? ""));
+      let landed = "";
+      if (await clickText(v.page, /Späť/)) {
+        await v.page.waitForTimeout(3000);
+        landed = `${await v.page.evaluate(() => location.pathname + location.hash)} (plan page ${await planPage(v.page)})`;
+      }
+      await v.close();
+      const ok = hrefs.length > 0 && !wrong.length && /#krok-1/.test(landed);
+      return { ok, detail: !hrefs.length ? "no Späť link found" : `Späť links: ${hrefs.join(", ")}; after tapping: ${landed || "nothing happened"}` };
+    },
+  },
+  {
+    id: "R08",
+    said: "23 Dec 2026 (round 3): \"Naplánovať výlet\" reloaded the whole page.",
+    title: "\"Naplánovať výlet\" opens step 1 without reloading the page",
+    async run() {
+      const out = [];
+      let ok = true;
+      for (const [name, vp] of [["phone", PHONE], ["computer", DESKTOP]]) {
+        const v = await open(`/trasa/${TRIP}`, { vp });
+        await v.page.evaluate(() => (window.__regressionMark = 1));
+        const clicked = await clickText(v.page, /Naplánovať výlet/);
+        await v.page.waitForTimeout(2000);
+        const kept = await v.page.evaluate(() => window.__regressionMark === 1).catch(() => false);
+        const h = await hash(v.page);
+        if (!clicked || !kept || h !== "#krok-1") ok = false;
+        out.push(`${name}: ${!clicked ? "button not found" : kept ? `no reload, now ${h || "no step"}` : "PAGE RELOADED"}`);
+        await v.close();
+      }
+      return { ok, detail: out.join("; ") };
+    },
+  },
+  {
+    id: "R09",
+    said: "1 Dec 2026 (C259): \"4 clicks before All trips appeared\": every route tried was a new page to go back through.",
+    title: "Trying another route doesn't add pages to the back history",
+    async run() {
+      const v = await open(`/trasa/${TRIP}#krok-1`, { vp: PHONE });
+      const before = await v.page.evaluate(() => history.length);
+      const rows = v.page.locator(`li a[href^="/trasa/"]:not([aria-current])`);
+      let picked = 0;
+      for (let i = 0; i < (await rows.count()) && picked < 2; i++) {
+        if (await rows.nth(i).isVisible()) {
+          await rows.nth(i).click();
+          await v.page.waitForTimeout(2500);
+          picked++;
+        }
+      }
+      const after = await v.page.evaluate(() => history.length);
+      await v.close();
+      if (!picked) return { ok: false, detail: "no other route row found on step 1" };
+      return { ok: after === before, detail: `${picked} routes tried, history ${before} -> ${after}` };
+    },
+  },
+  {
+    id: "R10",
+    said: "28 Nov 2026 (C239): Moje výlety and a trip pointed back at each other in a loop.",
+    title: "Moje výlety never links back to a trip page",
+    async run() {
+      const v = await open(`/trasa/${TRIP}`, { vp: PHONE });
+      await v.page.goto(`${BASE}/ulozene`, { waitUntil: "load" });
+      await v.page.waitForTimeout(2000);
+      const backs = await v.page.evaluate(() => [...document.querySelectorAll("a")].filter((a) => /^\s*←/.test(a.textContent)).map((a) => `${a.textContent.trim()} -> ${a.getAttribute("href")}`));
+      await v.close();
+      const bad = backs.filter((b) => /-> .*\/trasa\//.test(b));
+      return { ok: !bad.length, detail: backs.length ? backs.join("; ") : "no back link on the page" };
+    },
+  },
+  {
+    id: "R11",
+    said: "15 Nov 2026 (C170, C99): a trip opened from a town page has to lead back to that town page and keep its start.",
+    title: "A trip opened with ?z=<town> shows \"Okolo <town>\" back to the town page",
+    async run() {
+      const v = await open(`/trasa/${TRIP}?z=${TOWN}`, { vp: PHONE, storage: {} });
+      await v.page.waitForTimeout(1500);
+      const link = await v.page.evaluate((town) => [...document.querySelectorAll("a")].map((a) => `${a.textContent.trim()} -> ${a.getAttribute("href")}`).find((s) => s.includes(`/vylety-z/${town}`)), TOWN);
+      await v.close();
+      return { ok: !!link && /Okolo/.test(link), detail: link ?? "no link back to the town page" };
+    },
+  },
+  {
+    id: "R12",
+    said: "8 Nov 2026 (C100): town-page rows opened scrolled to the far right at 1280 px.",
+    title: "Town page rows start at their left end",
+    async run() {
+      const bad = [];
+      for (const town of [TOWN, "kosice", "bratislava"]) {
+        const v = await open(`/vylety-z/${town}`, { vp: { ...DESKTOP, width: 1280 } });
+        const found = await v.page.evaluate(`(() => { const label = ${label};
+          return [...document.querySelectorAll("body *")].filter((el) => ["auto", "scroll"].includes(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 1 && el.scrollLeft > 1)
+            .map((el) => label(el) + " at " + Math.round(el.scrollLeft) + " px"); })()`);
+        found.forEach((f) => bad.push(`${town}: ${f}`));
+        await v.close();
+      }
+      return { ok: !bad.length, detail: bad.length ? bad.slice(0, 5).join("; ") : "every row starts at the left" };
+    },
+  },
+  {
+    id: "R13",
+    said: "15 Nov 2026 (C166): on the phone the \"back to all trips\" button sat on top of the trip's kind pill.",
+    title: "Phone trip page: the back pill overlaps nothing, even with a very long trip name",
+    async run() {
+      const v = await open(`/trasa/${TRIP}`, { vp: PHONE });
+      await v.page.evaluate((long) => document.querySelectorAll("h1").forEach((h) => (h.textContent = long)), LONG);
+      await v.page.waitForTimeout(400);
+      const hits = await v.page.evaluate(`(() => { const shown = ${SHOWN}; const label = ${label};
+        const back = [...document.querySelectorAll("a")].find((a) => /Všetky výlety/.test(a.textContent) && shown(a));
+        if (!back) return ["(no Všetky výlety link)"];
+        const b = back.getBoundingClientRect();
+        return [...document.querySelectorAll("a, button, h1, h2, p, span, img")]
+          .filter((el) => shown(el) && !back.contains(el) && !el.contains(back) && !el.closest(".maplibregl-map"))
+          .filter((el) => { const r = el.getBoundingClientRect(); return Math.min(r.right, b.right) - Math.max(r.left, b.left) > 2 && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 2; })
+          // Something a person can see and read or tap: empty decoration (fades, lines) is left out.
+          .filter((el) => el.tagName === "A" || el.tagName === "BUTTON" || el.textContent.trim())
+          .map(label).slice(0, 5); })()`);
+      await v.close();
+      return { ok: !hits.length, detail: hits.length ? `overlaps ${hits.join(", ")}` : "back pill is clear" };
+    },
+  },
+  {
+    id: "R14",
+    said: "23 Dec 2026 (custom routes): buttons show the hand cursor.",
+    title: "Computer: every button and link shows the hand cursor",
+    async run() {
+      const bad = [];
+      for (const path of ["/", `/trasa/${TRIP}`, `/trasa/${TRIP}#krok-1`, `/trasa/${TRIP}#krok-2`, `/trasa/${TRIP}#krok-3`, `/trasa/${TRIP}#krok-4`, `/trasa/${TRIP}/cesty`, "/ulozene"]) {
+        const v = await open(path, { vp: DESKTOP });
+        const found = await v.page.evaluate(`(() => { const shown = ${SHOWN}; const label = ${label};
+          return [...document.querySelectorAll("button:not([disabled]), a[href], [role=button], [role=switch], [role=tab], summary")]
+            .filter((el) => shown(el) && !el.closest(".maplibregl-ctrl-attrib") && el.getAttribute("aria-disabled") !== "true")
+            .filter((el) => getComputedStyle(el).cursor !== "pointer")
+            .map(label); })()`);
+        found.forEach((f) => bad.push(`${path}: ${f}`));
+        await v.close();
+      }
+      const uniq = [...new Set(bad)];
+      return { ok: !uniq.length, detail: uniq.length ? `${uniq.length} without a hand: ${uniq.slice(0, 8).join("; ")}` : "all show the hand" };
+    },
+  },
+  {
+    id: "R15",
+    said: "8 Nov 2026 (C115, C120): the search fields showed an inner and an outer outline (double ring) when tapped.",
+    title: "A focused search field has one ring, not a border plus a separate outline",
+    async run() {
+      const bad = [];
+      for (const [name, vp] of [["phone", PHONE], ["computer", DESKTOP]]) {
+        const v = await open("/", { vp });
+        const ids = await v.page.evaluate(`(() => { const shown = ${SHOWN};
+          return [...document.querySelectorAll("input[type=search], input[placeholder]")].filter(shown).map((el, i) => (el.dataset.regFocus = String(i))); })()`);
+        for (const i of ids) {
+          const el = v.page.locator(`[data-reg-focus="${i}"]`);
+          await el.focus();
+          await v.page.waitForTimeout(200);
+          const s = await el.evaluate((e) => {
+            const c = getComputedStyle(e);
+            return { b: parseFloat(c.borderTopWidth), o: c.outlineStyle === "none" ? 0 : parseFloat(c.outlineWidth), off: parseFloat(c.outlineOffset), ph: e.placeholder };
+          });
+          if (s.b > 0 && s.o > 0 && s.off > 0) bad.push(`${name} "${s.ph}": ${s.b}px border + ${s.o}px outline ${s.off}px out`);
+        }
+        await v.close();
+      }
+      return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "one ring on focus" };
+    },
+  },
+  {
+    id: "R16",
+    said: "15 Dec 2026: Peter dislikes the indented (inset) highlight on the \"Použiť moju polohu\" button; it lights up whole.",
+    title: "\"Použiť moju polohu\" has no inset highlight (resting, hover, focus)",
+    async run() {
+      // Home with no start shows the start card with the button; the start chip opens it where it is folded.
+      const v = await open("/", { vp: DESKTOP, storage: {} });
+      // The start chip (or "Zadať štart") opens the start sheet where the button lives.
+      const chips = v.page.locator("[data-start-chip], [data-start-search]");
+      let opened = false;
+      for (let i = 0; i < (await chips.count()) && !opened; i++) if (await chips.nth(i).isVisible()) { await chips.nth(i).click(); opened = true; }
+      if (!opened) await clickText(v.page, /Zadať štart|Napíšte mesto|Vybrať mesto/);
+      await v.page.waitForTimeout(800);
+      const btn = v.page.locator("button").filter({ hasText: /Použiť moju polohu/ });
+      let target = null;
+      for (let i = 0; i < (await btn.count()); i++) if (await btn.nth(i).isVisible()) target = btn.nth(i);
+      if (!target) {
+        await v.close();
+        return { ok: true, skipped: true, detail: "button not on screen in this flow (checked nothing)" };
+      }
+      const states = [];
+      const shadow = () => target.evaluate((e) => getComputedStyle(e).boxShadow);
+      states.push(["resting", await shadow()]);
+      await target.hover();
+      await v.page.waitForTimeout(250);
+      states.push(["hover", await shadow()]);
+      await target.focus();
+      states.push(["focus", await shadow()]);
+      await v.close();
+      const bad = states.filter(([, s]) => /inset/.test(s));
+      return { ok: !bad.length, detail: bad.length ? bad.map(([k, s]) => `${k}: ${s}`).join("; ") : "no inset shadow" };
+    },
+  },
+  {
+    id: "R17",
+    said: "15 Nov 2026 (C164): every page in English too, \"so I don't have to do anything later\".",
+    title: "Every page has a working /en twin with lang=\"en\"",
+    async run() {
+      const paths = ["/", "/ako-to-funguje", "/aplikacia", "/caste-otazky", "/nahlasit-chybu", "/napiste-nam", "/o-nas", "/podmienky", "/poslat-fotku", "/pristupnost", "/statistiky", "/sukromie", "/ulozene", "/uzavery", "/zdroje", `/trasa/${TRIP}`, `/trasa/${TRIP}/cesty`, `/vylety-z/${TOWN}`];
+      const ctx = await browser.newContext();
+      const bad = [];
+      for (const p of paths) {
+        const sk = await ctx.request.get(BASE + p, { maxRedirects: 3 });
+        const en = await ctx.request.get(BASE + (p === "/" ? "/en" : `/en${p}`), { maxRedirects: 3 });
+        if (sk.status() >= 400) continue; // not a page any more
+        const html = await en.text();
+        // worker.ts writes lang="en" on Cloudflare; a local `next start` has app/en/layout.tsx's one-line script instead.
+        const lang = /<html[^>]*lang="([a-z-]+)"/i.exec(html)?.[1];
+        const english = lang === "en" || html.includes('document.documentElement.lang="en"');
+        if (en.status() >= 400 || !english) bad.push(`${p}: /en ${en.status()} lang=${lang ?? "?"}`);
+      }
+      await ctx.close();
+      return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `${paths.length} pages, all with an English twin` };
+    },
+  },
+  {
+    id: "R18",
+    said: "22 Dec 2026 (C295) and 15 Nov (C164): the English site must read as English, no Slovak left over.",
+    title: "English trip page and steps show no Slovak button words",
+    async run() {
+      const words = ["Naplánovať", "Ďalej", "Späť", "Všetky výlety", "Uložiť", "Zdieľať", "Zastávky", "Dobré vedieť", "Kedy pôjdete", "Ako pôjdete", "Kadiaľ", "Váš deň", "minút", "hodín", "Porovnať"];
+      const bad = [];
+      for (const path of [`/en/trasa/${TRIP}`, `/en/trasa/${TRIP}#krok-1`, `/en/trasa/${TRIP}#krok-2`, `/en/trasa/${TRIP}#krok-4`]) {
+        for (const vp of [PHONE, DESKTOP]) {
+          const v = await open(path, { vp });
+          const text = await v.page.evaluate(() => document.body.innerText);
+          for (const w of words) if (text.includes(w)) bad.push(`${path} (${vp.width}px): "${w}"`);
+          await v.close();
+        }
+      }
+      const uniq = [...new Set(bad)];
+      return { ok: !uniq.length, detail: uniq.length ? uniq.slice(0, 8).join("; ") : "no Slovak button words" };
+    },
+  },
+  {
+    id: "R19",
+    said: "23 Dec 2026 (desktop round 6) and 22 Oct (first visit after a deploy was buggy): no errors or React warnings on the main pages.",
+    title: "No script errors or React warnings in the console",
+    async run() {
+      const bad = [];
+      // Map tiles and outside services may be out of reach on a test machine: a failed download is not a page bug.
+      const noise = /Failed to load resource|net::ERR|tiles|openfreemap|AJAXError|ERR_NAME_NOT_RESOLVED|status of 4\d\d|status of 5\d\d|Content Security Policy.*(umami|cloudflareinsights)/i;
+      for (const [path, vp] of [["/", PHONE], [`/trasa/${TRIP}`, PHONE], [`/trasa/${TRIP}#krok-1`, PHONE], [`/trasa/${TRIP}#krok-5`, PHONE], [`/trasa/${TRIP}`, DESKTOP], [`/trasa/${TRIP}#krok-1`, DESKTOP], [`/trasa/${TRIP}/cesty`, DESKTOP], ["/ulozene", DESKTOP], [`/vylety-z/${TOWN}`, DESKTOP]]) {
+        const v = await open(path, { vp });
+        for (const l of v.logs) {
+          if (l.type !== "error" && !(l.type === "warning" && /Warning:|unique "key"|hydrat/i.test(l.text))) continue;
+          if (noise.test(l.text)) continue;
+          bad.push(`${path} (${vp.width}px): ${l.text.slice(0, 160)}`);
+        }
+        await v.close();
+      }
+      const uniq = [...new Set(bad)];
+      return { ok: !uniq.length, detail: uniq.length ? uniq.slice(0, 6).join(" | ") : "console clean" };
+    },
+  },
+  {
+    id: "R20",
+    soft: true,
+    said: "23 Dec 2026 16:59: on computers each step fills 70-95 % of the screen height and needs no scrolling; scrolling only for long lists (Váš deň scrolls).",
+    title: "Computer: steps 1-4 fit the screen without scrolling",
+    async run() {
+      const out = [];
+      let ok = true;
+      for (const n of [1, 2, 3, 4]) {
+        const v = await open(`/trasa/${TRIP}#krok-${n}`, { vp: DESKTOP });
+        const m = await v.page.evaluate(() => {
+          const scrollers = [document.scrollingElement, ...document.querySelectorAll("body *")].filter((el) => el && el.scrollHeight > el.clientHeight + 4 && (el === document.scrollingElement || ["auto", "scroll"].includes(getComputedStyle(el).overflowY)) && !el.closest(".maplibregl-map"));
+          return scrollers.map((el) => el.scrollHeight - el.clientHeight).reduce((a, b) => Math.max(a, b), 0);
+        });
+        if (m > 24) ok = false;
+        out.push(`step ${n}: ${m > 24 ? `scrolls ${m} px` : "fits"}`);
+        await v.close();
+      }
+      return { ok, detail: out.join("; ") };
+    },
+  },
+  {
+    id: "R21",
+    said: "16 Dec 2026 (step pages, small fixes): tap targets at least 44 px.",
+    title: "Phone step pages: Späť, Ďalej and the back button are at least 44 px to tap",
+    async run() {
+      const bad = [];
+      for (const n of [1, 2, 3, 4, 5]) {
+        const v = await open(`/trasa/${TRIP}#krok-${n}`, { vp: PHONE });
+        const found = await v.page.evaluate(`(() => { const shown = ${SHOWN}; const label = ${label};
+          const fixed = (el) => { for (let e = el; e; e = e.parentElement) if (getComputedStyle(e).position === "fixed") return true; return false; };
+          // The step bar's 32 px dots and the small "Ešte N nižšie" pill were Peter's own picks (16 and 18 Dec), so they don't count.
+          return [...document.querySelectorAll("button, a[href]")].filter((el) => shown(el) && fixed(el) && !el.closest(".maplibregl-map") && !el.closest("nav") && !/nižšie/.test(el.textContent))
+            .filter((el) => { const r = el.getBoundingClientRect(); return r.height < 43.5 || r.width < 43.5; })
+            .map((el) => { const r = el.getBoundingClientRect(); return label(el) + " " + Math.round(r.width) + "x" + Math.round(r.height); }); })()`);
+        found.forEach((f) => bad.push(`step ${n}: ${f}`));
+        await v.close();
+      }
+      const uniq = [...new Set(bad)];
+      return { ok: !uniq.length, detail: uniq.length ? uniq.slice(0, 8).join("; ") : "all 44 px or more" };
+    },
+  },  {
+    id: "R22",
+    said: "24 Dec 2026 (iPhone app and web): after loading or refreshing, the first tap shows the button pressed but does nothing.",
+    title: "Phone home: the first tap does its job and the map waits until the tap is over",
+    async run() {
+      // The phone home starts its map on first use. Started inside the tap, iPhone Safari dropped the tap (WebKit
+      // cancels a tap when the page changes under it). A desktop browser can't show the drop, so this checks the cause:
+      // no map is being made right after the tap, the tap worked, and the map still comes a moment later.
+      // The map also starts on its own a few seconds after the page goes quiet; a slow load can get there first, so try again.
+      let detail = "map already there before the first tap, three times";
+      for (let round = 0; round < 3; round++) {
+        const v = await open("/", { vp: PHONE, wait: 1500 });
+        const kids = v.page.locator("button[aria-pressed]:visible").filter({ hasText: /deťmi/ }).first();
+        const canvas = () => v.page.evaluate(() => !!document.querySelector(".maplibregl-canvas"));
+        if (await canvas()) {
+          await v.close();
+          continue;
+        }
+        await kids.tap();
+        await v.page.waitForTimeout(300);
+        const during = await canvas();
+        const pressed = await kids.getAttribute("aria-pressed");
+        await v.page.waitForTimeout(4000);
+        const after = await canvas();
+        await v.close();
+        detail = `${pressed === "true" ? "tap worked" : "TAP IGNORED"}; map ${during ? "STARTED DURING THE TAP" : "waited"}; ${after ? "map came after" : "MAP NEVER CAME"}`;
+        return { ok: !during && pressed === "true" && after, detail };
+      }
+      return { ok: false, detail };
+    },
+  },
+  {
+    id: "R23",
+    said: "24 Dec 2026: when switching routes on the intro page, the photo is only on the main route and the others have none.",
+    title: "Every route of a place shows the place's photo at the top",
+    async run() {
+      const out = [];
+      const srcs = new Set();
+      let ok = true;
+      for (const slug of [TRIP, `${TRIP}-koliba`, `${TRIP}-zelezna-studnicka`]) {
+        const v = await open(`/trasa/${slug}`, { vp: DESKTOP, wait: 1500 });
+        const src = await v.page.evaluate(() => [...document.querySelectorAll("main img")].map((i) => i.getAttribute("src") || "").find((s) => /wikimedia|\/photos\//.test(s)) ?? null);
+        await v.close();
+        if (!src) ok = false;
+        else srcs.add(src.replace(/\/\d+px-/, "/"));
+        out.push(`${slug}: ${src ? "photo" : "NO PHOTO"}`);
+      }
+      if (srcs.size > 1) ok = false;
+      return { ok, detail: out.join("; ") + (srcs.size > 1 ? "; DIFFERENT PHOTOS" : "") };
+    },
+  },
+  {
+    id: "R24",
+    said: "24 Dec 2026: the big \"Naplánovať výlet\" must show on the first screen of small laptops, with the full map under it.",
+    title: "Computer intro: the big plan button is on the first screen of a 1366x768 laptop window",
+    async run() {
+      // A 1366x768 laptop shows about 643 px of page once tabs, the address bar and the taskbar are counted.
+      const v = await open(`/trasa/${TRIP}`, { vp: { width: 1366, height: 643, isMobile: false, hasTouch: false }, wait: 1500 });
+      const m = await v.page.evaluate(() => {
+        const b = document.querySelector("[data-intro-start] button");
+        const map = document.querySelector("[data-side-card] [data-map-box]");
+        return { bottom: b ? Math.round(b.getBoundingClientRect().bottom) : null, map: map ? Math.round(map.getBoundingClientRect().height) : 0 };
+      });
+      await v.close();
+      const ok = m.bottom !== null && m.bottom <= 643 && m.map >= 300;
+      return { ok, detail: m.bottom === null ? "NO BIG BUTTON" : `button ends at ${m.bottom} px of 643; map ${m.map} px tall` };
+    },
+  },
+];
+
+/** R05/R06: Ďalej, then Späť, then Ďalej and the browser's own Back, must each land on the step asked for. */
+async function stepBack(vp) {
+  const v = await open(`/trasa/${TRIP}#krok-1`, { vp });
+  const seen = [];
+  const at = async () => `${await hash(v.page)}`;
+  seen.push(`start ${await at()}`);
+  const nextOk = await clickText(v.page, /^\s*Ďalej/);
+  await v.page.waitForTimeout(1500);
+  const afterNext = await at();
+  seen.push(`Ďalej -> ${afterNext}`);
+  await clickText(v.page, /^\s*‹?\s*Späť$/);
+  await v.page.waitForTimeout(1500);
+  const afterBack = await at();
+  seen.push(`Späť -> ${afterBack}`);
+  await clickText(v.page, /^\s*Ďalej/);
+  await v.page.waitForTimeout(1500);
+  await v.page.goBack();
+  await v.page.waitForTimeout(1500);
+  const afterBrowserBack = await at();
+  const page1 = await planPage(v.page);
+  seen.push(`browser Back -> ${afterBrowserBack} (${page1})`);
+  await v.close();
+  const ok = nextOk && afterNext === "#krok-2" && afterBack === "#krok-1" && afterBrowserBack === "#krok-1";
+  return { ok, detail: nextOk ? seen.join(", ") : "no Ďalej button on step 1" };
+}
+
+const results = [];
+for (const c of CHECKS) {
+  if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
+  const t0 = Date.now();
+  let r;
+  try {
+    r = await c.run();
+  } catch (err) {
+    r = { ok: false, detail: `the check itself broke: ${String(err).split("\n")[0].slice(0, 200)}` };
+  }
+  results.push({ ...c, ...r, sec: Math.round((Date.now() - t0) / 1000) });
+  console.log(`${r.ok ? (r.skipped ? "SKIP" : "ok  ") : c.soft ? "LOOK" : "FAIL"} ${c.id} ${c.title}\n      ${r.detail}`);
+}
+await browser.close();
+
+const failed = results.filter((r) => !r.ok && !r.soft);
+const look = results.filter((r) => !r.ok && r.soft);
+const mark = (r) => (r.ok ? (r.skipped ? "⚪ skipped" : "✅ pass") : r.soft ? "🟡 look" : "❌ FAIL");
+const lines = [
+  `# Regression check: ${BASE}`,
+  "",
+  `${results.length} checks from Peter's past reports: ${results.filter((r) => r.ok).length} pass, ${failed.length} fail, ${look.length} to look at. List and history: docs/regressions.md.`,
+  "",
+  "| | Check | What was found | Peter said |",
+  "|---|---|---|---|",
+  ...results.map((r) => `| ${mark(r)} | **${r.id}** ${r.title} | ${r.detail.replace(/\|/g, "/")} | ${r.said.replace(/\|/g, "/")} |`),
+  "",
+];
+writeFileSync(`${OUT}/report.md`, lines.join("\n"));
+writeFileSync(`${OUT}/results.json`, JSON.stringify(results.map(({ id, title, said, ok, soft, skipped, detail }) => ({ id, title, said, ok, soft: !!soft, skipped: !!skipped, detail })), null, 2));
+process.exit(failed.length ? 1 : 0);

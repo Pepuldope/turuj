@@ -71,5 +71,12 @@ export const POI_COLOUR: Record<PoiKind, string> = {
 };
 
 /** The routes to one place, side by side on the comparison map: A (main), then B to H (loops after the routes). */
-export const ROUTE_COLOURS = ["#1769d1", "#b35a00", "#6b4fbf", "#0f8a6c", "#c2337a", "#00838f", "#7a5c00", "#a23b2a"];
+export const ROUTE_COLOURS = ["#1769d1", "#b35a00", "#0f8a6c", "#6b4fbf", "#c2337a", "#00838f", "#7a5c00", "#a23b2a"];
+/**
+ * Custom routes are purple (Peter 23 Dec 2026), so the third main route is teal, not purple (ROUTE_COLOURS above).
+ * Several saved routes of one trip: purple, magenta, dark violet, newest first; in lists their dot is a ring, so they
+ * differ from the main routes by shape too.
+ */
+export const CUSTOM_ROUTE_COLOURS = ["#7b3fb0", "#b0308f", "#4b2d7f"];
+export const CUSTOM_ROUTE_COLOUR = CUSTOM_ROUTE_COLOURS[0];
 export const ROUTE_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];

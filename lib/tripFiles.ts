@@ -229,11 +229,18 @@ export function getPhotos(): Promise<Record<string, PlacePhoto>> {
 
 let photoKeys: Promise<Record<string, string>> | null = null;
 
-/** The photo of a trip's place, by slug (via public/data/photo-keys.json, made before each build); null when none. */
-export async function getTripPhoto(slug: string, osm?: string | null): Promise<PlacePhoto | null> {
+/**
+ * The photo of a trip's place, by slug (via public/data/photo-keys.json, made before each build); null when none.
+ * Another route to the same place (`variantOf` = the place's main slug) shows the place's photo when it has none of
+ * its own (Peter, 24 Dec 2026: switching routes on the intro page lost the photo).
+ */
+export async function getTripPhoto(slug: string, osm?: string | null, variantOf?: string | null): Promise<PlacePhoto | null> {
   photoKeys ??= readPublicJson<Record<string, string>>("data/photo-keys.json").then((f) => f ?? {});
   const all = await getPhotos();
-  return all[osm ?? (await photoKeys)[slug] ?? `trip/${slug}`] ?? null;
+  const keys = await photoKeys;
+  const own = all[osm ?? keys[slug] ?? `trip/${slug}`];
+  if (own) return own;
+  return variantOf ? (all[keys[variantOf] ?? `trip/${variantOf}`] ?? null) : null;
 }
 
 /** A no-photo place's terrain for the trip page banner (data/terrain.json, pipeline/terrain.py). */

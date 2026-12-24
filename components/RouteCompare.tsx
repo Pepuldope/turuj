@@ -132,7 +132,7 @@ export function RouteCompare({ slug, destination, goal, routes, walks, children 
                 </button>
                 {i === sel && (
                   <LangLink
-                    href={`/trasa/${r.slug}`}
+                    href={`/trasa/${r.slug}#krok-1`}
                     onClick={(e) => e.stopPropagation()}
                     className="w-fit rounded-full bg-[var(--accent)] px-4 py-1.5 text-sm font-bold text-[var(--accent-contrast)]"
                   >

@@ -69,7 +69,7 @@ export function ParkingOptions() {
         </p>
       )}
       {options.length > 0 && (
-        <ul className="-mt-1.5 flex flex-col" role="radiogroup" aria-label={t("Parkovisko")}>
+        <div className="-mt-1.5 flex flex-col" role="radiogroup" aria-label={t("Parkovisko")}>
           {options.map((p, i) => {
             const selected = i === choice;
             const row = pinRow(`pk-${p.id}`);
@@ -77,7 +77,7 @@ export function ParkingOptions() {
             return (
               // The extra rows roll out under "Zobraziť ďalšie" (Peter, 17 Nov). The gap above each row is inside the
               // reveal (a flex gap would leave a space for a row that is still folded).
-              <Reveal as="li" key={p.id} open={rows.includes(i)}>
+              <Reveal key={p.id} open={rows.includes(i)}>
                 <div className="pt-1.5">
                 <button
                   {...row.handlers}
@@ -109,7 +109,7 @@ export function ParkingOptions() {
               </Reveal>
             );
           })}
-        </ul>
+        </div>
       )}
       <ShowMore kind="parking" hidden={options.length - rows.length} open={all} onToggle={() => setAll((v) => !v)} />
       {parking && (

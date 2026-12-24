@@ -193,6 +193,12 @@ export async function getTownTrips(id: string, lang: Lang = "sk"): Promise<TownT
   }
 }
 
+/** A town in the A-Z list gets a photo only of a place this close by car and this well known... */
+const TOWN_PHOTO_MIN = 25;
+const TOWN_PHOTO_RANK = 70;
+/** ...and only after this many towns without one. */
+const TOWN_PHOTO_GAP = 3;
+
 /** One town on /vylety-z: how much there is around it, the hills it sits by and, for the big towns, a photo. */
 export interface TownCard {
   id: string;
@@ -212,17 +218,23 @@ export async function getTownCards(): Promise<TownCard[]> {
   const used = new Set<string>();
   // The big towns first, so they get the first pick of photos.
   const big = BIG_TOWNS.flatMap((id) => getTown(id) ?? []);
-  const towns = [...big, ...getTowns().filter((t) => !BIG_TOWNS.includes(t.id))];
+  const others = getTowns()
+    .filter((t) => !BIG_TOWNS.includes(t.id))
+    .sort((a, b) => a.name.localeCompare(b.name, "sk"));
   const cards: TownCard[] = [];
-  for (const town of towns) {
+  // In the A-Z list only some towns get a photo (Peter, 22 Dec 2026: "a brick wall with some bricks having photos"):
+  // a well-known place close by, and never two photo towns in a row.
+  let plainSince = TOWN_PHOTO_GAP;
+  for (const town of [...big, ...others]) {
     const reach = await reachable(town.id);
     const close = reach.filter((r) => r.carMin <= 45);
     const areas = new Map<string, number>();
     for (const r of close) areas.set(r.trip.region_name, (areas.get(r.trip.region_name) ?? 0) + 1);
     const area = [...areas].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
     let photo: TownCard["photo"] = null;
-    if (BIG_TOWNS.includes(town.id)) {
-      const pick = close.find((r) => {
+    const isBig = BIG_TOWNS.includes(town.id);
+    if (isBig || plainSince >= TOWN_PHOTO_GAP) {
+      const pick = (isBig ? close : close.filter((r) => r.carMin <= TOWN_PHOTO_MIN && r.trip.rank >= TOWN_PHOTO_RANK)).find((r) => {
         const p = photos[r.trip.destination.osm ?? `trip/${r.trip.slug}`];
         return p && !used.has(p.url);
       });
@@ -232,6 +244,7 @@ export async function getTownCards(): Promise<TownCard[]> {
         photo = { slug: pick.trip.slug, name: pick.trip.name, photo: p };
       }
     }
+    if (!isBig) plainSince = photo ? 0 : plainSince + 1;
     cards.push({
       id: town.id,
       name: town.name,

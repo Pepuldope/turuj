@@ -116,9 +116,20 @@ jobs:
           node scripts/layout-check.mjs "${{ steps.upload.outputs.url }}" || echo "::warning::Layout check found problems: read the run summary"
       - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
         run: cat layout-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      # Regression check (Peter, 23 Dec 2026): his past bug reports (docs/regressions.md) tried again on the preview.
+      # Warn only like the layout check: a miss is a yellow warning + the table in the summary, never a failed run.
+      # Threads fix every red row before showing Peter the preview.
+      - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
+        run: |
+          npm ls playwright >/dev/null 2>&1 || { npm i --no-save playwright && npx playwright install --with-deps chromium; }
+          node scripts/regression-check.mjs "${{ steps.upload.outputs.url }}" || echo "::warning::Regression check: a problem Peter reported before is back. Read the run summary"
+      - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
+        run: cat regression-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
       - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
         uses: actions/upload-artifact@v7
         with:
           name: layout-check
-          path: layout-check/
+          path: |
+            layout-check/
+            regression-check/
           if-no-files-found: ignore
