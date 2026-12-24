@@ -17,7 +17,7 @@ while read -r _lref lsha _rref rsha; do
   else changed+="(new history)"$'\n'; fi
 done
 # Docs and workflow files alone can't break lint, types or tests.
-code=$(printf '%s\n' "$changed" | grep -vE '^(docs/|\.github/|.*\.md$|scripts/probes/|probe-out/)' | grep -v '^$' || true)
+code=$(printf '%s\n' "$changed" | grep -vE '^(docs/|\.github/|.*\.md$|probe-out/)' | grep -v '^$' || true)
 if [ -z "$code" ]; then exit 0; fi
 
 echo "pre-push: lint, type check and tests (same as CI; about 1.5 min). Skip only for an emergency: git push --no-verify"

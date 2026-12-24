@@ -1,3 +1,4 @@
+import { isoDate } from "@/lib/days";
 import { getAllTrails } from "@/lib/tripFiles";
 import { closedLast } from "@/lib/homeOrder";
 import { getKnownTownIds } from "@/lib/townTrips";
@@ -64,7 +65,7 @@ export default async function Home() {
           ],
         }}
       />
-      <HomeExplorer trails={trails} knownTowns={knownTowns} />
+      <HomeExplorer trails={trails} knownTowns={knownTowns} builtOn={isoDate(new Date())} />
       <Here label="Všetky výlety" translate />
     </>
   );

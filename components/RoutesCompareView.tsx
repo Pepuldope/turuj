@@ -40,7 +40,8 @@ export async function RoutesCompareView({ slug, lang }: { slug: string; lang: La
       <RouteCompare slug={slug} destination={trip.destination.name} goal={trip.destination.location} routes={routes} walks={walks}>
         <nav aria-label={tr(lang, "Navigácia")} className="mt-[env(safe-area-inset-top)] flex items-center gap-3 lg:mt-0">
           <Link
-            href={langPath(lang, `/trasa/${slug}`)}
+            // Back to the route step it came from, not the trip's intro page (Peter, 23 Dec 2026).
+            href={langPath(lang, `/trasa/${slug}#krok-1`)}
             className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-sm font-semibold"
           >
             <UiIcon name="back" size={15} />

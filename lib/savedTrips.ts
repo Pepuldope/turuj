@@ -1,5 +1,6 @@
 "use client";
 
+import type { SavedRoute } from "@/lib/customSaved";
 import type { TripStop } from "@/lib/tripStops";
 import { useCallback, useSyncExternalStore } from "react";
 import type { Closure, LatLng } from "@/lib/types";
@@ -54,6 +55,8 @@ export interface SavedTrip {
   reviewed?: boolean;
   /** The walk itself, for the trail screen ("Začať výlet"); missing on trips saved before it existed. */
   trail?: SavedTrail;
+  /** A day planned on a custom route (Vlastná trasa): that route, so the card names it and Otvoriť picks it again. */
+  custom?: SavedRoute;
   /** The trail's GPX file address, so another device can make its offline copy; missing on trips saved before account sync. */
   gpx?: string | null;
   /** The trail's closure rules at save time, so the list can warn about a closed day offline; missing on trips saved before it existed. */
@@ -130,6 +133,30 @@ const EVENT = "turuj-saved-trips";
 const GONE_KEY = "turuj-saved-gone";
 const EMPTY: SavedTrip[] = [];
 
+/**
+ * A list entry every page can draw: one broken entry (null, or a plan without its day, time or sun spot, e.g. from an
+ * older app or a cut-off write) took down Moje výlety, every trip page and the home page (night test, 22 Dec 2026).
+ * Such an entry is left out when read; the stored list is only rewritten at the next save or change.
+ */
+export function isSavedTrip(x: unknown): x is SavedTrip {
+  if (typeof x !== "object" || x === null) return false;
+  const t = x as Record<string, unknown>;
+  const sun = t.sun as Record<string, unknown> | null | undefined;
+  return (
+    typeof t.slug === "string" &&
+    t.slug !== "" &&
+    typeof t.name === "string" &&
+    typeof t.date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(t.date) &&
+    typeof t.time === "string" &&
+    /^\d{1,2}:\d{2}$/.test(t.time) &&
+    typeof sun === "object" &&
+    sun !== null &&
+    Number.isFinite(sun.lat) &&
+    Number.isFinite(sun.lon)
+  );
+}
+
 let cachedRaw: string | null = null;
 let cachedList: SavedTrip[] = EMPTY;
 
@@ -144,8 +171,8 @@ function read(): SavedTrip[] {
   if (raw === cachedRaw) return cachedList;
   cachedRaw = raw;
   try {
-    const parsed = raw ? (JSON.parse(raw) as SavedTrip[]) : EMPTY;
-    cachedList = Array.isArray(parsed) ? parsed : EMPTY;
+    const parsed = raw ? (JSON.parse(raw) as unknown) : EMPTY;
+    cachedList = Array.isArray(parsed) ? (parsed.every(isSavedTrip) ? (parsed as SavedTrip[]) : parsed.filter(isSavedTrip)) : EMPTY;
   } catch {
     cachedList = EMPTY;
   }

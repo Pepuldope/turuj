@@ -33,7 +33,7 @@ export async function tripMetadata(slug: string, lang: Lang): Promise<Metadata> 
   if (!loaded || !detail) return { title: tr(lang, "Trasa sa nenašla"), robots: { index: false } };
   const { trail } = detail;
   const { trip } = loaded;
-  const photo = await getTripPhoto(trail.slug, trip.destination.osm);
+  const photo = await getTripPhoto(trail.slug, trip.destination.osm, trip.variant_of);
   // No photo: the drawn terrain card, when the share-pics job made one for this place.
   const terrainShare = photo ? null : await getTerrainShare(terrainKeyOf({ destination: trip.destination, variant_of: trip.variant_of, slug: trail.slug }));
   // The same walk as the page's facts (from the default parking), so search results don't show another number.

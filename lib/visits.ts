@@ -129,10 +129,10 @@ export function removeVisit(data: VisitsData, id: string, now: number): VisitsDa
   return { visits: data.visits.filter((v) => v.id !== id), gone: { ...data.gone, [id]: Math.max(now, visit.at + 1) } };
 }
 
-const LOOP = "/okruh";
+const SUFFIX = /\/(okruh|vlastna)$/;
 
-/** The trip a route belongs to: a loop ("rysy/okruh") is walked from its own trip's page ("rysy"). */
-export const routeTrip = (route: string): string => (route.endsWith(LOOP) ? route.slice(0, -LOOP.length) : route);
+/** The trip a route belongs to: a loop ("rysy/okruh") or a custom route ("rysy/vlastna") is walked from its own trip's page ("rysy"). */
+export const routeTrip = (route: string): string => route.replace(SUFFIX, "");
 
 /** Whether a visit is of this place: by the place, or, for a visit that has no place yet, by one of the place's routes. */
 const isAt = (visit: Visit, place: string, routes: readonly string[]): boolean =>
@@ -196,6 +196,22 @@ const HOW_KEY = "turuj-visits-how";
 const EVENT = "turuj-visits";
 const EMPTY: Visit[] = [];
 
+/**
+ * A visit every page can draw: one broken entry (null, or without its place and route) took down Moje výlety, every
+ * trip page and the home page (night test, 22 Dec 2026). Such an entry is left out when read.
+ */
+export function isVisit(x: unknown): x is Visit {
+  if (typeof x !== "object" || x === null) return false;
+  const v = x as Record<string, unknown>;
+  return (
+    typeof v.id === "string" &&
+    typeof v.slug === "string" &&
+    typeof v.route === "string" &&
+    typeof v.name === "string" &&
+    (v.date === undefined || typeof v.date === "string")
+  );
+}
+
 let cachedRaw: string | null = null;
 let cachedList: Visit[] = EMPTY;
 
@@ -210,8 +226,8 @@ export function readVisits(): Visit[] {
   if (raw === cachedRaw) return cachedList;
   cachedRaw = raw;
   try {
-    const parsed = raw ? (JSON.parse(raw) as Visit[]) : EMPTY;
-    cachedList = Array.isArray(parsed) ? parsed : EMPTY;
+    const parsed = raw ? (JSON.parse(raw) as unknown) : EMPTY;
+    cachedList = Array.isArray(parsed) ? (parsed.every(isVisit) ? (parsed as Visit[]) : parsed.filter(isVisit)) : EMPTY;
   } catch {
     cachedList = EMPTY;
   }

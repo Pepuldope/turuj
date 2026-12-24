@@ -21,6 +21,7 @@ import { clock } from "@/lib/zoned";
 import { useShareSend } from "@/components/ShareButton";
 import { VERDICT_SHORT, formatDateSk, formatDuration, formatTime } from "@/lib/format";
 import { useSavedTrips, keySlug, planKey } from "@/lib/savedTrips";
+import { pickCustom, useSavedText } from "@/lib/customSaved";
 import { noteOpenedPlan } from "@/lib/openPlan";
 import { markVisited, useVisits } from "@/lib/visits";
 import type { SavedTrip } from "@/lib/savedTrips";
@@ -49,6 +50,7 @@ function byKey(trips: SavedTrip[], key: string): SavedTrip | undefined {
 
 export function SavedTripsList() {
   const { trips, remove, patch, patchRoute } = useSavedTrips();
+  const customSaved = useSavedText().length > 2;
   const { visits } = useVisits();
   // Only the installed app talks about working without signal (Peter, 25 Nov 2026); in a browser tab it read as if the website needed no internet.
   const installed = useInstalled();
@@ -95,6 +97,8 @@ export function SavedTripsList() {
     if (trip.start) setManualStart(trip.start, "remembered");
     setTripStops(trip.slug, trip.stops ?? []);
     noteOpenedPlan(trip);
+    // A day on a custom route opens with that route picked again (kept in this list, or put back if it was deleted).
+    if (trip.custom) pickCustom(trip.custom);
     const href = langPath(lang, `/trasa/${trip.slug}`) + PLAN_RESULT_HASH;
     // Offline, a full page load lets the service worker serve the saved copy
     // (client-side navigation would need a network fetch).
@@ -129,7 +133,8 @@ export function SavedTripsList() {
   if (trips.length === 0) {
     return (
       <>
-        {empty}
+        {/* Only custom routes saved: they are listed just below, so no "nothing here yet" note. */}
+        {!customSaved && empty}
         <VisitedList />
       </>
     );
@@ -377,6 +382,15 @@ function TripCard({
                 )}
               </span>
             </div>
+            {trip.custom && (
+              <p className="flex items-center gap-1.5 text-[13.5px] font-semibold">
+                <span aria-hidden className="h-3 w-3 shrink-0 rounded-full border-[3px] border-[#7b3fb0] bg-[var(--card-bg)]" />
+                <span className="truncate">
+                  {t("Vlastná trasa")}
+                  {trip.custom.names?.length ? `: ${t("Body: {names}", { names: trip.custom.names.slice(0, 3).join(" → ") })}` : ""}
+                </span>
+              </p>
+            )}
             <p className="text-sm opacity-70">
               {trip.start ? t("Štart: {name}", { name: t(trip.start.label) }) : t("Bez miesta štartu")}
               {trip.driveMin !== null && ` · ${t(byTrain ? "vlakom" : transit ? "autobusom" : "autom")} ${formatDuration(trip.driveMin)}`}

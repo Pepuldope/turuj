@@ -276,22 +276,27 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
     const walkMin = hikeMinutes(trail!.duration_min, trip.withKids ?? false);
     const now = new Date();
     const w = wallClock(now);
-    const sunset = getSunTimes(new Date(Date.UTC(w.y, w.mo - 1, w.d)), fix.lat, fix.lon)?.sunset ?? null;
+    // Sunset on the route, not where the phone is: 130 km away it was 10 min later (night test 23 Dec 2026). On the route they're the same.
+    const sunset = getSunTimes(new Date(Date.UTC(w.y, w.mo - 1, w.d)), pos.snapped.lat, pos.snapped.lon)?.sunset ?? null;
     const time = timing(pos, walkMin, now, sunset);
     const toGoal = Math.round(walkMin * pos.toGoalShare);
     // On the way there, past the latest time to be at the goal: say when they'd be back if they turned now.
     const tooLate = !!(time.atGoal && time.latestAtGoal && time.atGoal > time.latestAtGoal);
     body = (
       <div className="flex flex-col gap-2.5" aria-live="polite">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="font-semibold">{pos.pastGoal && !walk.loop ? t("Cestou späť") : t("Cestou tam")}</span>
-          <span className="tabular-nums text-[var(--muted)]">
-            {t("{done} z {total}", { done: formatDistance(pos.doneM, lang), total: formatDistance(pos.totalM, lang) })}
-          </span>
-        </div>
-        <div className="h-2 overflow-hidden rounded bg-[var(--border)]" role="presentation">
-          <div className="h-full bg-[var(--accent)]" style={{ width: `${Math.round(pos.doneShare * 100)}%` }} />
-        </div>
+        {!pos.farOff && (
+          <>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-semibold">{pos.pastGoal && !walk.loop ? t("Cestou späť") : t("Cestou tam")}</span>
+              <span className="tabular-nums text-[var(--muted)]">
+                {t("{done} z {total}", { done: formatDistance(pos.doneM, lang), total: formatDistance(pos.totalM, lang) })}
+              </span>
+            </div>
+            <div className="h-2 overflow-hidden rounded bg-[var(--border)]" role="presentation">
+              <div className="h-full bg-[var(--accent)]" style={{ width: `${Math.round(pos.doneShare * 100)}%` }} />
+            </div>
+          </>
+        )}
 
         {pos.offRoute ? (
           <p className="flex items-start gap-1.5 font-semibold text-[var(--warn)]"><UiIcon name="warn" size={16} className="mt-0.5" /><span>{t("Ste asi {m} od trasy.", { m: formatWalk(Math.round(pos.offM / 10) * 10, lang) })}</span></p>
@@ -312,25 +317,29 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
           </ul>
         )}
 
-        <p className="tabular-nums">
-          {time.atGoal
-            ? t("K cieľu ({goal}) asi {left}, okolo {at}.", { goal: trail!.goal, left: formatDurationShort(toGoal), at: clockShort(time.atGoal) })
-            : t("Do konca asi {left}, koniec okolo {at}.", { left: formatDurationShort(time.leftMin), at: clockShort(time.finish) })}
-        </p>
-        {time.latestAtGoal && !tooLate && (
+        {pos.farOff ? (
+          <p className="text-[var(--muted)]">{t("Čas do cieľa ukážeme, keď budete na trase.")}</p>
+        ) : (
+          <p className="tabular-nums">
+            {time.atGoal
+              ? t("K cieľu ({goal}) asi {left}, okolo {at}.", { goal: trail!.goal, left: formatDurationShort(toGoal), at: clockShort(time.atGoal) })
+              : t("Do konca asi {left}, koniec okolo {at}.", { left: formatDurationShort(time.leftMin), at: clockShort(time.finish) })}
+          </p>
+        )}
+        {time.latestAtGoal && (!tooLate || pos.farOff) && (
           <p className="tabular-nums">{t("Pri cieli buďte najneskôr o {at}, aby ste boli späť za svetla.", { at: clockShort(time.latestAtGoal) })}</p>
         )}
-        {tooLate && time.backIfTurned && (
+        {tooLate && !pos.farOff && time.backIfTurned && (
           <p className="flex items-start gap-1.5 font-semibold text-[var(--warn)]">
             <UiIcon name="warn" size={16} className="mt-0.5" />
             <span>{t("K cieľu a späť za svetla to už nestihnete. Ak sa otočíte teraz, budete späť okolo {at}.", { at: clockShort(time.backIfTurned) })}</span>
           </p>
         )}
-        {!time.atGoal && time.late && sunset && (
+        {!time.atGoal && !pos.farOff && time.late && sunset && (
           <p className="flex items-start gap-1.5 font-semibold text-[var(--warn)]"><UiIcon name="warn" size={16} className="mt-0.5" /><span>{t("Týmto tempom budete späť až po západe slnka ({at}).", { at: clockShort(sunset) })}</span></p>
         )}
         {fix.accuracy > ROUGH_M && <p className="text-[var(--muted)]">{t("Poloha je zatiaľ nepresná (±{m}).", { m: formatWalk(Math.round(fix.accuracy / 10) * 10, lang) })}</p>}
-        {!walk.loop && !pos.pastGoal && (
+        {!walk.loop && !pos.pastGoal && !pos.farOff && (
           <button type="button" onClick={turned} className="w-fit font-semibold text-[var(--accent)] underline">
             {t("Otočili sme sa")}
           </button>

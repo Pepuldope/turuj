@@ -64,3 +64,21 @@ export function useInstallPrompt(): { install: (() => Promise<boolean>) | null }
     },
   };
 }
+
+/** An iPhone or iPad browser, outside the Túruj app: there the app comes from the App Store (lib/appStore.ts).
+ *  iPads ask for the desktop site and say "Macintosh", but have touch. */
+export function isIosBrowser(): boolean {
+  if (typeof navigator === "undefined" || nativeApp()) return false;
+  const ua = navigator.userAgent;
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+/** True once the page knows it runs in an iPhone/iPad browser; false on the server and the first render. */
+export function useIosBrowser(): boolean {
+  const [ios, setIos] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIos(isIosBrowser());
+  }, []);
+  return ios;
+}

@@ -57,3 +57,29 @@ describe("aboutTrip first paragraph (18 Dec 2026: the place before our routes)",
     expect(first).toContain("Pripravili sme sem 2 trasy, od 45 min do 7 h 45 min chôdze.");
   });
 });
+
+describe("aboutTrip getting there (walk-through 23 Dec 2026: the stop said 50 m here and 6 m in Dobré vedieť)", () => {
+  const t = {
+    destination: { kind: "vrchol", name: "Kamzík", ele_m: 439, location: { lat: 48.18, lon: 17.09 } },
+    region_name: null,
+    route: "okruh",
+    difficulty: "lahka",
+    distance_m: 4900,
+    ascent_m: 138,
+    duration_min: 105,
+    start: { ele_m: null },
+    max_ele_m: null,
+    marked_share: 0.3,
+    family_friendly: true,
+    description: "",
+    parking: null,
+    transit: { name: "Kamzík", mode: "autobus", walk_m: 50 },
+  } as unknown as TripDetail;
+  const stop = { name: "Kamzík", mode: "autobus", distance_m: 6, join: null };
+  it("takes the stop's distance from the same place as Dobré vedieť", () => {
+    const detail = { pois: [], fees: [], closures: [], transitStops: [stop] } as unknown as TrailDetail;
+    const text = aboutTrip({ trip: t, detail, town: null, driveMin: null, walk: null, routes: [] }).join(" ").replace(/\u00a0/g, " ");
+    expect(text).toContain("Kamzík je 6 m od štartu.");
+    expect(text).not.toContain("50 m");
+  });
+});
