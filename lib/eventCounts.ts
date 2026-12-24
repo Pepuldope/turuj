@@ -29,6 +29,8 @@ export const COUNTED: Record<string, readonly string[]> = {
   trip_search: ["hit", "miss"],
   // How long a planned trip took after landing (every plan_commit, whatever the action).
   plan_took: ["0-2 min", "2-5 min", "5-15 min", "15+ min"],
+  // The iPhone app opened for the first time on a phone (about one per download; a reinstall counts again).
+  app_first_open: [""],
   heard_from: ["google", "ai", "facebook", "instagram", "tiktok", "kamarat", "skola", "klub", "ine"],
 };
 
