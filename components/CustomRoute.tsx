@@ -383,7 +383,9 @@ export function CustomRoute({
   const walk: Walk | null = useMemo(() => {
     if (!planner || startNode < 0 || !vias.length) return null;
     planner.setPark(startNode);
-    const nodes = vias.map((v) => v.node);
+    // A picked place behind a closure in force is left out (the note says so), rather than walked to the closure's edge.
+    const nodes = vias.filter((v) => v.pt === undefined || !planner.closedAt(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y)).map((v) => v.node);
+    if (!nodes.length) return null;
     if (inOrder) return planner.walk(nodes, closed);
     return closed ? planner.loop(nodes) : planner.oneWay(nodes);
   }, [planner, startNode, vias, closed, inOrder]);
@@ -1081,7 +1083,7 @@ export function CustomRoute({
   );
   const blockedNote = blocked.length > 0 && (
     <p role="note" className="rounded-lg border border-[#b3261e]/40 bg-[#b3261e]/5 px-3 py-2 text-sm leading-snug">
-      <strong>{t("Za uzáverou: {names}.", { names: blocked.join(", ") })}</strong> {t("Uzavretými úsekmi trasa nevedie, preto končí pred nimi.")}
+      <strong>{t("Za uzáverou: {names}.", { names: blocked.join(", ") })}</strong> {t("Uzavretými úsekmi trasa nevedie, preto tieto miesta v nej nie sú.")}
     </p>
   );
   const facts = useMemo(() => {
@@ -1384,6 +1386,7 @@ export function CustomRoute({
               </div>
               <p className="text-[15px] text-[var(--muted)]">{t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh.")}</p>
               <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+                {!walk && blockedNote}
                 {walk && vias.length ? (
                   <>
                     <div className="flex flex-wrap items-baseline gap-x-3">

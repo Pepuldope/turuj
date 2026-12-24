@@ -1610,7 +1610,7 @@ export const EN: Record<string, string> = {
   "Vlastnú trasu tu teraz nenaplánujete: chodníky sú uzavreté.": "You can't plan your own route here right now: the trails are closed.",
   "Späť na trasy výletu": "Back to the trip's routes",
   "Za uzáverou: {names}.": "Behind a closure: {names}.",
-  "Uzavretými úsekmi trasa nevedie, preto končí pred nimi.": "The route never takes closed stretches, so it stops short of them.",
+  "Uzavretými úsekmi trasa nevedie, preto tieto miesta v nej nie sú.": "The route never takes closed stretches, so these places are left out.",
   "Zmazať trasu": "Delete route",
   "Naozaj zmazať?": "Really delete?",
   "Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh od parkoviska. Na poradí nezáleží.": "Tap the places you want to see, or anywhere on a path. Túruj turns them into a loop from the car park. The order doesn't matter.",
