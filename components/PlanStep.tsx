@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, u
 import { createPortal } from "react-dom";
 import type { ComponentProps, ReactNode } from "react";
 import { PhoneTripMap } from "@/components/PhoneTripMap";
-import { PLAN_START_EVENT } from "@/components/PlanStartButton";
+import { PLAN_PAGE_EVENT, PLAN_START_EVENT } from "@/components/PlanStartButton";
 import { UiIcon } from "@/components/UiIcon";
 import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
@@ -286,12 +286,18 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     const onPop = () => showPage(fromHash(), false);
     // "Naplánovať výlet" on a computer's intro page (PlanStartButton): the first step, as Ďalej would open it.
     const onStart = () => showPage(steps[0].id);
+    const onPage = (e: Event) => {
+      const to = (e as CustomEvent<string>).detail;
+      if (to === "info" || to === "result" || steps.some((s) => s.id === to)) showPage(to);
+    };
     window.addEventListener("popstate", onPop);
     window.addEventListener(PLAN_START_EVENT, onStart);
+    window.addEventListener(PLAN_PAGE_EVENT, onPage);
     return () => {
       letGo?.();
       window.removeEventListener("popstate", onPop);
       window.removeEventListener(PLAN_START_EVENT, onStart);
+      window.removeEventListener(PLAN_PAGE_EVENT, onPage);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paged]);

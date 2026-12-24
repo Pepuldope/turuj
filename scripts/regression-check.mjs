@@ -570,6 +570,40 @@ const CHECKS = [
       const ok = m.bottom !== null && m.bottom <= 643 && m.map >= 300;
       return { ok, detail: m.bottom === null ? "NO BIG BUTTON" : `button ends at ${m.bottom} px of 643; map ${m.map} px tall` };
     },
+  },  {
+    id: "R26",
+    said: "24 Dec 2026 (a tester, via Peter): on the trip page \"Áno, zapísať\" does nothing when tapped, and the \"Na trase uvidíte\" cards are not clickable either.",
+    title: "Trip intro: \"Áno, zapísať\" opens the visit window and the sights are plain information",
+    async run() {
+      const out = [];
+      let ok = true;
+      for (const vp of [PHONE, DESKTOP]) {
+        const name = vp === PHONE ? "phone" : "computer";
+        const v = await open(`/trasa/${TRIP}`, { vp });
+        const tap = (l) => (vp.hasTouch ? l.tap() : l.click());
+        const link = v.page.locator("button:visible", { hasText: "Áno, zapísať" }).first();
+        if (await link.count()) {
+          await tap(link);
+          await v.page.waitForTimeout(800);
+          const dialog = await v.page.locator("[role=dialog]:visible, dialog[open]").count();
+          if (!dialog) ok = false;
+          out.push(`${name}: Áno, zapísať ${dialog ? "opens the window" : "DOES NOTHING"}`);
+          await v.page.keyboard.press("Escape");
+          await v.page.waitForTimeout(500);
+        } else {
+          ok = false;
+          out.push(`${name}: NO "Áno, zapísať" LINK`);
+        }
+        // Peter's pick C (24 Dec 2026): the places are plain information, not boxes that look like buttons.
+        const boxed = await v.page.evaluate(() =>
+          [...document.querySelectorAll("[data-sights] li")].filter((li) => li.offsetParent && (parseFloat(getComputedStyle(li).borderTopWidth) > 0 || li.querySelector("button, a"))).length,
+        );
+        if (boxed) ok = false;
+        out.push(`${name}: sights ${boxed ? `${boxed} LOOK LIKE BUTTONS` : "plain"}`);
+        await v.close();
+      }
+      return { ok, detail: out.join("; ") };
+    },
   },
   {
     id: "R25",
