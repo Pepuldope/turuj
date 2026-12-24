@@ -531,7 +531,7 @@ export function CustomRoute({
           id: "cr-arrows",
           type: "symbol",
           source: "cr-circle",
-          layout: { "symbol-placement": "line", "symbol-spacing": 90, "icon-image": "cr-arrow", "icon-size": 0.9, "icon-allow-overlap": true, "icon-rotation-alignment": "map" },
+          layout: { "symbol-placement": "line", "symbol-spacing": 90, "icon-image": "cr-arrow", "icon-size": 1.1, "icon-allow-overlap": true, "icon-rotation-alignment": "map" },
           paint: { "icon-opacity": 0.85 },
         });
         // Where the route follows a marked trail, the sign: white with the trail's colour, as painted on the trees.

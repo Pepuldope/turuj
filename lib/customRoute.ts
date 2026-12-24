@@ -95,6 +95,8 @@ const TRIES_NODES = 6000;
 const MIN_TRIES = 15;
 /** A pinhead is chosen over a loop that is at most this many minutes shorter. */
 const PIN_SLACK_MIN = 10;
+/** ...and only when the stretch walked both ways is at least this share of the walk. */
+const PIN_STEM_SHARE = 0.2;
 
 /** A binary min-heap of (cost, node) in typed arrays: the route maker runs hundreds of searches a pick (phone time). */
 class Heap {
@@ -817,7 +819,10 @@ export class PathPlanner {
       const near = pool.filter((n) => Math.hypot(N[n][0] - N[hub][0], N[n][1] - N[hub][1]) < 700);
       for (let t = 0; t < 4 && near.length; t++) tryOne([near[Math.floor(rand() * near.length)]], rand() < 0.5, hub);
     }
-    if (pin && pinHow && best && (pin as Walk).min <= (best as Walk).min + PIN_SLACK_MIN && (pin as Walk).cross <= (best as Walk).cross) {
+    // Only a real pinhead, whose shared stretch is a fair part of the walk: one that only shares a few hundred metres
+    // is just a longer loop (Peter, 24 Dec 2026: from the car park by the river, the plain loop made more sense).
+    if (pin && pinHow && best && (pin as Walk).stem >= PIN_STEM_SHARE * (pin as Walk).len
+      && (pin as Walk).min <= (best as Walk).min + PIN_SLACK_MIN && (pin as Walk).cross <= (best as Walk).cross) {
       best = pin;
       how = pinHow;
     }
