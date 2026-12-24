@@ -106,6 +106,8 @@ export const PRIVACY_SK = [
   "",
   "**V aplikácii Túruj pre iPhone.** Aplikácia ukazuje tie isté stránky turuj.sk, takže platí všetko vyššie. Polohu používa len vtedy, keď je aplikácia otvorená, rovnako ako prehliadač. Navyše: pripomienky (kedy sa otočiť, pred západom slnka, večer pred výletom) si v aplikácii naplánuje sám iPhone, takže na náš server ani k službe upozornení nejdú. Aplikácia neobsahuje reklamy ani sledovanie naprieč aplikáciami. V App Store ju vydáva Webikon s.r.o. K účtom, výletom ani správam používateľov nemá priamy prístup; kto môže meniť kód, hovorí bod 15.",
   "",
+  "**Apple Zdravie.** Zaznamenaný výlet si môžete ťuknutím na Uložiť do Zdravia uložiť do aplikácie Zdravie ako turistiku (čas, vzdialenosť, stúpanie a trasa). iPhone sa vás najprv opýta na povolenie; vypnúť ho môžete v Zdraví. Túruj do Zdravia len zapisuje, nič z neho nečíta. Zápis sa deje len v telefóne: na náš server ani nikomu inému nejde a nepoužívame ho na reklamu ani štatistiky.",
+  "",
   "### 11. Správy a emaily",
   "",
   "Čo napíšete cez Napíšte nám alebo Nahlásiť chybu, uložíme v databáze spolu s dátumom a výletom, ktorého sa správa týka. Email uložíme, len ak ho vyplníte, a použijeme ho iba na odpoveď. IP adresu k správe neukladáme. Emaily na info@turuj.sk prichádzajú cez Cloudflare do schránky Gmail. Správy z formulárov sa zmažú samy 12 mesiacov po prijatí, emaily mažeme najneskôr 12 mesiacov po poslednej odpovedi, na požiadanie skôr.",

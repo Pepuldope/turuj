@@ -4,8 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { formatDateSk, formatDistance, formatDurationShort } from "@/lib/format";
 import { useLang, useT } from "@/lib/i18n";
 import { isoDayOf } from "@/lib/eve";
-import { asRecording, asTracks, canRecord, onNativeEvent, trackMinutes, useNativeApp } from "@/lib/nativeApp";
-import type { NativeApp, NativeTrack, RecordingStatus } from "@/lib/nativeApp";
+import { asRecording, asTracks, canRecord, canSaveToHealth, onNativeEvent, savedInHealth, saveToHealth, trackMinutes, useNativeApp } from "@/lib/nativeApp";
+import type { HealthSave, NativeApp, NativeTrack, RecordingStatus } from "@/lib/nativeApp";
 import { track } from "@/lib/analytics";
 
 // Only inside the iPhone app (lib/nativeApp.ts): the app records the walk with the phone locked,
@@ -146,11 +146,23 @@ export function RecordedWalks() {
   const lang = useLang();
   const app = useNativeApp();
   const [walks, setWalks] = useState<NativeTrack[]>([]);
+  /** Per walk: what the last "Uložiť do Zdravia" tap answered, or "saved" when it was in Health already. */
+  const [health, setHealth] = useState<Record<string, HealthSave | "saving">>({});
+  const withHealth = canSaveToHealth(app);
 
   const read = useCallback(() => {
     if (!app) return;
     app.call("track.list").then(
-      (list) => setWalks(asTracks(list)),
+      (list) => {
+        const got = asTracks(list);
+        setWalks(got);
+        if (!canSaveToHealth(app)) return;
+        for (const w of got) {
+          void savedInHealth(w.id).then((yes) => {
+            if (yes) setHealth((h) => ({ ...h, [w.id]: "saved" }));
+          });
+        }
+      },
       () => {}
     );
   }, [app]);
@@ -175,6 +187,20 @@ export function RecordedWalks() {
     if (!app || !window.confirm(t("Odstrániť záznam výletu {name}?", { name: w.name }))) return;
     await app.call("track.delete", { id: w.id }).catch(() => {});
     read();
+  }
+
+  async function toHealth(w: NativeTrack) {
+    setHealth((h) => ({ ...h, [w.id]: "saving" }));
+    const state = await saveToHealth(w.id);
+    setHealth((h) => ({ ...h, [w.id]: state === "already" ? "saved" : state }));
+  }
+
+  function healthNote(state: HealthSave | "saving" | undefined): string | null {
+    if (state === "denied") return t("Zápis do Zdravia je pre Túruj vypnutý: Zdravie → profil → Aplikácie → Túruj.");
+    if (state === "unavailable") return t("Toto zariadenie nemá aplikáciu Zdravie.");
+    if (state === "empty") return t("Záznam je príliš krátky na uloženie do Zdravia.");
+    if (state === "error" || state === "running") return t("Do Zdravia sa to nepodarilo uložiť. Skúste znova.");
+    return null;
   }
 
   const button = "rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]";
@@ -204,10 +230,25 @@ export function RecordedWalks() {
               >
                 {t("Uložiť GPX")}
               </button>
+              {withHealth && (
+                <button
+                  type="button"
+                  className={button}
+                  disabled={health[w.id] === "saving" || health[w.id] === "saved"}
+                  onClick={() => void toHealth(w)}
+                >
+                  {health[w.id] === "saved" ? t("Uložené v Zdraví") : health[w.id] === "saving" ? t("Ukladá sa…") : t("Uložiť do Zdravia")}
+                </button>
+              )}
               <button type="button" className={`${button} text-[var(--muted)]`} onClick={() => void remove(w)}>
                 {t("Odstrániť")}
               </button>
             </div>
+            {withHealth && healthNote(health[w.id]) && (
+              <p className="text-sm text-[var(--muted)]" role="status">
+                {healthNote(health[w.id])}
+              </p>
+            )}
           </li>
         ))}
       </ul>

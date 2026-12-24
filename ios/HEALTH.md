@@ -3,8 +3,9 @@
 A finished walk recorded in the app can be saved to the iPhone's **Health** app as a **hiking workout** with its
 start and end time, distance, climb and route on a map. Túruj only writes; it never reads anything from Health.
 
-Status (22 Dec 2026): native code on branch `claude/project-thread-9eh1t4`, **switched off** (`Bridge.healthOn = false`),
-never compiled or run (written without a Mac). It needs walk recording (`Bridge.recordingOn`), which is also off until a
+Status (24 Dec 2026): native code + site side on branch `claude/project-thread-9eh1t4`, **switched off**
+(`Bridge.healthOn = false`). Compiles in Xcode 26.3 and its unit tests pass (23 Dec, simulator, unsigned); saving to
+Health itself not yet tried on a phone. It needs walk recording (`Bridge.recordingOn`), which is also off until a
 real test walk.
 
 ## What is in the code
@@ -31,10 +32,11 @@ the points file (lat, lon, height, time, accuracy). Nothing else.
 2. **Code:** in `Turuj.xcodeproj` set `CODE_SIGN_ENTITLEMENTS = Turuj.entitlements` for the app's Debug and Release
    (or Xcode → target Turuj → Signing & Capabilities → + Capability → HealthKit, which does the same), then
    `Bridge.healthOn = true`. Doing this before step 1 makes signing fail.
-3. **Site:** a "Uložiť do Zdravia" button after a walk in Moje výlety (`lib/nativeApp.ts`, shown only when
-   `TurujApp.features` has `"health"`), English line in `lib/en.ts`, and a paragraph in `/sukromie` + `/en/privacy`:
-   the walk can be saved to Apple Health on the user's tap, only on the phone, Túruj reads nothing from Health and
-   sends nothing from it anywhere.
+3. **Site (done on the branch):** "Uložiť do Zdravia" on each recorded walk in Moje výlety
+   (`components/WalkRecorder.tsx` `RecordedWalks`, `lib/nativeApp.ts` `canSaveToHealth` / `saveToHealth`), shown only
+   when `TurujApp.features` has `"health"`; English lines in `lib/en.ts`; an "Apple Zdravie" paragraph in
+   `/sukromie` and its English twin. Merge it together with the app update, so the privacy page doesn't describe a
+   feature that isn't out yet.
 4. **App Store Connect:** App Privacy answers do **not** change (Health data never leaves the phone through Túruj,
    so it is not "collected"). Add one line to the description and the review notes: "Saves recorded hikes to Apple
    Health (write only)". Apple asks that the Health link is clear in the app (2.5.1): the button text does that.
