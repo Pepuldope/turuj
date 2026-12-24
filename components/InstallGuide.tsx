@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { track } from "@/lib/analytics";
-import { useInstalled, useInstallPrompt } from "@/lib/installApp";
+import { useInstalled, useInstallPrompt, useIosBrowser } from "@/lib/installApp";
+import { APP_STORE_URL } from "@/lib/appStore";
 import { useT } from "@/lib/i18n";
 import { useNativeApp } from "@/lib/nativeApp";
 import { UiIcon } from "@/components/UiIcon";
@@ -60,11 +61,38 @@ const ANDROID = (
   </svg>
 );
 
-/** The line under the page's title. Inside the iPhone app it would be wrong (the app did come from a store), so it is left out there. */
+/** The line under the page's title. Left out inside the iPhone app, which needs nothing more. */
 export function InstallIntro() {
   const t = useT();
   const inApp = useNativeApp() !== null;
-  return inApp ? null : <>{t("Žiadny obchod s aplikáciami: Túruj si pridáte na plochu priamo z prehliadača.")}</>;
+  const ios = useIosBrowser();
+  if (inApp) return null;
+  return <>{ios ? t("Túruj pre iPhone je zadarmo v App Store.") : t("Na iPhone si Túruj stiahnete z App Store, na Androide si ho pridáte na plochu priamo z prehliadača.")}</>;
+}
+
+/** The iPhone app in the App Store (1.0 since 24 Dec 2026): the way to Túruj on an iPhone or iPad. */
+function AppStoreCard() {
+  const t = useT();
+  return (
+    <div className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-4">
+      <div className="flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/icons/icon-192.png" alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-[13px]" />
+        <div className="flex min-w-0 flex-col leading-snug">
+          <b>{t("Túruj – výlety do prírody")}</b>
+          <span className="text-sm text-[var(--muted)]">{t("Pre iPhone, zadarmo, bez reklám")}</span>
+        </div>
+      </div>
+      <a
+        href={APP_STORE_URL}
+        onClick={() => track("app_store", { from: "page" })}
+        className="flex h-14 items-center justify-center gap-2.5 rounded-xl bg-[var(--accent)] text-[17px] font-extrabold !text-[var(--accent-contrast)] !no-underline"
+      >
+        {APPLE}
+        {t("Stiahnuť z App Store")}
+      </a>
+    </div>
+  );
 }
 
 /** /aplikacia: iPhone steps first, then Android, then what the home-screen app does. */
@@ -72,6 +100,8 @@ export function InstallGuide() {
   const t = useT();
   const installed = useInstalled();
   const inApp = useNativeApp() !== null;
+  // iPhone and iPad browsers (also a home-screen copy of the site) get the App Store app; the Safari steps fold away.
+  const ios = useIosBrowser();
   const { install } = useInstallPrompt();
   const [done, setDone] = useState(false);
 
@@ -85,7 +115,9 @@ export function InstallGuide() {
 
   return (
     <div className="flex flex-col gap-8">
-      {installed ? (
+      {ios ? (
+        <AppStoreCard />
+      ) : installed ? (
         <p role="status" className="rounded-[var(--radius-card)] bg-[var(--ok-bg)] p-4 font-semibold text-[var(--ok)]">
           {inApp ? t("Práve používate appku Túruj pre iPhone. Nič ďalšie netreba.") : t("Túruj už máte na ploche a práve ho používate ako appku. Nič ďalšie netreba.")}
         </p>
@@ -94,7 +126,7 @@ export function InstallGuide() {
           {[
             [t("Vlastná ikona na ploche, otvorí sa bez lišty prehliadača"), "expand"],
             [t("Uložené výlety otvoríte aj bez signálu, napríklad hore na kopci"), "map"],
-            [t("Zadarmo a bez App Store či Google Play, zaberie skoro nič"), "dot"],
+            [t("Zadarmo: na iPhone z App Store, na Androide priamo z prehliadača"), "dot"],
           ].map(([text, icon]) => (
             <li key={text} className="!mt-0 flex items-start gap-2.5">
               <span className="mt-0.5 text-[var(--accent)]"><UiIcon name={icon as "map"} size={18} /></span>
@@ -104,11 +136,11 @@ export function InstallGuide() {
         </ul>
       )}
 
-      {!installed && (
+      {!installed && !ios && (
         <nav aria-label={t("Návody")} className="grid grid-cols-2 gap-2">
           <a href="#iphone" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] font-bold !text-[var(--accent-contrast)] !no-underline">
             {APPLE}
-            {t("Návod pre iPhone")}
+            {t("Appka pre iPhone")}
           </a>
           <a href="#android" className="flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-[var(--accent)] bg-[var(--card-bg)] font-bold !no-underline">
             {ANDROID}
@@ -120,8 +152,12 @@ export function InstallGuide() {
       {/* Inside the iPhone app there is nothing to install: the steps for a browser are left out. */}
       {!inApp && (
       <>
-      <Section id="iphone" icon={APPLE} title={t("iPhone")} intro={t("Trvá to pol minúty. Návod je pre Safari, ktorý má každý iPhone.")}>
-        <ol className="flex flex-col gap-3 !list-none !pl-0">
+      <Section id="iphone" icon={APPLE} title={t("iPhone")} intro={ios ? undefined : t("Appka Túruj pre iPhone je zadarmo v App Store. Na počítači? V App Store na iPhone vyhľadajte Túruj.")}>
+        {!ios && <AppStoreCard />}
+        <details className="group">
+          <summary className="cursor-pointer font-semibold text-[var(--accent)]">{t("Bez appky z obchodu: pridať Túruj na plochu zo Safari")}</summary>
+          <p className="mt-2 text-sm text-[var(--muted)]">{t("Trvá to pol minúty. Návod je pre Safari, ktorý má každý iPhone.")}</p>
+        <ol className="mt-3 flex flex-col gap-3 !list-none !pl-0">
           <Step n={1} title={t("Otvorte turuj.sk v Safari")} shot={<IosShareShot tap="address" />}>
             <p>{t("Ste už v Safari? Tento krok preskočte. Ak ste túto stránku otvorili v inej appke (Messenger, Instagram), najprv ťuknite na tri bodky a vyberte Otvoriť v Safari.")}</p>
           </Step>
@@ -147,8 +183,10 @@ export function InstallGuide() {
         <p className="text-[var(--muted)]">
           {t("Chrome na iPhone: ťuknite na Zdieľať vpravo v adresnom riadku a pokračujte od kroku 4.")}
         </p>
+        </details>
       </Section>
 
+      {!ios && (
       <Section id="android" icon={ANDROID} title={t("Android")} intro={t("V Chrome to ide jedným ťuknutím, inak tromi.")}>
         {!installed && install && !done && (
           <button
@@ -179,6 +217,7 @@ export function InstallGuide() {
           {t("Samsung Internet: ťuknite na tri čiarky dole vpravo, potom Pridať stránku do a vyberte Plocha.")}
         </p>
       </Section>
+      )}
       </>
       )}
 

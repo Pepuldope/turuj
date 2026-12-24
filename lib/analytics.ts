@@ -20,6 +20,7 @@ export type AnalyticsEvent =
   | "plus_want" // "Chcel by som to" on /plus (Túruj+ price test)
   | "plus_no" // "Za túto cenu nie" on /plus
   | "app_link" // "Získať appku" tapped: home bottom bar or after saving a trip
+  | "app_store" // a link to the iPhone app in the App Store: home bottom bar (from: bar), after saving (from: saved), reminders (from: reminders), /aplikacia (from: page)
   | "app_installed" // Android install dialog accepted on /aplikacia
   | "trip_done" // a saved trip marked as done: "Už sme tu boli" in Moje výlety (how: list) or "Áno" to "Boli ste tu?" on the trip page (how: ask) or on the home page (how: home), or "Boli sme tu" by hand on the trip page (how: page); "Nie" afterwards does not take it back
   | "review_sent" // the quick review was accepted by the server
