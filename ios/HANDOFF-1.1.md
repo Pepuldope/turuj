@@ -62,6 +62,7 @@ Red errors: send their text or a screenshot to Peter.
 3. Website: put the walk recording lines back into `/sukromie` and `/en/privacy` (the recorded walk stays on the phone).
 4. App Store Connect, App Privacy: location is still used only in the app. Check that the answers match.
 5. Review notes: say the app records hikes in the background, with the walk shown in a Live Activity, and that the walk stays on the phone.
-6. Bump the build number, Archive, upload, then **Add for Review**.
+6. Screenshots (Peter accepted them on 24 Dec; he has the files): first the three new ones, `turuj-1-neplanuj-turuj.png`, `turuj-2-spat-za-svetla.png` and `turuj-3-bez-signalu.png`, then numbers 2, 3 and 4 of the 24 Dec set. Size 1320×2868.
+7. Bump the build number, Archive, upload, then **Add for Review**.
 
 Health ships later: step 2 in `ios/HEALTH.md` (the HealthKit keys in `Turuj.entitlements`), plus a website button, are still to do.
