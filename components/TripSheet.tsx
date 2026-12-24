@@ -14,7 +14,6 @@ import { seasonOf } from "@/lib/season";
 import { SeasonScene } from "@/components/SeasonScene";
 import { PoiList } from "@/components/PoiList";
 import { StepMap } from "@/components/PlanStep";
-import { PlanStartButton } from "@/components/PlanStartButton";
 import { ShorterRouteHint } from "@/components/RouteRows";
 import { ClosureBanner } from "@/components/ClosureBanner";
 import { isIndexedVariant, variantHeading } from "@/lib/variantTitles";
@@ -34,6 +33,7 @@ import { TripFacts } from "@/components/TripFacts";
 import { TripMap } from "@/components/TripMap";
 import type { OtherRoute } from "@/components/TripMap";
 import { RoutesStep } from "@/components/RouteChoice";
+import { PlanStarter } from "@/components/PlanStarter";
 import { TripAccessProvider } from "@/components/TripAccess";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackEvent } from "@/components/TrackEvent";
@@ -398,11 +398,15 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             placesMap={detail.pois.length > 0 ? <StepMap key="places" {...mapProps} focus="places" /> : null}
             dayMap={<StepMap key="day" {...mapProps} focus="day" always joined />}
             places={<PoiList key="places-list" pois={detail.pois} slug={trail.slug} loop={trip.route === "okruh"} near={near} />}
+            starter={<PlanStarter key="plan-starter" routes={routes} at={Math.max(0, ownIndex)} walks={walks} facts={{ distanceM: trail.distance_m, ascentM: trail.ascent_m, walkMin: trail.duration_min }} />}
             intro={
               <>
                 {/* Peter, 18 Dec 2026 12:02: pictures of the place first, then what the place is, then our routes and what
                     they pass. The big photo above is the goal's; these are the places around it. */}
-                <SightPhotos sights={sights} lang={lang} />
+                {/* On a computer: at most two, filling the left half's width; one is smaller and centred (Peter, 23 Dec 2026). */}
+                <div data-intro-photos>
+                  <SightPhotos sights={sights} lang={lang} />
+                </div>
                 {/* 17 Dec 2026 (Peter): the first page carries the trip's story, open, for people and search engines; the one-line description only where there is none.
                     18 Dec 2026 (Peter, design "photos, text, map, text, sights"): on phones the story is split around the pictures. */}
                 {about.length > 0 ? (
@@ -504,6 +508,8 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
             walk={{ points: trip.path.map(([lon, lat]) => [+lat.toFixed(5), +lon.toFixed(5)]), loop: trip.route === "okruh" }}
           />
 
+          {/* Other trips and links: under the planner card on the right on a computer (Peter, 23 Dec 2026 evening). */}
+          <div data-trip-more className="contents">
           <NearbyTrips lang={lang} items={nearby} walks={nearbyWalks} offered={lang === "en" ? await englishTripsAhead() : undefined} />
 
           {town && (
@@ -537,6 +543,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
           >
             {tr(lang, "Nesedí tu niečo? Nahlásiť chybu")}
           </Link>
+          </div>
 
           <SiteFooter sunk />
         </div>
@@ -548,12 +555,13 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
           {/* One box only for the intro's card: it is what sticks, so it stops at the end of the text column and never
               runs down over the footer (a sticky item rides to the end of its parent; Peter, 23 Dec 2026). */}
           <div data-map-card className="contents">
-            <div data-map-box className="relative min-h-0 flex-1">
-              <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
-            </div>
-            <div data-intro-cta className="hidden flex-col gap-3 p-4">
-              {routes.length > 1 && <RouteLegend routes={routes} lang={lang} loopSuffix={LOOP_SUFFIX} full />}
-              <PlanStartButton />
+            {/* The trip's own page on a computer: map and "Naplánujte si výlet" in one card, photos under it. On a step
+                page both wrappers are "contents" and the extras are hidden, so the map fills the pane. */}
+            <div data-side-card className="contents">
+              <div data-map-box className="relative min-h-0 flex-1">
+                <TripMap detail={detail} gpxUrl={gpxUrl} path={loopLine} others={others} loop={trip.route === "okruh"} marks={marks} colour={ownColour} placeKey={placeKey} />
+              </div>
+              <PlanStarter side routes={routes} at={Math.max(0, ownIndex)} walks={walks} facts={{ distanceM: trail.distance_m, ascentM: trail.ascent_m, walkMin: trail.duration_min }} />
             </div>
           </div>
         </div>

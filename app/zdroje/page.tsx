@@ -49,7 +49,7 @@ export default function SourcesPage() {
         </li>
         <li>
           Zastávky autobusov, železničné stanice a linky na nich: údaje © OpenStreetMap. Cestovné poriadky nepočítame, spoj
-          nájdete cez odkaz nižšie.
+          nájdete cez link nižšie.
         </li>
         <li>
           Fotky miest: <a href="https://commons.wikimedia.org">Wikimedia Commons</a> cez{" "}
@@ -63,7 +63,7 @@ export default function SourcesPage() {
           pozri v <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">zozname</a>).
         </li>
         <li>
-          Presné spoje autobusov a vlakov: odkaz na <a href="https://cp.sk">cp.sk</a>, Google Mapy a Apple Mapy.
+          Presné spoje autobusov a vlakov: link na <a href="https://cp.sk">cp.sk</a>, Google Mapy a Apple Mapy.
         </li>
       </ul>
     </InfoPage>

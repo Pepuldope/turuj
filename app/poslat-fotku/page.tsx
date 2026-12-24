@@ -20,7 +20,7 @@ export default function SendPhotoPage() {
       <h2>Čo poslať</h2>
       <ul>
         <li>Samotnú fotku, ideálne na šírku, aspoň 1200 px široká, bez ľudí zblízka na tvári a bez vodoznaku.</li>
-        <li>Ktorý výlet alebo miesto to je (odkaz na výlet na turuj.sk alebo názov miesta).</li>
+        <li>Ktorý výlet alebo miesto to je (link na výlet na turuj.sk alebo názov miesta).</li>
         <li>Meno, ktoré sa má zobraziť pod fotkou (alebo „anonymne“).</li>
       </ul>
 

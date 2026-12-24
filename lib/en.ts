@@ -418,6 +418,9 @@ export const EN: Record<string, string> = {
   "Tam": "There",
   "Späť": "Back",
   "Posunúť doľava": "Scroll left",
+  "Naplánujte si výlet": "Plan your trip",
+  "Vyberte trasu. V ďalších krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.": "Pick a route. The next steps add the way there, stops and when to set off, so you're back in daylight.",
+  "V pár krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.": "In a few steps we add the way there, stops and when to set off, so you're back in daylight.",
   "Posunúť doprava": "Scroll right",
   "Tam aj späť": "Both ways",
   "Ktorým smerom:": "Which way:",
@@ -1094,7 +1097,7 @@ export const EN: Record<string, string> = {
   "Zdroje": "Sources",
   "Zdroje a mapy": "Sources and maps",
   "Túto stránku sme nenašli": "We couldn't find this page",
-  "Možno sa trasa premenovala alebo odkaz nie je celý. Všetky výlety nájdete v zozname.": "The route may have been renamed, or the link is incomplete. Every trip is in the list.",
+  "Možno sa trasa premenovala alebo link nie je celý. Všetky výlety nájdete v zozname.": "The route may have been renamed, or the link is incomplete. Every trip is in the list.",
 
   // Trail screen: "Začať výlet" on Moje výlety (C10)
   "Začať výlet": "Start trip",
