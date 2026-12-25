@@ -25,9 +25,9 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     /// Replaces the group's reminders ("walk:krivan", "eve:krivan"). Each item: kind, at (ms since 1970), title, body, url.
     /// Returns "granted" with the number planned, or "denied" when notifications are off for Túruj.
     func set(group: String, items: [[String: Any]], done: @escaping ([String: Any]) -> Void) {
-        center.requestAuthorization(options: [.alert, .sound]) { [center] granted, _ in
+        center.requestAuthorization(options: [.alert, .sound]) { [center] granted, error in
             #if DEBUG
-            print("TURUJ reminders.set group=\(group) items=\(items.count) granted=\(granted) fast=\(ProcessInfo.processInfo.arguments.contains("-fastReminders"))")
+            print("TURUJ reminders.set group=\(group) items=\(items.count) granted=\(granted) error=\(error.map { "\($0)" } ?? "none") fast=\(ProcessInfo.processInfo.arguments.contains("-fastReminders"))")
             #endif
             guard granted else { return DispatchQueue.main.async { done(["permission": "denied", "planned": 0]) } }
             center.getPendingNotificationRequests { pending in

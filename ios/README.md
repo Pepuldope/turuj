@@ -39,7 +39,7 @@ Or open `ios/Turuj.xcodeproj` in Xcode and press Run. A Debug build takes these 
 | `-open /trasa/sitno` | Start on this page. |
 | `-fastReminders` | Debug builds only: every reminder comes 20 s after it is set (then 40 s, 60 s), to test them without waiting. |
 | `-reset` | Start as a freshly installed app: no saved trips, recorded walks or reminders. |
-| `-spike save\|cold\|bridge\|track\|shot\|page` | Scripted checks without tapping; results are printed as `SPIKE …` lines (`xcrun simctl launch --console-pty <device> sk.turuj.ios -spike …`). `save` then `cold` is the saved-trip-without-signal check. |
+| `-spike save\|cold\|bridge\|track\|shot\|page\|remind` | Scripted checks without tapping; results are printed as `SPIKE …` lines (`xcrun simctl launch --console-pty <device> sk.turuj.ios -spike …`). `save` then `cold` is the saved-trip-without-signal check. `remind` plans a reminder 6 s ahead and prints the phone's notification settings and what it delivered. |
 
 What was checked in the iPhone 17 simulator (iOS 27.2) on 5 Dec 2026: all 15 tests pass against the site on this Mac; against live turuj.sk a trip saved in about 30 s and, from a cold start with no network, the saved trip and Moje výlety opened and an unsaved page showed "Ste bez signálu".
 
