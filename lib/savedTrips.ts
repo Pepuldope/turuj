@@ -295,6 +295,24 @@ export function keepStorageIfSaved() {
 
 export const tripCacheName = (slug: string) => `turuj-trip-${slug}`;
 
+/** Plans with a reminder on this device that are gone, or now planned for another day or time. */
+export function eveToCancel(before: readonly SavedTrip[], after: readonly SavedTrip[]): string[] {
+  const next = new Map(after.map((t) => [planKey(t), t]));
+  return before
+    .filter((t) => t.eve === true)
+    .filter((t) => {
+      const n = next.get(planKey(t));
+      return !n || n.date !== t.date || n.time !== t.time || n.hikeMin !== t.hikeMin;
+    })
+    .map(planKey);
+}
+
+/** The routes whose offline copy can go: removed plan keys whose route has no plan left. */
+export function routesLeft(removedKeys: readonly string[], left: readonly SavedTrip[]): string[] {
+  const still = new Set(left.map((t) => t.slug));
+  return [...new Set(removedKeys.map(keySlug))].filter((slug) => !still.has(slug));
+}
+
 export function useSavedTrips() {
   const trips = useSyncExternalStore(subscribe, read, () => EMPTY);
 
