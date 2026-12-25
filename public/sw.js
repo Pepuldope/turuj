@@ -11,6 +11,8 @@ const CACHE_PREFIX = "turuj-trip-";
 // the saved-trips page. Shared by every trip, so deleting one trip keeps them.
 const STATIC_CACHE = "turuj-static";
 const SHELL_URL = "/ulozene";
+// Both languages (outside review, Dec 2026: English users' reminder opens /en/ulozene, which wasn't kept).
+const SHELL_URLS = [SHELL_URL, "/en/ulozene"];
 /** Every build file a text names. The same pattern as lib/pageAssets.ts (lib/textContracts.test.ts compares them). */
 const ASSET = /\/_next\/static\/[^"'\\\s<>)]+|(?<![A-Za-z0-9_/])static\/(?:chunks|css|media)\/[^"'\\\s<>)]+/g;
 /** More build files than the page can have: something is wrong. */
@@ -24,6 +26,17 @@ const MAX_SEEN = 200;
 // signal and no saved copy gets it instead of the browser's error. It lists the trips saved on this device.
 /** How long a page waits on the network when a saved copy could stand in. */
 const NAV_WAIT_MS = 4000;
+/** How long a page with no saved copy waits before the "no signal" page stands in (only with trips saved). */
+const NAV_SLOW_MS = 10000;
+
+/** Any trip saved for use without signal on this device. */
+async function hasSavedTrips() {
+  try {
+    return (await caches.keys()).some((k) => k.startsWith(CACHE_PREFIX));
+  } catch {
+    return false;
+  }
+}
 const OFFLINE_URL = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -39,7 +52,7 @@ self.addEventListener("install", (event) => {
         // No signal while installing: without the page, the browser's own error shows, as before.
       }
       // A copy of Moje výlety kept before 22 Dec 2026 had no build files with it and broke without signal: make it whole.
-      if (await (await caches.open(STATIC_CACHE)).match(SHELL_URL)) await keepShell().catch(() => {});
+      if (await (await caches.open(STATIC_CACHE)).match(SHELL_URL)) for (const u of SHELL_URLS) await keepShell(u).catch(() => {});
     })()
   );
 });
@@ -73,8 +86,8 @@ async function moveOldCaches() {
  * and those the scripts name inside. The page goes in last, and only when all its files are here: a page
  * without its scripts shows "This page couldn't load" (Peter, 22 Dec 2026). On a failure the older copy stays.
  */
-async function keepShell() {
-  const page = await fetch(SHELL_URL, { cache: "no-cache" });
+async function keepShell(shellUrl) {
+  const page = await fetch(shellUrl, { cache: "no-cache" });
   if (!page.ok) throw new Error("page");
   const cache = await caches.open(STATIC_CACHE);
   const html = await page.clone().text();
@@ -102,7 +115,7 @@ async function keepShell() {
     );
     todo = [...all].filter((u) => !kept.has(u));
   }
-  await cache.put(SHELL_URL, page);
+  await cache.put(shellUrl, page);
 }
 
 self.addEventListener("message", (event) => {
@@ -117,10 +130,12 @@ self.addEventListener("message", (event) => {
     (async () => {
       const cache = await caches.open(cacheName);
       const shared = await caches.open(STATIC_CACHE);
-      try {
-        await keepShell();
-      } catch {
-        // Offline right now, or a file is missing: Moje výlety keeps its older copy.
+      for (const shellUrl of SHELL_URLS) {
+        try {
+          await keepShell(shellUrl);
+        } catch {
+          // Offline right now, or a file is missing: Moje výlety keeps its older copy.
+        }
       }
       let done = 0;
       const total = urls.length;
@@ -257,7 +272,18 @@ self.addEventListener("fetch", (event) => {
           net.catch(() => {});
           return saved;
         }
+        // No saved copy of this page: with one bar of signal it could wait without end, and the app always starts on
+        // home, which is never saved (outside review, Dec 2026). With trips saved on this device, after NAV_SLOW_MS the
+        // "no signal" page with its list of them stands in.
         try {
+          const slow = new Promise((resolve) => setTimeout(() => resolve(null), NAV_SLOW_MS));
+          const res = await Promise.race([net, slow]);
+          if (res) return res;
+          const offline = (await hasSavedTrips()) ? await caches.match(OFFLINE_URL) : null;
+          if (offline) {
+            net.catch(() => {});
+            return offline;
+          }
           return await net;
         } catch (err) {
           const offline = await caches.match(OFFLINE_URL);
