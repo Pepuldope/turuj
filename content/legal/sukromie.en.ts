@@ -106,6 +106,8 @@ export const PRIVACY_EN = [
   "",
   "**In the Túruj app for iPhone.** The app shows the same turuj.sk pages, so everything above applies. It uses your location only while the app is open, just like a browser. In addition: reminders (when to turn back, before sunset, the evening before) are planned by the iPhone itself in the app, so they go neither to our server nor to a notification service. The statistics in point 6 note that a visit came from the app (the app names itself in the browser type), so that we can count the app separately; nothing more about you is collected for this. The app has no ads and no tracking across apps. It is published in the App Store by Webikon s.r.o., which has no direct access to users' accounts, trips or messages; point 15 says who can change the code.",
   "",
+  "**Apple Health.** You can save a recorded walk to the Health app as a hike (time, distance, climb and route) by tapping Save to Health. Your iPhone asks for permission first; you can turn it off in Health. Túruj only writes to Health and reads nothing from it. It all happens on the phone: nothing goes to our server or anyone else, and we don't use it for ads or statistics.",
+  "",
   "### 11. Messages and emails",
   "",
   "What you write through Write to us or Report a problem is stored in the database with the date and the trip the message is about. We store the email only if you fill it in, and use it only to answer. We do not store an IP address with the message. Emails to info@turuj.sk arrive through Cloudflare in a Gmail inbox. Messages from the forms are deleted by themselves 12 months after they arrive; emails are deleted at the latest 12 months after the last reply, sooner on request.",

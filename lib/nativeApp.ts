@@ -29,6 +29,11 @@ export function canRecord(app: NativeApp | null): boolean {
   return !!app?.features?.includes("track");
 }
 
+/** Whether this app build can save a recorded walk to Apple Health (ios/HEALTH.md; off until the HealthKit capability is on). */
+export function canSaveToHealth(app: NativeApp | null): boolean {
+  return canRecord(app) && !!app?.features?.includes("health");
+}
+
 /**
  * Whether this app build shows the walk on the lock screen and in the Dynamic Island (a Live Activity, app 1.1 on).
  * The page then sends the walk's plan with "track.start" (lib/wayAhead.ts livePlan) and "live.turned" when the
@@ -166,4 +171,29 @@ export async function stopRecordingOf(slug: string): Promise<void> {
 /** How long a recorded walk took, in minutes (a running one: up to `now`). */
 export function trackMinutes(t: NativeTrack, now: number): number {
   return Math.max(0, Math.round(((t.endedAt ?? now) - t.startedAt) / 60_000));
+}
+
+// Apple Health (write only: the app never reads from Health).
+
+export type HealthSave = "saved" | "already" | "denied" | "unavailable" | "empty" | "running" | "error";
+
+/** Saves a finished walk to Health as a hike. The first call shows iPhone's Health permission sheet. */
+export async function saveToHealth(id: string): Promise<HealthSave> {
+  try {
+    const got = (await nativeApp()?.call("health.save", { id })) as { state?: string } | undefined;
+    const known: HealthSave[] = ["saved", "already", "denied", "unavailable", "empty", "running", "error"];
+    return known.includes(got?.state as HealthSave) ? (got!.state as HealthSave) : "error";
+  } catch {
+    return "error";
+  }
+}
+
+/** Is this walk already in Health? False when the app can't tell. */
+export async function savedInHealth(id: string): Promise<boolean> {
+  try {
+    const got = (await nativeApp()?.call("health.status", { id })) as { saved?: boolean } | undefined;
+    return got?.saved === true;
+  } catch {
+    return false;
+  }
 }
