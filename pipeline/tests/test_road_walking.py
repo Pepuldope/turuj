@@ -65,3 +65,11 @@ def test_safe_road_tags_survive_loading():
     # Outside review, Dec 2026: foot and maxspeed were dropped on load, so the "confirmed safe road" rule never ran.
     from pipeline.osm import WATCH_TAGS
     assert {"foot", "maxspeed"} <= WATCH_TAGS
+
+
+def test_lost_places_lists_well_ranked_places_without_a_trip_now():
+    from pipeline.run import lost_places
+    def trip(slug, rank, osm):
+        return {"slug": slug, "name": slug, "rank": rank, "destination": {"osm": osm, "name": slug}}
+    prev = [trip("vychodna-vysoka", 88, "node/1"), trip("sitno", 95, "node/2"), trip("kopec", 10, "node/3")]
+    assert lost_places(prev, [trip("sitno", 95, "node/2")], top=2) == [("vychodna-vysoka", 88, "vychodna-vysoka")]

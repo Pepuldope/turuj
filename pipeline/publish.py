@@ -326,6 +326,10 @@ def _report(trips, rep, now, osm_at, drive):
         L += [f"- {a} ({s}) → {b} ({k}), {m} m" for a, s, b, k, m in nm["merged"]]
     if rep.get("foreign"):
         L += ["", "Foreign names left out: " + ", ".join(sorted(set(rep["foreign"])))]
+    if rep.get("lost_places"):
+        L += ["", f"## Places among the top 300 that lost their trip since last week ({len(rep['lost_places'])})", "",
+              "| Place | Rank last week | Old address |", "|---|---|---|"]
+        L += [f"| {n} | {r} | /trasa/{s} |" for n, r, s in rep["lost_places"]]
     watch = rep.get("watch") or {}
     if rep.get("watch_names"):
         L += ["", "## Well-known places (config `watch`)", "", "| Place | What happened |", "|---|---|"]
