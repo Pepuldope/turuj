@@ -5,11 +5,12 @@ set -o pipefail
 X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
 echo "Xcode: $X"; sudo xcode-select -s "$X"; xcodebuild -version
 cd ios
-SIM=$(xcrun simctl list devices available | grep -m1 -o 'iPhone 1[67] Pro ([0-9A-F-]*)' | grep -o '[0-9A-F-]\{36\}')
+# An iOS 26 simulator: the app links libswiftWebKit, which older runtimes (18.x) lack.
+SIM=$(xcrun simctl list devices available | awk '/^-- iOS 26/{f=1;next} /^--/{f=0} f' | grep -m1 -o 'iPhone [^(]*([0-9A-F-]\{36\})' | grep -o '[0-9A-F-]\{36\}')
 echo "Simulator: $SIM"
 common=(-project Turuj.xcodeproj -scheme Turuj -destination "id=$SIM" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=)
 code=0
-for cfg in ${CFGS:-}; do
+for cfg in Debug Release; do
   echo "=== build $cfg"
   xcodebuild "${common[@]}" -configuration $cfg build 2>&1 | grep -E "error:|warning: .*(TrailActivity|NextTripWidget|FirstTripSetup|NextTrips|Bridge|HealthExport)|BUILD (SUCCEEDED|FAILED)" | head -60 || true
   [ "${PIPESTATUS[0]}" = 0 ] || code=1
