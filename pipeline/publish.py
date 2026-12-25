@@ -252,6 +252,13 @@ def _road_section(trips, road):
     for t, r in sorted(mains, key=lambda x: -share(x[1]))[:60]:
         L.append(f"| {t['slug']} | {r['total'] / 1000:.1f} | {on(r) / 1000:.1f} | {share(r):.0%} | "
                  + " | ".join(f"{r.get(k, 0) / 1000:.1f}" for k in ROAD_KINDS) + " |")
+    # Outside review, Dec 2026: only tertiary roads count as unsafe, so long stretches on open village roads
+    # (unclassified) pass. All of them here (over 800 m one way, so 1.6 km there and back), for Peter to set a limit.
+    minor = sorted(((t, r) for t, r in rows if r.get("minor", 0) >= 1600), key=lambda x: -x[1]["minor"])
+    if minor:
+        L += ["", f"Routes with over 800 m one way on open village roads (unclassified): {len(minor)}", "",
+              "| Trip | main | km | village road km |", "|---|---|---|---|"]
+        L += [f"| {t['slug']} | {'yes' if r['main'] else ''} | {r['total'] / 1000:.1f} | {r['minor'] / 1000:.1f} |" for t, r in minor]
     return L
 
 
