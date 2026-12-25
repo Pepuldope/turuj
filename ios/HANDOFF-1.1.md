@@ -11,7 +11,7 @@ Written 24 Dec 2026. Once you've done a step, tick it here in a commit, or tell 
 | **Walk recording + Live Activity**: the walk is recorded with the phone locked, and the lock screen and Dynamic Island show the next trail sign ("o 650 m prejdite na zelenú značku"), the next stops, when to be at the goal and sunset | **On in TestFlight only** (`Bridge.walkTest`). Off in App Store installs until it has been tested on real walks |
 | **Apple Health**: a finished walk is saved as a hike | Prepared, stays off (`Bridge.healthOn = false`). Only the Apple account step below is needed now |
 
-**Status 25 Dec 2026:** #384 is merged, so the code is on `main`. The app group and the widget's App ID are registered (section 1, except HealthKit). Build 3 was refused for a missing Health text; **1.1 (4)** has it and is the build for TestFlight, internal testers only. Next: section 4. The next upload needs build number **5** or higher, see "Upload to TestFlight" in [README.md](README.md).
+**Status 25 Dec 2026:** #384 is merged, so the code is on `main`. The app group and the widget's App ID are registered (section 1, except HealthKit). Build 3 was refused for a missing Health text; **1.1 (4)** has it and is the build for TestFlight, internal testers only. Peter tried 1.1 (4) on 25 Dec: everything works, but the look of the permission prompts, the widget and the live card needed work. That polish is #416, on `main`. **Next: upload build 5** from current `main` (bump the build number in every target, see "Upload to TestFlight" in [README.md](README.md)), then section 4. The 30-minute test walk has not been done yet.
 
 ## 1. Apple developer account (once, ~10 min)
 
@@ -55,6 +55,11 @@ The app shows the live turuj.sk, so the page side must be deployed before a buil
   - [ ] a tap on the card opens the trip; **Ukončiť** ends the card
   - [ ] battery use is acceptable
 - [ ] Note anything wrong, with the time it happened.
+
+New in build 5 (#416, the new look):
+- [ ] Widget: the new card, in light and dark mode, also on a day with no trip saved.
+- [ ] Live card on the lock screen: light card in light mode, dark card in dark mode, text readable in both.
+- [ ] First recording only: the **Pred prvou túrou** screen appears before the location prompt and explains it. The location (and Health) prompts show the new texts. It doesn't come back on the second recording.
 
 ## Shipping to the App Store (after the test walks)
 
