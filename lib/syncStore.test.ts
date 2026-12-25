@@ -259,7 +259,7 @@ describe("anything new? (review A62)", () => {
     // A quiet sync reads the version before the items: a write landing in between leaves it behind.
     const quiet = await store.syncAccount(acc, { plans: [{ key: "a", at: 1 }] }, NOW);
     await store.syncAccount(acc, { plans: [plan("b", 2)] }, NOW);
-    expect((await store.checkAccount(acc, quiet.rev)).same).toBe(false);
+    expect((await store.checkAccount(acc, quiet.rev ?? 0)).same).toBe(false);
   });
 
   it("answers same until something is written, and a quiet sync keeps the version", async () => {
