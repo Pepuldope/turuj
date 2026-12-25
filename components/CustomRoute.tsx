@@ -258,6 +258,7 @@ export function CustomRoute({
     if (next === step) return;
     setDir(STEPS.indexOf(next) > STEPS.indexOf(step) ? "next" : "back");
     setStepNow(next);
+    setMapH(null);
     // A new step starts at its top: the window on a phone, the column on a computer.
     const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     if (window.matchMedia("(min-width: 1024px)").matches) colRef.current?.scrollTo({ top: 0, behavior: smooth });
@@ -279,6 +280,7 @@ export function CustomRoute({
   const boxRef = useRef<HTMLDivElement>(null);
   /** The path map as loaded: its closure rules name its own edges (lib/customClosures.ts crossedRules). */
   const rawRef = useRef<PathData | null>(null);
+  const grewAt = useRef(0);
   const mapRef = useRef<MlMap | null>(null);
   const [mapReady, setMapReady] = useState(false);
 
@@ -384,6 +386,8 @@ export function CustomRoute({
   }, [planner, starts, slug]);
   const startNode = useMemo(() => (planner && start ? planner.nearest(start.x, start.y) : -1), [planner, start]);
 
+  // The route on screen when the points last changed: the next one keeps to it where it can (Peter, 24 Dec 2026).
+  const [prevEdges, setPrevEdges] = useState<Set<number> | null>(null);
   const walk: Walk | null = useMemo(() => {
     if (!planner || startNode < 0 || !vias.length) return null;
     planner.setPark(startNode);
@@ -391,21 +395,22 @@ export function CustomRoute({
     const nodes = vias.filter((v) => v.pt === undefined || !planner.closedAt(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y)).map((v) => v.node);
     if (!nodes.length) return null;
     if (inOrder) return planner.walk(nodes, closed);
-    return closed ? planner.loop(nodes) : planner.oneWay(nodes);
-  }, [planner, startNode, vias, closed, inOrder]);
+    return closed ? planner.loop(nodes, null, prevEdges ?? undefined) : planner.oneWay(nodes);
+  }, [planner, startNode, vias, closed, inOrder, prevEdges]);
 
   const change = useCallback(
     (next: Via[], nextClosed = closed) => {
       setHist((h) => [...h, { vias, closed }]);
+      setPrevEdges(walk?.edges ?? null);
       setVias(next);
       setClosed(nextClosed);
       setSaved(false);
     },
-    [vias, closed],
+    [vias, closed, walk],
   );
 
   const choose = (m: Mode, i: number) => {
-    if (i >= 4) setMoreStarts(true);
+    if (i >= 3) setMoreStarts(true);
     setPick((p) => ({ ...p, [m]: i }));
     setSaved(false);
   };
@@ -490,7 +495,25 @@ export function CustomRoute({
         hideBasePois(m);
         for (const pair of pins) for (const p of pair) if (p && !m.hasImage(p.name)) m.addImage(p.name, p.img, { pixelRatio: 2 });
         const empty = { type: "FeatureCollection" as const, features: [] };
-        for (const id of ["cr-route", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
+        for (const id of ["cr-route", "cr-circle", "cr-marked", "cr-vias", "cr-starts", "cr-goal"]) m.addSource(id, { type: "geojson", data: empty });
+        // A small white chevron for the way round (Peter, 24 Dec 2026: subtle arrows on the round part).
+        if (!m.hasImage("cr-arrow")) {
+          const cv = document.createElement("canvas");
+          cv.width = cv.height = 24;
+          const g = cv.getContext("2d");
+          if (g) {
+            g.strokeStyle = "#ffffff";
+            g.lineWidth = 3;
+            g.lineCap = "round";
+            g.lineJoin = "round";
+            g.beginPath();
+            g.moveTo(8, 6);
+            g.lineTo(15, 12);
+            g.lineTo(8, 18);
+            g.stroke();
+            m.addImage("cr-arrow", g.getImageData(0, 0, 24, 24), { pixelRatio: 2 });
+          }
+        }
         // Places merge into "N+" bubbles when zoomed out (Peter, 22 Dec: bigger dots, grouped when far).
         m.addSource("cr-pts", { type: "geojson", data: empty, cluster: true, clusterRadius: 16, clusterMaxZoom: 13 });
         // Lesser-known places: shown once zoomed in close (and always round a picked place, in cr-pts).
@@ -510,6 +533,13 @@ export function CustomRoute({
         });
         m.addLayer({ id: "cr-route-case", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 9 } });
         m.addLayer({ id: "cr-route", type: "line", source: "cr-route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": INK, "line-width": 5 } });
+        m.addLayer({
+          id: "cr-arrows",
+          type: "symbol",
+          source: "cr-circle",
+          layout: { "symbol-placement": "line", "symbol-spacing": 90, "icon-image": "cr-arrow", "icon-size": 1.1, "icon-allow-overlap": true, "icon-rotation-alignment": "map" },
+          paint: { "icon-opacity": 0.85 },
+        });
         // Where the route follows a marked trail, the sign: white with the trail's colour, as painted on the trees.
         m.addLayer({ id: "cr-marked-white", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 7 } });
         m.addLayer({ id: "cr-marked", type: "line", source: "cr-marked", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 4 } });
@@ -591,7 +621,8 @@ export function CustomRoute({
           layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true },
           paint: { "text-color": "#ffffff" },
         });
-        m.on("click", (e) => tapRef.current(e));
+        // The touch that grew the phone map only grows it: it adds no point (Peter, 24 Dec 2026).
+        m.on("click", (e) => Date.now() - grewAt.current > 700 && tapRef.current(e));
         // Paths too: a tap on one adds a point there.
         for (const l of ["cr-pt", "cr-minor", "cr-via", "cr-start", "cr-group", "cr-paths", "cr-route"]) {
           m.on("mouseenter", l, () => m && (m.getCanvas().style.cursor = "pointer"));
@@ -618,6 +649,13 @@ export function CustomRoute({
     const onRoute = step !== "start";
     set("cr-goal", [{ type: "Feature", properties: { n: name }, geometry: { type: "Point", coordinates: [goal.lon, goal.lat] } }]);
     set("cr-route", onRoute && walk ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: walk.line.map(([x, y]) => ll(x, y)) } }] : []);
+    // Arrows only on the round part of a loop (a stem out and back has no one direction).
+    set(
+      "cr-circle",
+      onRoute && walk && closed && walk.circle[1] - walk.circle[0] > 1
+        ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: walk.line.slice(walk.circle[0], walk.circle[1] + 1).map(([x, y]) => ll(x, y)) } }]
+        : [],
+    );
     set(
       "cr-marked",
       onRoute && walk
@@ -656,7 +694,7 @@ export function CustomRoute({
         .filter(({ i }) => !onRoute || i === picked[mode])
         .map(({ s, i }) => ({ type: "Feature", properties: { i, on: i === picked[mode] ? 1 : 0, bus: mode === "bus" ? 1 : 0 }, geometry: { type: "Point", coordinates: ll(s.x, s.y) } })),
     );
-  }, [walk, vias, step, mode, starts, picked, planner, mapReady, name, goal.lat, goal.lon, inOrder]);
+  }, [walk, vias, step, mode, starts, picked, planner, mapReady, name, goal.lat, goal.lon, inOrder, closed]);
 
   // The overview frames the whole route.
   useEffect(() => {
@@ -878,6 +916,54 @@ export function CustomRoute({
   const footRef = useRef<HTMLDivElement>(null);
   const colRef = useRef<HTMLDivElement>(null);
   const [headH, setHeadH] = useState(96);
+  // The phone map grows like the trip's phone steps (Peter, 24 Dec 2026): a touch on it makes it big, the tab under it
+  // drags it or snaps it back, and a swipe off the map while it is big puts it back first. null = its resting height.
+  const [mapH, setMapH] = useState<number | null>(null);
+  const [mapDrag, setMapDrag] = useState(false);
+  const mapBase = () => Math.max(220, Math.min(340, Math.round(window.innerWidth * 0.6)));
+  const mapMax = () => {
+    const seen = window.visualViewport?.height ?? window.innerHeight;
+    const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar")) || 0;
+    const foot = footRef.current?.offsetHeight ?? 84;
+    return Math.max(mapBase(), seen - top - headH - foot - 72);
+  };
+  const mapOpen = mapH !== null && mapH > 0;
+  const growMap = () => {
+    if (wide() || mapOpen) return;
+    grewAt.current = Date.now();
+    setMapH(mapMax());
+  };
+  const tabDrag = useRef<{ y: number; from: number; moved: boolean } | null>(null);
+  // While the map is big the page holds still; a swipe or a wheel off the map puts the map back.
+  useEffect(() => {
+    if (!mapOpen) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    let y0: number | null = null;
+    const off = (t: EventTarget | null) => !(t instanceof Element && t.closest("[data-cr-map]"));
+    const start = (e: TouchEvent) => {
+      y0 = off(e.target) ? e.touches[0].clientY : null;
+    };
+    const move = (e: TouchEvent) => {
+      if (y0 !== null && Math.abs(e.touches[0].clientY - y0) > 8) {
+        y0 = null;
+        setMapH(null);
+      }
+    };
+    const wheel = (e: WheelEvent) => {
+      if (off(e.target)) setMapH(null);
+    };
+    window.addEventListener("touchstart", start, { passive: true });
+    window.addEventListener("touchmove", move, { passive: true });
+    window.addEventListener("wheel", wheel, { passive: true });
+    return () => {
+      root.style.overflow = prev;
+      window.removeEventListener("touchstart", start);
+      window.removeEventListener("touchmove", move);
+      window.removeEventListener("wheel", wheel);
+    };
+  }, [mapOpen]);
   // Heights of the step bar and the bottom bar, so the map sits under one and the list ends above the other.
   useEffect(() => {
     const measure = () => {
@@ -968,7 +1054,9 @@ export function CustomRoute({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked[mode]]);
 
-  const shownStarts = moreStarts ? starts[mode] : starts[mode].slice(0, 4);
+  const allStarts = starts[mode].map((s, i) => [s, i] as const);
+  // The three nearest, plus the picked one if it is further (Peter, 24 Dec 2026), then "show more" for all of them.
+  const shownStarts = moreStarts ? allStarts : allStarts.filter(([, i]) => i < 3 || i === picked[mode]);
   const hiddenStarts = starts[mode].length - shownStarts.length;
   const startIcon = (m: Mode, size: number) => (
     <span aria-hidden className="grid shrink-0 place-items-center rounded-full text-white" style={{ background: m === "bus" ? BUS_GREEN : CAR_BLUE, width: size, height: size }}>
@@ -1115,12 +1203,12 @@ export function CustomRoute({
     // Rough time at a distance: the walk's minutes spread over its length.
     const minAt = (d: number) => Math.round(((walk.min * d) / total) / 5) * 5;
     const picks = new Set(vias.map((v) => v.pt));
-    const timeline = routeOrder.map((k) => {
+    const timeline = routeOrder.map((k, n) => {
       const v = vias[k];
       const p = v.pt !== undefined ? planner.d.pts[v.pt] : undefined;
       const [x, y] = p ? [p.x, p.y] : planner.d.nodes[v.node];
       const d = along(x, y).d;
-      return { name: p ? p.n : t("Bod na chodníku"), k: p ? (KIND_COLOUR[p.k] ? p.k : "zaujimavost") : null, min: minAt(d), d };
+      return { name: p ? p.n : t("Bod {n} na chodníku", { n: n + 1 }), k: p ? (KIND_COLOUR[p.k] ? p.k : "zaujimavost") : null, min: minAt(d), d };
     });
     const NEAR_KINDS = new Set(["jedlo", "pramen", "voda", "besiedka", "vyhliadka", "vrchol"]);
     const near = planner.d.pts
@@ -1307,6 +1395,7 @@ export function CustomRoute({
   };
 
   const body = (
+        <>
         <div key={step} ref={bodyRef} data-dir={dir} className="cr-step order-3 lg:order-none flex flex-1 flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:pb-0">
           <h1 className="text-2xl font-extrabold">{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</h1>
 
@@ -1345,7 +1434,7 @@ export function CustomRoute({
               </div>
               <span className="text-xs font-bold tracking-wide text-[var(--muted)] uppercase">{mode === "car" ? t("Vyberte parkovisko") : t("Vyberte zastávku")}</span>
               <ul className="flex flex-col gap-2" role="radiogroup" aria-label={mode === "car" ? t("Vyberte parkovisko") : t("Vyberte zastávku")}>
-                {shownStarts.map((s, i) => (
+                {shownStarts.map(([s, i]) => (
                   <li key={i} data-cr-row={i}>
                     <button
                       type="button"
@@ -1380,7 +1469,7 @@ export function CustomRoute({
                   </span>
                 </button>
               )}
-              {moreStarts && starts[mode].length > 4 && (
+              {moreStarts && starts[mode].length > 3 && (
                 <button type="button" onClick={() => setMoreStarts(false)} className="min-h-11 text-sm font-bold text-[var(--muted)]">
                   {t("Zobraziť len najbližšie")}
                 </button>
@@ -1460,7 +1549,7 @@ export function CustomRoute({
                             {n + 1}
                           </span>
                           <span className="flex min-w-0 flex-1 flex-col">
-                            <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod na chodníku")}</span>
+                            <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod {n} na chodníku", { n: n + 1 })}</span>
                             {p && <span className="text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
                           </span>
                           {routeOrder.length > 1 && (
@@ -1567,15 +1656,18 @@ export function CustomRoute({
             overview()
           )}
 
-          {/* Späť and Ďalej always in reach: fixed at the bottom on a phone, at the foot of the column on a computer. */}
-          <div ref={footRef} className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:sticky lg:inset-x-auto lg:bottom-0 lg:-mx-4 lg:mt-auto lg:px-4 lg:pb-3">
-            <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false ? "opacity-100" : "opacity-0"}`}>
+        </div>
+          {/* Späť and Ďalej always in reach: fixed at the bottom on a phone, at the foot of the column on a computer.
+              Outside the sliding step (Peter, 24 Dec 2026): inside it, the slide's transform pinned the bar to the step,
+              so on a phone it sat at the end of the list and the "more below" pill only showed there. */}
+          <div ref={footRef} className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--background)] px-4 pt-2.5 pb-[max(12px,calc(env(safe-area-inset-bottom)-10px))] lg:sticky lg:inset-x-auto lg:bottom-0 lg:mt-auto lg:px-4 lg:pb-3">
+            <div className={`pointer-events-none absolute inset-x-0 bottom-full flex h-14 items-end justify-center bg-gradient-to-t from-[var(--background)] to-transparent pb-2 transition-opacity duration-300 ${more !== false && !mapOpen ? "opacity-100" : "opacity-0"}`}>
               <button
                 type="button"
                 tabIndex={more !== false ? 0 : -1}
                 aria-hidden={more === false}
                 onClick={scrollOn}
-                className={`flex h-9 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-3 pl-4 text-[14px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false ? "pointer-events-auto" : ""}`}
+                className={`flex h-9 cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] pr-3 pl-4 text-[14px] font-bold text-[var(--accent-contrast)] shadow-[0_3px_10px_rgba(0,0,0,.45)] ${more !== false && !mapOpen ? "pointer-events-auto" : ""}`}
               >
                 {step === "done" ? t("Viac nižšie") : moreLabel(more || 0, t)}
                 <span className="scroll-hint rotate-90">
@@ -1628,7 +1720,7 @@ export function CustomRoute({
               )}
             </div>
           </div>
-        </div>
+        </>
   );
   // A step's card head on a computer, like the trip plan's steps: number (a tick when done), name, what was picked.
   return (
@@ -1641,7 +1733,7 @@ export function CustomRoute({
           and its parts stack round the map by their order. */}
       <div ref={colRef} role="main" className="contents lg:order-1 lg:flex lg:w-[var(--plan-col-w,500px)] lg:shrink-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain lg:border-r lg:border-[var(--border)] lg:bg-[var(--background)]">
       {/* Step bar, like the trip's phone steps (7A): names on a line that fills as you go, the current step a wide pill. */}
-      <header ref={headRef} className="order-1 sticky top-[var(--topbar,0px)] z-20 border-b border-[var(--border)] bg-[var(--background)] px-3 pt-2 pb-2.5 lg:order-none lg:top-0">
+      <header ref={headRef} className="order-1 sticky top-[var(--topbar,0px)] z-20 border-b border-[var(--border)] bg-[var(--background)] px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-2.5 lg:order-none lg:top-0">
         {/* Like the trip's step pages (desktop and phone alike, Peter 23 Dec 2026): a round button back to the trip, its name beside it. */}
         <div className="flex items-center gap-2.5">
           <LangLink
@@ -1688,9 +1780,15 @@ export function CustomRoute({
 
       {/* The map: held under the step bar on a phone (0.6 of the width), the whole right side on a computer. */}
       <div
-        className="order-2 sticky z-10 h-[min(60vw,340px)] min-h-[220px] border-b border-[var(--border)] bg-[var(--segment-bg)] lg:relative lg:top-auto! lg:h-auto lg:min-h-0 lg:flex-1 lg:border-0"
+        data-cr-map
+        className="order-2 sticky z-10 flex flex-col border-b border-[var(--border)] bg-[var(--background)] lg:relative lg:top-auto! lg:flex-1 lg:border-0"
         style={{ top: `calc(var(--topbar, 0px) + ${headH}px)` }}
       >
+        <div
+          onPointerDownCapture={growMap}
+          className={`relative h-[min(60vw,340px)] min-h-[220px] bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
+          style={mapOpen ? { height: `${mapH}px` } : undefined}
+        >
         <div ref={boxRef} className="h-full w-full" />
         {!planner && !failed && <p className="absolute inset-0 grid place-items-center text-sm text-[var(--muted)]">{t("Načítavam mapu chodníkov…")}</p>}
         {failed && <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm">{t("Mapu chodníkov sa nepodarilo načítať.")}</p>}
@@ -1704,6 +1802,54 @@ export function CustomRoute({
             </button>
           </div>
         )}
+        </div>
+        {/* The pull tab, as on the trip's phone steps: drag the map bigger or smaller; let go past a quarter of the way and
+            it snaps; a tap flips it. */}
+        <button
+          type="button"
+          aria-label={t("Zväčšiť alebo zmenšiť mapu")}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            tabDrag.current = { y: e.clientY, from: mapH ?? mapBase(), moved: false };
+          }}
+          onPointerMove={(e) => {
+            const d = tabDrag.current;
+            if (!d) return;
+            const dy = e.clientY - d.y;
+            if (Math.abs(dy) > 5) d.moved = true;
+            if (d.moved) {
+              setMapDrag(true);
+              setMapH(Math.max(mapBase(), Math.min(mapMax(), d.from + dy)));
+            }
+          }}
+          onPointerUp={() => {
+            const d = tabDrag.current;
+            tabDrag.current = null;
+            setMapDrag(false);
+            if (!d) return;
+            const lo = mapBase();
+            const hi = mapMax();
+            const span = hi - lo;
+            const now = mapH ?? lo;
+            const wasOpen = d.from > lo + span / 2;
+            const open = !d.moved ? !wasOpen : wasOpen ? now > hi - span * 0.25 : now > lo + span * 0.25;
+            setMapH(open ? hi : null);
+          }}
+          onPointerCancel={() => {
+            tabDrag.current = null;
+            setMapDrag(false);
+            setMapH(null);
+          }}
+          className="flex w-full cursor-grab touch-none flex-col items-stretch gap-1.5 bg-[var(--background)] px-4 pt-2 pb-1.5 select-none lg:hidden"
+        >
+          <span aria-hidden className="h-[5px] w-11 self-center rounded-full bg-[var(--muted)] opacity-60" />
+          {mapOpen && (
+            <span className="flex items-baseline justify-between gap-2.5">
+              <b className="text-[17px] font-extrabold">{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</b>
+              <span className="text-[13px] font-bold whitespace-nowrap text-[var(--accent)]">{t("Potiahnite hore")} ⌃</span>
+            </span>
+          )}
+        </button>
       </div>
 
     </div>
