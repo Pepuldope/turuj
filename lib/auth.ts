@@ -231,13 +231,23 @@ export async function accountFor(email: string, google?: { sub: string; name: st
 
 export type CodeAsk = "ok" | "wait" | "no-db";
 
-/** Stores a new code for the email; "wait" when one went out less than a minute ago. */
-export async function newLoginCode(email: string, code: string): Promise<CodeAsk> {
+/** "wait" when a code went out to this email less than a minute ago; nothing is stored. */
+export async function codeTooSoon(email: string): Promise<CodeAsk> {
   const d = await accountDb();
   if (!d) return "no-db";
-  const now = Date.now();
   const prev = await d.prepare(`SELECT sent FROM login_code WHERE email = ?`).bind(email).first<{ sent: number }>();
-  if (prev && now - prev.sent < CODE_GAP_S * 1000) return "wait";
+  return prev && Date.now() - prev.sent < CODE_GAP_S * 1000 ? "wait" : "ok";
+}
+
+/**
+ * Stores a new code for the email; "wait" when one went out less than a minute ago. Call it only once the
+ * mail is sure to go out (lib/dayBudget.ts spendMail): a new code replaces the one already in the inbox.
+ */
+export async function newLoginCode(email: string, code: string): Promise<CodeAsk> {
+  const soon = await codeTooSoon(email);
+  if (soon !== "ok") return soon;
+  const d = (await accountDb())!;
+  const now = Date.now();
   await d.batch([
     d
       .prepare(`INSERT OR REPLACE INTO login_code (email, code, expires, sent, tries) VALUES (?, ?, ?, ?, 0)`)
@@ -245,6 +255,13 @@ export async function newLoginCode(email: string, code: string): Promise<CodeAsk
     d.prepare(`DELETE FROM login_code WHERE expires < ?`).bind(now),
   ]);
   return "ok";
+}
+
+/** Drops this exact code again (its mail could not be sent), so no valid code exists that nobody received. */
+export async function dropLoginCode(email: string, code: string): Promise<void> {
+  const d = await accountDb();
+  if (!d) return;
+  await d.prepare(`DELETE FROM login_code WHERE email = ? AND code = ?`).bind(email, await sha256(`${email}:${code}`)).run();
 }
 
 export type CodeCheck = "ok" | "wrong" | "expired";
@@ -279,7 +296,9 @@ export function safeNext(raw: string | null | undefined): string {
     const base = "https://turuj.invalid";
     const u = new URL(raw, base);
     if (u.origin !== base) return "/";
-    return (u.pathname + u.search + u.hash).slice(0, 300);
+    const out = (u.pathname + u.search + u.hash).slice(0, 300);
+    // "/.//example.com" parses to the path "//example.com", which a browser reads as another site (review, Dec 2026).
+    return out.startsWith("//") ? "/" : out;
   } catch {
     return "/";
   }

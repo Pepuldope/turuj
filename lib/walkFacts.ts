@@ -31,17 +31,40 @@ interface TrailNumbers {
 
 /** Where the walk starts: a parking (walk_m) or a stop (distance_m), with its join to the trail. */
 export interface WalkStart {
-  join: Pick<TrailJoin, "walk_m" | "skip_out" | "skip_back" | "skip_m" | "skip_ascent_m"> | null;
+  join: Pick<TrailJoin, "walk_m" | "skip_out" | "skip_back" | "skip_m" | "skip_ascent_m" | "walk_cut"> | null;
   /** Straight line to the trail start, metres. */
   walk_m?: number;
   distance_m?: number;
+  /** The walk on real paths, when routing stored one (lib/data.ts cutWalk: up to where it joins). */
+  walk?: { m: number; min: number } | null;
+}
+
+/**
+ * The walk from the parking or stop to the trail, one way. The straight line (approachMin) is only a guess:
+ * when the real path is stored and leads to where the walk starts (no join, or a join found on that path),
+ * the longer of the two counts (outside review, Dec 2026: Pustý hrad by bus counted 5 min for a 35 min walk).
+ */
+function approachOf(from: WalkStart | null): { min: number; m: number } {
+  if (!from) return { min: 0, m: 0 };
+  const join = from.join ?? null;
+  const m = join?.walk_m ?? from.walk_m ?? from.distance_m ?? 0;
+  const straight = approachMin(m);
+  const walk = from.walk;
+  // A join found by the straight line elsewhere on the trail doesn't follow the stored path.
+  const pathLeadsThere = walk && (!join || join.walk_cut !== undefined);
+  if (!pathLeadsThere || walk.m < 150) return { min: straight, m };
+  return { min: Math.max(straight, Math.ceil(walk.min / 5 - 1e-9) * 5), m: Math.max(m, walk.m) };
+}
+
+/** Minutes from the parking or stop to the trail, one way (as walkFacts counts them). */
+export function approachFor(from: WalkStart | null): number {
+  return approachOf(from).min;
 }
 
 export function walkFacts(trail: TrailNumbers, from: WalkStart | null): WalkFacts {
   const join = from?.join ?? null;
   const skip = join && join.skip_m > 0 ? join : null;
-  const approachM = from ? (join?.walk_m ?? from.walk_m ?? from.distance_m ?? 0) : 0;
-  const approach = approachMin(approachM);
+  const { min: approach, m: approachM } = approachOf(from);
   return {
     min: joinedMinutes(trail.duration_min, skip) + 2 * approach,
     // Under 150 m the walk to the trail is part of getting ready, in metres as in minutes.

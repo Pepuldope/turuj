@@ -249,7 +249,8 @@ self.addEventListener("fetch", (event) => {
           const timer = new Promise((resolve) => setTimeout(() => resolve(null), NAV_WAIT_MS));
           try {
             const res = await Promise.race([net, timer]);
-            if (res && res.status < 500) return res;
+            // A 429 (the free plan's daily requests used up) is no better than a 5xx: the saved copy wins (review, Dec 2026).
+            if (res && res.status < 500 && res.status !== 429) return res;
           } catch {
             // Offline: the copy below.
           }

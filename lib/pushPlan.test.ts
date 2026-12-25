@@ -10,7 +10,7 @@ vi.mock("@/lib/webPush", () => ({
 vi.mock("@/lib/met", () => ({ fetchForecast: vi.fn(async () => null) }));
 vi.mock("@/lib/eve", async (orig) => ({ ...(await orig<typeof import("@/lib/eve")>()), eveMessage: () => ({ title: "t", body: "b", url: "/", tag: "x" }) }));
 
-import { CALLS_PER_RUN, MAX_SENDS_PER_RUN, sendDue, vapidKeys } from "./pushPlan";
+import { CALLS_PER_RUN, MAX_SENDS_PER_RUN, MAX_TRIPS_PER_PHONE, planReminders, sendDue, vapidKeys } from "./pushPlan";
 import { sendPush } from "@/lib/webPush";
 
 interface DatabaseSync {
@@ -97,5 +97,29 @@ describe("sendDue", () => {
     for (let i = 0; i < 60; i++) await add(db, i, NOW - 40 * 60_000);
     await add(db, 99, NOW - 1000);
     expect(await sendDue(db, NOW)).toEqual({ sent: 1, dropped: 60 });
+  });
+
+  it("40 subscriptions the push service refuses for good don't hold back a real 'turn back' (review, Dec 2026)", async () => {
+    const { db, sqlite } = d1();
+    for (let i = 0; i < 40; i++) await add(db, i, NOW - 2000, "turn");
+    await add(db, 999, NOW - 1000, "turn");
+    vi.mocked(sendPush).mockClear();
+    vi.mocked(sendPush).mockImplementation(async (sub) => (sub.endpoint.endsWith("/999") ? "ok" : "gone"));
+    let sent = 0;
+    for (let run = 0; run < 2; run++) sent += (await sendDue(db, NOW + run * 300_000)).sent;
+    vi.mocked(sendPush).mockImplementation(async () => "ok");
+    expect(sent).toBe(1);
+    expect(left(sqlite)).toBe(0);
+  });
+});
+
+describe("planReminders", () => {
+  it("takes reminders for at most MAX_TRIPS_PER_PHONE trips per phone, and always re-plans one it has", async () => {
+    const { db } = d1();
+    const sub = { endpoint: "https://fcm.googleapis.com/fcm/send/p", keys: { p256dh: "a", auth: "b" } };
+    const item = [{ kind: "turn" as const, at: NOW + 3600_000 }];
+    for (let i = 0; i < MAX_TRIPS_PER_PHONE; i++) expect(await planReminders(db, sub, `trip-${i}`, "x", item, "sk", NOW)).toBe(1);
+    expect(await planReminders(db, sub, "one-more", "x", item, "sk", NOW)).toBe(0);
+    expect(await planReminders(db, sub, "trip-0", "x", item, "sk", NOW)).toBe(1);
   });
 });

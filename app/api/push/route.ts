@@ -5,7 +5,7 @@ import type { PlanItem, ReminderKind } from "@/lib/pushPlan";
 import { eveAtFor } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
 import { OTHER_SITE, TOO_MANY, declaredTooBig, fromOtherSite, overCallLimit } from "@/lib/routeGuard";
-import { isPushEndpoint, sendPush, vapidPublicKey } from "@/lib/webPush";
+import { isPushEndpoint, pushKeysLookRight, sendPush, vapidPublicKey } from "@/lib/webPush";
 import type { PushSub } from "@/lib/webPush";
 
 // Reminders during a walk (lib/pushPlan.ts). GET: the key the browser subscribes with.
@@ -28,6 +28,7 @@ function subOf(v: unknown): PushSub | null {
   if (!s || typeof s.endpoint !== "string" || !isPushEndpoint(s.endpoint)) return null;
   if (typeof s.keys?.p256dh !== "string" || typeof s.keys?.auth !== "string") return null;
   if (s.keys.p256dh.length > 200 || s.keys.auth.length > 100 || s.endpoint.length > 1000) return null;
+  if (!pushKeysLookRight(s.keys)) return null;
   return { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } };
 }
 

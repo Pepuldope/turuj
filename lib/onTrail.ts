@@ -186,24 +186,28 @@ export interface Timing {
   late: boolean;
 }
 
-/** The clock for a position: `walkMin` is the whole walk at this group's pace (kids included). */
-export function timing(pos: OnTrail, walkMin: number, now: Date, sunset: Date | null): Timing {
-  const leftMin = Math.max(0, Math.round(walkMin * (1 - pos.doneShare)));
+/**
+ * The clock for a position: `walkMin` is the whole walk at this group's pace (kids included), `backMin`
+ * the walk from the end of the trail back to the car or stop at that pace (outside review, Dec 2026: without
+ * it "be at the goal by" got the group back to the trail's end, not to the car, Veľký Manín after sunset).
+ */
+export function timing(pos: OnTrail, walkMin: number, now: Date, sunset: Date | null, backMin = 0): Timing {
+  const leftMin = Math.max(0, Math.round(walkMin * (1 - pos.doneShare))) + backMin;
   const finish = new Date(now.getTime() + leftMin * 60000);
   // The same SAFE_MARGIN_MIN as the plan page (outside review A6, 6 Dec 2026: without it the hiker
   // reached the end of the trail at the minute of sunset), the way back rounded up, the time rounded down to 5 min.
   const latestAtGoal =
     sunset && !pos.pastGoal
-      ? new Date(Math.floor((sunset.getTime() - (SAFE_MARGIN_MIN + Math.ceil(walkMin * pos.goalToEndShare)) * 60000) / 300000) * 300000)
+      ? new Date(Math.floor((sunset.getTime() - (SAFE_MARGIN_MIN + Math.ceil(walkMin * pos.goalToEndShare) + backMin) * 60000) / 300000) * 300000)
       : null;
-  const inMin = (share: number) => new Date(now.getTime() + Math.round(walkMin * share) * 60000);
+  const inMin = (share: number, extra = 0) => new Date(now.getTime() + (Math.round(walkMin * share) + extra) * 60000);
   const out = !pos.pastGoal && pos.turnShare !== null;
   return {
     leftMin,
     finish,
     atGoal: out ? inMin(pos.toGoalShare) : null,
     latestAtGoal,
-    backIfTurned: out ? inMin(pos.turnShare!) : null,
+    backIfTurned: out ? inMin(pos.turnShare!, backMin) : null,
     late: !!sunset && finish > sunset,
   };
 }

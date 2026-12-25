@@ -833,7 +833,8 @@ export function KedyBody(p: KedyProps) {
           closed: (iso) => activeClosures(p.closures ?? [], iso).length > 0,
         })
       : [];
-  const bestDay = tiles.find((x) => x.best && !x.selected);
+  // Only a day where the same start still keeps the safety margin of light is offered as the one-tap way out (review, Dec 2026).
+  const bestDay = tiles.find((x) => x.best && !x.selected && x.inLight);
   const warnings = kedyWarnings(p, t, lang, cards, plan && bestDay ? { kind: "day", date: bestDay.iso, start: clock(startTime(plan)) } : null);
   // The hours of the scale with their forecast; the row, the bar's wet parts and the card all read from it.
   const strip =
