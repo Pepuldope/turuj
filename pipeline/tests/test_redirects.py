@@ -45,3 +45,19 @@ def test_routes_never_published_still_go_to_their_place():
     assert parents["jankova-skala-ceresnova-ina-cesta"] == "jankova-skala"
     t = redirects.update({}, {}, {"jankova-skala", "other"}, {}, parents=parents)
     assert t == {"jankova-skala-ceresnova": "jankova-skala", "jankova-skala-ceresnova-ina-cesta": "jankova-skala"}
+
+
+def test_a_redirect_to_another_spot_is_temporary_and_stays_so():
+    # Outside review, Dec 2026: a retired place sent on through its parent or a rename landed elsewhere for good.
+    prev = {"old-place": None, "old-route": "kept-place"}
+    live = {"far-place", "kept-place"}
+    where = {"old-place": (49.0, 19.0), "old-route": (49.2, 19.2)}
+    mains = {"far-place": (49.1, 19.1), "kept-place": (49.2, 19.2)}
+    near = set()
+    t = redirects.update({}, prev, live, {"old-place": "far-place"}, where, mains, near=near)
+    assert t == {"old-place": "far-place", "old-route": "kept-place"}
+    assert near == {"old-place"}
+    # Next week the old page is no longer in last week's list: the redirect stays temporary.
+    again = set(near)
+    redirects.update(t, {}, live, {}, {}, mains, near=again)
+    assert again == {"old-place"}
