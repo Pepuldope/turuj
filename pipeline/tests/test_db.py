@@ -214,3 +214,22 @@ def test_a_database_without_trip_json_gets_all_of_it_and_the_fingerprint_follows
     before = db.fingerprint(db.data_body(rows))
     rows["trip_json"][0] = rows["trip_json"][0][:2] + ("changed",)
     assert db.fingerprint(db.data_body(rows)) != before
+
+
+def test_an_incremental_load_cut_off_after_its_first_part_is_not_followed_by_a_full_one():
+    # Outside review, Dec 2026: the version row goes first, so a cut-off load used to leave no schema hash.
+    rows, version = db.build_rows()
+    con = sqlite3.connect(":memory:")
+    con.executescript(db.TRIP_JSON_SCHEMA + db.LOAD_STATE_SCHEMA)
+    con.executescript(db.full_sql(rows, version))
+    new = {t: list(r) for t, r in rows.items()}
+    new["trip"][0] = new["trip"][0][:2] + ("Nový názov",) + new["trip"][0][3:-1] + ("changed",)
+    sql, _ = db.incremental_sql(new, version, _have(con))
+    # Cut off right after its first statement.
+    con.executescript(sql.split("\n", 1)[0])
+    assert con.execute("SELECT COUNT(*) FROM data_version").fetchone()[0] == 0
+    again, _ = db.incremental_sql(new, version, _have(con))
+    assert again is not None
+    # A full load cut off at its start must be done in full again.
+    con.executescript(db.full_sql(rows, version).split("DROP TABLE IF EXISTS data_version;")[0])
+    assert db.incremental_sql(new, version, _have(con))[0] is None

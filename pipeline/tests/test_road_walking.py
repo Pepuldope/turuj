@@ -59,3 +59,9 @@ def test_a_road_marked_safe_for_walkers_is_no_danger():
     assert road_class(W(highway="tertiary", tags={"foot=designated"})) == "sidewalk"
     assert road_class(W(highway="tertiary", tags={"maxspeed=30"})) == "sidewalk"
     assert road_class(W(highway="tertiary", tags={"maxspeed=50"})) == "tertiary"
+
+
+def test_safe_road_tags_survive_loading():
+    # Outside review, Dec 2026: foot and maxspeed were dropped on load, so the "confirmed safe road" rule never ran.
+    from pipeline.osm import WATCH_TAGS
+    assert {"foot", "maxspeed"} <= WATCH_TAGS

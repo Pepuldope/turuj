@@ -37,7 +37,9 @@ KST_COLOURS = {"red": "red", "blue": "blue", "green": "green", "yellow": "yellow
 NO_ACCESS = {"no", "private"}
 FOOT_OK = {"yes", "designated", "permissive"}
 # way tags kept for rule selectors (way_tags in fee-rules.json and closure-rules.json)
-WATCH_TAGS = {"highway", "ladder", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee",
+# "foot" and "maxspeed": road_class's "confirmed safe road" rule reads them (outside review, Dec 2026: they were dropped
+# on load, so the rule never worked).
+WATCH_TAGS = {"highway", "ladder", "foot", "maxspeed", "oneway", "oneway:foot", "via_ferrata_scale", "access", "fee",
               "access:conditional", "foot:conditional", "surface", "tracktype", "motor_vehicle", "vehicle",
               "motorcar", "sidewalk", "sidewalk:both", "sidewalk:left", "sidewalk:right", "footway"}
 SIDEWALK = {"both", "left", "right", "yes"}
