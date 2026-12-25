@@ -45,6 +45,7 @@ export function EveReminder({
   onAsked,
   rows = false,
   noLater = false,
+  planSaved,
 }: {
   trip: SavedTrip;
   plan: DayPlan | null;
@@ -61,6 +62,11 @@ export function EveReminder({
   rows?: boolean;
   /** In the sheet after saving: no "Teraz nie", the sheet's own "Hotovo" closes it. */
   noLater?: boolean;
+  /**
+   * The plan on the page is the saved one. False while it shows unsaved changes: the reminder is not written again
+   * from them (outside review, Dec 2026: trying another time rewrote the reminder of the saved plan).
+   */
+  planSaved?: boolean;
 }) {
   const t = useT();
   const lang = useLang();
@@ -126,7 +132,7 @@ export function EveReminder({
   // First time on a device that already allowed notifications: on by default. Later changes of the plan are sent again.
   useEffect(() => {
     const key = planKey(trip);
-    if (!canRemind || !job || trip.eve === false || sentFor.get(key) === jobKey) return;
+    if (!canRemind || !job || planSaved === false || trip.eve === false || sentFor.get(key) === jobKey) return;
     const send = () => {
       sentFor.set(key, jobKey);
       register().then(
@@ -154,7 +160,7 @@ export function EveReminder({
     }
     send();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [can, jobKey, trip.eve]);
+  }, [can, jobKey, trip.eve, planSaved]);
 
   // Moved to a day whose evening before has passed: the old day's reminder must not come.
   const key = planKey(trip);

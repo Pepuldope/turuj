@@ -1318,6 +1318,7 @@ export const EN: Record<string, string> = {
   ", búrky okolo {time}": ", thunderstorms around {time}",
   "Vyrazte najneskôr o {time}.": "Leave by {time} at the latest.",
   "Pozor: trasa je zatvorená do {date}.": "Careful: the trail is closed until {date}.",
+  "Pozor: trasa je zatvorená do odvolania.": "Careful: the trail is closed until further notice.",
   "Ak bude pršať, pozrite si iný výlet v okolí.": "If it rains, have a look at another trip nearby.",
   "Pozrite si plán a počasie na stránke výletu.": "Check the plan and the weather on the trip page.",
   "Pripomenúť večer pred výletom": "Remind me the evening before",

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { Reveal } from "@/components/Reveal";
-import { dayMonthOf, inYearlyRange, pluralClass, todayMonthDay } from "@/lib/closedToday";
+import { closedOn, dayMonthOf, pluralClass, todayIsoDate } from "@/lib/closedToday";
+import type { ClosedRange } from "@/lib/closedToday";
 import { tr } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 import { Nums } from "@/components/Nums";
@@ -20,9 +21,11 @@ export interface NearbyItem {
   meta: string;
   /** The yearly closure chip text ("zatvorené 1. 11.–31. 5."), when a rule covers the trip. */
   chip: string | null;
-  /** The yearly rule as "MM-DD". */
+  /** The yearly rule as "MM-DD" (for "do 31. 5."); null for a one-off closure. */
   from: string | null;
   to: string | null;
+  /** Every closure of the trip (lib/closedToday.ts closedOn): yearly as "MM-DD", one-off as "YYYY-MM-DD". */
+  ranges?: ClosedRange[] | null;
 }
 
 /** How many not-closed neighbours show before "Zobraziť ďalšie …" (Peter, 17 Nov, C183: was 7). */
@@ -31,8 +34,8 @@ const SHOWN = 4;
 const CARD = "rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)]";
 
 const noop = () => () => {};
-/** Today's "MM-DD" in the browser; null on the server and while hydrating, so the built HTML never depends on the date. */
-const useToday = () => useSyncExternalStore(noop, () => todayMonthDay(), () => null);
+/** Today's "YYYY-MM-DD" in the browser; null on the server and while hydrating, so the built HTML never depends on the date. */
+const useToday = () => useSyncExternalStore(noop, () => todayIsoDate(), () => null);
 
 function Card({ item, hidden, animate }: { item: NearbyItem; hidden?: boolean; animate?: boolean }) {
   return (
@@ -84,7 +87,7 @@ export function NearbyList({ lang, items }: { lang: Lang; items: NearbyItem[] })
     setToggled(true);
     setAllState(next);
   };
-  const closedNow = (i: NearbyItem) => today !== null && i.from !== null && i.to !== null && inYearlyRange(i.from, i.to, today);
+  const closedNow = (i: NearbyItem) => today !== null && closedOn(i.ranges ?? (i.from !== null && i.to !== null ? [{ from: i.from, to: i.to }] : null), today);
   const open = items.filter((i) => !closedNow(i));
   const closed = items.filter(closedNow);
   const ends = new Set(closed.map((i) => i.to));

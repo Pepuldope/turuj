@@ -30,6 +30,8 @@ export interface Walk {
   /** Index of the goal in points. */
   goal: number;
   loop: boolean;
+  /** A loop walked the other way round (its own walking order and times). */
+  reverse?: Walk;
 }
 
 function metres(a: LatLng, b: LatLng): number {
@@ -43,7 +45,19 @@ export function buildWalk(trip: WalkTrip): Walk | null {
   const loop = trip.route === "okruh";
   const segColour: (MarkColour | null)[] = path.map(() => null);
   for (const r of cleanRuns(path, trip.marking_runs)) for (let i = r.from; i < r.to && i < path.length; i++) segColour[i] = r.colour;
+  const walk = walkOf(path, segColour, loop, trip.turnaround_index);
+  if (loop) {
+    // The same loop walked the other way round (outside review, Dec 2026: Morské oko walked backwards said
+    // "8 min left" after 6 % of the way). Segment i of the reversed path is segment n-2-i of the stored one.
+    const n = path.length;
+    const back = walkOf([...path].reverse(), segColour.slice(0, n - 1).reverse(), true, n - 1 - trip.turnaround_index);
+    walk.reverse = back;
+    back.reverse = walk;
+  }
+  return walk;
+}
 
+function walkOf(path: WalkTrip["path"], segColour: (MarkColour | null)[], loop: boolean, turnaround: number): Walk {
   let last = path.find((p) => p[2] !== null)?.[2] ?? 0;
   const ele = path.map((p) => (last = p[2] ?? last));
   // Stored one way: a there-and-back walk comes back the same way, reversed.
@@ -60,7 +74,7 @@ export function buildWalk(trip: WalkTrip): Walk | null {
     h.push(h[k - 1] + stepHours(d, ele[b] - ele[a]));
     colour.push(segColour[Math.min(a, b)]);
   }
-  const goal = loop ? Math.min(Math.max(trip.turnaround_index, 0), path.length - 1) : path.length - 1;
+  const goal = loop ? Math.min(Math.max(turnaround, 0), path.length - 1) : path.length - 1;
   return { points, m, h, colour, goal, loop };
 }
 
@@ -96,11 +110,49 @@ export interface OnTrail {
 /** A spot `fraction` along segment k, as one number. */
 const interp = (arr: number[], k: number, t: number) => arr[k] + (arr[Math.min(k + 1, arr.length - 1)] - arr[k]) * t;
 
+/** A loop jump this much longer along the route than the straight line from the last spot means the other way round. */
+const JUMP_MIN_M = 300;
+
+/** Where on the route a position is (`at` as locate gives it). */
+function spotAt(walk: Walk, at: number): { point: LatLng; m: number } {
+  const k = Math.min(Math.floor(at), walk.points.length - 2);
+  const t = Math.min(1, at - k);
+  const a = walk.points[k];
+  const b = walk.points[k + 1];
+  return { point: { lat: a.lat + t * (b.lat - a.lat), lon: a.lon + t * (b.lon - a.lon) }, m: interp(walk.m, k, t) };
+}
+
 /**
  * Where a fix lies on the walk. `prevAt` is where the last fix was (null for the first one):
  * a there-and-back walk passes every spot twice, and the stretch next in walking order wins.
+ * On a loop the group may walk it the other way round: a negative `prevAt`/`memo`/`at` (-(at + 1))
+ * means a position on `walk.reverse`. A fix that would leap far ahead along the loop while it moved
+ * only a little from the last spot turns the direction round.
  */
 export function locate(walk: Walk, fix: LatLng, prevAt: number | null): OnTrail {
+  if (!walk.loop || !walk.reverse || prevAt === null) return locateOn(walk, fix, prevAt);
+  const backwards = prevAt < 0;
+  const on = backwards ? walk.reverse : walk;
+  const was = backwards ? -prevAt - 1 : prevAt;
+  const here = locateOn(on, fix, was);
+  const from = spotAt(on, was);
+  const jumpM = here.doneM - from.m;
+  if (jumpM > JUMP_MIN_M && jumpM > 3 * metres(from.point, fix) + JUMP_MIN_M / 2) {
+    // Turn round: the same spot on the loop the other way, measured from the other end.
+    const other = backwards ? walk : walk.reverse;
+    const n = on.points.length - 1;
+    const flipped = locateOn(other, fix, Math.max(0, n - was - 1));
+    return backwards ? flipped : encodeBack(flipped);
+  }
+  return backwards ? encodeBack(here) : here;
+}
+
+/** A position on the reversed loop, as locate hands it out. */
+function encodeBack(p: OnTrail): OnTrail {
+  return { ...p, at: -p.at - 1, memo: -p.memo - 1 };
+}
+
+function locateOn(walk: Walk, fix: LatLng, prevAt: number | null): OnTrail {
   const kx = 111320 * Math.cos((fix.lat * Math.PI) / 180);
   const ky = 110540;
   const xy = (q: LatLng) => [(q.lon - fix.lon) * kx, (q.lat - fix.lat) * ky];

@@ -44,6 +44,11 @@ export function pickedAnchor(): number | null {
   return justPickedRoute() ? picked!.top : null;
 }
 
+/** A route was picked and its page is not on screen yet. */
+export function routeLoading(): boolean {
+  return picked !== null && !picked.landed && justPickedRoute();
+}
+
 /** True for a moment after a route pick: the new page opens the way the old one was left. */
 export function justPickedRoute(): boolean {
   return picked !== null && Date.now() - picked.at < STAY_MS;

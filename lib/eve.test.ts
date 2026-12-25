@@ -53,6 +53,9 @@ describe("evening reminder text", () => {
 
   it("states a known closure with its end date, and says nothing about closures without data", () => {
     expect(eveMessage({ ...job, closedUntil: ["2026-11-30"] }, null).body).toContain("Pozor: trasa je zatvorená do 30. 11. 2026.");
+    // Until further notice is stored as 9999-12-31 (review, Dec 2026).
+    expect(eveMessage({ ...job, closedUntil: ["9999-12-31"] }, null).body).toContain("Pozor: trasa je zatvorená do odvolania.");
+    expect(eveMessage({ ...job, lang: "en", closedUntil: ["9999-12-31"] }, null).body).toContain("until further notice");
     expect(eveMessage(job, forecast("fair_day")).body).not.toMatch(/zatvoren|otvoren/);
   });
 

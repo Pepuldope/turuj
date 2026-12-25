@@ -4,7 +4,7 @@ import type { D1Like } from "@/lib/d1";
 // has hard daily caps shared by everything: 100,000 row writes and 100 emails. Per-minute limiters
 // (lib/routeGuard.ts) slow one visitor down, but a script, or one signed-in account, could still spend a
 // whole day's cap in minutes and switch off sign-in, sync and reminders for everyone until midnight UTC.
-// So the costly things are also counted per UTC day, per scope ("mail:all", "mail:to:<email>", "sync:<account>").
+// So the costly things are also counted per UTC day, per scope ("mail:all", "mail:to:<hash of the email>", "sync:<account>").
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS day_budget (day TEXT NOT NULL, scope TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, scope)) WITHOUT ROWID`;
 const ready = new WeakMap<D1Like, Promise<unknown>>();
@@ -75,6 +75,35 @@ export async function takeOne(d: D1Like, scope: string, cap: number, now = Date.
   return (await takeBudget(d, scope, 1, cap, now)) === 1;
 }
 
+const salts = new Map<string, string>();
+
+/** Today's random key for the counters that name a person: one row of the day (scope "salt"), gone with the day. */
+async function daySalt(d: D1Like, day: string): Promise<string> {
+  const known = salts.get(day);
+  if (known) return known;
+  await table(d);
+  const fresh = Array.from(crypto.getRandomValues(new Uint16Array(3))).reduce((a, b) => a * 65536 + b, 0);
+  // Whoever writes first wins; everybody then reads the same key.
+  await d.prepare(`INSERT OR IGNORE INTO day_budget (day, scope, n) VALUES (?1, 'salt', ?2)`).bind(day, fresh).run();
+  const row = await d.prepare(`SELECT n FROM day_budget WHERE day = ?1 AND scope = 'salt'`).bind(day).first<{ n: number }>();
+  const salt = String(row?.n ?? fresh);
+  salts.clear();
+  salts.set(day, salt);
+  return salt;
+}
+
+/**
+ * A counter's scope for one person (an email or an IP address): a hash with today's random key, never the address itself
+ * (outside review, Dec 2026: addresses sat in plain text for up to a day, also after the account was deleted). The key
+ * goes with the day's rows, so after that a count can't be tied to anyone.
+ */
+export async function personScope(d: D1Like, kind: string, who: string, now = Date.now()): Promise<string> {
+  const day = utcDay(now);
+  const salt = await daySalt(d, day);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}|${who.trim().toLowerCase()}`));
+  return `${kind}:${Array.from(new Uint8Array(digest).slice(0, 12), (b) => b.toString(16).padStart(2, "0")).join("")}`;
+}
+
 /** Emails a day: the free plan sends 100; a few are kept back for other mail. */
 export const MAIL_ALL = 90;
 /** Codes to one address a day (a person who lost five codes can still use the password or Google). */
@@ -89,8 +118,8 @@ export const MAIL_FROM = 20;
  */
 export async function spendMail(d: D1Like | null, to: string, from: string, now = Date.now()): Promise<boolean> {
   if (!d) return true;
-  if (!(await takeOne(d, `mail:to:${to}`, MAIL_TO, now))) return false;
-  if (!(await takeOne(d, `mail:from:${from}`, MAIL_FROM, now))) return false;
+  if (!(await takeOne(d, await personScope(d, "mail:to", to, now), MAIL_TO, now))) return false;
+  if (!(await takeOne(d, await personScope(d, "mail:from", from, now), MAIL_FROM, now))) return false;
   return takeOne(d, "mail:all", MAIL_ALL, now);
 }
 

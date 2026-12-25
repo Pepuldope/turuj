@@ -46,7 +46,7 @@ import { DayMapLegend } from "@/components/DayMapLegend";
 import { goalTime, trailColours } from "@/lib/dayClock";
 import { clockMin, walkPosition } from "@/lib/lunch";
 import { usePublishDay } from "@/lib/usePublishDay";
-import { useTripAccess } from "@/components/TripAccess";
+import { useFootPick, useTripAccess } from "@/components/TripAccess";
 import { useTripWeather } from "@/components/WeatherBlock";
 import { StopOptions, TransitHandoff, TransitLegs } from "@/components/TransitBlock";
 import { TravelSwitch } from "@/components/TravelSwitch";
@@ -132,7 +132,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   const { today, update, withKids } = useTripSettings();
   const t = useT();
   const lang = useLang();
-  const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, pickStop, stopChoice, stopTotals, stopsPending, setWalking, custom } = useTripAccess();
+  const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, pickStop, stopChoice, stopTotals, stopsPending, setWalking, custom, choice, stopPick: stopPicked } = useTripAccess();
   // A custom route's own closure rules (saved with it) count with the trip's, so a plan for a later day still warns.
   const dayClosures = useMemo(() => {
     const extra = (custom?.closures ?? []).filter((c) => !closures.some((o) => o.id === c.id));
@@ -166,7 +166,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   // One plan for the whole page: saving and sharing use the same train times the sun dial shows.
   // A start this close to the trail can go on foot (Peter, 2026-10-22): Pešo next to Autom and Bus/vlak.
   const walkThere = start && trailStart ? walkThereMinutes(haversineM(start, trailStart)) : null;
-  const [onFootChoice, setOnFoot] = useState(false);
+  const [onFootChoice, setOnFoot] = useFootPick(trip.slug);
   const walking = onFootChoice && walkThere !== null;
   // The map, the parking card and the navigation follow: on foot there's no parking or stop to show.
   useEffect(() => setWalking(walking), [walking, setWalking]);
@@ -313,6 +313,12 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
       bbox: { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } },
     };
   }, [custom, trip.name]);
+  // Only what the day goes by: the car park by car, the stop by bus or train.
+  const stayOwn = goalStay.changed ? goalStay.min : null;
+  const access = useMemo(
+    () => ({ parking: walking || transit ? 0 : choice, stop: transit ? stopPicked : null, walking, stay: stayOwn }),
+    [walking, transit, choice, stopPicked, stayOwn]
+  );
   const saving = useTripSave({
     slug: trip.slug,
     place,
@@ -327,6 +333,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
     custom,
     closures: dayClosures,
     weather,
+    access,
   });
 
   // A shared link opens the sender's day, kids pace and parking or stop (once, then it's ours to change).

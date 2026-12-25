@@ -6,7 +6,10 @@ import type { SavedTrip } from "@/lib/savedTrips";
 export const PLAN_CARD_ID = "vas-plan";
 /** A saved plan opens on its summary, Váš deň (phone step pages; on a computer the page scrolls there), not on the
  * trip's info page before step 1 (Peter, 22 Dec 2026). */
-export const PLAN_RESULT_HASH = "#vas-den";
+export const PLAN_RESULT_HASH = "#otvorit-den";
+/** The hash such links had before (outside review, Dec 2026: "#vas-den" is also the summary's element id, so the
+ * browser scrolled the long page there before it became a step page). Old links in the app still open the summary. */
+export const PLAN_RESULT_HASH_OLD = "#vas-den";
 
 type Plan = Pick<SavedTrip, "date" | "time" | "savedAt" | "doneAt">;
 

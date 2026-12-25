@@ -12,10 +12,10 @@ import type { ReactNode } from "react";
 import type { BBox, Closure, LatLng } from "@/lib/types";
 import type { TripProfile } from "@/lib/tripProfile";
 import { makeOfflineCopy, pageBuildFiles } from "@/lib/offlineCopy";
-import { newPlanKey, planKey, useSavedTrips } from "@/lib/savedTrips";
+import { newPlanKey, planKey, sameAccess, useSavedTrips } from "@/lib/savedTrips";
 import { openedPlanKey } from "@/lib/openPlan";
 import { nextPlan } from "@/lib/nextPlan";
-import type { SavedTrail, SavedTrip } from "@/lib/savedTrips";
+import type { SavedAccess, SavedTrail, SavedTrip } from "@/lib/savedTrips";
 import { useInstalled, useIosBrowser } from "@/lib/installApp";
 import { APP_STORE_URL } from "@/lib/appStore";
 import { useTripSettings } from "@/lib/tripSettings";
@@ -37,6 +37,8 @@ import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 /** What saving a trip needs from its page. */
 interface SaveInput {
+  /** The car park or stop, "Pešo" and the own stay at the goal (put back on Otvoriť). */
+  access: SavedAccess;
   slug: string;
   /** The main trip's slug of the place, and the route as step 1 names it (the slug, or `<slug>/okruh` on the loop page); kept so a visit knows both. */
   place?: string;
@@ -99,7 +101,7 @@ const secondary =
  * Saving one trip, once per trip page: the page has two places to tap it (the save block at the end of the day card and,
  * on a friend's shared link, the box at the top; C91), and both show the same progress and result.
  */
-export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripPlan, profile, trail, custom = null, closures = [], weather = null }: SaveInput) {
+export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripPlan, profile, trail, custom = null, closures = [], weather = null, access }: SaveInput) {
   const { trips, save, patch, remove } = useSavedTrips();
   const { start } = useUserLocation();
   const { travel, today } = useTripSettings();
@@ -139,6 +141,7 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       (saved.start?.label ?? null) !== (start?.label ?? null) ||
       (saved.transit ?? false) !== transit ||
       (saved.withKids ?? false) !== withKids ||
+      !sameAccess(saved.access, access) ||
       saved.hikeMin !== hikeMin);
 
   // A saved plan saves its own changes while it is edited (C234, Peter 26 + 29 Nov 2026: "only if its already been saved
@@ -166,12 +169,13 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
         fixed: null,
         profile,
         stops,
+        access,
       });
       setAutoSaved(Date.now());
       track("plan_autosave", { trail: slug });
     }, 600);
     return () => window.clearTimeout(id);
-  }, [autoKey, time, start, driveMin, hikeMin, travel, transit, withKids, profile, stops, patch, slug]);
+  }, [autoKey, time, start, driveMin, hikeMin, travel, transit, withKids, profile, stops, access, patch, slug]);
   // The green box says "Zmena uložená" for a few seconds after a change was saved by itself.
   useEffect(() => {
     if (!autoSaved) return;
@@ -210,6 +214,7 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       sun,
       profile,
       stops,
+      access,
       trail,
       ...(custom ? { custom } : {}),
       gpx: custom ? null : gpxUrl,
@@ -257,6 +262,8 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
     changed: changed && editing !== savedKey,
     /** A change was just saved by itself (C234): the green box says so for a moment. */
     autoSaved: autoSaved > 0,
+    /** The page shows another plan than the saved one (also while a change waits to save itself): the reminder isn't rewritten from it. */
+    unsaved: changed || !sameStops,
     /** How many plans this route has (this day's included). */
     plans: own.length,
     closedDay,
@@ -455,7 +462,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
               </span>
               <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />
             </LangLink>
-            {!askEve && <EveReminder rows trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
+            {!askEve && <EveReminder planSaved={!saving.unsaved} rows trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
           </div>
           <p className="text-center text-[13px] text-[var(--muted)]">
             {t("Zmenili ste plány?")}{" "}
@@ -512,7 +519,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
       <Reveal open={!!saved && askEve && !sheet} className="roll-flex-gap" appear animate={touched}>
         {saved && (
           <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
-            <EveReminder ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
+            <EveReminder planSaved={!saving.unsaved} ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
           </div>
         )}
       </Reveal>
@@ -543,7 +550,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
               </div>
               {held.eve && (
                 <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
-                  <EveReminder ask noLater trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
+                  <EveReminder planSaved={!saving.unsaved} ask noLater trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
                 </div>
               )}
               {askHeard && <HeardFrom onDone={saving.doneAskHeard} />}
@@ -565,7 +572,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
 
       {!withButton && status !== "saving" && shareButton(true)}
 
-      {!paged && saved && status !== "saving" && !askEve && <EveReminder trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
+      {!paged && saved && status !== "saving" && !askEve && <EveReminder planSaved={!saving.unsaved} trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
     </div>
   );
 }
@@ -610,7 +617,7 @@ export function SharedSave({ saving, plan, sun, closures = [], where = null }: {
         </p>
         {saving.askEve === "shared" && (
           <div className="rounded-xl bg-[var(--card-bg)] p-3">
-            <EveReminder ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => saving.patch({ eve })} onAsked={saving.doneAskEve} />
+            <EveReminder planSaved={!saving.unsaved} ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => saving.patch({ eve })} onAsked={saving.doneAskEve} />
           </div>
         )}
       </div>

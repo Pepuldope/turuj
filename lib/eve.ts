@@ -102,7 +102,8 @@ export function eveMessage(job: EveJob, forecast: WeatherForecast | null): Messa
 
   if (job.closedUntil.length > 0) {
     const until = [...job.closedUntil].sort().at(-1)!;
-    lines.push(tr(lang, "Pozor: trasa je zatvorená do {date}.", { date: dateWords(until, lang) }));
+    // A closure until further notice is stored as 9999-12-31 (outside review, Dec 2026: "do 31. 12. 9999").
+    lines.push(until >= "9999" ? tr(lang, "Pozor: trasa je zatvorená do odvolania.") : tr(lang, "Pozor: trasa je zatvorená do {date}.", { date: dateWords(until, lang) }));
   }
 
   if (forecast && report) {

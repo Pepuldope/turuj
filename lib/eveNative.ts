@@ -7,6 +7,11 @@ import type { WeatherForecast } from "@/lib/weather";
 
 /** The phone keeps its own reminders, so in the app a trip can be far ahead; the forecast is added on a later visit. */
 export const EVE_NATIVE_AHEAD_MS = 370 * 24 * 3600_000;
+/**
+ * The phone shows the text as written, maybe days later: weather goes in only when the reminder comes within this
+ * time (outside review, Dec 2026: a forecast up to 9 days old read as tomorrow's weather). Later visits add it.
+ */
+export const EVE_WEATHER_FRESH_MS = 36 * 3600_000;
 /** A forecast that takes longer than this is not worth holding on for. */
 const FORECAST_WAIT_MS = 15_000;
 
@@ -30,7 +35,7 @@ export async function plantEveOnPhone(key: string, job: EveJob, at: number, fore
     return setNativeReminders(eveGroup(key), [{ kind: "eve", at, title: m.title, body: m.body, url: m.url }]);
   };
   const got = await set(null);
-  if (got === "planned") {
+  if (got === "planned" && at - Date.now() <= EVE_WEATHER_FRESH_MS) {
     void (async () => {
       try {
         const res = await fetch(forecastUrl, { signal: AbortSignal.timeout(FORECAST_WAIT_MS) });

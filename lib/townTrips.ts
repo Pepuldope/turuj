@@ -1,11 +1,13 @@
 import { getAllTrips, getCarWalks, getPhotos, getTownDrives } from "@/lib/tripFiles";
 import type { PlacePhoto } from "@/lib/tripFiles";
 import { haversineM } from "@/lib/geo";
-import { monthDayOf, todayMonthDay } from "@/lib/closedToday";
+import { monthDayOf, todayIsoDate, todayMonthDay } from "@/lib/closedToday";
+import type { ClosedRange } from "@/lib/closedToday";
 import { HOLIDAY_MIN_TILES, HOLIDAY_TILES, fitsHoliday, holidayLeaveBy, holidayShown, holidaySunset, holidayYear } from "@/lib/holidayBlock";
 import { wallClock } from "@/lib/zoned";
 import { closureRulesFor, getTowns } from "@/lib/trips";
-import { seasonDateIn } from "@/lib/closures";
+import { closureSpan } from "@/lib/closures";
+import type { Closure } from "@/lib/types";
 import type { Lang } from "@/lib/lang";
 import type { DestinationKind, Town, TripSummary } from "@/lib/tripSchema";
 
@@ -68,22 +70,31 @@ export interface TownTile {
   walkMin: number;
   kids: boolean;
   photo: PlacePhoto | null;
-  /** A yearly closure covers the trip: "1. 11. – 31. 5." (the page is built once, so the season, not today's state). */
+  /** A closure covers the trip: "1. 11. – 31. 5." or "od … do odvolania" (the page is built once, so the season, not today's state). */
   closedSeason: string | null;
-  /** The same yearly closure as "MM-DD" start and end, for the browser to compare with today's date. */
-  closedRange: { from: string; to: string } | null;
+  /** Every closure of the trip as dates, for the browser to compare with today's date (lib/closedToday.ts closedOn). */
+  closedRange: ClosedRange[] | null;
   /** Holiday block only: the latest time to leave the town, "13:40" (lib/holidayBlock.ts). */
   leaveBy?: string;
 }
 
-export function closedSeason(trip: TripSummary, lang: Lang = "sk"): string | null {
-  const rule = closureRulesFor(trip).find((r) => r.kind === "rocna");
-  return rule ? `${seasonDateIn(lang, rule.starts_on)}–${seasonDateIn(lang, rule.ends_on)}` : null;
+/** The rules a tile marks: every yearly one, and one-off ones not over by the day the page is built. */
+function tileRules(trip: TripSummary, now: Date) {
+  const today = todayIsoDate(now);
+  return closureRulesFor(trip).filter((r) => r.kind === "rocna" || r.ends_on >= today);
 }
 
-export function closedRange(trip: TripSummary): { from: string; to: string } | null {
-  const rule = closureRulesFor(trip).find((r) => r.kind === "rocna");
-  return rule ? { from: monthDayOf(rule.starts_on), to: monthDayOf(rule.ends_on) } : null;
+/** The pill's text: the first yearly rule ("1. 11.–31. 5."), else a one-off one ("od 1. 3. 2026 do odvolania"). */
+export function closedSeason(trip: TripSummary, lang: Lang = "sk", now: Date = new Date()): string | null {
+  const rules = tileRules(trip, now);
+  const rule = rules.find((r) => r.kind === "rocna") ?? rules[0];
+  return rule ? closureSpan(rule as unknown as Closure, lang) : null;
+}
+
+/** Every rule as dates the browser compares with today (lib/closedToday.ts closedOn). */
+export function closedRange(trip: TripSummary, now: Date = new Date()): ClosedRange[] | null {
+  const ranges = tileRules(trip, now).map((r) => (r.kind === "rocna" ? { from: monthDayOf(r.starts_on), to: monthDayOf(r.ends_on) } : { from: r.starts_on, to: r.ends_on }));
+  return ranges.length ? ranges : null;
 }
 
 export interface TownRow {

@@ -1,6 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getDb } from "@/lib/d1";
-import { takeOne } from "@/lib/dayBudget";
+import { personScope, takeOne } from "@/lib/dayBudget";
 
 // The routing APIs spend the free OpenRouteService quota (2,000 routes a day),
 // so a script asking for random places could use it up for everyone. Two cheap
@@ -105,7 +105,7 @@ async function overDay(req: Request, what: string, cap: number): Promise<boolean
   try {
     const db = await getDb();
     if (!db) return false;
-    return !(await takeOne(db, `${what}:${clientKey(req.headers.get("CF-Connecting-IP"))}`, cap));
+    return !(await takeOne(db, await personScope(db, what, clientKey(req.headers.get("CF-Connecting-IP"))), cap));
   } catch {
     return false;
   }
@@ -120,7 +120,7 @@ async function overDay(req: Request, what: string, cap: number): Promise<boolean
  */
 export async function overCallLimit(req: Request, use: "visit" | "event" | "review" | "vylety" | "feedback" | "push" | "auth"): Promise<boolean> {
   if (await overLimit(req, "COUNT_LIMIT", `${use}:`)) return true;
-  return ANON_WRITES.includes(use) && (await overCeiling());
+  return ANON_WRITES.includes(use) && (await overCeiling(use === "push" ? "push-writes" : "anon-writes"));
 }
 
 /** The uses that write a row without a signed-in account. */
@@ -129,13 +129,15 @@ const ANON_WRITES: string[] = ["visit", "event", "review", "feedback", "push"];
 /**
  * One ceiling over all anonymous writes together (WRITE_CEILING, one key for everybody): each use had
  * its own 60 a minute, so one address could write about 300 rows a minute and many addresses had no
- * limit at all (outside review A4). Normal traffic writes about 600 rows a day.
+ * limit at all (outside review A4). Normal traffic writes about 600 rows a day. Reminders have a ceiling of
+ * their own (outside review, Dec 2026: one address sending counters filled the shared one, and reminders
+ * stopped for everyone).
  */
-async function overCeiling(): Promise<boolean> {
+async function overCeiling(key: string): Promise<boolean> {
   const rl = await limiter("WRITE_CEILING");
   if (!rl) return false;
   try {
-    return !(await rl.limit({ key: "anon-writes" })).success;
+    return !(await rl.limit({ key })).success;
   } catch {
     return false;
   }

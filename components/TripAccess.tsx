@@ -12,6 +12,7 @@ import { useStopRides } from "@/lib/useStopRides";
 import { useUserLocation } from "@/lib/userLocation";
 import type { WalkFacts } from "@/lib/walkFacts";
 import type { LatLng, ParkingLot, TransitStop } from "@/lib/types";
+import type { SavedAccess } from "@/lib/savedTrips";
 import "@/lib/legacyStorage";
 import { useActiveCustom, type SavedRoute } from "@/lib/customSaved";
 
@@ -123,7 +124,29 @@ const Ctx = createContext<TripAccess>({
 // Picks are remembered per trip for this browser session (back and forth between pages).
 const PARKING_KEY = "turuj-parking";
 const STOP_KEY = "turuj-stop";
+const FOOT_KEY = "turuj-foot";
 const EVENT = "turuj-parking";
+
+/** Puts a saved plan's car park, stop and "Pešo" back for this trip (Otvoriť, Použiť znova). */
+export function putAccessBack(slug: string, access: Pick<SavedAccess, "parking" | "stop" | "walking">) {
+  const put = (key: string, v: number) => {
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ ...readAll(key), [slug]: v }));
+    } catch {
+      // Storage blocked: the page keeps its defaults.
+    }
+  };
+  put(PARKING_KEY, access.parking);
+  put(STOP_KEY, access.stop ?? -1);
+  put(FOOT_KEY, access.walking ? 1 : 0);
+  window.dispatchEvent(new Event(EVENT));
+}
+
+/** "Pešo" picked for this trip in this tab, and a setter (kept like the car park, so a saved plan can put it back). */
+export function useFootPick(slug: string): [boolean, (on: boolean) => void] {
+  const [n, pick] = usePick(FOOT_KEY, slug, 2);
+  return [n === 1, useCallback((on: boolean) => pick(on ? 1 : 0), [pick])];
+}
 
 function readAll(key: string): Record<string, number> {
   try {

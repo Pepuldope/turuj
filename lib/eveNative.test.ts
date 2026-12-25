@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { EveJob } from "@/lib/eve";
 import { cancelEveOnPhone, plantEveOnPhone } from "@/lib/eveNative";
 
@@ -14,7 +14,15 @@ function app() {
 const sets = (call: ReturnType<typeof app>) => call.mock.calls.filter(([cmd]) => cmd === "reminders.set");
 const settle = () => new Promise((r) => setTimeout(r, 20));
 
-afterEach(() => vi.unstubAllGlobals());
+// The reminder comes this evening: the forecast is fresh enough to go in.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(at - 2 * 3600_000);
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 describe("the evening reminder planned on the phone", () => {
   it("is planned before the forecast answers", async () => {
@@ -31,6 +39,17 @@ describe("the evening reminder planned on the phone", () => {
     await plantEveOnPhone("sitno", job, at, "/w");
     await settle();
     expect(sets(call)).toHaveLength(2);
+  });
+
+  it("leaves the weather out while the reminder is days away (review, Dec 2026)", async () => {
+    vi.setSystemTime(at - 5 * 24 * 3600_000);
+    const call = app();
+    const fetch = vi.fn(async () => ({ ok: true, json: async () => ({ steps: [0, 1, 2, 3, 4].map(hour) }) }));
+    vi.stubGlobal("fetch", fetch);
+    expect(await plantEveOnPhone("sitno", job, at, "/w")).toBe("planned");
+    await settle();
+    expect(sets(call)).toHaveLength(1);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("does not come back when it is cancelled while the forecast loads", async () => {

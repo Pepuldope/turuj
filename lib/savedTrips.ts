@@ -44,6 +44,8 @@ export interface SavedTrip {
   sun: LatLng;
   /** Height profile for the sun-arc picture; missing on trips saved before it existed. */
   profile?: TripProfile | null;
+  /** The car park or stop picked, "Pešo" and the own stay at the goal; put back on Otvoriť. Missing on trips saved before it existed. */
+  access?: SavedAccess;
   /** The stops the group added (only a saved trip keeps them); put back on Otvoriť. */
   stops?: TripStop[];
   savedAt: string;
@@ -69,6 +71,30 @@ export interface SavedTrip {
   offline: "ok" | "failed" | "pending" | "none";
   /** When the plan itself last changed on any device (ms); decides which copy wins in account sync. Missing on trips saved before sync existed (then savedAt counts). */
   changedAt?: number;
+}
+
+/**
+ * The choices on the access and goal steps that change the day (outside review, Dec 2026: without them a reopened plan
+ * fell back to the default car park, then offered "Uložiť zmeny", which overwrote the good plan).
+ */
+export interface SavedAccess {
+  /** Index into the trip's car parks (0 = our default). */
+  parking: number;
+  /** The stop picked, as an index in nearest-walk order; null = the default. */
+  stop: number | null;
+  /** "Pešo" from the start. */
+  walking: boolean;
+  /** Own minutes at the goal; null = the default for the place. */
+  stay: number | null;
+}
+
+/**
+ * The same choices? A plan saved before access existed doesn't know them: only its walking time tells (as before), so
+ * an older plan does not turn into "Uložiť zmeny" by itself.
+ */
+export function sameAccess(a: SavedAccess | undefined, b: SavedAccess): boolean {
+  if (!a) return true;
+  return a.parking === b.parking && a.stop === b.stop && a.walking === b.walking && a.stay === b.stay;
 }
 
 /** A plan's key: its own key, or the slug for a route's first plan (all plans saved before C235). */
@@ -271,6 +297,24 @@ export function keepStorageIfSaved() {
 }
 
 export const tripCacheName = (slug: string) => `turuj-trip-${slug}`;
+
+/** Plans with a reminder on this device that are gone, or now planned for another day or time. */
+export function eveToCancel(before: readonly SavedTrip[], after: readonly SavedTrip[]): string[] {
+  const next = new Map(after.map((t) => [planKey(t), t]));
+  return before
+    .filter((t) => t.eve === true)
+    .filter((t) => {
+      const n = next.get(planKey(t));
+      return !n || n.date !== t.date || n.time !== t.time || n.hikeMin !== t.hikeMin;
+    })
+    .map(planKey);
+}
+
+/** The routes whose offline copy can go: removed plan keys whose route has no plan left. */
+export function routesLeft(removedKeys: readonly string[], left: readonly SavedTrip[]): string[] {
+  const still = new Set(left.map((t) => t.slug));
+  return [...new Set(removedKeys.map(keySlug))].filter((slug) => !still.has(slug));
+}
 
 export function useSavedTrips() {
   const trips = useSyncExternalStore(subscribe, read, () => EMPTY);

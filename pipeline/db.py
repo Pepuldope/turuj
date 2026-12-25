@@ -264,6 +264,11 @@ SCHEMA_HASH = hashlib.sha256(SCHEMA.encode()).hexdigest()[:16]
 TRIP_JSON_SCHEMA = (
     "CREATE TABLE IF NOT EXISTS trip_json (slug TEXT PRIMARY KEY, body TEXT NOT NULL, hash TEXT NOT NULL) WITHOUT ROWID;"
 )
+# Which schema the trip tables were last loaded with, in full (outside review, Dec 2026): data_version goes first in
+# every load, so a load cut off half way left no schema hash and the next load was a full one too, about 58,800 rows;
+# with the retry that passed D1's free 100,000 a day. This row is never dropped; it is written at the end of a load
+# that went through and removed at the start of a full one (a half-done full load must be done again in full).
+LOAD_STATE_SCHEMA = "CREATE TABLE IF NOT EXISTS load_state (id INTEGER PRIMARY KEY CHECK (id = 1), schema_hash TEXT NOT NULL);"
 NOT_TRIP_FILES = {"index.json", "list.json"}  # same folder, but served as static files
 PIECE_BYTES = 30_000  # a body too big for one statement is written in pieces of about this size
 
@@ -456,7 +461,10 @@ def trip_json_sql(rows, have=None):
 
 def version_sql(version, fp):
     return inserts("data_version", ["id", "generated_at", "osm_data_at", "trips", "fingerprint", "schema_hash"],
-                   [(1, version["generated_at"], version["osm_data_at"], version["trips"], fp, SCHEMA_HASH)])
+                   [(1, version["generated_at"], version["osm_data_at"], version["trips"], fp, SCHEMA_HASH)]) + [
+        LOAD_STATE_SCHEMA,
+        f"INSERT INTO load_state (id, schema_hash) VALUES (1, {q(SCHEMA_HASH)}) ON CONFLICT(id) DO UPDATE SET schema_hash = excluded.schema_hash;",
+    ]
 
 
 def data_body(rows):
@@ -468,7 +476,7 @@ def data_body(rows):
 def full_sql(rows, version, have_trip_json=None):
     """Drop and refill every trip table (the first load, and after any schema change). trip_json is not
     dropped: only its changed rows are written (all of them when `have_trip_json` is unknown)."""
-    sql = [f"DROP TABLE IF EXISTS {t};" for t in TABLES]
+    sql = [LOAD_STATE_SCHEMA, "DELETE FROM load_state;"] + [f"DROP TABLE IF EXISTS {t};" for t in TABLES]
     sql.append(SCHEMA.strip())
     for t in ORDER:
         sql += inserts(t, COLUMNS[t], rows[t])
@@ -479,7 +487,8 @@ def full_sql(rows, version, have_trip_json=None):
 
 # What the loader asks the database before an incremental load (one result per statement).
 HAVE_QUERIES = [
-    "SELECT schema_hash FROM data_version WHERE id = 1",
+    # The version row, or the last whole load's (an incremental load cut off after it deleted the version row).
+    "SELECT COALESCE((SELECT schema_hash FROM data_version WHERE id = 1), (SELECT schema_hash FROM load_state WHERE id = 1)) AS schema_hash",
     "SELECT id, content_hash FROM trip",
     *[f"SELECT {','.join(COLUMNS[t])} FROM {t}" for t in SHARED],
     "SELECT slug, hash FROM trip_json",  # last; the table is made first (--trip-json-sql)
@@ -489,7 +498,7 @@ HAVE_QUERIES = [
 def have_from_results(results):
     """The database's state from the results of HAVE_QUERIES (wrangler d1 execute --json)."""
     rs = [r["results"] for r in results]
-    have = {"schema_hash": rs[0][0]["schema_hash"] if rs[0] else None, "trip": {r["id"]: r["content_hash"] for r in rs[1]}}
+    have = {"schema_hash": rs[0][0]["schema_hash"] if rs[0] and rs[0][0].get("schema_hash") else None, "trip": {r["id"]: r["content_hash"] for r in rs[1]}}
     for t, got in zip(SHARED, rs[2:]):
         have[t] = {r[KEY[t]]: tuple(r[c] for c in COLUMNS[t]) for r in got}
     have["trip_json"] = {r["slug"]: r["hash"] for r in rs[2 + len(SHARED)]}
@@ -618,12 +627,16 @@ def main(argv=None):
     ap.add_argument("--parts", type=Path, help="also write the load in parts here (part-001.sql, ...), run in order")
     ap.add_argument("--fingerprint", action="store_true", help="print only the data fingerprint")
     ap.add_argument("--trip-json-sql", action="store_true", help="print the statement that makes the trip_json table (run before --have-sql)")
+    ap.add_argument("--load-state-sql", action="store_true", help="print the statement that makes the load_state table (run before --have-sql)")
     ap.add_argument("--without-trip-json", action="store_true", help="leave the trips' own files (87 MB) out of the load, for tests of the other tables")
     ap.add_argument("--have-sql", action="store_true", help="print the queries whose JSON results --have reads")
     ap.add_argument("--have", type=Path, help="wrangler's JSON results of --have-sql: write only what changed")
     args = ap.parse_args(argv)
     if args.trip_json_sql:
         print(TRIP_JSON_SCHEMA)
+        return
+    if args.load_state_sql:
+        print(LOAD_STATE_SCHEMA)
         return
     if args.have_sql:
         print("; ".join(HAVE_QUERIES))
