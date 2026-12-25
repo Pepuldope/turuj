@@ -11,8 +11,7 @@ Written 24 Dec 2026. Once you've done a step, tick it here in a commit, or tell 
 | **Walk recording + Live Activity**: the walk is recorded with the phone locked, and the lock screen and Dynamic Island show the next trail sign ("o 650 m prejdite na zelenú značku"), the next stops, when to be at the goal and sunset | **On in TestFlight only** (`Bridge.walkTest`). Off in App Store installs until it has been tested on real walks |
 | **Apple Health**: a finished walk is saved as a hike | Prepared, stays off (`Bridge.healthOn = false`). Only the Apple account step below is needed now |
 
-Code: branch `claude/project-thread-m8bq63` (pull request #384 in Pepuldope/turuj). Once #384 is merged, the same code is on `main`.
-Version **1.1**, build **3** is already set in the project for every target.
+**Status 25 Dec 2026:** #384 is merged, so the code is on `main`. The app group and the widget's App ID are registered (section 1, except HealthKit). Build 3 was refused for a missing Health text; **1.1 (4)** has it and is the build for TestFlight, internal testers only. Next: section 4. The next upload needs build number **5** or higher, see "Upload to TestFlight" in [README.md](README.md).
 
 ## 1. Apple developer account (once, ~10 min)
 
@@ -26,7 +25,7 @@ Xcode's automatic signing can do steps 1 to 3 itself on the first build. Doing t
 
 ## 2. Build on a real iPhone first (~10 min)
 
-1. `git fetch && git switch claude/project-thread-m8bq63` (or `main` once #384 is merged), then open `ios/Turuj.xcodeproj`.
+1. `git switch main && git pull`, then open `ios/Turuj.xcodeproj`.
 2. Under **Signing & Capabilities**, check that both targets, **Turuj** and **TurujWidgets**, show team Webikon s.r.o. with no red errors.
 3. Plug in an iPhone, pick it at the top, and press **▶**. To test recording from Xcode, add `-walkTest` under **Product › Scheme › Edit Scheme › Run › Arguments**. TestFlight doesn't need it.
 4. Quick check: on the Home Screen, long-press, **+**, search "Túruj" and add the widget. It shows a saved trip. In the app, open **Moje výlety › Začať výlet › Spustiť záznam** and lock the phone. The Live Activity should appear.
@@ -35,10 +34,12 @@ Red errors: send their text or a screenshot to Peter.
 
 ## 3. Upload to TestFlight (~30 min, mostly waiting)
 
+The app shows the live turuj.sk, so the page side must be deployed before a build is tested: without it the widget stays empty and the Live Activity never starts.
+
 1. At the top of Xcode, set the destination to **Any iOS Device (arm64)**.
 2. **Product › Archive**. The Organizer window opens when it's done.
-3. **Distribute App › App Store Connect › Distribute**. This upload includes the widget extension.
-4. In App Store Connect, open the Túruj app, then **TestFlight**. Build **1.1 (3)** shows up after about 15 to 30 minutes of processing.
+3. **Distribute App › TestFlight Internal Only › Distribute**. This upload includes the widget extension.
+4. In App Store Connect, open the Túruj app, then **TestFlight**. The build shows up after about 15 to 30 minutes of processing.
 5. Under **Internal Testing**, add a group, add Peter as a tester, and add the build. Internal testers need no Apple beta review. Peter gets an e-mail and installs the build with the **TestFlight** app.
 
 **Don't send 1.1 for App Review from this build.** Recording is off for App Store installs, but `Info.plist` declares background location, and Apple rejects unused background modes (2.5.4). See "Shipping to the App Store" below.
