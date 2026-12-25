@@ -19,7 +19,7 @@ import { markSigns } from "@/lib/markSigns";
 import { NETWORK_ON } from "@/lib/trailNetwork";
 import { buildWalk, locate, timing, turnBack } from "@/lib/onTrail";
 import type { OnTrail } from "@/lib/onTrail";
-import { useSavedTrips, planKey } from "@/lib/savedTrips";
+import { backWalkMin, useSavedTrips, planKey } from "@/lib/savedTrips";
 import type { SavedTrail, SavedTrip } from "@/lib/savedTrips";
 import { getSunTimes } from "@/lib/sun";
 import type { MarkColour, TripDetail } from "@/lib/tripSchema";
@@ -278,7 +278,7 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
     const w = wallClock(now);
     // Sunset on the route, not where the phone is: 130 km away it was 10 min later (night test 23 Dec 2026). On the route they're the same.
     const sunset = getSunTimes(new Date(Date.UTC(w.y, w.mo - 1, w.d)), pos.snapped.lat, pos.snapped.lon)?.sunset ?? null;
-    const time = timing(pos, walkMin, now, sunset);
+    const time = timing(pos, walkMin, now, sunset, backWalkMin({ ...trip, trail: trail! }, hikeMinutes));
     const toGoal = Math.round(walkMin * pos.toGoalShare);
     // On the way there, past the latest time to be at the goal: say when they'd be back if they turned now.
     const tooLate = !!(time.atGoal && time.latestAtGoal && time.atGoal > time.latestAtGoal);

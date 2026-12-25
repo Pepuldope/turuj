@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closedRuleIds, unmappedTrailRules } from "@/lib/customClosures";
+import { closedRuleIds, unmappedTrailRules, crossedRules } from "@/lib/customClosures";
 import { getClosureRules } from "@/lib/trips";
 
 // Custom routes never use a closed stretch (outside review, Dec 2026): which rules close their stretches.
@@ -26,5 +26,20 @@ describe("custom route closures", () => {
     expect(shut.map((r) => r.id)).toEqual(["tanap-juranova-dolina"]);
     expect(closedRuleIds(shut, new Date("2026-12-24T09:00:00Z"))).toEqual(["tanap-juranova-dolina"]);
     expect(closedRuleIds(shut, new Date("2027-07-01T09:00:00Z"))).toEqual([]);
+  });
+});
+
+describe("crossedRules (review, Dec 2026)", () => {
+  // Two edges: 0 along y = 0 from x 0 to 200 (rule "a"), 1 along y = 500 (rule "b").
+  const raw = { nodes: [[0, 0], [200, 0], [0, 500], [200, 500]], edges: [[0, 1, 200, 0, [100, 0], 1], [2, 3, 200, 0, [], 0]], closures: { a: [0], b: [1] } };
+  it("names the rules whose stretch the walk follows, whatever their dates", () => {
+    const line: [number, number][] = [[0, 2], [60, 3], [120, 2], [190, 1], [200, 100], [200, 300]];
+    expect(crossedRules(raw, line)).toEqual(["a"]);
+  });
+  it("not a rule the walk only crosses at one point", () => {
+    expect(crossedRules(raw, [[100, 480], [100, 500], [100, 520]])).toEqual([]);
+  });
+  it("nothing without closures in the map", () => {
+    expect(crossedRules({ nodes: [], edges: [] }, [[0, 0]])).toEqual([]);
   });
 });

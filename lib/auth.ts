@@ -23,6 +23,8 @@ export interface Account {
   name: string | null;
   /** A team account: its browsers are left out of the visit counts (/statistiky). Only from currentAccount. */
   team?: boolean;
+  /** May see the numbers on /statistiky (Peter 24 Dec 2026: not public). Granted only by another such account. Only from currentAccount. */
+  stats?: boolean;
 }
 
 const SCHEMA = [
@@ -41,7 +43,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS account_rev (account TEXT PRIMARY KEY, rev INTEGER NOT NULL) WITHOUT ROWID`,
 ];
 // Columns added after the first tables; "duplicate column" on later runs is fine.
-const ADD = [`ALTER TABLE account ADD COLUMN pw TEXT`, `ALTER TABLE account ADD COLUMN pw_fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN pw_locked INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN team INTEGER NOT NULL DEFAULT 0`];
+const ADD = [`ALTER TABLE account ADD COLUMN pw TEXT`, `ALTER TABLE account ADD COLUMN pw_fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN pw_locked INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN team INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN stats INTEGER NOT NULL DEFAULT 0`];
 let ready: Promise<unknown> | null = null;
 
 /** The database with the account tables ready; the sync store shares it. */
@@ -105,10 +107,23 @@ export async function currentAccount(req: Request): Promise<Account | null> {
   const d = await accountDb();
   if (!d) return null;
   const row = await d
-    .prepare(`SELECT a.id, a.email, a.name, a.team FROM account_session s JOIN account a ON a.id = s.account WHERE s.token = ? AND s.expires > ?`)
+    .prepare(`SELECT a.id, a.email, a.name, a.team, a.stats FROM account_session s JOIN account a ON a.id = s.account WHERE s.token = ? AND s.expires > ?`)
     .bind(await sha256(token), Date.now())
-    .first<Omit<Account, "team"> & { team: number }>();
-  return row ? { ...row, team: row.team === 1 } : null;
+    .first<Omit<Account, "team" | "stats"> & { team: number; stats: number }>();
+  return row ? { ...row, team: row.team === 1, stats: row.stats === 1 } : null;
+}
+
+/**
+ * Lets the account with this email see /statistiky. Called only by an account that already may
+ * (app/api/auth/stats-access). False when no account has the email: it must sign in once first.
+ */
+export async function grantStats(email: string): Promise<boolean> {
+  const d = await accountDb();
+  if (!d) throw new Error("no database");
+  const row = await d.prepare(`SELECT id FROM account WHERE email = ?`).bind(email).first<{ id: string }>();
+  if (!row) return false;
+  await d.prepare(`UPDATE account SET stats = 1 WHERE id = ?`).bind(row.id).run();
+  return true;
 }
 
 /** Marks the account as a team one (or not): its browsers stop being counted, see /statistiky. */
@@ -216,13 +231,23 @@ export async function accountFor(email: string, google?: { sub: string; name: st
 
 export type CodeAsk = "ok" | "wait" | "no-db";
 
-/** Stores a new code for the email; "wait" when one went out less than a minute ago. */
-export async function newLoginCode(email: string, code: string): Promise<CodeAsk> {
+/** "wait" when a code went out to this email less than a minute ago; nothing is stored. */
+export async function codeTooSoon(email: string): Promise<CodeAsk> {
   const d = await accountDb();
   if (!d) return "no-db";
-  const now = Date.now();
   const prev = await d.prepare(`SELECT sent FROM login_code WHERE email = ?`).bind(email).first<{ sent: number }>();
-  if (prev && now - prev.sent < CODE_GAP_S * 1000) return "wait";
+  return prev && Date.now() - prev.sent < CODE_GAP_S * 1000 ? "wait" : "ok";
+}
+
+/**
+ * Stores a new code for the email; "wait" when one went out less than a minute ago. Call it only once the
+ * mail is sure to go out (lib/dayBudget.ts spendMail): a new code replaces the one already in the inbox.
+ */
+export async function newLoginCode(email: string, code: string): Promise<CodeAsk> {
+  const soon = await codeTooSoon(email);
+  if (soon !== "ok") return soon;
+  const d = (await accountDb())!;
+  const now = Date.now();
   await d.batch([
     d
       .prepare(`INSERT OR REPLACE INTO login_code (email, code, expires, sent, tries) VALUES (?, ?, ?, ?, 0)`)
@@ -230,6 +255,13 @@ export async function newLoginCode(email: string, code: string): Promise<CodeAsk
     d.prepare(`DELETE FROM login_code WHERE expires < ?`).bind(now),
   ]);
   return "ok";
+}
+
+/** Drops this exact code again (its mail could not be sent), so no valid code exists that nobody received. */
+export async function dropLoginCode(email: string, code: string): Promise<void> {
+  const d = await accountDb();
+  if (!d) return;
+  await d.prepare(`DELETE FROM login_code WHERE email = ? AND code = ?`).bind(email, await sha256(`${email}:${code}`)).run();
 }
 
 export type CodeCheck = "ok" | "wrong" | "expired";
@@ -264,7 +296,9 @@ export function safeNext(raw: string | null | undefined): string {
     const base = "https://turuj.invalid";
     const u = new URL(raw, base);
     if (u.origin !== base) return "/";
-    return (u.pathname + u.search + u.hash).slice(0, 300);
+    const out = (u.pathname + u.search + u.hash).slice(0, 300);
+    // "/.//example.com" parses to the path "//example.com", which a browser reads as another site (review, Dec 2026).
+    return out.startsWith("//") ? "/" : out;
   } catch {
     return "/";
   }

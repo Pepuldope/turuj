@@ -65,6 +65,10 @@ export interface Walk {
   uses: Map<number, number>;
   round: number;
   again: number;
+  /** A loop's stem: metres walked out from the car and back the same way before and after the circle (a "pinhead"). */
+  stem: number;
+  /** Where the circle starts and ends in `line` (the whole line when there is no stem), for direction arrows. */
+  circle: [number, number];
   /** Times the walk crosses or touches itself (a figure 8's waist). */
   cross: number;
   /** Metres on marked T4-T5 trails (chains) and on steps or ladders, for a one-line note on the page. */
@@ -89,6 +93,10 @@ const TRIES = 50;
 /** Maps bigger than this many nodes (after splitting) get fewer bent tries, so a tap stays under ~1 s on a phone. */
 const TRIES_NODES = 6000;
 const MIN_TRIES = 15;
+/** A pinhead is chosen over a loop that is at most this many minutes shorter. */
+const PIN_SLACK_MIN = 10;
+/** ...and only when the stretch walked both ways is at least this share of the walk. */
+const PIN_STEM_SHARE = 0.2;
 
 /** A binary min-heap of (cost, node) in typed arrays: the route maker runs hundreds of searches a pick (phone time). */
 class Heap {
@@ -435,24 +443,33 @@ export class PathPlanner {
   }
 
   /** Walk from the car park through the nodes in this order (closed: back to the car park). */
-  walk(order: number[], closed: boolean, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false, keep?: Set<number>): Walk | null {
+  walk(order: number[], closed: boolean, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false, keep?: Set<number>, hub = -1): Walk | null {
     const D = this.d;
-    const seq = [this.park, ...order, ...(closed && order.length ? [this.park] : [])];
+    // A pinhead (closed walks only): car park to the hub, the circle from the hub, and the same way back.
+    const stemmed = closed && hub >= 0 && hub !== this.park;
+    const seq = stemmed ? [hub, ...order, hub] : [this.park, ...order, ...(closed && order.length ? [this.park] : [])];
     const used = new Set<number>();
     const uses = new Map<number, number>();
     this.used.fill(0);
     const line: [number, number][] = [];
     const marked: Walk["marked"] = [];
-    const nodes = [seq[0]];
+    const nodes = [this.park];
     const trail: Record<number, number> = {};
-    const profile: [number, number][] = [[0, D.nodes[seq[0]][2]]];
+    const profile: [number, number][] = [[0, D.nodes[this.park][2]]];
     let len = 0;
     let up = 0;
     let alpine = 0;
     let stepsM = 0;
-    let last = D.nodes[seq[0]][2];
+    let last = D.nodes[this.park][2];
     let runEnd = -1;
     let all: [number, number, number][] = [];
+    let stem: [number, number, number][] = [];
+    if (stemmed) {
+      const s0 = this.route(this.park, hub, avoid, 1, soft);
+      if (!s0) return null;
+      stem = s0;
+      for (const st of stem) this.used[st[2]] = 1;
+    }
     for (let i = 0; i < seq.length - 1; i++) {
       const steps = this.route(seq[i], seq[i + 1], avoid, fresh, soft);
       if (!steps) return null;
@@ -462,6 +479,7 @@ export class PathPlanner {
     // Only the picked points must stay on the walk (bends added to shape a loop may go).
     all = this.unhook(all, keep ?? new Set(seq));
     if (this.polish) all = this.straighten(all, keep ?? new Set(seq));
+    if (stemmed) all = [...stem, ...all, ...stem.slice().reverse().map(([a, b, k]) => [b, a, k] as [number, number, number])];
     {
       const steps = all;
       for (const [from, to, k] of steps) {
@@ -505,6 +523,8 @@ export class PathPlanner {
       uses,
       round: 0,
       again: 0,
+      stem: 0,
+      circle: [0, Math.max(0, line.length - 1)],
       cross: 0,
       alpine: Math.round(alpine),
       steps: Math.round(stepsM),
@@ -515,7 +535,21 @@ export class PathPlanner {
 
   /** Round (area against a circle of the same length: a figure 8's lobes cancel out), not walked twice, not beside itself. */
   private judge(w: Walk) {
-    const L = w.line;
+    const all = w.line;
+    // Pinhead (Peter, 24 Dec 2026): a loop may go out from the car and back on the same path, then circle in the good
+    // area. The stem is the start walked again, in reverse, at the end; roundness is judged on the circle alone.
+    let stem = 0;
+    let a = 0;
+    let b = all.length - 1;
+    const isLoop = all.length > 2 && Math.hypot(all[0][0] - all[b][0], all[0][1] - all[b][1]) < 30;
+    if (isLoop) {
+      while (a + 1 < b - 1 && Math.hypot(all[a + 1][0] - all[b - 1][0], all[a + 1][1] - all[b - 1][1]) < 15) {
+        stem += Math.hypot(all[a + 1][0] - all[a][0], all[a + 1][1] - all[a][1]);
+        a++;
+        b--;
+      }
+    }
+    const L = stem > 0 ? all.slice(a, b + 1) : all;
     let A = 0;
     let P = 0;
     for (let i = 0; i < L.length - 1; i++) {
@@ -550,8 +584,13 @@ export class PathPlanner {
       }
       if (hit) near += cum[n] - cum[n - 1];
     }
-    w.again = Math.max(again, near / 2);
-    w.cross = this.crossings(w, cum);
+    // The stem is walked twice on purpose: it is not "again" (it still costs its walking time).
+    w.stem = stem;
+    w.circle = [a, b];
+    w.again = Math.max(0, Math.max(again, near / 2) - stem);
+    const cumAll = [0];
+    for (let j = 1; j < all.length; j++) cumAll.push(cumAll[j - 1] + Math.hypot(all[j][0] - all[j - 1][0], all[j][1] - all[j - 1][1]));
+    w.cross = this.crossings(w, cumAll);
   }
 
   /** Where the line crosses itself (segments at least 150 m apart along the walk), plus junctions passed twice on four different ways. */
@@ -612,7 +651,11 @@ export class PathPlanner {
     const minutes = target ? Math.abs(w.min - target) : w.min;
     // Back the same way for a short bit is fine; a walk that is mostly there and back again is not a loop.
     const share = w.len ? w.again / w.len : 0;
-    return -minutes - (w.again / 1000) * 15 * (1 + 2 * share) - w.cross * 30 + 3 * w.round;
+    // A stem over twice the circle (or a circle under 400 m) is mostly there and back: walked twice after all.
+    const circle = w.len - 2 * w.stem;
+    // And only a real circle earns it: spurs off a stem (a tree, round near 0) are just there and back again.
+    const stemCost = w.stem > 2 * circle || circle < 400 || w.round < 0.2 ? (w.stem / 1000) * 15 * 2 : (w.stem / 1000) * 3;
+    return -minutes - (w.again / 1000) * 15 * (1 + 2 * share) - stemCost - w.cross * 30 + 3 * w.round;
   }
 
   /** The shortest order to visit the nodes from the car park (closed: back to it). Indexes into `nodes`. */
@@ -694,7 +737,7 @@ export class PathPlanner {
    * The best loop from the car park through these nodes. Sorted first, so the same set in any order gives the same
    * loop; tries the points alone and ~50 variants bent through extra junctions (a fixed random sequence).
    */
-  loop(nodeList: number[], target: number | null = null): Walk | null {
+  loop(nodeList: number[], target: number | null = null, prev?: Set<number>): Walk | null {
     const must = [...new Set(nodeList)].sort((a, b) => a - b);
     if (!must.length) return null;
     const key = `${this.park}|${must.join(",")}|${target}`;
@@ -714,31 +757,50 @@ export class PathPlanner {
     let bs = -Infinity;
     const tried = new Set<string>();
     const keepSet = new Set([this.park, ...must]);
-    let how: [number[], number, boolean] | null = null;
+    let how: [number[], number, boolean, number] | null = null;
+    // The best pinhead too: one way is easier to read than a loop that is only a little shorter (Peter, 24 Dec 2026:
+    // two nearly equal castle routes, one back the same way and one round by the river, made no sense side by side).
+    let pin: Walk | null = null;
+    let ps = -Infinity;
+    let pinHow: [number[], number, boolean, number] | null = null;
     this.polish = false;
-    const tryOne = (bends: number[], byAngle: boolean) => {
+    // Stay close to the route on screen (Peter, 24 Dec 2026: one more point changed parts of the route far away):
+    // a walk earns back the share of the previous route it keeps.
+    let prevLen = 0;
+    prev?.forEach((k) => { prevLen += this.d.edges[k][2]; });
+    const keeps = (w: Walk) => {
+      if (!prev || !prevLen) return 0;
+      let kept = 0;
+      w.edges.forEach((k) => { if (prev.has(k)) kept += this.d.edges[k][2]; });
+      return 25 * (kept / prevLen);
+    };
+    const tryOne = (bends: number[], byAngle: boolean, hub = -1) => {
       const nodes = [...must, ...bends];
+      const home = this.park;
+      if (hub >= 0) this.park = hub;
       const idx = byAngle
         ? nodes.map((_, k) => k).sort((a, b) => Math.atan2(N[nodes[a]][1] - P[1], N[nodes[a]][0] - P[0]) - Math.atan2(N[nodes[b]][1] - P[1], N[nodes[b]][0] - P[0]))
         : this.bestOrder(nodes, true);
+      this.park = home;
       const order = idx.map((k) => nodes[k]);
-      const k = order.join(",");
+      const k = `${hub}:${order.join(",")}`;
       if (tried.has(k)) return;
       tried.add(k);
       // No walk is shorter than the straight lines between its points, and the score is at best minus its minutes
       // plus 3 for roundness: an order that can't beat the best so far is not walked (same result, far fewer searches).
-      if (!target && best) {
+      if (!target && best && hub < 0 && !prev) {
         let crow = 0;
         let at = P;
         for (const n of [...order, this.park]) { crow += Math.hypot(N[n][0] - at[0], N[n][1] - at[1]); at = N[n]; }
         if (-((crow / 1000) * 15) + 3 + 2.5 < bs) return;
       }
       // The points alone are joined every way; bent variants only the usual way (time on a phone).
-      for (const [fresh, soft] of bends.length ? STYLES.slice(0, 1) : STYLES) {
-        const w = this.walk(order, true, undefined, fresh, soft, keepSet);
+      for (const [fresh, soft] of bends.length || hub >= 0 ? STYLES.slice(0, 1) : STYLES) {
+        const w = this.walk(order, true, undefined, fresh, soft, hub >= 0 ? new Set([...keepSet, hub]) : keepSet, hub);
         if (!w) continue;
-        const sc = this.score(w, target);
-        if (sc > bs) { bs = sc; best = w; how = [order, fresh, soft]; }
+        const sc = this.score(w, target) + keeps(w);
+        if (sc > bs) { bs = sc; best = w; how = [order, fresh, soft, hub]; }
+        if (this.isPinhead(w) && sc > ps) { ps = sc; pin = w; pinHow = [order, fresh, soft, hub]; }
       }
     };
     tryOne([], false);
@@ -750,14 +812,56 @@ export class PathPlanner {
       for (let j = 0; j < nb && pool.length; j++) b.push(pool[Math.floor(rand() * pool.length)]);
       tryOne(b, rand() < 0.5);
     }
+    // Pinheads (Peter, 24 Dec 2026): out on the shortest way towards the points, a circle there, back the same way.
+    // Hubs are junctions along that way; the circle round them comes from the cost of walking a path twice.
+    for (const hub of this.hubs(must)) {
+      tryOne([], false, hub);
+      const near = pool.filter((n) => Math.hypot(N[n][0] - N[hub][0], N[n][1] - N[hub][1]) < 700);
+      for (let t = 0; t < 4 && near.length; t++) tryOne([near[Math.floor(rand() * near.length)]], rand() < 0.5, hub);
+    }
+    // Only a real pinhead, whose shared stretch is a fair part of the walk: one that only shares a few hundred metres
+    // is just a longer loop (Peter, 24 Dec 2026: from the car park by the river, the plain loop made more sense).
+    if (pin && pinHow && best && (pin as Walk).stem >= PIN_STEM_SHARE * (pin as Walk).len
+      && (pin as Walk).min <= (best as Walk).min + PIN_SLACK_MIN && (pin as Walk).cross <= (best as Walk).cross) {
+      best = pin;
+      how = pinHow;
+    }
     this.polish = true;
     if (how && best) {
       // The straightened walk only if it adds no crossing.
-      const w = this.walk(how[0], true, undefined, how[1], how[2], keepSet);
+      const w = this.walk(how[0], true, undefined, how[1], how[2], how[3] >= 0 ? new Set([...keepSet, how[3]]) : keepSet, how[3]);
       if (w && w.cross <= (best as Walk).cross) best = w;
     }
     this.loopCache.set(key, best);
     return best;
+  }
+
+  /** A loop with a real stem out from the car and a clean circle at the far end. */
+  private isPinhead(w: Walk): boolean {
+    const circle = w.len - 2 * w.stem;
+    return w.stem >= 200 && circle >= 400 && w.stem <= 2 * circle && w.round >= 0.2 && w.again < 0.1 * w.len;
+  }
+
+  /** Junctions along the shortest way from the car park towards the points (30-90 % of it), a pinhead's possible hubs. */
+  private hubs(must: number[]): number[] {
+    const N = this.d.nodes;
+    const P = N[this.park];
+    const near = must.reduce((b, n) => (Math.hypot(N[n][0] - P[0], N[n][1] - P[1]) < Math.hypot(N[b][0] - P[0], N[b][1] - P[1]) ? n : b), must[0]);
+    const way = this.route(this.park, near, undefined, 1, false);
+    if (!way || way.length < 3) return [];
+    const total = way.reduce((a, st) => a + this.d.edges[st[2]][2], 0);
+    if (total < 300) return [];
+    const out: number[] = [];
+    let at = 0;
+    let want = [0.3, 0.5, 0.7, 0.9];
+    for (const [, to, k] of way) {
+      at += this.d.edges[k][2];
+      if (want.length && at >= want[0] * total && this.adj[to].length >= 3) {
+        out.push(to);
+        want = want.filter((f) => f * total > at);
+      }
+    }
+    return out;
   }
 
   /** Not back to the car: the shortest way through the set, ending at the last point (order of the set ignored). */

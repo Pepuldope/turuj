@@ -66,4 +66,13 @@ describe("monthTotals", () => {
     expect(nov).toMatchObject({ month: "2026-11", starts: 8, startHow: { gps: 5, typed: 3 }, opened: 40, dayPick: { zajtra: 4, iny: 2 }, searchHit: 7, searchMiss: 2, gpx: 1, onTrail: 2, done: 4, doneHow: { list: 3, ask: 1 }, reviews: 2, planned: 3, plannedTimed: 3, plannedFast: 2 });
     expect(oct).toMatchObject({ month: "2026-10", starts: 9, startHow: { manual: 9 }, opened: 0, done: 0, doneHow: {}, reviews: 0, dayPick: {}, searchHit: 0, searchMiss: 0 });
   });
+
+  it("keeps the iPhone app's counters apart, without adding them to the totals twice", () => {
+    const [dec] = monthTotals([
+      row("2026-12", "plan_commit", "save", 5),
+      row("2026-12", "app", "plan_commit", 2),
+      row("2026-12", "app", "trip_open", 7),
+    ]);
+    expect(dec).toMatchObject({ planned: 5, opened: 0, app: { plan_commit: 2, trip_open: 7 } });
+  });
 });
