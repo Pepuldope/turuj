@@ -2,20 +2,21 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
-import { inYearlyRange, todayMonthDay } from "@/lib/closedToday";
+import { closedOn, todayIsoDate } from "@/lib/closedToday";
+import type { ClosedRange } from "@/lib/closedToday";
 
 const noop = () => () => {};
 /** Today's Slovak date in the browser; null while the page is still the cached HTML. */
-const useToday = () => useSyncExternalStore(noop, () => todayMonthDay(), () => null);
+const useToday = () => useSyncExternalStore(noop, () => todayIsoDate(), () => null);
 
 /**
  * One tile of a town row. The page is built once in rank order; here the browser moves a trip whose
- * yearly closure covers today to the end of the row (flex `order`, same order among the rest). The
+ * closure covers today to the end of the row (flex `order`, same order among the rest). The
  * tile stays in the HTML and keeps its closure pill, nothing is hidden.
  */
-export function ClosedSinks({ range, children }: { range: { from: string; to: string } | null; children: ReactNode }) {
+export function ClosedSinks({ range, children }: { range: ClosedRange[] | null; children: ReactNode }) {
   const today = useToday();
-  const closed = today !== null && range !== null && inYearlyRange(range.from, range.to, today);
+  const closed = today !== null && closedOn(range, today);
   const ref = useRef<HTMLDivElement>(null);
 
   // The row snaps (`snap-mandatory`), and the browser keeps the snapped tile in view when it moves:
