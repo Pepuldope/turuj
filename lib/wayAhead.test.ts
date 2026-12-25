@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SAFE_MARGIN_MIN } from "@/lib/dayPlan";
-import { buildWalk, locate } from "@/lib/onTrail";
+import { buildWalk, locate, timing } from "@/lib/onTrail";
 import type { WalkTrip } from "@/lib/onTrail";
 import type { Poi } from "@/lib/tripSchema";
 import { ahead, livePlan, stopsOnWalk, trailStops } from "@/lib/wayAhead";
@@ -57,7 +57,7 @@ describe("wayAhead", () => {
 
   it("gives the app a small plan that keeps the safe margin before sunset", () => {
     const sunset = new Date(Date.UTC(2026, 11, 22, 14, 58));
-    const plan = livePlan({ slug: "vrch", name: "Vrch", goal: "Vrch", stops: [] }, walk, 61, sunset);
+    const plan = livePlan({ slug: "vrch", name: "Vrch", goal: "Vrch", stops: [] }, walk, 61, sunset, 0);
     expect(plan.points).toHaveLength(201);
     expect(plan.c).toHaveLength(200);
     expect(plan.c[0]).toBe(1);
@@ -67,5 +67,16 @@ describe("wayAhead", () => {
     // The way down is half of 61 min, rounded up to 31; 14:28 - 31 min = 13:57, rounded down to 13:55.
     expect(plan.turnBy).toBe(Date.UTC(2026, 11, 22, 13, 55));
     expect(plan.stops).toEqual([{ name: "Vrch", kind: "ciel", m: Math.round(walk.m[100]), h: 0.5 }]);
+  });
+
+  it("counts the walk back to the car, so the lock screen says the same time as the trail screen", () => {
+    const sunset = new Date(Date.UTC(2026, 11, 22, 14, 58));
+    const now = new Date(Date.UTC(2026, 11, 22, 10, 0));
+    for (const backMin of [0, 12, 25]) {
+      const plan = livePlan({ slug: "vrch", name: "Vrch", goal: "Vrch", stops: [] }, walk, 61, sunset, backMin);
+      expect(plan.turnBy).toBe(timing(locate(walk, at(20), null), 61, now, sunset, backMin).latestAtGoal!.getTime());
+    }
+    // 14:28 - 31 min down - 25 min to the car = 13:32, rounded down to 13:30.
+    expect(livePlan({ slug: "vrch", name: "Vrch", goal: "Vrch", stops: [] }, walk, 61, sunset, 25).turnBy).toBe(Date.UTC(2026, 11, 22, 13, 30));
   });
 });

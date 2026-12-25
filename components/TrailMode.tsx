@@ -244,7 +244,8 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
     const w = wallClock(Date.now());
     const start = walk.points[0];
     const sunset = getSunTimes(new Date(Date.UTC(w.y, w.mo - 1, w.d)), start.lat, start.lon)?.sunset ?? null;
-    return livePlan({ slug: trip.slug, name: trip.name, goal: trail.goal, stops: trail.stops }, walk, hikeMinutes(trail.duration_min, trip.withKids ?? false), sunset);
+    const walkMin = hikeMinutes(trail.duration_min, trip.withKids ?? false);
+    return livePlan({ slug: trip.slug, name: trip.name, goal: trail.goal, stops: trail.stops }, walk, walkMin, sunset, backWalkMin({ ...trip, trail }, hikeMinutes));
   };
 
   const mark = (c: MarkColour | null) => (c ? t(MARKING_LABEL[c]) : t("bez značky"));

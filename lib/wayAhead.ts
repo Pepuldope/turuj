@@ -155,14 +155,16 @@ export function livePlan(
   trip: { slug: string; name: string; goal: string; stops?: readonly TrailStop[] },
   walk: Walk,
   walkMin: number,
-  sunset: Date | null
+  sunset: Date | null,
+  /** The walk from the end of the trail back to the car or stop at this group's pace (savedTrips.backWalkMin). */
+  backMin: number
 ): LivePlan {
   const totalH = walk.h[walk.h.length - 1] || 1;
   const goalToEnd = 1 - walk.h[walk.goal] / totalH;
   const backBy = sunset ? sunset.getTime() - SAFE_MARGIN_MIN * 60000 : null;
-  // The same rounding as onTrail.timing: the way back rounded up, the time rounded down to 5 minutes.
+  // The same time as onTrail.timing's latestAtGoal: the way back rounded up, the walk to the car added, the time rounded down to 5 minutes.
   const turnBy =
-    backBy !== null && !walk.loop ? Math.floor((backBy - Math.ceil(walkMin * goalToEnd) * 60000) / 300000) * 300000 : null;
+    backBy !== null && !walk.loop ? Math.floor((backBy - (Math.ceil(walkMin * goalToEnd) + backMin) * 60000) / 300000) * 300000 : null;
   return {
     v: 1,
     slug: trip.slug,
