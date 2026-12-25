@@ -71,6 +71,17 @@ final class HealthExport {
         }
     }
 
+    /// Asks for Health access ahead of the first save (the "Pred prvou túrou" screen, FirstTripSetup); true when writing
+    /// hikes is allowed. iOS shows its sheet only once; later calls answer at once.
+    func askAccess(done: @escaping (Bool) -> Void) {
+        guard HKHealthStore.isHealthDataAvailable() else { return done(false) }
+        Task {
+            let ok = (try? await self.authorize()) != nil
+                && self.health.authorizationStatus(for: HKObjectType.workoutType()) == .sharingAuthorized
+            await MainActor.run { done(ok) }
+        }
+    }
+
     private func authorize() async throws {
         try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
             health.requestAuthorization(toShare: writeTypes, read: []) { _, error in

@@ -3,128 +3,166 @@ import SwiftUI
 import WidgetKit
 
 /// How the walk looks on the lock screen and in the Dynamic Island (design: https://claude.ai/artifact/PmPWQY9PCdmCWdB6A4BT8K,
-/// board "Cesta vpred"). Layout A, "Najbližšia značka": the next change of trail marking is the biggest line, the next stop
-/// and the times under it. The app fills it in (Turuj/LiveWalk.swift); this only draws.
+/// board "Cesta vpred", layout A "Najbližšia značka"; look polished 25 Dec 2026 on https://claude.ai/artifact/XG29PttUFsoud1Q2XzuYhA:
+/// Peter liked options A and C, so the lock screen card is C (white, Túruj blue) when the iPhone is in light mode and A
+/// (dark glass) in dark mode). The big line is how far to the next change of trail marking, with a big trail sign; under
+/// it the progress bar, the next stop and the time to be at the goal. The app fills it in (Turuj/LiveWalk.swift); this only draws.
 struct TrailActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: TrailActivityAttributes.self) { context in
-            TrailLockView(name: context.attributes.name, sunset: context.attributes.sunset, state: context.state)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .activityBackgroundTint(Color(red: 0.07, green: 0.11, blue: 0.16).opacity(0.85))
-                .activitySystemActionForegroundColor(.white)
+            TrailLockScreen(name: context.attributes.name, state: context.state)
                 .widgetURL(TrailLinks.trip(context.attributes.slug))
         } dynamicIsland: { context in
             let s = context.state
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    TrailSign(code: s.nextColour ?? s.colour, width: 34)
-                        .padding(.leading, 4)
+                    TrailSign(code: TrailText.signCode(s), width: 48)
+                        .padding(.leading, 6)
+                        .padding(.top, 4)
                 }
                 DynamicIslandExpandedRegion(.center) {
-                    TrailHeadline(state: s)
+                    TrailBigLine(state: s, look: .dark)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                DynamicIslandExpandedRegion(.bottom) {
-                    TrailFooter(state: s, sunset: context.attributes.sunset)
-                        .font(.caption)
-                }
-            } compactLeading: {
-                HStack(spacing: 4) {
-                    TrailSign(code: s.colour, width: 16)
-                    if let next = s.nextColour {
-                        Image(systemName: "arrow.right").font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary)
-                        TrailSign(code: next, width: 16)
+                DynamicIslandExpandedRegion(.trailing) {
+                    if let d = TrailText.deadline(s) {
+                        VStack(alignment: .trailing, spacing: 0) {
+                            Text(d.label).font(.caption2).foregroundStyle(.white.opacity(0.75))
+                            Text(d.time, style: .time).font(.subheadline.weight(.bold)).monospacedDigit()
+                        }
+                        .padding(.trailing, 6)
+                        .padding(.top, 4)
                     }
                 }
+                DynamicIslandExpandedRegion(.bottom) {
+                    TrailProgress(state: s, look: .dark)
+                        .padding(.horizontal, 6)
+                        .padding(.top, 2)
+                }
+            } compactLeading: {
+                TrailSign(code: TrailText.signCode(s), width: 20)
             } compactTrailing: {
                 Text(TrailText.short(s))
                     .font(.system(.callout, design: .rounded).weight(.semibold))
                     .monospacedDigit()
             } minimal: {
-                TrailSign(code: s.nextColour ?? s.colour, width: 16)
+                TrailSign(code: TrailText.signCode(s), width: 16)
             }
             .widgetURL(TrailLinks.trip(context.attributes.slug))
-            .keylineTint(.blue)
+            .keylineTint(Color(red: 0.43, green: 0.69, blue: 1))
         }
     }
 }
 
-/// Lock screen: name, the next marking big, now + next stop, then the times (Apple keeps it under about 160 pt).
-struct TrailLockView: View {
+/// The two looks of the lock screen card: light (option C) and dark (option A). The Dynamic Island is always dark.
+struct TrailLook {
+    let ink: Color
+    let muted: Color
+    let accent: Color
+    let track: Color
+    let bar: Color
+    let isDark: Bool
+
+    static let dark = TrailLook(ink: .white, muted: .white.opacity(0.78), accent: .white.opacity(0.85),
+                                track: .white.opacity(0.18), bar: Color(red: 0.43, green: 0.69, blue: 1), isDark: true)
+    static let light = TrailLook(ink: Color(red: 0.08, green: 0.14, blue: 0.23), muted: Color(red: 0.24, green: 0.29, blue: 0.37),
+                                 accent: Color(red: 0.09, green: 0.41, blue: 0.82), track: Color(red: 0.89, green: 0.94, blue: 0.99),
+                                 bar: Color(red: 0.09, green: 0.41, blue: 0.82), isDark: false)
+}
+
+/// Lock screen: name and km, the big sign and distance, the progress bar, then the next stop and the time to keep
+/// (Apple keeps the card under about 160 pt).
+struct TrailLockScreen: View {
     let name: String
-    let sunset: Date?
     let state: TrailActivityAttributes.ContentState
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Image(systemName: "mountain.2.fill").font(.footnote).foregroundStyle(.white)
-                    .frame(width: 24, height: 24).background(Color.blue, in: RoundedRectangle(cornerRadius: 7))
-                Text(name).font(.subheadline.weight(.bold)).lineLimit(1)
-                Spacer(minLength: 4)
-                HStack(spacing: 4) {
-                    Circle().fill(Color.red).frame(width: 7, height: 7)
-                    Text("Záznam").font(.caption2)
+        let look: TrailLook = scheme == .dark ? .dark : .light
+        VStack(alignment: .leading, spacing: 9) {
+            HStack(spacing: 5) {
+                Image(systemName: "mountain.2.fill").imageScale(.small)
+                Text(name).lineLimit(1)
+                Spacer(minLength: 6)
+                Text(TrailText.progress(state)).monospacedDigit().foregroundStyle(look.muted)
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(look.accent)
+            HStack(spacing: 14) {
+                TrailSign(code: TrailText.signCode(state), width: 56, outlined: !look.isDark)
+                TrailBigLine(state: state, look: look)
+            }
+            TrailProgress(state: state, look: look)
+            HStack(spacing: 6) {
+                if let stop = state.stops.first {
+                    Text("\(stop.name) · \(TrailText.distance(stop.inM))").lineLimit(1)
                 }
-                .foregroundStyle(Color(red: 1, green: 0.7, blue: 0.67))
+                Spacer(minLength: 6)
+                if let d = TrailText.deadline(state) {
+                    (Text(d.label + " ") + Text(d.time, style: .time).bold().foregroundColor(look.ink))
+                        .lineLimit(1)
+                }
             }
-            HStack(spacing: 12) {
-                TrailSign(code: state.offRouteM == nil ? (state.nextColour ?? state.colour) : 0, width: 40)
-                TrailHeadline(state: state)
-            }
-            Text(TrailText.nowAndNextStop(state)).font(.caption).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
-            Divider().overlay(Color.white.opacity(0.15))
-            TrailFooter(state: state, sunset: sunset).font(.caption)
+            .font(.caption)
+            .monospacedDigit()
+            .foregroundStyle(look.muted)
+            .minimumScaleFactor(0.8)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(look.ink)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .activityBackgroundTint(look.isDark ? Color(red: 0.07, green: 0.11, blue: 0.16).opacity(0.85) : Color.white.opacity(0.94))
+        .activitySystemActionForegroundColor(look.isDark ? .white : look.accent)
     }
 }
 
-/// "o 650 m prejdite na / zelenú značku", or the way to the end, or off the route.
-struct TrailHeadline: View {
+/// "650 m" big, "potom zelená značka" under it; off the route "asi 180 m" / "od trasy"; with no change left, the way
+/// to the end on the same marking.
+struct TrailBigLine: View {
     let state: TrailActivityAttributes.ContentState
+    let look: TrailLook
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 1) {
-            if let off = state.offRouteM {
-                Text("Ste mimo trasy").font(.caption).foregroundStyle(.white.opacity(0.75))
-                Text("asi \(TrailText.distance(off)) od nej").font(.title3.weight(.heavy))
-            } else if let next = state.nextColour, let inM = state.nextInM {
-                Text("o \(TrailText.distance(inM)) prejdite na").font(.caption).foregroundStyle(.white.opacity(0.75))
-                Text(next == 0 ? "úsek bez značky" : "\(TrailColour.onto(next)) značku").font(.title3.weight(.heavy)).lineLimit(1)
-            } else {
-                Text("do konca").font(.caption).foregroundStyle(.white.opacity(0.75))
-                Text(TrailColour.name(state.colour).map { "stále \($0)" } ?? "bez zmeny značky").font(.title3.weight(.heavy)).lineLimit(1)
-            }
+        VStack(alignment: .leading, spacing: 2) {
+            Text(TrailText.bigDistance(state))
+                .font(.system(size: 28, weight: .heavy, design: .rounded))
+                .monospacedDigit()
+                .lineLimit(1)
+            line.font(.subheadline).lineLimit(1)
         }
-        .minimumScaleFactor(0.8)
+        .minimumScaleFactor(0.75)
+    }
+
+    private var line: Text {
+        if state.offRouteM != nil { return Text("ste mimo trasy").foregroundColor(look.muted) }
+        if let next = state.nextColour, state.nextInM != nil {
+            if next == 0 { return Text("potom ").foregroundColor(look.muted) + Text("úsek bez značky").bold() }
+            return Text("potom ").foregroundColor(look.muted)
+                + Text(TrailColour.name(next) ?? "").bold().foregroundColor(TrailSign.textColour(next, dark: look.isDark))
+                + Text(" značka").foregroundColor(look.muted)
+        }
+        if let now = TrailColour.name(state.colour) {
+            return Text("do konca, stále ").foregroundColor(look.muted) + Text(now).bold().foregroundColor(TrailSign.textColour(state.colour, dark: look.isDark))
+        }
+        return Text("do konca").foregroundColor(look.muted)
     }
 }
 
-/// "Otočte sa o 13:40" on the way there, "Späť za svetla do 15:28" on the way back; sunset on the right.
-struct TrailFooter: View {
+/// How much of the walk is done, as a thin bar.
+struct TrailProgress: View {
     let state: TrailActivityAttributes.ContentState
-    let sunset: Date?
+    let look: TrailLook
 
     var body: some View {
-        HStack(spacing: 6) {
-            if let turn = state.turnBy {
-                Text("Pri cieli najneskôr o ") + Text(turn, style: .time).bold()
-            } else if let back = state.backBy {
-                Text("Späť za svetla do ") + Text(back, style: .time).bold()
-            }
-            Spacer(minLength: 4)
-            if let sunset {
-                HStack(spacing: 4) {
-                    Image(systemName: "sunset.fill")
-                    Text("Západ ") + Text(sunset, style: .time)
-                }
-                .foregroundStyle(Color(red: 1, green: 0.85, blue: 0.6))
+        let done = state.totalM > 0 ? min(1, max(0, Double(state.doneM) / Double(state.totalM))) : 0
+        GeometryReader { g in
+            ZStack(alignment: .leading) {
+                Capsule().fill(look.track)
+                Capsule().fill(look.bar).frame(width: max(5, g.size.width * done))
             }
         }
-        .monospacedDigit()
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
+        .frame(height: 5)
+        .accessibilityLabel("Prejdené \(TrailText.progress(state))")
     }
 }
 
@@ -132,6 +170,19 @@ struct TrailFooter: View {
 struct TrailSign: View {
     let code: Int
     let width: CGFloat
+    /// A thin grey edge, so the white of the sign shows on a white card.
+    var outlined = false
+
+    /// The colour's name in text: lighter on dark, deeper on light, so it stays readable.
+    static func textColour(_ code: Int, dark: Bool) -> Color {
+        switch code {
+        case 1: return dark ? Color(red: 1, green: 0.55, blue: 0.5) : Color(red: 0.72, green: 0.13, blue: 0.11)
+        case 2: return dark ? Color(red: 0.5, green: 0.72, blue: 1) : Color(red: 0.08, green: 0.35, blue: 0.72)
+        case 3: return dark ? Color(red: 0.48, green: 0.89, blue: 0.61) : Color(red: 0.09, green: 0.47, blue: 0.23)
+        case 4: return dark ? Color(red: 1, green: 0.85, blue: 0.35) : Color(red: 0.55, green: 0.42, blue: 0)
+        default: return dark ? .white : .black
+        }
+    }
 
     static func colour(_ code: Int) -> Color {
         switch code {
@@ -147,6 +198,7 @@ struct TrailSign: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: width / 11).fill(code == 0 ? Color.gray.opacity(0.6) : .white)
+            if outlined && code != 0 { RoundedRectangle(cornerRadius: width / 11).strokeBorder(Color(red: 0.84, green: 0.87, blue: 0.91), lineWidth: 1) }
             if code != 0 { Rectangle().fill(Self.colour(code)).frame(height: width * 0.23) }
         }
         .frame(width: width, height: width * 0.73)
@@ -169,11 +221,30 @@ enum TrailText {
         return distance(max(10, s.totalM - s.doneM))
     }
 
-    /// "Teraz modrá · Ďalej: Chata A. Kmeťa 1,1 km"
-    static func nowAndNextStop(_ s: TrailActivityAttributes.ContentState) -> String {
-        let now = TrailColour.name(s.colour).map { "Teraz \($0)" } ?? "Teraz bez značky"
-        guard let stop = s.stops.first else { return now }
-        return "\(now) · Ďalej: \(stop.name) \(distance(stop.inM))"
+    /// The sign to show: the next marking, or the one to keep; grey (no stripe) off the route.
+    static func signCode(_ s: TrailActivityAttributes.ContentState) -> Int {
+        if s.offRouteM != nil { return 0 }
+        return s.nextColour ?? s.colour
+    }
+
+    /// The big number: off the route how far from it, else how far to the next change, else to the end.
+    static func bigDistance(_ s: TrailActivityAttributes.ContentState) -> String {
+        if let off = s.offRouteM { return "asi \(distance(off))" }
+        if let inM = s.nextInM { return distance(inM) }
+        return distance(max(10, s.totalM - s.doneM))
+    }
+
+    /// "2,1 / 5,4 km"
+    static func progress(_ s: TrailActivityAttributes.ContentState) -> String {
+        let km = { (m: Int) in String(format: "%.1f", Double(m) / 1000).replacingOccurrences(of: ".", with: ",") }
+        return "\(km(s.doneM)) / \(km(s.totalM)) km"
+    }
+
+    /// The time to keep: be at the goal by it on the way there, back by it on the way back (both keep 30 min before sunset).
+    static func deadline(_ s: TrailActivityAttributes.ContentState) -> (label: String, time: Date)? {
+        if let turn = s.turnBy { return ("v cieli do", turn) }
+        if let back = s.backBy { return ("späť za svetla do", back) }
+        return nil
     }
 }
 

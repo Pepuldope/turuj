@@ -10,7 +10,7 @@
 	</array>
 	<!-- Asked when the walker opens the trail screen or looks for trips near them. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta.</string>
+	<string>Ukážeme, kde na trase ste, a počas záznamu aj so zamknutým mobilom. Nájdeme aj výlety blízko vás. Záznam trasy ostáva vo vašom mobile.</string>
 	<!-- Location with the phone locked, for recording a walk (1.1). In TestFlight builds recording is on (Bridge.walkTest);
 	     in App Store builds it is off until Bridge.recordingOn is set to true. Don't send a build to App Review with this
 	     key while recording is off there: Apple rejects background modes the app doesn't use (2.5.4). -->
@@ -23,7 +23,7 @@
 	<true/>
 	<!-- Asked the first time a recorded walk is saved to Health (off until Bridge.healthOn; see ios/HEALTH.md). Write only. -->
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Túruj uloží váš zaznamenaný výlet do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
+	<string>Uložíme vašu túru do Zdravia ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
 	<!-- Never shown: Túruj reads nothing from Health. Apple refuses the upload without it (ITMS-90683, build 3, 25 Dec 2026). -->
 	<key>NSHealthShareUsageDescription</key>
 	<string>Túruj z aplikácie Zdravie nič nečíta, iba do nej ukladá vaše zaznamenané výlety.</string>
