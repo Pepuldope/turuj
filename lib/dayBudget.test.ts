@@ -116,3 +116,17 @@ describe("client key", () => {
     expect(clientKey("2a02::1")).toBe("2a02:0:0:0::/64");
   });
 });
+
+describe("counters that name a person (review, Dec 2026)", () => {
+  it("keep a hash with the day's key, never the email or IP address", async () => {
+    const raw = new DatabaseSync(":memory:");
+    const d = d1Over(raw, () => {});
+    expect(await spendMail(d, "peter@example.com", "1.2.3.4", NOW)).toBe(true);
+    const scopes = (raw.prepare("SELECT scope FROM day_budget").all() as { scope: string }[]).map((r) => r.scope).join(" ");
+    expect(scopes).not.toContain("peter@example.com");
+    expect(scopes).not.toContain("1.2.3.4");
+    // The same person on the same day still meets the cap.
+    for (let i = 1; i < MAIL_TO; i++) expect(await spendMail(d, "Peter@example.com", `10.0.0.${i}`, NOW)).toBe(true);
+    expect(await spendMail(d, "peter@example.com", "10.0.1.1", NOW)).toBe(false);
+  });
+});
