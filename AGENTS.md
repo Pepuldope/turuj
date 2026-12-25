@@ -35,6 +35,7 @@ Outside review A38 (6 Dec 2026). Each rule names the test or check that holds it
 - New outside services must be added to the CSP in `next.config.ts`.
 
 ## Process
+- iPhone app 1.1 (24 Dec 2026): `ios/HANDOFF-1.1.md` is the open task list for whoever builds the app in Xcode (Apple account setup, TestFlight, phone checks). Read it first when working on `ios/`.
 - Tests: `npm test` (Vitest, `lib/**/*.test.ts`), `npm run typecheck`, `npm run lint`. Pipeline: `python -m pytest -q pipeline/tests`.
 - Show visual changes to Peter as a clickable prototype before building them.
 - Peter's past complaints (23 Dec 2026): before showing a preview, read the "Regression check" table in the Preview run summary and fix every red row; then go through `docs/taste-checklist.md`. A new clear bug from Peter gets a check in `scripts/regression-check.mjs` + a row in `docs/regressions.md` in the same PR as its fix. Newest comment wins: retire old rows, don't bend them.

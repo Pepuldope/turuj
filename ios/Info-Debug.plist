@@ -20,6 +20,12 @@
 	<array>
 		<string>location</string>
 	</array>
+	<!-- The walk on the lock screen and in the Dynamic Island while it is recorded (Bridge.liveActivityOn, off until tested). -->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<!-- Asked the first time a recorded walk is saved to Health (off until Bridge.healthOn; see ios/HEALTH.md). Write only. -->
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Túruj uloží váš zaznamenaný výlet do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
@@ -27,6 +33,18 @@
 	</dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- turuj://open?path=… : a tap on the Home Screen widget opens that page of ours (Site.path(fromAppLink:)). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>sk.turuj.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>turuj</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>sk</string>
 </dict>

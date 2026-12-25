@@ -13,7 +13,7 @@ export interface NativeApp {
   version: string;
   /** Grows when the app learns a command, so a page can tell what an older app can't do. */
   api: number;
-  /** What this app build can do ("reminders", "track"). 1.0 has no "track": walk recording waits for 1.1 (Peter 22 Dec 2026). */
+  /** What this app build can do ("reminders", "widget", "track"). 1.0 has only "reminders": the widget and walk recording come later (Peter 22 Dec 2026). */
   features?: readonly string[];
   call: (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
 }
@@ -27,6 +27,15 @@ export function nativeApp(): NativeApp | null {
 /** Whether this app build records walks (1.0 doesn't: the recording buttons and list stay hidden). */
 export function canRecord(app: NativeApp | null): boolean {
   return !!app?.features?.includes("track");
+}
+
+/**
+ * Whether this app build shows the walk on the lock screen and in the Dynamic Island (a Live Activity, app 1.1 on).
+ * The page then sends the walk's plan with "track.start" (lib/wayAhead.ts livePlan) and "live.turned" when the
+ * group turns back early; the app ends the Live Activity with the recording.
+ */
+export function canLiveActivity(app: NativeApp | null): boolean {
+  return canRecord(app) && !!app?.features?.includes("liveActivity");
 }
 
 /** The app once the page knows it runs inside it; null on the server, in a browser, and for the first render. */

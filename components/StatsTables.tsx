@@ -378,7 +378,7 @@ export function StatsTables() {
       <p className="text-xs opacity-70">
         {t("Človek, ktorému sa medzi dňami zmení IP adresa (napr. mobil na inej sieti), sa počíta ako dvaja ľudia, takže ľudí môže byť o niečo menej a ľudí s 2+ a 4+ dňami o niečo viac, ako ukazujú čísla.")}
       </p>
-      <StatsGrant />
+      {account?.stats && <StatsGrant />}
     </>
   );
 }
