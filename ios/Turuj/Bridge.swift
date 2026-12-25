@@ -106,6 +106,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "track.start":
             let slug = text("slug")
             guard !slug.isEmpty, slug.count <= 120 else { return replyHandler(nil, "no trip") }
+            // The first walk: the "Pred prvou túrou" screen comes first, so each permission follows a tap that says why.
+            if FirstTripSetup.needed, let controller {
+                let english = controller.webView.url?.path.hasPrefix("/en") ?? false
+                return FirstTripSetup.present(over: controller, english: english) {
+                    self.userContentController(userContentController, didReceive: message, replyHandler: replyHandler)
+                }
+            }
             recorder.start(slug: slug, name: String(text("name").prefix(80))) { state in
                 // With the walk's plan (lib/wayAhead.ts livePlan) the walk also shows on the lock screen.
                 let live = state == "recording" && !LiveWalk.shared.running && LiveWalk.shared.start(plan: args["plan"])

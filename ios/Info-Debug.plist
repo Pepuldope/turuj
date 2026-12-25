@@ -15,7 +15,7 @@
 		<true/>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta. Keď si zapnete záznam trasy, zapisuje ju aj so zamknutým mobilom.</string>
+	<string>Ukážeme, kde na trase ste, a počas záznamu aj so zamknutým mobilom. Nájdeme aj výlety blízko vás. Záznam trasy ostáva vo vašom mobile.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>
@@ -25,7 +25,7 @@
 	<true/>
 	<!-- Asked the first time a recorded walk is saved to Health (off until Bridge.healthOn; see ios/HEALTH.md). Write only. -->
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Túruj uloží váš zaznamenaný výlet do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
+	<string>Uložíme vašu túru do Zdravia ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
 	<!-- Never shown: Túruj reads nothing from Health. Apple refuses the upload without it (ITMS-90683, build 3, 25 Dec 2026). -->
 	<key>NSHealthShareUsageDescription</key>
 	<string>Túruj z aplikácie Zdravie nič nečíta, iba do nej ukladá vaše zaznamenané výlety.</string>
