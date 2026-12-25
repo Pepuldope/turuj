@@ -105,6 +105,9 @@ export async function syncAccountText(
   if (!d) throw new Error("no database");
   const partial = req.partial === true;
   const scope = `sync:${accountId}`;
+  // The version as it stood before anything was read (outside review, Dec 2026): read after the merge, it could
+  // include another device's write that this answer doesn't hold, and then "anything new?" said no.
+  const revBefore = await readRev(d, accountId);
   const held = await d.prepare(`SELECT COALESCE(SUM(length(body)), 0) AS bytes FROM account_item WHERE account = ?`).bind(accountId).first<{ bytes: number }>();
   // The day's writes are reserved before anything is written and the unused part given back after
   // (outside review, Dec 2026): counting afterwards let parallel calls all see the same room, and a call
@@ -116,10 +119,10 @@ export async function syncAccountText(
   const visits = await mergeKind(d, accountId, "visit", req.visits, partial, now, max.visit, room);
   const spent = reserved - room.writes;
   await returnBudget(d, scope, room.writes, now);
-  // Anything written: the account's version moves on, so other devices' "anything new?" says yes.
-  const rev = spent > 0
-    ? ((await d.prepare(`INSERT INTO account_rev (account, rev) VALUES (?, 1) ON CONFLICT (account) DO UPDATE SET rev = rev + 1 RETURNING rev`).bind(accountId).first<{ rev: number }>())?.rev ?? 0)
-    : await readRev(d, accountId);
+  // Anything written: the account's version moves on, so other devices' "anything new?" says yes. This device
+  // is told the version from before, so its own next check syncs once more rather than missing a change.
+  if (spent > 0) await d.prepare(`INSERT INTO account_rev (account, rev) VALUES (?, 1) ON CONFLICT (account) DO UPDATE SET rev = rev + 1`).bind(accountId).run();
+  const rev = revBefore;
 
   // Pick what fits the budget from the sizes already known, then read just those bodies.
   let used = 0;
