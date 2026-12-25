@@ -92,4 +92,26 @@ describe("onTrail", () => {
     expect(locate(loop, at(0), null).at).toBeLessThan(1);
     expect(locate(loop, at(0), 195).at).toBeGreaterThan(195);
   });
+
+  it("notices a loop walked the other way round (review, Dec 2026: 8 min left after 6 %)", () => {
+    const ring: WalkTrip["path"] = [...path, ...path.slice(0, 100).reverse().map(([lon, lat, e]) => [lon + 0.002, lat, e] as [number, number, number])];
+    ring.push([19, 48, 500]);
+    const loop = buildWalk({ path: ring, marking_runs: [{ from: 0, to: ring.length - 1, colour: "green" }], turnaround_index: 100, route: "okruh" })!;
+    const n = ring.length - 1;
+    const p = (i: number) => ({ lat: ring[i][1], lon: ring[i][0] });
+    let pos = locate(loop, p(0), null);
+    // Off the other way: down the last stretch of the loop, a fix every few points.
+    for (let i = n - 3; i >= n - 15; i -= 3) pos = locate(loop, p(i), pos.memo);
+    expect(pos.doneShare).toBeGreaterThan(0.03);
+    expect(pos.doneShare).toBeLessThan(0.15);
+    // And on round: still counted the right way.
+    for (let i = n - 18; i >= n / 2; i -= 3) pos = locate(loop, p(i), pos.memo);
+    expect(pos.doneShare).toBeGreaterThan(0.4);
+    expect(pos.doneShare).toBeLessThan(0.6);
+    // The usual way round is untouched.
+    let fwd = locate(loop, p(0), null);
+    for (let i = 3; i <= 15; i += 3) fwd = locate(loop, p(i), fwd.memo);
+    expect(fwd.at).toBeGreaterThan(14);
+    expect(fwd.doneShare).toBeLessThan(0.15);
+  });
 });
