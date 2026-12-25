@@ -23,11 +23,10 @@ describe("backWalkMin (review, Dec 2026)", () => {
 });
 
 describe("a saved plan's car park, stop, Pešo and stay (review, Dec 2026)", () => {
-  it("counts a plan saved before access existed as the defaults", () => {
+  it("compares the choices; a plan saved before they existed goes by its walking time only", () => {
     const defaults = { parking: 0, stop: null, walking: false, stay: null };
-    expect(sameAccess(undefined, defaults)).toBe(true);
-    expect(sameAccess(undefined, { ...defaults, parking: 1 })).toBe(false);
-    expect(sameAccess(undefined, { ...defaults, stop: 2 })).toBe(true);
+    expect(sameAccess(undefined, { ...defaults, parking: 1, stop: 2 })).toBe(true);
+    expect(sameAccess(defaults, { ...defaults, parking: 1 })).toBe(false);
     expect(sameAccess({ ...defaults, stay: 40 }, { ...defaults, stay: 40 })).toBe(true);
     expect(sameAccess({ ...defaults, walking: true }, defaults)).toBe(false);
     expect(sameAccess({ ...defaults, stop: 2 }, { ...defaults, stop: 1 })).toBe(false);

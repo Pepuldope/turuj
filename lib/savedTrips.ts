@@ -88,12 +88,12 @@ export interface SavedAccess {
 }
 
 /**
- * The same choices? A plan saved before access existed counts as the defaults, and its stop as unknown (the default
- * stop depends on the start), so an older bus plan does not turn into "Uložiť zmeny" by itself.
+ * The same choices? A plan saved before access existed doesn't know them: only its walking time tells (as before), so
+ * an older plan does not turn into "Uložiť zmeny" by itself.
  */
 export function sameAccess(a: SavedAccess | undefined, b: SavedAccess): boolean {
-  const x = a ?? { parking: 0, stop: b.stop, walking: false, stay: null };
-  return x.parking === b.parking && x.stop === b.stop && x.walking === b.walking && x.stay === b.stay;
+  if (!a) return true;
+  return a.parking === b.parking && a.stop === b.stop && a.walking === b.walking && a.stay === b.stay;
 }
 
 /** A plan's key: its own key, or the slug for a route's first plan (all plans saved before C235). */
