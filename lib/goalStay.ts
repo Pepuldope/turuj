@@ -114,3 +114,9 @@ export function useGoalStay(slug: string, fallback: number) {
   );
   return { min: own ?? fallback, changed: own !== null && own !== fallback, set, reset: () => set(fallback) };
 }
+
+/** Puts a saved plan's own stay back (null: the place's default). */
+export function putGoalStayBack(slug: string, min: number | null) {
+  const { [slug]: _, ...rest } = readAll(); // eslint-disable-line @typescript-eslint/no-unused-vars
+  write(min === null ? rest : { ...rest, [slug]: Math.max(0, Math.min(STAY_MAX, Math.round(min))) });
+}

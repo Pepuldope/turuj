@@ -43,6 +43,8 @@ export interface SavedTrip {
   sun: LatLng;
   /** Height profile for the sun-arc picture; missing on trips saved before it existed. */
   profile?: TripProfile | null;
+  /** The car park or stop picked, "Pešo" and the own stay at the goal; put back on Otvoriť. Missing on trips saved before it existed. */
+  access?: SavedAccess;
   /** The stops the group added (only a saved trip keeps them); put back on Otvoriť. */
   stops?: TripStop[];
   savedAt: string;
@@ -68,6 +70,30 @@ export interface SavedTrip {
   offline: "ok" | "failed" | "pending" | "none";
   /** When the plan itself last changed on any device (ms); decides which copy wins in account sync. Missing on trips saved before sync existed (then savedAt counts). */
   changedAt?: number;
+}
+
+/**
+ * The choices on the access and goal steps that change the day (outside review, Dec 2026: without them a reopened plan
+ * fell back to the default car park, then offered "Uložiť zmeny", which overwrote the good plan).
+ */
+export interface SavedAccess {
+  /** Index into the trip's car parks (0 = our default). */
+  parking: number;
+  /** The stop picked, as an index in nearest-walk order; null = the default. */
+  stop: number | null;
+  /** "Pešo" from the start. */
+  walking: boolean;
+  /** Own minutes at the goal; null = the default for the place. */
+  stay: number | null;
+}
+
+/**
+ * The same choices? A plan saved before access existed counts as the defaults, and its stop as unknown (the default
+ * stop depends on the start), so an older bus plan does not turn into "Uložiť zmeny" by itself.
+ */
+export function sameAccess(a: SavedAccess | undefined, b: SavedAccess): boolean {
+  const x = a ?? { parking: 0, stop: b.stop, walking: false, stay: null };
+  return x.parking === b.parking && x.stop === b.stop && x.walking === b.walking && x.stay === b.stay;
 }
 
 /** A plan's key: its own key, or the slug for a route's first plan (all plans saved before C235). */

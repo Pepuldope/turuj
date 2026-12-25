@@ -12,10 +12,10 @@ import type { ReactNode } from "react";
 import type { BBox, Closure, LatLng } from "@/lib/types";
 import type { TripProfile } from "@/lib/tripProfile";
 import { makeOfflineCopy, pageBuildFiles } from "@/lib/offlineCopy";
-import { newPlanKey, planKey, useSavedTrips } from "@/lib/savedTrips";
+import { newPlanKey, planKey, sameAccess, useSavedTrips } from "@/lib/savedTrips";
 import { openedPlanKey } from "@/lib/openPlan";
 import { nextPlan } from "@/lib/nextPlan";
-import type { SavedTrail, SavedTrip } from "@/lib/savedTrips";
+import type { SavedAccess, SavedTrail, SavedTrip } from "@/lib/savedTrips";
 import { useInstalled, useIosBrowser } from "@/lib/installApp";
 import { APP_STORE_URL } from "@/lib/appStore";
 import { useTripSettings } from "@/lib/tripSettings";
@@ -37,6 +37,8 @@ import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 /** What saving a trip needs from its page. */
 interface SaveInput {
+  /** The car park or stop, "Pešo" and the own stay at the goal (put back on Otvoriť). */
+  access: SavedAccess;
   slug: string;
   /** The main trip's slug of the place, and the route as step 1 names it (the slug, or `<slug>/okruh` on the loop page); kept so a visit knows both. */
   place?: string;
@@ -99,7 +101,7 @@ const secondary =
  * Saving one trip, once per trip page: the page has two places to tap it (the save block at the end of the day card and,
  * on a friend's shared link, the box at the top; C91), and both show the same progress and result.
  */
-export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripPlan, profile, trail, custom = null, closures = [], weather = null }: SaveInput) {
+export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripPlan, profile, trail, custom = null, closures = [], weather = null, access }: SaveInput) {
   const { trips, save, patch, remove } = useSavedTrips();
   const { start } = useUserLocation();
   const { travel, today } = useTripSettings();
@@ -139,6 +141,7 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       (saved.start?.label ?? null) !== (start?.label ?? null) ||
       (saved.transit ?? false) !== transit ||
       (saved.withKids ?? false) !== withKids ||
+      !sameAccess(saved.access, access) ||
       saved.hikeMin !== hikeMin);
 
   // A saved plan saves its own changes while it is edited (C234, Peter 26 + 29 Nov 2026: "only if its already been saved
@@ -166,12 +169,13 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
         fixed: null,
         profile,
         stops,
+        access,
       });
       setAutoSaved(Date.now());
       track("plan_autosave", { trail: slug });
     }, 600);
     return () => window.clearTimeout(id);
-  }, [autoKey, time, start, driveMin, hikeMin, travel, transit, withKids, profile, stops, patch, slug]);
+  }, [autoKey, time, start, driveMin, hikeMin, travel, transit, withKids, profile, stops, access, patch, slug]);
   // The green box says "Zmena uložená" for a few seconds after a change was saved by itself.
   useEffect(() => {
     if (!autoSaved) return;
@@ -210,6 +214,7 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       sun,
       profile,
       stops,
+      access,
       trail,
       ...(custom ? { custom } : {}),
       gpx: custom ? null : gpxUrl,

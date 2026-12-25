@@ -1,6 +1,6 @@
 // Trail mode's walk back to the car or stop after the trail (lib/savedTrips.ts backWalkMin).
 import { describe, expect, it } from "vitest";
-import { backWalkMin } from "@/lib/savedTrips";
+import { backWalkMin, sameAccess } from "@/lib/savedTrips";
 import type { SavedTrail } from "@/lib/savedTrips";
 import { hikeMinutes } from "@/lib/dayPlan";
 
@@ -19,5 +19,17 @@ describe("backWalkMin (review, Dec 2026)", () => {
   });
   it("adds nothing to a custom route, whose saved time holds its walk back", () => {
     expect(backWalkMin({ hikeMin: 170, trail, custom: {} as never }, hikeMinutes)).toBe(0);
+  });
+});
+
+describe("a saved plan's car park, stop, Pešo and stay (review, Dec 2026)", () => {
+  it("counts a plan saved before access existed as the defaults", () => {
+    const defaults = { parking: 0, stop: null, walking: false, stay: null };
+    expect(sameAccess(undefined, defaults)).toBe(true);
+    expect(sameAccess(undefined, { ...defaults, parking: 1 })).toBe(false);
+    expect(sameAccess(undefined, { ...defaults, stop: 2 })).toBe(true);
+    expect(sameAccess({ ...defaults, stay: 40 }, { ...defaults, stay: 40 })).toBe(true);
+    expect(sameAccess({ ...defaults, walking: true }, defaults)).toBe(false);
+    expect(sameAccess({ ...defaults, stop: 2 }, { ...defaults, stop: 1 })).toBe(false);
   });
 });
