@@ -257,6 +257,8 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
     changed: changed && editing !== savedKey,
     /** A change was just saved by itself (C234): the green box says so for a moment. */
     autoSaved: autoSaved > 0,
+    /** The page shows another plan than the saved one (also while a change waits to save itself): the reminder isn't rewritten from it. */
+    unsaved: changed || !sameStops,
     /** How many plans this route has (this day's included). */
     plans: own.length,
     closedDay,
@@ -455,7 +457,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
               </span>
               <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />
             </LangLink>
-            {!askEve && <EveReminder rows trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
+            {!askEve && <EveReminder planSaved={!saving.unsaved} rows trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
           </div>
           <p className="text-center text-[13px] text-[var(--muted)]">
             {t("Zmenili ste plány?")}{" "}
@@ -512,7 +514,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
       <Reveal open={!!saved && askEve && !sheet} className="roll-flex-gap" appear animate={touched}>
         {saved && (
           <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
-            <EveReminder ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
+            <EveReminder planSaved={!saving.unsaved} ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
           </div>
         )}
       </Reveal>
@@ -543,7 +545,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
               </div>
               {held.eve && (
                 <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
-                  <EveReminder ask noLater trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
+                  <EveReminder planSaved={!saving.unsaved} ask noLater trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
                 </div>
               )}
               {askHeard && <HeardFrom onDone={saving.doneAskHeard} />}
@@ -565,7 +567,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
 
       {!withButton && status !== "saving" && shareButton(true)}
 
-      {!paged && saved && status !== "saving" && !askEve && <EveReminder trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
+      {!paged && saved && status !== "saving" && !askEve && <EveReminder planSaved={!saving.unsaved} trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
     </div>
   );
 }
@@ -610,7 +612,7 @@ export function SharedSave({ saving, plan, sun, closures = [], where = null }: {
         </p>
         {saving.askEve === "shared" && (
           <div className="rounded-xl bg-[var(--card-bg)] p-3">
-            <EveReminder ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => saving.patch({ eve })} onAsked={saving.doneAskEve} />
+            <EveReminder planSaved={!saving.unsaved} ask trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => saving.patch({ eve })} onAsked={saving.doneAskEve} />
           </div>
         )}
       </div>
