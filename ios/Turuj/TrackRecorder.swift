@@ -24,6 +24,8 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         manager.activityType = .fitness
         manager.pausesLocationUpdatesAutomatically = false
         store.closeUnfinished()
+        // A Live Activity left from a walk whose app was closed ends with it (LiveWalk's first use does that).
+        _ = LiveWalk.shared
     }
 
     var status: [String: Any] {
@@ -64,6 +66,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         guard var m = meta else { return nil }
         manager.stopUpdatingLocation()
         manager.allowsBackgroundLocationUpdates = false
+        LiveWalk.shared.end()
         meta = nil
         last = nil
         var out: [String: Any]
@@ -102,6 +105,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard var m = meta else { return }
         var changed = false
+        var kept: CLLocation?
         for loc in locations {
             let p = TrackPoint(lat: loc.coordinate.latitude, lon: loc.coordinate.longitude, ele: loc.verticalAccuracy > 0 ? loc.altitude : nil, time: loc.timestamp.timeIntervalSince1970, accuracy: loc.horizontalAccuracy)
             guard TrackMath.keeps(p, after: last) else { continue }
@@ -121,6 +125,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
             m.points += 1
             last = p
             store.append(p, to: m.id)
+            kept = loc
             changed = true
         }
         guard changed else { return }
@@ -128,6 +133,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         // The small file is rewritten now and then, so a closed app loses little of the totals (the points are all kept).
         if m.points % 20 == 0 || m.points <= 2 { store.write(m) }
         onChange?(status)
+        if let kept { LiveWalk.shared.update(kept) }
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {

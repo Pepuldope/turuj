@@ -1,0 +1,60 @@
+# Apple Health (after 1.0)
+
+A finished walk recorded in the app can be saved to the iPhone's **Health** app as a **hiking workout** with its
+start and end time, distance, climb and route on a map. Túruj only writes; it never reads anything from Health.
+
+Status (22 Dec 2026): native code on branch `claude/project-thread-9eh1t4`, **switched off** (`Bridge.healthOn = false`),
+never compiled or run (written without a Mac). It needs walk recording (`Bridge.recordingOn`), which is also off until a
+real test walk.
+
+## What is in the code
+
+| File | What |
+|---|---|
+| `Turuj/HealthExport.swift` | Asks for write permission (workouts, routes, walking distance) and saves the workout with `HKWorkoutBuilder` + a route builder. `HealthMath` = the plain arithmetic (minute-long distance pieces, start/end, climb), tested. |
+| `Turuj/Bridge.swift` | `health.status {id}` → `{ permission: "unavailable"/"ask"/"allowed"/"denied", saved }`; `health.save {id}` → `{ state: "saved"/"already"/"denied"/"unavailable"/"empty"/"running"/"error" }`. Feature `"health"` only when recording and Health are both on. |
+| `Info.plist`, `Info-Debug.plist` | `NSHealthUpdateUsageDescription` (the Slovak line in the permission sheet). |
+| `Turuj.entitlements` | The app's entitlements (wired in since the widget: app group). The HealthKit keys are **not in it yet** (see below). |
+| `TurujTests/HealthTests.swift` | The distance pieces add up to the walk's length, start/end, climb, no workout for short or running walks. |
+
+What a workout gets: activity Hiking, outdoor, distance as ~1-minute samples (so Health can show pace), climb
+(`HKMetadataKeyElevationAscended`), the route, sync id `turuj-<walk id>` so the same walk is never there twice.
+No calories and no heart rate: the phone can't measure them and Apple forbids writing guessed health data (5.1.3(ii)).
+
+What it needs from a finished walk (agreed with the tracking work): `TrackMeta` with `id`, `startedAt`, `endedAt` and
+the points file (lat, lon, height, time, accuracy). Nothing else.
+
+## Switching it on: who does what
+
+1. **Webikon (account holder) or Peter with App Manager + certificates access:** in developer.apple.com →
+   Certificates, Identifiers & Profiles → Identifiers → `sk.turuj.ios` → tick **HealthKit** → Save. Free.
+2. **Code:** add the HealthKit keys to `Turuj.entitlements` (already wired into the project for the widget's app group):
+   `com.apple.developer.healthkit` = true and `com.apple.developer.healthkit.access` = empty array (or Xcode → target
+   Turuj → Signing & Capabilities → + Capability → HealthKit, which does the same), then `Bridge.healthOn = true`.
+   Doing this before step 1 makes signing fail.
+3. **Site:** a "Uložiť do Zdravia" button after a walk in Moje výlety (`lib/nativeApp.ts`, shown only when
+   `TurujApp.features` has `"health"`), English line in `lib/en.ts`, and a paragraph in `/sukromie` + `/en/privacy`:
+   the walk can be saved to Apple Health on the user's tap, only on the phone, Túruj reads nothing from Health and
+   sends nothing from it anywhere.
+4. **App Store Connect:** App Privacy answers do **not** change (Health data never leaves the phone through Túruj,
+   so it is not "collected"). Add one line to the description and the review notes: "Saves recorded hikes to Apple
+   Health (write only)". Apple asks that the Health link is clear in the app (2.5.1): the button text does that.
+5. **Peter on a real iPhone (only he can):** record a short walk, tap the button, allow in the sheet, then open
+   Health → Browse → Activity → Workouts: a Túruj hike with map, distance and climb. Tap again: no second copy.
+   In Fitness the hike shows too.
+
+## Apple rules that apply
+
+- 5.1.3(i): no Health data for ads, marketing or data mining; say what we write. (2.5.1: HealthKit only for health
+  and fitness, and it must work with the Health app.)
+- 5.1.3(ii): no false or guessed data, no personal health data in iCloud.
+- 5.1.1: privacy policy must cover it (step 3).
+
+## Not doing (and why)
+
+- **Strava:** Strava imports from Health only workouts made by Apple's own Workout app, not other apps' hikes, so
+  Health does not get our walks into Strava. Its API is free but a new app may connect only 1 athlete (10 by
+  self-upgrade); more needs a review that has taken weeks to months in 2026, and the token exchange needs our server.
+  Until then the GPX share already in the app works for Strava (upload on strava.com), Garmin, Komoot and Mapy.com.
+- **Reading from Health** (steps, heart rate): nothing in Túruj needs it, and it adds a second permission and
+  stricter review.

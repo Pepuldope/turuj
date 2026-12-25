@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { trailStops } from "@/lib/wayAhead";
 import { primaryTrailhead, routeWalk, sunLocation } from "@/lib/data";
 import { pickWalk, stopsByWalk } from "@/lib/walkFacts";
 import { gpxUrlFor } from "@/lib/gpx";
@@ -505,6 +506,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
               duration_min: trip.duration_min,
               goal: trip.destination.name,
               bbox: trail.bbox,
+              stops: trailStops(trip.pois, trip.destination.name),
             }}
             walk={{ points: trip.path.map(([lon, lat]) => [+lat.toFixed(5), +lon.toFixed(5)]), loop: trip.route === "okruh" }}
           />

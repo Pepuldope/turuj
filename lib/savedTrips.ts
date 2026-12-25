@@ -8,6 +8,7 @@ import type { TripProfile } from "@/lib/tripProfile";
 import type { FixedRide } from "@/lib/dayPlan";
 import type { Travel } from "@/lib/tripSettings";
 import type { WalkTrip } from "@/lib/onTrail";
+import type { TrailStop } from "@/lib/wayAhead";
 import type { BBox } from "@/lib/types";
 import type { WeatherForecast } from "@/lib/weather";
 import "@/lib/legacyStorage";
@@ -123,6 +124,8 @@ export interface SavedTrail extends WalkTrip {
   duration_min: number;
   goal: string;
   bbox: BBox | null;
+  /** Huts, springs, viewpoints on the walk, for the way ahead in the iPhone app's Live Activity. Absent on trips saved before 22 Dec 2026. */
+  stops?: TrailStop[];
   /** Walk from the trail to the parking or stop at the end, minutes, no kids pace (the walk to the trail, one way). Missing on trips saved before it existed. */
   back_min?: number;
 }

@@ -1,5 +1,6 @@
 import UIKit
 import WebKit
+import WidgetKit
 
 /// What the site's pages can ask of the app. A page calls
 ///   await window.TurujApp.call("track.start", { slug, name })
@@ -8,18 +9,46 @@ import WebKit
 final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     static let name = "turuj"
     /// Bump when a command is added, so the site can tell what an older app can't do.
-    static let api = 1
+    /// 2: "widget.set" (the Home Screen widget with the next saved trip).
+    /// 3: "track.start" takes the walk's plan for the Live Activity, and "live.turned".
+    static let api = 3
     /// Walk recording (background GPS) is switched off for 1.0: Peter 22 Dec 2026 launches with only what is sure to
     /// work (the site + reminders); recording comes back in 1.1 after test walks. Its code stays; flip this to bring it back
     /// (and put "location" back under UIBackgroundModes in Info.plist).
-    static let recordingOn = false
+    static let recordingOn = walkTest
+    /// Test walks before recording and the Live Activity ship: on in TestFlight builds (testers only) and in Debug builds
+    /// started with "-walkTest"; never in a build installed from the App Store. To ship them, set recordingOn and
+    /// liveActivityOn to true (ios/HANDOFF-1.1.md, "Shipping to the App Store").
+    static let walkTest: Bool = {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-walkTest") { return true }
+        #endif
+        return isTestFlight
+    }()
+    /// Installed from TestFlight: its receipt is a sandbox one ("sandboxReceipt"); App Store installs have "receipt",
+    /// and a build run from Xcode has none.
+    static let isTestFlight: Bool = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+    /// The walk on the lock screen and in the Dynamic Island while it is recorded (Live Activity, ios/Turuj/LiveWalk.swift),
+    /// with the way ahead: the next change of trail marking and the next stops. Off until tested on a real walk; it needs
+    /// recordingOn too, because only a recording app gets GPS with the phone locked.
+    static let liveActivityOn = walkTest
+    /// Saving a finished walk to Apple Health (HealthExport). Off until the HealthKit capability is on for sk.turuj.ios in
+    /// Webikon's account and the HealthKit keys are in Turuj.entitlements (ios/HEALTH.md). Needs recording, so it is off while that is.
+    static let healthOn = false
     /// What this app can do, for the page (window.TurujApp.features).
-    static var features: [String] { recordingOn ? ["reminders", "track"] : ["reminders"] }
+    static var features: [String] {
+        var out = ["reminders", "widget"]
+        if recordingOn { out.append("track") }
+        if recordingOn && liveActivityOn { out.append("liveActivity") }
+        if recordingOn && healthOn { out.append("health") }
+        return out
+    }
     private static var featuresJSON: String { "[" + features.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }
 
     private weak var controller: WebViewController?
     private let recorder = TrackRecorder.shared
     private let reminders = Reminders.shared
+    private let health = HealthExport.shared
 
     init(controller: WebViewController) {
         self.controller = controller
@@ -64,7 +93,8 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         let args = body["args"] as? [String: Any] ?? [:]
         let text = { (key: String) -> String in (args[key] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
 
-        if cmd.hasPrefix("track.") && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
+        if (cmd.hasPrefix("track.") || cmd.hasPrefix("live.")) && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
+        if cmd.hasPrefix("health.") && !(Self.recordingOn && Self.healthOn) { return replyHandler(nil, "health is off in this version") }
 
         switch cmd {
         case "info":
@@ -76,9 +106,16 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "track.start":
             let slug = text("slug")
             guard !slug.isEmpty, slug.count <= 120 else { return replyHandler(nil, "no trip") }
-            recorder.start(slug: slug, name: String(text("name").prefix(80))) { state in replyHandler(["state": state, "status": self.recorder.status], nil) }
+            recorder.start(slug: slug, name: String(text("name").prefix(80))) { state in
+                // With the walk's plan (lib/wayAhead.ts livePlan) the walk also shows on the lock screen.
+                let live = state == "recording" && !LiveWalk.shared.running && LiveWalk.shared.start(plan: args["plan"])
+                replyHandler(["state": state, "status": self.recorder.status, "live": live || LiveWalk.shared.running], nil)
+            }
         case "track.stop":
             replyHandler(recorder.stop() ?? ["kept": false], nil)
+        case "live.turned":
+            LiveWalk.shared.turned()
+            replyHandler(true, nil)
         case "track.status":
             replyHandler(recorder.status, nil)
         case "track.list":
@@ -91,6 +128,16 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             guard let file = recorder.store.gpxFile(text("id")) else { return replyHandler(false, nil) }
             controller?.share([file])
             replyHandler(true, nil)
+
+        // A finished walk into Apple Health as a hiking workout (off unless healthOn; write only, never read).
+        case "health.status":
+            let id = text("id")
+            replyHandler(["permission": health.permission, "saved": TrackStore.valid(id) && health.isSaved(id)], nil)
+        case "health.save":
+            let id = text("id")
+            guard let meta = recorder.store.meta(id) else { return replyHandler(["state": "empty"], nil) }
+            if meta.id == recorder.status["id"] as? String { return replyHandler(["state": "running"], nil) }
+            health.save(meta: meta, points: recorder.store.points(id)) { replyHandler(["state": $0], nil) }
 
         // Reminders planned on the phone.
         case "reminders.set":
@@ -105,6 +152,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             reminders.cancel(group: group, kind: kind.isEmpty ? nil : kind) { replyHandler(true, nil) }
         case "reminders.planned":
             reminders.planned { replyHandler($0, nil) }
+
+        // The Home Screen widget's next trips (ios/TurujWidgets): the page sends them each time the saved list changes,
+        // the app keeps them in the app group, and the widget reads them there with no signal.
+        case "widget.set":
+            guard let feed = NextTrips.from(args) else { return replyHandler(nil, "bad list") }
+            if feed.save() { WidgetCenter.shared.reloadAllTimelines() }
+            replyHandler(feed.trips.count, nil)
 
         // The screen stays on while the walker follows the map.
         case "screen.keepOn":

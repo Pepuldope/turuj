@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { formatDateSk, formatDistance, formatDurationShort } from "@/lib/format";
 import { useLang, useT } from "@/lib/i18n";
 import { isoDayOf } from "@/lib/eve";
-import { asRecording, asTracks, canRecord, onNativeEvent, trackMinutes, useNativeApp } from "@/lib/nativeApp";
+import { asRecording, asTracks, canLiveActivity, canRecord, onNativeEvent, trackMinutes, useNativeApp } from "@/lib/nativeApp";
+import type { LivePlan } from "@/lib/wayAhead";
 import type { NativeApp, NativeTrack, RecordingStatus } from "@/lib/nativeApp";
 import { track } from "@/lib/analytics";
 
@@ -42,7 +43,7 @@ function summary(t: NativeTrack, now: number, lang: "sk" | "en"): string {
 type Note = "denied" | "kept" | "short" | null;
 
 /** In the trail screen: start and end the recording of this walk. */
-export function WalkRecorder({ slug, name }: { slug: string; name: string }) {
+export function WalkRecorder({ slug, name, plan }: { slug: string; name: string; plan?: () => LivePlan | null }) {
   const t = useT();
   const lang = useLang();
   const app = useNativeApp();
@@ -65,7 +66,9 @@ export function WalkRecorder({ slug, name }: { slug: string; name: string }) {
     setBusy(true);
     setNote(null);
     try {
-      const got = (await app.call("track.start", { slug, name })) as { state?: string; status?: unknown };
+      // With the walk's plan the app also shows the way ahead on the lock screen (Live Activity, app 1.1 on).
+      const live = canLiveActivity(app) ? plan?.() : null;
+      const got = (await app.call("track.start", live ? { slug, name, plan: live } : { slug, name })) as { state?: string; status?: unknown };
       if (got.state === "denied") setNote("denied");
       else {
         setStatus(asRecording(got.status));
