@@ -2,8 +2,9 @@ name: Site up check
 
 # Every 30 minutes: is turuj.sk answering? It asks for the home page, one trip page and the
 # sign-in check. Each is tried three times (twice again, 30 s apart) before the job fails, so one
-# slow answer is not an alarm. A failed scheduled run e-mails the repo owner; that e-mail is the
-# alert. Reads only, writes nothing, never touches the data workflows or the deploy.
+# slow answer is not an alarm (a lasting 429 is one: outside review, Dec 2026). It also reads today's
+# Worker request count. A failed scheduled run e-mails the repo owner; that e-mail is the alert.
+# Reads only, writes nothing, never touches the data workflows or the deploy.
 # (GitHub may start a scheduled run a few minutes late, and switches schedules off after 60 days
 # without repo activity; a push to main turns them back on.)
 
@@ -24,12 +25,15 @@ jobs:
       - name: Home, a trip page, sign-in check
         shell: bash
         run: |
+          # A browser's User-Agent: the site's bot rules answer plain curl with 403 (24 Dec 2026 run).
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
           # check <name> <path> <text the answer must contain>
           check() {
-            local name="$1" path="$2" needle="$3" body code
+            local name="$1" path="$2" needle="$3" body head code
             for attempt in 1 2 3; do
               body="$(mktemp)"
-              code="$(curl -sS -m 25 -o "$body" -w '%{http_code}' -H 'Cache-Control: no-cache' "$SITE$path" 2>&1)" || code="curl-failed"
+              head="$(mktemp)"
+              code="$(curl -sS -m 25 -A "$UA" -D "$head" -o "$body" -w '%{http_code}' -H 'Cache-Control: no-cache' "$SITE$path" 2>&1)" || code="curl-failed"
               if [ "$code" = "200" ] && grep -q -- "$needle" "$body"; then
                 echo "ok: $name ($path)"
                 return 0
@@ -37,13 +41,18 @@ jobs:
               echo "attempt $attempt: $name ($path) gave $code"
               [ "$attempt" -lt 3 ] && sleep 30
             done
-            # 429 = Cloudflare answered but throttled this runner (GitHub's machines share IPs with crawlers;
-            # 19 Dec 2026 21:11 UTC every page gave 429 for 2 minutes and the run emailed Peter). The site is up.
-            if [ "$code" = "429" ]; then
-              echo "::warning title=turuj.sk throttled this check::$name ($path) answered 429 three times (rate limit on GitHub's shared IP, site is up)"
+            # A Cloudflare challenge (header cf-mitigated: challenge) is the site's own bot rule stopping this
+            # runner; real visitors pass it, so it is a warning, not an outage.
+            if grep -qi '^cf-mitigated: *challenge' "$head"; then
+              echo "::warning title=turuj.sk challenged this check::$name ($path) got a Cloudflare challenge ($code); the bot rule caught the runner, the site itself answered"
               return 0
             fi
+            # A 429 three times over a minute is NOT "throttled, site is up": on 19 Dec 2026 it was the free plan's
+            # 100,000 daily Worker requests running out, and the site was down for everyone until midnight UTC.
             echo "::error title=turuj.sk is not answering::$name ($path) failed three times, last answer: $code"
+            echo "Start of the last answer:"
+            head -c 400 "$body" | tr -d '\000' || true
+            echo
             return 1
           }
           failed=0
@@ -51,3 +60,36 @@ jobs:
           check "trip page" "/trasa/krivan" "Túruj" || failed=1
           check "sign-in check" "/api/auth/me" '"account"' || failed=1
           exit "$failed"
+
+      # The free plan's 100,000 Worker requests a day (they reset at midnight UTC): warn at 70 %, fail at 90 %,
+      # so the e-mail comes while there is still time to act. Read-only analytics query; if the token can't
+      # read analytics the step only says so (it must never fail a run for its own sake).
+      - name: Worker requests today
+        if: always()
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "No Cloudflare token here: request count not checked."
+            exit 0
+          fi
+          day="$(date -u +%F)"
+          query='query($acc: String!, $day: Date!) { viewer { accounts(filter: {accountTag: $acc}) { workersInvocationsAdaptive(limit: 10000, filter: {date: $day}) { sum { requests } } } } }'
+          payload="$(jq -n --arg q "$query" --arg acc "$CLOUDFLARE_ACCOUNT_ID" --arg day "$day" '{query: $q, variables: {acc: $acc, day: $day}}')"
+          answer="$(curl -sS -m 30 https://api.cloudflare.com/client/v4/graphql -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' --data "$payload" || true)"
+          used="$(echo "$answer" | jq '[.data.viewer.accounts[0].workersInvocationsAdaptive[]?.sum.requests] | add // empty' 2>/dev/null || true)"
+          if [ -z "$used" ]; then
+            echo "::notice title=Request count not read::The token could not read Worker analytics: $(echo "$answer" | jq -c '.errors // .' 2>/dev/null | head -c 300)"
+            exit 0
+          fi
+          pct=$(( used * 100 / 100000 ))
+          echo "Worker requests today (UTC $day): $used of 100000 ($pct %)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$pct" -ge 90 ]; then
+            echo "::error title=Worker requests at $pct %::$used of the free 100,000 today; the site stops answering when they run out (reset at midnight UTC)"
+            exit 1
+          fi
+          if [ "$pct" -ge 70 ]; then
+            echo "::warning title=Worker requests at $pct %::$used of the free 100,000 today"
+          fi

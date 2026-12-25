@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clientIp, fromDataCentre, isBot, localDay, visitorHash } from "./visitDays";
+import { clientIp, fromDataCentre, fromIosApp, isBot, localDay, visitorHash } from "./visitDays";
 
 describe("localDay", () => {
   it("uses Slovak local time, not UTC", () => {
@@ -31,6 +31,15 @@ describe("clientIp", () => {
     expect(clientIp(new Headers({ "cf-connecting-ip": "9.9.9.9", "x-forwarded-for": "1.1.1.1" }))).toBe("9.9.9.9");
     expect(clientIp(new Headers({ "x-forwarded-for": "1.1.1.1, 2.2.2.2" }))).toBe("1.1.1.1");
     expect(clientIp(new Headers())).toBeNull();
+  });
+});
+
+describe("fromIosApp", () => {
+  const app = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 TurujApp/1.0";
+  it("tells the Túruj iPhone app from Safari, and never takes it for a bot", () => {
+    expect(fromIosApp(app)).toBe(true);
+    expect(isBot(app)).toBe(false);
+    expect(fromIosApp("Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1")).toBe(false);
   });
 });
 

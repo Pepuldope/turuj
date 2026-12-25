@@ -576,8 +576,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
 
   // The day map's pins: only the ride's end, your stops and the goal, each with the time you are there.
   const dayMarkers = useMemo<MapMarker[]>(() => {
-    // The computer's intro card: a picture of the routes on offer and nothing else (Peter, 23 Dec 2026).
-    if (!day) return introCard ? [] : markers;
+    // The computer's intro card: a picture of the routes on offer (Peter, 23 Dec 2026) and where they lead, the goal's
+    // pin, so the lines don't end in nothing (Peter, 24 Dec 2026). The card is inert, so the pin has no click.
+    if (!day) return introCard ? markers.filter((m) => m.id === "goal").map((m) => ({ ...m, onClick: undefined, action: undefined })) : markers;
     const hhmm = (ms: number) => formatTime(new Date(ms));
     const parkId = transit ? `ts-${stops[stopChoice]?.id}` : `pk-${parkingLots[choice]?.id}`;
     return markers.flatMap((m): MapMarker[] => {
@@ -635,6 +636,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
         corners(trail.bbox);
         // The computer's intro card shows every route, so it frames them all (Peter, 23 Dec 2026).
         if (introCard) for (const o of others) for (const [lat, lon] of o.points) pts.push({ lat, lon });
+        if (introCard && goal) pts.push(goal);
         if (pts.length === 0 && goal) pts.push(goal);
       } else if (f === "day") {
         // Only your day: the picked route's own line and the walk from the car, not the place's box with the

@@ -11,6 +11,8 @@ export interface MyAccount {
   name: string | null;
   /** A team account: no browser of it is counted (set on /statistiky). */
   team?: boolean;
+  /** May see the numbers on /statistiky. */
+  stats?: boolean;
 }
 
 type State = { loaded: boolean; account: MyAccount | null };

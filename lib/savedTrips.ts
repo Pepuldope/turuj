@@ -123,6 +123,23 @@ export interface SavedTrail extends WalkTrip {
   duration_min: number;
   goal: string;
   bbox: BBox | null;
+  /** Walk from the trail to the parking or stop at the end, minutes, no kids pace (the walk to the trail, one way). Missing on trips saved before it existed. */
+  back_min?: number;
+}
+
+/**
+ * Minutes from the end of the trail back to the car or stop at this group's pace (outside review, Dec 2026:
+ * trail mode's "be at the goal by" left it out). Trips saved before back_min existed: half of what the plan
+ * counted on top of the trail, on the safe side (an added stop or a goal stay only makes it earlier).
+ */
+export function backWalkMin(trip: Pick<SavedTrip, "hikeMin" | "withKids" | "trail" | "custom">, pace: (min: number, kids: boolean) => number): number {
+  const trail = trip.trail;
+  if (!trail) return 0;
+  const kids = trip.withKids ?? false;
+  if (typeof trail.back_min === "number") return trail.back_min > 0 ? pace(trail.back_min, kids) : 0;
+  // A custom route's saved duration already holds its walk back to the car.
+  if (trip.custom) return 0;
+  return Math.max(0, Math.ceil((trip.hikeMin - pace(trail.duration_min, kids)) / 2));
 }
 
 const KEY = "turuj-saved-trips";

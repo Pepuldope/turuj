@@ -40,3 +40,60 @@ export function unmappedTrailRules<R extends ClosureDates & { reason: string; se
     return !sel.sections?.length && !sel.route_refs?.length;
   });
 }
+
+/** A walk point this close to a closure rule's stretch crosses it, metres (as the pipeline matches ways, 25 m). */
+const CROSS_M = 20;
+
+/**
+ * Every closure rule whose stretches the walk uses, whatever their dates (outside review, Dec 2026: a route saved in
+ * December checked closures only for the next 30 days, so the Malá Fatra spring closure never reached its plan).
+ * `raw` is the place's path map as loaded (its `closures` name edges of that file); `line` the walk in the same metres.
+ */
+export function crossedRules(raw: { nodes: number[][]; edges: (readonly unknown[])[]; closures?: Record<string, number[]> }, line: readonly (readonly [number, number])[]): string[] {
+  if (!raw.closures || line.length === 0) return [];
+  const cell = 50;
+  const grid = new Map<string, [number, number][]>();
+  for (const [x, y] of line) {
+    const key = `${Math.floor(x / cell)}:${Math.floor(y / cell)}`;
+    const list = grid.get(key);
+    if (list) list.push([x, y]);
+    else grid.set(key, [[x, y]]);
+  }
+  const near = (x: number, y: number) => {
+    const cx = Math.floor(x / cell);
+    const cy = Math.floor(y / cell);
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++)
+        for (const [px, py] of grid.get(`${cx + dx}:${cy + dy}`) ?? []) if (Math.hypot(px - x, py - y) <= CROSS_M) return true;
+    return false;
+  };
+  const out: string[] = [];
+  for (const [id, ks] of Object.entries(raw.closures)) {
+    let hits = 0;
+    let all = 0;
+    for (const k of ks) {
+      const e = raw.edges[k];
+      if (!e) continue;
+      const a = raw.nodes[e[0] as number];
+      const b = raw.nodes[e[1] as number];
+      const mid = (e[4] as number[] | undefined) ?? [];
+      const pts: [number, number][] = [[a[0], a[1]]];
+      for (let i = 0; i + 1 < mid.length; i += 2) pts.push([mid[i], mid[i + 1]]);
+      pts.push([b[0], b[1]]);
+      // Along the edge every ~10 m: the walk's line is thinned, so its points may fall between the edge's.
+      for (let i = 0; i + 1 < pts.length; i++) {
+        const [ax, ay] = pts[i];
+        const [bx, by] = pts[i + 1];
+        const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 10));
+        for (let j = 0; j < n; j++) {
+          all++;
+          if (near(ax + ((bx - ax) * j) / n, ay + ((by - ay) * j) / n)) hits++;
+        }
+      }
+      if (hits >= 7) break;
+    }
+    // At least ~60 m along the rule's stretch (a path crossing it touches about 40 m), or all of a short one.
+    if (hits >= 7 || (all > 0 && hits === all)) out.push(id);
+  }
+  return out.sort();
+}

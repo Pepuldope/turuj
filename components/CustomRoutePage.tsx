@@ -43,7 +43,7 @@ export async function CustomRoutePage({ slug, lang }: { slug: string; lang: Lang
       bus: r.transit,
     }));
   // Every closure rule's dates: the page drops the stretches of the ones in force (the path map lists them per rule).
-  const rules = getClosureRules().map((r) => ({ id: r.id, kind: r.kind, starts_on: r.starts_on, ends_on: r.ends_on, verified_on: r.verified_on }));
+  const rules = getClosureRules().map((r) => ({ id: r.id, kind: r.kind, starts_on: r.starts_on, ends_on: r.ends_on, verified_on: r.verified_on, reason: r.reason, source_url: r.source_url }));
   // Trail closures the path map cannot draw (a whole valley): the browser checks their dates and shuts the page.
   const whole = unmappedTrailRules(trip.closure_rule_ids, getClosureRules()).map((r) => ({
     id: r.id, kind: r.kind, starts_on: r.starts_on, ends_on: r.ends_on, verified_on: r.verified_on, reason: r.reason,

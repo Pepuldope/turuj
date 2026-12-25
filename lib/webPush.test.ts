@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { b64url, encryptFor, fromB64url, isPushEndpoint, newVapidKeys, vapidPublicKey } from "@/lib/webPush";
+import { afterEach, vi } from "vitest";
+import { b64url, encryptFor, fromB64url, isPushEndpoint, newVapidKeys, pushKeysLookRight, sendPush, vapidPublicKey } from "@/lib/webPush";
 
 const enc = new TextEncoder();
 
@@ -60,5 +61,40 @@ describe("webPush", () => {
     expect(isPushEndpoint("https://storage.googleapis.com/x")).toBe(false);
     expect(isPushEndpoint("https://attacker.mozilla.com/x")).toBe(false);
     expect(isPushEndpoint("https://wns2-db5p.notify.windows.com/w/?token=x")).toBe(true);
+  });
+});
+
+describe("subscription keys and send results (review, Dec 2026)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  async function realSub() {
+    const ua = (await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"])) as CryptoKeyPair;
+    const p256dh = b64url(new Uint8Array(await crypto.subtle.exportKey("raw", ua.publicKey)));
+    return { endpoint: "https://fcm.googleapis.com/fcm/send/x", keys: { p256dh, auth: b64url(crypto.getRandomValues(new Uint8Array(16))) } };
+  }
+
+  it("takes only key sizes a browser hands out", async () => {
+    const sub = await realSub();
+    expect(pushKeysLookRight(sub.keys)).toBe(true);
+    expect(pushKeysLookRight({ p256dh: "a", auth: "b" })).toBe(false);
+    expect(pushKeysLookRight({ p256dh: sub.keys.p256dh, auth: b64url(new Uint8Array(15)) })).toBe(false);
+    const wrongStart = new Uint8Array(65);
+    wrongStart[0] = 3;
+    expect(pushKeysLookRight({ p256dh: b64url(wrongStart), auth: sub.keys.auth })).toBe(false);
+  });
+
+  it("says gone for keys that can't be encrypted for and for a final refusal, failed for busy", async () => {
+    const keys = await newVapidKeys();
+    const sub = await realSub();
+    const notOnCurve = new Uint8Array(65);
+    notOnCurve[0] = 4;
+    const fetchMock = vi.fn(async () => new Response(null, { status: 201 }));
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await sendPush({ ...sub, keys: { ...sub.keys, p256dh: b64url(notOnCurve) } }, "{}", keys)).toBe("gone");
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(await sendPush(sub, "{}", keys)).toBe("ok");
+    for (const [status, want] of [[400, "gone"], [403, "gone"], [404, "gone"], [410, "gone"], [429, "failed"], [413, "failed"], [500, "failed"], [503, "failed"]] as const) {
+      fetchMock.mockResolvedValueOnce(new Response(null, { status }));
+      expect(await sendPush(sub, "{}", keys), String(status)).toBe(want);
+    }
   });
 });

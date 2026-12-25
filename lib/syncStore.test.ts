@@ -60,6 +60,24 @@ describe("syncAccount storing", () => {
     expect(rows(acc).map((r) => `${r.key}@${r.at}`)).toEqual(["a@2", "b@2", "c@2"]);
   });
 
+  it("reserves the day's writes before writing, so parallel calls can't overspend", async () => {
+    const max = { plan: 300, visit: 3000 };
+    const caps = { writes: 10, bytes: 8_000_000 };
+    const calls = Array.from({ length: 5 }, (_, c) => store.syncAccount(acc, { plans: Array.from({ length: 6 }, (_, i) => plan(`p${c}x${i}`, 1)) }, NOW, max, caps));
+    await Promise.all(calls);
+    expect(rows(acc)).toHaveLength(10);
+  });
+
+  it("gives back what a call reserved but didn't write", async () => {
+    const max = { plan: 300, visit: 3000 };
+    const caps = { writes: 4, bytes: 8_000_000 };
+    // Three items, all older than nothing: two written, the same two again write nothing.
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1)] }, NOW, max, caps);
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1)] }, NOW, max, caps);
+    await store.syncAccount(acc, { plans: [plan("c", 1), plan("d", 1), plan("e", 1)] }, NOW, max, caps);
+    expect(rows(acc).map((r) => r.key)).toEqual(["a", "b", "c", "d"]);
+  });
+
   it("refuses to grow an account past its size cap, but still takes deletions (review A2)", async () => {
     const max = { plan: 300, visit: 3000 };
     const one = JSON.stringify(plan("a", 1).body).length;
@@ -168,9 +186,16 @@ describe("the most items an account may hold", () => {
     expect(a.plans.at).toEqual({});
   });
   it("counts live items, not deletion marks, toward the maximum (review A50)", async () => {
-    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), gone("c", 1)] }, NOW, small);
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), plan("c", 1)] }, NOW, small);
+    await store.syncAccount(acc, { plans: [plan("a", 1), plan("b", 1), gone("c", 2)] }, NOW, small);
     await store.syncAccount(acc, { plans: [plan("d", 5)] }, NOW, small);
     expect(rows(acc).map((r) => r.key)).toEqual(["a", "b", "c", "d"]);
+  });
+  it("writes nothing for deleting what the account never had", async () => {
+    const a = await store.syncAccount(acc, { plans: [plan("a", 1), gone("x", 1), gone("y", 1)] }, NOW);
+    expect(rows(acc).map((r) => r.key)).toEqual(["a"]);
+    expect(a.plans.want).toEqual([]);
+    expect(a.plans.at).toEqual({});
   });
   it("ignores the items of a list past the maximum", async () => {
     await store.syncAccount(acc, { plans: ["a", "b", "c", "d", "e"].map((k) => plan(k, 1)) }, NOW, small);

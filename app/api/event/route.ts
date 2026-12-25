@@ -1,7 +1,7 @@
 import { refuseOnPreview } from "@/lib/previewGuard";
-import { countedDetail, countEvent } from "@/lib/eventCounts";
+import { countAppEvent, countedDetail, countEvent } from "@/lib/eventCounts";
 import { fromOtherSite, overCallLimit } from "@/lib/routeGuard";
-import { fromDataCentre, isBot, localDay, requestAsn } from "@/lib/visitDays";
+import { fromDataCentre, fromIosApp, isBot, localDay, requestAsn } from "@/lib/visitDays";
 
 // Adds one to this month's and today's total of a counted action (lib/eventCounts.ts).
 // Called by lib/analytics.ts next to the Umami event. Without the Cloudflare
@@ -23,7 +23,12 @@ export async function POST(request: Request): Promise<Response> {
     if (raw.length > MAX_BODY) return new Response(null, { status: 204 });
     const { name, detail: sent } = JSON.parse(raw) as { name?: unknown; detail?: unknown };
     const detail = countedDetail(name, sent);
-    if (detail !== null) await countEvent(localDay(new Date()), name as string, detail);
+    if (detail !== null) {
+      const day = localDay(new Date());
+      await countEvent(day, name as string, detail);
+      // From the iPhone app: also its own counter, so the app shows apart from the website.
+      if (fromIosApp(userAgent)) await countAppEvent(day, name as string);
+    }
   } catch (err) {
     console.warn("[event] not counted:", err);
   }

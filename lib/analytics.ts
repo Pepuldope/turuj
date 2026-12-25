@@ -22,6 +22,7 @@ export type AnalyticsEvent =
   | "app_link" // "Získať appku" tapped: home bottom bar or after saving a trip
   | "app_store" // a link to the iPhone app in the App Store: home bottom bar (from: bar), after saving (from: saved), reminders (from: reminders), /aplikacia (from: page)
   | "app_installed" // Android install dialog accepted on /aplikacia
+  | "app_first_open" // iPhone app: the first page load on this phone after installing (VisitBeacon); about the number of downloads that were opened
   | "trip_done" // a saved trip marked as done: "Už sme tu boli" in Moje výlety (how: list) or "Áno" to "Boli ste tu?" on the trip page (how: ask) or on the home page (how: home), or "Boli sme tu" by hand on the trip page (how: page); "Nie" afterwards does not take it back
   | "review_sent" // the quick review was accepted by the server
   | "on_trail" // "Začať výlet" tapped on a saved trip in Moje výlety (trail mode opens)
@@ -45,7 +46,7 @@ export type AnalyticsEvent =
 type EventData = Record<string, string | number | boolean>;
 
 /** Also added to our own monthly totals (app/api/event, lib/eventCounts.ts; per month in event_month and per day in event_day), since Umami's free plan has no API a script could read (only a CSV export by hand). */
-const KEPT: ReadonlySet<AnalyticsEvent> = new Set(["start_set", "trip_open", "trip_saved", "share_sent", "shared_open", "nav_open", "plus_want", "plus_no", "plan_commit", "heard_from", "gpx_download", "on_trail", "list_empty", "day_pick", "trip_search", "trip_done", "review_sent"]);
+const KEPT: ReadonlySet<AnalyticsEvent> = new Set(["start_set", "trip_open", "trip_saved", "share_sent", "shared_open", "nav_open", "plus_want", "plus_no", "plan_commit", "heard_from", "gpx_download", "on_trail", "list_empty", "day_pick", "trip_search", "trip_done", "review_sent", "app_first_open"]);
 
 /**
  * The actions that mean "this trip is planned", and the name each gives in plan_commit's `via`.

@@ -103,9 +103,34 @@ export function isPushEndpoint(endpoint: string): boolean {
   }
 }
 
-/** Sends one message. "gone": the subscription no longer exists (unsubscribed, app removed). */
+/**
+ * Keys as a browser really hands them out (RFC 8291): p256dh an uncompressed P-256 point (65 bytes,
+ * starting 0x04), auth 16 bytes. Anything else can never be encrypted for, so it is refused at the door
+ * (outside review, Dec 2026: junk rows only failed later, at send time, and kept their place in the queue).
+ */
+export function pushKeysLookRight(keys: { p256dh: string; auth: string }): boolean {
+  try {
+    const p = fromB64url(keys.p256dh);
+    const a = fromB64url(keys.auth);
+    return p.length === 65 && p[0] === 4 && a.length === 16;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Sends one message. "gone": the subscription can never take a message (unsubscribed, app removed, keys
+ * that can't be encrypted for, or the push service refused it for good); its rows are deleted. "failed":
+ * worth one more try later (no answer, the service busy or down).
+ */
 export async function sendPush(sub: PushSub, message: string, keys: VapidKeys, now = Date.now()): Promise<"ok" | "gone" | "failed"> {
-  if (!isPushEndpoint(sub.endpoint)) return "gone";
+  if (!isPushEndpoint(sub.endpoint) || !pushKeysLookRight(sub.keys)) return "gone";
+  let body: Uint8Array<ArrayBuffer>;
+  try {
+    body = await encryptFor(sub, message);
+  } catch {
+    return "gone";
+  }
   try {
     const res = await fetch(sub.endpoint, {
       method: "POST",
@@ -119,10 +144,13 @@ export async function sendPush(sub: PushSub, message: string, keys: VapidKeys, n
         TTL: "1800",
         Urgency: "normal",
       },
-      body: await encryptFor(sub, message),
+      body,
     });
-    if (res.status === 404 || res.status === 410) return "gone";
-    return res.ok ? "ok" : "failed";
+    if (res.ok) return "ok";
+    // A refusal that won't change (bad endpoint, keys, or one subscribed to another site's key) is final;
+    // busy (429), timeout (408) and too big (413, our own message) are not about the subscription.
+    if (res.status >= 400 && res.status < 500 && ![408, 413, 429].includes(res.status)) return "gone";
+    return "failed";
   } catch {
     return "failed";
   }

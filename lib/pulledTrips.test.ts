@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import pulledList from "../data/pulled-trips.json";
 import { pulledHtml, pulledResponse, pulledSlug } from "./pulledTrips";
@@ -16,9 +17,10 @@ describe("pulledSlug", () => {
       expect(pulledSlug(p, slugs), p).toBeNull();
   });
 
-  it("does nothing with an empty list, and shipped list is empty", () => {
+  it("does nothing with an empty list, and the shipped list names only real trips", () => {
     expect(pulledSlug("/trasa/vrsatec-od-auta", [])).toBeNull();
-    expect(pulledList).toEqual([]);
+    // 24 Dec 2026 (Peter's card): TANAP routes off the marked trail high up, until the rebuild keeps them on marked trails.
+    for (const slug of pulledList as string[]) expect(existsSync(`public/data/trips/${slug}.json`), slug).toBe(true);
   });
 });
 
