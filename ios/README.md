@@ -86,7 +86,7 @@ It ends with "Upload succeeded". Apple then processes the build and e-mails if s
 These builds are for internal testers only and can't be sent to App Review; an App Store build is uploaded from Xcode with **Distribute App › App Store Connect**.
 
 - "No Accounts", or a keychain error -25308: Xcode's saved login is broken. Sign in again under **Settings › Accounts**.
-- An e-mail about `NSHealthShareUsageDescription` (ITMS-90683): add that text to `Info.plist` and `Info-Debug.plist`, raise the build number and upload again.
+- An e-mail "ITMS-90683: Missing purpose string": the app's code can reach something private that `Info.plist` has no text for. Add the key it names to `Info.plist` and `Info-Debug.plist`, raise the build number and upload again. (Build 3 was refused for `NSHealthShareUsageDescription`: Apple wants it even though Túruj never reads Health.)
 
 ## Before the App Store
 

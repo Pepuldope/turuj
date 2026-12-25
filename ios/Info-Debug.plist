@@ -26,6 +26,9 @@
 	<!-- Asked the first time a recorded walk is saved to Health (off until Bridge.healthOn; see ios/HEALTH.md). Write only. -->
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Túruj uloží váš zaznamenaný výlet do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
+	<!-- Never shown: Túruj reads nothing from Health. Apple refuses the upload without it (ITMS-90683, build 3, 25 Dec 2026). -->
+	<key>NSHealthShareUsageDescription</key>
+	<string>Túruj z aplikácie Zdravie nič nečíta, iba do nej ukladá vaše zaznamenané výlety.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

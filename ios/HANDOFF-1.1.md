@@ -11,7 +11,7 @@ Written 24 Dec 2026. Once you've done a step, tick it here in a commit, or tell 
 | **Walk recording + Live Activity**: the walk is recorded with the phone locked, and the lock screen and Dynamic Island show the next trail sign ("o 650 m prejdite na zelenú značku"), the next stops, when to be at the goal and sunset | **On in TestFlight only** (`Bridge.walkTest`). Off in App Store installs until it has been tested on real walks |
 | **Apple Health**: a finished walk is saved as a hike | Prepared, stays off (`Bridge.healthOn = false`). Only the Apple account step below is needed now |
 
-**Status 25 Dec 2026:** #384 is merged, so the code is on `main`. The app group and the widget's App ID are registered (section 1, except HealthKit). Build **1.1 (3)** is uploaded to TestFlight, internal testers only. Next: section 4. The next upload needs build number **4** or higher, see "Upload to TestFlight" in [README.md](README.md).
+**Status 25 Dec 2026:** #384 is merged, so the code is on `main`. The app group and the widget's App ID are registered (section 1, except HealthKit). Build 3 was refused for a missing Health text; **1.1 (4)** has it and is the build for TestFlight, internal testers only. Next: section 4. The next upload needs build number **5** or higher, see "Upload to TestFlight" in [README.md](README.md).
 
 ## 1. Apple developer account (once, ~10 min)
 
@@ -39,7 +39,7 @@ The app shows the live turuj.sk, so the page side must be deployed before a buil
 1. At the top of Xcode, set the destination to **Any iOS Device (arm64)**.
 2. **Product › Archive**. The Organizer window opens when it's done.
 3. **Distribute App › TestFlight Internal Only › Distribute**. This upload includes the widget extension.
-4. In App Store Connect, open the Túruj app, then **TestFlight**. Build **1.1 (3)** shows up after about 15 to 30 minutes of processing.
+4. In App Store Connect, open the Túruj app, then **TestFlight**. The build shows up after about 15 to 30 minutes of processing.
 5. Under **Internal Testing**, add a group, add Peter as a tester, and add the build. Internal testers need no Apple beta review. Peter gets an e-mail and installs the build with the **TestFlight** app.
 
 **Don't send 1.1 for App Review from this build.** Recording is off for App Store installs, but `Info.plist` declares background location, and Apple rejects unused background modes (2.5.4). See "Shipping to the App Store" below.
