@@ -54,6 +54,7 @@ enum Palette {
     static let hillBack = Color(light: 0xBFD8F5, dark: 0x22385A)
     static let hillFront = Color(light: 0x9DC2EE, dark: 0x2C4870)
     static let sun = Color(light: 0xF2B544, dark: 0xF5D488)
+    static let sunText = Color(light: 0x8A4A0B, dark: 0xF5D488)
     static let badge = Color(light: 0xFFFFFF, dark: 0x0E1A2C)
     static let badgeSoft = Color(light: 0xFFFFFF, dark: 0x0E1A2C, alpha: 0.72)
 }
@@ -143,7 +144,7 @@ struct NextTripView: View {
 
     private func titleBlock(_ trip: NextTrip, size: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(words.toward(NextTrips.onDay(trip, at: entry.date, english: words.en)))
+            Text(words.toward(NextTrips.onDay(trip, at: entry.date, english: words.en) + " " + trip.day))
                 .font(.footnote).foregroundStyle(Palette.muted).lineLimit(1)
             Text(trip.name)
                 .font(.system(size: size, weight: .heavy))
@@ -176,7 +177,7 @@ struct NextTripView: View {
             leaveBadge(trip)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(alignment: .bottom) { Hills(winter: NextTrips.isWinter(trip.date), sunX: 0.75).padding(-14).frame(height: 70) }
+        .background(alignment: .bottom) { Hills(winter: NextTrips.isWinter(trip.date), sunX: 0.75, sunset: trip.sunset.map { clock($0) }).padding(-14).frame(height: 70) }
     }
 
     private func medium(_ trip: NextTrip) -> some View {
@@ -192,7 +193,7 @@ struct NextTripView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(alignment: .bottom) { Hills(winter: NextTrips.isWinter(trip.date), sunX: 0.86).padding(-14).frame(height: 76) }
+        .background(alignment: .bottom) { Hills(winter: NextTrips.isWinter(trip.date), sunX: 0.86, sunset: trip.sunset.map { "\(words.sunsetShort) \(clock($0))" }).padding(-14).frame(height: 76) }
     }
 
     /// Lock Screen: the system tints it, so plain text only.
@@ -200,7 +201,8 @@ struct NextTripView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text("\(words.toward(NextTrips.onDay(trip, at: entry.date, english: words.en))) \(trip.name)").font(.headline).lineLimit(1)
             Text("\(words.leaveAt(trip.ride)) \(clock(trip.leave))").monospacedDigit()
-            if let days = NextTrips.daysUntil(trip.date, from: entry.date), days > 1 { Text(NextTrips.countdown(days, english: words.en)) }
+            let extra = [trip.offBy.map { "\(words.offBy) \(clock($0))" }, trip.sunset.map { "\(words.sunsetShort) \(clock($0))" }].compactMap { $0 }
+            if !extra.isEmpty { Text(extra.joined(separator: " · ")).monospacedDigit() }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -226,6 +228,8 @@ struct Hills: View {
     let winter: Bool
     /// Where the sun sits, 0 left to 1 right.
     let sunX: CGFloat
+    /// Sunset time written under the sun ("15:58", "západ 15:58"); none on the empty widget.
+    var sunset: String? = nil
 
     var body: some View {
         GeometryReader { g in
@@ -234,6 +238,16 @@ struct Hills: View {
                 Circle().fill(Palette.sun)
                     .frame(width: h * 0.24, height: h * 0.24)
                     .position(x: w * sunX, y: h * 0.3)
+                if let sunset {
+                    Text(sunset)
+                        .font(.caption2.weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(Palette.sunText)
+                        .fixedSize()
+                        // Just left of the sun, so it stays clear of the words above and the badges below.
+                        .frame(width: 90, alignment: .trailing)
+                        .position(x: w * sunX - h * 0.12 - 6 - 45, y: h * 0.3)
+                }
                 ridge(w, h, [(0, 0.62), (0.26, 0.32), (0.42, 0.48), (0.62, 0.14), (0.84, 0.5), (1, 0.42)])
                     .fill(Palette.hillBack)
                 if winter {
