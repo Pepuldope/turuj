@@ -11,7 +11,16 @@
 	<!-- Asked when the walker opens the trail screen or looks for trips near them. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Túruj ukáže, kde na trase práve ste, a nájde výlety z vášho miesta.</string>
-	<!-- 1.0 has no walk recording, so no location with the phone locked (UIBackgroundModes location comes back with it in 1.1, see Bridge.recordingOn). -->
+	<!-- Location with the phone locked, for recording a walk (1.1). In TestFlight builds recording is on (Bridge.walkTest);
+	     in App Store builds it is off until Bridge.recordingOn is set to true. Don't send a build to App Review with this
+	     key while recording is off there: Apple rejects background modes the app doesn't use (2.5.4). -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<!-- The walk on the lock screen and in the Dynamic Island while it is recorded (Bridge.liveActivityOn, off until tested). -->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<!-- Asked the first time a recorded walk is saved to Health (off until Bridge.healthOn; see ios/HEALTH.md). Write only. -->
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Túruj uloží váš zaznamenaný výlet do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu.</string>
@@ -23,6 +32,18 @@
 	<!-- Only HTTPS, as every app uses: no export paperwork. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- turuj://open?path=… : a tap on the Home Screen widget opens that page of ours (Site.path(fromAppLink:)). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>sk.turuj.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>turuj</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>sk</string>
 </dict>

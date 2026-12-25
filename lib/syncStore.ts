@@ -1,5 +1,5 @@
 import { accountDb } from "@/lib/auth";
-import { ACCOUNT_BYTES, SYNC_WRITES, budgetLeft, spendBudget } from "@/lib/dayBudget";
+import { ACCOUNT_BYTES, SYNC_WRITES, returnBudget, takeBudget } from "@/lib/dayBudget";
 import { MAX_PLANS, MAX_VISITS, SEND_BUDGET, cleanItemText, decide } from "@/lib/syncMerge";
 import type { CheckAnswer, Held, KindAnswer, SyncAnswer, SyncKind, SyncRequest, WireItem } from "@/lib/syncMerge";
 
@@ -53,6 +53,8 @@ async function mergeKind(d: NonNullable<Awaited<ReturnType<typeof accountDb>>>, 
     const wasLive = !!had && !had.gone;
     // A full account takes no new live items; existing ones still update, and deletions always go through.
     if (!item.gone && !wasLive && count >= max) continue;
+    // Deleting what the account never had writes nothing: the device drops its own mark once answered.
+    if (item.gone && !had) continue;
     // Outside review A1, A2 (6 Dec 2026): a day's writes and the account's size are capped, so one
     // account can't spend the site's free 100k row writes or fill the database. What doesn't fit is
     // refused like an item past the cap, and the device sends it again on a later sync.
@@ -104,12 +106,16 @@ export async function syncAccountText(
   const partial = req.partial === true;
   const scope = `sync:${accountId}`;
   const held = await d.prepare(`SELECT COALESCE(SUM(length(body)), 0) AS bytes FROM account_item WHERE account = ?`).bind(accountId).first<{ bytes: number }>();
-  const room: Room = { writes: await budgetLeft(d, scope, caps.writes, now), bytes: held?.bytes ?? 0, maxBytes: caps.bytes };
-  const startWrites = room.writes;
+  // The day's writes are reserved before anything is written and the unused part given back after
+  // (outside review, Dec 2026): counting afterwards let parallel calls all see the same room, and a call
+  // that failed half-way was never counted. A call that fails keeps its whole reservation.
+  const asked = (Array.isArray(req.plans) ? Math.min(req.plans.length, max.plan) : 0) + (Array.isArray(req.visits) ? Math.min(req.visits.length, max.visit) : 0);
+  const reserved = await takeBudget(d, scope, Math.min(asked, caps.writes), caps.writes, now);
+  const room: Room = { writes: reserved, bytes: held?.bytes ?? 0, maxBytes: caps.bytes };
   const plans = await mergeKind(d, accountId, "plan", req.plans, partial, now, max.plan, room);
   const visits = await mergeKind(d, accountId, "visit", req.visits, partial, now, max.visit, room);
-  const spent = startWrites - room.writes;
-  if (spent > 0) await spendBudget(d, scope, spent, now);
+  const spent = reserved - room.writes;
+  await returnBudget(d, scope, room.writes, now);
   // Anything written: the account's version moves on, so other devices' "anything new?" says yes.
   const rev = spent > 0
     ? ((await d.prepare(`INSERT INTO account_rev (account, rev) VALUES (?, 1) ON CONFLICT (account) DO UPDATE SET rev = rev + 1 RETURNING rev`).bind(accountId).first<{ rev: number }>())?.rev ?? 0)

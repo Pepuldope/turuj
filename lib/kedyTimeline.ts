@@ -344,6 +344,8 @@ export interface KedyCard {
   known: boolean;
   /** The walk ends after sunset. */
   afterSunset: boolean;
+  /** The walk ends later than SAFE_MARGIN_MIN before sunset: never offered as a one-tap fix (review, Dec 2026). */
+  tooLateForFix: boolean;
   /** Up to four skies along the walk, for the small icon row. */
   skies: { kind: SkyKind; night: boolean }[];
   tempMin: number | null;
@@ -430,6 +432,7 @@ export function describeCandidate(input: KedyCardInput, c: KedyCandidate, select
     storm,
     known: !!report,
     afterSunset: !!sun && w.end > sun.sunset,
+    tooLateForFix: !sun || w.end.getTime() > sun.sunset.getTime() - SAFE_MARGIN_MIN * MIN,
     skies,
     tempMin: sum?.tempMin ?? null,
     tempMax: sum?.tempMax ?? null,
@@ -527,7 +530,9 @@ export interface KedyWarning {
 export function dryFix(cards: KedyCard[]): WarnFix | null {
   // Never a one-tap way into the dark (outside review A20, 6 Dec 2026): a drier time that ends after
   // sunset stays on the list with its consequence, but is not offered as the fix.
-  const dry = (c: KedyCard) => !c.selected && c.known && !c.wet && !c.storm && !c.afterSunset;
+  // ... and not one that leaves less than the safety margin of light either (review, Dec 2026: 31 Oct at 10:00 ended
+  // 7 min after sunset, because the days get shorter).
+  const dry = (c: KedyCard) => !c.selected && c.known && !c.wet && !c.storm && !c.afterSunset && !c.tooLateForFix;
   const time = cards.find((c) => dry(c) && c.sameDay && c.suggested);
   if (time) return { kind: "time", start: time.start, way: "dry" };
   const day = cards.find((c) => dry(c) && !c.sameDay && c.suggested);
@@ -583,6 +588,8 @@ export interface DayTile {
   /** The driest day that works (ties: the earliest), shown with the "najlepšie" pill. */
   best: boolean;
   selected: boolean;
+  /** At the plan's start time the walk ends at least SAFE_MARGIN_MIN before that day's sunset (else not a one-tap fix). */
+  inLight: boolean;
 }
 
 export interface DayTilesInput {
@@ -626,6 +633,7 @@ export function dayTiles(input: DayTilesInput): DayTile[] {
       state: closed ? "closed" : short ? "short" : gone ? "gone" : "ok",
       best: false,
       selected: iso === planDate,
+      inLight: !!sun && b.getTime() <= sun.sunset.getTime() - SAFE_MARGIN_MIN * MIN,
     } satisfies DayTile;
   });
   let best = -1;

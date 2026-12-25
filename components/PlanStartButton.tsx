@@ -10,6 +10,9 @@ import { useT } from "@/lib/i18n";
  * a page it doesn't know and reloaded the whole page a second later (Peter, 23 Dec 2026).
  */
 export const PLAN_START_EVENT = "turuj:plan-start";
+/** Turns to one plan page by its step id ("places", "result"…), from outside the steps (the intro's sight cards, VisitLink). */
+export const PLAN_PAGE_EVENT = "turuj:plan-page";
+export const openPlanPage = (id: string) => window.dispatchEvent(new CustomEvent<string>(PLAN_PAGE_EVENT, { detail: id }));
 
 /** big: the intro's main action at the top of the computer's planner card (Peter, 24 Dec 2026: the plan button must win
  * attention, on top of the card with the full map under it, so it shows on the first screen of small laptops too). */

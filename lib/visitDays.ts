@@ -28,6 +28,11 @@ export function isBot(userAgent: string): boolean {
   return userAgent === "" || BOT_UA.test(userAgent) || isbotList(userAgent);
 }
 
+/** The Túruj iPhone app: its web view adds "TurujApp/<version>" to the browser name (ios/Turuj/WebViewController.swift). */
+export function fromIosApp(userAgent: string): boolean {
+  return /\bTurujApp\//.test(userAgent);
+}
+
 /**
  * Networks of cloud servers, not homes or phones: crawlers that run pages in a full browser come from
  * these (14 Dec 2026: ~5,100 one-day "visitors" in a day). Left out on purpose: Cloudflare, Akamai

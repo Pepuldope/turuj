@@ -34,6 +34,15 @@ export const CALLS_PER_RUN = 44;
 /** At most this many reminders are claimed in one run; what is left waits five minutes. */
 export const MAX_SENDS_PER_RUN = 40;
 
+/** Trips one phone may have reminders for at once: a family planning a few weekends fits, a script filling the queue doesn't. */
+export const MAX_TRIPS_PER_PHONE = 8;
+
+/** True when this phone already holds reminders for MAX_TRIPS_PER_PHONE other trips (this one may always be re-planned). */
+async function phoneFull(db: D1Like, endpoint: string, slug: string): Promise<boolean> {
+  const row = await db.prepare(`SELECT COUNT(DISTINCT slug) AS n FROM push_plan WHERE endpoint = ? AND slug != ?`).bind(endpoint, slug).first<{ n: number }>();
+  return (row?.n ?? 0) >= MAX_TRIPS_PER_PHONE;
+}
+
 const staleMs = (kind: string) => (kind === EVE ? EVE_STALE_MS : STALE_MS);
 
 const SCHEMA = [
@@ -113,6 +122,7 @@ export interface PlanItem {
 export async function planReminders(db: D1Like, sub: PushSub, slug: string, name: string, items: PlanItem[], lang: "sk" | "en", now = Date.now()) {
   await ensure(db);
   const keep = items.filter((i) => REMINDER_KINDS.includes(i.kind) && i.at > now && i.at < now + MAX_AHEAD_MS).slice(0, REMINDER_KINDS.length);
+  if (keep.length > 0 && (await phoneFull(db, sub.endpoint, slug))) return 0;
   await db.batch([
     db.prepare(`DELETE FROM push_plan WHERE endpoint = ? AND slug = ? AND kind != ?`).bind(sub.endpoint, slug, EVE),
     ...keep.map((i) =>
@@ -136,6 +146,7 @@ export async function planEve(db: D1Like, sub: PushSub, job: EveJob, at: number,
   await ensure(db);
   await db.prepare(`DELETE FROM push_plan WHERE endpoint = ? AND slug = ? AND kind = ?`).bind(sub.endpoint, job.slug, EVE).run();
   if (!(at > now && at < now + EVE_MAX_AHEAD_MS)) return false;
+  if (await phoneFull(db, sub.endpoint, job.slug)) return false;
   await db
     .prepare(`INSERT OR REPLACE INTO push_plan (endpoint, slug, kind, at, sub, message) VALUES (?, ?, ?, ?, ?, ?)`)
     .bind(sub.endpoint, job.slug, EVE, at, JSON.stringify(sub), JSON.stringify(job))

@@ -72,6 +72,19 @@ describe("onTrail", () => {
     expect(timing(pos, 600, now, sunset).late).toBe(true);
   });
 
+  it("leaves time for the walk from the trail back to the car (review, Dec 2026)", () => {
+    const pos = locate(walk, at(50), null);
+    const now = new Date("2026-10-29T12:00:00Z");
+    const sunset = new Date("2026-10-29T15:40:00Z");
+    const t = timing(pos, 120, now, sunset, 25);
+    expect(t.leftMin).toBe(115);
+    expect(t.latestAtGoal?.toISOString()).toBe("2026-10-29T13:45:00.000Z");
+    expect(t.backIfTurned?.toISOString()).toBe("2026-10-29T12:55:00.000Z");
+    // Leaving the goal at the latest time still gets them to the car 30 min before sunset.
+    const atCar = t.latestAtGoal!.getTime() + (60 + 25) * 60000;
+    expect(sunset.getTime() - atCar).toBeGreaterThanOrEqual(30 * 60000);
+  });
+
   it("follows a loop that ends where it starts", () => {
     const ring: WalkTrip["path"] = [...path, ...path.slice(0, 100).reverse().map(([lon, lat, e]) => [lon + 0.002, lat, e] as [number, number, number])];
     ring.push([19, 48, 500]);

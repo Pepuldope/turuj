@@ -5,6 +5,8 @@ import type { AccountMonth } from "@/lib/auth";
 import type { DayEvents, MonthEvents } from "@/lib/eventCounts";
 import type { MonthStats } from "@/lib/visitStore";
 import { useT } from "@/lib/i18n";
+import { openSignIn, useAccount } from "@/lib/account";
+import { StatsGrant } from "@/components/StatsGrant";
 
 interface Stats {
   months: MonthStats[] | null;
@@ -33,6 +35,9 @@ const DAY_PICK: [string, string][] = [
   ["iny", "Iný deň"],
 ];
 
+/** The first month with iPhone app counts (the app came out on 24 Dec 2026). */
+const APP_FROM = "2026-12";
+
 /** Tables with many columns: inside a sideways-scrolling box on a phone, with a gap between columns. */
 const WIDE_TABLE = "w-full text-left text-sm [&_td]:pr-3 [&_th]:pr-3 [&_th]:align-bottom";
 
@@ -52,15 +57,30 @@ function split(counts: Record<string, number> | undefined, labels: [string, stri
 /** The tables on /statistiky, read from /api/statistiky when the page opens. */
 export function StatsTables() {
   const t = useT();
-  const [data, setData] = useState<Stats | "loading" | "error">("loading");
+  const [data, setData] = useState<Stats | "loading" | "error" | "signedout" | "denied">("loading");
+  const { loaded, account } = useAccount();
+  const who = account?.email ?? "";
   useEffect(() => {
+    // The numbers are only for the team (Peter 24 Dec 2026): asked again after signing in or out.
+    if (!loaded) return;
     fetch("/api/statistiky", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d: Stats) => setData(d))
-      .catch(() => setData("error"));
-  }, []);
+      .catch((status) => setData(status === 401 ? "signedout" : status === 403 ? "denied" : "error"));
+  }, [loaded, who]);
 
   if (data === "loading") return <p>{t("Načítavame…")}</p>;
+  if (data === "signedout" || data === "denied")
+    return (
+      <div className="flex flex-col items-start gap-2">
+        <p>{data === "signedout" ? t("Čísla vidí len tím Túruj. Prihláste sa tímovým účtom.") : t("Tento účet čísla nevidí. Prístup vám môže dať niekto z tímu.")}</p>
+        {data === "signedout" && (
+          <button type="button" onClick={openSignIn} className="min-h-10 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-4 text-sm font-semibold hover:border-[var(--accent)]">
+            {t("Prihlásiť sa")}
+          </button>
+        )}
+      </div>
+    );
   if (data === "error") return <p>{t("Čísla sa nepodarilo načítať. Skúste stránku obnoviť.")}</p>;
   const { months: rows, events, accounts, days } = data;
 
@@ -97,6 +117,49 @@ export function StatsTables() {
         </table>
       )}
       <p className="text-sm opacity-70">{t("Počítame len prehliadače, v ktorých človek klikol, ťukol, posunul stránku alebo pohol myšou, a nie roboty ani cloudové servery (od 15. 12. 2026). 14. 12. 2026 prišlo asi 5 100 automatických „návštev“ za jeden deň: z decembra sú vyradené.")}</p>
+      {rows && rows.some((r) => r.month >= APP_FROM) && (
+        <>
+          <h2>{t("iPhone appka")}</h2>
+          <p className="text-sm">{t("Tí istí ľudia a akcie ako vyššie, ale len v appke Túruj pre iPhone (počíta sa od 24. 12. 2026). V číslach vyššie sú tiež. Kto má appku aj prehliadač, počíta sa ako dvaja. Nové inštalácie: koľko telefónov appku prvýkrát otvorilo, teda približne stiahnutia (opätovná inštalácia sa počíta znova; presný počet stiahnutí je v App Store Connect).")}</p>
+          <div className="overflow-x-auto">
+            <table className={WIDE_TABLE}>
+              <thead>
+                <tr className="border-b border-[var(--border)]">
+                  <th className="py-2">{t("Mesiac")}</th>
+                  <th>{t("Nové inštalácie")}</th>
+                  <th>{t("Ľudia")}</th>
+                  <th>{t("2+ dni")}</th>
+                  <th>{t("4+ dni")}</th>
+                  <th>{t("Otvorené výlety")}</th>
+                  <th>{t("Naplánované")}</th>
+                  <th>{t("Uložené")}</th>
+                  <th>{t("Začaté výlety")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows
+                  .filter((r) => r.month >= APP_FROM)
+                  .map((r) => {
+                    const app = events?.find((e) => e.month === r.month)?.app ?? {};
+                    return (
+                      <tr key={r.month} className="border-b border-[var(--border)]">
+                        <td className="py-2">{r.month}</td>
+                        <td className="font-semibold">{app.app_first_open ?? 0}</td>
+                        <td className="font-semibold">{r.app_visitors ?? 0}</td>
+                        <td>{r.app_visitors_2plus_days ?? 0}</td>
+                        <td className="font-semibold">{r.app_visitors_4plus_days ?? 0}</td>
+                        <td>{app.trip_open ?? 0}</td>
+                        <td className="font-semibold">{app.plan_commit ?? 0}</td>
+                        <td>{app.trip_saved ?? 0}</td>
+                        <td>{app.on_trail ?? 0}</td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
       {events && events.length > 0 && (
         <>
           <h2>{t("Plány")}</h2>
@@ -315,6 +378,7 @@ export function StatsTables() {
       <p className="text-xs opacity-70">
         {t("Človek, ktorému sa medzi dňami zmení IP adresa (napr. mobil na inej sieti), sa počíta ako dvaja ľudia, takže ľudí môže byť o niečo menej a ľudí s 2+ a 4+ dňami o niečo viac, ako ukazujú čísla.")}
       </p>
+      {account?.stats && <StatsGrant />}
     </>
   );
 }

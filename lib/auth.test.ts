@@ -38,6 +38,8 @@ describe("helpers", () => {
     expect(auth.safeNext("/trasa/x?d=1")).toBe("/trasa/x?d=1");
     expect(auth.safeNext("//evil.com")).toBe("/");
     expect(auth.safeNext("/\\evil.com")).toBe("/");
+    expect(auth.safeNext("/.//evil.com")).toBe("/");
+    expect(auth.safeNext("/a/..//evil.com")).toBe("/");
     expect(auth.safeNext("https://evil.com")).toBe("/");
     expect(auth.safeNext(null)).toBe("/");
     // Browsers drop tabs and line breaks, so these would become //example.com (review A13).

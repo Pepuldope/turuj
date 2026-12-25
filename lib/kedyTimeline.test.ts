@@ -214,8 +214,13 @@ describe("the option cards", () => {
   });
   it("offers the way out of rain as a tap when the drier time stays in daylight", () => {
     const cards = kedyCards(input());
-    const light = { ...cards[1], afterSunset: false };
+    const light = { ...cards[1], afterSunset: false, tooLateForFix: false };
     expect(dryFix([cards[0], light])).toEqual({ kind: "time", start: "09:05", way: "dry" });
+  });
+  it("never offers a drier time that ends inside the 30 minutes before sunset (review, Dec 2026)", () => {
+    const cards = kedyCards(input());
+    const dusk = { ...cards[1], afterSunset: false, tooLateForFix: true };
+    expect(dryFix([cards[0], dusk])).toBeNull();
   });
 });
 

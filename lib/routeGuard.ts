@@ -1,6 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getDb } from "@/lib/d1";
-import { spendBudget } from "@/lib/dayBudget";
+import { takeOne } from "@/lib/dayBudget";
 
 // The routing APIs spend the free OpenRouteService quota (2,000 routes a day),
 // so a script asking for random places could use it up for everyone. Two cheap
@@ -97,12 +97,15 @@ async function overRouteDay(req: Request): Promise<boolean> {
   return overDay(req, "ors", ROUTES_A_DAY);
 }
 
-/** Counts one costly call for this visitor today; true past `cap`. A failing count never costs the call. */
+/**
+ * Counts one costly call for this visitor today; true past `cap`. Past the cap nothing more is written
+ * (lib/dayBudget.ts takeOne), so a refused call costs no database write. A failing count never costs the call.
+ */
 async function overDay(req: Request, what: string, cap: number): Promise<boolean> {
   try {
     const db = await getDb();
     if (!db) return false;
-    return (await spendBudget(db, `${what}:${clientKey(req.headers.get("CF-Connecting-IP"))}`, 1)) > cap;
+    return !(await takeOne(db, `${what}:${clientKey(req.headers.get("CF-Connecting-IP"))}`, cap));
   } catch {
     return false;
   }

@@ -133,6 +133,11 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   const t = useT();
   const lang = useLang();
   const { destination, rideTo, approachMin, trailStart, transit: transitAccess, noCar, noBus, parking, stop, skip, walkFrom, trailJoin, walk: onFoot, choose, pickStop, stopChoice, stopTotals, stopsPending, setWalking, custom } = useTripAccess();
+  // A custom route's own closure rules (saved with it) count with the trip's, so a plan for a later day still warns.
+  const dayClosures = useMemo(() => {
+    const extra = (custom?.closures ?? []).filter((c) => !closures.some((o) => o.id === c.id));
+    return extra.length ? [...closures, ...extra] : closures;
+  }, [custom, closures]);
   // The walk from the parking (by car) or the stop (by train/bus) to the trail and back belongs to the day,
   // with or without a start: the walk back to the car must fit the light too. Parked up the trail, the
   // stretch below is skipped both ways.
@@ -318,9 +323,9 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
     sun,
     tripPlan,
     profile,
-    trail: custom ? customTrail : trail,
+    trail: custom ? customTrail : trail && { ...trail, back_min: approachMin },
     custom,
-    closures,
+    closures: dayClosures,
     weather,
   });
 
@@ -447,7 +452,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
     tooLong,
     tanapLate,
     sun,
-    closures,
+    closures: dayClosures,
     driveNote: driveStatus === "loading" && !walking ? (transit ? t("Počítame cestu na zastávku…") : t("Počítame cestu autom…")) : null,
     onTyped: (hhmm) => {
       setAskedWalk(hhmm);
@@ -590,7 +595,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
             ) : (
               <p className="text-[var(--muted)]">{t("Odchod {time} z miesta kamaráta, nižšie je prepočítaný z vášho.", { time: shared.time ?? "" })}</p>
             )}
-            <SharedSave saving={saving} plan={plan} sun={sun} closures={closures} where={calendarPlace} />
+            <SharedSave saving={saving} plan={plan} sun={sun} closures={dayClosures} where={calendarPlace} />
             {ownTrip}
           </div>
         )}
@@ -794,7 +799,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
 
         {/* Saving sits at the end of the day card (Peter's pick, 26 Nov 2026), also with no plan yet. */}
         <div data-nosnippet data-save-wrap className="border-t border-[var(--border)] pt-4 [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer">
-          <SaveTripButton sun={sun} tripPlan={tripPlan} closures={closures} saving={saving} where={calendarPlace} share={trip} />
+          <SaveTripButton sun={sun} tripPlan={tripPlan} closures={dayClosures} saving={saving} where={calendarPlace} share={trip} />
         </div>
         {/* The visited row, the card's last row (Peter, 27 Nov 2026: in the same card as Save, not a card of its own). */}
         {visit}

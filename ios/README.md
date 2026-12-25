@@ -1,9 +1,13 @@
 # Túruj for iPhone
 
+**Building 1.1? Start with [HANDOFF-1.1.md](HANDOFF-1.1.md)** (Apple account steps, TestFlight, what to check).
+
 The app shows the pages of turuj.sk in its own window and adds what a browser tab can't do:
 
 - **Záznam trasy (OFF in 1.0, back in 1.1).** Switched off by `Bridge.recordingOn = false` (Peter 22 Dec 2026: launch with only what is sure to work); the pages hide it unless `window.TurujApp.features` has `"track"`. To bring it back: set `recordingOn = true`, put `location` back under `UIBackgroundModes` in `Info.plist`, set `recordingInThisVersion = true` in `WalkFlowTests`, and restore the /sukromie lines. When on, the walk is recorded with the phone locked or the app in the background, kept on the phone, and saved as a GPX file through iPhone's share sheet.
+- **Live Activity with the way ahead (OFF, for 1.1 after test walks).** While a walk is recorded, the lock screen and the Dynamic Island show where the trail marking changes colour next ("o 650 m prejdite na zelenú značku"), the next stops (huts, springs, viewpoints, the goal) with distance and time, when to be at the goal and the sunset. The page sends the walk's plan with `track.start` (`lib/wayAhead.ts` `livePlan`); the app places each recorded GPS point on it (`Turuj/WalkGuide.swift`, the same rules as `lib/onTrail.ts`) and updates the Live Activity (`Turuj/LiveWalk.swift`), drawn by `TurujWidgets/TrailActivity.swift` from `Shared/TrailActivityAttributes.swift`. No server, no push; works without signal. Switched by `Bridge.liveActivityOn` (needs `recordingOn`). Design: https://claude.ai/artifact/PmPWQY9PCdmCWdB6A4BT8K.
 - **Reminders without signal.** "Kedy sa otočiť", "pred západom slnka" and the evening-before reminder are planned on the phone itself, so they come at their time with no connection. A tap opens the trip.
+- **Widget with the next trip (after 1.0).** A Home Screen and Lock Screen widget shows the next saved plan: its day, when to leave, the latest to be off the trail (sunset less 30 min) and sunset. See "Widget" below.
 - **Saved trips without signal**, as in the home-screen web app: the site's service worker runs in the app because the web view is bound to `turuj.sk` (`WKAppBoundDomains`).
 
 The pages find the app at `window.TurujApp` (put there by `Turuj/Bridge.swift` before the page's own scripts) and talk to it with `await window.TurujApp.call("track.start", { slug, name })`. The page side is `lib/nativeApp.ts` and `components/WalkRecorder.tsx`; in a browser `window.TurujApp` is not there and nothing changes.
@@ -13,11 +17,28 @@ The pages find the app at `window.TurujApp` (put there by `Turuj/Bridge.swift` b
 | Path | What |
 |---|---|
 | `Turuj.xcodeproj` | Written by hand, no generator. Sources are picked up from the folders below (Xcode 16 "synchronized folders"), so a new file needs no project edit. |
+| `TurujWidgets/` | The widget extension: `TurujWidgets` (the bundle), `NextTripWidget` (next saved trip). |
+| `Shared/` | Code in both the app and the widget extension: `NextTrips` (the widget's list in the app group). |
+| `Turuj.entitlements`, `TurujWidgets.entitlements`, `TurujWidgets-Info.plist` | The app group for both, the extension's Info.plist. |
 | `Turuj/` | The app. `WebViewController` (the one screen), `Bridge` (commands from the page), `TrackRecorder` + `TrackStore` + `Track` (the walk and its GPX), `Reminders` (local notifications), `SpikeHarness` (debug only). |
 | `TurujTests/` | Unit tests: distance and climb, which fixes are kept, the GPX file, the store. |
 | `TurujUITests/` | The walk flow tapped through in the simulator, and the first start without connection. |
 | `Info.plist`, `Info-Debug.plist` | Release and Debug settings. Debug also binds `localhost` so the app can show a site on this Mac. Keep the two in step. |
 | `AppIcon.svg` | Source of `Assets.xcassets/AppIcon.appiconset/icon-1024.png` (the year-round icon, square, no transparency). |
+
+## Widget
+
+The widget extension is `TurujWidgets/` (target TurujWidgets, `sk.turuj.ios.widgets`). It is the one extension for everything Túruj shows outside its window: the walk's Live Activity is added to the same `WidgetBundle` in its own file. Code both targets compile is in `Shared/`.
+
+How the trips get there: saved trips live in the page's storage, which a widget can't read. So on every page `components/WidgetSync.tsx` sends the plans still ahead (`lib/widgetFeed.ts`, at most 6, only name, day and times, no start place) to the app with `widget.set` each time the saved list changes. The app keeps them in the app group `group.sk.turuj.ios` (`Shared/NextTrips.swift`) and redraws the widget. The widget reads them there, so it works with no signal and with the app closed, and moves to the next plan at midnight (Slovak time). A tap opens `turuj://open?path=/ulozene?otvorit=<plan>`, which opens that plan as a tap in Moje výlety would. App builds without the widget (1.0) don't list `"widget"` in `features`, and the page then sends nothing.
+
+Before the first build with the widget, in the Apple developer account (Webikon's, team WVS6T7YTLN), someone with access to Certificates, Identifiers & Profiles registers:
+
+1. The app group `group.sk.turuj.ios` (Identifiers, App Groups).
+2. App Groups switched on for `sk.turuj.ios`, with that group ticked.
+3. A new App ID `sk.turuj.ios.widgets` with App Groups on and the same group ticked.
+
+Xcode's automatic signing can do all three by itself when the person signed in to Xcode has that access (Admin, or App Manager with "Access to Certificates, Identifiers & Profiles"). Never with a Personal Team.
 
 ## Run and test
 
@@ -27,7 +48,7 @@ Needs Xcode 16 or newer. iOS 17 is the oldest supported system.
 # the site on this Mac, for the tests and for trying page changes in the app
 npm run dev -- --port 3210
 
-# every test (13 unit, 2 UI); the UI tests take about 6 minutes
+# every test (21 unit, 2 UI); the UI tests take about 6 minutes
 xcodebuild test -project ios/Turuj.xcodeproj -scheme Turuj -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
@@ -38,6 +59,7 @@ Or open `ios/Turuj.xcodeproj` in Xcode and press Run. A Debug build takes these 
 | `-site http://localhost:3210` | Show the site on this Mac instead of turuj.sk. Only `localhost` is accepted. |
 | `-open /trasa/sitno` | Start on this page. |
 | `-fastReminders` | Debug builds only: every reminder comes 20 s after it is set (then 40 s, 60 s), to test them without waiting. |
+| `-walkTest` | Debug builds only: switches walk recording and the Live Activity on, for a test walk before they ship. |
 | `-reset` | Start as a freshly installed app: no saved trips, recorded walks or reminders. |
 | `-spike save\|cold\|bridge\|track\|shot\|page` | Scripted checks without tapping; results are printed as `SPIKE …` lines (`xcrun simctl launch --console-pty <device> sk.turuj.ios -spike …`). `save` then `cold` is the saved-trip-without-signal check. |
 

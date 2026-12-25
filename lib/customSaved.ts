@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { CUSTOM_ROUTE_COLOURS } from "@/lib/palette";
+import type { Closure } from "@/lib/types";
 
 /**
  * Custom routes saved on this device (preview: localStorage only; syncing comes with accounts). Only the route's own
@@ -40,6 +41,8 @@ export interface SavedRoute {
   ele?: [number, number][];
   /** The walk's line, [lon, lat] every ~25 m, so the trip page can draw it without the path map. */
   line?: [number, number][];
+  /** Closure rules the walk uses, whatever their dates, so a plan for a later day still warns (older saves don't have it). */
+  closures?: Closure[];
 }
 
 const isRoute = (e: unknown): e is SavedRoute => {

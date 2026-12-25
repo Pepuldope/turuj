@@ -106,7 +106,7 @@ export interface Parking {
   /** true = paid (OSM fee=yes), false = free (fee=no), null = unknown. */
   fee: boolean | null;
   osm: OsmRef | null;
-  /** Only in the trip's own file; absent when routing found none or the trail is right there. */
+  /** Absent when routing found none or the trail is right there; in list.json only its m and min (line empty). */
   walk?: WalkLine;
   /** Only in list.json (scripts/list-joins.ts): where the trip page joins the trail, which the home list can't work out without the path. */
   join?: ListJoin;
@@ -125,8 +125,8 @@ export interface TransitStop {
   join?: ListJoin;
 }
 
-/** lib/trailJoin.ts TrailJoin as list.json stores it. */
-export type ListJoin = Omit<TrailJoin, "walk_cut">;
+/** lib/trailJoin.ts TrailJoin as list.json stores it (walk_cut only marks a join on the stored walk). */
+export type ListJoin = TrailJoin;
 
 export interface Fee {
   /** "vstupne" = entry to the area or sight; "parkovne" = parking charge known from a rule. */

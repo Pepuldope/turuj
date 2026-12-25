@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { easierRoute, longerWalks, nearestStop, shorterRoutes, trailDetailFrom } from "@/lib/data";
 import type { TrailJoin } from "@/lib/trailJoin";
-import type { ListJoin, TripDetail, TripList } from "@/lib/tripSchema";
+import type { ListJoin, TripDetail, TripList, WalkLine } from "@/lib/tripSchema";
 
 const DIR = join(process.cwd(), "public", "data", "trips");
 const LIST = join(DIR, "list.json");
@@ -17,7 +17,14 @@ function stored(j: TrailJoin | null): ListJoin | undefined {
   if (!j) return undefined;
   const r = (x: number) => Number(x.toFixed(6));
   const exit = j.exit ? { exit: j.exit, exit_walk_m: j.exit_walk_m } : {};
-  return { location: j.location, walk_m: j.walk_m, skip_out: r(j.skip_out), skip_back: r(j.skip_back), skip_m: j.skip_m, skip_ascent_m: j.skip_ascent_m, ...exit };
+  // walk_cut only says the join lies on the stored walk (lib/walkFacts.ts then counts that walk's time).
+  const cut = j.walk_cut !== undefined ? { walk_cut: j.walk_cut } : {};
+  return { location: j.location, walk_m: j.walk_m, skip_out: r(j.skip_out), skip_back: r(j.skip_back), skip_m: j.skip_m, skip_ascent_m: j.skip_ascent_m, ...exit, ...cut };
+}
+
+/** The stored walk's length and time without its line (the home list draws no walks): lib/walkFacts.ts counts it. */
+function walkOf(w: { m: number; min: number } | null | undefined): { walk: WalkLine } | Record<string, never> {
+  return w ? { walk: { line: [], m: w.m, min: w.min } } : {};
 }
 
 const list = JSON.parse(readFileSync(LIST, "utf8")) as TripList;
@@ -53,9 +60,10 @@ for (const item of list.trips) {
   }
   if (item.parking) {
     const j = stored(detail.parkingLots[0]?.join ?? null);
-    const { join: _old, ...rest } = item.parking; // a join from an earlier run that no longer holds goes
+    const { join: _old, walk: _oldWalk, ...rest } = item.parking; // a join from an earlier run that no longer holds goes
     void _old;
-    item.parking = { ...rest, ...(j ? { join: j } : {}) };
+    void _oldWalk;
+    item.parking = { ...rest, ...(j ? { join: j } : {}), ...walkOf(detail.parkingLots[0]?.walk) };
     if (j) joins++;
   }
   // The trip page starts by bus from the stop with the shortest walk to the trail, not always the nearest to the start.
@@ -65,7 +73,7 @@ for (const item of list.trips) {
     const raw = [trip.transit, ...trip.transit_alternatives].filter((s) => s != null)[i];
     const j = stored(stop.join);
     // Without the OSM id and the walk line, as publish.py lists stops.
-    item.transit = { name: raw.name, mode: raw.mode, location: raw.location, walk_m: raw.walk_m, ...(j ? { join: j } : {}) } as TripList["trips"][number]["transit"];
+    item.transit = { name: raw.name, mode: raw.mode, location: raw.location, walk_m: raw.walk_m, ...(j ? { join: j } : {}), ...walkOf(stop.walk) } as TripList["trips"][number]["transit"];
     if (j) joins++;
   }
 }

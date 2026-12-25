@@ -93,7 +93,7 @@ Keep this table, `Turuj/PrivacyInfo.xcprivacy` and /sukromie in step.
 | Precise Location | Yes | App Functionality | Start of a saved trip, kept in the account. Rounded to about 100 m, which is three decimals, and Apple counts that as precise |
 | Other User Content | Yes | App Functionality | Saved and visited trips in the account, quick reviews (reviews carry no name) |
 | Customer Support | Yes | App Functionality | Messages from Napíšte nám and Nahlásiť chybu |
-| Product Interaction | No | Analytics | Pages opened and steps such as "trip saved" (Umami, own totals) |
+| Product Interaction | No | Analytics | Pages opened and steps such as "trip saved" (Umami, own totals; app visits are marked as app so they can be counted apart, still not linked to anyone) |
 | Performance Data | No | Analytics | Page load speed (Cloudflare Web Analytics) |
 
 Judgement call: the monthly visit fingerprint (hash of IP address and browser type, deleted each month) is counted under

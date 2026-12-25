@@ -6,7 +6,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { TrailMap } from "@/components/TrailMapClient";
 import { TrailReminders, endReminders } from "@/components/TrailReminders";
 import { WalkRecorder } from "@/components/WalkRecorder";
-import { stopRecordingOf } from "@/lib/nativeApp";
+import { canLiveActivity, nativeApp, stopRecordingOf } from "@/lib/nativeApp";
+import { livePlan, trailStops } from "@/lib/wayAhead";
+import type { LivePlan } from "@/lib/wayAhead";
 import type { MapMarker, MapTrack } from "@/components/TrailMap";
 import { track } from "@/lib/analytics";
 import { hikeMinutes } from "@/lib/dayPlan";
@@ -17,7 +19,7 @@ import { markSigns } from "@/lib/markSigns";
 import { NETWORK_ON } from "@/lib/trailNetwork";
 import { buildWalk, locate, timing, turnBack } from "@/lib/onTrail";
 import type { OnTrail } from "@/lib/onTrail";
-import { useSavedTrips, planKey } from "@/lib/savedTrips";
+import { backWalkMin, useSavedTrips, planKey } from "@/lib/savedTrips";
 import type { SavedTrail, SavedTrip } from "@/lib/savedTrips";
 import { getSunTimes } from "@/lib/sun";
 import type { MarkColour, TripDetail } from "@/lib/tripSchema";
@@ -75,6 +77,7 @@ async function fetchTrail(slug: string): Promise<SavedTrail | null> {
       duration_min: trip.duration_min,
       goal: trip.destination.name,
       bbox: null,
+      stops: trailStops(trip.pois, trip.destination.name),
     };
   } catch {
     return null;
@@ -230,6 +233,19 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
     memo.current = back;
     writeActive({ slug: trip.slug, day: today(), memo: back });
     setPos(locate(walk, fix, back));
+    // The Live Activity places the walker on the way back from now on too.
+    const app = nativeApp();
+    if (canLiveActivity(app)) void app!.call("live.turned", { slug: trip.slug }).catch(() => {});
+  };
+
+  /** What the iPhone app's Live Activity needs to show the way ahead with the phone locked (made when recording starts). */
+  const plan = (): LivePlan | null => {
+    if (!walk || !trail) return null;
+    const w = wallClock(Date.now());
+    const start = walk.points[0];
+    const sunset = getSunTimes(new Date(Date.UTC(w.y, w.mo - 1, w.d)), start.lat, start.lon)?.sunset ?? null;
+    const walkMin = hikeMinutes(trail.duration_min, trip.withKids ?? false);
+    return livePlan({ slug: trip.slug, name: trip.name, goal: trail.goal, stops: trail.stops }, walk, walkMin, sunset, backWalkMin({ ...trip, trail }, hikeMinutes));
   };
 
   const mark = (c: MarkColour | null) => (c ? t(MARKING_LABEL[c]) : t("bez značky"));
@@ -263,7 +279,7 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
     const w = wallClock(now);
     // Sunset on the route, not where the phone is: 130 km away it was 10 min later (night test 23 Dec 2026). On the route they're the same.
     const sunset = getSunTimes(new Date(Date.UTC(w.y, w.mo - 1, w.d)), pos.snapped.lat, pos.snapped.lon)?.sunset ?? null;
-    const time = timing(pos, walkMin, now, sunset);
+    const time = timing(pos, walkMin, now, sunset, backWalkMin({ ...trip, trail: trail! }, hikeMinutes));
     const toGoal = Math.round(walkMin * pos.toGoalShare);
     // On the way there, past the latest time to be at the goal: say when they'd be back if they turned now.
     const tooLate = !!(time.atGoal && time.latestAtGoal && time.atGoal > time.latestAtGoal);
@@ -352,7 +368,7 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
         {body}
         {/* Only in the iPhone app, and whatever the position is doing: the walk can be recorded before the first fix. */}
         <div className="flex flex-col gap-2.5 pt-2.5 empty:hidden">
-          <WalkRecorder slug={trip.slug} name={trip.name} />
+          <WalkRecorder slug={trip.slug} name={trip.name} plan={plan} />
         </div>
         <p className="pt-3 text-xs text-[var(--muted)]">
           {t("Poloha sa obnovuje, kým je Túruj otvorený. Po zamknutí mobilu ju pri ďalšom otvorení zistíme znova.")}
