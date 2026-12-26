@@ -1328,7 +1328,8 @@ const mapMax = () => {
   const tab = (document.querySelector("[data-step-current] [data-pull-tab]") as HTMLElement | null)?.offsetHeight ?? 0;
   return Math.max(mapBase(), seen - px("--plan-head-h") - px("--plan-foot-h") - Math.max(tab, 56) - 40);
 };
-const mapBase = () => Math.round(window.innerWidth * 0.6);
+// The resting height, as in globals.css: 60 % of the width, at most 36 % of the screen's height (short, wide screens).
+const mapBase = () => Math.round(Math.min(window.innerWidth * 0.6, Math.max(120, (window.visualViewport?.height ?? window.innerHeight) * 0.36)));
 let animOff: ReturnType<typeof setTimeout> | undefined;
 const setMapH = (h: number, drag = false) => {
   const root = document.documentElement;

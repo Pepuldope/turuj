@@ -45,6 +45,7 @@ script, ~~struck through~~ here) instead of bending it.
 | R24 | 24 Dec 2026: big "Naplánovať výlet" on the first screen, full map under it | Computer intro at 1366x643: the big button ends inside the window, map at least 300 px |
 | R25 | 24 Dec 2026: intro map showed the routes but not where they lead | The map card shows the goal pin (`[data-kind="goal"]`) |
 | R26 | 24 Dec 2026 (a tester): "Áno, zapísať" did nothing; the "Na trase uvidíte" cards looked tappable but were not | Kamzík intro, phone and computer: the link opens the visit window; the sights have no box and no button (Peter's pick C) |
+| R27 | 24 Dec 2026 (custom route on the phone): tops cut off, next-step button at the end of the list, car park list open, "more below" only at the end, no pull tab, top bar taller than the normal steps | Phone custom route start step: Ďalej in the bottom bar on the first screen, pull tab, at most 3 car parks + "Zobraziť ďalšie", the "nižšie" pill when the step goes on, map starts where the normal step 1's does (not lower). The same kinds of mistakes on every page and screen: `scripts/device-check.mjs` |
 | S01 | 29 Nov 2026: "link", NEVER "odkaz" | No "odkaz" anywhere in site text (3 pages fixed when this was added) |
 | ~~S02~~ | AGENTS.md: no green "stihnete" verdicts on saved plans | Retired 23 Dec 2026 before it ran: "Stihnete to za svetla" is right on the live planner; the rule is only about saved plans, which a text search can't tell apart |
 | S03 | positioning rule | The site never promises a "bezpečný výlet / túra / trasa" |
