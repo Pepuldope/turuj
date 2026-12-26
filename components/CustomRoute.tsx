@@ -844,6 +844,15 @@ export function CustomRoute({
     change(list);
     setInOrder(true);
   };
+  // Dragging a point by its ≡ handle (design B, Peter 26 Dec 2026): let go and it lands where it was dropped.
+  const [drag, setDrag] = useState<{ n: number; y: number; h: number; dy: number } | null>(null);
+  const moveTo = (n: number, to: number) => {
+    const list = routeOrder.map((k) => vias[k]);
+    const [it] = list.splice(n, 1);
+    list.splice(to, 0, it);
+    change(list);
+    setInOrder(true);
+  };
   // All places, filtered by kind and a search, nearest to the route first (or to the start before there is one).
   const [query, setQuery] = useState("");
   const [kindFilter, setKindFilter] = useState("");
@@ -928,7 +937,7 @@ export function CustomRoute({
   // On the drawing step the map comes first (design B, Peter 26 Dec 2026): about half the screen, the panel under it stays small.
   const mapBase = () => {
     const seen = window.visualViewport?.height ?? window.innerHeight;
-    if (step === "route") return Math.round(Math.max(120, Math.min(420, seen * 0.38)));
+    if (step === "route") return Math.round(Math.max(160, Math.min(520, seen * 0.5 - 52 * Math.min(vias.length, 3))));
     return Math.round(Math.min(Math.max(220, Math.min(340, window.innerWidth * 0.6)), Math.max(120, seen * 0.36)));
   };
   const mapMax = () => {
@@ -1482,7 +1491,9 @@ export function CustomRoute({
             </>
           ) : step === "route" ? (
             <>
-              <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+              {/* Design B (Peter picked it, 26 Dec 2026): on a phone this is a sheet over the map, always showing the time
+                  and your points in their order; on a computer the same in one card. */}
+              <div data-cr-sheet className="flex flex-col gap-3 lg:rounded-xl lg:border lg:border-[var(--border)] lg:bg-[var(--card-bg)] lg:p-4">
                 {!walk && blockedNote}
                 {walk && vias.length ? (
                   <>
@@ -1495,26 +1506,99 @@ export function CustomRoute({
                     {blockedNote}
                   </>
                 ) : (
-                  <p className="text-[15px]">{t("Ťuknite na mape na miesto alebo na chodník.")}</p>
+                  <p className="text-[15px] text-[var(--muted)]">{t("Zatiaľ žiadne body.")}</p>
                 )}
-                <div className="flex flex-wrap items-center gap-2">
+                {vias.length > 0 && (
+                  <section aria-label={t("Vaše body")}>
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <h2 className="text-[15px] font-extrabold">{t("Vaše body v poradí")}</h2>
+                      {routeOrder.length > 1 &&
+                        (inOrder ? (
+                          <button type="button" onClick={() => setInOrder(false)} className="ml-auto min-h-8 text-[13px] font-bold text-[var(--accent)]">
+                            {t("Zoradiť najkratšie")}
+                          </button>
+                        ) : (
+                          <span className="ml-auto text-[13px] text-[var(--muted)]">{t("potiahnite ≡ a zmeníte poradie")}</span>
+                        ))}
+                    </div>
+                    <ol className="mt-1">
+                      {routeOrder.map((k, n) => {
+                        const v = vias[k];
+                        const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
+                        const dragging = drag?.n === n;
+                        return (
+                          <li
+                            key={`${v.node}-${v.pt ?? ""}`}
+                            data-cr-row
+                            style={dragging ? { transform: `translateY(${drag.dy}px)` } : undefined}
+                            className={`relative flex min-h-12 items-center gap-2 border-b border-[var(--border)] py-1 last:border-b-0 ${dragging ? "z-[2] rounded-lg bg-[var(--card-bg)] shadow-lg" : ""}`}
+                          >
+                            {routeOrder.length > 1 && (
+                              <button
+                                type="button"
+                                aria-label={t("Presunúť (šípky hore a dole)")}
+                                onKeyDown={(e) => {
+                                  if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                                    e.preventDefault();
+                                    move(n, e.key === "ArrowUp" ? -1 : 1);
+                                  }
+                                }}
+                                onPointerDown={(e) => {
+                                  e.currentTarget.setPointerCapture(e.pointerId);
+                                  const row = e.currentTarget.closest("li");
+                                  setDrag({ n, y: e.clientY, h: row?.offsetHeight ?? 56, dy: 0 });
+                                }}
+                                onPointerMove={(e) => {
+                                  if (drag?.n === n) setDrag({ ...drag, dy: e.clientY - drag.y });
+                                }}
+                                onPointerUp={() => {
+                                  if (drag?.n !== n) return;
+                                  const to = Math.max(0, Math.min(routeOrder.length - 1, n + Math.round(drag.dy / drag.h)));
+                                  setDrag(null);
+                                  if (to !== n) moveTo(n, to);
+                                }}
+                                onPointerCancel={() => setDrag(null)}
+                                className="grid h-11 w-9 shrink-0 cursor-grab touch-none place-items-center text-[var(--muted)] active:cursor-grabbing"
+                              >
+                                <span aria-hidden className="flex w-4 flex-col gap-[3px]">
+                                  <span className="h-[2px] rounded bg-current" />
+                                  <span className="h-[2px] rounded bg-current" />
+                                  <span className="h-[2px] rounded bg-current" />
+                                </span>
+                              </button>
+                            )}
+                            <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: INK }}>
+                              {n + 1}
+                            </span>
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod {n} na chodníku", { n: n + 1 })}</span>
+                              {p && <span className="text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
+                            </span>
+                            <button type="button" onClick={() => change(vias.filter((_, j) => j !== k))} aria-label={t("Odobrať")} className="grid h-11 w-11 shrink-0 place-items-center text-[var(--muted)]">
+                              <UiIcon name="close" size={18} />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </section>
+                )}
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     aria-expanded={addOpen}
                     onClick={() => setAddOpen(!addOpen)}
-                    className={`min-h-11 rounded-full px-4 text-[15px] font-bold ${addOpen ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "border border-[var(--accent)] text-[var(--accent)]"}`}
+                    className={`min-h-11 flex-1 rounded-xl px-4 text-[15px] font-bold ${addOpen ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "border border-[var(--accent)] text-[var(--accent)]"}`}
                   >
                     {addOpen ? t("Zavrieť zoznam miest") : `+ ${t("Pridať miesto")}`}
                   </button>
-                  {/* The loop switch sits in the same row (map first, design B): the time line above already says
-                      "tam a späť" or "okruh", so it needs no note of its own. */}
                   <button
                     type="button"
                     role="switch"
                     aria-checked={closed}
                     aria-label={mode === "bus" ? t("Okruh späť na zastávku") : t("Okruh späť k autu")}
                     onClick={() => change(vias, !closed)}
-                    className="ml-auto flex min-h-11 items-center gap-2 text-[15px] font-bold"
+                    className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] px-3 text-[15px] font-bold"
                   >
                     {t("Okruh")}
                     <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${closed ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`}>
@@ -1524,75 +1608,6 @@ export function CustomRoute({
                 </div>
                 {saved && <p className="text-sm font-bold text-[var(--accent)]">{t("Uložené v tomto zariadení")}</p>}
               </div>
-              {vias.length > 0 && (
-                <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]" aria-label={t("Vaše body")}>
-                  <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-2.5">
-                    <h2 className="flex-1 text-[15px] font-extrabold">{t("Vaše body ({n})", { n: vias.length })}</h2>
-                  </div>
-                  {/* The order as a plain choice (Peter, 26 Dec 2026: "a normal person would not see" the arrows alone). */}
-                  {routeOrder.length > 1 && (
-                    <div className="flex flex-col gap-1.5 border-b border-[var(--border)] px-4 py-2.5">
-                      <span className="text-[13px] font-bold text-[var(--muted)]">{t("Poradie bodov")}</span>
-                      <div role="radiogroup" aria-label={t("Poradie bodov")} className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--segment-bg)] p-1">
-                        {[
-                          { on: !inOrder, label: t("Najkratšie"), pick: () => setInOrder(false) },
-                          { on: inOrder, label: t("Moje poradie"), pick: () => setInOrder(true) },
-                        ].map((o) => (
-                          <button
-                            key={o.label}
-                            type="button"
-                            role="radio"
-                            aria-checked={o.on}
-                            onClick={o.pick}
-                            className={`min-h-10 rounded-lg text-[14px] font-bold ${o.on ? "bg-[var(--card-bg)] shadow-sm" : "text-[var(--muted)]"}`}
-                          >
-                            {o.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  <ol>
-                    {routeOrder.map((k, n) => {
-                      const v = vias[k];
-                      const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
-                      return (
-                        <li key={`${v.node}-${v.pt ?? ""}`} data-cr-row className="flex min-h-14 items-center gap-2 border-b border-[var(--border)] py-1.5 pr-1 pl-3 last:border-b-0">
-                          <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold text-white" style={{ background: INK }}>
-                            {n + 1}
-                          </span>
-                          <span className="flex min-w-0 flex-1 flex-col">
-                            <span className="text-[15px] font-bold break-words">{p ? p.n : t("Bod {n} na chodníku", { n: n + 1 })}</span>
-                            {p && <span className="text-xs text-[var(--muted)]">{kindName(KIND_COLOUR[p.k] ? p.k : "zaujimavost", t)}</span>}
-                          </span>
-                          {routeOrder.length > 1 && (
-                            <>
-                              <button type="button" onClick={() => move(n, -1)} disabled={n === 0} aria-label={t("Posunúť skôr")} className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--foreground)] disabled:opacity-30">
-                                <span className="-rotate-90">
-                                  <UiIcon name="chev" size={18} />
-                                </span>
-                              </button>
-                              <button type="button" onClick={() => move(n, 1)} disabled={n === routeOrder.length - 1} aria-label={t("Posunúť neskôr")} className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--foreground)] disabled:opacity-30">
-                                <span className="rotate-90">
-                                  <UiIcon name="chev" size={18} />
-                                </span>
-                              </button>
-                            </>
-                          )}
-                          <button type="button" onClick={() => change(vias.filter((_, j) => j !== k))} aria-label={t("Odobrať")} className="grid h-11 w-11 place-items-center text-[var(--muted)]">
-                            <UiIcon name="close" size={18} />
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                  {routeOrder.length > 1 && (
-                    <p className="px-4 pb-3 text-xs text-[var(--muted)]">
-                      {inOrder ? t("Trasa ide cez body v tomto poradí. Šípkami ho zmeníte.") : t("Túruj zoradí body tak, aby bola trasa najkratšia. Šípka prepne na vaše poradie.")}
-                    </p>
-                  )}
-                </section>
-              )}
               {addOpen && (
               <section className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3" aria-label={t("Miesta v okolí")}>
                 <h2 className="text-[15px] font-extrabold">{t("Miesta v okolí")}</h2>
@@ -1794,18 +1809,25 @@ export function CustomRoute({
       <div
         data-cr-map
         data-static={step === "done" ? "" : undefined}
-        className={`order-2 ${step === "done" ? "relative" : "sticky"} z-10 flex flex-col border-b border-[var(--border)] bg-[var(--background)] lg:relative lg:top-auto! lg:flex-1 lg:border-0`}
+        className={`order-2 ${step === "done" ? "relative" : "sticky"} z-10 flex flex-col ${step === "route" ? "" : "border-b border-[var(--border)]"} bg-[var(--background)] lg:relative lg:top-auto! lg:flex-1 lg:border-0`}
         style={{ top: `calc(var(--topbar, 0px) + ${headH}px)` }}
       >
         <div
           onPointerDownCapture={step === "done" ? undefined : growMap}
           inert={step === "done"}
-          className={`relative ${step === "route" ? "h-[max(120px,min(420px,38svh))]" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
-          style={mapOpen ? { height: `${mapH}px` } : undefined}
+          className={`relative ${step === "route" ? "" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
+          // On the drawing step the map gives up a row's height for each of the first three points, so the list in the
+          // sheet stays in sight (Peter, 26 Dec 2026: the points must show without a tap).
+          style={mapOpen ? { height: `${mapH}px` } : step === "route" ? { height: `max(160px, min(520px, calc(50svh - ${52 * Math.min(vias.length, 3)}px)))` } : undefined}
         >
         <div ref={boxRef} className="h-full w-full" />
         {!planner && !failed && <p className="absolute inset-0 grid place-items-center text-sm text-[var(--muted)]">{t("Načítavam mapu chodníkov…")}</p>}
         {failed && <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm">{t("Mapu chodníkov sa nepodarilo načítať.")}</p>}
+        {planner && step === "route" && vias.length < 2 && (
+          <p className="pointer-events-none absolute top-2 left-2 right-16 w-fit rounded-xl bg-[rgba(15,23,42,0.82)] px-3 py-2 text-[13px] font-semibold text-white lg:top-[84px] lg:left-3">
+            {t("Ťuknite na mape na miesto alebo na chodník.")}
+          </p>
+        )}
         {planner && step === "route" && (
           <div className="absolute top-2 right-2 flex flex-col gap-2 lg:top-[84px] lg:right-3">
             <button type="button" onClick={undo} disabled={!hist.length} aria-label={t("Krok späť")} className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] shadow disabled:opacity-40">
@@ -1855,7 +1877,7 @@ export function CustomRoute({
             setMapDrag(false);
             setMapH(null);
           }}
-          className="flex w-full cursor-grab touch-none flex-col items-stretch gap-1.5 bg-[var(--background)] px-4 pt-2 pb-1.5 select-none lg:hidden"
+          className={`flex w-full cursor-grab touch-none flex-col items-stretch gap-1.5 bg-[var(--background)] px-4 pt-2 pb-1.5 select-none lg:hidden ${step === "route" ? "relative z-[2] -mt-4 rounded-t-[20px] shadow-[0_-6px_16px_rgba(0,0,0,0.10)]" : ""}`}
         >
           <span aria-hidden className="h-[5px] w-11 self-center rounded-full bg-[var(--muted)] opacity-60" />
           {mapOpen && (
