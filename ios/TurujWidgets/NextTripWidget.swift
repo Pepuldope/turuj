@@ -254,15 +254,12 @@ struct Hills: View {
                 }
                 ridge(w, h, [(0, 0.84), (0.3, 0.62), (0.56, 0.76), (1, 0.6)])
                     .fill(Palette.hillFront)
-                // Drawn last, on a soft badge, so no hill ever covers it (Peter 26 Dec: the time at the sun got covered).
+                // Drawn last, so no hill ever covers it (Peter 26 Dec: the time at the sun got covered; plain text, no pill).
                 if let sunset {
                     Text(sunset)
                         .font(.caption2.weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(Palette.sunText)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Palette.badgeSoft, in: Capsule())
                         .fixedSize()
                         // Just left of the sun, so it stays clear of the words above and the badges below.
                         .frame(width: 100, alignment: .trailing)
