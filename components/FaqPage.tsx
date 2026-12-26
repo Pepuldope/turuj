@@ -64,7 +64,7 @@ export function FaqPage({ title, intro, groupsLabel, more, groups }: {
                 {g.title}
               </h2>
               {g.items.map((it) => (
-                <details key={it.q} name="caste-otazky" className="group rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)]">
+                <details key={it.q} name="caste-otazky" className="group details-roll rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)]">
                   <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-[15px] font-bold lg:text-base [&::-webkit-details-marker]:hidden">
                     <span>{it.q}</span>
                     <span

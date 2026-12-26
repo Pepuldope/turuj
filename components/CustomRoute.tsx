@@ -22,6 +22,8 @@ import { UiIcon } from "@/components/UiIcon";
 import { UI_ICON } from "@/lib/uiIcons";
 import { KIND_ICON } from "@/lib/kindIcons";
 import { moreLabel } from "@/components/PlanStep";
+import { Reveal } from "@/components/Reveal";
+import { ShowMore } from "@/components/ShowMore";
 
 type Mode = "car" | "bus";
 
@@ -1056,8 +1058,8 @@ export function CustomRoute({
 
   const allStarts = starts[mode].map((s, i) => [s, i] as const);
   // The three nearest, plus the picked one if it is further (Peter, 24 Dec 2026), then "show more" for all of them.
-  const shownStarts = moreStarts ? allStarts : allStarts.filter(([, i]) => i < 3 || i === picked[mode]);
-  const hiddenStarts = starts[mode].length - shownStarts.length;
+  const shownStarts = new Set(moreStarts ? allStarts.map(([, i]) => i) : allStarts.filter(([, i]) => i < 3 || i === picked[mode]).map(([, i]) => i));
+  const hiddenStarts = starts[mode].length - shownStarts.size;
   const startIcon = (m: Mode, size: number) => (
     <span aria-hidden className="grid shrink-0 place-items-center rounded-full text-white" style={{ background: m === "bus" ? BUS_GREEN : CAR_BLUE, width: size, height: size }}>
       <Picto svg={m === "bus" ? UI_ICON.bus : UI_ICON.car} size={Math.round(size * 0.6)} />
@@ -1433,9 +1435,12 @@ export function CustomRoute({
                 ))}
               </div>
               <span className="text-xs font-bold tracking-wide text-[var(--muted)] uppercase">{mode === "car" ? t("Vyberte parkovisko") : t("Vyberte zastávku")}</span>
-              <ul className="flex flex-col gap-2" role="radiogroup" aria-label={mode === "car" ? t("Vyberte parkovisko") : t("Vyberte zastávku")}>
-                {shownStarts.map(([s, i]) => (
-                  <li key={i} data-cr-row={i}>
+              <ul className="-mt-2 flex flex-col" role="radiogroup" aria-label={mode === "car" ? t("Vyberte parkovisko") : t("Vyberte zastávku")}>
+                {/* The further starts roll out under "Zobraziť ďalšie" like every other folded list (Peter 26 Dec 2026: they
+                    popped in). The gap above each row is inside the reveal, so a folded row leaves no space. */}
+                {allStarts.map(([s, i]) => (
+                  <Reveal as="li" key={`${mode}-${i}`} open={shownStarts.has(i)}>
+                    <div data-cr-row={i} className="pt-2">
                     <button
                       type="button"
                       role="radio"
@@ -1457,23 +1462,12 @@ export function CustomRoute({
                         </span>
                       </span>
                     </button>
-                  </li>
+                    </div>
+                  </Reveal>
                 ))}
                 {!starts[mode].length && planner && <li className="rounded-xl border border-dashed border-[var(--border)] p-3 text-[15px]">{mode === "car" ? t("Pri tomto mieste sme nenašli parkovisko.") : t("Pri tomto mieste sme nenašli zastávku.")}</li>}
               </ul>
-              {hiddenStarts > 0 && (
-                <button type="button" onClick={() => setMoreStarts(true)} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
-                  {mode === "car" ? t("Zobraziť ďalšie parkoviská ({n})", { n: hiddenStarts }) : t("Zobraziť ďalšie zastávky ({n})", { n: hiddenStarts })}
-                  <span className="rotate-90">
-                    <UiIcon name="chev" size={14} />
-                  </span>
-                </button>
-              )}
-              {moreStarts && starts[mode].length > 3 && (
-                <button type="button" onClick={() => setMoreStarts(false)} className="min-h-11 text-sm font-bold text-[var(--muted)]">
-                  {t("Zobraziť len najbližšie")}
-                </button>
-              )}
+              <ShowMore kind={mode === "car" ? "parking" : "stops"} hidden={hiddenStarts} open={moreStarts && starts[mode].length > 3} onToggle={() => setMoreStarts(!moreStarts)} />
               {start && planner && startInfo(start, "inline")}
               </section>
               {start && planner && startInfo(start, "ready")}
@@ -1611,12 +1605,13 @@ export function CustomRoute({
                   ))}
                 </div>
                 <ul className="-mx-4 flex flex-col">
-                  {places.slice(0, morePlaces ? places.length : 6).map(({ id, p, d, tip }) => {
+                  {/* Past the first six the places roll out like every other folded list (Peter 26 Dec 2026). */}
+                  {places.map(({ id, p, d, tip }, n) => {
                     const on = vias.some((v) => v.pt === id);
                     const k = KIND_COLOUR[p.k] ? p.k : "zaujimavost";
                     return (
-                      <li key={id} data-cr-row className="border-t border-[var(--border)]">
-                        <div className="flex min-h-14 items-center gap-2 py-1.5 pr-2 pl-4">
+                      <Reveal as="li" key={id} open={morePlaces || n < 6}>
+                        <div data-cr-row className="flex min-h-14 border-t border-[var(--border)] items-center gap-2 py-1.5 pr-2 pl-4">
                           <button type="button" onClick={() => showPlace(id)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={t("Ukázať na mape: {name}", { name: p.n })}>
                             <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-white text-white shadow" style={{ background: KIND_COLOUR[k] }}>
                               <Picto svg={KIND_PICTO[k] ?? KIND_PICTO.zaujimavost} size={14} />
@@ -1640,16 +1635,12 @@ export function CustomRoute({
                             {on ? `✓ ${t("Pridané")}` : `+ ${t("Pridať")}`}
                           </button>
                         </div>
-                      </li>
+                      </Reveal>
                     );
                   })}
                   {!places.length && <li className="border-t border-[var(--border)] px-4 py-3 text-[15px] text-[var(--muted)]">{t("Nič sa nenašlo.")}</li>}
                 </ul>
-                {places.length > 6 && (
-                  <button type="button" onClick={() => setMorePlaces(!morePlaces)} className="min-h-11 rounded-xl border border-[var(--border)] font-bold text-[var(--accent)]">
-                    {morePlaces ? t("Zobraziť menej") : t("Zobraziť ďalšie miesta ({n})", { n: places.length - 6 })}
-                  </button>
-                )}
+                <ShowMore kind="places" hidden={morePlaces ? 0 : Math.max(0, places.length - 6)} open={morePlaces && places.length > 6} onToggle={() => setMorePlaces(!morePlaces)} />
               </section>
             </>
           ) : (
