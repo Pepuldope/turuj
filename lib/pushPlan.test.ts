@@ -69,9 +69,26 @@ describe("sendDue", () => {
     vi.mocked(sendPush).mockClear();
     calls.n = 0;
     const r = await sendDue(db, NOW);
-    expect(r.sent).toBe(CALLS_PER_RUN / 2);
+    expect(r.sent).toBe(Math.floor(CALLS_PER_RUN / 2));
     expect(calls.n + r.sent * 2).toBeLessThanOrEqual(50);
-    expect(left(sqlite)).toBe(40 - CALLS_PER_RUN / 2);
+    expect(left(sqlite)).toBe(40 - Math.floor(CALLS_PER_RUN / 2));
+  });
+
+  it("a run stopped half way loses nothing: the next one sends what it had taken (review, Dec 2026)", async () => {
+    const { db, sqlite } = d1();
+    for (let i = 0; i < 5; i++) await add(db, i, NOW - 1000, "sunset");
+    await vapidKeys(db);
+    // The CPU limit stops the run in the middle of its sends.
+    vi.mocked(sendPush).mockImplementationOnce(async () => "ok").mockImplementationOnce(async () => {
+      throw new Error("Worker exceeded CPU time limit");
+    });
+    await expect(sendDue(db, NOW)).rejects.toThrow();
+    vi.mocked(sendPush).mockReset();
+    vi.mocked(sendPush).mockResolvedValue("ok");
+    // Right after, the taken ones are not sent twice; two minutes on they come back.
+    expect((await sendDue(db, NOW + 30_000)).sent).toBe(0);
+    expect((await sendDue(db, NOW + 150_000)).sent).toBe(5);
+    expect(left(sqlite)).toBe(0);
   });
 
   it("sends 'turn back' before the rest, however many others wait (review A18)", async () => {
