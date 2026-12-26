@@ -471,6 +471,13 @@ export function CustomRoute({
         fitBoundsOptions: { padding: 16 },
       });
       keepMapSharp(m);
+      // The credits button opens by itself on a wide map; keep it a small "i" until tapped (Peter, 26 Dec 2026).
+      const shut = () => boxRef.current?.querySelectorAll(".maplibregl-ctrl-attrib").forEach((e) => {
+        e.classList.remove("maplibregl-compact-show");
+        e.removeAttribute("open");
+      });
+      m.once("load", shut);
+      m.once("idle", shut);
       const pins = await Promise.all([
         ...Object.entries(KIND_COLOUR).map(async ([k, c]) => {
           const big = await pinImage(c, KIND_PICTO[k] ?? KIND_PICTO.zaujimavost, 26);
@@ -958,7 +965,7 @@ export function CustomRoute({
     grewAt.current = Date.now();
     setMapH(mapMax());
   };
-  const tabDrag = useRef<{ y: number; from: number; moved: boolean } | null>(null);
+  const tabDrag = useRef<{ y: number; from: number; moved: boolean; want?: number; frame?: number } | null>(null);
   // While the map is big the page holds still; a swipe or a wheel off the map puts the map back.
   useEffect(() => {
     if (!mapOpen) return;
@@ -1824,7 +1831,7 @@ export function CustomRoute({
         <div
           onPointerDownCapture={step === "done" ? undefined : growMap}
           inert={step === "done"}
-          className={`relative ${step === "route" ? "" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
+          className={`relative ${step === "route" ? "" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "transition-[height] duration-75 ease-out" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
           // On the drawing step the map gives up a row's height for each of the first three points, so the list in the
           // sheet stays in sight (Peter, 26 Dec 2026: the points must show without a tap).
           style={mapOpen || (mapDrag && mapH !== null) ? { height: `${mapH}px` } : step === "route" ? { height: sheetUp ? "max(140px, 24svh)" : `max(160px, min(520px, calc(50svh - ${52 * Math.min(vias.length, 3)}px)))` } : undefined}
@@ -1865,20 +1872,27 @@ export function CustomRoute({
             const dy = e.clientY - d.y;
             if (Math.abs(dy) > 4) d.moved = true;
             if (d.moved) {
-              setMapDrag(true);
               const lo = step === "route" ? sheetLow() : mapBase();
-              setMapH(Math.max(lo, Math.min(mapMax(), d.from + dy)));
+              d.want = Math.max(lo, Math.min(mapMax(), d.from + dy));
+              // One height a frame, so the map follows the finger without jumps.
+              if (!d.frame)
+                d.frame = requestAnimationFrame(() => {
+                  d.frame = 0;
+                  setMapDrag(true);
+                  if (d.want !== undefined) setMapH(d.want);
+                });
             }
           }}
           onPointerUp={() => {
             const d = tabDrag.current;
             tabDrag.current = null;
+            if (d?.frame) cancelAnimationFrame(d.frame);
             setMapDrag(false);
             if (!d) return;
             const base = mapBase();
             const hi = mapMax();
             const lo = step === "route" ? sheetLow() : base;
-            const now = mapH ?? d.from;
+            const now = d.want ?? mapH ?? d.from;
             // Snap to the resting height nearest to where the finger let go (sheet up, resting, map big). A tap flips
             // between resting and big, or brings the sheet down from up.
             const rests = step === "route" ? [lo, base, hi] : [base, hi];

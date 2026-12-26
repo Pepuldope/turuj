@@ -1849,3 +1849,12 @@ textarea::placeholder {
 [data-cr-map][data-static] [data-cr-tab] {
   display: none;
 }
+
+/* Inside the planner nothing pulls the page down to reload or bounces it (Peter, 26 Dec 2026): a swipe there scrolls the
+   steps or moves the map's pull tab. */
+html:has([data-custom-route]),
+html:has([data-custom-route]) body,
+html[data-plan-page]:not([data-plan-page="info"]),
+html[data-plan-page]:not([data-plan-page="info"]) body {
+  overscroll-behavior-y: none;
+}
