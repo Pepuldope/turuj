@@ -254,7 +254,7 @@ export function KidsRow({ forList = false, boxed = false }: { forList?: boolean;
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-base leading-snug font-bold">{t("Idete s deťmi?")}</span>
-          <span className="text-[12.5px] leading-snug text-[var(--muted)]">{t("Prispôsobíme čas trasy.")}</span>
+          <span data-plan-hint className="text-[12.5px] leading-snug text-[var(--muted)]">{t("Prispôsobíme čas trasy.")}</span>
         </span>
         {sw}
       </div>
@@ -267,7 +267,7 @@ export function KidsRow({ forList = false, boxed = false }: { forList?: boolean;
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-[14.5px] font-bold">{t("Idete s deťmi?")}</span>
-        <span className="text-[12.5px] text-[var(--muted)]">{forList ? t("Viac času na trase a len trasy vhodné pre deti.") : t("Prispôsobíme čas trasy.")}</span>
+        <span data-plan-hint={forList ? undefined : ""} className="text-[12.5px] text-[var(--muted)]">{forList ? t("Viac času na trase a len trasy vhodné pre deti.") : t("Prispôsobíme čas trasy.")}</span>
       </span>
       {sw}
     </div>
