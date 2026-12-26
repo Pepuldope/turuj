@@ -66,7 +66,9 @@ New in build 5 (#416, the new look):
 - [x] `ios/Turuj/Reminders.swift`: answer "planned" only once `UNUserNotificationCenter.add` has come back without an error for every reminder (else "failed"), and report the time each one was really set for.
 - [x] A small test (`lib/nativeBridge.test.ts`) that the bridge calls the site uses (`lib/nativeApp.ts`: `reminders.set`, `reminders.cancel`, `settings.open`, `track.*`, `widget.set`, `live.turned`, `info`) are all still answered by `ios/Turuj/Bridge.swift`, so a site deploy can't break the installed app unnoticed.
 
-## Shipping to the App Store (after the test walks)
+## Shipping to the App Store
+
+**26 Dec 2026:** Peter decided to ship recording and the Live Activity in 1.1 without a test walk. Steps 1 to 3 are done on `main`; build 6 is uploaded with `ios/ExportOptions-AppStore.plist`. Screenshots (step 6) are on the 1.1 page in App Store Connect.
 
 1. In `ios/Turuj/Bridge.swift`, set `recordingOn` and `liveActivityOn` to `true` (in place of `walkTest`).
 2. In `ios/TurujUITests/WalkFlowTests.swift`, set `recordingInThisVersion = true`. Port `localhost:9` becomes `:3999` (WebKit blocks port 9).

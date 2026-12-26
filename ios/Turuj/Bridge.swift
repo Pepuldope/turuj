@@ -12,13 +12,11 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// 2: "widget.set" (the Home Screen widget with the next saved trip).
     /// 3: "track.start" takes the walk's plan for the Live Activity, and "live.turned".
     static let api = 3
-    /// Walk recording (background GPS) is switched off for 1.0: Peter 22 Dec 2026 launches with only what is sure to
-    /// work (the site + reminders); recording comes back in 1.1 after test walks. Its code stays; flip this to bring it back
-    /// (and put "location" back under UIBackgroundModes in Info.plist).
-    static let recordingOn = walkTest
-    /// Test walks before recording and the Live Activity ship: on in TestFlight builds (testers only) and in Debug builds
-    /// started with "-walkTest"; never in a build installed from the App Store. To ship them, set recordingOn and
-    /// liveActivityOn to true (ios/HANDOFF-1.1.md, "Shipping to the App Store").
+    /// Walk recording (background GPS). Off in 1.0; on for everyone from 1.1 (Peter 26 Dec 2026, without a test walk).
+    /// Switching it off again means taking "location" out of UIBackgroundModes in Info.plist too (App Review 2.5.4).
+    static let recordingOn = true
+    /// True in TestFlight builds and in Debug builds started with "-walkTest". Recording and the Live Activity used it
+    /// until 1.1 shipped them to everyone; kept for the next feature tested the same way.
     static let walkTest: Bool = {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-walkTest") { return true }
@@ -29,9 +27,9 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// and a build run from Xcode has none.
     static let isTestFlight: Bool = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
     /// The walk on the lock screen and in the Dynamic Island while it is recorded (Live Activity, ios/Turuj/LiveWalk.swift),
-    /// with the way ahead: the next change of trail marking and the next stops. Off until tested on a real walk; it needs
-    /// recordingOn too, because only a recording app gets GPS with the phone locked.
-    static let liveActivityOn = walkTest
+    /// with the way ahead: the next change of trail marking and the next stops. On from 1.1; it needs recordingOn too,
+    /// because only a recording app gets GPS with the phone locked.
+    static let liveActivityOn = true
     /// Saving a finished walk to Apple Health (HealthExport). Off until the HealthKit capability is on for sk.turuj.ios in
     /// Webikon's account and the HealthKit keys are in Turuj.entitlements (ios/HEALTH.md). Needs recording, so it is off while that is.
     static let healthOn = false
