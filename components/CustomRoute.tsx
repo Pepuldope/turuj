@@ -270,7 +270,8 @@ export function CustomRoute({
   const [pick, setPick] = useState<Record<Mode, number>>({ car: -1, bus: -1 });
   const [vias, setVias] = useState<Via[]>([]);
   const [hist, setHist] = useState<{ vias: Via[]; closed: boolean }[]>([]);
-  const [closed, setClosed] = useState(true);
+  // A loop back by another way is a switch, off at first: the default is there and back on the same paths (Peter, 26 Dec 2026).
+  const [closed, setClosed] = useState(false);
   const [saved, setSaved] = useState(false);
   // The overview's bin asks once more before the route goes (Peter 23 Dec 2026: an easier way to delete a route you made).
   const [askDelete, setAskDelete] = useState(false);
@@ -380,7 +381,7 @@ export function CustomRoute({
     setMode(m);
     setPick((p) => ({ ...p, [m]: best }));
     setVias(back);
-    setClosed(e.closed !== false);
+    setClosed(e.closed === true);
     setSaved(true);
     setSavedAt(r);
     setDir("next");
@@ -396,8 +397,10 @@ export function CustomRoute({
     // A picked place behind a closure in force is left out (the note says so), rather than walked to the closure's edge.
     const nodes = vias.filter((v) => v.pt === undefined || !planner.closedAt(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y)).map((v) => v.node);
     if (!nodes.length) return null;
-    if (inOrder) return planner.walk(nodes, closed);
-    return closed ? planner.loop(nodes, null, prevEdges ?? undefined) : planner.oneWay(nodes);
+    // In the order given: plain short legs with only a light nudge off paths already walked (Peter, 26 Dec 2026: the
+    // strong one sent the route round the hills when the order made it double back).
+    if (inOrder) return planner.walk(nodes, closed, undefined, 1.3, true, undefined, -1, !closed);
+    return closed ? planner.loop(nodes, null, prevEdges ?? undefined) : planner.oneWay(nodes, true);
   }, [planner, startNode, vias, closed, inOrder, prevEdges]);
 
   const change = useCallback(
@@ -736,7 +739,6 @@ export function CustomRoute({
 
   const save = () => {
     if (!walk || !planner || !start) return;
-    const backToCar = ([x, y]: [number, number]) => planner.walk([planner.nearest(x, y)], false)?.min ?? 0;
     // Where the day's "cieľ" is (Peter 23 Dec 2026): the trip's own goal when the walk passes within 200 m of it, else
     // the most popular place picked; the saved trip turns there. Index into the saved line.
     const goalOf = (line: [number, number][]): { goalAt?: number; goalShare?: number; goalName?: string } => {
@@ -781,10 +783,9 @@ export function CustomRoute({
       // A place keeps its own spot, so it comes back as that place.
       points: vias.map((v) => (v.pt !== undefined ? planner.toLonLat(planner.d.pts[v.pt].x, planner.d.pts[v.pt].y) : planner.toLonLat(planner.d.nodes[v.node][0], planner.d.nodes[v.node][1]))),
       closed,
+      // Not a loop: there and back, so it ends at the start like a loop does.
+      ...(!closed ? { back: true } : {}),
       min: walk.min,
-      // One way by car: the walk back to the car belongs to the day too (it must fit the light), so the shortest
-      // way back from the last point is kept with it (review 23 Dec 2026).
-      ...(!closed && mode === "car" && walk.line.length ? { backMin: backToCar(walk.line[walk.line.length - 1]) } : {}),
       m: Math.round(walk.len),
       up: walk.up,
       names: routeOrder.map((k) => (vias[k].pt !== undefined ? planner.d.pts[vias[k].pt!].n : "")).filter(Boolean),
@@ -922,7 +923,8 @@ export function CustomRoute({
   // drags it or snaps it back, and a swipe off the map while it is big puts it back first. null = its resting height.
   const [mapH, setMapH] = useState<number | null>(null);
   const [mapDrag, setMapDrag] = useState(false);
-  const mapBase = () => Math.max(220, Math.min(340, Math.round(window.innerWidth * 0.6)));
+  // Capped at 36 % of the screen's height, so a short or sideways phone keeps room for the steps (device check, 26 Dec 2026).
+  const mapBase = () => Math.round(Math.min(Math.max(220, Math.min(340, window.innerWidth * 0.6)), Math.max(120, (window.visualViewport?.height ?? window.innerHeight) * 0.36)));
   const mapMax = () => {
     const seen = window.visualViewport?.height ?? window.innerHeight;
     const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar")) || 0;
@@ -1267,7 +1269,7 @@ export function CustomRoute({
             <div className="flex min-w-0 flex-col">
               <span className="font-data text-[34px] leading-none font-extrabold">{formatDuration(walk.min)}</span>
               <span className="mt-1 text-sm font-semibold text-[var(--muted)]">
-                {closed ? t("okruh {from}", { from: startFrom }) : t("{from}, bez návratu na štart", { from: startFrom })}
+                {closed ? t("okruh {from}", { from: startFrom }) : t("{from}, tam a späť", { from: startFrom })}
               </span>
             </div>
           </div>
@@ -1478,7 +1480,7 @@ export function CustomRoute({
                 {startIcon(mode, 24)}
                 <span className="min-w-0 break-words">{startLabel}</span>
               </div>
-              <p className="text-[15px] text-[var(--muted)]">{t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj z nich spraví okruh.")}</p>
+              <p className="text-[15px] text-[var(--muted)]">{t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj k nim nájde cestu.")}</p>
               <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
                 {!walk && blockedNote}
                 {walk && vias.length ? (
@@ -1486,7 +1488,7 @@ export function CustomRoute({
                     <div className="flex flex-wrap items-baseline gap-x-3">
                       <span className="font-data text-2xl font-extrabold">{formatDuration(walk.min)}</span>
                       <span className="text-sm text-[var(--muted)]">
-                        {km(walk.len, lang)} km · ↑ {walk.up} m · {closed ? t("okruh") : t("bez návratu na štart")}
+                        {km(walk.len, lang)} km · ↑ {walk.up} m · {closed ? t("okruh") : t("tam a späť")}
                       </span>
                     </div>
                     {blockedNote}
@@ -1517,7 +1519,7 @@ export function CustomRoute({
                 <Switch
                   on={closed}
                   title={mode === "bus" ? t("Okruh späť na zastávku") : t("Okruh späť k autu")}
-                  note={closed ? t("Trasa sa vráti na štart") : t("Trasa končí pri poslednom bode")}
+                  note={closed ? t("Späť sa vrátite inou cestou") : t("Tam a späť po tej istej ceste")}
                   onFlip={() => change(vias, !closed)}
                 />
                 {saved && <p className="text-sm font-bold text-[var(--accent)]">{t("Uložené v tomto zariadení")}</p>}
@@ -1777,7 +1779,7 @@ export function CustomRoute({
       >
         <div
           onPointerDownCapture={growMap}
-          className={`relative h-[min(60vw,340px)] min-h-[220px] bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
+          className={`relative h-[min(max(220px,min(60vw,340px)),max(120px,36svh))] bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
           style={mapOpen ? { height: `${mapH}px` } : undefined}
         >
         <div ref={boxRef} className="h-full w-full" />

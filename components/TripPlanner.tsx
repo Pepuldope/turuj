@@ -148,8 +148,21 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   // else its best-known place) and no marking colours. Without them (older saves), no profile.
   const customProfile = useMemo<TripProfile | null>(() => {
     if (!custom?.ele || custom.ele.length < 2) return null;
-    const points = custom.ele.map(([at, ele]) => ({ ele, at, colour: null }));
-    const share = custom.goalShare ?? (custom.closed ? 0.5 : 1);
+    // Where on the walk each height is, for the day map's walker (Peter, 26 Dec 2026: it never showed on custom days).
+    const line = custom.line ?? [];
+    const cum = [0];
+    for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + Math.hypot((line[i][0] - line[i - 1][0]) * 0.67, line[i][1] - line[i - 1][1]));
+    const total = cum[cum.length - 1] || 1;
+    const posAt = (at: number): [number, number] | undefined => {
+      if (line.length < 2) return undefined;
+      const want = at * total;
+      let i = 1;
+      while (i < cum.length - 1 && cum[i] < want) i++;
+      const f = Math.max(0, Math.min(1, (want - cum[i - 1]) / (cum[i] - cum[i - 1] || 1)));
+      return [line[i - 1][1] + (line[i][1] - line[i - 1][1]) * f, line[i - 1][0] + (line[i][0] - line[i - 1][0]) * f];
+    };
+    const points = custom.ele.map(([at, ele]) => ({ ele, at, colour: null, pos: posAt(at) }));
+    const share = custom.goalShare ?? (custom.closed || custom.back ? 0.5 : 1);
     let goalIndex = 0;
     points.forEach((p, i) => {
       if (Math.abs(p.at - share) < Math.abs(points[goalIndex].at - share)) goalIndex = i;
@@ -304,11 +317,11 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
     return {
       path: line.map(([lon, lat]) => [lon, lat, null]),
       marking_runs: [],
-      turnaround_index: !custom.closed ? line.length - 1 : custom.goalAt !== undefined && custom.goalAt < line.length ? custom.goalAt : Math.floor((line.length - 1) / 2),
+      turnaround_index: !custom.closed && !custom.back ? line.length - 1 : custom.goalAt !== undefined && custom.goalAt < line.length ? custom.goalAt : Math.floor((line.length - 1) / 2),
       route: "okruh",
       // One way by car: the walk back to the car is counted in, so the trail screen's "be at the goal by" (the end of
       // the line) leaves time for it, on the safe side.
-      duration_min: custom.min + (custom.closed || custom.mode !== "car" ? 0 : (custom.backMin ?? 0)),
+      duration_min: custom.min + (custom.closed || custom.back || custom.mode !== "car" ? 0 : (custom.backMin ?? 0)),
       goal: custom.goalName ?? custom.names?.[0] ?? trip.name,
       bbox: { sw: { lat: Math.min(...lats), lon: Math.min(...lons) }, ne: { lat: Math.max(...lats), lon: Math.max(...lons) } },
     };
@@ -424,7 +437,8 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   // Peter, 2026-12-17: how you get there (the car park) comes before the stops, since the car park changes the route.
   const accessN = routeChoice ? 2 : 1;
   const placesN = accessN + 1;
-  const whenN = placesN + 1;
+  // A custom route already holds its start and its points: no car park or stops steps (Peter, 26 Dec 2026).
+  const whenN = custom ? accessN : placesN + 1;
   const dayWord = !date ? "…" : date === today ? t("Dnes") : today && date === addDaysIso(today, 1) ? t("Zajtra") : longDay(date, lang);
   const accessSummary = walking
     ? t("Pešo")
@@ -433,8 +447,12 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
       : `${t("Autom")} · ${parking ? [parkingTitle(parking.name, t, true), summaryWalk(parking, lang), feeLabel(parking, lang)].filter(Boolean).join(", ") : t("bez parkoviska")}`;
   const steps: StepDef[] = [
     ...(routeChoice ? [{ id: "route", n: 1, title: t("Kadiaľ pôjdete"), open: true, fit: "routes" as const }] : []),
-    { id: "access", n: accessN, title: t("Ako pôjdete"), open: !routeChoice, fit: "access" as const },
-    { id: "places", n: placesN, title: t("Zastávky a prestávky"), fit: "places" as const },
+    ...(custom
+      ? []
+      : [
+          { id: "access", n: accessN, title: t("Ako pôjdete"), open: !routeChoice, fit: "access" as const },
+          { id: "places", n: placesN, title: t("Zastávky a prestávky"), fit: "places" as const },
+        ]),
     { id: "when", n: whenN, title: t("Kedy") },
   ];
   // The recap "Pred odchodom skontrolujte": every warning the steps show now, in their own words, each with the step that fixes it.
@@ -470,7 +488,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   const warnings = collectPlanWarnings([
     // Kadiaľ pôjdete / Ako pôjdete: no car park at this route's start (another route can fix it), no stop, no train back.
     noCar && { key: "no-car", step: routeChoice ? "route" : "access", tone: "warn", text: `${t("Autom sa sem nedá.")} ${t("Pri štarte tejto cesty nie je kde nechať auto, preto plánujeme cestu autobusom alebo vlakom. Ak chcete ísť autom, vyberte inú cestu s parkoviskom.")}` },
-    ready && transit && !stop && { key: "no-stop", step: "access", tone: "warn", text: t("Pri začiatku trasy sme nenašli zastávku vlaku ani autobusu. Táto túra je lepšia autom.") },
+    ready && transit && !stop && { key: "no-stop", step: custom ? "route" : "access", tone: "warn", text: t("Pri začiatku trasy sme nenašli zastávku vlaku ani autobusu. Táto túra je lepšia autom.") },
     // Kedy: the step's own warnings, in its words (departure times with a leg, else walk-start times).
     // One no time fixes (frost all day) has no step: no "Upraviť v kroku 4" for it.
     ...kedyWarnings(kedyProps, t, lang, null).map((w) => ({ key: w.key, step: w.stuck ? "none" : "when", tone: w.tone, text: w.text })),
@@ -544,7 +562,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
           : parking
             ? [parkingTitle(parking.name, t, true), summaryWalk(parking, lang), feeLabel(parking, lang)].filter(Boolean).join(", ")
             : t("bez parkoviska"),
-      step: "access",
+      step: custom ? undefined : "access",
     },
     {
       key: "places",
@@ -567,7 +585,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
         t("Bez zastávok")
       ),
       sub: stops.length > 0 ? stops.map((s) => (s.id === LUNCH.id ? t("obed") : (walkProfile?.places?.find((p) => p.id === s.id)?.name ?? ""))).filter(Boolean).join(", ") : t("bez prestávky po ceste"),
-      step: "places",
+      step: custom ? undefined : "places",
     },
   ];
   const dayLine = date ? (date === today || (today && date === addDaysIso(today, 1)) ? `${dayWord} · ${shortDate(date, lang)}` : dayWord) : dayWord;
@@ -665,6 +683,8 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
           </StepInfo>
         )}
 
+        {!custom && (
+        <>
         <PlanStep id="access" n={accessN} title={t("Ako pôjdete")} icon={walking ? "walker" : transit ? "bus" : "car"} summary={accessSummary}>
           <NoStartNote>{t("Bez štartu nepočítame cestu autom ani autobusom.")}</NoStartNote>
           {/* The choices of the step together in one card, the extras under it (Peter, 23 Dec 2026). */}
@@ -739,6 +759,8 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
             )}
           </div>
         </PlanStep>
+        </>
+        )}
 
         <PlanStep id="when" n={whenN} title={t("Kedy")} icon="cal" warn={kedy.warn} summary={kedy.summary}>
           <NoStartNote>{t("Bez štartu nevieme, kedy vyraziť ani kedy budete doma.")}</NoStartNote>

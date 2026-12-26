@@ -443,7 +443,7 @@ export class PathPlanner {
   }
 
   /** Walk from the car park through the nodes in this order (closed: back to the car park). */
-  walk(order: number[], closed: boolean, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false, keep?: Set<number>, hub = -1): Walk | null {
+  walk(order: number[], closed: boolean, avoid?: Set<number>, fresh = FRESH_PENALTY, soft = false, keep?: Set<number>, hub = -1, back = false): Walk | null {
     const D = this.d;
     // A pinhead (closed walks only): car park to the hub, the circle from the hub, and the same way back.
     const stemmed = closed && hub >= 0 && hub !== this.park;
@@ -480,6 +480,8 @@ export class PathPlanner {
     all = this.unhook(all, keep ?? new Set(seq));
     if (this.polish) all = this.straighten(all, keep ?? new Set(seq));
     if (stemmed) all = [...stem, ...all, ...stem.slice().reverse().map(([a, b, k]) => [b, a, k] as [number, number, number])];
+    // There and back (Peter, 26 Dec 2026, the default): the same paths home, walked the other way.
+    else if (back && !closed) all = [...all, ...all.slice().reverse().map(([a, b, k]) => [b, a, k] as [number, number, number])];
     {
       const steps = all;
       for (const [from, to, k] of steps) {
@@ -587,7 +589,10 @@ export class PathPlanner {
     // The stem is walked twice on purpose: it is not "again" (it still costs its walking time).
     w.stem = stem;
     w.circle = [a, b];
-    w.again = Math.max(0, Math.max(again, near / 2) - stem);
+    // Beside itself on another path counts more than the same path twice (Peter, 26 Dec 2026: two paths close together
+    // made it go out on one and back on the other "for no reason"). A retrace shows in `near` twice (both ways), so only
+    // what is left after that is a parallel path.
+    w.again = Math.max(0, again + 0.75 * Math.max(0, near - 2 * again) - stem);
     const cumAll = [0];
     for (let j = 1; j < all.length; j++) cumAll.push(cumAll[j - 1] + Math.hypot(all[j][0] - all[j - 1][0], all[j][1] - all[j - 1][1]));
     w.cross = this.crossings(w, cumAll);
@@ -865,10 +870,10 @@ export class PathPlanner {
   }
 
   /** Not back to the car: the shortest way through the set, ending at the last point (order of the set ignored). */
-  oneWay(nodeList: number[]): Walk | null {
+  oneWay(nodeList: number[], back = false): Walk | null {
     const sorted = [...new Set(nodeList)].sort((a, b) => a - b);
     if (!sorted.length) return null;
-    const key = `${this.park}|${sorted.join(",")}|one`;
+    const key = `${this.park}|${sorted.join(",")}|${back ? "back" : "one"}`;
     if (this.loopCache.has(key)) return this.loopCache.get(key)!;
     // Judged like a loop (Peter, 23 Dec 2026: with "Okruh späť k autu" off he got figure 8s): the cheapest few orders,
     // each joined every way, and the best shape wins, not just the shortest legs.
@@ -904,6 +909,8 @@ export class PathPlanner {
       // The straightened walk only if it adds no crossing.
       const w = this.walk(how[0], false, undefined, how[1], how[2], keep);
       if (w && w.cross <= (best as Walk).cross) best = w;
+      // There and back: the way out found as above, then home on the same paths.
+      if (back) best = this.walk(how[0], false, undefined, how[1], how[2], keep, -1, true) ?? best;
     }
     this.loopCache.set(key, best);
     return best;
