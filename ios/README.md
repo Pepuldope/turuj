@@ -83,7 +83,7 @@ xcodebuild -exportArchive -archivePath ios/build/Turuj.xcarchive \
 
 It ends with "Upload succeeded". Apple then processes the build and e-mails if something is wrong. When it shows under TestFlight in App Store Connect, add it to the internal testing group. By hand in Xcode: **Product › Archive**, then **Distribute App › TestFlight Internal Only**.
 
-These builds are for internal testers only and can't be sent to App Review; an App Store build is uploaded from Xcode with **Distribute App › App Store Connect**.
+These builds are for internal testers only and can't be sent to App Review. For a build that can go to App Review, export with `ios/ExportOptions-AppStore.plist` instead (it still shows in TestFlight first), or in Xcode **Distribute App › App Store Connect**.
 
 - "No Accounts", or a keychain error -25308: Xcode's saved login is broken. Sign in again under **Settings › Accounts**.
 - An e-mail "ITMS-90683: Missing purpose string": the app's code can reach something private that `Info.plist` has no text for. Add the key it names to `Info.plist` and `Info-Debug.plist`, raise the build number and upload again. (Build 3 was refused for `NSHealthShareUsageDescription`: Apple wants it even though Túruj never reads Health.)
