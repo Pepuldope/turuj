@@ -1128,6 +1128,7 @@ export const EN: Record<string, string> = {
   "Poslať skúšobnú": "Send a test",
   "Zapnúť": "Turn on",
   "Upozornenia sú pre Túruj vypnuté v nastaveniach telefónu.": "Notifications for Túruj are off in your phone's settings.",
+  "Upozornenia sú pre túto stránku vypnuté v nastaveniach prehliadača.": "Notifications for this site are off in your browser settings.",
   "Pripomienky sa nepodarilo zapnúť. Skúste to znova so signálom.": "Couldn't turn reminders on. Try again with signal.",
   "Najviac dve správy: kedy sa otočiť, aby ste boli späť za svetla, a pred západom slnka. Prídu aj so zamknutým mobilom.": "Two messages at most: when to turn back to be home before dark, and before sunset. They arrive even with your phone locked.",
   // The iPhone app (ios/, lib/nativeApp.ts): reminders planned on the phone, the recorded walk, the screen kept on.
@@ -1151,6 +1152,7 @@ export const EN: Record<string, string> = {
   "V appke pre iPhone vám pripomienky prídu aj bez signálu.": "In the iPhone app, reminders reach you even without signal.",
   "Trasu tohto výletu teraz nevieme načítať. Pripojte sa na internet alebo výlet uložte znova.":"We can't load this trip's route right now. Connect to the internet or save the trip again.",
   "Prístup k polohe je zamietnutý. Povoľte ho pre túto stránku v nastaveniach prehliadača.": "Location access is blocked. Allow it for this site in your browser settings.",
+  "Prístup k polohe je pre Túruj vypnutý v nastaveniach telefónu.": "Location access for Túruj is off in your phone's settings.",
   "Polohu sa nepodarilo zistiť. Skúste to znova pod holým nebom.": "Couldn't get your location. Try again under open sky.",
   "{done} z {total}": "{done} of {total}",
   "Ste asi {m} od trasy.": "You're about {m} off the route.",
