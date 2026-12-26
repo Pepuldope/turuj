@@ -1,5 +1,47 @@
 Xcode 26.3
 Build version 17C529
 simulator F745E27E-1E61-4B8F-AD2F-9FCBF8AE6D18
+Testing failed:
 ** TEST FAILED **
+--- last lines
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'TurujUITests' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'TurujUITests' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'TurujUITests' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'TurujUITests' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/PlugIns/TurujUITests.xctest (in target 'TurujUITests' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/PlugIns/TurujUITests.xctest
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/PlugIns/TurujUITests.xctest (in target 'TurujUITests' from project 'Turuj')
+    cd /Users/runner/work/turuj/turuj/ios
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/TurujUITests-Runner.app/PlugIns/TurujUITests.xctest
+
+dyld[6450]: Library not loaded: /usr/lib/swift/libswiftWebKit.dylib
+  Referenced from: <780B3B20-E467-3EF5-824B-7E6A438A2A7A> /Users/runner/Library/Developer/CoreSimulator/Devices/F745E27E-1E61-4B8F-AD2F-9FCBF8AE6D18/data/Containers/Bundle/Application/BEF97D2C-039F-4AA6-BAE5-4429A490D31D/Turuj.app/Turuj.debug.dylib
+  Reason: tried: '/Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/libswiftWebKit.dylib' (no such file), '/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libswiftWebKit.dylib' (no such file), '/Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Build/Products/Debug-iphonesimulator/libswiftWebKit.dylib' (no such file), '/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libswiftWebKit.dylib' (no such file), '/Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/lib/swift/libswiftWebKit.dylib' (no such file), '/usr/lib/swift/libswiftWebKit.dylib' (no such file, not in dyld cache), '/Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libswiftWebKit.dylib' (no such file)
+2026-12-26 21:46:27.734 xcodebuild[1642:8312] [MT] IDETestOperationsObserverDebug: 517.968 elapsed -- Testing started completed.
+2026-12-26 21:46:27.735 xcodebuild[1642:8312] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 21:46:27.736 xcodebuild[1642:8312] [MT] IDETestOperationsObserverDebug: 517.968 sec, +517.968 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Logs/Test/Test-Turuj-2026.12.26_21-36-26-+0000.xcresult
+
+Testing failed:
+	Turuj (6450) encountered an error (Early unexpected exit, operation never finished bootstrapping - no restart will be attempted. (Underlying Error: Test crashed with signal abrt before establishing connection.))
+
+** TEST FAILED **
+
+Testing started
 exit 65
