@@ -85,7 +85,7 @@ export function RouteCompare({ slug, destination, goal, routes, walks, children 
         <div className="h-[42vh] border-y border-[var(--border)] lg:hidden">
           <TrailMap tracks={tracks} markers={markers} bounds={bounds} onSelectTrail={(s) => setSel(routes.findIndex((r) => r.slug === s))} onHoverTrail={onHoverTrail} ariaLabel={t("Cesty k cieľu {name} na mape", { name: destination })} />
         </div>
-        <ul className="flex flex-col gap-2 px-4 pb-6">
+        <ul className="flex flex-col gap-2 px-4 pb-[calc(24px+env(safe-area-inset-bottom))]">
           {routes.map((r, i) => (
             <li key={r.slug}>
               {/* The card picks the route; the link to the trip sits beside the button, not inside it

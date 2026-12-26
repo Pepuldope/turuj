@@ -644,6 +644,57 @@ async function stepBack(vp) {
   return { ok, detail: nextOk ? seen.join(", ") : "no Ďalej button on step 1" };
 }
 
+// R27 (Peter, 24 Dec 2026 17:16, custom route on the phone): "tops of the bottom part are being cut off, the button to
+// go to next step is at the bottom of the list, parking spot list is expanded by default, the more lower button does
+// not show up normally but only at the bottom … you cant focus on the map … the pull tab is absolutely missing", and
+// 17:23 "the top bar is too large. Compare against normal planning steps". The device check (scripts/device-check.mjs)
+// looks for the same kinds of mistakes on every page and every screen; this pins the page they happened on.
+CHECKS.push({
+  id: "R27",
+  said: "24 Dec 2026: custom route on the phone: next-step button at the end of the list, car park list open, no pull tab, \"more below\" only at the end, top bar taller than the normal steps.",
+  title: "Phone custom route works like the normal steps: bar at the bottom, pull tab, folded car parks, \"more below\" pill, same top",
+  async run() {
+    const bad = [];
+    const seen = [];
+    const look = (page) =>
+      page.evaluate(`(() => { const shown = ${SHOWN};
+        const vis = (sel) => [...document.querySelectorAll(sel)].filter(shown);
+        const next = vis("button, a").find((b) => /^(Ďalej|Uložiť:)/.test(b.textContent.trim()));
+        const nr = next && next.getBoundingClientRect();
+        const map = vis(".maplibregl-map")[0];
+        const pill = vis("button").find((b) => /nižšie/.test(b.textContent));
+        return {
+          next: next ? { top: Math.round(nr.top), bottom: Math.round(nr.bottom) } : null,
+          vh: innerHeight,
+          tab: vis('button[aria-label="Zväčšiť alebo zmenšiť mapu"]').length,
+          mapTop: map ? Math.round(map.getBoundingClientRect().top) : null,
+          pill: !!pill && pill.getBoundingClientRect().bottom <= innerHeight,
+          longer: document.documentElement.scrollHeight > innerHeight + 40,
+          starts: vis('[role="radio"]').filter((r) => !/Autom|Autobusom|By car|By bus/.test(r.textContent)).length,
+          moreStarts: vis("button").some((b) => /Zobraziť ďalšie/.test(b.textContent)),
+        }; })()`);
+    // The normal step 1 on the same phone: where its map starts is what the custom route's top has to match.
+    const n = await open(`/trasa/${TRIP}#krok-1`, { vp: PHONE });
+    const normal = await look(n.page);
+    await n.close();
+    const c = await open(`/trasa/${TRIP}/vlastna`, { vp: PHONE });
+    const start = await look(c.page);
+    await c.close();
+    for (const [name, v] of [["start step", start]]) {
+      if (!v.next) bad.push(`${name}: no Ďalej button`);
+      else if (v.next.bottom > v.vh || v.next.top < v.vh - 140) bad.push(`${name}: Ďalej at ${v.next.top}-${v.next.bottom} px, not in the bottom bar of a ${v.vh} px screen`);
+      if (!v.tab) bad.push(`${name}: no pull tab under the map`);
+      if (v.longer && !v.pill) bad.push(`${name}: step goes on below but no "nižšie" pill on the screen`);
+      if (v.starts > 4) bad.push(`${name}: ${v.starts} car parks open at once (3 nearest + "Zobraziť ďalšie")`);
+      if (v.starts && !v.moreStarts && v.starts >= 3) bad.push(`${name}: no "Zobraziť ďalšie" under the car parks`);
+      // Peter's complaint was a taller top; the normal steps leave a thin strip under their bar, so up to 12 px less is fine.
+      if (normal.mapTop != null && v.mapTop != null && (v.mapTop > normal.mapTop + 8 || v.mapTop < normal.mapTop - 12)) bad.push(`${name}: map starts at ${v.mapTop} px, the normal steps' at ${normal.mapTop} px (top bar taller or shorter)`);
+      seen.push(`${name}: Ďalej ${v.next ? `${v.next.top}-${v.next.bottom}` : "none"}/${v.vh}, tab ${v.tab}, map top ${v.mapTop} (normal ${normal.mapTop}), car parks ${v.starts}${v.moreStarts ? " + more" : ""}, pill ${v.pill}`);
+    }
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : seen.join("; ") };
+  },
+});
+
 const results = [];
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
