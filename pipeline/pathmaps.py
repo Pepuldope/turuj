@@ -540,7 +540,11 @@ class OsmIndex:
 
     def __init__(self, osm):
         self.proj = LocalProjection()
-        self.pts = self._grid([(k, f) for k, f in osm.pois] + [(k, f) for k, f in osm.destinations])
+        # Hand-picked goals (config `include:`) too: their own tags make no goal kind, so without them Posed, a trip
+        # of its own 600 m from Kamzík, was missing from Kamzík's custom route places (Peter, 26 Dec 2026).
+        kinds = getattr(osm, "included_kinds", {})
+        hand = [(kinds.get(ref), f) for ref, f in getattr(osm, "included", {}).items() if kinds.get(ref) and f.name]
+        self.pts = self._grid([(k, f) for k, f in osm.pois] + [(k, f) for k, f in osm.destinations] + hand)
         self.parks = self._grid([(None, f) for f in osm.parking])
         self.stops = self._grid([(None, f) for f in osm.stops])
 

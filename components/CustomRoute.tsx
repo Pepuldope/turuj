@@ -698,9 +698,22 @@ export function CustomRoute({
       x1 = Math.max(x1, x);
       y1 = Math.max(y1, y);
     }
-    // The map's own buttons sit along the top: keep the route clear of them (walk-through 23 Dec 2026).
-    m.fitBounds([planner.toLonLat(x0 - 60, y1 + 60), planner.toLonLat(x1 + 60, y0 - 60)], { padding: { top: 72, bottom: 24, left: 24, right: 24 }, duration: 400 });
+    // A still picture of the whole route (Peter, 26 Dec 2026: the overview is about the route, not the map), so no
+    // map buttons to keep clear of; the phone map goes back to its resting height first.
+    setMapH(null);
+    m.fitBounds([planner.toLonLat(x0 - 60, y1 + 60), planner.toLonLat(x1 + 60, y0 - 60)], { padding: 24, duration: 0 });
   }, [step, mapReady, planner]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The overview's map can't be moved or zoomed; the other steps get their hands back.
+  useEffect(() => {
+    const m = mapRef.current;
+    if (!m || !mapReady) return;
+    const still = step === "done";
+    for (const h of [m.dragPan, m.scrollZoom, m.boxZoom, m.dragRotate, m.keyboard, m.doubleClickZoom, m.touchZoomRotate]) {
+      if (still) h.disable();
+      else h.enable();
+    }
+  }, [step, mapReady]);
 
   // Into step 2: frame the chosen start and the goal. Only when the step or the start changes, not on every tap.
   useEffect(() => {
@@ -837,7 +850,6 @@ export function CustomRoute({
   const [morePlaces, setMorePlaces] = useState(false);
   // Map first (Peter picked B, 26 Dec 2026): the places list and the order list open only when asked for.
   const [addOpen, setAddOpen] = useState(false);
-  const [orderOpen, setOrderOpen] = useState(false);
   const places = useMemo(() => {
     if (!planner) return [];
     const fold = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -1481,24 +1493,6 @@ export function CustomRoute({
                       </span>
                     </div>
                     {blockedNote}
-                    <ul className="flex flex-wrap gap-1.5" aria-label={t("Vaše body ({n})", { n: vias.length })}>
-                      {routeOrder.map((k, n) => {
-                        const v = vias[k];
-                        const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
-                        const name = p ? p.n : t("Bod {n} na chodníku", { n: n + 1 });
-                        return (
-                          <li key={`${v.node}-${v.pt ?? ""}`} className="flex min-h-9 max-w-full items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] py-0.5 pr-0.5 pl-1">
-                            <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[12px] font-extrabold text-white" style={{ background: INK }}>
-                              {n + 1}
-                            </span>
-                            <span className="min-w-0 truncate text-[14px] font-bold">{name}</span>
-                            <button type="button" onClick={() => change(vias.filter((_, j) => j !== k))} aria-label={`${t("Odobrať")}: ${name}`} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--muted)]">
-                              <UiIcon name="close" size={15} />
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
                   </>
                 ) : (
                   <p className="text-[15px]">{t("Ťuknite na mape na miesto alebo na chodník.")}</p>
@@ -1512,11 +1506,6 @@ export function CustomRoute({
                   >
                     {addOpen ? t("Zavrieť zoznam miest") : `+ ${t("Pridať miesto")}`}
                   </button>
-                  {vias.length > 1 && (
-                    <button type="button" aria-expanded={orderOpen} onClick={() => setOrderOpen(!orderOpen)} className="min-h-11 px-1 text-[15px] font-bold text-[var(--accent)]">
-                      {orderOpen ? t("Skryť poradie") : t("Poradie")}
-                    </button>
-                  )}
                   {/* The loop switch sits in the same row (map first, design B): the time line above already says
                       "tam a späť" or "okruh", so it needs no note of its own. */}
                   <button
@@ -1535,16 +1524,34 @@ export function CustomRoute({
                 </div>
                 {saved && <p className="text-sm font-bold text-[var(--accent)]">{t("Uložené v tomto zariadení")}</p>}
               </div>
-              {vias.length > 1 && orderOpen && (
+              {vias.length > 0 && (
                 <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]" aria-label={t("Vaše body")}>
                   <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-2.5">
                     <h2 className="flex-1 text-[15px] font-extrabold">{t("Vaše body ({n})", { n: vias.length })}</h2>
-                    {inOrder && (
-                      <button type="button" onClick={() => setInOrder(false)} className="min-h-10 text-sm font-bold text-[var(--accent)]">
-                        {t("Najlepšie poradie")}
-                      </button>
-                    )}
                   </div>
+                  {/* The order as a plain choice (Peter, 26 Dec 2026: "a normal person would not see" the arrows alone). */}
+                  {routeOrder.length > 1 && (
+                    <div className="flex flex-col gap-1.5 border-b border-[var(--border)] px-4 py-2.5">
+                      <span className="text-[13px] font-bold text-[var(--muted)]">{t("Poradie bodov")}</span>
+                      <div role="radiogroup" aria-label={t("Poradie bodov")} className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--segment-bg)] p-1">
+                        {[
+                          { on: !inOrder, label: t("Najkratšie"), pick: () => setInOrder(false) },
+                          { on: inOrder, label: t("Moje poradie"), pick: () => setInOrder(true) },
+                        ].map((o) => (
+                          <button
+                            key={o.label}
+                            type="button"
+                            role="radio"
+                            aria-checked={o.on}
+                            onClick={o.pick}
+                            className={`min-h-10 rounded-lg text-[14px] font-bold ${o.on ? "bg-[var(--card-bg)] shadow-sm" : "text-[var(--muted)]"}`}
+                          >
+                            {o.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <ol>
                     {routeOrder.map((k, n) => {
                       const v = vias[k];
@@ -1560,12 +1567,12 @@ export function CustomRoute({
                           </span>
                           {routeOrder.length > 1 && (
                             <>
-                              <button type="button" onClick={() => move(n, -1)} disabled={n === 0} aria-label={t("Posunúť skôr")} className="grid h-11 w-9 place-items-center text-[var(--muted)] disabled:opacity-30">
+                              <button type="button" onClick={() => move(n, -1)} disabled={n === 0} aria-label={t("Posunúť skôr")} className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--foreground)] disabled:opacity-30">
                                 <span className="-rotate-90">
                                   <UiIcon name="chev" size={18} />
                                 </span>
                               </button>
-                              <button type="button" onClick={() => move(n, 1)} disabled={n === routeOrder.length - 1} aria-label={t("Posunúť neskôr")} className="grid h-11 w-9 place-items-center text-[var(--muted)] disabled:opacity-30">
+                              <button type="button" onClick={() => move(n, 1)} disabled={n === routeOrder.length - 1} aria-label={t("Posunúť neskôr")} className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--foreground)] disabled:opacity-30">
                                 <span className="rotate-90">
                                   <UiIcon name="chev" size={18} />
                                 </span>
@@ -1581,7 +1588,7 @@ export function CustomRoute({
                   </ol>
                   {routeOrder.length > 1 && (
                     <p className="px-4 pb-3 text-xs text-[var(--muted)]">
-                      {inOrder ? t("Trasa ide cez body v tomto poradí.") : t("Poradie vyberá Túruj. Šípkami ho zmeníte.")}
+                      {inOrder ? t("Trasa ide cez body v tomto poradí. Šípkami ho zmeníte.") : t("Túruj zoradí body tak, aby bola trasa najkratšia. Šípka prepne na vaše poradie.")}
                     </p>
                   )}
                 </section>
@@ -1786,11 +1793,13 @@ export function CustomRoute({
       {/* The map: held under the step bar on a phone (0.6 of the width), the whole right side on a computer. */}
       <div
         data-cr-map
-        className="order-2 sticky z-10 flex flex-col border-b border-[var(--border)] bg-[var(--background)] lg:relative lg:top-auto! lg:flex-1 lg:border-0"
+        data-static={step === "done" ? "" : undefined}
+        className={`order-2 ${step === "done" ? "relative" : "sticky"} z-10 flex flex-col border-b border-[var(--border)] bg-[var(--background)] lg:relative lg:top-auto! lg:flex-1 lg:border-0`}
         style={{ top: `calc(var(--topbar, 0px) + ${headH}px)` }}
       >
         <div
-          onPointerDownCapture={growMap}
+          onPointerDownCapture={step === "done" ? undefined : growMap}
+          inert={step === "done"}
           className={`relative ${step === "route" ? "h-[max(120px,min(420px,38svh))]" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
           style={mapOpen ? { height: `${mapH}px` } : undefined}
         >
@@ -1812,6 +1821,7 @@ export function CustomRoute({
             it snaps; a tap flips it. */}
         <button
           type="button"
+          data-cr-tab
           aria-label={t("Zväčšiť alebo zmenšiť mapu")}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);

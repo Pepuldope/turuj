@@ -1842,3 +1842,10 @@ textarea::placeholder {
     line-height: 1.45;
   }
 }
+
+/* The custom route overview's map is a still picture: no zoom buttons, no pull tab (Peter, 26 Dec 2026). */
+[data-cr-map][data-static] .maplibregl-ctrl-top-right,
+[data-cr-map][data-static] .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group,
+[data-cr-map][data-static] [data-cr-tab] {
+  display: none;
+}
