@@ -238,16 +238,6 @@ struct Hills: View {
                 Circle().fill(Palette.sun)
                     .frame(width: h * 0.24, height: h * 0.24)
                     .position(x: w * sunX, y: h * 0.3)
-                if let sunset {
-                    Text(sunset)
-                        .font(.caption2.weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.sunText)
-                        .fixedSize()
-                        // Just left of the sun, so it stays clear of the words above and the badges below.
-                        .frame(width: 90, alignment: .trailing)
-                        .position(x: w * sunX - h * 0.12 - 6 - 45, y: h * 0.3)
-                }
                 ridge(w, h, [(0, 0.62), (0.26, 0.32), (0.42, 0.48), (0.62, 0.14), (0.84, 0.5), (1, 0.42)])
                     .fill(Palette.hillBack)
                 if winter {
@@ -264,6 +254,17 @@ struct Hills: View {
                 }
                 ridge(w, h, [(0, 0.84), (0.3, 0.62), (0.56, 0.76), (1, 0.6)])
                     .fill(Palette.hillFront)
+                // Drawn last, so no hill ever covers it (Peter 26 Dec: the time at the sun got covered; plain text, no pill).
+                if let sunset {
+                    Text(sunset)
+                        .font(.caption2.weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(Palette.sunText)
+                        .fixedSize()
+                        // Just left of the sun, so it stays clear of the words above and the badges below.
+                        .frame(width: 100, alignment: .trailing)
+                        .position(x: w * sunX - h * 0.12 - 6 - 50, y: h * 0.3)
+                }
             }
         }
         .accessibilityHidden(true)
