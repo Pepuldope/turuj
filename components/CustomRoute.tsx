@@ -177,20 +177,6 @@ function Picto({ svg, size }: { svg: string; size: number }) {
   return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="shrink-0" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-function Switch({ on, title, note, onFlip }: { on: boolean; title: string; note: string; onFlip: () => void }) {
-  return (
-    <button type="button" role="switch" aria-checked={on} onClick={onFlip} className="flex min-h-11 items-center gap-3 text-left">
-      <span className="flex flex-1 flex-col">
-        <span className="text-[15px] font-bold">{title}</span>
-        <span className="text-xs text-[var(--muted)]">{note}</span>
-      </span>
-      <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`}>
-        <span className={`absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow transition-[left] ${on ? "left-[23px]" : "left-[3px]"}`} />
-      </span>
-    </button>
-  );
-}
-
 function parkName(s: Start, t: T): string {
   if (s.name) return s.name;
   return s.cap ? t("Parkovisko · {n} miest", { n: s.cap }) : t("Parkovisko");
@@ -849,6 +835,9 @@ export function CustomRoute({
   const [query, setQuery] = useState("");
   const [kindFilter, setKindFilter] = useState("");
   const [morePlaces, setMorePlaces] = useState(false);
+  // Map first (Peter picked B, 26 Dec 2026): the places list and the order list open only when asked for.
+  const [addOpen, setAddOpen] = useState(false);
+  const [orderOpen, setOrderOpen] = useState(false);
   const places = useMemo(() => {
     if (!planner) return [];
     const fold = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -924,7 +913,12 @@ export function CustomRoute({
   const [mapH, setMapH] = useState<number | null>(null);
   const [mapDrag, setMapDrag] = useState(false);
   // Capped at 36 % of the screen's height, so a short or sideways phone keeps room for the steps (device check, 26 Dec 2026).
-  const mapBase = () => Math.round(Math.min(Math.max(220, Math.min(340, window.innerWidth * 0.6)), Math.max(120, (window.visualViewport?.height ?? window.innerHeight) * 0.36)));
+  // On the drawing step the map comes first (design B, Peter 26 Dec 2026): about half the screen, the panel under it stays small.
+  const mapBase = () => {
+    const seen = window.visualViewport?.height ?? window.innerHeight;
+    if (step === "route") return Math.round(Math.max(120, Math.min(420, seen * 0.38)));
+    return Math.round(Math.min(Math.max(220, Math.min(340, window.innerWidth * 0.6)), Math.max(120, seen * 0.36)));
+  };
   const mapMax = () => {
     const seen = window.visualViewport?.height ?? window.innerHeight;
     const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar")) || 0;
@@ -1401,7 +1395,7 @@ export function CustomRoute({
   const body = (
         <>
         <div key={step} ref={bodyRef} data-dir={dir} className="cr-step order-3 lg:order-none flex flex-1 flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:pb-0">
-          <h1 className="text-2xl font-extrabold">{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</h1>
+          <h1 className={`text-2xl font-extrabold ${step === "route" ? "max-lg:sr-only" : ""}`}>{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</h1>
 
           {shutText ? (
             <section role="note" className="flex flex-col gap-2 rounded-2xl border border-[#b3261e]/40 bg-[#b3261e]/5 p-4 text-[15px] leading-snug">
@@ -1476,11 +1470,6 @@ export function CustomRoute({
             </>
           ) : step === "route" ? (
             <>
-              <div className="flex items-center gap-2 text-sm font-bold">
-                {startIcon(mode, 24)}
-                <span className="min-w-0 break-words">{startLabel}</span>
-              </div>
-              <p className="text-[15px] text-[var(--muted)]">{t("Ťuknite na miesta, ktoré chcete vidieť, alebo hocikam na chodník. Túruj k nim nájde cestu.")}</p>
               <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
                 {!walk && blockedNote}
                 {walk && vias.length ? (
@@ -1492,40 +1481,61 @@ export function CustomRoute({
                       </span>
                     </div>
                     {blockedNote}
-                    {facts && walk.profile.length > 1 && (
-                      <div className="-mx-4 overflow-hidden border-y border-[var(--border)]">
-                        <HeightDial
-                        profile={walk.profile}
-                        len={walk.len}
-                        min={walk.min}
-                        marks={facts.marks}
-                        points={facts.timeline.map((r) => ({ d: r.d, min: r.min, name: r.name }))}
-                        ink={INK}
-                      />
-                      </div>
-                    )}
-                    <div className="flex flex-wrap gap-1.5">
-                      {marked.map((k) => (
-                        <span key={k} className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: `${TRAIL_COLOURS[k]}22`, color: k === 4 ? "#6a5200" : (TRAIL_COLOURS[k] as string) }}>
-                          {trailText(k, km(walk.trail[k], lang), t)}
-                        </span>
-                      ))}
-                      {unmarked > 50 && <span className="rounded-full bg-[var(--segment-bg)] px-2.5 py-1 text-xs font-bold">{t("neznačené {km} km", { km: km(unmarked, lang) })}</span>}
-                    </div>
+                    <ul className="flex flex-wrap gap-1.5" aria-label={t("Vaše body ({n})", { n: vias.length })}>
+                      {routeOrder.map((k, n) => {
+                        const v = vias[k];
+                        const p = v.pt !== undefined ? planner?.d.pts[v.pt] : undefined;
+                        const name = p ? p.n : t("Bod {n} na chodníku", { n: n + 1 });
+                        return (
+                          <li key={`${v.node}-${v.pt ?? ""}`} className="flex min-h-9 max-w-full items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] py-0.5 pr-0.5 pl-1">
+                            <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[12px] font-extrabold text-white" style={{ background: INK }}>
+                              {n + 1}
+                            </span>
+                            <span className="min-w-0 truncate text-[14px] font-bold">{name}</span>
+                            <button type="button" onClick={() => change(vias.filter((_, j) => j !== k))} aria-label={`${t("Odobrať")}: ${name}`} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--muted)]">
+                              <UiIcon name="close" size={15} />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </>
                 ) : (
-                  <p className="text-[15px]">{t("Zatiaľ žiadna trasa. Ťuknite na mape na vrchol, vyhliadku alebo bufet.")}</p>
+                  <p className="text-[15px]">{t("Ťuknite na mape na miesto alebo na chodník.")}</p>
                 )}
-                <Switch
-                  on={closed}
-                  title={mode === "bus" ? t("Okruh späť na zastávku") : t("Okruh späť k autu")}
-                  note={closed ? t("Späť sa vrátite inou cestou") : t("Tam a späť po tej istej ceste")}
-                  onFlip={() => change(vias, !closed)}
-                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    aria-expanded={addOpen}
+                    onClick={() => setAddOpen(!addOpen)}
+                    className={`min-h-11 rounded-full px-4 text-[15px] font-bold ${addOpen ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "border border-[var(--accent)] text-[var(--accent)]"}`}
+                  >
+                    {addOpen ? t("Zavrieť zoznam miest") : `+ ${t("Pridať miesto")}`}
+                  </button>
+                  {vias.length > 1 && (
+                    <button type="button" aria-expanded={orderOpen} onClick={() => setOrderOpen(!orderOpen)} className="min-h-11 px-1 text-[15px] font-bold text-[var(--accent)]">
+                      {orderOpen ? t("Skryť poradie") : t("Poradie")}
+                    </button>
+                  )}
+                  {/* The loop switch sits in the same row (map first, design B): the time line above already says
+                      "tam a späť" or "okruh", so it needs no note of its own. */}
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={closed}
+                    aria-label={mode === "bus" ? t("Okruh späť na zastávku") : t("Okruh späť k autu")}
+                    onClick={() => change(vias, !closed)}
+                    className="ml-auto flex min-h-11 items-center gap-2 text-[15px] font-bold"
+                  >
+                    {t("Okruh")}
+                    <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${closed ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`}>
+                      <span className={`absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow transition-[left] ${closed ? "left-[23px]" : "left-[3px]"}`} />
+                    </span>
+                  </button>
+                </div>
                 {saved && <p className="text-sm font-bold text-[var(--accent)]">{t("Uložené v tomto zariadení")}</p>}
-                <p className="text-xs text-[var(--muted)]">{t("Náhľad: trasu zatiaľ ukladáme len v tomto zariadení.")}</p>
               </div>
-              {vias.length > 0 && (
+              {vias.length > 1 && orderOpen && (
                 <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)]" aria-label={t("Vaše body")}>
                   <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-2.5">
                     <h2 className="flex-1 text-[15px] font-extrabold">{t("Vaše body ({n})", { n: vias.length })}</h2>
@@ -1576,6 +1586,7 @@ export function CustomRoute({
                   )}
                 </section>
               )}
+              {addOpen && (
               <section className="flex flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3" aria-label={t("Miesta v okolí")}>
                 <h2 className="text-[15px] font-extrabold">{t("Miesta v okolí")}</h2>
                 <label className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3">
@@ -1644,6 +1655,7 @@ export function CustomRoute({
                 </ul>
                 <ShowMore kind="places" hidden={morePlaces ? 0 : Math.max(0, places.length - 6)} open={morePlaces && places.length > 6} onToggle={() => setMorePlaces(!morePlaces)} />
               </section>
+              )}
             </>
           ) : (
             overview()
@@ -1779,7 +1791,7 @@ export function CustomRoute({
       >
         <div
           onPointerDownCapture={growMap}
-          className={`relative h-[min(max(220px,min(60vw,340px)),max(120px,36svh))] bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
+          className={`relative ${step === "route" ? "h-[max(120px,min(420px,38svh))]" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
           style={mapOpen ? { height: `${mapH}px` } : undefined}
         >
         <div ref={boxRef} className="h-full w-full" />
