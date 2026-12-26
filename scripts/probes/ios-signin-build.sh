@@ -10,6 +10,10 @@ SIM=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[6-9] Pro \(" |
 echo "simulator $SIM" | tee -a probe-out/ios-signin.txt
 cd ios
 perl -e 'alarm 2400; exec @ARGV' xcodebuild test -project Turuj.xcodeproj -scheme Turuj -destination "id=$SIM" \
-  -only-testing:TurujTests CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= 2>&1 \
-  | grep -E "error:|warning: .*AppSignIn|Test Case .*(passed|failed)|Executed|BUILD|TEST (SUCCEEDED|FAILED)" | tail -80 | tee -a ../probe-out/ios-signin.txt
-echo "exit ${PIPESTATUS[0]}" | tee -a ../probe-out/ios-signin.txt
+  -only-testing:TurujTests CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= > ../probe-out/xcodebuild.log 2>&1
+code=$?
+grep -E "error:|warning: .*AppSignIn|Test Case .*(passed|failed)|Executed|BUILD|TEST (SUCCEEDED|FAILED)|Testing failed|xcodebuild: error" ../probe-out/xcodebuild.log | tail -80 | tee -a ../probe-out/ios-signin.txt
+echo "--- last lines" | tee -a ../probe-out/ios-signin.txt
+tail -40 ../probe-out/xcodebuild.log | tee -a ../probe-out/ios-signin.txt
+echo "exit $code" | tee -a ../probe-out/ios-signin.txt
+rm -f ../probe-out/xcodebuild.log
