@@ -192,17 +192,6 @@ export function TrailReminders({
     setState("off");
   }
 
-  async function test() {
-    if (can === "app") {
-      // A few seconds from now, so there is time to lock the phone and see it arrive.
-      const m = messageFor("test", name, slug, Date.now(), lang);
-      await setNativeReminders(`test:${slug}`, [{ kind: "test", at: Date.now() + 5000, title: m.title, body: m.body, url: m.url }]);
-      return;
-    }
-    const sub = await currentSub().catch(() => null);
-    if (sub) await post({ action: "test", sub: sub.toJSON(), slug, lang });
-  }
-
   const row = "flex flex-col gap-1 border-t border-[var(--border)] pt-3";
   if (can === "iphone-browser")
     return (
@@ -230,9 +219,6 @@ export function TrailReminders({
         <div className="flex flex-wrap gap-x-4 gap-y-1">
           <button type="button" onClick={turnOff} className="font-semibold text-[var(--accent)] underline">
             {t("Vypnúť")}
-          </button>
-          <button type="button" onClick={test} className="text-[var(--muted)] underline">
-            {t("Poslať skúšobnú")}
           </button>
         </div>
       </div>

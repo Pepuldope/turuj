@@ -1,6 +1,6 @@
 import { refuseOnPreview } from "@/lib/previewGuard";
 import { getDb } from "@/lib/d1";
-import { REMINDER_KINDS, cancelEve, cancelReminders, cleanName, eveText, messageFor, planEve, planReminders, vapidKeys } from "@/lib/pushPlan";
+import { REMINDER_KINDS, cancelEve, cancelReminders, cleanName, eveText, planEve, planReminders, vapidKeys } from "@/lib/pushPlan";
 import type { PlanItem, ReminderKind } from "@/lib/pushPlan";
 import { eveAtFor } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
@@ -9,7 +9,7 @@ import { isPushEndpoint, pushKeysLookRight, sendPush, vapidPublicKey } from "@/l
 import type { PushSub } from "@/lib/webPush";
 
 // Reminders during a walk (lib/pushPlan.ts). GET: the key the browser subscribes with.
-// POST {action: "plan" | "cancel" | "test", sub, slug, ...}: our pages only, a few calls a minute.
+// POST {action: "plan" | "cancel", sub, slug, ...}: our pages only, a few calls a minute.
 
 const MAX_BODY = 3000;
 const NO_DB = () => Response.json({ error: "Pripomienky teraz nefungujú." }, { status: 503 });
@@ -73,10 +73,6 @@ export async function POST(request: Request): Promise<Response> {
       const kind = REMINDER_KINDS.includes(body.kind as ReminderKind) ? (body.kind as ReminderKind) : undefined;
       await cancelReminders(db, sub.endpoint, slug, kind);
       return Response.json({ ok: true });
-    }
-    if (body.action === "test") {
-      const got = await sendPush(sub, JSON.stringify(messageFor("test", "", slug, Date.now(), lang)), await vapidKeys(db));
-      return Response.json({ ok: got === "ok" });
     }
     if (body.action === "eve" || body.action === "eve-test") {
       const job = eveJob(body, slug, lang);

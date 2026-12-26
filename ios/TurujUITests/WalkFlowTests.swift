@@ -130,16 +130,6 @@ final class WalkFlowTests: XCTestCase {
             XCTAssertTrue(text("Pripomienky sú zapnuté").waitForExistence(timeout: 20), "the walk reminders did not turn on")
             reminded = true
             screenshot("4-walk-reminders-on")
-
-            // A reminder arrives with Túruj closed, and a tap on it opens the trip's trail screen again.
-            tap(button("Poslať skúšobnú"), "Poslať skúšobnú")
-            XCUIDevice.shared.press(.home)
-            let banner = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Počas výletu vám napíšeme")).firstMatch
-            XCTAssertTrue(banner.waitForExistence(timeout: 30), "the trial reminder did not arrive")
-            screenshot("4b-reminder-arrived")
-            banner.tap()
-            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "a tap on the reminder did not open Túruj")
-            XCTAssertTrue(text("Pripomienky sú zapnuté").waitForExistence(timeout: 90), "the reminder did not open the trail screen")
         }
         XCTAssertTrue(reminded, "no reminder could be tried at this hour (both the evening and the walk reminders were unavailable)")
 
