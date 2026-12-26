@@ -139,7 +139,7 @@ struct TrailBigLine: View {
     }
 
     private var line: Text {
-        if state.offRouteM != nil { return Text("ste mimo trasy").foregroundColor(look.muted) }
+        if state.offRouteM != nil { return Text("späť k trase").foregroundColor(look.muted) }
         if let next = state.nextColour, state.nextInM != nil {
             if next == 0 { return Text("potom ").foregroundColor(look.muted) + Text("úsek bez značky").bold() }
             return Text("potom ").foregroundColor(look.muted)
@@ -205,14 +205,16 @@ struct TrailSign: View {
         (1...5).contains(code) ? (code == 5 ? Color(white: 0.55) : colour(code)) : nil
     }
 
-    /// Never an empty box (Peter 26 Dec): an unmarked stretch shows a walker on a white sign, off the route an orange
-    /// sign with "!" (TrailText.offRoute).
+    /// Never an empty box (Peter 26 Dec): an unmarked stretch shows a walker on a white sign, off the route a blue sign
+    /// with a turn-back arrow (TrailText.offRoute).
     var body: some View {
         ZStack {
             switch code {
             case TrailText.offRoute:
-                RoundedRectangle(cornerRadius: width / 11).fill(Color(red: 0.95, green: 0.55, blue: 0.12))
-                Image(systemName: "exclamationmark").font(.system(size: width * 0.42, weight: .heavy)).foregroundStyle(.white)
+                // Calm, not a warning (Peter 26 Dec, option A): Túruj blue with a turn-back arrow; lighter blue on dark cards.
+                RoundedRectangle(cornerRadius: width / 11)
+                    .fill(outlined ? Color(red: 0.09, green: 0.41, blue: 0.82) : Color(red: 0.24, green: 0.55, blue: 0.94))
+                Image(systemName: "arrow.uturn.backward").font(.system(size: width * 0.36, weight: .bold)).foregroundStyle(.white)
             case 1...5:
                 RoundedRectangle(cornerRadius: width / 11).fill(.white)
                 if outlined { RoundedRectangle(cornerRadius: width / 11).strokeBorder(Color(red: 0.84, green: 0.87, blue: 0.91), lineWidth: 1) }
@@ -224,7 +226,7 @@ struct TrailSign: View {
             }
         }
         .frame(width: width, height: width * 0.73)
-        .accessibilityLabel(code == TrailText.offRoute ? "mimo trasy" : TrailColour.name(code).map { "\($0) značka" } ?? "bez značky")
+        .accessibilityLabel(code == TrailText.offRoute ? "späť k trase" : TrailColour.name(code).map { "\($0) značka" } ?? "bez značky")
     }
 }
 
@@ -237,7 +239,7 @@ enum TrailText {
 
     /// For the small Dynamic Island: the distance to the next change, or to the next stop.
     static func short(_ s: TrailActivityAttributes.ContentState) -> String {
-        if let off = s.offRouteM { return "± \(distance(off))" }
+        if let off = s.offRouteM { return distance(off) }
         if let inM = s.nextInM { return distance(inM) }
         if let stop = s.stops.first { return distance(stop.inM) }
         return distance(max(10, s.totalM - s.doneM))
@@ -246,7 +248,7 @@ enum TrailText {
     /// The sign code for "off the route" (not a marking colour).
     static let offRoute = -1
 
-    /// The sign to show: the next marking, or the one to keep; the orange "!" sign off the route.
+    /// The sign to show: the next marking, or the one to keep; the blue "back to the route" sign off the route.
     static func signCode(_ s: TrailActivityAttributes.ContentState) -> Int {
         if s.offRouteM != nil { return offRoute }
         return s.nextColour ?? s.colour
@@ -254,7 +256,7 @@ enum TrailText {
 
     /// The big number: off the route how far from it, else how far to the next change, else to the end.
     static func bigDistance(_ s: TrailActivityAttributes.ContentState) -> String {
-        if let off = s.offRouteM { return "asi \(distance(off))" }
+        if let off = s.offRouteM { return distance(off) }
         if let inM = s.nextInM { return distance(inM) }
         return distance(max(10, s.totalM - s.doneM))
     }
