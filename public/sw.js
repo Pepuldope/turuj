@@ -141,6 +141,8 @@ self.addEventListener("message", (event) => {
       const total = urls.length;
       // What could not be stored: the page decides whether the copy still works without signal.
       const failed = [];
+      // Addresses a page redirected to: kept with it (below).
+      const also = [];
       for (const url of urls) {
         let ok = false;
         try {
@@ -150,7 +152,14 @@ self.addEventListener("message", (event) => {
             const target = new URL(url, self.location.origin).pathname.startsWith("/_next/static/")
               ? shared
               : cache;
-            await target.put(url, res.clone());
+            // A redirected answer can't be shown for a page (outside review, Dec 2026: the copy was marked as working
+            // and then didn't open). Same-origin pages are kept as a plain answer of their own, under both addresses.
+            if (res.redirected && new URL(url, self.location.origin).origin === self.location.origin) {
+              const plain = new Response(await res.clone().blob(), { status: 200, headers: res.headers });
+              await target.put(url, plain.clone());
+              await target.put(res.url, plain);
+              also.push(res.url);
+            } else await target.put(url, res.clone());
             ok = true;
           }
         } catch {
@@ -167,7 +176,7 @@ self.addEventListener("message", (event) => {
         x.hash = "";
         return x.href;
       };
-      const wanted = new Set(urls.map(bare));
+      const wanted = new Set([...urls, ...also].map(bare));
       for (const req of await cache.keys()) {
         if (!wanted.has(bare(req.url))) await cache.delete(req);
       }

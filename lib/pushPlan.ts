@@ -28,9 +28,11 @@ const EVE_STALE_MS = 3 * 3600_000;
 /**
  * Outgoing calls one cron run may make (the free Workers plan allows 50 subrequests, and every D1 call
  * counts too: outside review A17, 6 Dec 2026, a run fitted about 23 reminders, not 50). A push is one
- * call, an evening reminder two (its forecast). Six are kept for the database work around them.
+ * call, an evening reminder two (its forecast). Seven are kept for the database work around them.
  */
-export const CALLS_PER_RUN = 44;
+export const CALLS_PER_RUN = 43;
+/** Reminders a run took this long ago and never finished go back to the queue. */
+const CLAIM_MS = 2 * 60_000;
 /** At most this many reminders are claimed in one run; what is left waits five minutes. */
 export const MAX_SENDS_PER_RUN = 40;
 
@@ -48,6 +50,9 @@ const staleMs = (kind: string) => (kind === EVE ? EVE_STALE_MS : STALE_MS);
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS push_plan (endpoint TEXT NOT NULL, slug TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL, sub TEXT NOT NULL, message TEXT NOT NULL, PRIMARY KEY (endpoint, slug, kind)) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS push_plan_at ON push_plan (at)`,
+  // Reminders a run has taken to send, with when it took them. A run the CPU limit stops leaves its rows here, and
+  // the next run puts them back after CLAIM_MS (outside review, Dec 2026: they were deleted first and lost).
+  `CREATE TABLE IF NOT EXISTS push_sending (endpoint TEXT NOT NULL, slug TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL, sub TEXT NOT NULL, message TEXT NOT NULL, claimed INTEGER NOT NULL, PRIMARY KEY (endpoint, slug, kind)) WITHOUT ROWID`,
   // The VAPID key pair the site signs its messages with: made on first use, never leaves the database.
   `CREATE TABLE IF NOT EXISTS push_key (id INTEGER PRIMARY KEY, jwk TEXT NOT NULL)`,
 ];
@@ -189,12 +194,19 @@ export async function sendDue(db: D1Like, now = Date.now()): Promise<{ sent: num
     .bind(EVE, now - STALE_MS, EVE, now - EVE_STALE_MS)
     .all();
   const dropped0 = stale.results.length;
-  const due = await db
-    .prepare(
-      `DELETE FROM push_plan WHERE (endpoint, slug, kind) IN (SELECT endpoint, slug, kind FROM push_plan WHERE at <= ? ORDER BY ${KIND_ORDER}, at LIMIT ${MAX_SENDS_PER_RUN}) RETURNING *`
-    )
-    .bind(now + SEND_AHEAD_MS)
-    .all<Row>();
+  // One batch: what a stopped run left goes back, then this run takes its share into push_sending.
+  const cols = `endpoint, slug, kind, at, sub, message`;
+  await db.batch([
+    db.prepare(`INSERT OR IGNORE INTO push_plan (${cols}) SELECT ${cols} FROM push_sending WHERE claimed < ?`).bind(now - CLAIM_MS),
+    db.prepare(`DELETE FROM push_sending WHERE claimed < ?`).bind(now - CLAIM_MS),
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO push_sending (${cols}, claimed) SELECT ${cols}, ? FROM push_plan WHERE at <= ? ORDER BY ${KIND_ORDER}, at LIMIT ${MAX_SENDS_PER_RUN}`
+      )
+      .bind(now, now + SEND_AHEAD_MS),
+    db.prepare(`DELETE FROM push_plan WHERE (endpoint, slug, kind) IN (SELECT endpoint, slug, kind FROM push_sending WHERE claimed = ?)`).bind(now),
+  ]);
+  const due = await db.prepare(`SELECT ${cols} FROM push_sending WHERE claimed = ?`).bind(now).all<Row>();
   const rows = due.results.sort((a, b) => kindRank(a.kind) - kindRank(b.kind) || a.at - b.at);
   if (rows.length === 0) return { sent: 0, dropped: dropped0 };
   const keys = await vapidKeys(db);
@@ -238,8 +250,10 @@ export async function sendDue(db: D1Like, now = Date.now()): Promise<{ sent: num
         .bind(r.endpoint, r.slug, r.kind, r.at, r.sub, r.message)
     ),
     ...[...gone].map((e) => db.prepare(`DELETE FROM push_plan WHERE endpoint = ?`).bind(e)),
+    // Done with this run's share: sent, dropped or put back above.
+    db.prepare(`DELETE FROM push_sending WHERE claimed = ?`).bind(now),
   ];
-  if (writes.length > 0) await db.batch(writes);
+  await db.batch(writes);
   return { sent, dropped };
 }
 

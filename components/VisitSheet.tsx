@@ -16,6 +16,7 @@ import { chip, NO_ANSWERS, ReviewFields } from "@/components/ReviewFields";
 import { RoutePick, routeNameOf, UNKNOWN_ROUTE } from "@/components/RoutePick";
 import type { RoutePickData } from "@/components/RoutePick";
 import { UiIcon } from "@/components/UiIcon";
+import { Reveal } from "@/components/Reveal";
 import { VisitMark } from "@/components/VisitMark";
 
 const OLDEST_YEAR = 1980;
@@ -311,9 +312,11 @@ export function VisitSheet({
             ) : (
               <span className="min-w-0 flex-1 text-[14.5px] font-semibold">{tx("Iný deň")}</span>
             )}
-            <UiIcon name="down" size={18} className={`text-[var(--muted)] ${calendar ? "rotate-180" : ""}`} />
+            <UiIcon name="down" size={18} className={`text-[var(--muted)] transition-transform duration-200 motion-reduce:transition-none ${calendar ? "rotate-180" : ""}`} />
           </button>
-          {calendar && today && (
+          {/* The calendar rolls out like the other folds (Peter 26 Dec 2026: it popped in). */}
+          <Reveal open={calendar && !!today}>
+            {today && (
             <DayCalendar
               value={dayIso}
               today={today}
@@ -323,7 +326,8 @@ export function VisitSheet({
                 setCalendar(false);
               }}
             />
-          )}
+            )}
+          </Reveal>
           <button
             type="button"
             onClick={() => {

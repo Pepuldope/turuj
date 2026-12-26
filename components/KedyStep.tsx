@@ -873,6 +873,7 @@ export function KedyBody(p: KedyProps) {
                 <>
                   <StartBlock plan={plan} strip={strip} cells={cells!} way={way} late={homeAfterSunset} onSet={setStart} onTyped={p.onTyped} />
                   {!strip && <p className="text-sm text-[var(--muted)]">{p.weather.loading ? t("Načítavame predpoveď počasia…") : p.weather.strip ? t("Predpoveď na tento deň ešte nie je.") : p.weather.failed ? t("Predpoveď počasia sa nepodarilo načítať. Pred odchodom si ju pozrite inde.") : ""}</p>}
+                  {p.weather.aboveFailed && <p className="text-sm text-[var(--muted)]">{t("Predpoveď pre vrchol sa nepodarilo načítať, vietor a chlad hore nepoznáme.")}</p>}
                   <Warnings warnings={warnings} cells={cells} leg={leg} onFix={apply} />
                   {limit && (
                     <p className="text-[13.5px] text-[var(--muted)]">

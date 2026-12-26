@@ -141,6 +141,17 @@ describe("passwords", () => {
     expect(await auth.passwordLogin("p@b.sk", "nove-heslo-1")).toMatchObject({ ok: true });
   });
 
+  it("lets no more than PW_TRIES parallel guesses be checked, and says locked for unknown emails too (review, Dec 2026)", async () => {
+    const a = await auth.accountFor("q@b.sk");
+    await auth.setPassword(a.id, "spravne-heslo");
+    const guesses = await Promise.all(Array.from({ length: 20 }, (_, i) => auth.passwordLogin("q@b.sk", i === 19 ? "spravne-heslo" : `zle-${i}`)));
+    expect(guesses.filter((g) => g.ok === false && g.why === "wrong").length).toBeLessThanOrEqual(auth.PW_TRIES);
+    expect(guesses.at(-1)).toEqual({ ok: false, why: "locked" });
+    const unknown = [];
+    for (let i = 0; i <= auth.PW_TRIES; i++) unknown.push(await auth.passwordLogin("nikto-iny@b.sk", "zle-heslo"));
+    expect(unknown.at(-1)).toEqual({ ok: false, why: "locked" });
+  });
+
   it("takes passwords of 8 to 200 characters", () => {
     expect(auth.okPassword("1234567")).toBe(false);
     expect(auth.okPassword("12345678")).toBe(true);

@@ -7,6 +7,7 @@ import { APP_BAR_KEY } from "@/components/AppBar";
 import { useTripStops } from "@/lib/tripStops";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { reducedMotion } from "@/lib/motion";
 import { usePlanSteps } from "@/components/PlanStep";
 import type { ReactNode } from "react";
 import type { BBox, Closure, LatLng } from "@/lib/types";
@@ -374,10 +375,21 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   const [held, setHeld] = useState<{ eve: boolean } | null>(null);
   if (wantSheet && !held) setHeld({ eve: askEve });
   const sheet = held !== null && !!saved;
+  // Closing slides the sheet down (a box on a computer shrinks away) and fades the backdrop before it goes, like the
+  // other sheets (Peter 26 Dec 2026: this one popped in and out).
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
   const closeSheet = () => {
+    if (closing) return;
     saving.doneAskEve();
     saving.doneAskHeard();
-    setHeld(null);
+    if (reducedMotion()) return setHeld(null);
+    setClosing(true);
+    closeTimer.current = setTimeout(() => {
+      setHeld(null);
+      setClosing(false);
+    }, 230);
   };
   // Keyboard and screen readers (night test 22 Dec 2026): focus goes into the sheet when it opens, Tab stays inside it,
   // Escape closes it like a tap beside it, and focus goes back where it was.
@@ -531,8 +543,8 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
       {sheet &&
         createPortal(
           <div className="fixed inset-0 z-[70] flex flex-col justify-end lg:items-center lg:justify-center" role="dialog" aria-modal="true" aria-labelledby="saved-sheet-title">
-            <div className="absolute inset-0 bg-black/50" onClick={closeSheet} />
-            <div ref={panel} tabIndex={-1} className="relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] outline-none border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)] lg:w-[480px] lg:rounded-[22px] lg:border lg:p-5">
+            <div data-state={closing ? "closed" : "open"} className="pres pres-backdrop absolute inset-0 bg-black/50" onClick={closeSheet} />
+            <div ref={panel} tabIndex={-1} data-state={closing ? "closed" : "open"} className="pres pres-sheet-box relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] outline-none border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)] lg:w-[480px] lg:rounded-[22px] lg:border lg:p-5">
               {/* A computer gets a box in the middle (since 23 Dec 2026 its plan is the phone's pages too): no grab bar there. */}
               <span aria-hidden="true" className="h-1.5 w-10 self-center rounded-full bg-[var(--border)] lg:hidden" />
               <div className="flex items-center gap-3">

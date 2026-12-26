@@ -30,6 +30,20 @@ const eslintConfig = defineConfig([
           selector: "CallExpression[callee.property.name=/^(getHours|getMinutes|getDate|getDay|getMonth|getFullYear|setHours|setMinutes|setDate|setMonth|setFullYear)$/]",
           message: "Local-time Date getters and setters follow the machine's zone: use lib/zoned.ts (wallClock, zonedDate, clock).",
         },
+        // Outside review, Dec 2026: the rule above caught 1 of 8 ways a local time slips in.
+        {
+          selector: "NewExpression[callee.name='Date'][arguments.length>=2]",
+          message: "new Date(y, m, d, …) builds the machine's local time: use zonedDate from lib/zoned.ts.",
+        },
+        {
+          selector: "CallExpression[callee.property.name=/^(toDateString|toTimeString|getTimezoneOffset)$/]",
+          message: "This follows the machine's zone: use lib/zoned.ts (wallClock, clock).",
+        },
+        {
+          selector: "CallExpression[callee.property.name=/^(toLocaleDateString|toLocaleTimeString)$/][arguments.length<2]",
+          message: "Without { timeZone: \"Europe/Bratislava\" } this shows the machine's zone: use lib/zoned.ts (clock) or pass the time zone.",
+        },
+
       ],
     },
   },

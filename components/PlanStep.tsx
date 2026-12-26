@@ -253,6 +253,7 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   const fitFor = (id: string) => steps.find((s) => s.id === id)?.fit;
   // Phones: one page at a time. The address keeps the page (#krok-2), so the phone's own Back goes a page back.
   const showPage = (to: string, push = true) => {
+    const was = keptPage;
     keptPage = to;
     setPage(to);
     if (to !== "info" && to !== "result") {
@@ -274,10 +275,16 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
         el.focus({ preventScroll: true });
       });
     }
-    if (push && !routeLoading()) {
-      const n = to === "info" ? 0 : to === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === to) + 1;
-      const url = `${location.pathname}${location.search}${n ? `#krok-${n}` : ""}`;
-      history.pushState({ planPage: to }, "", url);
+    // Back history (outside review, Dec 2026): the page already open adds no second entry, and going to the page
+    // this one was opened from ("Späť") steps the history back instead of adding to it, as the phone's back would.
+    const here = (history.state as { planPage?: string; from?: string } | null) ?? null;
+    if (push && !routeLoading() && to !== was) {
+      if (here?.planPage === was && here?.from === to) history.back();
+      else {
+        const n = to === "info" ? 0 : to === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === to) + 1;
+        const url = `${location.pathname}${location.search}${n ? `#krok-${n}` : ""}`;
+        history.pushState({ planPage: to, from: was }, "", url);
+      }
     }
   };
   const fromHash = () => {

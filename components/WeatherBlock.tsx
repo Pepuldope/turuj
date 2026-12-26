@@ -28,6 +28,8 @@ export interface TripWeather {
   urls: { below: string; above: string | null } | null;
   /** The forecast could not be loaded (MET Norway down or busy): said out loud, never read as "nothing to worry about" (review A23). */
   failed: boolean;
+  /** The goal's forecast could not be loaded while the start's came: the summit's wind and cold are unknown (outside review, Dec 2026). */
+  aboveFailed: boolean;
 }
 
 /** The forecast for the day of the walk, at the start and up at the goal; nothing beyond the forecast range. */
@@ -46,6 +48,7 @@ export function useTripWeather(plan: DayPlan | null, start: LatLng | null, goal:
     strip: below.data,
     urls: belowUrl ? { below: belowUrl, above: aboveUrl } : null,
     failed: below.status === "error",
+    aboveFailed: inRange && !!aboveUrl && above.status === "error" && below.status !== "error",
   };
 }
 
