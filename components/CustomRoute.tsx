@@ -942,7 +942,6 @@ export function CustomRoute({
   // Drawing step on a phone (Peter, 26 Dec 2026): touching the list or the sheet makes the sheet big (the map shrinks);
   // touching the map makes the map big again.
   const [sheetUp, setSheetUp] = useState(false);
-  const [mapDrag, setMapDrag] = useState(false);
   // Capped at 36 % of the screen's height, so a short or sideways phone keeps room for the steps (device check, 26 Dec 2026).
   // On the drawing step the map comes first (design B, Peter 26 Dec 2026): about half the screen, the panel under it stays small.
   const mapBase = () => {
@@ -958,12 +957,62 @@ export function CustomRoute({
   };
   const mapOpen = mapH !== null && mapH > 0;
   useEffect(() => setSheetUp(false), [step]);
+  // Touches on the sheet (Peter, 26 Dec 2026): a tap or a scroll up makes the sheet big; a swipe down that STARTS with
+  // the page at the very top moves it down (sheet up -> resting -> map big), like a map app. A scroll that only arrives
+  // at the top does nothing.
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body || step !== "route") return;
+    let y0 = 0, atTop = false, done = false, moved = false;
+    const start = (e: TouchEvent) => {
+      if (wide()) return;
+      y0 = e.touches[0].clientY;
+      atTop = window.scrollY <= 1;
+      done = moved = false;
+    };
+    const move = (e: TouchEvent) => {
+      if (wide() || done) return;
+      const dy = e.touches[0].clientY - y0;
+      if (Math.abs(dy) > 8) moved = true;
+      if (dy < -10) {
+        done = true;
+        setMapH(null);
+        setSheetUp(true);
+      } else if (atTop && dy > 36) {
+        done = true;
+        if (sheetUpRef.current) setSheetUp(false);
+        else setMapH(mapMaxRef.current());
+      }
+    };
+    const end = () => {
+      if (wide() || done || moved) return;
+      setMapH(null);
+      setSheetUp(true);
+    };
+    body.addEventListener("touchstart", start, { passive: true });
+    body.addEventListener("touchmove", move, { passive: true });
+    body.addEventListener("touchend", end, { passive: true });
+    return () => {
+      body.removeEventListener("touchstart", start);
+      body.removeEventListener("touchmove", move);
+      body.removeEventListener("touchend", end);
+    };
+  }, [step]);
   const sheetLow = () => Math.round(Math.max(140, (window.visualViewport?.height ?? window.innerHeight) * 0.24));
   const growMap = () => {
     setSheetUp(false);
     if (wide() || mapOpen) return;
     grewAt.current = Date.now();
     setMapH(mapMax());
+  };
+  const resizeHold = useRef(false);
+  const sheetUpRef = useRef(sheetUp);
+  sheetUpRef.current = sheetUp;
+  const mapMaxRef = useRef(mapMax);
+  mapMaxRef.current = mapMax;
+  const settleMap = () => {
+    resizeHold.current = false;
+    mapRef.current?.resize().redraw();
   };
   const tabDrag = useRef<{ y: number; from: number; moved: boolean; want?: number; frame?: number } | null>(null);
   // While the map is big the page holds still; a swipe or a wheel off the map puts the map back.
@@ -1015,9 +1064,24 @@ export function CustomRoute({
   useEffect(() => {
     const box = boxRef.current;
     if (!box || !mapReady) return;
-    const ro = new ResizeObserver(() => mapRef.current?.resize().redraw());
+    // While the box is dragged or slides to a new height the map keeps its size (redrawing it every frame made the
+    // pull tab crawl on phones); it takes the new size once, when the box stops.
+    const ro = new ResizeObserver(() => {
+      if (!resizeHold.current) mapRef.current?.resize().redraw();
+    });
     ro.observe(box);
-    return () => ro.disconnect();
+    const outer = box.parentElement;
+    const run = (e: TransitionEvent) => e.target === outer && e.propertyName === "height" && (resizeHold.current = true);
+    const end = (e: TransitionEvent) => e.target === outer && e.propertyName === "height" && settleMap();
+    outer?.addEventListener("transitionrun", run);
+    outer?.addEventListener("transitionend", end);
+    outer?.addEventListener("transitioncancel", end);
+    return () => {
+      ro.disconnect();
+      outer?.removeEventListener("transitionrun", run);
+      outer?.removeEventListener("transitionend", end);
+      outer?.removeEventListener("transitioncancel", end);
+    };
   }, [mapReady]);
   // A pill above the bottom bar while the step goes on below it (Peter, 23 Dec 2026: "better indicator of scrolling"),
   // counting the car parks or stops still out of sight. On a computer the column scrolls, on a phone the page.
@@ -1428,7 +1492,7 @@ export function CustomRoute({
 
   const body = (
         <>
-        <div key={step} ref={bodyRef} data-dir={dir} onPointerDownCapture={() => step === "route" && !wide() && (setMapH(null), setSheetUp(true))} className="cr-step order-3 lg:order-none flex flex-1 flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:pb-0">
+        <div key={step} ref={bodyRef} data-dir={dir} onPointerDownCapture={(e) => e.pointerType === "mouse" && step === "route" && !wide() && (setMapH(null), setSheetUp(true))} className="cr-step order-3 lg:order-none flex flex-1 flex-col gap-3 px-4 pt-3 pb-[calc(var(--cr-foot,84px)+24px)] [&>*]:shrink-0 lg:pb-0">
           <h1 className={`text-2xl font-extrabold ${step === "route" ? "max-lg:sr-only" : ""}`}>{step === "start" ? t("Odkiaľ pôjdete?") : step === "route" ? t("Kadiaľ pôjdete?") : t("Vaša trasa")}</h1>
 
           {shutText ? (
@@ -1831,10 +1895,10 @@ export function CustomRoute({
         <div
           onPointerDownCapture={step === "done" ? undefined : growMap}
           inert={step === "done"}
-          className={`relative ${step === "route" ? "" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 ${mapDrag ? "transition-[height] duration-75 ease-out" : "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
+          className={`relative ${step === "route" ? "" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]`}
           // On the drawing step the map gives up a row's height for each of the first three points, so the list in the
           // sheet stays in sight (Peter, 26 Dec 2026: the points must show without a tap).
-          style={mapOpen || (mapDrag && mapH !== null) ? { height: `${mapH}px` } : step === "route" ? { height: sheetUp ? "max(140px, 24svh)" : `max(160px, min(520px, calc(50svh - ${52 * Math.min(vias.length, 3)}px)))` } : undefined}
+          style={mapOpen ? { height: `${mapH}px` } : step === "route" ? { height: sheetUp ? "max(140px, 24svh)" : `max(160px, min(520px, calc(50svh - ${52 * Math.min(vias.length, 3)}px)))` } : undefined}
         >
         <div ref={boxRef} className="h-full w-full" />
         {!planner && !failed && <p className="absolute inset-0 grid place-items-center text-sm text-[var(--muted)]">{t("Načítavam mapu chodníkov…")}</p>}
@@ -1865,6 +1929,7 @@ export function CustomRoute({
             e.currentTarget.setPointerCapture(e.pointerId);
             const now = boxRef.current?.parentElement?.offsetHeight ?? mapBase();
             tabDrag.current = { y: e.clientY, from: now, moved: false };
+            resizeHold.current = true;
           }}
           onPointerMove={(e) => {
             const d = tabDrag.current;
@@ -1874,12 +1939,16 @@ export function CustomRoute({
             if (d.moved) {
               const lo = step === "route" ? sheetLow() : mapBase();
               d.want = Math.max(lo, Math.min(mapMax(), d.from + dy));
-              // One height a frame, so the map follows the finger without jumps.
+              // Straight onto the box, once a frame, with no React render and no map redraw while the finger moves
+              // (Peter, 26 Dec 2026: the tab felt like 2 fps). The map catches up once, when the finger lets go.
               if (!d.frame)
                 d.frame = requestAnimationFrame(() => {
                   d.frame = 0;
-                  setMapDrag(true);
-                  if (d.want !== undefined) setMapH(d.want);
+                  const box = boxRef.current?.parentElement;
+                  if (box && d.want !== undefined) {
+                    box.style.transition = "none";
+                    box.style.height = `${d.want}px`;
+                  }
                 });
             }
           }}
@@ -1887,7 +1956,6 @@ export function CustomRoute({
             const d = tabDrag.current;
             tabDrag.current = null;
             if (d?.frame) cancelAnimationFrame(d.frame);
-            setMapDrag(false);
             if (!d) return;
             const base = mapBase();
             const hi = mapMax();
@@ -1899,13 +1967,21 @@ export function CustomRoute({
             const pick = !d.moved
               ? d.from > base + 4 ? base : d.from < base - 4 ? base : hi
               : rests.reduce((a, b) => (Math.abs(b - now) < Math.abs(a - now) ? b : a));
+            const box = boxRef.current?.parentElement;
+            if (box) {
+              box.style.transition = "";
+              box.style.height = `${pick}px`;
+            }
+            if (!d.moved || Math.abs((box?.offsetHeight ?? pick) - pick) < 2) settleMap();
             setSheetUp(step === "route" && pick === lo && lo < base);
             setMapH(pick === hi && hi > base ? hi : null);
           }}
           onPointerCancel={() => {
             tabDrag.current = null;
-            setMapDrag(false);
+            const box = boxRef.current?.parentElement;
+            if (box) box.style.transition = "";
             setMapH(null);
+            settleMap();
           }}
           className={`flex w-full cursor-grab touch-none flex-col items-stretch gap-1.5 bg-[var(--background)] px-4 pt-3 pb-3 select-none lg:hidden ${step === "route" ? "relative z-[2] -mt-4 rounded-t-[20px] shadow-[0_-6px_16px_rgba(0,0,0,0.10)]" : ""}`}
         >
