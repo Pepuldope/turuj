@@ -1,3 +1,4 @@
+import { personScope, takeBudget } from "@/lib/dayBudget";
 import { getDb } from "@/lib/d1";
 import type { D1Like } from "@/lib/d1";
 
@@ -418,15 +419,28 @@ export async function passwordLogin(email: string, password: string): Promise<Pa
   if (!row || !row.pw) {
     dummyHash ??= hashPassword("turuj-no-password");
     await passwordMatches(password, await dummyHash);
-    return { ok: false, why: "wrong" };
+    // An email with no password says "locked" after as many tries as a real account (outside review, Dec 2026:
+    // only real accounts were ever locked, so "locked" told that the email had one). Counted for the day.
+    const tries = await takeBudget(d, await personScope(d, "pwtry", email), 1, PW_TRIES);
+    return { ok: false, why: tries === 1 ? "wrong" : "locked" };
   }
-  if (row.pw_locked > Date.now()) return { ok: false, why: "locked" };
+  // The try is counted before the password is checked, in one statement that also checks the lock (outside review,
+  // Dec 2026: parallel guesses all read "not locked" first and were all checked). Past PW_TRIES the account waits.
+  const now = Date.now();
+  const taken = await d
+    .prepare(`UPDATE account SET pw_fails = pw_fails + 1 WHERE id = ? AND pw_locked <= ? AND pw_fails < ? RETURNING pw_fails`)
+    .bind(row.id, now, PW_TRIES)
+    .first<{ pw_fails: number }>();
+  if (!taken) {
+    // No tries left: start the wait if it isn't running yet.
+    await d.prepare(`UPDATE account SET pw_fails = 0, pw_locked = ? WHERE id = ? AND pw_locked <= ?`).bind(now + PW_LOCK_MIN * 60_000, row.id, now).run();
+    return { ok: false, why: "locked" };
+  }
   if (await passwordMatches(password, row.pw)) {
-    await d.prepare(`UPDATE account SET pw_fails = 0 WHERE id = ? AND pw_fails > 0`).bind(row.id).run();
+    await d.prepare(`UPDATE account SET pw_fails = 0 WHERE id = ?`).bind(row.id).run();
     return { ok: true, account: { id: row.id, email: row.email, name: row.name } };
   }
-  const fails = await d.prepare(`UPDATE account SET pw_fails = pw_fails + 1 WHERE id = ? RETURNING pw_fails`).bind(row.id).first<{ pw_fails: number }>();
-  if ((fails?.pw_fails ?? 0) < PW_TRIES) return { ok: false, why: "wrong" };
-  await d.prepare(`UPDATE account SET pw_fails = 0, pw_locked = ? WHERE id = ?`).bind(Date.now() + PW_LOCK_MIN * 60_000, row.id).run();
+  if (taken.pw_fails < PW_TRIES) return { ok: false, why: "wrong" };
+  await d.prepare(`UPDATE account SET pw_fails = 0, pw_locked = ? WHERE id = ?`).bind(now + PW_LOCK_MIN * 60_000, row.id).run();
   return { ok: false, why: "locked" };
 }
