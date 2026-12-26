@@ -68,14 +68,14 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                     content.userInfo = ["url": item["url"] as? String ?? "/ulozene"]
                     let request = UNNotificationRequest(identifier: Self.id(group, kind), content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
                     let delay = Int(seconds)
-                    let at = ((now + seconds) * 1000).rounded()
+                    let firesAt = ((now + seconds) * 1000).rounded()
                     adding.enter()
                     center.add(request) { error in
                         #if DEBUG
                         print("TURUJ reminder \(kind) in \(delay) s: \(error.map { "FAILED \($0)" } ?? "planned")")
                         #endif
                         lock.lock()
-                        if error == nil { planned += 1; setFor[kind] = at } else { failed += 1 }
+                        if error == nil { planned += 1; setFor[kind] = firesAt } else { failed += 1 }
                         lock.unlock()
                         adding.leave()
                     }
