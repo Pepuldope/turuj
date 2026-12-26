@@ -80,8 +80,12 @@ struct TrailLockScreen: View {
     var body: some View {
         let look: TrailLook = scheme == .dark ? .dark : .light
         VStack(alignment: .leading, spacing: 9) {
-            HStack(spacing: 5) {
-                Image(systemName: "mountain.2.fill").imageScale(.small)
+            HStack(spacing: 6) {
+                Image(systemName: "mountain.2.fill")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 20, height: 20)
+                    .background(Color(red: 0.09, green: 0.41, blue: 0.82), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 Text(name).lineLimit(1)
                 Spacer(minLength: 6)
                 Text(TrailText.progress(state)).monospacedDigit().foregroundStyle(look.muted)
@@ -111,7 +115,8 @@ struct TrailLockScreen: View {
         .foregroundStyle(look.ink)
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
-        .activityBackgroundTint(look.isDark ? Color(red: 0.07, green: 0.11, blue: 0.16).opacity(0.85) : Color.white.opacity(0.94))
+        // A touch of Túruj blue in both looks (Peter 26 Dec: "could use a bit of color").
+        .activityBackgroundTint(look.isDark ? Color(red: 0.06, green: 0.15, blue: 0.29).opacity(0.9) : Color(red: 0.91, green: 0.95, blue: 0.99).opacity(0.96))
         .activitySystemActionForegroundColor(look.isDark ? .white : look.accent)
     }
 }
@@ -158,7 +163,7 @@ struct TrailProgress: View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
                 Capsule().fill(look.track)
-                Capsule().fill(look.bar).frame(width: max(5, g.size.width * done))
+                Capsule().fill(TrailSign.barColour(TrailText.signCode(state)) ?? look.bar).frame(width: max(5, g.size.width * done))
             }
         }
         .frame(height: 5)
@@ -195,14 +200,31 @@ struct TrailSign: View {
         }
     }
 
+    /// The progress bar takes the marking's colour; none for unmarked or off the route.
+    static func barColour(_ code: Int) -> Color? {
+        (1...5).contains(code) ? (code == 5 ? Color(white: 0.55) : colour(code)) : nil
+    }
+
+    /// Never an empty box (Peter 26 Dec): an unmarked stretch shows a walker on a white sign, off the route an orange
+    /// sign with "!" (TrailText.offRoute).
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: width / 11).fill(code == 0 ? Color.gray.opacity(0.6) : .white)
-            if outlined && code != 0 { RoundedRectangle(cornerRadius: width / 11).strokeBorder(Color(red: 0.84, green: 0.87, blue: 0.91), lineWidth: 1) }
-            if code != 0 { Rectangle().fill(Self.colour(code)).frame(height: width * 0.23) }
+            switch code {
+            case TrailText.offRoute:
+                RoundedRectangle(cornerRadius: width / 11).fill(Color(red: 0.95, green: 0.55, blue: 0.12))
+                Image(systemName: "exclamationmark").font(.system(size: width * 0.42, weight: .heavy)).foregroundStyle(.white)
+            case 1...5:
+                RoundedRectangle(cornerRadius: width / 11).fill(.white)
+                if outlined { RoundedRectangle(cornerRadius: width / 11).strokeBorder(Color(red: 0.84, green: 0.87, blue: 0.91), lineWidth: 1) }
+                Rectangle().fill(Self.colour(code)).frame(height: width * 0.23)
+            default:
+                RoundedRectangle(cornerRadius: width / 11).fill(.white)
+                RoundedRectangle(cornerRadius: width / 11).strokeBorder(Color(white: 0.6), style: StrokeStyle(lineWidth: max(1, width / 28), dash: [width / 10, width / 14]))
+                Image(systemName: "figure.walk").font(.system(size: width * 0.42, weight: .bold)).foregroundStyle(Color(white: 0.4))
+            }
         }
         .frame(width: width, height: width * 0.73)
-        .accessibilityLabel(TrailColour.name(code).map { "\($0) značka" } ?? "bez značky")
+        .accessibilityLabel(code == TrailText.offRoute ? "mimo trasy" : TrailColour.name(code).map { "\($0) značka" } ?? "bez značky")
     }
 }
 
@@ -221,9 +243,12 @@ enum TrailText {
         return distance(max(10, s.totalM - s.doneM))
     }
 
-    /// The sign to show: the next marking, or the one to keep; grey (no stripe) off the route.
+    /// The sign code for "off the route" (not a marking colour).
+    static let offRoute = -1
+
+    /// The sign to show: the next marking, or the one to keep; the orange "!" sign off the route.
     static func signCode(_ s: TrailActivityAttributes.ContentState) -> Int {
-        if s.offRouteM != nil { return 0 }
+        if s.offRouteM != nil { return offRoute }
         return s.nextColour ?? s.colour
     }
 
