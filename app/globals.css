@@ -1194,6 +1194,28 @@ textarea::placeholder {
     scale: 0.97;
   }
 }
+/* A sheet from the bottom on a phone that is a box in the middle on a computer (the "Uložené" sheet): it slides on the
+   phone and opens like a dialog on the computer. */
+.pres-sheet-box[data-state="closed"] {
+  translate: 0 100%;
+  transition: translate 220ms cubic-bezier(0.4, 0, 0.7, 1);
+}
+.pres-sheet-box[data-state="open"] {
+  animation: pres-sheet-in 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+@media (min-width: 64rem) {
+  .pres-sheet-box[data-state="closed"] {
+    translate: none;
+    opacity: 0;
+    scale: 0.97;
+    transition:
+      opacity 120ms ease-in,
+      scale 120ms ease-in;
+  }
+  .pres-sheet-box[data-state="open"] {
+    animation: pres-pop-in 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .pres[data-state="closed"] {
     translate: none;

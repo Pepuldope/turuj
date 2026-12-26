@@ -154,7 +154,7 @@ export function InstallGuide() {
       <>
       <Section id="iphone" icon={APPLE} title={t("iPhone")} intro={ios ? undefined : t("Appka Túruj pre iPhone je zadarmo v App Store. Na počítači? V App Store na iPhone vyhľadajte Túruj.")}>
         {!ios && <AppStoreCard />}
-        <details className="group">
+        <details className="group details-roll">
           <summary className="cursor-pointer font-semibold text-[var(--accent)]">{t("Bez appky z obchodu: pridať Túruj na plochu zo Safari")}</summary>
           <p className="mt-2 text-sm text-[var(--muted)]">{t("Trvá to pol minúty. Návod je pre Safari, ktorý má každý iPhone.")}</p>
         <ol className="mt-3 flex flex-col gap-3 !list-none !pl-0">

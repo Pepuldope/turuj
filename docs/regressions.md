@@ -52,6 +52,8 @@ script, ~~struck through~~ here) instead of bending it.
 | S05 | 23 Dec 2026: Naplánovať reloaded (Next reloads on a made-up popstate) | No `new PopStateEvent` in app code |
 | S06 | 22 Dec 2026 (C295): "Have you ever been here?" | Not in the English lines |
 | S07 | 22 Oct 2026: a toggle says what it does, not its state | No "Zapnuté" / "Vypnuté" labels |
+| S08 | 26 Dec 2026: "show more" on the custom routes page had no animation | Every "Zobraziť ďalšie / menej" button is the shared `ShowMore`, its rows are `Reveal`s (`lib/regressions.test.ts`) |
+| S09 | 26 Dec 2026 (animation check): FAQ answers popped open | Every `<details>` carries `details-roll` (`lib/regressions.test.ts`) |
 | U01 | Safety rule (A38) | Every "back by" keeps 30 min before sunset: `lib/dayPlan.test.ts`, `lib/onTrail.test.ts`, `lib/tripAnswers.test.ts` |
 | U02 | Safety rule | No time that puts the walk into the dark: `lib/kedyTimeline.test.ts`, `lib/kedyWarnings.test.ts` |
 | U03 | Safety rule | Missing closure data never reads as open: `lib/closures.test.ts`, `lib/eve.test.ts` |
