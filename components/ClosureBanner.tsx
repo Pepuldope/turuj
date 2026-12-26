@@ -114,17 +114,18 @@ export function ClosureBanner({ closures, region = null, nearbyHref = "/" }: Pro
     );
   }
 
-  const mostRecentlyVerified = closures.reduce((latest, c) =>
-    c.verified_on > latest.verified_on ? c : latest
+  // The oldest check counts (outside review, Dec 2026): one freshly checked rule must not hide an old one.
+  const leastRecentlyVerified = closures.reduce((oldest, c) =>
+    c.verified_on < oldest.verified_on ? c : oldest
   );
 
   // Rules nobody re-checked for over a year say so: an old date must not read as current knowledge.
-  if (closureRulesStale(mostRecentlyVerified.verified_on, checkDate)) {
+  if (closureRulesStale(leastRecentlyVerified.verified_on, checkDate)) {
     return (
       <div className="rounded-xl border border-[var(--border)] bg-[var(--neutral-bg)] p-4">
         <p className="font-semibold">{t("Stav chodníka neoverený")}</p>
         <p className="text-sm text-[var(--muted)]">
-          {t("Pravidlá uzáver sme naposledy overili {date}. Pred túrou si stav overte u správy parku.", { date: formatDateSk(mostRecentlyVerified.verified_on, lang) })}
+          {t("Pravidlá uzáver sme naposledy overili {date}. Pred túrou si stav overte u správy parku.", { date: formatDateSk(leastRecentlyVerified.verified_on, lang) })}
         </p>
       </div>
     );
@@ -136,7 +137,7 @@ export function ClosureBanner({ closures, region = null, nearbyHref = "/" }: Pro
     <div className="rounded-xl border border-[var(--border)] bg-[var(--neutral-bg)] p-4">
       <p className="font-semibold">{t("V deň výletu ({date}) nepoznáme uzáveru tohto chodníka", { date: formatDateSk(checkDate, lang) })}</p>
       <p className="text-sm text-[var(--muted)]">
-        {t("Sledujeme sezónne uzávery národných parkov, iné (ťažba, opravy) nie. Pravidlá overené {date}.", { date: formatDateSk(mostRecentlyVerified.verified_on, lang) })}
+        {t("Sledujeme sezónne uzávery národných parkov, iné (ťažba, opravy) nie. Pravidlá overené {date}.", { date: formatDateSk(leastRecentlyVerified.verified_on, lang) })}
       </p>
     </div>
   );

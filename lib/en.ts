@@ -1128,6 +1128,7 @@ export const EN: Record<string, string> = {
   "Poslať skúšobnú": "Send a test",
   "Zapnúť": "Turn on",
   "Upozornenia sú pre Túruj vypnuté v nastaveniach telefónu.": "Notifications for Túruj are off in your phone's settings.",
+  "Predpoveď pre vrchol sa nepodarilo načítať, vietor a chlad hore nepoznáme.": "The forecast for the summit couldn't be loaded, so we don't know the wind and cold up there.",
   "Upozornenia sú pre túto stránku vypnuté v nastaveniach prehliadača.": "Notifications for this site are off in your browser settings.",
   "Pripomienky sa nepodarilo zapnúť. Skúste to znova so signálom.": "Couldn't turn reminders on. Try again with signal.",
   "Najviac dve správy: kedy sa otočiť, aby ste boli späť za svetla, a pred západom slnka. Prídu aj so zamknutým mobilom.": "Two messages at most: when to turn back to be home before dark, and before sunset. They arrive even with your phone locked.",
