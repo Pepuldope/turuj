@@ -1826,3 +1826,19 @@ textarea::placeholder {
     display: none !important;
   }
 }
+
+/* Simpler plan steps on a computer (design B, Peter 26 Dec 2026): helper lines people skip, the second identical car
+   time, and on Váš deň the small map beside the big one and the text the intro page already shows. Place pins on the big
+   map only on the stops step, where they are picked. Weather icons and the sun dial legend stay. */
+@media (min-width: 64rem) {
+  html[data-plan-page] [data-plan-hint],
+  html[data-plan-page="result"] .day-map-static,
+  html[data-plan-page="result"] [data-plan-intro],
+  html[data-plan-page="result"] [data-plan-outro],
+  html[data-plan-page]:not([data-plan-page="places"]):not([data-plan-page="info"]) [data-map-pane] [data-kind="poi"] {
+    display: none !important;
+  }
+  html[data-plan-page] [data-step-current] {
+    line-height: 1.45;
+  }
+}

@@ -81,7 +81,7 @@ export function GoalStayRow({
           ? g.wait > 0
             ? t("Prehliadka {tour} min a čakanie na vstup asi {wait} min ({source}).", { tour: String(g.tour), wait: String(g.wait), source: t(g.source) })
             : t("Prehliadka asi {tour} min ({source}).", { tour: String(g.tour), source: t(g.source) })
-          : t("Odhad podľa typu cieľa ({kind}). Nastavte si, koľko tam chcete byť.", { kind: t(GOAL_LABEL[kind]).toLowerCase() })}{" "}
+          : <span data-plan-hint>{t("Odhad podľa typu cieľa ({kind}). Nastavte si, koľko tam chcete byť.", { kind: t(GOAL_LABEL[kind]).toLowerCase() })} </span>}{g ? " " : ""}
         {t("Ráta sa do návratu a západu slnka.")}
         {changed && (
           <>
