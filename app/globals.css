@@ -1446,7 +1446,9 @@ textarea::placeholder {
     background: var(--background);
   }
   [data-step-current] [data-step-map] > .step-map-box {
-    height: var(--plan-map-h, 60vw) !important;
+    /* 60 % of the width, but never more than 36 % of the height: on sideways phones and open foldables a 60vw map
+       filled the screen and nothing of the step showed (device check, 26 Dec 2026). Upright phones are unchanged. */
+    height: var(--plan-map-h, min(60vw, max(120px, 36svh))) !important;
   }
   html[data-map-anim] [data-step-current] [data-step-map] > .step-map-box {
     transition: height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
