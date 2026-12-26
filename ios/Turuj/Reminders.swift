@@ -23,7 +23,9 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     private static func id(_ group: String, _ kind: String) -> String { "\(group)|\(kind)" }
 
     /// Replaces the group's reminders ("walk:krivan", "eve:krivan"). Each item: kind, at (ms since 1970), title, body, url.
-    /// Returns "granted" with the number planned, or "denied" when notifications are off for Túruj.
+    /// Returns "granted" with the number planned and the time (ms) each kind was really set for, or "denied" when
+    /// notifications are off for Túruj. "planned" counts only reminders iPhone took without an error, and is 0 when any
+    /// of them failed, so the page says "not planned" rather than promise a reminder that won't come ("failed" = how many).
     func set(group: String, items: [[String: Any]], done: @escaping ([String: Any]) -> Void) {
         center.requestAuthorization(options: [.alert, .sound]) { [center] granted, _ in
             #if DEBUG
@@ -34,6 +36,10 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                 let old = pending.map(\.identifier).filter { $0.hasPrefix(group + "|") }
                 center.removePendingNotificationRequests(withIdentifiers: old)
                 var planned = 0
+                var failed = 0
+                var setFor: [String: Double] = [:]
+                let adding = DispatchGroup()
+                let lock = NSLock()
                 let now = Date().timeIntervalSince1970
                 for item in items {
                     guard let kind = item["kind"] as? String, let at = (item["at"] as? NSNumber)?.doubleValue, let title = item["title"] as? String else {
@@ -62,14 +68,21 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                     content.userInfo = ["url": item["url"] as? String ?? "/ulozene"]
                     let request = UNNotificationRequest(identifier: Self.id(group, kind), content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
                     let delay = Int(seconds)
+                    let firesAt = ((now + seconds) * 1000).rounded()
+                    adding.enter()
                     center.add(request) { error in
                         #if DEBUG
                         print("TURUJ reminder \(kind) in \(delay) s: \(error.map { "FAILED \($0)" } ?? "planned")")
                         #endif
+                        lock.lock()
+                        if error == nil { planned += 1; setFor[kind] = firesAt } else { failed += 1 }
+                        lock.unlock()
+                        adding.leave()
                     }
-                    planned += 1
                 }
-                DispatchQueue.main.async { done(["permission": "granted", "planned": planned]) }
+                adding.notify(queue: .main) {
+                    done(["permission": "granted", "planned": failed > 0 ? 0 : planned, "failed": failed, "at": setFor])
+                }
             }
         }
     }
