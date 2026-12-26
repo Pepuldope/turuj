@@ -125,6 +125,16 @@ jobs:
           node scripts/regression-check.mjs "${{ steps.upload.outputs.url }}" || echo "::warning::Regression check: a problem Peter reported before is back. Read the run summary"
       - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
         run: cat regression-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      # Device check (Peter, 26 Dec 2026): every page on the screens people use (scripts/devices.mjs: phones, the
+      # iPhone app with its clock and home bar, foldables, iPads both ways round, laptops, monitors). Looks for what
+      # the custom route page got wrong on phones on 24 Dec: bars off the screen, cut-off tops, the next-step button
+      # only at the end, things you can't scroll to or that sit under something. Warn only, like the checks above.
+      - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
+        run: |
+          npm ls playwright >/dev/null 2>&1 || { npm i --no-save playwright && npx playwright install --with-deps chromium; }
+          node scripts/device-check.mjs "${{ steps.upload.outputs.url }}" --jobs=4 || echo "::warning::Device check: something is hidden or cut off on some screen. Read the run summary"
+      - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
+        run: cat device-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
       - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
         uses: actions/upload-artifact@v7
         with:
@@ -132,4 +142,5 @@ jobs:
           path: |
             layout-check/
             regression-check/
+            device-check/
           if-no-files-found: ignore
