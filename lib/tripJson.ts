@@ -30,18 +30,35 @@ export function tripSlug(req: Request, pathname: string): string | null {
 
 /** The file's text from the table, or null when the row is missing, still being written, or the database fails. */
 export async function tripBody(db: D1Like | null | undefined, slug: string): Promise<string | null> {
+  return (await tripRow(db, slug))?.body ?? null;
+}
+
+async function tripRow(db: D1Like | null | undefined, slug: string): Promise<{ body: string; hash?: string } | null> {
   if (!db) return null;
   try {
     // hash '' marks a body the loader is still writing in pieces: not served.
-    const row = await db.prepare("SELECT body FROM trip_json WHERE slug = ?1 AND hash <> ''").bind(slug).first<{ body: string }>();
-    return row?.body ?? null;
+    const row = await db.prepare("SELECT body, hash FROM trip_json WHERE slug = ?1 AND hash <> ''").bind(slug).first<{ body: string; hash?: string }>();
+    return row ?? null;
   } catch {
     return null;
   }
 }
 
-function answer(req: Request, body: string): Response {
-  return new Response(req.method === "HEAD" ? null : body, { headers: { "Content-Type": TYPE, "Cache-Control": CLIENT_CACHE } });
+// The kept copy carries the row's hash here, so a hit can answer with the same tag.
+const TAG_HEADER = "X-Turuj-Hash";
+
+/**
+ * With must-revalidate, a browser asks again on every visit: the row's hash is the file's tag, so a browser
+ * that already has these bytes gets "304 Not Modified" (outside review, Dec 2026: the file came whole each time).
+ */
+function answer(req: Request, body: string, hash: string | null | undefined): Response {
+  const headers = new Headers({ "Content-Type": TYPE, "Cache-Control": CLIENT_CACHE });
+  if (!hash) return new Response(req.method === "HEAD" ? null : body, { headers });
+  const tag = `W/"${hash}"`;
+  headers.set("ETag", tag);
+  const asked = req.headers.get("If-None-Match");
+  if (asked && asked.split(",").some((t) => t.trim() === tag)) return new Response(null, { status: 304, headers });
+  return new Response(req.method === "HEAD" ? null : body, { headers });
 }
 
 /** The answer for a trip's file, or null to let the static assets answer (no database, no row, not a trip file). */
@@ -54,9 +71,11 @@ export async function tripJson(
   if (!slug) return null;
   const key = edgeKey(req, {});
   const hit = await edgeHit(key);
-  if (hit) return answer(req, await hit.text());
-  const body = await tripBody(db, slug);
-  if (body === null) return null;
-  ctx.waitUntil(edgePut(key, new Response(body, { headers: { "Content-Type": TYPE, "Cache-Control": `public, max-age=${KEEP_S}` } })));
-  return answer(req, body);
+  if (hit) return answer(req, await hit.text(), hit.headers.get(TAG_HEADER));
+  const row = await tripRow(db, slug);
+  if (row === null) return null;
+  const kept = new Headers({ "Content-Type": TYPE, "Cache-Control": `public, max-age=${KEEP_S}` });
+  if (row.hash) kept.set(TAG_HEADER, row.hash);
+  ctx.waitUntil(edgePut(key, new Response(row.body, { headers: kept })));
+  return answer(req, row.body, row.hash);
 }
