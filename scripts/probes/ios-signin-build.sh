@@ -6,7 +6,10 @@ mkdir -p probe-out
 X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
 [ -n "$X" ] && sudo xcode-select -s "$X"
 xcodebuild -version | tee probe-out/ios-signin.txt
-SIM=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[6-9] Pro \(" | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+SIM=$(xcrun simctl list devices available -j | python3 -c 'import json,sys
+d=json.load(sys.stdin)["devices"]
+rt=sorted([k for k in d if "iOS-26" in k], reverse=True)
+print(next((x["udid"] for k in rt for x in d[k] if x["name"].startswith("iPhone")), ""))')
 echo "simulator $SIM" | tee -a probe-out/ios-signin.txt
 cd ios
 perl -e 'alarm 2400; exec @ARGV' xcodebuild test -project Turuj.xcodeproj -scheme Turuj -destination "id=$SIM" \
