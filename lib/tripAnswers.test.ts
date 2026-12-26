@@ -57,6 +57,19 @@ describe("month table", () => {
     }
   });
 
+  it("never offers a start before sunrise on any day of the month (review, Dec 2026)", () => {
+    for (const walk of [6 * 60, 7 * 60, 8 * 60]) {
+      monthTable(TATRY, walk).forEach((row) => {
+        if (!row.latest) return;
+        const days = new Date(Date.UTC(2027, row.month, 0)).getUTCDate();
+        for (let day = 1; day <= days; day++) {
+          const p = planDay({ date: `2027-${String(row.month).padStart(2, "0")}-${String(day).padStart(2, "0")}`, start: clock(row.latest), driveMin: null, hikeMin: walk, location: TATRY })!;
+          expect(clock(row.latest) >= clock(p.sunrise)).toBe(true);
+        }
+      });
+    }
+  });
+
   it("says a walk longer than the winter day cannot be done in daylight", () => {
     const long = monthTable(TATRY, 9 * 60);
     expect(long[11].latest).toBeNull();
