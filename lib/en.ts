@@ -1125,7 +1125,6 @@ export const EN: Record<string, string> = {
   " a ": " and ",
   "Dnes už nič neostáva, nič vám nepošleme.": "There's nothing left for today, so we won't send anything.",
   "Vypnúť": "Turn off",
-  "Poslať skúšobnú": "Send a test",
   "Zapnúť": "Turn on",
   "Upozornenia sú pre Túruj vypnuté v nastaveniach telefónu.": "Notifications for Túruj are off in your phone's settings.",
   "Predpoveď pre vrchol sa nepodarilo načítať, vietor a chlad hore nepoznáme.": "The forecast for the summit couldn't be loaded, so we don't know the wind and cold up there.",
