@@ -61,6 +61,11 @@ New in build 5 (#416, the new look):
 - [ ] Live card on the lock screen: light card in light mode, dark card in dark mode, text readable in both.
 - [ ] First recording only: the **Pred prvou túrou** screen appears before the location prompt and explains it. The location (and Health) prompts show the new texts. It doesn't come back on the second recording.
 
+## Code review fixes for this build (Peter, 26 Dec 2026)
+
+- [ ] `ios/Turuj/Reminders.swift`: answer "planned" only once `UNUserNotificationCenter.add` has come back without an error for every reminder (else "failed"), and report the time each one was really set for.
+- [ ] A small test that the bridge calls the site uses (`lib/nativeApp.ts`: `reminders.set`, `reminders.cancel`, `settings.open`, `track.*`, `widget.set`, `live.turned`, `info`) are all still answered by `ios/Turuj/Bridge.swift`, so a site deploy can't break the installed app unnoticed.
+
 ## Shipping to the App Store (after the test walks)
 
 1. In `ios/Turuj/Bridge.swift`, set `recordingOn` and `liveActivityOn` to `true` (in place of `walkTest`).
