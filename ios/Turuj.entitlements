@@ -8,5 +8,10 @@
 	<array>
 		<string>group.sk.turuj.ios</string>
 	</array>
+	<!-- Sign in with Apple (AppSignIn.swift). Turned on for sk.turuj.ios in Webikon's Apple account first, or signing fails. -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
 </dict>
 </plist>

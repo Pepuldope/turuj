@@ -42,6 +42,13 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS account_item (account TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, at INTEGER NOT NULL, gone INTEGER NOT NULL DEFAULT 0, body TEXT, PRIMARY KEY (account, kind, key))`,
   // Goes up by one whenever a sync writes to the account, so an idle device can ask "anything new?" with one row read (outside review A62).
   `CREATE TABLE IF NOT EXISTS account_rev (account TEXT PRIMARY KEY, rev INTEGER NOT NULL) WITHOUT ROWID`,
+  // Sign-ins from outside services other than Google's old column (Sign in with Apple, app 1.2): the service's id for the
+  // person ("sub"), whose account it is, and for Apple which developer team the id belongs to (Apple ids are per team:
+  // a move of the app to another team needs them swapped, plan section 4).
+  `CREATE TABLE IF NOT EXISTS account_login (provider TEXT NOT NULL, sub TEXT NOT NULL, account TEXT NOT NULL, team TEXT, private_email INTEGER NOT NULL DEFAULT 0, linked TEXT NOT NULL, PRIMARY KEY (provider, sub)) WITHOUT ROWID`,
+  // One-time tickets that carry a sign-in made in Apple's sign-in sheet (Google in the iPhone app) back into the app's
+  // web view: two minutes, used once, and only with the verifier the app kept (APP_TICKET_S). Only hashes are stored.
+  `CREATE TABLE IF NOT EXISTS app_ticket (ticket TEXT PRIMARY KEY, challenge TEXT NOT NULL, account TEXT NOT NULL, method TEXT NOT NULL, expires INTEGER NOT NULL) WITHOUT ROWID`,
 ];
 // Columns added after the first tables; "duplicate column" on later runs is fine.
 const ADD = [`ALTER TABLE account ADD COLUMN pw TEXT`, `ALTER TABLE account ADD COLUMN pw_fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN pw_locked INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN team INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE account ADD COLUMN stats INTEGER NOT NULL DEFAULT 0`];
@@ -134,7 +141,7 @@ export async function setTeam(accountId: string, team: boolean): Promise<void> {
   await d.prepare(`UPDATE account SET team = ? WHERE id = ?`).bind(team ? 1 : 0, accountId).run();
 }
 
-export type SignInMethod = "google" | "email" | "password";
+export type SignInMethod = "google" | "email" | "password" | "apple";
 
 /** A new session for the account; returns the token for the cookie. */
 export async function startSession(accountId: string, method: SignInMethod): Promise<string> {
@@ -168,6 +175,8 @@ export async function deleteAccount(account: Account): Promise<void> {
     d.prepare(`DELETE FROM tester WHERE account = ?`).bind(account.id),
     d.prepare(`DELETE FROM account_item WHERE account = ?`).bind(account.id),
     d.prepare(`DELETE FROM account_rev WHERE account = ?`).bind(account.id),
+    d.prepare(`DELETE FROM account_login WHERE account = ?`).bind(account.id),
+    d.prepare(`DELETE FROM app_ticket WHERE account = ?`).bind(account.id),
     d.prepare(`DELETE FROM account WHERE id = ?`).bind(account.id),
   ]);
 }
@@ -228,6 +237,87 @@ export async function accountFor(email: string, google?: { sub: string; name: st
     .bind(id, email, google?.name ?? null, google?.sub ?? null, now, now)
     .run();
   return { id, email, name: google?.name ?? null };
+}
+
+/** The Apple developer team whose Sign in with Apple ids we get: the team that owns the App Store app (Webikon's). */
+export const APPLE_TEAM = "WVS6T7YTLN";
+
+export type AppleAccount = { ok: true; account: Account; isNew: boolean } | { ok: false; why: "email" };
+
+/**
+ * The account for a Sign in with Apple person: the one already linked to their Apple id, else the one with the same email
+ * (Apple checks emails, and a relay address matches only an account that was made with it), else a new one. Apple sends
+ * the email on every sign-in but the name only on the first, so the name is kept only when the account has none.
+ */
+export async function accountForApple(who: { sub: string; email: string | null; privateEmail: boolean; name: string | null }): Promise<AppleAccount> {
+  const d = await accountDb();
+  if (!d) throw new Error("no database");
+  const linked = await d
+    .prepare(`SELECT a.id, a.email, a.name FROM account_login l JOIN account a ON a.id = l.account WHERE l.provider = 'apple' AND l.sub = ?`)
+    .bind(who.sub)
+    .first<Account>();
+  if (linked) return { ok: true, account: linked, isNew: false };
+  const email = cleanEmail(who.email);
+  if (!email) return { ok: false, why: "email" };
+  const now = new Date().toISOString();
+  const found = await d.prepare(`SELECT id, email, name FROM account WHERE email = ?`).bind(email).first<Account>();
+  const id = found?.id ?? randomToken(12);
+  await d.batch([
+    ...(found ? [] : [d.prepare(`INSERT INTO account (id, email, name, created, seen) VALUES (?, ?, ?, ?, ?)`).bind(id, email, who.name, now, now)]),
+    ...(found && !found.name && who.name ? [d.prepare(`UPDATE account SET name = ? WHERE id = ?`).bind(who.name, id)] : []),
+    d
+      .prepare(`INSERT OR IGNORE INTO account_login (provider, sub, account, team, private_email, linked) VALUES ('apple', ?, ?, ?, ?, ?)`)
+      .bind(who.sub, id, APPLE_TEAM, who.privateEmail ? 1 : 0, now),
+  ]);
+  return { ok: true, account: { id, email, name: found?.name ?? who.name }, isNew: !found };
+}
+
+/** Whether the account signs in with Apple too (deleting it then also tells Apple). */
+export async function hasAppleLogin(accountId: string): Promise<boolean> {
+  const d = await accountDb();
+  if (!d) return false;
+  return !!(await d.prepare(`SELECT 1 AS x FROM account_login WHERE provider = 'apple' AND account = ?`).bind(accountId).first());
+}
+
+/** How long a ticket from the app's sign-in sheet works. */
+export const APP_TICKET_S = 120;
+
+/** "S256" of a verifier, as in OAuth PKCE: base64url of its SHA-256. */
+export async function challengeOf(verifier: string): Promise<string> {
+  const buf = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  return btoa(String.fromCharCode(...buf)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** A good-looking PKCE challenge or verifier (43-128 characters of base64url). */
+export const okChallenge = (v: unknown): v is string => typeof v === "string" && /^[A-Za-z0-9_-]{43,128}$/.test(v);
+
+/** A one-time ticket for a sign-in finished in the app's sign-in sheet; it works only with the verifier behind `challenge`. */
+export async function newAppTicket(accountId: string, challenge: string, method: SignInMethod): Promise<string> {
+  const d = await accountDb();
+  if (!d) throw new Error("no database");
+  const ticket = randomToken();
+  const now = Date.now();
+  await d.batch([
+    d.prepare(`INSERT INTO app_ticket (ticket, challenge, account, method, expires) VALUES (?, ?, ?, ?, ?)`).bind(await sha256(ticket), challenge, accountId, method, now + APP_TICKET_S * 1000),
+    d.prepare(`DELETE FROM app_ticket WHERE expires < ?`).bind(now),
+  ]);
+  return ticket;
+}
+
+/**
+ * Spends a ticket: the account and the way it signed in, or null. The ticket is gone after one try, right or wrong, so a
+ * ticket caught on its way to the app (another app can claim the turuj:// address) is useless without the verifier.
+ */
+export async function redeemAppTicket(ticket: string, verifier: string): Promise<{ account: Account; method: SignInMethod } | null> {
+  const d = await accountDb();
+  if (!d || typeof ticket !== "string" || ticket.length < 20 || ticket.length > 100 || !okChallenge(verifier)) return null;
+  const row = await d
+    .prepare(`DELETE FROM app_ticket WHERE ticket = ? RETURNING challenge, account, method, expires`)
+    .bind(await sha256(ticket))
+    .first<{ challenge: string; account: string; method: SignInMethod; expires: number }>();
+  if (!row || row.expires < Date.now() || row.challenge !== (await challengeOf(verifier))) return null;
+  const account = await d.prepare(`SELECT id, email, name FROM account WHERE id = ?`).bind(row.account).first<Account>();
+  return account ? { account, method: row.method } : null;
 }
 
 export type CodeAsk = "ok" | "wait" | "no-db";
@@ -313,6 +403,7 @@ export interface AccountMonth {
   google: number;
   email: number;
   password: number;
+  apple: number;
 }
 
 /** Accounts for /statistiky: the total and each month, newest first; null without the database. */
@@ -326,7 +417,7 @@ export async function accountStats(): Promise<{ total: number; months: AccountMo
   const months = new Map<string, AccountMonth>();
   const at = (month: string) => {
     let m = months.get(month);
-    if (!m) months.set(month, (m = { month, created: 0, google: 0, email: 0, password: 0 }));
+    if (!m) months.set(month, (m = { month, created: 0, google: 0, email: 0, password: 0, apple: 0 }));
     return m;
   };
   let total = 0;
@@ -334,7 +425,7 @@ export async function accountStats(): Promise<{ total: number; months: AccountMo
     at(r.month).created += r.n;
     total += r.n;
   }
-  for (const r of signins.results) if (r.method === "google" || r.method === "email" || r.method === "password") at(r.month)[r.method] += r.n;
+  for (const r of signins.results) if (r.method === "google" || r.method === "email" || r.method === "password" || r.method === "apple") at(r.month)[r.method] += r.n;
   return { total, months: [...months.values()].sort((a, b) => b.month.localeCompare(a.month)) };
 }
 
