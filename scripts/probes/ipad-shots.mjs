@@ -9,7 +9,7 @@ const ZV = { lat: 48.5762, lon: 19.1371, label: "Zvolen" };
 const day = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 const SAVED = [{ slug: "sitno", name: "Sitno", date: day, time: "08:00", start: ZV, driveMin: 44, hikeMin: 135, withKids: false,
   sun: { lat: 48.4, lon: 18.88 }, stops: [], savedAt: new Date().toISOString(), offline: "ok" }];
-const POS = { latitude: 48.40428, longitude: 18.86552 };
+const POS = { latitude: 48.405276, longitude: 18.860213 };
 const UA = "Mozilla/5.0 (iPad; CPU OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 1032, height: 1376 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
