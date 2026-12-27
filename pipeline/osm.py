@@ -131,6 +131,7 @@ class OsmData:
     towns: list = field(default_factory=list)
     places: list = field(default_factory=list)  # villages and towns near trails (how well known a start is)
     included: dict = field(default_factory=dict)  # osm ref -> Feature, for the config `include:` list (any kind of object)
+    included_kinds: dict = field(default_factory=dict)  # osm ref -> the kind its `include:` entry gives it
     others: list = field(default_factory=list)  # well-known named features that are no goal kind (report only)
     probes: dict = field(default_factory=dict)  # name -> [(lat, lon)]
     named: list = field(default_factory=list)  # (name, plain name, lat, lon) whose plain name holds a name_keys entry
@@ -470,6 +471,7 @@ def load(path, boxes, probe_names=(), border_relation=14296, name_keys=(), inclu
         f = Feature(osm_ref, name, lat, lon, t)
         if osm_ref in include:
             data.included[osm_ref] = f
+            data.included_kinds[osm_ref] = include[osm_ref].get("kind")
             return
         if t.get("tourism") == "information" and t.get("information") == "guidepost":
             data.guideposts.append(f)

@@ -21,6 +21,8 @@ export interface SavedRoute {
   start: [number, number];
   points: [number, number][];
   closed: boolean;
+  /** Not a loop: there and back on the same paths (the default since Peter, 26 Dec 2026). Older one-way saves lack it. */
+  back?: boolean;
   min: number;
   /** One way by car: minutes from the last point back to the car park (counted in the day). */
   backMin?: number;

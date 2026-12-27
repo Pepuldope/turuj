@@ -113,7 +113,7 @@ export function ParkingOptions() {
       )}
       <ShowMore kind="parking" hidden={options.length - rows.length} open={all} onToggle={() => setAll((v) => !v)} />
       {parking && (
-        <p className="text-[11px] text-[var(--muted)]">
+        <p data-plan-hint className="text-[11px] text-[var(--muted)]">
           {t("Súradnice:")}{" "}
           <span className="font-data select-all text-xs">
             {parking.location.lat.toFixed(5)}, {parking.location.lon.toFixed(5)}

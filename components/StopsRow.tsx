@@ -111,7 +111,7 @@ export function StopsRow({
           + {t("Prestávka na obed")}
         </button>
       )}
-      <p className="text-xs text-[var(--muted)]">
+      <p data-plan-hint={hasPlaces ? "" : undefined} className="text-xs text-[var(--muted)]">
         {hasPlaces
           ? t("Zastávku pridáte tlačidlom + pri mieste na trase alebo na mape.")
           : stops.length === 0
