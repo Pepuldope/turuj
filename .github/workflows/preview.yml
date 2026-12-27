@@ -10,6 +10,11 @@ on:
   push:
     branches: ["claude/**"]
   workflow_dispatch:
+    inputs:
+      all_screens:
+        description: "Device check on all 37 screens and every page (about 1,300 page loads, roughly 6-8k of the free 100k Workers requests a day). Off: the core screens and pages only."
+        type: boolean
+        default: false
 
 concurrency:
   group: preview-${{ github.ref }}
@@ -129,10 +134,13 @@ jobs:
       # iPhone app with its clock and home bar, foldables, iPads both ways round, laptops, monitors). Looks for what
       # the custom route page got wrong on phones on 24 Dec: bars off the screen, cut-off tops, the next-step button
       # only at the end, things you can't scroll to or that sit under something. Warn only, like the checks above.
+      # A push checks the core screens and pages only (27 Dec 2026): the full set is ~1,300 page loads on workers.dev,
+      # which count against the same free 100k Workers requests a day as turuj.sk. Five full previews in one morning
+      # used most of the day's requests and set off Cloudflare's limit emails. Full set: run Preview by hand, all_screens on.
       - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
         run: |
           npm ls playwright >/dev/null 2>&1 || { npm i --no-save playwright && npx playwright install --with-deps chromium; }
-          node scripts/device-check.mjs "${{ steps.upload.outputs.url }}" --jobs=4 || echo "::warning::Device check: something is hidden or cut off on some screen. Read the run summary"
+          node scripts/device-check.mjs "${{ steps.upload.outputs.url }}" --jobs=4 ${{ inputs.all_screens && ' ' || '--core' }} || echo "::warning::Device check: something is hidden or cut off on some screen. Read the run summary"
       - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
         run: cat device-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
       - if: always() && env.CF_READY == 'true' && steps.upload.outputs.url != ''
