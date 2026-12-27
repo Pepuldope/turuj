@@ -695,6 +695,58 @@ CHECKS.push({
   },
 });
 
+// R28 (Peter, 27 Dec 2026 14:27): "the english preference does not save after turning the app off". The app opens
+// the Slovak home page; a person who tapped English must get English again (lib/langChoice.ts).
+CHECKS.push({
+  id: "R28",
+  said: "27 Dec 2026: the English choice is lost after closing the app and opening it again.",
+  title: "iPhone app: after a tap on English in the menu, opening the app again shows the English home page",
+  async run() {
+    const ctx = await browser.newContext({ viewport: { width: PHONE.width, height: PHONE.height }, isMobile: true, hasTouch: true, serviceWorkers: "block", locale: "sk-SK" });
+    await ctx.route(/umami/, (r) => r.fulfill({ status: 204, body: "" }));
+    // What the iPhone app puts on every page before the page's own scripts (ios/Turuj/Bridge.swift).
+    await ctx.addInitScript(() => {
+      window.TurujApp = { platform: "ios", version: "test", api: 1, features: ["reminders"], call: () => Promise.resolve(null) };
+      try {
+        localStorage.setItem("turuj-start", JSON.stringify({ lat: 48.1486, lon: 17.1077, label: "Bratislava" }));
+      } catch {
+        // Storage blocked: the check below says so.
+      }
+    });
+    const page = await ctx.newPage();
+    const bad = [];
+    try {
+      await page.goto(`${BASE}/?utm_source=ios`, { waitUntil: "load", timeout: 60000 });
+      await page.waitForTimeout(1500);
+      await page.locator('button[aria-label="Menu"]').first().click().catch(() => bad.push("no menu button"));
+      await page.waitForTimeout(500);
+      const en = page.locator('a[hreflang="en"]').filter({ hasText: "English" }).first();
+      if (!(await en.count())) bad.push('no "English" in the menu');
+      else {
+        await Promise.all([page.waitForURL(/\/en(\?|$|\/)/, { timeout: 30000 }), en.click()]);
+        // The app is closed and opened again: it loads its Slovak start page.
+        await page.goto(`${BASE}/?utm_source=ios`, { waitUntil: "load", timeout: 60000 });
+        await page.waitForTimeout(1500);
+        const path = new URL(page.url()).pathname;
+        if (path !== "/en") bad.push(`opened again on ${path}, not /en`);
+        // And back to Slovak sticks the same way.
+        await page.locator('button[aria-label="Menu"]').first().click().catch(() => bad.push("no Menu button on the English page"));
+        await page.waitForTimeout(500);
+        const sk = page.locator('a[hreflang="sk"]').filter({ hasText: "Slovensky" }).first();
+        if (await sk.count()) {
+          await Promise.all([page.waitForURL((u) => !u.pathname.startsWith("/en"), { timeout: 30000 }), sk.click()]);
+          await page.goto(`${BASE}/?utm_source=ios`, { waitUntil: "load", timeout: 60000 });
+          await page.waitForTimeout(1000);
+          if (new URL(page.url()).pathname !== "/") bad.push(`after Slovensky, opened again on ${new URL(page.url()).pathname}`);
+        } else bad.push('no "Slovensky" in the English menu');
+      }
+    } finally {
+      await ctx.close();
+    }
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "English kept after reopening; Slovensky kept too" };
+  },
+});
+
 const results = [];
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
