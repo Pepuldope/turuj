@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import { LAND } from "@/lib/season";
 import type { Season } from "@/lib/season";
+import { WIDE_QUERY } from "@/lib/layoutQuery";
 
 /** Pull this far (px, after resistance) and letting go reloads the page. */
 const READY = 110;
@@ -63,7 +64,7 @@ export function SunPull({ season, width, height, sunX, sunY, sunXLg, sunYLg, mov
     const move = moveRef.current;
     if (!svg || !sun || !rays) return;
     const phone = window.matchMedia("(max-width: 639px)");
-    const lg = window.matchMedia("(min-width: 1024px)");
+    const lg = window.matchMedia(WIDE_QUERY);
     const lines = Array.from(rays.children) as SVGLineElement[];
     let pull = 0;
     let state: "idle" | "pulling" | "refreshing" | "back" = "idle";

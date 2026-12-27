@@ -747,6 +747,31 @@ CHECKS.push({
   },
 });
 
+// R29 (Peter, 27 Dec 2026 17:31): "ipad works in vertical mode like a big phone, and in horizontal like pc". The
+// computer layout needs 1024 px AND a sideways screen or a mouse (lib/layoutQuery.ts); iPad Pro 13 upright is 1032 px.
+CHECKS.push({
+  id: "R29",
+  said: "27 Dec 2026: an iPad upright works like a big phone, on its side like a computer.",
+  title: "iPad Pro 13: upright gets the phone layout, sideways the computer layout",
+  async run() {
+    const bad = [];
+    const phoneLogo = `(() => { const el = document.querySelector('[data-topbar] a[aria-label="Túruj"][class~="lg:hidden"]'); return !!el && getComputedStyle(el).display !== "none"; })()`;
+    for (const [vp, want] of [
+      [{ width: 1032, height: 1376, isMobile: true, hasTouch: true }, "phone"],
+      [{ width: 1376, height: 1032, isMobile: true, hasTouch: true }, "computer"],
+      [{ width: 1100, height: 1300, isMobile: false, hasTouch: false }, "computer"],
+    ]) {
+      for (const path of ["/", `/trasa/${TRIP}`]) {
+        const v = await open(path, { vp });
+        const phone = await v.page.evaluate(phoneLogo);
+        if ((phone ? "phone" : "computer") !== want) bad.push(`${path} at ${vp.width}x${vp.height}${vp.hasTouch ? " touch" : " mouse"}: ${phone ? "phone" : "computer"} layout, wanted ${want}`);
+        await v.close();
+      }
+    }
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "upright iPad = phone layout, sideways iPad and a tall computer window = computer layout" };
+  },
+});
+
 const results = [];
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;

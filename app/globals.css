@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
+/* Computer layout = 1024 px and a sideways screen or a mouse; an upright iPad is a big phone (Peter, 27 Dec 2026).
+   The same queries as lib/layoutQuery.ts: change them together. */
+@custom-variant lg {
+  @media (min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine) { @slot; }
+}
+@custom-variant max-lg {
+  @media (max-width: 1023.98px), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: none) { @slot; }
+}
+
 /* The hand cursor on everything you can click (Peter, 23 Dec 2026; regression check R14). Tailwind 4 gives
    buttons the arrow; in the base layer, so a `cursor-*` class on one element still wins. */
 @layer base {
@@ -134,7 +143,7 @@ body {
 /* Desktop is a fixed two-pane layout (list scrolls, map stays): no rubber-band
    bounce of the whole page, which dragged the map along at the top/bottom. Up and down only: sideways it
    would also stop the two-finger swipe back in Chrome, Edge and Arc (Peter, 2026-12-10). */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine) {
   html,
   body {
     overscroll-behavior-y: none;
@@ -357,7 +366,7 @@ h2,
 
 /* The day map on wide screens is a picture only (PlanStep StepMap, inert): its buttons (full screen, zoom) would do
    nothing there, so they go. The map credit stays. */
-@media (min-width: 64rem) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine) {
   .day-map-static button:not(.maplibregl-ctrl-attrib-button),
   .day-map-static .maplibregl-ctrl-group {
     display: none;
@@ -852,7 +861,7 @@ textarea::placeholder {
 /* The account + menu card sits in the top right corner on a computer (components/TopBar.tsx): map buttons there
    move down under it. The card ends at 66 px (12 px from the top, 54 px tall); the buttons' own 10 px margin comes on
    top of this, so they start 8 px under it (Peter, 17 Nov: 52 px left the + under the card). */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine) {
   .maplibregl-ctrl-top-right {
     margin-top: 64px;
   }
@@ -863,7 +872,7 @@ textarea::placeholder {
   display: none;
 }
 /* Phones, in the home-screen app and in the browser alike: Safari also paints the clock strip from the page top. */
-@media (max-width: 1023.98px) {
+@media (max-width: 1023.98px), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: none) {
   .sky-edge {
     display: block;
     position: fixed;
@@ -1203,7 +1212,7 @@ textarea::placeholder {
 .pres-sheet-box[data-state="open"] {
   animation: pres-sheet-in 320ms cubic-bezier(0.2, 0, 0, 1);
 }
-@media (min-width: 64rem) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine) {
   .pres-sheet-box[data-state="closed"] {
     translate: none;
     opacity: 0;
@@ -1376,7 +1385,7 @@ textarea::placeholder {
  * Since 23 Dec 2026 computers get the pages too (Peter's picks A + A, design AGBpZnXXY1u8z43Lkj1RpY): the step column
  * sits beside the big map, and the trip's own page is a wide page with the map as a card (the block after this one).
  */
-@media (max-width: 1023.98px) {
+@media (max-width: 1023.98px), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: none) {
   /* The site's bar stays on a computer: it floats over the map there, out of the step column's way. */
   html[data-plan-page]:not([data-plan-page="info"]) [data-topbar] {
     display: none !important;
@@ -1569,7 +1578,7 @@ textarea::placeholder {
  * The trip's own page (also before the plan has started in the browser, so the first frame doesn't jump): a wide page,
  * the photo across the top, the text on the left, the map as a card on the right with "Naplánovať výlet" under it.
  */
-@media (min-width: 64rem) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine) {
   :root {
     --plan-col-w: 500px;
   }
@@ -1800,7 +1809,7 @@ textarea::placeholder {
     translate: -40px 0;
   }
 }
-@media (min-width: 64rem) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine) {
   .cr-step,
   .cr-step[data-dir="back"] {
     animation-name: cr-step-roll;
@@ -1820,7 +1829,7 @@ textarea::placeholder {
   }
 }
 /* The custom route's phone steps hide the site's bar like the trip's step pages (Peter, 24 Dec 2026: the top was too tall). */
-@media (max-width: 1023.98px) {
+@media (max-width: 1023.98px), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: none) {
   html:has([data-custom-route]) {
     --topbar: 0px !important;
   }
@@ -1832,7 +1841,7 @@ textarea::placeholder {
 /* Simpler plan steps on a computer (design B, Peter 26 Dec 2026): helper lines people skip, the second identical car
    time, and on Váš deň the small map beside the big one and the text the intro page already shows. Place pins on the big
    map only on the stops step, where they are picked. Weather icons and the sun dial legend stay. */
-@media (min-width: 64rem) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine) {
   html[data-plan-page] [data-plan-hint],
   html[data-plan-page="result"] .day-map-static,
   html[data-plan-page="result"] [data-plan-intro],

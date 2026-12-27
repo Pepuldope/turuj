@@ -17,6 +17,7 @@ import { UiIcon } from "@/components/UiIcon";
 import { EASE_IN, EASE_OUT, dockMoved, pop } from "@/lib/dockFlip";
 import { autoScrolling } from "@/lib/motion";
 import type { UiIconName } from "@/lib/uiIcons";
+import { NARROW_QUERY } from "@/lib/layoutQuery";
 
 // The account button and the menu (Peter, 2026-10-29). Phone: a bar along the top that slides
 // away while scrolling down and comes back on the way up. Computer: a small card in the top
@@ -139,7 +140,7 @@ export function TopBar() {
   // Things stuck to the top of the page (the home page's search row) move down under the bar,
   // in the same frame as the bar itself.
   useLayoutEffect(() => {
-    const phone = window.matchMedia("(max-width: 1023.98px)");
+    const phone = window.matchMedia(NARROW_QUERY);
     const apply = () => {
       const root = document.documentElement;
       // Everything at the top moves with the bar's easing: a little overshoot coming in, plain going away.
