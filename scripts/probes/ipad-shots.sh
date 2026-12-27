@@ -2,8 +2,9 @@
 # iPad picture 3 recapture with a daytime clock, from both iPad branches (27 Dec 2026). Temporary.
 set -e
 WS=$PWD
-for BR in ios-ipad ipad-wide; do
-  git fetch -q origin claude/$BR
+for SPEC in ios-ipad:61a37632e56caf35ca5032ca6811e47f3229c438 ipad-wide:claude/ipad-wide; do
+  BR=${SPEC%%:*}; REF=${SPEC#*:}
+  git fetch -q origin $REF
   git worktree add -f /tmp/wt-$BR FETCH_HEAD
   cd /tmp/wt-$BR
   npm ci --no-audit --no-fund
