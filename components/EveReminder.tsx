@@ -6,7 +6,7 @@ import { useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 import { EVE_MAX_AHEAD_MS, eveAtFor, eveJobFor, eveMessage, eveWanted } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
-import { nativeNotifications, setNativeReminders } from "@/lib/nativeApp";
+import { canWeatherAlerts, nativeApp, nativeNotifications, setNativeReminders } from "@/lib/nativeApp";
 import { EVE_NATIVE_AHEAD_MS, cancelEveOnPhone, plantEveOnPhone } from "@/lib/eveNative";
 import { weatherUrl } from "@/components/WeatherBlock";
 import { buildIcs, googleCalendarUrl } from "@/lib/ics";
@@ -83,6 +83,11 @@ export function EveReminder({
 
   /** Túruj itself can remind here: web push in a browser, or the iPhone app planning it on the phone. */
   const canRemind = can === "ok" || can === "app";
+  // The forecast watch comes with the reminder on the web, and in app builds that get Apple push (C314).
+  const aboutText =
+    can !== "app" || canWeatherAlerts(nativeApp())
+      ? t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť. Ak sa predpoveď výrazne zhorší, dáme vedieť aj skôr.")
+      : t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.");
   const ahead = can === "app" ? EVE_NATIVE_AHEAD_MS : EVE_MAX_AHEAD_MS;
   const at = eveWanted(trip.date, now, ahead);
   // The plan on the page is the saved one only while the day agrees.
@@ -316,7 +321,7 @@ export function EveReminder({
       return (
         <div className="flex flex-col gap-3">
         <p>
-          {t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.")}{" "}
+          {aboutText}{" "}
           <button type="button" disabled={state === "busy"} onClick={() => void toggle().then(() => onAsked?.())} className="underline">
             {t("Zrušiť pripomienku")}
           </button>
@@ -328,7 +333,7 @@ export function EveReminder({
       return (
         <div className="flex flex-col gap-2">
           <p className="font-semibold">{t("Pripomenúť večer pred výletom?")}</p>
-          <p>{t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.")}</p>
+          <p>{aboutText}</p>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -433,7 +438,7 @@ export function EveReminder({
             </span>
             <span>{t("Pripomenúť večer pred výletom")}</span>
           </button>
-          {on && <p className="text-xs text-[var(--muted)]">{t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.")}</p>}
+          {on && <p className="text-xs text-[var(--muted)]">{aboutText}</p>}
           {warning && <p className="flex items-start gap-1.5 text-xs text-[var(--warn)]"><UiIcon name="warn" size={14} className="mt-px" /><span>{warning}</span></p>}
           {testing && on && (
             <button type="button" onClick={sendTest} className="self-start text-xs underline">

@@ -1331,6 +1331,7 @@ export const EN: Record<string, string> = {
   "Zrušiť pripomienku": "Cancel the reminder",
   "Pripomenúť výlet z kalendára?": "Get a reminder from your calendar?",
   "Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.": "We'll message you at 19:00 the evening before with the weather and when to leave.",
+  "Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť. Ak sa predpoveď výrazne zhorší, dáme vedieť aj skôr.": "We'll write at 19:00 the day before: the weather and when to leave. If the forecast gets much worse, we'll tell you sooner.",
   "Pripomienka chodí o 19:00 deň pred výletom, na tento deň je už neskoro. Pridajte si výlet do kalendára.": "The reminder comes at 19:00 the evening before, so it's too late for this trip. Add the trip to your calendar instead.",
   "Pripomienku môžete zapnúť najskôr 8 dní pred výletom.": "You can turn the reminder on up to 8 days before the trip.",
   "Upozornenia sú v prehliadači zakázané. Povoľte ich v nastaveniach stránky alebo použite kalendár.": "Notifications are blocked in the browser. Allow them in the site settings or use the calendar.",
@@ -1811,4 +1812,12 @@ export const EN: Record<string, string> = {
   "o 19:00 počasie a kedy vyraziť": "at 19:00: the weather and when to leave",
   "Zmenili ste plány?": "Change of plans?",
   "Odstrániť z Mojich výletov": "Remove from My trips",
+  // Forecast-got-worse alert (lib/weatherWatch.ts)
+  "búrky okolo {time}": "thunderstorms around {time}",
+  "silný dážď okolo {time}": "heavy rain around {time}",
+  "husté sneženie okolo {time}": "heavy snow around {time}",
+  "silný vietor do {wind} m/s": "strong wind up to {wind} m/s",
+  "Predpoveď sa zhoršila · {name}": "The forecast got worse · {name}",
+  "Na výlet {day} teraz hlásia {what}.": "For the trip {day}, the forecast now shows {what}.",
+  "Pozrite si plán, možno iný čas alebo deň. Predpoveď v horách nemusí sedieť presne.": "Check the plan, maybe another time or day. Mountain forecasts can be off.",
 };

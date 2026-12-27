@@ -12,7 +12,8 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// 2: "widget.set" (the Home Screen widget with the next saved trip).
     /// 3: "track.start" takes the walk's plan for the Live Activity, and "live.turned".
     /// 4: "signin.apple" and "signin.google" (AppSignIn.swift).
-    static let api = 4
+    /// 5: "push.token" (forecast-got-worse alerts by Apple push).
+    static let api = 5
     /// Walk recording (background GPS). Off in 1.0; on for everyone from 1.1 (Peter 26 Dec 2026, without a test walk).
     /// Switching it off again means taking "location" out of UIBackgroundModes in Info.plist too (App Review 2.5.4).
     static let recordingOn = true
@@ -37,6 +38,10 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// Sign in with Apple and Google (AppSignIn.swift, plan C301). Needs the "Sign in with Apple" capability on sk.turuj.ios
     /// in Webikon's Apple account: com.apple.developer.applesignin in Turuj.entitlements makes signing fail without it.
     static let signInOn = true
+    /// Forecast-got-worse alerts for saved trips (C314): the page hands the server the plan with this app's push token
+    /// ("push.token"). Needs Push Notifications on sk.turuj.ios and aps-environment in Turuj.entitlements; the site
+    /// sends nothing until its APNS_KEY secret is set.
+    static let weatherAlertsOn = true
     /// What this app can do, for the page (window.TurujApp.features).
     static var features: [String] {
         var out = ["reminders", "widget"]
@@ -44,6 +49,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         if recordingOn && liveActivityOn { out.append("liveActivity") }
         if recordingOn && healthOn { out.append("health") }
         if signInOn { out.append("signin") }
+        if weatherAlertsOn { out.append("weatherAlerts") }
         return out
     }
     private static var featuresJSON: String { "[" + features.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }
@@ -171,6 +177,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             reminders.cancel(group: group, kind: kind.isEmpty ? nil : kind) { replyHandler(true, nil) }
         case "reminders.planned":
             reminders.planned { replyHandler($0, nil) }
+
+        // The push token for weather alerts: nil (null) when notifications are off or iPhone gave none.
+        case "push.token":
+            guard Self.weatherAlertsOn else { return replyHandler(nil, "weather alerts are off in this version") }
+            PushToken.shared.get { token in
+                replyHandler(token.map { ["token": $0, "env": PushToken.env] }, nil)
+            }
 
         // The Home Screen widget's next trips (ios/TurujWidgets): the page sends them each time the saved list changes,
         // the app keeps them in the app group, and the widget reads them there with no signal.

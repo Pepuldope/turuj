@@ -10,8 +10,10 @@ vi.mock("@/lib/webPush", () => ({
 vi.mock("@/lib/met", () => ({ fetchForecast: vi.fn(async () => null) }));
 vi.mock("@/lib/eve", async (orig) => ({ ...(await orig<typeof import("@/lib/eve")>()), eveMessage: () => ({ title: "t", body: "b", url: "/", tag: "x" }) }));
 
-import { CALLS_PER_RUN, MAX_SENDS_PER_RUN, MAX_TRIPS_PER_PHONE, planReminders, sendDue, vapidKeys } from "./pushPlan";
+import { CALLS_PER_RUN, MAX_SENDS_PER_RUN, MAX_TRIPS_PER_PHONE, MAX_WATCH_PER_RUN, cancelEve, planEve, planReminders, planWatch, sendDue, vapidKeys } from "./pushPlan";
 import { sendPush } from "@/lib/webPush";
+import { fetchForecast } from "@/lib/met";
+import type { EveJob } from "@/lib/eve";
 
 interface DatabaseSync {
   prepare(sql: string): { run(...v: unknown[]): unknown; get(...v: unknown[]): unknown; all(...v: unknown[]): unknown[] };
@@ -138,5 +140,63 @@ describe("planReminders", () => {
     for (let i = 0; i < MAX_TRIPS_PER_PHONE; i++) expect(await planReminders(db, sub, `trip-${i}`, "x", item, "sk", NOW)).toBe(1);
     expect(await planReminders(db, sub, "one-more", "x", item, "sk", NOW)).toBe(0);
     expect(await planReminders(db, sub, "trip-0", "x", item, "sk", NOW)).toBe(1);
+  });
+});
+
+describe("the forecast watch (C314)", () => {
+  const sub = { endpoint: "https://fcm.googleapis.com/fcm/send/w", keys: { p256dh: "a", auth: "b" } };
+  // A walk two days after NOW, 6 hours long.
+  const job = (slug = "sitno"): EveJob => ({ name: "Sitno", slug, lang: "sk", lat: 48.4, lon: 18.87, from: NOW + 48 * 3600_000, to: NOW + 54 * 3600_000, leave: null, closedUntil: [] });
+  const rows = (sqlite: DatabaseSync) => sqlite.prepare(`SELECT kind, at, message FROM push_plan ORDER BY kind`).all() as { kind: string; at: number; message: string }[];
+  const storm = () => {
+    const j = job();
+    return { updated: "", steps: [0, 1, 2, 3, 4, 5].map((h) => ({ t: new Date(j.from + h * 3600_000).toISOString(), hours: 1, temp: 10, wind: 3, rain: 2, symbol: h === 3 ? "rainandthunder" : "rain" })) };
+  };
+
+  it("comes with the evening reminder, and goes with it", async () => {
+    const { db, sqlite } = d1();
+    expect(await planEve(db, sub, job(), NOW + 30 * 3600_000, NOW)).toBe(true);
+    expect(rows(sqlite).map((r) => r.kind)).toEqual(["eve", "wx"]);
+    await cancelEve(db, sub.endpoint, "sitno");
+    expect(rows(sqlite)).toEqual([]);
+  });
+
+  it("starts three days ahead, looks again later and writes when a storm turns up", async () => {
+    const { db, sqlite } = d1();
+    // Saved four days ahead: the trip page showed a forecast too far out to count, so the first check may write.
+    const far = { ...job(), from: NOW + 73 * 3600_000, to: NOW + 79 * 3600_000 };
+    await planWatch(db, sub, far, NOW);
+    expect(rows(sqlite)[0].at).toBe(NOW + 3600_000);
+    vi.mocked(sendPush).mockClear();
+    vi.mocked(fetchForecast).mockResolvedValueOnce(null);
+    expect((await sendDue(db, NOW + 3600_000)).sent).toBe(0);
+    const [wx] = rows(sqlite);
+    expect(wx.at).toBeGreaterThan(NOW + 3600_000);
+    const s = storm();
+    s.steps = s.steps.map((x) => ({ ...x, t: new Date(new Date(x.t).getTime() + 25 * 3600_000).toISOString() }));
+    vi.mocked(fetchForecast).mockResolvedValueOnce(s);
+    expect((await sendDue(db, wx.at)).sent).toBe(1);
+    const text = JSON.parse(vi.mocked(sendPush).mock.calls[0][1] as string);
+    expect(text.title).toContain("Predpoveď sa zhoršila");
+    expect(text.urgent).toBeUndefined();
+    expect(JSON.parse(rows(sqlite)[0].message).sent).toBe(1);
+  });
+
+  it("checks only a few watches a run, so the run stays inside its CPU time", async () => {
+    const { db, sqlite } = d1();
+    for (let i = 0; i < 20; i++) await planWatch(db, { ...sub, endpoint: `${sub.endpoint}${i}` }, job(`t-${i}`), NOW - 1000);
+    vi.mocked(fetchForecast).mockClear();
+    await sendDue(db, NOW);
+    expect(vi.mocked(fetchForecast)).toHaveBeenCalledTimes(MAX_WATCH_PER_RUN);
+    expect(rows(sqlite).filter((r) => r.at <= NOW)).toHaveLength(20 - MAX_WATCH_PER_RUN);
+  });
+
+  it("drops an iPhone app's watch while the server has no Apple key, without asking MET", async () => {
+    const { db, sqlite } = d1();
+    await planWatch(db, { apns: "ab".repeat(32), env: "production" }, job(), NOW - 1000);
+    vi.mocked(fetchForecast).mockClear();
+    expect((await sendDue(db, NOW)).dropped).toBe(1);
+    expect(vi.mocked(fetchForecast)).not.toHaveBeenCalled();
+    expect(rows(sqlite)).toEqual([]);
   });
 });
