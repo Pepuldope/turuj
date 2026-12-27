@@ -1,6 +1,6 @@
 import { eveMessage } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
-import { cancelNativeReminders, eveGroup, setNativeReminders } from "@/lib/nativeApp";
+import { cancelNativeReminders, eveGroup, nativePushToken, setNativeReminders } from "@/lib/nativeApp";
 import type { WeatherForecast } from "@/lib/weather";
 
 // The evening-before reminder in the iPhone app: planned on the phone itself, so it comes without signal.
@@ -35,6 +35,7 @@ export async function plantEveOnPhone(key: string, job: EveJob, at: number, fore
     return setNativeReminders(eveGroup(key), [{ kind: "eve", at, title: m.title, body: m.body, url: m.url }]);
   };
   const got = await set(null);
+  if (got === "planned") void watchOnServer("watch", key, job);
   if (got === "planned" && at - Date.now() <= EVE_WEATHER_FRESH_MS) {
     void (async () => {
       try {
@@ -52,5 +53,25 @@ export async function plantEveOnPhone(key: string, job: EveJob, at: number, fore
 
 export function cancelEveOnPhone(key: string): Promise<void> {
   next(key);
+  void watchOnServer("watch-cancel", key);
   return cancelNativeReminders(eveGroup(key));
+}
+
+/**
+ * The forecast watch for an app plan (lib/weatherWatch.ts): only the server can look at the forecast again while the
+ * phone sleeps, so it gets the plan's walk hours and place with the app's push token. Nothing when this app build has
+ * no weather alerts. A failure costs only the alert: the evening reminder is already on the phone.
+ */
+async function watchOnServer(action: "watch" | "watch-cancel", key: string, job?: EveJob): Promise<void> {
+  try {
+    const sub = await nativePushToken();
+    if (!sub) return;
+    await fetch("/api/push", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, sub, slug: key, ...(job ? { name: job.name, lang: job.lang, job } : {}) }),
+    });
+  } catch {
+    // No signal: no watch this time; the next visit that plans the reminder again tries again.
+  }
 }

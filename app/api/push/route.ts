@@ -1,6 +1,7 @@
 import { refuseOnPreview } from "@/lib/previewGuard";
 import { getDb } from "@/lib/d1";
-import { REMINDER_KINDS, cancelEve, cancelReminders, cleanName, eveText, planEve, planReminders, vapidKeys } from "@/lib/pushPlan";
+import { REMINDER_KINDS, cancelEve, cancelReminders, cancelWatch, cleanName, eveText, planEve, planReminders, planWatch, vapidKeys } from "@/lib/pushPlan";
+import { apnsConfig, apnsEndpoint, apnsSubOf } from "@/lib/apns";
 import type { PlanItem, ReminderKind } from "@/lib/pushPlan";
 import { eveAtFor } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
@@ -10,6 +11,8 @@ import type { PushSub } from "@/lib/webPush";
 
 // Reminders during a walk (lib/pushPlan.ts). GET: the key the browser subscribes with.
 // POST {action: "plan" | "cancel", sub, slug, ...}: our pages only, a few calls a minute.
+// The iPhone app plans its reminders on the phone; it comes here only for the forecast watch
+// (action "watch" / "watch-cancel", sub = {apns, env}: lib/apns.ts, lib/weatherWatch.ts).
 
 const MAX_BODY = 3000;
 const NO_DB = () => Response.json({ error: "Pripomienky teraz nefungujú." }, { status: 503 });
@@ -62,10 +65,32 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return Response.json({ error: "bad request" }, { status: 400 });
   }
-  const sub = subOf(body.sub);
   const slug = typeof body.slug === "string" && /^[a-z0-9-]{1,140}$/.test(body.slug) ? body.slug : null;
-  if (!sub || !slug) return Response.json({ error: "bad request" }, { status: 400 });
   const lang = body.lang === "en" ? "en" : "sk";
+  if (body.action === "watch" || body.action === "watch-cancel") {
+    const app = apnsSubOf(body.sub);
+    if (!app || !slug) return Response.json({ error: "bad request" }, { status: 400 });
+    // No Apple key on the server yet: say so, and the app keeps only its own reminders.
+    if (!apnsConfig({ APNS_KEY: process.env.APNS_KEY, APNS_KEY_ID: process.env.APNS_KEY_ID })) return Response.json({ planned: false });
+    // The key is for Apple's production server only (TestFlight, App Store): a build run from Xcode gets no alerts.
+    if (app.env === "sandbox" && body.action === "watch") return Response.json({ planned: false });
+    const db = await getDb();
+    if (!db) return NO_DB();
+    try {
+      if (body.action === "watch-cancel") {
+        await cancelWatch(db, apnsEndpoint(app), slug);
+        return Response.json({ ok: true });
+      }
+      const job = eveJob(body, slug, lang);
+      if (!job) return Response.json({ error: "bad request" }, { status: 400 });
+      return Response.json({ planned: await planWatch(db, app, job) });
+    } catch (err) {
+      console.warn("[push] watch failed:", err);
+      return Response.json({ error: "Pripomienky sa teraz nepodarilo nastaviť." }, { status: 503 });
+    }
+  }
+  const sub = subOf(body.sub);
+  if (!sub || !slug) return Response.json({ error: "bad request" }, { status: 400 });
   const db = await getDb();
   if (!db) return NO_DB();
   try {

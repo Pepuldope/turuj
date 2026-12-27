@@ -389,8 +389,10 @@ const APP_ERRORS: Record<string, string> = {
   wrongpw: "Email alebo heslo nesedí. Ak ste sa doteraz prihlasovali inak, nastavte si heslo cez „Zabudli ste heslo?“.",
 };
 
-/** login and signup are the two tabs; reset ("Zabudli ste heslo?") and code (sign in by email code) hang off login. */
-type Mode = "login" | "signup" | "reset" | "code";
+/** login and signup are the two tabs; reset ("Zabudli ste heslo?") hangs off login. Signing in with only an
+ * email code was taken out (Peter 27 Dec 2026: "low security"); the code now only proves the email on sign-up
+ * and before a new password. */
+type Mode = "login" | "signup" | "reset";
 
 function AccountPanel({ notice, code: why, onDone }: { notice: string | null; code: string | null; onDone: () => void }) {
   const t = useT();
@@ -501,7 +503,7 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
     if ((mode === "signup" || (mode === "reset" && verify)) && password.length < 8) return setError(ERRORS.pw);
     if (!verify) return void sendCode();
     void run(async () => {
-      const body = mode === "signup" ? { email, code, password, name } : mode === "reset" ? { email, code, password } : { email, code };
+      const body = mode === "signup" ? { email, code, password, name } : { email, code, password };
       const { ok, json } = await post("/api/auth/code", body);
       if (ok && json.account) signedIn(json.account as MyAccount);
       else fail(json);
@@ -565,9 +567,7 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
       ? t("Prihlásiť sa")
       : mode === "signup"
         ? verify ? t("Vytvoriť účet") : t("Pokračovať")
-        : mode === "reset"
-          ? verify ? t("Uložiť heslo a prihlásiť sa") : t("Poslať kód")
-          : verify ? t("Prihlásiť sa") : t("Poslať kód");
+        : verify ? t("Uložiť heslo a prihlásiť sa") : t("Poslať kód");
 
   return (
     <div className="flex flex-col gap-3 p-2">
@@ -582,10 +582,8 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
       ) : (
         <div>
           <button type="button" onClick={() => go("login")} className={link}>← {t("Späť na prihlásenie")}</button>
-          <p className="pt-2 text-[17px] font-bold">{mode === "reset" ? t("Nové heslo") : t("Prihlásenie kódom na email")}</p>
-          <p className="text-sm text-[var(--muted)]">
-            {mode === "reset" ? t("Pošleme vám kód na email a potom si nastavíte nové heslo.") : t("Pošleme vám 6-miestny kód, heslo netreba.")}
-          </p>
+          <p className="pt-2 text-[17px] font-bold">{t("Nové heslo")}</p>
+          <p className="text-sm text-[var(--muted)]">{t("Pošleme vám kód na email a potom si nastavíte nové heslo.")}</p>
         </div>
       )}
       {mode === "signup" && !verify && <p className="text-sm text-[var(--muted)]">{t("Účet je zadarmo. Email si overíme jedným kódom.")}</p>}
@@ -620,7 +618,6 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
           mode === "login" && (
             <div className="flex flex-wrap justify-between gap-x-3 gap-y-1">
               <button type="button" className={link} onClick={() => go("reset")}>{t("Zabudli ste heslo?")}</button>
-              <button type="button" className={link} onClick={() => go("code")}>{t("Prihlásiť sa kódom")}</button>
             </div>
           )
         )}

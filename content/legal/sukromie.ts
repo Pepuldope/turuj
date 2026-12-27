@@ -42,7 +42,7 @@ export const PRIVACY_SK = [
   "",
   "- **Cloudflare** (Cloudflare, Inc., USA): hosting, databáza, technické záznamy, presmerovanie emailu z info@turuj.sk, štatistika Cloudflare Web Analytics.",
   "- **Umami** (Umami Software, Inc., USA): štatistika návštevnosti.",
-  "- **Resend** (USA): posiela emaily s kódom na prihlásenie.",
+  "- **Resend** (USA): posiela emaily s kódom, ktorým overíme váš email.",
   "- **Google**: prihlásenie cez Google (Google je pri ňom samostatným prevádzkovateľom a riadi sa vlastnými pravidlami), schránka Gmail, do ktorej chodia emaily z info@turuj.sk, a formuláre na testovanie (Google Forms).",
   "- **Apple**: prihlásenie s Apple v aplikácii pre iPhone (Apple je pri ňom samostatným prevádzkovateľom). Ak si zvolíte skrytie emailu, dostaneme od Apple náhradnú adresu, ktorá vám poštu preposiela.",
   "- **Služby upozornení prehliadača** (Google, Apple, Mozilla, Microsoft, podľa toho, aký prehliadač máte): doručia pripomienku. Text je zašifrovaný, preto vidia len adresu zariadenia a čas.",

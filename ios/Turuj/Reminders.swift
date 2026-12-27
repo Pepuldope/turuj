@@ -22,6 +22,12 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
 
     private static func id(_ group: String, _ kind: String) -> String { "\(group)|\(kind)" }
 
+    /// Only the two reminders during a walk are time sensitive: they are about getting back before dark.
+    /// The evening-before reminder can wait for the Focus to end.
+    static func isUrgent(group: String, kind: String) -> Bool {
+        group.hasPrefix("walk:") && (kind == "turn" || kind == "sunset")
+    }
+
     /// Replaces the group's reminders ("walk:krivan", "eve:krivan"). Each item: kind, at (ms since 1970), title, body, url.
     /// Returns "granted" with the number planned and the time (ms) each kind was really set for, or "denied" when
     /// notifications are off for Túruj. "planned" counts only reminders iPhone took without an error, and is 0 when any
@@ -65,6 +71,10 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                     content.body = String((item["body"] as? String ?? "").prefix(400))
                     content.sound = .default
                     content.threadIdentifier = group
+                    // "Time to turn back" and "sunset is close" come through Focus and Do Not Disturb (people walk with
+                    // Focus on: tester feedback 27 Dec 2026). Everything else stays a normal notification. People can
+                    // still switch Time Sensitive off for Túruj in Settings.
+                    if Self.isUrgent(group: group, kind: kind) { content.interruptionLevel = .timeSensitive }
                     content.userInfo = ["url": item["url"] as? String ?? "/ulozene"]
                     let request = UNNotificationRequest(identifier: Self.id(group, kind), content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
                     let delay = Int(seconds)

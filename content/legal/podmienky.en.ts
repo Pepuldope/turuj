@@ -35,7 +35,7 @@ export const TERMS_EN = [
   "",
   "4.1 An account is voluntary. You can make one from the age of 16. Younger people can use Túruj without an account.",
   "",
-  "4.2 You make an account with a name, email and password (you confirm the email with a code), or you sign in through Google or with a one-time code sent to your email. When signing in you see the sentence “By signing in you agree to the terms.” with links to these terms and to the Privacy page.",
+  "4.2 You make an account with a name, email and password (you confirm the email with a code), or you sign in through Google, and in the iPhone app also with Apple. A code sent to your email only confirms the email when you make an account and before you set a new password. When signing in you see the sentence “By signing in you agree to the terms.” with links to these terms and to the Privacy page.",
   "",
   "4.3 One person, one account. Give your real email. Do not give your password to anyone. If you suspect that someone else knows your password, change it through “Forgot your password?” and write to us.",
   "",

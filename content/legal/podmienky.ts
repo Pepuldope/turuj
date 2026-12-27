@@ -35,7 +35,7 @@ export const TERMS_SK = [
   "",
   "4.1 Účet je dobrovoľný. Založiť si ho môžete od 16 rokov. Mladší môžu Túruj používať bez účtu.",
   "",
-  "4.2 Účet si založíte menom, emailom a heslom (email potvrdíte kódom), alebo sa prihlásite cez Google či jednorazovým kódom na email. Pri prihlásení vidíte vetu „Prihlásením súhlasíte s podmienkami.“ s odkazmi na tieto podmienky a na stránku Súkromie.",
+  "4.2 Účet si založíte menom, emailom a heslom (email potvrdíte kódom), alebo sa prihlásite cez Google, v aplikácii pre iPhone aj s Apple. Kód na email slúži len na overenie emailu pri založení účtu a pred nastavením nového hesla. Pri prihlásení vidíte vetu „Prihlásením súhlasíte s podmienkami.“ s odkazmi na tieto podmienky a na stránku Súkromie.",
   "",
   "4.3 Jeden človek, jeden účet. Uvádzajte svoj skutočný email. Heslo nikomu nedávajte. Ak máte podozrenie, že vaše heslo pozná niekto iný, zmeňte ho cez „Zabudli ste heslo?“ a napíšte nám.",
   "",
