@@ -19,6 +19,7 @@ import type { MapFit } from "@/lib/mapFocus";
 import { useT } from "@/lib/i18n";
 import { groupPlanWarnings } from "@/lib/planWarnings";
 import type { PlanWarning } from "@/lib/planWarnings";
+import { NARROW_QUERY, WIDE_QUERY } from "@/lib/layoutQuery";
 
 /** One step as the provider knows it. */
 export interface StepDef {
@@ -96,7 +97,7 @@ function underBar(el: Element): { box: HTMLElement | null; top: number } {
   let box: HTMLElement | null = el.parentElement;
   while (box && box !== document.body && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement;
   if (box && box !== document.body) return { box, top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - SCROLL_GAP };
-  const phone = window.matchMedia("(max-width: 1023.98px)").matches;
+  const phone = window.matchMedia(NARROW_QUERY).matches;
   // TopBar sets data-dock: "out" while the bar is slid away.
   const bar = phone && document.documentElement.dataset.dock !== "out" ? document.querySelector<HTMLElement>("[data-topbar]") : null;
   return { box: null, top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - (bar?.offsetHeight ?? 0) - SCROLL_GAP) };
@@ -944,7 +945,7 @@ export function StepMap({
   const [wide, setWide] = useState(false);
   useEffect(() => {
     if (!always) return;
-    const mq = window.matchMedia("(min-width: 64rem)");
+    const mq = window.matchMedia(WIDE_QUERY);
     const on = () => setWide(mq.matches);
     on();
     mq.addEventListener("change", on);
@@ -1089,7 +1090,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
           const px = (v: string) => parseFloat(css.getPropertyValue(v)) || 0;
           const tab = (document.querySelector("[data-step-current] [data-pull-tab]") as HTMLElement | null)?.offsetHeight ?? 24;
           // Computers have no step map over the step: the big map is beside it.
-          const wide = window.matchMedia("(min-width: 64rem)").matches;
+          const wide = window.matchMedia(WIDE_QUERY).matches;
           const under = wide ? px("--plan-head-h") + 12 : px("--plan-head-h") + (px("--plan-map-h") || mapBase()) + tab + 12;
           const y = row.getBoundingClientRect().top + window.scrollY - under;
           markAutoScroll(700);

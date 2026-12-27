@@ -53,6 +53,7 @@ import { BrowseMap } from "@/components/BrowseMap";
 import type { BrowseArea, BrowseTrip, MapFocus, MapView } from "@/components/BrowseMap";
 import "@/lib/legacyStorage";
 import { dockMoved, pop, useDockFlip, useStuckPop } from "@/lib/dockFlip";
+import { NARROW_QUERY, WIDE_QUERY } from "@/lib/layoutQuery";
 
 /** The home headline: always the same line (Peter, 21 Nov 2026, C204), matching the page title's "Kam na výlet". */
 const HEADLINE = "Kam na výlet?";
@@ -72,7 +73,7 @@ const PAGE = 30;
 /** Fewer matching trips than this: the search also forgives typos. */
 const FUZZY_BELOW = 6;
 
-const DESKTOP_QUERY = "(min-width: 1024px)";
+const DESKTOP_QUERY = WIDE_QUERY;
 
 /** Goal filters, most common first. */
 const GOAL_FILTERS: DestinationKind[] = ["vrchol", "vodopad", "pleso", "hrad", "jaskyna", "roklina", "vyhliadka", "chata"];
@@ -1497,7 +1498,7 @@ function StartReminder() {
       dockMoved();
       return;
     }
-    const phone = window.matchMedia("(max-width: 1023.98px)");
+    const phone = window.matchMedia(NARROW_QUERY);
     const apply = () => {
       root.setProperty("--startbar", phone.matches ? `${el.offsetHeight}px` : "0px");
       dockMoved();
