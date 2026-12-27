@@ -2,11 +2,10 @@
 set -o pipefail
 X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
 mkdir -p probe-out
-SIM=$(xcrun simctl list devices available -j | python3 -c '
-import json,sys
-d=json.load(sys.stdin)["devices"]
-c=[(r,x) for r,l in d.items() if "iOS-26" in r for x in l if x["name"].startswith("iPad Pro 13")] or [(r,x) for r,l in d.items() if "iOS-26" in r for x in l if x["name"].startswith("iPad")]
-print(sorted(c)[-1][1]["udid"])')
+RT=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["isAvailable"] and x["platform"]=="iOS" and x["version"].startswith("26")]; print(sorted(r,key=lambda x:x["version"])[-1]["identifier"])')
+DT=$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys; t=[x for x in json.load(sys.stdin)["devicetypes"] if x["name"].startswith("iPad Pro 13")]; print(t[-1]["identifier"])')
+echo "runtime $RT type $DT"
+SIM=$(xcrun simctl create "Probe iPad" "$DT" "$RT")
 echo "sim: $SIM"
 # Unit tests on iPad
 xcodebuild test -project ios/Turuj.xcodeproj -scheme Turuj -only-testing:TurujTests -destination "platform=iOS Simulator,id=$SIM" \
