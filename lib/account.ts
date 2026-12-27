@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { setOptedOut } from "@/lib/analytics";
+import { askApple, askGoogle, canSignIn, nativeApp, newNonce } from "@/lib/nativeApp";
 
 // Who is signed in, for the browser (app/api/auth/me). Asked once per page load and shared by
 // every component; signing in or out updates them all.
@@ -80,12 +81,56 @@ export async function signOut() {
   set({ loaded: true, account: null });
 }
 
-/** Deletes the signed-in account for good; false when the server couldn't. */
-export async function deleteMyAccount(): Promise<boolean> {
-  const r = await fetch("/api/auth/delete", { method: "POST", credentials: "same-origin" }).catch(() => null);
-  if (!r?.ok) return false;
+export type Deleted = "ok" | "apple-manual" | false;
+
+async function postDelete(body: object): Promise<{ ok?: boolean; error?: string; apple?: string } | null> {
+  const r = await fetch("/api/auth/delete", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+  return r?.ok ? r.json().catch(() => null) : null;
+}
+
+/**
+ * Deletes the signed-in account for good; false when the server couldn't. In an app that signs in with Apple, an account
+ * linked to Apple asks Apple's sheet once more, so the server can tell Apple too. "apple-manual": deleted, but Apple was
+ * not told (the sheet was closed, or deleted on the web): the person removes Túruj under their Apple ID by hand.
+ */
+export async function deleteMyAccount(): Promise<Deleted> {
+  let j = await postDelete(canSignIn(nativeApp()) ? { askApple: true } : {});
+  if (j?.error === "apple-code") {
+    const apple = await askApple(newNonce()).catch(() => null);
+    j = await postDelete(apple?.authorizationCode ? { appleCode: apple.authorizationCode } : {});
+  }
+  if (!j?.ok) return false;
   set({ loaded: true, account: null });
-  return true;
+  return j.apple === "manual" ? "apple-manual" : "ok";
+}
+
+export type AppSignIn = { ok: true } | { ok: false; error: string } | null;
+
+/** "Pokračovať s Apple" in the iPhone app. null when the person closed Apple's sheet. */
+export async function signInWithApple(): Promise<AppSignIn> {
+  const nonce = newNonce();
+  const apple = await askApple(nonce).catch(() => undefined);
+  if (apple === null) return null;
+  if (!apple) return { ok: false, error: "apple" };
+  return finish("/api/auth/apple", { identityToken: apple.identityToken, nonce, name: apple.name });
+}
+
+/** "Pokračovať cez Google" in the iPhone app: our Google flow in Apple's sheet, then the ticket for this web view's session. */
+export async function signInWithGoogleInApp(lang: string): Promise<AppSignIn> {
+  const got = await askGoogle(lang).catch(() => ({ error: "app" }));
+  if (got === null) return null;
+  if ("error" in got) return { ok: false, error: got.error === "zrusene" ? "cancelled" : "google" };
+  return finish("/api/auth/ticket", got);
+}
+
+async function finish(url: string, body: object): Promise<AppSignIn> {
+  const r = await fetch(url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+  const j = ((await r?.json().catch(() => null)) ?? {}) as { account?: MyAccount; error?: string };
+  if (r?.ok && j.account) {
+    signedIn(j.account);
+    return { ok: true };
+  }
+  return { ok: false, error: j.error ?? "off" };
 }
 
 /** Where "Pokračovať cez Google" goes: back to this page afterwards. */
