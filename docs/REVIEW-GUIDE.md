@@ -25,7 +25,7 @@ they found.
   community feed. Since 15 Dec 2026 a simple "Vlastná trasa" (build your own route from real
   stops near a place) is planned on top of the max 3 main routes per place; not built yet.
   New features are otherwise frozen until 31 Mar 2027.
-- **Slogan:** "Neplánuj. Turuj." UI text is Slovak (formal plural "vy"); `/en` mirrors it.
+- **Slogan:** "Neplánuj. Túruj." (always with the ú; on images its accent is the logo's yellow) UI text is Slovak (formal plural "vy"); `/en` mirrors it.
 
 ## 2. Constraints the code is built around
 
