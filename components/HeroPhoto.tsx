@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { WIDE_QUERY } from "@/lib/layoutQuery";
+import { TABLET_QUERY, WIDE_QUERY } from "@/lib/layoutQuery";
 
 /**
  * The trip's big photo. The page ships Wikimedia's 500 px thumbnail (small and quick, fine on a phone); on a computer
@@ -13,7 +13,8 @@ export function HeroPhoto(props: React.ImgHTMLAttributes<HTMLImageElement> & { s
   const ref = useRef<HTMLImageElement>(null);
   const { src } = props;
   useEffect(() => {
-    if (!src.includes("/500px-") || !window.matchMedia(WIDE_QUERY).matches) return;
+    // Also on a tablet held upright (phone layout, but the header runs the full 700-1030 px width: Peter, 27 Dec 2026).
+    if (!src.includes("/500px-") || !(window.matchMedia(WIDE_QUERY).matches || window.matchMedia(TABLET_QUERY).matches)) return;
     // Wikimedia's standard steps: 960 for an ordinary screen, 1920 for a sharp (retina) one, 960 if 1920 fails.
     const sizes = window.devicePixelRatio >= 1.5 ? [1920, 960] : [960];
     let gone = false;
