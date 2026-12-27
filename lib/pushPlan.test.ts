@@ -161,6 +161,13 @@ describe("the forecast watch (C314)", () => {
     expect(rows(sqlite)).toEqual([]);
   });
 
+  it("stays away when weather alerts are off on /nastavenia, and an earlier watch goes", async () => {
+    const { db, sqlite } = d1();
+    await planEve(db, sub, job(), NOW + 30 * 3600_000, NOW);
+    expect(await planEve(db, sub, job(), NOW + 30 * 3600_000, NOW, false)).toBe(true);
+    expect(rows(sqlite).map((r) => r.kind)).toEqual(["eve"]);
+  });
+
   it("starts three days ahead, looks again later and writes when a storm turns up", async () => {
     const { db, sqlite } = d1();
     // Saved four days ahead: the trip page showed a forecast too far out to count, so the first check may write.

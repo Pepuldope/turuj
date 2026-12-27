@@ -160,7 +160,8 @@ export async function cancelReminders(db: D1Like, endpoint: string, slug: string
 }
 
 /** The evening-before reminder for this phone and trip. The message column holds the job; the text is made when it is sent. */
-export async function planEve(db: D1Like, sub: PushSub, job: EveJob, at: number, now = Date.now()): Promise<boolean> {
+/** `watch` false: the person turned weather alerts off on /nastavenia, so no forecast watch comes with it. */
+export async function planEve(db: D1Like, sub: PushSub, job: EveJob, at: number, now = Date.now(), watch = true): Promise<boolean> {
   await ensure(db);
   await db.prepare(`DELETE FROM push_plan WHERE endpoint = ? AND slug = ? AND kind = ?`).bind(sub.endpoint, job.slug, EVE).run();
   if (!(at > now && at < now + EVE_MAX_AHEAD_MS)) return false;
@@ -169,7 +170,8 @@ export async function planEve(db: D1Like, sub: PushSub, job: EveJob, at: number,
     .prepare(`INSERT OR REPLACE INTO push_plan (endpoint, slug, kind, at, sub, message) VALUES (?, ?, ?, ?, ?, ?)`)
     .bind(sub.endpoint, job.slug, EVE, at, JSON.stringify(sub), JSON.stringify(job))
     .run();
-  await planWatch(db, sub, job, now);
+  if (watch) await planWatch(db, sub, job, now);
+  else await cancelWatch(db, sub.endpoint, job.slug);
   return true;
 }
 

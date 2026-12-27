@@ -20,6 +20,7 @@ import { planKey } from "@/lib/savedTrips";
 import type { DayPlan } from "@/lib/dayPlan";
 import type { Closure, LatLng } from "@/lib/types";
 import { zonedDate } from "@/lib/zoned";
+import { useEveHour, useWeatherAlerts } from "@/lib/notifyPrefs";
 
 // Under the saved trip: the switch for the evening-before reminder (a push at 19:00, lib/eve.ts) and
 // "Pridať do kalendára" for everyone. An iPhone outside the installed app has no web push, so it only
@@ -73,6 +74,10 @@ export function EveReminder({
   const [can, setCan] = useState<Support>("no");
   const [state, setState] = useState<State>("idle");
   const [now] = useState(() => Date.now());
+  // Picked on /nastavenia: the evening hour and whether the forecast watch may alert.
+  const hour = useEveHour();
+  const wx = useWeatherAlerts();
+  const time = `${hour}:00`;
   const [test, setTest] = useState<string | null>(null);
   const [detail, setDetail] = useState("");
 
@@ -85,14 +90,15 @@ export function EveReminder({
   const canRemind = can === "ok" || can === "app";
   // The forecast watch comes with the reminder on the web, and in app builds that get Apple push (C314).
   const aboutText =
-    can !== "app" || canWeatherAlerts(nativeApp())
-      ? t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť. Ak sa predpoveď výrazne zhorší, dáme vedieť aj skôr.")
-      : t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.");
+    wx && (can !== "app" || canWeatherAlerts(nativeApp()))
+      ? t("Napíšeme vám o {time} deň vopred: počasie a kedy vyraziť. Ak sa predpoveď výrazne zhorší, dáme vedieť aj skôr.", { time })
+      : t("Napíšeme vám o {time} deň vopred: počasie a kedy vyraziť.", { time });
   const ahead = can === "app" ? EVE_NATIVE_AHEAD_MS : EVE_MAX_AHEAD_MS;
-  const at = eveWanted(trip.date, now, ahead);
+  const at = eveWanted(trip.date, now, ahead, hour);
   // The plan on the page is the saved one only while the day agrees.
   const job: EveJob | null = sun && plan && at !== null ? eveJobFor(trip, plan, sun, lang, closures) : null;
-  const jobKey = job ? JSON.stringify([job, trip.date]) : "";
+  // A new hour or weather choice sends the reminder again, like a change of the plan.
+  const jobKey = job ? JSON.stringify([job, trip.date, at, wx]) : "";
 
   /**
    * In the iPhone app the reminder is planned on the phone, for the same 19:00. Its text is written now, from
@@ -117,7 +123,7 @@ export function EveReminder({
       return got === "planned";
     }
     const sub = await subscribe();
-    return post({ action: "eve", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, date: trip.date, job });
+    return post({ action: "eve", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, date: trip.date, job, hour, watch: wx });
   }
 
   async function plant(): Promise<boolean> {
@@ -255,12 +261,12 @@ export function EveReminder({
   const showSwitch = canRemind && job !== null;
   // A day the reminder can't reach (19:00 the day before has passed, or more than 8 days ahead): the switch
   // stays, washed out and explained, instead of quietly missing (design brief: impossible choices are shown).
-  const evening = eveAtFor(trip.date);
+  const evening = eveAtFor(trip.date, hour);
   const offReason =
     !canRemind || job !== null || evening === null
       ? null
       : evening <= now
-        ? t("Pripomienka chodí o 19:00 deň pred výletom, na tento deň je už neskoro. Pridajte si výlet do kalendára.")
+        ? t("Pripomienka chodí o {time} deň pred výletom, na tento deň je už neskoro. Pridajte si výlet do kalendára.", { time })
         : evening >= now + ahead
           ? t("Pripomienku môžete zapnúť najskôr 8 dní pred výletom.")
           : null;

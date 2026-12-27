@@ -1,4 +1,5 @@
 import { eveMessage } from "@/lib/eve";
+import { weatherAlertsOn } from "@/lib/notifyPrefs";
 import type { EveJob } from "@/lib/eve";
 import { cancelNativeReminders, eveGroup, nativePushToken, setNativeReminders } from "@/lib/nativeApp";
 import type { WeatherForecast } from "@/lib/weather";
@@ -35,7 +36,8 @@ export async function plantEveOnPhone(key: string, job: EveJob, at: number, fore
     return setNativeReminders(eveGroup(key), [{ kind: "eve", at, title: m.title, body: m.body, url: m.url }]);
   };
   const got = await set(null);
-  if (got === "planned") void watchOnServer("watch", key, job);
+  // Weather alerts turned off on /nastavenia: no watch, and an earlier one goes.
+  if (got === "planned") void (weatherAlertsOn() ? watchOnServer("watch", key, job) : watchOnServer("watch-cancel", key));
   if (got === "planned" && at - Date.now() <= EVE_WEATHER_FRESH_MS) {
     void (async () => {
       try {
