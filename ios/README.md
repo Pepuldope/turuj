@@ -111,7 +111,7 @@ Nothing here has run on a real iPhone or been uploaded. Still to do, most of it 
 
 ## Known limits
 
-- iPhone only for now (iPad runs it as an iPhone app).
+- iPhone and iPad (from 1.2): on iPad full screen in every orientation and in Split View / Stage Manager windows. The widget works on iPad; iPad has no Live Activities, so recording runs without the lock screen card there.
 - The evening-before reminder's weather line is the forecast from the last time the trip was open in the app; the web version asks for a fresh forecast at 19:00.
 - A recording ends if iPhone closes the app in the background; what was recorded until then is kept and shows in Moje výlety at the next start.
 - Reminders set in the app are separate from those set in a browser on the same phone.

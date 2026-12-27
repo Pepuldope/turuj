@@ -22,6 +22,9 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.limitsNavigationsToAppBoundDomains = true
         config.allowsInlineMediaPlayback = true
         // The site reads this to know it runs inside the app.
+        // On iPad, WebKit asks for the desktop site by default (a Mac browser name, no touch hints). Túruj's pages are
+        // made for the iPad as a touch screen (scripts/devices.mjs), so ask for the mobile site, with "iPad" in the name.
+        config.defaultWebpagePreferences.preferredContentMode = .mobile
         config.applicationNameForUserAgent = "TurujApp/\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")"
 
         bridge = Bridge(controller: self)
