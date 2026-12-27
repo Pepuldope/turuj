@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { SettingsPage } from "@/components/SettingsPage";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Here, PageBackLink } from "@/components/CameFrom";
-import { T } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Nastavenia",
@@ -16,7 +15,6 @@ export default function SettingsRoute() {
         <PageBackLink />
         <Here label="Nastavenia" translate />
       </div>
-      <h1 className="text-[1.65rem] leading-tight font-extrabold"><T>Nastavenia</T></h1>
       <SettingsPage />
       <SiteFooter wide />
     </main>

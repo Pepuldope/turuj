@@ -382,7 +382,7 @@ export function EveReminder({
               <UiIcon name="cal" size={18} className="shrink-0 text-[var(--muted)]" />
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block text-[15px] font-semibold">{t("Pripomenúť večer pred výletom")}</span>
-                <span className="block text-[13px] text-[var(--muted)]">{t("o 19:00 počasie a kedy vyraziť")}</span>
+                <span className="block text-[13px] text-[var(--muted)]">{t("o {time} počasie a kedy vyraziť", { time })}</span>
               </span>
               {toggleKnob(on)}
             </button>
