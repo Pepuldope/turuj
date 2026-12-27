@@ -296,7 +296,7 @@ export function SettingsPage() {
         <div className={`${line} flex flex-col gap-3 px-4 py-3`}>
           {asking ? (
             <>
-              <p className="text-sm">{t("Vymaže uložené výlety, štart a ďalšie nastavenia v tomto zariadení. Výlety uložené v účte zostanú.")}</p>
+              <p className="text-sm">{t("Vymaže uložené výlety, štart a ďalšie nastavenia Túruj v tomto zariadení. Nič iné v ňom sa nezmení a výlety uložené v účte zostanú.")}</p>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -314,11 +314,15 @@ export function SettingsPage() {
               </div>
             </>
           ) : (
-            <button type="button" onClick={() => setAsking(true)} className="flex min-h-11 items-center gap-3 text-left text-[15px] font-semibold text-[var(--danger)]">
-              <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[var(--danger-bg)]">
+            <button type="button" onClick={() => setAsking(true)} className="flex min-h-11 items-center gap-3 text-left">
+              <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[var(--danger-bg)] text-[var(--danger)]">
                 <UiIcon name="trash" size={17} />
               </span>
-              {t("Vymazať všetko z tohto zariadenia")}
+              {/* Peter 27 Dec: "everything from this device" read as wiping the phone; say whose data and what goes. */}
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-[15px] font-semibold text-[var(--danger)]">{t("Vymazať údaje Túruj")}</span>
+                <span className="text-[13px] leading-snug text-[var(--muted)]">{t("Uložené výlety, štart a nastavenia v tomto zariadení")}</span>
+              </span>
             </button>
           )}
         </div>
