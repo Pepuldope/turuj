@@ -91,6 +91,8 @@ const PAGES = [
   { id: "round", path: `/trasa/${TRIP}/okruh` },
   { id: "saved", path: "/ulozene", core: true },
   { id: "saved-en", path: "/en/ulozene" },
+  { id: "settings", path: "/nastavenia" },
+  { id: "settings-en", path: "/en/nastavenia" },
   { id: "towns", path: "/vylety-z" },
   { id: "town", path: "/vylety-z/poprad", core: true },
   { id: "closures", path: "/uzavery" },

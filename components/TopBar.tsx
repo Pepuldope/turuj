@@ -9,6 +9,7 @@ import type { MyAccount } from "@/lib/account";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { PREVIEW_MESSAGE } from "@/lib/previewGuard";
 import { langOfPath, langPath, skPath } from "@/lib/lang";
+import { rememberLang } from "@/lib/langChoice";
 import { canSignIn, useNativeApp } from "@/lib/nativeApp";
 import { useSavedTrips } from "@/lib/savedTrips";
 import { usePresence } from "@/lib/usePresence";
@@ -331,12 +332,25 @@ function MenuList() {
           )}
         </LangLink>
       ))}
-      <a href={other} hrefLang={lang === "en" ? "sk" : "en"} lang={lang === "en" ? "sk" : "en"} className={`${row} mt-1 border-t border-[var(--border)] pt-3`}>
+      <a
+        href={other}
+        hrefLang={lang === "en" ? "sk" : "en"}
+        lang={lang === "en" ? "sk" : "en"}
+        // Kept for the next time the app opens (lib/langChoice.ts). Peter 27 Dec 2026: the one-tap row, not a toggle.
+        onClick={() => rememberLang(lang === "en" ? "sk" : "en")}
+        className={`${row} mt-1 border-t border-[var(--border)] pt-3`}
+      >
         <span className="text-[var(--muted)]">
           <UiIcon name="globe" size={19} />
         </span>
         <span className="flex-1">{lang === "en" ? "Slovensky" : "English"}</span>
       </a>
+      <LangLink href="/nastavenia" className={row}>
+        <span className="text-[var(--muted)]">
+          <UiIcon name="gear" size={19} />
+        </span>
+        <span className="flex-1">{t("Nastavenia")}</span>
+      </LangLink>
     </nav>
   );
 }

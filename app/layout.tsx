@@ -15,6 +15,7 @@ import { VisitBeacon } from "@/components/VisitBeacon";
 import { TopBar } from "@/components/TopBar";
 import { SkipToTrips } from "@/components/SkipToTrips";
 import { LangProvider } from "@/lib/i18n";
+import { LANG_SCRIPT } from "@/lib/langChoice";
 import { APP_STORE_ID } from "@/lib/appStore";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
@@ -60,6 +61,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className="h-full antialiased"
     >
+      <head>
+        {/* The iPhone app and the home screen icon open Slovak pages: a person who picked English gets English (lib/langChoice.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col overflow-x-clip">
         <ServiceWorkerRegister />
         <AccountSync />

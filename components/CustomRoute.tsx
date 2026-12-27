@@ -466,6 +466,9 @@ export function CustomRoute({
         style: MAP_STYLE_URL,
         pixelRatio: mapPixelRatio(),
         attributionControl: { compact: true },
+        // We resize the map ourselves, once a move ends (Peter, 27 Dec 2026: the map behind the pull tab redrew at a few
+        // frames a second when the library followed every change of its box).
+        trackResize: false,
         locale: mapLocale(lang),
         bounds: [planner.toLonLat(gx - 1500, gy + 1500), planner.toLonLat(gx + 1500, gy - 1500)],
         fitBoundsOptions: { padding: 16 },
@@ -1003,17 +1006,50 @@ export function CustomRoute({
     setSheetUp(false);
     if (wide() || mapOpen) return;
     grewAt.current = Date.now();
+    preSize();
     setMapH(mapMax());
+    window.setTimeout(() => resizeHold.current && settleMap(), 450);
   };
   const resizeHold = useRef(false);
   const sheetUpRef = useRef(sheetUp);
   sheetUpRef.current = sheetUp;
   const mapMaxRef = useRef(mapMax);
   mapMaxRef.current = mapMax;
+  // While the map's box changes height (pull tab, a tap on the map, the sheet going up) the map itself is not redrawn:
+  // it is made as tall as it can get first, and each frame it is shifted so its middle sits in the middle of the part
+  // that shows. Place and zoom stay; it takes the box's real size once at the end (Peter, 27 Dec 2026).
+  const sizeLoop = useRef(0);
+  const preSize = () => {
+    if (wide() || sizeLoop.current) return;
+    resizeHold.current = true;
+    const m = mapRef.current;
+    const box = boxRef.current;
+    const outer = box?.parentElement;
+    if (!m || !box || !outer) return;
+    const big = Math.round(Math.max(mapMax(), outer.offsetHeight));
+    box.style.height = `${big}px`;
+    m.resize().redraw();
+    const follow = () => {
+      box.style.transform = `translateY(${Math.round(-(big - outer.offsetHeight) / 2)}px)`;
+      sizeLoop.current = requestAnimationFrame(follow);
+    };
+    follow();
+  };
   const settleMap = () => {
     resizeHold.current = false;
-    mapRef.current?.resize().redraw();
+    cancelAnimationFrame(sizeLoop.current);
+    sizeLoop.current = 0;
+    const m = mapRef.current;
+    const box = boxRef.current;
+    if (!m || !box) return;
+    box.style.height = "";
+    box.style.transform = "";
+    m.resize().redraw();
   };
+  const settleRef = useRef(settleMap);
+  settleRef.current = settleMap;
+  const preRef = useRef(preSize);
+  preRef.current = preSize;
   const tabDrag = useRef<{ y: number; from: number; moved: boolean; want?: number; frame?: number } | null>(null);
   // While the map is big the page holds still; a swipe or a wheel off the map puts the map back.
   useEffect(() => {
@@ -1071,8 +1107,8 @@ export function CustomRoute({
     });
     ro.observe(box);
     const outer = box.parentElement;
-    const run = (e: TransitionEvent) => e.target === outer && e.propertyName === "height" && (resizeHold.current = true);
-    const end = (e: TransitionEvent) => e.target === outer && e.propertyName === "height" && settleMap();
+    const run = (e: TransitionEvent) => e.target === outer && e.propertyName === "height" && preRef.current();
+    const end = (e: TransitionEvent) => e.target === outer && e.propertyName === "height" && settleRef.current();
     outer?.addEventListener("transitionrun", run);
     outer?.addEventListener("transitionend", end);
     outer?.addEventListener("transitioncancel", end);
@@ -1895,7 +1931,7 @@ export function CustomRoute({
         <div
           onPointerDownCapture={step === "done" ? undefined : growMap}
           inert={step === "done"}
-          className={`relative ${step === "route" ? "" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]`}
+          className={`relative overflow-hidden ${step === "route" ? "" : "h-[min(max(220px,min(60vw,340px)),max(120px,36svh))]"} bg-[var(--segment-bg)] lg:h-auto! lg:min-h-0 lg:flex-1 transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]`}
           // On the drawing step the map gives up a row's height for each of the first three points, so the list in the
           // sheet stays in sight (Peter, 26 Dec 2026: the points must show without a tap).
           style={mapOpen ? { height: `${mapH}px` } : step === "route" ? { height: sheetUp ? "max(140px, 24svh)" : `max(160px, min(520px, calc(50svh - ${52 * Math.min(vias.length, 3)}px)))` } : undefined}
@@ -1929,7 +1965,7 @@ export function CustomRoute({
             e.currentTarget.setPointerCapture(e.pointerId);
             const now = boxRef.current?.parentElement?.offsetHeight ?? mapBase();
             tabDrag.current = { y: e.clientY, from: now, moved: false };
-            resizeHold.current = true;
+            preSize();
           }}
           onPointerMove={(e) => {
             const d = tabDrag.current;
@@ -1973,6 +2009,7 @@ export function CustomRoute({
               box.style.height = `${pick}px`;
             }
             if (!d.moved || Math.abs((box?.offsetHeight ?? pick) - pick) < 2) settleMap();
+            else window.setTimeout(() => resizeHold.current && settleMap(), 450);
             setSheetUp(step === "route" && pick === lo && lo < base);
             setMapH(pick === hi && hi > base ? hi : null);
           }}

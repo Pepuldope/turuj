@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { langOfPath, langPath, skPath, tr } from "@/lib/lang";
+import { rememberLang } from "@/lib/langChoice";
 import type { Lang, Vars } from "@/lib/lang";
 
 const LangContext = createContext<Lang>("sk");
@@ -58,6 +59,7 @@ export function LangSwitch({ className = "" }: { className?: string }) {
   return (
     <a
       href={other}
+      onClick={() => rememberLang(lang === "en" ? "sk" : "en")}
       hrefLang={lang === "en" ? "sk" : "en"}
       lang={lang === "en" ? "sk" : "en"}
       aria-label={lang === "en" ? "Slovensky" : "English"}

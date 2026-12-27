@@ -3,7 +3,7 @@ import { getDb } from "@/lib/d1";
 import { REMINDER_KINDS, cancelEve, cancelReminders, cancelWatch, cleanName, eveText, planEve, planReminders, planWatch, vapidKeys } from "@/lib/pushPlan";
 import { apnsConfig, apnsEndpoint, apnsSubOf } from "@/lib/apns";
 import type { PlanItem, ReminderKind } from "@/lib/pushPlan";
-import { eveAtFor } from "@/lib/eve";
+import { eveAtFor, eveHourOf } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
 import { OTHER_SITE, TOO_MANY, declaredTooBig, fromOtherSite, overCallLimit } from "@/lib/routeGuard";
 import { isPushEndpoint, pushKeysLookRight, sendPush, vapidPublicKey } from "@/lib/webPush";
@@ -108,9 +108,10 @@ export async function POST(request: Request): Promise<Response> {
         const got = await sendPush(sub, await eveText(job), await vapidKeys(db));
         return Response.json({ ok: got === "ok" });
       }
-      const at = eveAtFor(date);
+      // The hour picked on /nastavenia (17-21, else 19) and whether weather alerts are wanted.
+      const at = eveAtFor(date, eveHourOf(body.hour));
       if (at === null) return Response.json({ error: "bad request" }, { status: 400 });
-      return Response.json({ planned: await planEve(db, sub, job, at) });
+      return Response.json({ planned: await planEve(db, sub, job, at, Date.now(), body.watch !== false) });
     }
     if (body.action === "eve-cancel") {
       await cancelEve(db, sub.endpoint, slug);

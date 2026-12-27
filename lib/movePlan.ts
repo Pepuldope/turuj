@@ -2,6 +2,7 @@ import { planKey } from "@/lib/savedTrips";
 import { track } from "@/lib/analytics";
 import { planDay } from "@/lib/dayPlan";
 import { eveJobFor, eveWanted } from "@/lib/eve";
+import { eveHour, weatherAlertsOn } from "@/lib/notifyPrefs";
 import { EVE_NATIVE_AHEAD_MS, cancelEveOnPhone, plantEveOnPhone } from "@/lib/eveNative";
 import { weatherUrl } from "@/components/WeatherBlock";
 import type { Lang } from "@/lib/lang";
@@ -40,10 +41,11 @@ export function movePlan(trip: SavedTrip, date: string, patch: Patch, lang: Lang
   if (trip.eve === true) void replantEve(moved, lang);
 }
 
-async function replantEve(trip: SavedTrip, lang: Lang) {
+/** Plans a saved plan's evening reminder again: after a move to another day, or a new hour or weather choice on /nastavenia. */
+export async function replantEve(trip: SavedTrip, lang: Lang) {
   try {
     const inApp = support() === "app";
-    const at = eveWanted(trip.date, Date.now(), inApp ? EVE_NATIVE_AHEAD_MS : undefined);
+    const at = eveWanted(trip.date, Date.now(), inApp ? EVE_NATIVE_AHEAD_MS : undefined, eveHour());
     // The reminder of the old day must not come any more.
     if (inApp) await cancelEveOnPhone(planKey(trip));
     if (at === null || (!inApp && (support() !== "ok" || Notification.permission !== "granted"))) return;
@@ -52,7 +54,7 @@ async function replantEve(trip: SavedTrip, lang: Lang) {
     if (!job) return;
     if (inApp) return void (await plantEveOnPhone(planKey(trip), job, at, weatherUrl({ lat: job.lat, lon: job.lon })));
     const sub = await subscribe();
-    await post({ action: "eve", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, date: trip.date, job });
+    await post({ action: "eve", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, date: trip.date, job, hour: eveHour(), watch: weatherAlertsOn() });
   } catch {
     // No push here: the trip page sends it again when the plan is opened.
   }
