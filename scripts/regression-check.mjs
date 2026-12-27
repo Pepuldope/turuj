@@ -772,6 +772,26 @@ CHECKS.push({
   },
 });
 
+// R30 (Peter, 27 Dec 2026 18:48): on an upright iPad the content sat in the middle 80% ("no other app ... has this problem").
+CHECKS.push({
+  id: "R30",
+  said: "27 Dec 2026: upright iPad showed the content only in the middle, not left to right.",
+  title: "Upright iPads: home and trip page content, header and photo use the whole width",
+  async run() {
+    const bad = [];
+    for (const vp of [{ width: 1032, height: 1376, isMobile: true, hasTouch: true }, { width: 820, height: 1180, isMobile: true, hasTouch: true }]) {
+      for (const [path, sel] of [["/", "header"], [`/trasa/${TRIP}`, "[data-trip-col] > header"]]) {
+        const v = await open(path, { vp });
+        const r = await v.page.evaluate((sel) => { const h = document.querySelector(sel); if (!h) return null; const b = h.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(innerWidth - b.right) }; }, sel);
+        if (!r) bad.push(`${path} at ${vp.width}: no header`);
+        else if (r.l > 1 || r.r > 1) bad.push(`${path} at ${vp.width}: header stops ${r.l} px from the left, ${r.r} px from the right`);
+        await v.close();
+      }
+    }
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "headers run edge to edge on upright iPads" };
+  },
+});
+
 const results = [];
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;

@@ -1254,7 +1254,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
 
   return (
     <main className="flex flex-1 flex-col lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
-      <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pt-4 pb-6 md:max-w-[760px] lg:mx-0 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain">
+      <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pt-4 pb-6 md:max-w-none md:px-6 lg:mx-0 lg:px-4 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain">
         <PullSky season={season} />
         {/* The same flakes again behind the page (pale, as white vanishes on it), falling on past the header behind the
             start card and trips until they slip behind the map (Peter 1 Dec 2026). The header's own copy covers it up there.
@@ -1269,7 +1269,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
           </div>
         )}
         <SkyEdge colour={LAND[season].sky1} />
-        <header className="relative -mx-4 -mt-4 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
+        <header className="relative -mx-4 -mt-4 md:max-lg:-mx-6 flex shrink-0 flex-col sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
           {/* C257 (Peter 1 Dec 2026): the start card covered most of the scene. Phone: 40 px taller, mountains raised
               (his pick C), then tips lowered under the subtitle (paler snow was tried: it blended into the mountains). Computer: 85 px taller, mountains where they were (his pick A). Trees on the far hills
               in both, above the card. Same viewBox and sun, so SunPull fits both. */}
@@ -1282,14 +1282,14 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
           )}
           {/* Computer: the taller header (C257) had brought the sun down behind "Kam na výlet?"; it sits in the clear sky on the right there (Peter 1 Dec 2026). */}
           <SunPull season={season} width={440} height={300} sunX={HEADER_SUN_X} sunY={0.22} sunXLg={0.8} sunYLg={0.2} moveRef={columnRef} />
-          <nav aria-label={t("Hlavná navigácia")} className="relative flex items-center justify-between gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))]">
+          <nav aria-label={t("Hlavná navigácia")} className="relative flex items-center justify-between gap-3 px-4 md:max-lg:px-6 pt-[calc(1rem+env(safe-area-inset-top))]">
             <LangLink href="/" aria-label="Túruj" className="block">
               {/* Name only: the seasonal mark blends into the header scene. The hero sky is light in both themes, so dark ink always. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/turuj-wordmark.svg" alt="Túruj" width={61} height={26} className="h-[26px] w-auto" />
             </LangLink>
           </nav>
-          <div className="relative flex flex-col gap-2 px-4 pt-6 pb-[104px] text-[#14233b] lg:pb-[148px]">
+          <div className="relative flex flex-col gap-2 px-4 md:max-lg:px-6 pt-6 pb-[104px] text-[#14233b] lg:pb-[148px]">
             <h1 className="text-[2.15rem] leading-none font-extrabold tracking-tight">{t(HEADLINE)}</h1>
             {/* A slight shadow lifts the subtitle off the snowy peaks behind it; the big headline stays without (Peter 1 Dec 2026). */}
             <p className="max-w-[30ch] text-[15px] font-medium [text-shadow:0_1px_2px_rgba(20,35,59,.18),0_2px_10px_rgba(20,35,59,.22)]">{t("Výlety, z ktorých budete späť za svetla.")}</p>
@@ -1313,7 +1313,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
         {startReady && !start && <StartReminder />}
 
         {/* Search, filters and Mapa / Zoznam stay on top while the map fills the screen. */}
-        <div ref={searchRowRef} className="sticky top-[calc(var(--topbar,0px)+var(--startbar,0px))] z-20 -mx-4 px-4 py-2 lg:static lg:mx-0 lg:p-0">
+        <div ref={searchRowRef} className="sticky top-[calc(var(--topbar,0px)+var(--startbar,0px))] z-20 -mx-4 px-4 py-2 md:max-lg:-mx-6 md:max-lg:px-6 lg:static lg:mx-0 lg:p-0">
           {tools}
         </div>
 
@@ -1528,7 +1528,7 @@ function StartReminder() {
       style={{ transform: away ? "translateY(var(--topbar, 0px))" : "translateY(-110%)", opacity: away ? 1 : 0, transitionTimingFunction: "var(--dock-ease, ease)" }}
       className="pointer-events-none fixed inset-x-0 top-0 z-30 px-3 pt-2 pb-1 transition-[transform,opacity] duration-[280ms] will-change-transform motion-reduce:transition-none lg:hidden"
     >
-      <div className="pointer-events-auto mx-auto flex max-w-[640px] items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 shadow-[var(--shadow-float)] md:max-w-[760px]">
+      <div className="pointer-events-auto mx-auto flex max-w-[640px] items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 shadow-[var(--shadow-float)] md:max-w-none">
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block text-[11.5px] text-[var(--muted)]">{t("Vyrážate z")}</span>
           <strong className="block truncate text-sm text-[var(--accent)]">{t("nevybraté")}</strong>

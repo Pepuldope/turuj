@@ -8,3 +8,5 @@
 export const WIDE_QUERY = "(min-width: 1024px) and (orientation: landscape), (min-width: 1024px) and (pointer: fine)";
 /** Exactly the screens WIDE_QUERY leaves out. */
 export const NARROW_QUERY = "(max-width: 1023.98px), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: none)";
+/** A tablet-wide screen (upright iPad included): the phone layout runs full width there, so photos need the bigger size. */
+export const TABLET_QUERY = "(min-width: 700px)";

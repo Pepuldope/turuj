@@ -67,7 +67,7 @@ export async function hubMetadata(path: string) {
 /** One row of photo tiles: a sideways rail on phones, five across from 1024 px (as on town pages). */
 const RAIL =
   "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] " +
-  "lg:mx-0 lg:grid lg:snap-none lg:grid-cols-5 lg:gap-x-4 lg:gap-y-5 lg:overflow-visible lg:px-0 lg:pb-0";
+  "md:max-lg:-mx-6 md:max-lg:scroll-px-6 md:max-lg:px-6 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-5 lg:gap-x-4 lg:gap-y-5 lg:overflow-visible lg:px-0 lg:pb-0";
 const PER_ROW = 10;
 /** The best-known row on a region page: the place most people come for, before the rows by kind. */
 const chip = "rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-sm font-semibold !no-underline !text-[var(--foreground)] hover:border-[var(--accent)]";
@@ -201,7 +201,7 @@ export async function HubView({ path }: { path: string }) {
   const kindsShown = [...new Set(h.trips.map((t) => t.destination.kind))];
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 lg:max-w-4xl lg:gap-8 lg:px-6">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 md:max-lg:max-w-none md:max-lg:px-6 lg:max-w-4xl lg:gap-8 lg:px-6">
       <JsonLd
         data={{
           "@context": "https://schema.org",
