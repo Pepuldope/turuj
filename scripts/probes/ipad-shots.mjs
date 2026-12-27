@@ -2,7 +2,7 @@
 // Run by scripts/probes/ipad-shots.sh on the probe runner (full network for map tiles). Output: probe-out/ipad/*.png
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
-const BASE = "http://127.0.0.1:3999";
+const BASE = "http://localhost:3999";
 const OUT = "probe-out/ipad";
 mkdirSync(OUT, { recursive: true });
 const ZV = { lat: 48.5762, lon: 19.1371, label: "Zvolen" };
@@ -36,11 +36,7 @@ async function shot(name, path, act) {
 await shot("1-home", "/");
 await shot("2-trip", "/trasa/sitno");
 await shot("3-trail", "/ulozene?na-trase=sitno", async (p) => p.waitForTimeout(4000));
-await shot("4-map", "/", async (p) => {
-  const m = p.locator(".maplibregl-map").first();
-  if (await m.count()) { await m.scrollIntoViewIfNeeded(); await p.evaluate(() => window.scrollBy(0, -260)); await p.waitForTimeout(5000); }
-});
+await shot("4-town", "/vylety-z/zvolen");
 await shot("5-route", "/trasa/sitno#krok-1", async (p) => p.waitForTimeout(3000));
 await shot("6-kedy", "/trasa/sitno#krok-4", async (p) => p.waitForTimeout(3000));
-await shot("5b-saved", "/ulozene");
 await b.close();
