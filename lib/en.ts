@@ -1814,4 +1814,16 @@ export const EN: Record<string, string> = {
   "o 19:00 počasie a kedy vyraziť": "at 19:00: the weather and when to leave",
   "Zmenili ste plány?": "Change of plans?",
   "Odstrániť z Mojich výletov": "Remove from My trips",
+  // /nastavenia and the menu's language toggle (27 Dec 2026)
+  "Nastavenia": "Settings",
+  "Jazyk": "Language",
+  "Jazyk zmeníte priamo v menu. Tu je to, čo meníte zriedka.": "Change the language right in the menu. Here is what you change rarely.",
+  "Pripomienky": "Reminders",
+  "Zapínate ich pri uloženom výlete v Mojich výletoch": "Turn them on for a saved trip in My trips",
+  "Údaje v tomto zariadení": "Data on this device",
+  "Nepočítať toto zariadenie v návštevách": "Don't count this device in visits",
+  "Vymaže uložené výlety, štart a ďalšie nastavenia v tomto zariadení. Výlety uložené v účte zostanú.": "This deletes saved trips, your start and other settings on this device. Trips saved in your account stay.",
+  "Vymazať": "Delete",
+  "Nechať tak": "Keep it",
+  "Vymazať všetko z tohto zariadenia": "Delete everything from this device",
 };

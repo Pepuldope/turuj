@@ -405,7 +405,7 @@ const CHECKS = [
     said: "15 Nov 2026 (C164): every page in English too, \"so I don't have to do anything later\".",
     title: "Every page has a working /en twin with lang=\"en\"",
     async run() {
-      const paths = ["/", "/ako-to-funguje", "/aplikacia", "/caste-otazky", "/nahlasit-chybu", "/napiste-nam", "/o-nas", "/podmienky", "/poslat-fotku", "/pristupnost", "/statistiky", "/sukromie", "/ulozene", "/uzavery", "/zdroje", `/trasa/${TRIP}`, `/trasa/${TRIP}/cesty`, `/vylety-z/${TOWN}`];
+      const paths = ["/", "/ako-to-funguje", "/aplikacia", "/caste-otazky", "/nahlasit-chybu", "/napiste-nam", "/o-nas", "/podmienky", "/poslat-fotku", "/pristupnost", "/statistiky", "/sukromie", "/ulozene", "/nastavenia", "/uzavery", "/zdroje", `/trasa/${TRIP}`, `/trasa/${TRIP}/cesty`, `/vylety-z/${TOWN}`];
       const ctx = await browser.newContext();
       const bad = [];
       for (const p of paths) {
