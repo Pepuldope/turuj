@@ -1,0 +1,107 @@
+Xcode 26.3
+Build version 17C529
+simulator 84580152-07FE-46A4-9F6A-F9B165C1FE69
+SwiftCompile normal x86_64 Compiling\ PushToken.swift,\ Reminders.swift,\ SpikeHarness.swift,\ Track.swift /Users/runner/work/turuj/turuj/ios/Turuj/PushToken.swift /Users/runner/work/turuj/turuj/ios/Turuj/Reminders.swift /Users/runner/work/turuj/turuj/ios/Turuj/SpikeHarness.swift /Users/runner/work/turuj/turuj/ios/Turuj/Track.swift (in target 'Turuj' from project 'Turuj')
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/Turuj/Reminders.swift (in target 'Turuj' from project 'Turuj')
+SwiftDriverJobDiscovery normal x86_64 Compiling PushToken.swift, Reminders.swift, SpikeHarness.swift, Track.swift (in target 'Turuj' from project 'Turuj')
+SwiftCompile normal x86_64 Compiling\ NextTripsTests.swift,\ RemindersTests.swift /Users/runner/work/turuj/turuj/ios/TurujTests/NextTripsTests.swift /Users/runner/work/turuj/turuj/ios/TurujTests/RemindersTests.swift (in target 'TurujTests' from project 'Turuj')
+SwiftCompile normal x86_64 /Users/runner/work/turuj/turuj/ios/TurujTests/RemindersTests.swift (in target 'TurujTests' from project 'Turuj')
+SwiftDriverJobDiscovery normal x86_64 Compiling NextTripsTests.swift, RemindersTests.swift (in target 'TurujTests' from project 'Turuj')
+Test Case '-[TurujTests.AppSignInTests testChallengeIsPkceS256]' passed (0.009 seconds).
+Test Case '-[TurujTests.AppSignInTests testNonceHashIsHexSha256]' passed (0.009 seconds).
+Test Case '-[TurujTests.AppSignInTests testSignInIsAFeature]' passed (0.003 seconds).
+Test Case '-[TurujTests.AppSignInTests testVerifierFitsTheServer]' passed (0.013 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.033 (0.083) seconds
+Test Case '-[TurujTests.HealthTests testALeftoverPieceIsKept]' passed (0.003 seconds).
+Test Case '-[TurujTests.HealthTests testNoPlanForAWalkStillRunningOrTooShort]' passed (0.005 seconds).
+Test Case '-[TurujTests.HealthTests testPlanSpansTheTapsAndCarriesTheClimb]' passed (0.036 seconds).
+Test Case '-[TurujTests.HealthTests testSlicesAddUpToTheWalksLength]' passed (0.003 seconds).
+Test Case '-[TurujTests.HealthTests testSlicesAreAboutAMinuteAndDoNotOverlap]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.049 (0.081) seconds
+Test Case '-[TurujTests.NextTripsTests testAppLinkOpensOnlyOurPages]' passed (0.003 seconds).
+Test Case '-[TurujTests.NextTripsTests testDayPhraseForTheSentence]' passed (0.022 seconds).
+Test Case '-[TurujTests.NextTripsTests testDaysCountInSlovakiaWhateverThePhonesZone]' passed (1.020 seconds).
+Test Case '-[TurujTests.NextTripsTests testDayWords]' passed (0.003 seconds).
+Test Case '-[TurujTests.NextTripsTests testDropsTripsThatPointOffOurSite]' passed (0.003 seconds).
+Test Case '-[TurujTests.NextTripsTests testMidnightsAreSlovakMidnights]' passed (0.003 seconds).
+Test Case '-[TurujTests.NextTripsTests testReadsWhatThePageSends]' passed (0.003 seconds).
+Test Case '-[TurujTests.NextTripsTests testRefusesSomethingElse]' passed (0.006 seconds).
+Test Case '-[TurujTests.NextTripsTests testShowsTheTripAllItsDayThenTheNextOne]' passed (0.003 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1.064 (1.076) seconds
+Test Case '-[TurujTests.PushTokenTests testHex]' passed (0.003 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'RemindersTests' started at 2026-12-27 09:50:54.053.
+Test Case '-[TurujTests.RemindersTests testEveningReminderWaitsForFocus]' started.
+Test Case '-[TurujTests.RemindersTests testEveningReminderWaitsForFocus]' passed (0.002 seconds).
+Test Case '-[TurujTests.RemindersTests testWalkRemindersAreUrgent]' started.
+Test Case '-[TurujTests.RemindersTests testWalkRemindersAreUrgent]' passed (0.003 seconds).
+Test Suite 'RemindersTests' passed at 2026-12-27 09:50:54.063.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.005 (0.010) seconds
+Test Case '-[TurujTests.TrackStoreTests testAnIdFromThePageCannotLeaveTheFolder]' passed (0.003 seconds).
+Test Case '-[TurujTests.TrackStoreTests testAWalkLeftOpenIsClosedAtItsLastPoint]' passed (0.030 seconds).
+Test Case '-[TurujTests.TrackStoreTests testGpxFileIsWrittenForARecordedWalk]' passed (0.014 seconds).
+Test Case '-[TurujTests.TrackStoreTests testListIsNewestFirstAndDeleteRemovesBothFiles]' passed (0.009 seconds).
+Test Case '-[TurujTests.TrackStoreTests testPointsAreAppendedAndReadBack]' passed (0.006 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.063 (0.069) seconds
+Test Case '-[TurujTests.TrackTests testAFixOlderThanTheLastOneIsDropped]' passed (2.129 seconds).
+Test Case '-[TurujTests.TrackTests testAscentIgnoresWobbleAndCountsRealClimb]' passed (0.003 seconds).
+Test Case '-[TurujTests.TrackTests testDistanceOfOneThousandthOfADegreeNorth]' passed (0.002 seconds).
+Test Case '-[TurujTests.TrackTests testGpxFileName]' passed (0.005 seconds).
+Test Case '-[TurujTests.TrackTests testGpxHasEveryPointTimeAndEscapedName]' passed (0.008 seconds).
+Test Case '-[TurujTests.TrackTests testPointLineRoundTrip]' passed (0.094 seconds).
+Test Case '-[TurujTests.TrackTests testRoughFixIsDropped]' passed (0.002 seconds).
+Test Case '-[TurujTests.TrackTests testStandingStillAddsNoPoints]' passed (0.002 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 2.245 (2.255) seconds
+Test Case '-[TurujTests.WalkGuideTests testFollowsTheWayBackAfterTheGoal]' passed (0.033 seconds).
+Test Case '-[TurujTests.WalkGuideTests testNextMarkingAndStopsOnTheWayUp]' passed (0.008 seconds).
+Test Case '-[TurujTests.WalkGuideTests testOffTheRoute]' passed (0.008 seconds).
+Test Case '-[TurujTests.WalkGuideTests testOnlyNoticeableChangesAreShownAtOnce]' passed (0.002 seconds).
+Test Case '-[TurujTests.WalkGuideTests testRefusesAPlanItCannotUse]' passed (0.002 seconds).
+Test Case '-[TurujTests.WalkGuideTests testRoundsDistancesTheWayTheyAreShown]' passed (0.003 seconds).
+Test Case '-[TurujTests.WalkGuideTests testTurningBackEarly]' passed (0.009 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.066 (0.074) seconds
+	 Executed 41 tests, with 0 failures (0 unexpected) in 3.529 (3.658) seconds
+	 Executed 41 tests, with 0 failures (0 unexpected) in 3.529 (3.663) seconds
+** TEST SUCCEEDED **
+--- last lines
+Test Case '-[TurujTests.TrackTests testPointLineRoundTrip]' passed (0.094 seconds).
+Test Case '-[TurujTests.TrackTests testRoughFixIsDropped]' started.
+Test Case '-[TurujTests.TrackTests testRoughFixIsDropped]' passed (0.002 seconds).
+Test Case '-[TurujTests.TrackTests testStandingStillAddsNoPoints]' started.
+Test Case '-[TurujTests.TrackTests testStandingStillAddsNoPoints]' passed (0.002 seconds).
+Test Suite 'TrackTests' passed at 2026-12-27 09:50:56.388.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 2.245 (2.255) seconds
+Test Suite 'WalkGuideTests' started at 2026-12-27 09:50:56.389.
+Test Case '-[TurujTests.WalkGuideTests testFollowsTheWayBackAfterTheGoal]' started.
+Test Case '-[TurujTests.WalkGuideTests testFollowsTheWayBackAfterTheGoal]' passed (0.033 seconds).
+Test Case '-[TurujTests.WalkGuideTests testNextMarkingAndStopsOnTheWayUp]' started.
+Test Case '-[TurujTests.WalkGuideTests testNextMarkingAndStopsOnTheWayUp]' passed (0.008 seconds).
+Test Case '-[TurujTests.WalkGuideTests testOffTheRoute]' started.
+Test Case '-[TurujTests.WalkGuideTests testOffTheRoute]' passed (0.008 seconds).
+Test Case '-[TurujTests.WalkGuideTests testOnlyNoticeableChangesAreShownAtOnce]' started.
+Test Case '-[TurujTests.WalkGuideTests testOnlyNoticeableChangesAreShownAtOnce]' passed (0.002 seconds).
+Test Case '-[TurujTests.WalkGuideTests testRefusesAPlanItCannotUse]' started.
+Test Case '-[TurujTests.WalkGuideTests testRefusesAPlanItCannotUse]' passed (0.002 seconds).
+Test Case '-[TurujTests.WalkGuideTests testRoundsDistancesTheWayTheyAreShown]' started.
+Test Case '-[TurujTests.WalkGuideTests testRoundsDistancesTheWayTheyAreShown]' passed (0.003 seconds).
+Test Case '-[TurujTests.WalkGuideTests testTurningBackEarly]' started.
+Test Case '-[TurujTests.WalkGuideTests testTurningBackEarly]' passed (0.009 seconds).
+Test Suite 'WalkGuideTests' passed at 2026-12-27 09:50:56.463.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.066 (0.074) seconds
+Test Suite 'TurujTests.xctest' passed at 2026-12-27 09:50:56.464.
+	 Executed 41 tests, with 0 failures (0 unexpected) in 3.529 (3.658) seconds
+Test Suite 'All tests' passed at 2026-12-27 09:50:56.465.
+	 Executed 41 tests, with 0 failures (0 unexpected) in 3.529 (3.663) seconds
+2026-12-27 09:50:56.470445+0000 Turuj[5807:22491] [ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-27 09:50:56.489596+0000 Turuj[5807:23221] [ResourceLoadStatistics] WebContent[5936] Unable to filter tracking query parameters (missing data)
+2026-12-27 09:50:57.959 xcodebuild[1655:8247] [MT] IDETestOperationsObserverDebug: 226.358 elapsed -- Testing started completed.
+2026-12-27 09:50:57.959 xcodebuild[1655:8247] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 09:50:57.959 xcodebuild[1655:8247] [MT] IDETestOperationsObserverDebug: 226.358 sec, +226.358 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/Turuj-aintiwezvlxwfmcbaqnghjtnlpad/Logs/Test/Test-Turuj-2026.12.27_09-46-10-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+exit 0
