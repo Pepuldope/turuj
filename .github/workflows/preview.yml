@@ -69,49 +69,9 @@ jobs:
         run: npx opennextjs-cloudflare build && node scripts/fast-pages.mjs
         env:
           WORKERS_CI_COMMIT_SHA: ${{ github.sha }}
-      # The checks below run on THIS machine, against the built Worker in `wrangler dev` (local, no Cloudflare account):
-      # 0 Cloudflare requests (27 Dec 2026). On workers.dev the device check alone was ~1,300 page loads per preview,
-      # counted against the same free 100k Workers requests a day as turuj.sk, and five previews in one morning set off
-      # Cloudflare's limit emails. They run before the trip files are pruned below, so the local copy still has them
-      # (its D1 is empty). Never point these checks at workers.dev or turuj.sk in a workflow.
+      # A copy of the trip files for the local checks after the upload (the step below drops them from the assets).
       - if: env.CF_READY == 'true'
-        id: local
-        run: |
-          npm ls playwright >/dev/null 2>&1 || npm i --no-save playwright
-          npx playwright install --with-deps chromium
-          nohup npx wrangler dev --port 8787 --ip 127.0.0.1 --show-interactive-dev-session=false > "$RUNNER_TEMP/wrangler-dev.log" 2>&1 &
-          for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:8787/ && break; sleep 2; done
-          if curl -sf -o /dev/null http://127.0.0.1:8787/; then echo "url=http://127.0.0.1:8787" >> "$GITHUB_OUTPUT"; else tail -40 "$RUNNER_TEMP/wrangler-dev.log"; echo "::warning::Local copy did not start: layout, regression and device checks skipped. See the log above."; fi
-        env:
-          WRANGLER_SEND_METRICS: "false"
-      # Layout check (Peter, 2026-10-27): 0/1/10/100 saved trips, long and short names, phone to
-      # computer sizes. Peter 10 Dec 2026 chose "warn only": a problem shows as a yellow warning and in the run
-      # summary instead of a failed run (which emails him). Threads read the summary before asking to merge.
-      # Report and screenshots: "layout-check" download.
-      - if: env.CF_READY == 'true' && steps.local.outputs.url != ''
-        run: |
-          node scripts/layout-check.mjs "${{ steps.local.outputs.url }}" || echo "::warning::Layout check found problems: read the run summary"
-      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
-        run: cat layout-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
-      # Regression check (Peter, 23 Dec 2026): his past bug reports (docs/regressions.md) tried again.
-      # Warn only like the layout check: a miss is a yellow warning + the table in the summary, never a failed run.
-      # Threads fix every red row before showing Peter the preview.
-      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
-        run: |
-          node scripts/regression-check.mjs "${{ steps.local.outputs.url }}" || echo "::warning::Regression check: a problem Peter reported before is back. Read the run summary"
-      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
-        run: cat regression-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
-      # Device check (Peter, 26 Dec 2026): every page on the screens people use (scripts/devices.mjs: phones, the
-      # iPhone app with its clock and home bar, foldables, iPads both ways round, laptops, monitors). Looks for what
-      # the custom route page got wrong on phones on 24 Dec: bars off the screen, cut-off tops, the next-step button
-      # only at the end, things you can't scroll to or that sit under something. Warn only, like the checks above.
-      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
-        run: |
-          node scripts/device-check.mjs "${{ steps.local.outputs.url }}" --jobs=4 || echo "::warning::Device check: something is hidden or cut off on some screen. Read the run summary"
-      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
-        run: cat device-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
-      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
-        run: pkill -f "wrangler dev" || true
+        run: cp -a .open-next/assets/data/trips "$RUNNER_TEMP/trips"
       # Trip files are served from D1 (lib/tripJson.ts), not as static assets: Cloudflare's free plan allows
       # 20,000 files per deploy (C198). Dropped only when D1 holds them; if that can't be confirmed the
       # files stay (the budget check below then fails the deploy if there are too many). To undo: delete this step.
@@ -148,6 +108,51 @@ jobs:
           WORKERS_CI_COMMIT_SHA: ${{ github.sha }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # The checks below run on THIS machine, against the built Worker in `wrangler dev` (local, no Cloudflare account):
+      # 0 Cloudflare requests (27 Dec 2026). On workers.dev the device check alone was ~1,300 page loads per preview,
+      # counted against the same free 100k Workers requests a day as turuj.sk, and five previews in one morning set off
+      # Cloudflare's limit emails. They run after the upload, so the preview link comes as fast as before; the trip
+      # files pruned before the upload are put back from the copy kept above (the local copy's D1 is empty).
+      # Never point these checks at workers.dev or turuj.sk in a workflow.
+      - if: always() && env.CF_READY == 'true'
+        id: local
+        run: |
+          [ -d "$RUNNER_TEMP/trips" ] && cp -a "$RUNNER_TEMP/trips/." .open-next/assets/data/trips/
+          npm ls playwright >/dev/null 2>&1 || npm i --no-save playwright
+          npx playwright install --with-deps chromium
+          nohup npx wrangler dev --port 8787 --ip 127.0.0.1 --show-interactive-dev-session=false > "$RUNNER_TEMP/wrangler-dev.log" 2>&1 &
+          for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:8787/ && break; sleep 2; done
+          if curl -sf -o /dev/null http://127.0.0.1:8787/; then echo "url=http://127.0.0.1:8787" >> "$GITHUB_OUTPUT"; else tail -40 "$RUNNER_TEMP/wrangler-dev.log"; echo "::warning::Local copy did not start: layout, regression and device checks skipped. See the log above."; fi
+        env:
+          WRANGLER_SEND_METRICS: "false"
+      # Layout check (Peter, 2026-10-27): 0/1/10/100 saved trips, long and short names, phone to
+      # computer sizes. Peter 10 Dec 2026 chose "warn only": a problem shows as a yellow warning and in the run
+      # summary instead of a failed run (which emails him). Threads read the summary before asking to merge.
+      # Report and screenshots: "layout-check" download.
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+        run: |
+          node scripts/layout-check.mjs "${{ steps.local.outputs.url }}" || echo "::warning::Layout check found problems: read the run summary"
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+        run: cat layout-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      # Regression check (Peter, 23 Dec 2026): his past bug reports (docs/regressions.md) tried again.
+      # Warn only like the layout check: a miss is a yellow warning + the table in the summary, never a failed run.
+      # Threads fix every red row before showing Peter the preview.
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+        run: |
+          node scripts/regression-check.mjs "${{ steps.local.outputs.url }}" || echo "::warning::Regression check: a problem Peter reported before is back. Read the run summary"
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+        run: cat regression-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      # Device check (Peter, 26 Dec 2026): every page on the screens people use (scripts/devices.mjs: phones, the
+      # iPhone app with its clock and home bar, foldables, iPads both ways round, laptops, monitors). Looks for what
+      # the custom route page got wrong on phones on 24 Dec: bars off the screen, cut-off tops, the next-step button
+      # only at the end, things you can't scroll to or that sit under something. Warn only, like the checks above.
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+        run: |
+          node scripts/device-check.mjs "${{ steps.local.outputs.url }}" --jobs=4 || echo "::warning::Device check: something is hidden or cut off on some screen. Read the run summary"
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+        run: cat device-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+        run: pkill -f "wrangler dev" || true
       - if: always() && env.CF_READY == 'true'
         uses: actions/upload-artifact@v7
         with:
