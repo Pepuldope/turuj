@@ -146,10 +146,23 @@ jobs:
       # iPhone app with its clock and home bar, foldables, iPads both ways round, laptops, monitors). Looks for what
       # the custom route page got wrong on phones on 24 Dec: bars off the screen, cut-off tops, the next-step button
       # only at the end, things you can't scroll to or that sit under something. Warn only, like the checks above.
+      # How much (27 Dec 2026): only docs or workflows changed -> skipped; only trip data (longer names and texts can
+      # still break a layout) -> the 8 core screens; anything else, or when the change can't be worked out -> all 37.
       - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+        id: devscope
         run: |
-          node scripts/device-check.mjs "${{ steps.local.outputs.url }}" --jobs=4 || echo "::warning::Device check: something is hidden or cut off on some screen. Read the run summary"
-      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
+          scope=all
+          if git fetch -q --depth=1 origin main && files="$(git diff --name-only FETCH_HEAD HEAD)" && [ -n "$files" ]; then
+            if ! echo "$files" | grep -qvE '^(docs/|\.github/|\.githooks/|\.claude/|ios/)|\.md$'; then scope=skip
+            elif ! echo "$files" | grep -qvE '^(public/data/|data/|pipeline/|trips/)'; then scope=core; fi
+          fi
+          echo "Device check: $scope ($(echo "$files" | grep -c . || true) files changed against main)"
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          [ "$scope" = skip ] && echo "Device check skipped: this push changes only docs or workflows." >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != '' && steps.devscope.outputs.scope != 'skip'
+        run: |
+          node scripts/device-check.mjs "${{ steps.local.outputs.url }}" --jobs=4 ${{ steps.devscope.outputs.scope == 'core' && '--core' || '' }} || echo "::warning::Device check: something is hidden or cut off on some screen. Read the run summary"
+      - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != '' && steps.devscope.outputs.scope != 'skip'
         run: cat device-check/report.md >> "$GITHUB_STEP_SUMMARY" || true
       - if: always() && env.CF_READY == 'true' && steps.local.outputs.url != ''
         run: pkill -f "wrangler dev" || true
