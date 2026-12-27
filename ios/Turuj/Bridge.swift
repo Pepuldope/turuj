@@ -11,7 +11,8 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// Bump when a command is added, so the site can tell what an older app can't do.
     /// 2: "widget.set" (the Home Screen widget with the next saved trip).
     /// 3: "track.start" takes the walk's plan for the Live Activity, and "live.turned".
-    /// 5: "push.token" (forecast-got-worse alerts by Apple push; 4 is sign-in).
+    /// 4: "signin.apple" and "signin.google" (AppSignIn.swift).
+    /// 5: "push.token" (forecast-got-worse alerts by Apple push).
     static let api = 5
     /// Walk recording (background GPS). Off in 1.0; on for everyone from 1.1 (Peter 26 Dec 2026, without a test walk).
     /// Switching it off again means taking "location" out of UIBackgroundModes in Info.plist too (App Review 2.5.4).
@@ -34,6 +35,9 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// Saving a finished walk to Apple Health (HealthExport). Off until the HealthKit capability is on for sk.turuj.ios in
     /// Webikon's account and the HealthKit keys are in Turuj.entitlements (ios/HEALTH.md). Needs recording, so it is off while that is.
     static let healthOn = false
+    /// Sign in with Apple and Google (AppSignIn.swift, plan C301). Needs the "Sign in with Apple" capability on sk.turuj.ios
+    /// in Webikon's Apple account: com.apple.developer.applesignin in Turuj.entitlements makes signing fail without it.
+    static let signInOn = true
     /// Forecast-got-worse alerts for saved trips (C314): the page hands the server the plan with this app's push token
     /// ("push.token"). Needs Push Notifications on sk.turuj.ios and aps-environment in Turuj.entitlements; the site
     /// sends nothing until its APNS_KEY secret is set.
@@ -44,6 +48,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         if recordingOn { out.append("track") }
         if recordingOn && liveActivityOn { out.append("liveActivity") }
         if recordingOn && healthOn { out.append("health") }
+        if signInOn { out.append("signin") }
         if weatherAlertsOn { out.append("weatherAlerts") }
         return out
     }
@@ -99,6 +104,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
 
         if (cmd.hasPrefix("track.") || cmd.hasPrefix("live.")) && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
         if cmd.hasPrefix("health.") && !(Self.recordingOn && Self.healthOn) { return replyHandler(nil, "health is off in this version") }
+        if cmd.hasPrefix("signin.") && !Self.signInOn { return replyHandler(nil, "sign-in is off in this version") }
 
         switch cmd {
         case "info":
@@ -149,6 +155,14 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             guard let meta = recorder.store.meta(id) else { return replyHandler(["state": "empty"], nil) }
             if meta.id == recorder.status["id"] as? String { return replyHandler(["state": "running"], nil) }
             health.save(meta: meta, points: recorder.store.points(id)) { replyHandler(["state": $0], nil) }
+
+        // Signing in with Apple or Google: the page posts the answer to turuj.sk itself (lib/account.ts).
+        case "signin.apple":
+            guard let controller else { return replyHandler(nil, "no window") }
+            AppSignIn.shared.apple(nonce: text("nonce"), over: controller) { replyHandler($0, nil) }
+        case "signin.google":
+            guard let controller else { return replyHandler(nil, "no window") }
+            AppSignIn.shared.google(over: controller) { replyHandler($0, nil) }
 
         // Reminders planned on the phone.
         case "reminders.set":

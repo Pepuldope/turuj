@@ -8,6 +8,11 @@
 	<array>
 		<string>group.sk.turuj.ios</string>
 	</array>
+	<!-- Sign in with Apple (AppSignIn.swift). Turned on for sk.turuj.ios in Webikon's Apple account first, or signing fails. -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
 	<!-- "Time to turn back" and "sunset is close" come through Focus (ios/Turuj/Reminders.swift). Needs the
 	     "Time Sensitive Notifications" capability ticked on sk.turuj.ios in the Apple developer account. -->
 	<key>com.apple.developer.usernotifications.time-sensitive</key>
