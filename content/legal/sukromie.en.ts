@@ -42,7 +42,7 @@ export const PRIVACY_EN = [
   "",
   "- **Cloudflare** (Cloudflare, Inc., USA): hosting, database, technical logs, forwarding of email from info@turuj.sk, Cloudflare Web Analytics statistics.",
   "- **Umami** (Umami Software, Inc., USA): visit statistics.",
-  "- **Resend** (USA): sends the emails with the sign-in code.",
+  "- **Resend** (USA): sends the emails with the code that confirms your email.",
   "- **Google**: Google sign-in (for it Google is a separate controller and follows its own rules), the Gmail inbox that emails from info@turuj.sk arrive in, and the forms for testing (Google Forms).",
   "- **Apple**: Sign in with Apple in the iPhone app (for it Apple is a separate controller). If you choose to hide your email, Apple gives us a stand-in address that forwards mail to you.",
   "- **Browser notification services** (Google, Apple, Mozilla, Microsoft, depending on your browser): they deliver the reminder. The text is encrypted, so they see only the address of the device and the time.",
