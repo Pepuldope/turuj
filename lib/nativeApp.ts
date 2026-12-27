@@ -38,6 +38,27 @@ export function canLiveActivity(app: NativeApp | null): boolean {
   return canRecord(app) && !!app?.features?.includes("liveActivity");
 }
 
+/**
+ * Whether this app build can get forecast-got-worse alerts by Apple push (app 1.2 on, C314). The page then hands the
+ * server the plan's watch with the app's push token (lib/eveNative.ts); the evening reminder itself stays on the phone.
+ */
+export function canWeatherAlerts(app: NativeApp | null): boolean {
+  return !!app?.features?.includes("weatherAlerts");
+}
+
+/** The app's Apple push token, or null (notifications off, no signal, an older app). */
+export async function nativePushToken(): Promise<{ apns: string; env: "production" | "sandbox" } | null> {
+  const app = nativeApp();
+  if (!canWeatherAlerts(app)) return null;
+  try {
+    const got = (await app!.call("push.token")) as { token?: unknown; env?: unknown } | null;
+    if (typeof got?.token !== "string" || !/^[0-9a-f]{64,200}$/.test(got.token)) return null;
+    return { apns: got.token, env: got.env === "sandbox" ? "sandbox" : "production" };
+  } catch {
+    return null;
+  }
+}
+
 /** The app once the page knows it runs inside it; null on the server, in a browser, and for the first render. */
 export function useNativeApp(): NativeApp | null {
   const [app, setApp] = useState<NativeApp | null>(null);

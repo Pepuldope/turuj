@@ -10,11 +10,22 @@ import type { PushSub, VapidKeys } from "@/lib/webPush";
 import { EVE_MAX_AHEAD_MS, eveMessage } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
 import { fetchForecast } from "@/lib/met";
+import { apnsEndpoint, isApnsSub, sendApns } from "@/lib/apns";
+import type { ApnsConfig, ApnsSub } from "@/lib/apns";
+import { checkWatch, newWatch, parseWatch } from "@/lib/weatherWatch";
 
 export type ReminderKind = "turn" | "sunset";
 export const REMINDER_KINDS: readonly ReminderKind[] = ["turn", "sunset"];
 /** The evening before the trip (lib/eve.ts): planned and cancelled on its own, apart from the walk's two. */
 const EVE = "eve";
+/** The forecast watch of a plan with the evening reminder on (lib/weatherWatch.ts): `at` is its next check. */
+const WX = "wx";
+/** A watch check the cron missed is still worth doing a few hours late. */
+const WX_STALE_MS = 6 * 3600_000;
+/** Watch checks one run makes at most: each parses a forecast, and the run has 10 ms of CPU. */
+export const MAX_WATCH_PER_RUN = 8;
+/** A weather alert that did not go out is tried again this much later. */
+const RETRY_MS = 20 * 60_000;
 /** How long before sunset the sunset reminder comes. */
 export const SUNSET_LEAD_MIN = 45;
 /** A reminder further ahead than this is not about today's walk. */
@@ -79,6 +90,8 @@ export interface Message {
   url: string;
   /** Same tag: a newer one replaces the older on the phone instead of stacking. */
   tag: string;
+  /** Comes through Focus on iPhone (Apple push only; the app's own reminders decide on the phone). */
+  urgent?: boolean;
 }
 
 /** The texts, written here and not by the page, so a reminder always reads the same. */
@@ -156,13 +169,39 @@ export async function planEve(db: D1Like, sub: PushSub, job: EveJob, at: number,
     .prepare(`INSERT OR REPLACE INTO push_plan (endpoint, slug, kind, at, sub, message) VALUES (?, ?, ?, ?, ?, ?)`)
     .bind(sub.endpoint, job.slug, EVE, at, JSON.stringify(sub), JSON.stringify(job))
     .run();
+  await planWatch(db, sub, job, now);
   return true;
 }
 
 export async function cancelEve(db: D1Like, endpoint: string, slug: string) {
   await ensure(db);
-  await db.prepare(`DELETE FROM push_plan WHERE endpoint = ? AND slug = ? AND kind = ?`).bind(endpoint, slug, EVE).run();
+  await db.prepare(`DELETE FROM push_plan WHERE endpoint = ? AND slug = ? AND kind IN (?, ?)`).bind(endpoint, slug, EVE, WX).run();
 }
+
+/**
+ * Watches the forecast for a plan (lib/weatherWatch.ts). For the web it comes with the evening reminder; the iPhone
+ * app plans that reminder on the phone and asks for the watch alone, with its Apple push token.
+ */
+export async function planWatch(db: D1Like, sub: PushSub | ApnsSub, job: EveJob, now = Date.now()): Promise<boolean> {
+  await ensure(db);
+  const endpoint = endpointOf(sub);
+  await db.prepare(`DELETE FROM push_plan WHERE endpoint = ? AND slug = ? AND kind = ?`).bind(endpoint, job.slug, WX).run();
+  const w = newWatch(job, now);
+  if (!w || job.from > now + EVE_MAX_AHEAD_MS + 24 * 3600_000) return false;
+  if (await phoneFull(db, endpoint, job.slug)) return false;
+  await db
+    .prepare(`INSERT OR REPLACE INTO push_plan (endpoint, slug, kind, at, sub, message) VALUES (?, ?, ?, ?, ?, ?)`)
+    .bind(endpoint, job.slug, WX, w.at, JSON.stringify(sub), JSON.stringify(w.watch))
+    .run();
+  return true;
+}
+
+export async function cancelWatch(db: D1Like, endpoint: string, slug: string) {
+  await ensure(db);
+  await db.prepare(`DELETE FROM push_plan WHERE endpoint = ? AND slug = ? AND kind = ?`).bind(endpoint, slug, WX).run();
+}
+
+export const endpointOf = (sub: PushSub | ApnsSub) => (isApnsSub(sub) ? apnsEndpoint(sub) : sub.endpoint);
 
 /** MET asks places at 2 decimals (~1 km, like /api/weather): nearby trips share one cached answer. */
 export async function eveText(job: EveJob): Promise<string> {
@@ -180,18 +219,18 @@ interface Row {
 }
 
 /** "Turn back" first, then the sunset one, then the evening before: a queue never pushes the urgent ones out (A18). */
-const KIND_ORDER = `CASE kind WHEN 'turn' THEN 0 WHEN 'sunset' THEN 1 ELSE 2 END`;
+const KIND_ORDER = `CASE kind WHEN 'turn' THEN 0 WHEN 'sunset' THEN 1 WHEN 'eve' THEN 2 ELSE 3 END`;
 
 /**
  * The cron's job: send what is due, forget what is stale or whose phone unsubscribed. Stale rows go in
  * one delete and due ones are claimed in one more (A17), so the run's calls go to the pushes; a send that
  * failed, or that the call budget did not reach, goes back in the table while it is still fresh.
  */
-export async function sendDue(db: D1Like, now = Date.now()): Promise<{ sent: number; dropped: number }> {
+export async function sendDue(db: D1Like, now = Date.now(), apns: ApnsConfig | null = null): Promise<{ sent: number; dropped: number }> {
   await ensure(db);
   const stale = await db
-    .prepare(`DELETE FROM push_plan WHERE (kind != ? AND at < ?) OR (kind = ? AND at < ?) RETURNING endpoint`)
-    .bind(EVE, now - STALE_MS, EVE, now - EVE_STALE_MS)
+    .prepare(`DELETE FROM push_plan WHERE (kind NOT IN (?, ?) AND at < ?) OR (kind = ? AND at < ?) OR (kind = ? AND at < ?) RETURNING endpoint`)
+    .bind(EVE, WX, now - STALE_MS, EVE, now - EVE_STALE_MS, WX, now - WX_STALE_MS)
     .all();
   const dropped0 = stale.results.length;
   // One batch: what a stopped run left goes back, then this run takes its share into push_sending.
@@ -215,17 +254,48 @@ export async function sendDue(db: D1Like, now = Date.now()): Promise<{ sent: num
   let calls = 0;
   const back: Row[] = [];
   const gone = new Set<string>();
+  let watched = 0;
   for (const r of rows) {
     if (gone.has(r.endpoint)) {
       dropped++;
       continue;
     }
-    const cost = r.kind === EVE ? 2 : 1;
-    if (calls + cost > CALLS_PER_RUN) {
+    const cost = r.kind === EVE || r.kind === WX ? 2 : 1;
+    if (calls + cost > CALLS_PER_RUN || (r.kind === WX && watched >= MAX_WATCH_PER_RUN)) {
       back.push(r);
       continue;
     }
     calls += cost;
+    if (r.kind === WX) {
+      watched++;
+      const w = parseWatch(r.message);
+      // An app's watch with no Apple key set (yet): nothing could be sent, so no forecast is asked either.
+      if (!w || w.job.from <= now || (!apns && isApnsSub(JSON.parse(r.sub)))) {
+        dropped++;
+        continue;
+      }
+      const job = w.job;
+      const forecast = await fetchForecast(job.lat.toFixed(2), job.lon.toFixed(2), "");
+      const step = checkWatch(w, forecast, now);
+      let watch = step.watch;
+      let next = step.next;
+      if (step.alert) {
+        const got = await deliver(r.sub, { ...step.alert, urgent: job.from - now <= 24 * 3600_000 }, keys, apns, db, now);
+        if (got === "ok") {
+          sent++;
+          console.log("[push] weather alert sent");
+        } else if (got === "gone") {
+          gone.add(r.endpoint);
+          continue;
+        } else {
+          // Not delivered: as if this check had not happened, try again at the next run.
+          watch = w;
+          next = now + RETRY_MS < job.from ? now + RETRY_MS : null;
+        }
+      }
+      if (next !== null) back.push({ ...r, at: next, message: JSON.stringify(watch) });
+      continue;
+    }
     let text = r.message;
     if (r.kind === EVE) {
       try {
@@ -235,7 +305,7 @@ export async function sendDue(db: D1Like, now = Date.now()): Promise<{ sent: num
         continue;
       }
     }
-    const got = await sendPush(JSON.parse(r.sub) as PushSub, text, keys, now);
+    const got = await deliver(r.sub, JSON.parse(text) as Message, keys, apns, db, now);
     if (got === "ok") {
       sent++;
       if (r.kind === EVE) console.log("[push] eve sent");
@@ -258,5 +328,14 @@ export async function sendDue(db: D1Like, now = Date.now()): Promise<{ sent: num
 }
 
 function kindRank(kind: string): number {
-  return kind === "turn" ? 0 : kind === "sunset" ? 1 : 2;
+  return kind === "turn" ? 0 : kind === "sunset" ? 1 : kind === EVE ? 2 : 3;
+}
+
+/** One message to one phone: web push, or Apple push for the iPhone app (nothing is sent there without its key). */
+async function deliver(subJson: string, m: Message, keys: VapidKeys, apns: ApnsConfig | null, db: D1Like, now: number): Promise<"ok" | "gone" | "failed"> {
+  const sub = JSON.parse(subJson) as PushSub | ApnsSub;
+  if (isApnsSub(sub)) return apns ? sendApns(sub, m, !!m.urgent, apns, db, now) : "failed";
+  // The web's notifications have no Focus level: only the text goes.
+  const web: Message = { title: m.title, body: m.body, url: m.url, tag: m.tag };
+  return sendPush(sub, JSON.stringify(web), keys, now);
 }

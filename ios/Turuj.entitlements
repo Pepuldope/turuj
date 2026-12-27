@@ -8,5 +8,13 @@
 	<array>
 		<string>group.sk.turuj.ios</string>
 	</array>
+	<!-- "Time to turn back" and "sunset is close" come through Focus (ios/Turuj/Reminders.swift). Needs the
+	     "Time Sensitive Notifications" capability ticked on sk.turuj.ios in the Apple developer account. -->
+	<key>com.apple.developer.usernotifications.time-sensitive</key>
+	<true/>
+	<!-- Forecast-got-worse alerts sent by the site's cron (lib/weatherWatch.ts, lib/apns.ts). Needs "Push
+	     Notifications" on sk.turuj.ios. App Store signing turns "development" into "production" by itself. -->
+	<key>aps-environment</key>
+	<string>development</string>
 </dict>
 </plist>
