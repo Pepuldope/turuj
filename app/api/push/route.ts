@@ -72,6 +72,8 @@ export async function POST(request: Request): Promise<Response> {
     if (!app || !slug) return Response.json({ error: "bad request" }, { status: 400 });
     // No Apple key on the server yet: say so, and the app keeps only its own reminders.
     if (!apnsConfig({ APNS_KEY: process.env.APNS_KEY, APNS_KEY_ID: process.env.APNS_KEY_ID })) return Response.json({ planned: false });
+    // The key is for Apple's production server only (TestFlight, App Store): a build run from Xcode gets no alerts.
+    if (app.env === "sandbox" && body.action === "watch") return Response.json({ planned: false });
     const db = await getDb();
     if (!db) return NO_DB();
     try {

@@ -2,6 +2,8 @@
 // The app's own reminders are planned on the phone (ios/Turuj/Reminders.swift) and never come through here.
 // Signed with a token key (.p8) from the Apple developer account Webikon holds for sk.turuj.ios: Cloudflare secrets
 // APNS_KEY (the file's text) and APNS_KEY_ID. Without them nothing is sent and the page plants no watch.
+// The key (27 Dec 2026, Key ID in APNS_KEY_ID) is limited to topic sk.turuj.ios on Apple's PRODUCTION server: TestFlight
+// and App Store builds. Builds run from Xcode have sandbox tokens and get no alerts (/api/push refuses their watch).
 // APNs speaks only HTTP/2: a deployed Worker's fetch gets there through Cloudflare's edge; `wrangler dev` can't.
 import type { D1Like } from "@/lib/d1";
 import type { Message } from "@/lib/pushPlan";
