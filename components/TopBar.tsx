@@ -332,31 +332,20 @@ function MenuList() {
           )}
         </LangLink>
       ))}
-      {/* The language as one tap (Peter's pick C, 27 Dec 2026): two links, kept for the next time the app opens (lib/langChoice.ts). */}
-      <div className="mt-1 border-t border-[var(--border)] px-1 pt-3">
-      <div role="group" aria-label={t("Jazyk")} className="grid grid-cols-2 gap-[3px] rounded-full bg-[var(--segment-bg)] p-[3px]">
-        {(["sk", "en"] as const).map((l) => {
-          const on = l === lang;
-          return (
-            <a
-              key={l}
-              href={on ? path : other}
-              hrefLang={l}
-              lang={l}
-              aria-current={on ? "true" : undefined}
-              onClick={(e) => {
-                if (on) return e.preventDefault();
-                rememberLang(l);
-              }}
-              className={`grid min-h-10 place-items-center rounded-full text-sm font-semibold ${on ? "bg-[var(--accent)] text-[var(--accent-contrast)]" : "text-[var(--foreground)] hover:bg-[var(--card-bg)]"}`}
-            >
-              {l === "sk" ? "Slovensky" : "English"}
-            </a>
-          );
-        })}
-      </div>
-      </div>
-      <LangLink href="/nastavenia" className={`${row} mt-1`}>
+      <a
+        href={other}
+        hrefLang={lang === "en" ? "sk" : "en"}
+        lang={lang === "en" ? "sk" : "en"}
+        // Kept for the next time the app opens (lib/langChoice.ts). Peter 27 Dec 2026: the one-tap row, not a toggle.
+        onClick={() => rememberLang(lang === "en" ? "sk" : "en")}
+        className={`${row} mt-1 border-t border-[var(--border)] pt-3`}
+      >
+        <span className="text-[var(--muted)]">
+          <UiIcon name="globe" size={19} />
+        </span>
+        <span className="flex-1">{lang === "en" ? "Slovensky" : "English"}</span>
+      </a>
+      <LangLink href="/nastavenia" className={row}>
         <span className="text-[var(--muted)]">
           <UiIcon name="gear" size={19} />
         </span>

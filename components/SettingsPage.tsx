@@ -10,7 +10,7 @@ import { StartPill } from "@/components/StartPill";
 import { UiIcon } from "@/components/UiIcon";
 
 // /nastavenia (Peter's pick C, 27 Dec 2026, design https://claude.ai/artifact/3heBnRqdv87DvbFRcGMrKg): the language is
-// one tap in the menu; this page keeps what people change rarely. Kids and car or bus are picked with each trip.
+// one row in the menu; this page keeps what people change rarely. Kids and car or bus are picked with each trip.
 
 const card = "flex flex-col rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)]";
 const row = "flex min-h-[3.5rem] items-center gap-3 px-4 py-2.5";
