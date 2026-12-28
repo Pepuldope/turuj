@@ -7,6 +7,7 @@ import { EVE_HOUR } from "@/lib/eve";
 export const EVE_HOURS = [18, 19, 20, 21] as const;
 const HOUR_KEY = "turuj-eve-hour";
 const WX_KEY = "turuj-wx-off";
+const START_KEY = "turuj-start-off";
 export const NOTIFY_EVENT = "turuj-notify-prefs";
 
 /** The hour the evening reminder comes at on this device (19 unless changed). */
@@ -26,6 +27,26 @@ export function weatherAlertsOn(): boolean {
   } catch {
     return true;
   }
+}
+
+/** "Ste na štarte?" at a plan's start time (lib/eveNative.ts startReminder) is on unless turned off here. */
+export function startRemindersOn(): boolean {
+  try {
+    return localStorage.getItem(START_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
+/** After a change, plan saved trips again (SettingsPage replanAll -> lib/movePlan.ts replantEve), as for the hour. */
+export function setStartReminders(on: boolean): void {
+  try {
+    if (on) localStorage.removeItem(START_KEY);
+    else localStorage.setItem(START_KEY, "1");
+  } catch {
+    // Storage blocked.
+  }
+  window.dispatchEvent(new Event(NOTIFY_EVENT));
 }
 
 export function setEveHour(h: number): void {
@@ -61,4 +82,9 @@ export function useEveHour(): number {
 /** Weather alerts on or off, live. */
 export function useWeatherAlerts(): boolean {
   return useSyncExternalStore(subscribe, weatherAlertsOn, () => true);
+}
+
+/** The start-time notification on or off, live. */
+export function useStartReminders(): boolean {
+  return useSyncExternalStore(subscribe, startRemindersOn, () => true);
 }

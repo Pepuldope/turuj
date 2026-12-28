@@ -54,21 +54,35 @@ final class HealthExport {
         guard meta.endedAt != nil else { return answer("running") }
         guard let plan = HealthMath.plan(meta: meta, points: points) else { return answer("empty") }
         if isSaved(meta.id) { return answer("already") }
+        // The app's own save after track.stop and the page's can meet: one workout only.
+        guard !saving.contains(meta.id) else { return answer("already") }
+        saving.insert(meta.id)
+        let id = meta.id
+        let finish = { (state: String) in DispatchQueue.main.async { self.saving.remove(id); done(state) } }
 
         Task {
             do {
                 try await self.authorize()
                 // iOS never says whether writing was refused before the first save; a refusal shows up here.
                 guard self.health.authorizationStatus(for: HKObjectType.workoutType()) == .sharingAuthorized else {
-                    return answer("denied")
+                    return finish("denied")
                 }
                 try await self.write(plan)
                 self.markSaved(meta.id)
-                answer("saved")
+                finish("saved")
             } catch {
-                answer("error")
+                finish("error")
             }
         }
+    }
+
+    /// Walks being written now (touched on the main thread only: the bridge calls save there, answers come back there).
+    private var saving = Set<String>()
+
+    /// Every finished walk goes into Health by itself (Nastavenia "Ukladať túry do Zdravia", or "Áno" after the first walk).
+    var auto: Bool {
+        get { UserDefaults.standard.bool(forKey: "healthAuto") }
+        set { UserDefaults.standard.set(newValue, forKey: "healthAuto") }
     }
 
     /// Asks for Health access ahead of the first save (the "Pred prvou túrou" screen, FirstTripSetup); true when writing

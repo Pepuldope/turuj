@@ -8,8 +8,9 @@ import { clearThisDevice } from "@/lib/clearDevice";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath, skPath } from "@/lib/lang";
 import { rememberLang } from "@/lib/langChoice";
-import { canWeatherAlerts, nativeNotifications, useNativeApp } from "@/lib/nativeApp";
+import { asTracks, canWeatherAlerts, nativeNotifications, useNativeApp } from "@/lib/nativeApp";
 import { EVE_HOURS, setEveHour, setWeatherAlerts, useEveHour, useWeatherAlerts } from "@/lib/notifyPrefs";
+import { askHealthAccess, autoSaveToHealth, markHealthAsked, setHealthAuto, useHealthAuto } from "@/lib/healthPref";
 import { openSignIn, useAccount } from "@/lib/account";
 import { useSavedTrips } from "@/lib/savedTrips";
 import { replantEve } from "@/lib/movePlan";
@@ -99,6 +100,7 @@ export function SettingsPage() {
   const maps = useMapsApp();
   const hour = useEveHour();
   const wx = useWeatherAlerts();
+  const healthAuto = useHealthAuto();
   const { trips } = useSavedTrips();
   const { start } = useUserLocation();
   const { loaded, account } = useAccount();
@@ -259,6 +261,41 @@ export function SettingsPage() {
             <Lead icon="heart" title={t("Apple Zdravie")} sub={t("Ukladá prejdené túry")} />
             <PermPill state={perms.health} />
           </div>
+        )}
+        {perms.health !== "unavailable" && (
+          <label className={`${rowCls} ${line} cursor-pointer`}>
+            <Lead
+              icon="heart"
+              title={t("Ukladať túry do Zdravia")}
+              sub={
+                perms.health === "denied"
+                  ? t("Zápis do Zdravia je pre Túruj vypnutý: Zdravie → profil → Aplikácie → Túruj.")
+                  : t("Každá ukončená túra sa uloží sama. Pri zapnutí sa iPhone hneď opýta na povolenie.")
+              }
+            />
+            <Switch
+              on={healthAuto}
+              label={t("Ukladať túry do Zdravia")}
+              onFlip={() => {
+                const on = !healthAuto;
+                setHealthAuto(on);
+                if (!on || !app) return;
+                markHealthAsked();
+                // Build 12 on: Apple's Health sheet right away, so it can be tried at home (Peter 28 Dec 2026).
+                // Older builds: the walk just done counts too, and saving it is what makes iPhone ask.
+                void askHealthAccess().then((p) => {
+                  if (p === "allowed") setPerms((x) => ({ ...x, health: "granted" }));
+                  else if (p === "denied") setPerms((x) => ({ ...x, health: "denied" }));
+                  return app.call("track.list");
+                }).then(async (list) => {
+                  for (const w of asTracks(list)) await autoSaveToHealth(w);
+                  const h = (await app.call("health.status", { id: "" }).catch(() => null)) as { permission?: string } | null;
+                  if (h?.permission === "allowed") setPerms((p) => ({ ...p, health: "granted" }));
+                  else if (h?.permission === "denied") setPerms((p) => ({ ...p, health: "denied" }));
+                }, () => {});
+              }}
+            />
+          </label>
         )}
         <div className={`${line} px-4 py-3`}>
           {app ? (
