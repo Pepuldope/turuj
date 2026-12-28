@@ -24,6 +24,7 @@ import { KIND_ICON } from "@/lib/kindIcons";
 import { moreLabel } from "@/components/PlanStep";
 import { Reveal } from "@/components/Reveal";
 import { ShowMore } from "@/components/ShowMore";
+import { WIDE_QUERY } from "@/lib/layoutQuery";
 
 type Mode = "car" | "bus";
 
@@ -249,7 +250,7 @@ export function CustomRoute({
     setMapH(null);
     // A new step starts at its top: the window on a phone, the column on a computer.
     const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-    if (window.matchMedia("(min-width: 1024px)").matches) colRef.current?.scrollTo({ top: 0, behavior: smooth });
+    if (window.matchMedia(WIDE_QUERY).matches) colRef.current?.scrollTo({ top: 0, behavior: smooth });
     else if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: smooth });
   };
   const [mode, setMode] = useState<Mode>("car");
@@ -1122,7 +1123,7 @@ export function CustomRoute({
   // A pill above the bottom bar while the step goes on below it (Peter, 23 Dec 2026: "better indicator of scrolling"),
   // counting the car parks or stops still out of sight. On a computer the column scrolls, on a phone the page.
   const [more, setMore] = useState<false | number>(false);
-  const wide = () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
+  const wide = () => typeof window !== "undefined" && window.matchMedia(WIDE_QUERY).matches;
   useEffect(() => {
     let frame = 0;
     const check = () => {

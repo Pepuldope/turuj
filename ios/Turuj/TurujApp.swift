@@ -61,6 +61,18 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         Reminders.shared.activate()
         return true
     }
+
+    // The push token for weather alerts (PushToken): asked for only once notifications are allowed.
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        PushToken.shared.got(deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        #if DEBUG
+        print("TURUJ push token failed: \(error)")
+        #endif
+        PushToken.shared.failed()
+    }
 }
 
 @main

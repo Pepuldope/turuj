@@ -40,6 +40,14 @@ Before the first build with the widget, in the Apple developer account (Webikon'
 
 Xcode's automatic signing can do all three by itself when the person signed in to Xcode has that access (Admin, or App Manager with "Access to Certificates, Identifiers & Profiles"). Never with a Personal Team.
 
+## Notifications
+
+Reminders are planned on the phone (`Turuj/Reminders.swift`), so they come without signal. "Time to turn back" and "sunset is close" (group `walk:`) are **Time Sensitive**: they come through Focus and Do Not Disturb, because people walk with Focus on (tester feedback, 27 Dec 2026, C314). The evening-before reminder is not. People can switch Time Sensitive off for Túruj in Settings.
+
+The one message the site sends the app itself is the **forecast-got-worse alert** (`lib/weatherWatch.ts`): from three days before a saved plan's walk the cron asks the forecast again every few hours, and writes at most twice when storms, heavy rain or snow, or strong wind appear in the walk's hours. The page hands the server the plan's watch with the app's push token (`push.token`, `Turuj/PushToken.swift`, `lib/eveNative.ts`); the server sends it by Apple push (`lib/apns.ts`). Nothing is sent until the Cloudflare secrets `APNS_KEY` and `APNS_KEY_ID` hold the push key.
+
+Before the first build with this (1.2), in the Apple developer account: tick **Time Sensitive Notifications** and **Push Notifications** on `sk.turuj.ios`, and make a key with **Apple Push Notifications service (APNs)** under Keys (`Turuj.entitlements` has both entitlements, so signing fails until then).
+
 ## Run and test
 
 Needs Xcode 16 or newer. iOS 17 is the oldest supported system.
@@ -103,7 +111,7 @@ Nothing here has run on a real iPhone or been uploaded. Still to do, most of it 
 
 ## Known limits
 
-- iPhone only for now (iPad runs it as an iPhone app).
+- iPhone and iPad (from 1.2): on iPad full screen in every orientation and in Split View / Stage Manager windows. The widget works on iPad; iPad has no Live Activities, so recording runs without the lock screen card there.
 - The evening-before reminder's weather line is the forecast from the last time the trip was open in the app; the web version asks for a fresh forecast at 19:00.
 - A recording ends if iPhone closes the app in the background; what was recorded until then is kept and shows in Moje výlety at the next start.
 - Reminders set in the app are separate from those set in a browser on the same phone.

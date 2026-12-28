@@ -12,8 +12,17 @@ import type { WeatherForecast } from "@/lib/weather";
 import { clockShort, wallClock, zonedDate } from "@/lib/zoned";
 import type { Message } from "@/lib/pushPlan";
 
-/** The reminder comes at this Slovak clock hour the evening before. */
+/** The reminder comes at this Slovak clock hour the evening before, unless the person picked another on /nastavenia. */
 export const EVE_HOUR = 19;
+/** The hours a person may pick: evenings only (the title says "tomorrow", EVE_STALE_MS assumes an evening). */
+export const EVE_HOUR_MIN = 17;
+export const EVE_HOUR_MAX = 21;
+
+/** A picked hour as the server takes it: whole evening hours only, anything else is 19. */
+export function eveHourOf(v: unknown): number {
+  const h = Number(v);
+  return Number.isInteger(h) && h >= EVE_HOUR_MIN && h <= EVE_HOUR_MAX ? h : EVE_HOUR;
+}
 /** Planned at most this far ahead (the forecast reaches about 9 days). */
 export const EVE_MAX_AHEAD_MS = 8 * 24 * 3600_000;
 
@@ -34,11 +43,11 @@ export interface EveJob {
   closedUntil: string[];
 }
 
-/** 19:00 the evening before an ISO day, as ms; null for a bad date. */
-export function eveAtFor(date: string): number | null {
+/** 19:00 (or the picked hour) the evening before an ISO day, as ms; null for a bad date. */
+export function eveAtFor(date: string, hour = EVE_HOUR): number | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   if (!m) return null;
-  return zonedDate(Number(m[1]), Number(m[2]), Number(m[3]) - 1, EVE_HOUR, 0).getTime();
+  return zonedDate(Number(m[1]), Number(m[2]), Number(m[3]) - 1, eveHourOf(hour), 0).getTime();
 }
 
 /** What the server needs for a plan's evening reminder; null when the day plan is not for that day. Used by the switch on the trip page and by moving a plan to another day. */
@@ -68,8 +77,8 @@ export function eveJobFor(
 }
 
 /** Can the evening reminder still be sent for this day? Not on the day itself, not past 19:00 the day before, not beyond the horizon. */
-export function eveWanted(date: string, now = Date.now(), ahead = EVE_MAX_AHEAD_MS): number | null {
-  const at = eveAtFor(date);
+export function eveWanted(date: string, now = Date.now(), ahead = EVE_MAX_AHEAD_MS, hour = EVE_HOUR): number | null {
+  const at = eveAtFor(date, hour);
   return at !== null && at > now && at < now + ahead ? at : null;
 }
 

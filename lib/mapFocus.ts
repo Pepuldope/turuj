@@ -1,6 +1,7 @@
 "use client";
 
 import type { LatLng } from "@/lib/types";
+import { WIDE_QUERY } from "./layoutQuery";
 
 // "Show it on the map": a list row (a hut, a spring... on the trip page) asks the trip map to
 // glide to that place and open its pin. The map listens; the list needs no handle on it.
@@ -46,7 +47,7 @@ const FIT_EVENT = "turuj-map-fit";
 
 /** Only where the big map is (lg and up); phones' step maps frame themselves. */
 export function fitOnMap(focus: MapFit) {
-  if (typeof window === "undefined" || !window.matchMedia("(min-width: 1024px)").matches) return;
+  if (typeof window === "undefined" || !window.matchMedia(WIDE_QUERY).matches) return;
   window.dispatchEvent(new CustomEvent<MapFit>(FIT_EVENT, { detail: focus }));
 }
 

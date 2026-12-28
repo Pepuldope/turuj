@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function SavedTripsPage() {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-6">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-6 md:max-lg:max-w-none md:max-lg:px-6">
       <div className="flex items-center justify-between gap-3">
         <PageBackLink noTrips />
         <Here label="Moje výlety" translate />

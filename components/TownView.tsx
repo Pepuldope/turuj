@@ -58,7 +58,7 @@ export async function townMetadata(id: string, lang: Lang) {
  *  so a row's 10 tiles are all in view (Peter, 21 Nov 2026: the town page was a phone column on a PC). */
 const RAIL =
   "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] " +
-  "lg:mx-0 lg:grid lg:snap-none lg:grid-cols-5 lg:gap-x-4 lg:gap-y-5 lg:overflow-visible lg:px-0 lg:pb-0";
+  "md:max-lg:-mx-6 md:max-lg:scroll-px-6 md:max-lg:px-6 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-5 lg:gap-x-4 lg:gap-y-5 lg:overflow-visible lg:px-0 lg:pb-0";
 
 /** A browse page: rows of photo tiles, the place first and the facts second. */
 export async function TownView({ id, lang }: { id: string; lang: Lang }) {
@@ -85,7 +85,7 @@ export async function TownView({ id, lang }: { id: string; lang: Lang }) {
   const credits = [...(holiday?.tiles ?? []), ...rows.flatMap((r) => r.tiles)].filter((t, i, all) => t.photo && all.findIndex((x) => x.slug === t.slug) === i);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 lg:max-w-4xl lg:gap-8 lg:px-6">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 md:max-lg:max-w-none md:max-lg:px-6 lg:max-w-4xl lg:gap-8 lg:px-6">
       {/* schema.org data: breadcrumbs and the trips the page lists, so search engines see the page as a list of places. */}
       <JsonLd
         data={{
