@@ -11,6 +11,7 @@ const WX_KEY = "turuj-wx-off";
 /** Upozornenia page (Peter 28 Dec 2026, option A): the evening reminders and the walk reminders can be switched off as a whole. */
 const EVE_OFF_KEY = "turuj-eve-off";
 const WALK_OFF_KEY = "turuj-walk-off";
+const START_KEY = "turuj-start-off";
 export const NOTIFY_EVENT = "turuj-notify-prefs";
 
 /** The hour the evening reminder comes at on this device (19 unless changed). */
@@ -30,6 +31,26 @@ export function weatherAlertsOn(): boolean {
   } catch {
     return true;
   }
+}
+
+/** "Ste na štarte?" at a plan's start time (lib/eveNative.ts startReminder) is on unless turned off here. */
+export function startRemindersOn(): boolean {
+  try {
+    return localStorage.getItem(START_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
+/** After a change, plan saved trips again (SettingsPage replanAll -> lib/movePlan.ts replantEve), as for the hour. */
+export function setStartReminders(on: boolean): void {
+  try {
+    if (on) localStorage.removeItem(START_KEY);
+    else localStorage.setItem(START_KEY, "1");
+  } catch {
+    // Storage blocked.
+  }
+  window.dispatchEvent(new Event(NOTIFY_EVENT));
 }
 
 export function setEveHour(h: number): void {
@@ -98,4 +119,9 @@ export function useEveReminders(): boolean {
 
 export function useWalkReminders(): boolean {
   return useSyncExternalStore(subscribe, walkRemindersOn, () => true);
+}
+
+/** The start-time notification on or off, live. */
+export function useStartReminders(): boolean {
+  return useSyncExternalStore(subscribe, startRemindersOn, () => true);
 }

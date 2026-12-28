@@ -32,9 +32,9 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// with the way ahead: the next change of trail marking and the next stops. On from 1.1; it needs recordingOn too,
     /// because only a recording app gets GPS with the phone locked.
     static let liveActivityOn = true
-    /// Saving a finished walk to Apple Health (HealthExport). Off until the HealthKit capability is on for sk.turuj.ios in
-    /// Webikon's account and the HealthKit keys are in Turuj.entitlements (ios/HEALTH.md). Needs recording, so it is off while that is.
-    static let healthOn = false
+    /// Saving a finished walk to Apple Health (HealthExport), from 1.3. Needs the HealthKit capability on sk.turuj.ios in
+    /// Webikon's account (the keys in Turuj.entitlements make signing fail without it) and recordingOn (ios/HEALTH.md).
+    static let healthOn = true
     /// Sign in with Apple and Google (AppSignIn.swift, plan C301). Needs the "Sign in with Apple" capability on sk.turuj.ios
     /// in Webikon's Apple account: com.apple.developer.applesignin in Turuj.entitlements makes signing fail without it.
     static let signInOn = true
@@ -47,7 +47,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         var out = ["reminders", "widget"]
         if recordingOn { out.append("track") }
         if recordingOn && liveActivityOn { out.append("liveActivity") }
-        if recordingOn && healthOn { out.append("health") }
+        if recordingOn && healthOn { out.append("health"); out.append("healthAuto") }
         if signInOn { out.append("signin") }
         if weatherAlertsOn { out.append("weatherAlerts") }
         return out
@@ -129,7 +129,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
                 replyHandler(["state": state, "status": self.recorder.status, "live": live || LiveWalk.shared.running], nil)
             }
         case "track.stop":
-            replyHandler(recorder.stop() ?? ["kept": false], nil)
+            let got = recorder.stop() ?? ["kept": false]
+            // "Ukladať túry do Zdravia" on (health.auto): the walk goes into Health here, so it is saved even when the
+            // page is gone before its own save. A second save of the same walk answers "already" (HealthExport).
+            if Self.healthOn, health.auto, got["kept"] as? Bool == true, let id = got["id"] as? String, let meta = recorder.store.meta(id) {
+                health.save(meta: meta, points: recorder.store.points(id)) { _ in }
+            }
+            replyHandler(got, nil)
         case "live.turned":
             LiveWalk.shared.turned()
             replyHandler(true, nil)
@@ -150,6 +156,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "health.status":
             let id = text("id")
             replyHandler(["permission": health.permission, "saved": TrackStore.valid(id) && health.isSaved(id)], nil)
+        // The Nastavenia switch and the question after the first walk (build 12, Peter 28 Dec 2026: "I was not able to
+        // test it"): Apple's Health sheet comes at once, without a walk; health.auto then saves every finished walk.
+        case "health.ask":
+            health.askAccess { _ in replyHandler(["permission": self.health.permission], nil) }
+        case "health.auto":
+            if let on = args["on"] as? Bool { health.auto = on }
+            replyHandler(["auto": health.auto], nil)
         case "health.save":
             let id = text("id")
             guard let meta = recorder.store.meta(id) else { return replyHandler(["state": "empty"], nil) }

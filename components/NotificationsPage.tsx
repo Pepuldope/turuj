@@ -1,15 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
 import { cancelEveFor, planKey, useSavedTrips } from "@/lib/savedTrips";
-import { canWeatherAlerts, nativeNotifications, useNativeApp } from "@/lib/nativeApp";
+import { canRecord, canWeatherAlerts, nativeNotifications, useNativeApp } from "@/lib/nativeApp";
 import {
   EVE_HOURS,
   setEveHour,
   setEveReminders,
+  setStartReminders,
   setWalkReminders,
   setWeatherAlerts,
   useEveHour,
   useEveReminders,
+  useStartReminders,
   useWalkReminders,
   useWeatherAlerts,
 } from "@/lib/notifyPrefs";
@@ -33,6 +35,7 @@ export function NotificationsPage() {
   const hour = useEveHour();
   const wx = useWeatherAlerts();
   const walkOn = useWalkReminders();
+  const startOn = useStartReminders();
   const [can, setCan] = useState<ReturnType<typeof support>>("no");
   const [perm, setPerm] = useState<Perm>("unknown");
 
@@ -146,7 +149,20 @@ export function NotificationsPage() {
       </Section>
 
       <Section title={t("V deň výletu")}>
-        <label className={`${rowCls} cursor-pointer`}>
+        {app && canRecord(app) && (
+          <label className={`${rowCls} cursor-pointer`}>
+            <Lead icon="boot" title={t("Ste na štarte?")} sub={t("V čase odchodu, ťuknutím začnete záznam")} />
+            <Switch
+              on={startOn}
+              label={t("Ste na štarte?")}
+              onFlip={() => {
+                setStartReminders(!startOn);
+                replanAll();
+              }}
+            />
+          </label>
+        )}
+        <label className={`${rowCls} ${app && canRecord(app) ? line : ""} cursor-pointer`}>
           <Lead icon="walker" title={t("Na trase")} sub={t("Čas otočiť sa a 45 min pred západom slnka")} />
           <Switch on={walkOn} label={t("Na trase")} onFlip={() => setWalkReminders(!walkOn)} />
         </label>

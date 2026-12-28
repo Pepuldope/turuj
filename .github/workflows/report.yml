@@ -28,6 +28,12 @@ jobs:
       DB: mountour-visits
     steps:
       - uses: actions/checkout@v7
+        # The data bots push with their own deploy key, which the main-branch ruleset lets past
+        # (the workflow token can't be put on its bypass list). Without the secret this falls back
+        # to the workflow token. The skip marker in the commit message keeps the push from starting other runs,
+        # as a token push never did.
+        with:
+          ssh-key: ${{ secrets.BOT_PUSH_KEY }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -80,7 +86,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
-          git commit -m "Monthly usage totals"
+          git commit -m "Monthly usage totals [skip ci]"
           for attempt in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((attempt * 5))

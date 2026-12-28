@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-21T12:53:25+00:00",
- "osm_data_at": "2026-12-20T21:21:20Z",
+ "generated_at": "2026-12-28T13:47:59+00:00",
+ "osm_data_at": "2026-12-27T21:21:36Z",
  "attribution": "© OpenStreetMap contributors (ODbL); popularity from Wikipedia page views (Wikimedia, CC0)",
  "grid": {
   "lon0": 16.75,
@@ -81,7 +81,7 @@
  ],
  "levels": 5,
  "km": 19936,
- "pieces": 72914,
+ "pieces": 72949,
  "level_km": [
   7974,
   4984,
@@ -90,10 +90,10 @@
   1196
  ],
  "cuts": [
-  392,
-  1230,
-  3050,
-  10090
+  404,
+  1261,
+  3110,
+  10213
  ],
  "top_goals": [
   {
@@ -110,6 +110,11 @@
    "name": "Babia hora",
    "kind": "vrchol",
    "views": 169904
+  },
+  {
+   "name": "Gerlachovský štít",
+   "kind": "vrchol",
+   "views": 168830
   },
   {
    "name": "Oravský hrad",
@@ -215,11 +220,6 @@
    "name": "Popradské pleso",
    "kind": "pleso",
    "views": 23324
-  },
-  {
-   "name": "Slavkovský štít",
-   "kind": "vrchol",
-   "views": 23156
   }
  ]
 }

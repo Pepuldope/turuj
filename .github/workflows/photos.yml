@@ -36,6 +36,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        # The data bots push with their own deploy key, which the main-branch ruleset lets past
+        # (the workflow token can't be put on its bypass list). Without the secret this falls back
+        # to the workflow token. The skip marker in the commit message keeps the push from starting other runs,
+        # as a token push never did.
+        with:
+          ssh-key: ${{ secrets.BOT_PUSH_KEY }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -78,7 +84,7 @@ jobs:
             # data/photo-waiting.json is the list of automatic matches held back for a look: the site
             # doesn't read it, so a commit that changes only that list needs no deploy.
             live=true; git diff --cached --quiet -- public/data/photos.json public/photos/m && live=false
-            git commit -m "Place photos from Wikimedia Commons"
+            git commit -m "Place photos from Wikimedia Commons [skip ci]"
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "committed=$live" >> "$GITHUB_OUTPUT"; exit 0
             fi
