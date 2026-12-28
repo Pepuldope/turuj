@@ -18,10 +18,28 @@ const stateArg = process.argv.indexOf("--state");
 const STATE = stateArg > -1 ? process.argv[stateArg + 1] : null;
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 
+// 27-28 Dec 2026: three runs failed on "sitemap.xml: 403" and emailed Peter, while the runs
+// around them passed. Cloudflare sometimes challenges GitHub's shared runner IPs (19 Dec: 429 on
+// the site-up check). So: retry for about 3 minutes, and if our own site still refuses, warn and
+// stop without sending. Nothing is lost: the saved state is untouched, so the next deploy's run
+// sends every URL this one missed.
+const BLOCKED = new Set([403, 429, 500, 502, 503, 504]);
 async function get(url) {
-  const res = await fetch(url, { headers: { "User-Agent": "turuj-indexnow" } });
-  if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  return res.text();
+  let last = "";
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { headers: { "User-Agent": "turuj-indexnow" } });
+    } catch (e) {
+      last = String(e);
+    }
+    if (res?.ok) return res.text();
+    if (res && !BLOCKED.has(res.status)) throw new Error(`${url}: ${res.status}`);
+    if (res) last = String(res.status);
+    if (attempt < 4) await new Promise((r) => setTimeout(r, attempt * 20000));
+  }
+  console.log(`::warning title=IndexNow skipped::${url} answered ${last} four times (Cloudflare refusing GitHub's runner); nothing sent, the next deploy's run sends these URLs.`);
+  process.exit(0);
 }
 
 const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
