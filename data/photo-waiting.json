@@ -140,6 +140,17 @@
     }
    ]
   },
+  "node/5998062059": {
+   "name": "Horná kaskáda",
+   "kind": "vodopad",
+   "files": [
+    {
+     "file": "Malý Kyseľ.jpg",
+     "via": "area",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Mal%C3%BD_Kyse%C4%BE.jpg/500px-Mal%C3%BD_Kyse%C4%BE.jpg"
+    }
+   ]
+  },
   "node/705859072": {
    "name": "Dolný Hájsky vodopád",
    "kind": "vodopad",
