@@ -1,0 +1,5 @@
+watch (sandbox token, expect planned:false):
+{"planned":false}
+/nastavenia 200
+/en/nastavenia 200
+/trasa/sitno 200
