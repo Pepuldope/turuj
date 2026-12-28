@@ -1,11 +1,9 @@
-# Apple Health (after 1.0)
+# Apple Health (from 1.3)
 
 A finished walk recorded in the app can be saved to the iPhone's **Health** app as a **hiking workout** with its
 start and end time, distance, climb and route on a map. Túruj only writes; it never reads anything from Health.
 
-Status (25 Dec 2026): native code in main (via PR 384), **switched off** (`Bridge.healthOn = false`). It compiles and its
-unit tests pass (Xcode 26.3, simulator); saving to Health not yet tried on a phone. The site side is PR 406. It needs walk recording (`Bridge.recordingOn`), which is also off until a
-real test walk.
+Status (28 Dec 2026): **switched on for 1.3** (`Bridge.healthOn = true`, HealthKit keys in `Turuj.entitlements`, build 1.3 (11)). Compiled and unit-tested on a GitHub Mac; saving to Health is checked by Peter from TestFlight. It needs walk recording (`Bridge.recordingOn`, on since 1.1).
 
 ## What is in the code
 
