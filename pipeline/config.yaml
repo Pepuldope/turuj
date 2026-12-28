@@ -138,9 +138,11 @@ trips:
   # Open village roads (unclassified, no pavement): a route over this one way goes when its place has another route
   # (report 48 B27, 28 Dec 2026). The place's only route stays and is listed in the report.
   minor_road_max_m: 800
-  # Where walkers keep to marked trails (TANAP, Pieniny, nature reserves: pipeline/pathmaps.py MARKED_ONLY_PARKS),
-  # routes use marked trails, streets and roads only, and a goal must lie this close to a marked trail.
+  # Where walkers keep to marked trails (TANAP, Pieniny: pipeline/pathmaps.py MARKED_ONLY_PARKS), routes use marked
+  # trails, streets and roads only, and a peak, tarn, hut or viewpoint must lie this close to a marked trail.
+  # marked_only_reserves: true adds the nature reserves (as the custom route maps do).
   marked_only_areas: true
+  marked_only_reserves: false
   marked_only_snap_m: 150
   # A car park this much shorter to walk from than the first one offered goes first (report 48 B48).
   parking_foot_gain_m: 300
@@ -340,6 +342,7 @@ include:
 # The whole walk the page shows (trail + 2 x the walk from the car park or stop) must fit max_duration_min.
 place_limits:
   node/1862536196: {max_duration_min: 555}  # Rysy: the well-known day trip shows 9 h 05 with the walk from the car park; Peter 23 Nov (C106)
+  node/1674619681: {max_duration_min: 600}  # Ostrý Roháč: on marked trails only (over Plačlivé, report 48 B8) the day from Zverovka passes 9 h; was 8 h 45 over an unmarked traverse
 
 # The main route of a place starts at this guidepost (when the place has a route from it); the other routes stay
 # as they are. dest = the goal's OSM id, start = the guidepost's OSM id.

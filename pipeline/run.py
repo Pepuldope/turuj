@@ -207,11 +207,12 @@ def main(argv=None):
         log("border not in the OSM file: using last week's public/data/map/border.json")
         osm.border = last
         osm.towns = [f for f in osm.towns if last.contains(Point(f.lon, f.lat))]
-    # TANAP, Pieniny and nature reserves: marked trails only, as on the custom route maps (report 48 B8).
+    # TANAP and Pieniny: marked trails only, as on the custom route maps (report 48 B8). Nature reserves too only with
+    # marked_only_reserves (off: Demänovská ľadová jaskyňa's own path runs through one, test rebuild 28 Dec 2026).
     keep_only = None
     if cfg["trips"].get("marked_only_areas", True):
         from .pathmaps import marked_only_areas
-        keep_only = marked_only_areas(a.pbf)
+        keep_only = marked_only_areas(a.pbf, reserves=cfg["trips"].get("marked_only_reserves", False))
     graph = Graph(osm, cfg["trips"].get("walk_cost"), keep_only)
     log(f"unmarked paths and forest roads left out where walkers keep to marked trails: {graph.off_limits}")
     from .graph import mark_water

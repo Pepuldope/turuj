@@ -107,6 +107,7 @@ GOAL_TAIL_FACTOR = 3.0  # ... and at most this many times the straight-line gap 
 # in a straight line, 517 m on foot from where the marked trail stops), so it may always take this much.
 GOAL_TAIL_CASTLE_M = 600
 GOAL_TAIL_SKIP = {"pleso"}
+MARKED_ONLY_SNAP_KINDS = {"vrchol", "pleso", "chata", "vyhliadka"}  # goals you reach, not see (candidates)
 REMAP_M = 300  # a place mapped again under a new OSM id keeps last week's address within this distance (_remapped_slug)
 PAID_TAGS = {"access=customers", "fee=yes"}  # a way only for paying visitors  # a lake is reached at its shore; its mapped point is the middle of the water
 SHORT_MAIN_KINDS = {"hrad", "jaskyna"}  # a show cave or castle: people drive to it, so the car-park visit can be the main route
@@ -492,10 +493,11 @@ class TripBuilder:
             # A hand-picked show cave or castle with `limits: {snap_any: true}` sits by a road or a plain path, not
             # on a marked trail (Demänovská ľadová jaskyňa, Važecká jaskyňa: Peter 23 Dec 2026, trip audit C)
             any_path = bool(e and (e.get("limits") or {}).get("snap_any"))
-            if self.g.marked_only_at(f.lat, f.lon):
-                # Where walkers keep to marked trails, the goal must be by one: a tarn 350 m off the trail is not
-                # reached (Kvetnicové pleso ended at Velické pleso, report 48 B8), nor a peak with no trail up.
-                snap_m, any_path = min(snap_m, self.t.get("marked_only_snap_m", 150)), False
+            if kind in MARKED_ONLY_SNAP_KINDS and self.g.marked_only_at(f.lat, f.lon):
+                # Where walkers keep to marked trails, a goal you stand at must be by one: a tarn 350 m off the trail
+                # is not reached (Kvetnicové pleso ended at Velické pleso, report 48 B8). A waterfall is still seen
+                # from the trail (Kmeťov vodopád).
+                snap_m = min(snap_m, self.t.get("marked_only_snap_m", 150))
             node = self.g.snap(f.lat, f.lon, snap_m, marked_only=not any_path)
             if node is None:
                 self._note(f.name, f"no marked trail within {snap_m} m")
