@@ -32,9 +32,9 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// with the way ahead: the next change of trail marking and the next stops. On from 1.1; it needs recordingOn too,
     /// because only a recording app gets GPS with the phone locked.
     static let liveActivityOn = true
-    /// Saving a finished walk to Apple Health (HealthExport). Off until the HealthKit capability is on for sk.turuj.ios in
-    /// Webikon's account and the HealthKit keys are in Turuj.entitlements (ios/HEALTH.md). Needs recording, so it is off while that is.
-    static let healthOn = false
+    /// Saving a finished walk to Apple Health (HealthExport), from 1.3. Needs the HealthKit capability on sk.turuj.ios in
+    /// Webikon's account (the keys in Turuj.entitlements make signing fail without it) and recordingOn (ios/HEALTH.md).
+    static let healthOn = true
     /// Sign in with Apple and Google (AppSignIn.swift, plan C301). Needs the "Sign in with Apple" capability on sk.turuj.ios
     /// in Webikon's Apple account: com.apple.developer.applesignin in Turuj.entitlements makes signing fail without it.
     static let signInOn = true
