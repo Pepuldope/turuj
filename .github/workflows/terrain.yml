@@ -31,6 +31,12 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+        # The data bots push with their own deploy key, which the main-branch ruleset lets past
+        # (the workflow token can't be put on its bypass list). Without the secret this falls back
+        # to the workflow token. "[skip ci]" in the commit keeps the push from starting other runs,
+        # as a token push never did.
+        with:
+          ssh-key: ${{ secrets.BOT_PUSH_KEY }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -64,7 +70,7 @@ jobs:
             cp "$RUNNER_TEMP/terrain-cards.json" public/data/terrain-cards.json
             git add data/terrain.json public/data/terrain-cards.json
             if git diff --cached --quiet; then echo "No changes."; exit 0; fi
-            git commit -m "Terrain pictures for places without a photo"
+            git commit -m "Terrain pictures for places without a photo [skip ci]"
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "committed=true" >> "$GITHUB_OUTPUT"; exit 0
             fi
