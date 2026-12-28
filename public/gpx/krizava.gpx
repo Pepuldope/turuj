@@ -2,14 +2,22 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Krížava</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Krížava</name><desc>krizava</desc><trkseg>
-    <trkpt lat="49.094764" lon="18.833990"><ele>1260</ele></trkpt>
-    <trkpt lat="49.094330" lon="18.833967"><ele>1260</ele></trkpt>
-    <trkpt lat="49.094793" lon="18.833701"><ele>1266</ele></trkpt>
-    <trkpt lat="49.094969" lon="18.832836"><ele>1281</ele></trkpt>
-    <trkpt lat="49.095099" lon="18.832414"><ele>1282</ele></trkpt>
-    <trkpt lat="49.095002" lon="18.830983"><ele>1307</ele></trkpt>
-    <trkpt lat="49.094811" lon="18.830091"><ele>1321</ele></trkpt>
-    <trkpt lat="49.094807" lon="18.829894"><ele>1324</ele></trkpt>
+    <trkpt lat="49.092886" lon="18.834656"><ele>1246</ele></trkpt>
+    <trkpt lat="49.093012" lon="18.834576"><ele>1245</ele></trkpt>
+    <trkpt lat="49.092781" lon="18.834037"><ele>1254</ele></trkpt>
+    <trkpt lat="49.092809" lon="18.833927"><ele>1257</ele></trkpt>
+    <trkpt lat="49.093156" lon="18.833633"><ele>1256</ele></trkpt>
+    <trkpt lat="49.093552" lon="18.833443"><ele>1257</ele></trkpt>
+    <trkpt lat="49.093530" lon="18.833161"><ele>1260</ele></trkpt>
+    <trkpt lat="49.093590" lon="18.832724"><ele>1267</ele></trkpt>
+    <trkpt lat="49.093727" lon="18.832421"><ele>1275</ele></trkpt>
+    <trkpt lat="49.093756" lon="18.832201"><ele>1280</ele></trkpt>
+    <trkpt lat="49.093862" lon="18.832049"><ele>1286</ele></trkpt>
+    <trkpt lat="49.093877" lon="18.831660"><ele>1291</ele></trkpt>
+    <trkpt lat="49.093913" lon="18.831495"><ele>1294</ele></trkpt>
+    <trkpt lat="49.094064" lon="18.831123"><ele>1301</ele></trkpt>
+    <trkpt lat="49.094128" lon="18.830786"><ele>1308</ele></trkpt>
+    <trkpt lat="49.094373" lon="18.830090"><ele>1321</ele></trkpt>
     <trkpt lat="49.094684" lon="18.829024"><ele>1338</ele></trkpt>
     <trkpt lat="49.094676" lon="18.828400"><ele>1347</ele></trkpt>
     <trkpt lat="49.094760" lon="18.827353"><ele>1362</ele></trkpt>
@@ -71,7 +79,7 @@
     <trkpt lat="49.082015" lon="18.816965"><ele>1440</ele></trkpt>
     <trkpt lat="49.081710" lon="18.817111"><ele>1437</ele></trkpt>
     <trkpt lat="49.081466" lon="18.817258"><ele>1434</ele></trkpt>
-    <trkpt lat="49.081285" lon="18.817500"><ele>1432</ele></trkpt>
+    <trkpt lat="49.081323" lon="18.817438"><ele>1433</ele></trkpt>
     <trkpt lat="49.081158" lon="18.817756"><ele>1431</ele></trkpt>
     <trkpt lat="49.081247" lon="18.817739"><ele>1432</ele></trkpt>
     <trkpt lat="49.081462" lon="18.817545"><ele>1433</ele></trkpt>
@@ -153,15 +161,20 @@
     <trkpt lat="49.092399" lon="18.830673"><ele>1280</ele></trkpt>
     <trkpt lat="49.092550" lon="18.830881"><ele>1281</ele></trkpt>
     <trkpt lat="49.093002" lon="18.831302"><ele>1287</ele></trkpt>
-    <trkpt lat="49.093486" lon="18.831978"><ele>1278</ele></trkpt>
-    <trkpt lat="49.093394" lon="18.832465"><ele>1269</ele></trkpt>
-    <trkpt lat="49.093390" lon="18.832905"><ele>1262</ele></trkpt>
-    <trkpt lat="49.093459" lon="18.833226"><ele>1259</ele></trkpt>
-    <trkpt lat="49.093691" lon="18.833679"><ele>1256</ele></trkpt>
-    <trkpt lat="49.093684" lon="18.833923"><ele>1252</ele></trkpt>
-    <trkpt lat="49.093628" lon="18.834110"><ele>1248</ele></trkpt>
-    <trkpt lat="49.094330" lon="18.833967"><ele>1260</ele></trkpt>
-    <trkpt lat="49.094764" lon="18.833990"><ele>1260</ele></trkpt>
+    <trkpt lat="49.093410" lon="18.831843"><ele>1280</ele></trkpt>
+    <trkpt lat="49.093341" lon="18.831985"><ele>1278</ele></trkpt>
+    <trkpt lat="49.093265" lon="18.832321"><ele>1274</ele></trkpt>
+    <trkpt lat="49.093177" lon="18.832509"><ele>1273</ele></trkpt>
+    <trkpt lat="49.093086" lon="18.832651"><ele>1271</ele></trkpt>
+    <trkpt lat="49.092878" lon="18.832835"><ele>1272</ele></trkpt>
+    <trkpt lat="49.092756" lon="18.833036"><ele>1272</ele></trkpt>
+    <trkpt lat="49.092709" lon="18.833316"><ele>1266</ele></trkpt>
+    <trkpt lat="49.092517" lon="18.833697"><ele>1264</ele></trkpt>
+    <trkpt lat="49.092407" lon="18.834001"><ele>1262</ele></trkpt>
+    <trkpt lat="49.092392" lon="18.834127"><ele>1260</ele></trkpt>
+    <trkpt lat="49.092484" lon="18.834841"><ele>1250</ele></trkpt>
+    <trkpt lat="49.092570" lon="18.834960"><ele>1247</ele></trkpt>
+    <trkpt lat="49.092886" lon="18.834656"><ele>1246</ele></trkpt>
   </trkseg></trk>
   <trk><name>Krížava</name><desc>krizava-vrutky-piatrova-hotel</desc><trkseg>
     <trkpt lat="49.119644" lon="18.887894"><ele>519</ele></trkpt>

@@ -3,29 +3,20 @@
   <metadata><name>Zámok</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Zámok</name><desc>zamok</desc><trkseg>
     <trkpt lat="48.456767" lon="17.171062"><ele>201</ele></trkpt>
-    <trkpt lat="48.456608" lon="17.170484"><ele>201</ele></trkpt>
-    <trkpt lat="48.456633" lon="17.170469"><ele>201</ele></trkpt>
-    <trkpt lat="48.456570" lon="17.170019"><ele>202</ele></trkpt>
-    <trkpt lat="48.456166" lon="17.169438"><ele>202</ele></trkpt>
-    <trkpt lat="48.454966" lon="17.169980"><ele>205</ele></trkpt>
-    <trkpt lat="48.454395" lon="17.170285"><ele>206</ele></trkpt>
-    <trkpt lat="48.454025" lon="17.170490"><ele>208</ele></trkpt>
-    <trkpt lat="48.454022" lon="17.170537"><ele>208</ele></trkpt>
-    <trkpt lat="48.452854" lon="17.171197"><ele>211</ele></trkpt>
-    <trkpt lat="48.452762" lon="17.171296"><ele>210</ele></trkpt>
-    <trkpt lat="48.452939" lon="17.172365"><ele>208</ele></trkpt>
-    <trkpt lat="48.453060" lon="17.172913"><ele>208</ele></trkpt>
-    <trkpt lat="48.453283" lon="17.173754"><ele>209</ele></trkpt>
-    <trkpt lat="48.453352" lon="17.173897"><ele>209</ele></trkpt>
-    <trkpt lat="48.453443" lon="17.174228"><ele>209</ele></trkpt>
+    <trkpt lat="48.457017" lon="17.172141"><ele>202</ele></trkpt>
+    <trkpt lat="48.456170" lon="17.172908"><ele>205</ele></trkpt>
+    <trkpt lat="48.455381" lon="17.173488"><ele>205</ele></trkpt>
+    <trkpt lat="48.455188" lon="17.173130"><ele>206</ele></trkpt>
     <trkpt lat="48.453225" lon="17.174356"><ele>209</ele></trkpt>
-    <trkpt lat="48.453266" lon="17.174621"><ele>209</ele></trkpt>
-    <trkpt lat="48.453968" lon="17.176115"><ele>211</ele></trkpt>
+    <trkpt lat="48.453242" lon="17.174546"><ele>209</ele></trkpt>
+    <trkpt lat="48.453310" lon="17.174731"><ele>209</ele></trkpt>
+    <trkpt lat="48.453467" lon="17.175013"><ele>209</ele></trkpt>
+    <trkpt lat="48.453896" lon="17.175978"><ele>210</ele></trkpt>
+    <trkpt lat="48.454118" lon="17.176346"><ele>211</ele></trkpt>
     <trkpt lat="48.454427" lon="17.176756"><ele>209</ele></trkpt>
     <trkpt lat="48.454687" lon="17.177035"><ele>209</ele></trkpt>
     <trkpt lat="48.454738" lon="17.177172"><ele>209</ele></trkpt>
-    <trkpt lat="48.454738" lon="17.177269"><ele>209</ele></trkpt>
-    <trkpt lat="48.454683" lon="17.177395"><ele>209</ele></trkpt>
+    <trkpt lat="48.454720" lon="17.177322"><ele>209</ele></trkpt>
     <trkpt lat="48.454332" lon="17.177740"><ele>211</ele></trkpt>
     <trkpt lat="48.454475" lon="17.177952"><ele>210</ele></trkpt>
     <trkpt lat="48.454397" lon="17.178044"><ele>211</ele></trkpt>
@@ -35,8 +26,8 @@
     <trkpt lat="48.450510" lon="17.181801"><ele>221</ele></trkpt>
     <trkpt lat="48.450017" lon="17.182561"><ele>224</ele></trkpt>
     <trkpt lat="48.449903" lon="17.182603"><ele>225</ele></trkpt>
-    <trkpt lat="48.449337" lon="17.183339"><ele>227</ele></trkpt>
-    <trkpt lat="48.449113" lon="17.183795"><ele>227</ele></trkpt>
+    <trkpt lat="48.449451" lon="17.183166"><ele>226</ele></trkpt>
+    <trkpt lat="48.449172" lon="17.183659"><ele>226</ele></trkpt>
     <trkpt lat="48.448996" lon="17.184170"><ele>230</ele></trkpt>
     <trkpt lat="48.448795" lon="17.185140"><ele>232</ele></trkpt>
     <trkpt lat="48.448568" lon="17.185826"><ele>238</ele></trkpt>
@@ -190,8 +181,8 @@
     <trkpt lat="48.448568" lon="17.185826"><ele>238</ele></trkpt>
     <trkpt lat="48.448795" lon="17.185140"><ele>232</ele></trkpt>
     <trkpt lat="48.448996" lon="17.184170"><ele>230</ele></trkpt>
-    <trkpt lat="48.449113" lon="17.183795"><ele>227</ele></trkpt>
-    <trkpt lat="48.449337" lon="17.183339"><ele>227</ele></trkpt>
+    <trkpt lat="48.449172" lon="17.183659"><ele>226</ele></trkpt>
+    <trkpt lat="48.449451" lon="17.183166"><ele>226</ele></trkpt>
     <trkpt lat="48.449903" lon="17.182603"><ele>225</ele></trkpt>
     <trkpt lat="48.450017" lon="17.182561"><ele>224</ele></trkpt>
     <trkpt lat="48.450510" lon="17.181801"><ele>221</ele></trkpt>
@@ -201,29 +192,20 @@
     <trkpt lat="48.454397" lon="17.178044"><ele>211</ele></trkpt>
     <trkpt lat="48.454475" lon="17.177952"><ele>210</ele></trkpt>
     <trkpt lat="48.454332" lon="17.177740"><ele>211</ele></trkpt>
-    <trkpt lat="48.454683" lon="17.177395"><ele>209</ele></trkpt>
-    <trkpt lat="48.454738" lon="17.177269"><ele>209</ele></trkpt>
+    <trkpt lat="48.454720" lon="17.177322"><ele>209</ele></trkpt>
     <trkpt lat="48.454738" lon="17.177172"><ele>209</ele></trkpt>
     <trkpt lat="48.454687" lon="17.177035"><ele>209</ele></trkpt>
     <trkpt lat="48.454427" lon="17.176756"><ele>209</ele></trkpt>
-    <trkpt lat="48.453968" lon="17.176115"><ele>211</ele></trkpt>
-    <trkpt lat="48.453266" lon="17.174621"><ele>209</ele></trkpt>
+    <trkpt lat="48.454118" lon="17.176346"><ele>211</ele></trkpt>
+    <trkpt lat="48.453896" lon="17.175978"><ele>210</ele></trkpt>
+    <trkpt lat="48.453467" lon="17.175013"><ele>209</ele></trkpt>
+    <trkpt lat="48.453310" lon="17.174731"><ele>209</ele></trkpt>
+    <trkpt lat="48.453242" lon="17.174546"><ele>209</ele></trkpt>
     <trkpt lat="48.453225" lon="17.174356"><ele>209</ele></trkpt>
-    <trkpt lat="48.453443" lon="17.174228"><ele>209</ele></trkpt>
-    <trkpt lat="48.453352" lon="17.173897"><ele>209</ele></trkpt>
-    <trkpt lat="48.453283" lon="17.173754"><ele>209</ele></trkpt>
-    <trkpt lat="48.453060" lon="17.172913"><ele>208</ele></trkpt>
-    <trkpt lat="48.452939" lon="17.172365"><ele>208</ele></trkpt>
-    <trkpt lat="48.452762" lon="17.171296"><ele>210</ele></trkpt>
-    <trkpt lat="48.452854" lon="17.171197"><ele>211</ele></trkpt>
-    <trkpt lat="48.454022" lon="17.170537"><ele>208</ele></trkpt>
-    <trkpt lat="48.454025" lon="17.170490"><ele>208</ele></trkpt>
-    <trkpt lat="48.454395" lon="17.170285"><ele>206</ele></trkpt>
-    <trkpt lat="48.454966" lon="17.169980"><ele>205</ele></trkpt>
-    <trkpt lat="48.456166" lon="17.169438"><ele>202</ele></trkpt>
-    <trkpt lat="48.456570" lon="17.170019"><ele>202</ele></trkpt>
-    <trkpt lat="48.456633" lon="17.170469"><ele>201</ele></trkpt>
-    <trkpt lat="48.456608" lon="17.170484"><ele>201</ele></trkpt>
+    <trkpt lat="48.455188" lon="17.173130"><ele>206</ele></trkpt>
+    <trkpt lat="48.455381" lon="17.173488"><ele>205</ele></trkpt>
+    <trkpt lat="48.456170" lon="17.172908"><ele>205</ele></trkpt>
+    <trkpt lat="48.457017" lon="17.172141"><ele>202</ele></trkpt>
     <trkpt lat="48.456767" lon="17.171062"><ele>201</ele></trkpt>
   </trkseg></trk>
   <trk><name>Zámok</name><desc>zamok-kuchyna-ocu</desc><trkseg>
