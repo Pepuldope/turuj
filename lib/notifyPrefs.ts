@@ -3,10 +3,14 @@ import { EVE_HOUR } from "@/lib/eve";
 
 // Notification choices from /nastavenia (Peter 27 Dec 2026), kept on this device: the hour of the evening-before
 // reminder and whether the forecast watch (lib/weatherWatch.ts) may alert. The server is told with each plan.
+// All of them are changed on /nastavenia/upozornenia (components/NotificationsPage.tsx).
 
 export const EVE_HOURS = [18, 19, 20, 21] as const;
 const HOUR_KEY = "turuj-eve-hour";
 const WX_KEY = "turuj-wx-off";
+/** Upozornenia page (Peter 28 Dec 2026, option A): the evening reminders and the walk reminders can be switched off as a whole. */
+const EVE_OFF_KEY = "turuj-eve-off";
+const WALK_OFF_KEY = "turuj-walk-off";
 const START_KEY = "turuj-start-off";
 export const NOTIFY_EVENT = "turuj-notify-prefs";
 
@@ -82,6 +86,39 @@ export function useEveHour(): number {
 /** Weather alerts on or off, live. */
 export function useWeatherAlerts(): boolean {
   return useSyncExternalStore(subscribe, weatherAlertsOn, () => true);
+}
+
+function flagOn(key: string): boolean {
+  try {
+    return localStorage.getItem(key) !== "1";
+  } catch {
+    return true;
+  }
+}
+
+function setFlag(key: string, on: boolean): void {
+  try {
+    if (on) localStorage.removeItem(key);
+    else localStorage.setItem(key, "1");
+  } catch {
+    // Storage blocked: stays on.
+  }
+  window.dispatchEvent(new Event(NOTIFY_EVENT));
+}
+
+/** The evening-before reminders come, unless switched off on the Upozornenia page. Each trip keeps its own switch too. */
+export const eveRemindersOn = (): boolean => flagOn(EVE_OFF_KEY);
+export const setEveReminders = (on: boolean): void => setFlag(EVE_OFF_KEY, on);
+/** The trail screen offers its reminders (time to turn back, sunset), unless switched off. */
+export const walkRemindersOn = (): boolean => flagOn(WALK_OFF_KEY);
+export const setWalkReminders = (on: boolean): void => setFlag(WALK_OFF_KEY, on);
+
+export function useEveReminders(): boolean {
+  return useSyncExternalStore(subscribe, eveRemindersOn, () => true);
+}
+
+export function useWalkReminders(): boolean {
+  return useSyncExternalStore(subscribe, walkRemindersOn, () => true);
 }
 
 /** The start-time notification on or off, live. */

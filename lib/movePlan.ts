@@ -2,7 +2,7 @@ import { planKey } from "@/lib/savedTrips";
 import { track } from "@/lib/analytics";
 import { planDay } from "@/lib/dayPlan";
 import { eveJobFor, eveWanted } from "@/lib/eve";
-import { eveHour, weatherAlertsOn } from "@/lib/notifyPrefs";
+import { eveHour, eveRemindersOn, weatherAlertsOn } from "@/lib/notifyPrefs";
 import { EVE_NATIVE_AHEAD_MS, cancelEveOnPhone, plantEveOnPhone } from "@/lib/eveNative";
 import { weatherUrl } from "@/components/WeatherBlock";
 import type { Lang } from "@/lib/lang";
@@ -48,6 +48,8 @@ export async function replantEve(trip: SavedTrip, lang: Lang) {
     const at = eveWanted(trip.date, Date.now(), inApp ? EVE_NATIVE_AHEAD_MS : undefined, eveHour());
     // The reminder of the old day must not come any more.
     if (inApp) await cancelEveOnPhone(planKey(trip));
+    // Switched off as a whole on the Upozornenia page: nothing is planned (the web one is cancelled there).
+    if (!eveRemindersOn()) return;
     if (at === null || (!inApp && (support() !== "ok" || Notification.permission !== "granted"))) return;
     const plan = savedDayPlan(trip);
     const job = plan ? eveJobFor(trip, plan, trip.sun, lang, trip.closures ?? []) : null;

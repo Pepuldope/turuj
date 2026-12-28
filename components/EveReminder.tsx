@@ -20,7 +20,7 @@ import { planKey } from "@/lib/savedTrips";
 import type { DayPlan } from "@/lib/dayPlan";
 import type { Closure, LatLng } from "@/lib/types";
 import { zonedDate } from "@/lib/zoned";
-import { useEveHour, useWeatherAlerts } from "@/lib/notifyPrefs";
+import { useEveHour, useEveReminders, useWeatherAlerts } from "@/lib/notifyPrefs";
 
 // Under the saved trip: the switch for the evening-before reminder (a push at 19:00, lib/eve.ts) and
 // "Pridať do kalendára" for everyone. An iPhone outside the installed app has no web push, so it only
@@ -87,7 +87,9 @@ export function EveReminder({
   }, []);
 
   /** Túruj itself can remind here: web push in a browser, or the iPhone app planning it on the phone. */
-  const canRemind = can === "ok" || can === "app";
+  // Switched off as a whole on the Upozornenia page: the calendar only, with a line saying where to switch back.
+  const allOn = useEveReminders();
+  const canRemind = (can === "ok" || can === "app") && allOn;
   // The forecast watch comes with the reminder on the web, and in app builds that get Apple push (C314).
   const aboutText =
     wx && (can !== "app" || canWeatherAlerts(nativeApp()))
@@ -263,7 +265,9 @@ export function EveReminder({
   // stays, washed out and explained, instead of quietly missing (design brief: impossible choices are shown).
   const evening = eveAtFor(trip.date, hour);
   const offReason =
-    !canRemind || job !== null || evening === null
+    !allOn && (can === "ok" || can === "app")
+      ? t("Pripomienky večer pred výletom máte vypnuté v Nastaveniach, v časti Upozornenia.")
+      : !canRemind || job !== null || evening === null
       ? null
       : evening <= now
         ? t("Pripomienka chodí o {time} deň pred výletom, na tento deň je už neskoro. Pridajte si výlet do kalendára.", { time })
