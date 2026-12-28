@@ -207,7 +207,13 @@ def main(argv=None):
         log("border not in the OSM file: using last week's public/data/map/border.json")
         osm.border = last
         osm.towns = [f for f in osm.towns if last.contains(Point(f.lon, f.lat))]
-    graph = Graph(osm, cfg["trips"].get("walk_cost"))
+    # TANAP, Pieniny and nature reserves: marked trails only, as on the custom route maps (report 48 B8).
+    keep_only = None
+    if cfg["trips"].get("marked_only_areas", True):
+        from .pathmaps import marked_only_areas
+        keep_only = marked_only_areas(a.pbf)
+    graph = Graph(osm, cfg["trips"].get("walk_cost"), keep_only)
+    log(f"unmarked paths and forest roads left out where walkers keep to marked trails: {graph.off_limits}")
     from .graph import mark_water
     mark_water(graph, *osm_mod.load_water(a.pbf, boxes))
     log(f"graph: {graph.n} nodes, {len(graph.edge_key)} edges")
@@ -238,6 +244,7 @@ def main(argv=None):
         return 1 if unresolved else 0
     car_ok = drive_mod.CarCheck(a.osrm, cfg["trips"]["parking_road_max_m"]) if a.osrm else None
     tb = TripBuilder(cfg, osm, graph, dem, cm, fm, slugs, links, log, car_ok)
+    tb.prev_places = {s: p for s, p in published_where.items() if published.get(s) is None}  # places, not routes
     trips = tb.build()
     trips = apply_overrides(trips, overrides)
     # one fixed order for every output (index, drive-table columns)
@@ -263,6 +270,11 @@ def main(argv=None):
     log(f"other ways left out for walking on car roads: {len(tb.report.get('roady_alt', []))}")
     danger = tb.report.get("danger_road", [])
     log(f"routes along roads between villages (over danger_road_max_m): {len(danger)}: " + ", ".join(f"{d} from {s} {m} m" for d, s, m in danger))
+    village = tb.report.get("village_road", [])
+    log(f"other routes left out for walking open village roads (over minor_road_max_m): {len(village)}: " + ", ".join(f"{d} from {s} {m} m" for d, s, m in village))
+    log(f"first car park swapped for one much nearer on foot: {len(tb.report.get('parking_on_foot', []))}")
+    log(f"places mapped again under a new OSM id that kept their address: {len(tb.report.get('remapped', []))}: "
+        + ", ".join(f"{n} {v}" for n, _, _, v in tb.report.get("remapped", [])))
     log("left out: " + ", ".join(f"{k} {v}" for k, v in sorted(tb.report["rejected"].items())))
     # A rule that finds no place or covers no trip is a rule that silently stopped working
     # (tanap-juranova-dolina covered nothing for weeks, 2026-10-17): stop before publishing.
@@ -287,6 +299,9 @@ def main(argv=None):
             log(f"place count fell from {n_prev} to {n_new}: refusing to publish (use --force)")
             return 1
         tb.report["lost_places"] = lost_places(json.loads(prev.read_text())["trips"], trips)
+        tb.report["shrunk_rules"] = shrunk_rules(json.loads(prev.read_text())["trips"], trips)
+        for rid, before, now in tb.report["shrunk_rules"]:
+            log(f"closure rule {rid} covers {now} places, {before} last week")
         lost = lost_watched(json.loads(prev.read_text())["trips"], trips, cfg.get("watch") or [])
         if lost:
             log(f"well-known places lost their trip since last week: {', '.join(lost)}; refusing to publish "
@@ -325,6 +340,16 @@ def main(argv=None):
     log("map areas: %d" % areas.write(root))
     log("done")
     return 0
+
+
+def shrunk_rules(before, after, min_before=4, keep=0.5):
+    """Closure rules that lost over half their places since last week (report 48 B49: only a rule covering none
+    stopped the run, so one that quietly lost most of its trips went unnoticed). [(rule id, places then, now)]."""
+    from collections import Counter
+
+    count = lambda ts: Counter(i for t in ts if not t.get("variant_of") for i in set(t.get("closure_rule_ids") or ()))
+    b, a = count(before), count(after)
+    return sorted((rid, n, a[rid]) for rid, n in b.items() if n >= min_before and a[rid] < keep * n)
 
 
 def apply_overrides(trips, overrides):
