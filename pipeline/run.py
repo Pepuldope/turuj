@@ -310,6 +310,10 @@ def main(argv=None):
             log(f"closure rule {rid} covers {now} places, {before} last week")
         lost = lost_watched(json.loads(prev.read_text())["trips"], trips, cfg.get("watch") or [])
         if lost:
+            # The report isn't written when the run stops here, so the reasons go to the build log.
+            for n in lost:
+                for why in (tb.report.get("watch") or {}).get(n, [])[:12]:
+                    log(f"  {n}: {why}")
             log(f"well-known places lost their trip since last week: {', '.join(lost)}; refusing to publish "
                 "(see their lines under 'Well-known places' in the report; fix, add to overrides, or --force)")
             return 1
