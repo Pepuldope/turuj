@@ -7,6 +7,7 @@ import type { MonthStats } from "@/lib/visitStore";
 import { useT } from "@/lib/i18n";
 import { openSignIn, useAccount } from "@/lib/account";
 import { StatsGrant } from "@/components/StatsGrant";
+import { DAY_MARKS, lifetimeTotals, MONTH_MARKS } from "@/lib/lifetimeVisits";
 
 interface Stats {
   months: MonthStats[] | null;
@@ -52,6 +53,81 @@ function split(counts: Record<string, number> | undefined, labels: [string, stri
     .filter(([key]) => (counts?.[key] ?? 0) > 0)
     .map(([key, label]) => `${t(label)} ${counts![key]}`)
     .join(", ");
+}
+
+/** "12 %": a share of the people counted, whole per cent. */
+function share(n: number, of: number): string {
+  if (of <= 0) return "";
+  const pc = Math.round((100 * n) / of);
+  return n > 0 && pc === 0 ? "<1 %" : `${pc} %`;
+}
+
+/** How many browsers reached this all-time mark in the month. */
+function mark(e: MonthEvents, key: string): number {
+  return e.visitDays?.[key] ?? 0;
+}
+
+/** Visit days over all time (lib/lifetimeVisits.ts): marks each browser reached once, summed over every month. */
+function AllTime({ events }: { events: MonthEvents[] }) {
+  const t = useT();
+  const counted = events.filter((e) => Object.keys(e.visitDays ?? {}).length > 0);
+  const all = lifetimeTotals(counted.map((e) => e.visitDays));
+  // Marks nobody has reached yet say nothing: only the first of them is shown, so the table grows as people come back.
+  const dayRows = DAY_MARKS.filter((d) => d > 1 && (d === 2 || all.days[d] > 0 || all.days[DAY_MARKS[DAY_MARKS.indexOf(d) - 1]] > 0));
+  const monthRows = MONTH_MARKS.filter((m) => m === 2 || all.months[m] > 0 || all.months[MONTH_MARKS[MONTH_MARKS.indexOf(m) - 1]] > 0);
+  const rows: [string, number][] = [
+    ...dayRows.map((d): [string, number] => [t(d < 5 ? "aspoň {n} rôzne dni" : "aspoň {n} rôznych dní", { n: d }), all.days[d]]),
+    ...monthRows.map((m): [string, number] => [t("aspoň v {n} rôznych mesiacoch", { n: m }), all.months[m]]),
+  ];
+  return (
+    <>
+      <h2>{t("Návraty za celý čas")}</h2>
+      <p className="text-sm">
+        {t("Koľko rôznych dní ľudia na Túruj prišli za celý čas, nielen v jednom mesiaci. Každý prehliadač si sám počíta svoje dni a keď prvýkrát dosiahne 2, 3, 4, 5, 10… dní alebo 2, 3, 6, 12 mesiacov, pripočíta jedna k súčtu. Na server nejde nič, čo by návštevy spájalo. Počíta sa od 28. 12. 2026, skoršie návštevy nepoznáme; vymazanie údajov prehliadača začne znova od jedného dňa.")}
+      </p>
+      {all.people === 0 ? (
+        <p className="text-sm">{t("Zatiaľ nič, prvé čísla pribudnú po prvých návštevách.")}</p>
+      ) : (
+        <>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-[var(--border)]">
+                <th className="py-2">{t("Prišli")}</th>
+                <th>{t("Ľudia")}</th>
+                <th>{t("Podiel")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-[var(--border)]">
+                <td className="py-2">{t("aspoň raz (všetci)")}</td>
+                <td className="font-semibold">{all.people}</td>
+                <td>100 %</td>
+              </tr>
+              {rows.map(([label, n]) => (
+                <tr key={label} className="border-b border-[var(--border)]">
+                  <td className="py-2">{label}</td>
+                  <td className="font-semibold">{n}</td>
+                  <td>{share(n, all.people)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-sm">
+            {t("Prehliadače, ktoré Túruj používali už pred 28. 12. 2026 (mali uložené výlety, štart alebo nastavenia): {n}. Tí naozaj prišli viackrát, ako ukazujú čísla.", { n: all.before })}
+          </p>
+          {counted.length > 1 && (
+            <ul className="text-sm">
+              {counted.map((e) => (
+                <li key={e.month}>
+                  <b>{e.month}:</b> {t("noví {a}, druhý deň {b}, štvrtý deň {c}, druhý mesiac {d}", { a: mark(e, "1"), b: mark(e, "2"), c: mark(e, "4"), d: mark(e, "m2") })}
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </>
+  );
 }
 
 /** The tables on /statistiky, read from /api/statistiky when the page opens. */
@@ -117,6 +193,7 @@ export function StatsTables() {
         </table>
       )}
       <p className="text-sm opacity-70">{t("Počítame len prehliadače, v ktorých človek klikol, ťukol, posunul stránku alebo pohol myšou, a nie roboty ani cloudové servery (od 15. 12. 2026). 14. 12. 2026 prišlo asi 5 100 automatických „návštev“ za jeden deň: z decembra sú vyradené.")}</p>
+      {events && <AllTime events={events} />}
       {rows && rows.some((r) => r.month >= APP_FROM) && (
         <>
           <h2>{t("iPhone appka")}</h2>

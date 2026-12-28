@@ -26,8 +26,8 @@ export async function POST(request: Request): Promise<Response> {
     if (detail !== null) {
       const day = localDay(new Date());
       await countEvent(day, name as string, detail);
-      // From the iPhone app: also its own counter, so the app shows apart from the website.
-      if (fromIosApp(userAgent)) await countAppEvent(day, name as string);
+      // From the iPhone app: also its own counter, so the app shows apart from the website (not for the all-time visit marks).
+      if (fromIosApp(userAgent) && name !== "visit_days") await countAppEvent(day, name as string);
     }
   } catch (err) {
     console.warn("[event] not counted:", err);

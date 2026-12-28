@@ -183,6 +183,11 @@ function keep(name: string, detail: string): void {
   });
 }
 
+/** The all-time visit marks this visit reached (lib/lifetimeVisits.ts), to our own counters only: not an Umami event. */
+export function keepVisitMarks(marks: readonly string[]): void {
+  for (const mark of marks) keep("visit_days", mark);
+}
+
 let usedSent = false;
 
 /** Tells /api/visit that this visitor-day is a use day. Once per page load. */
