@@ -134,6 +134,30 @@ struct NextTrips: Codable, Equatable {
         }
     }
 
+    /// "v sobotu", "vo štvrtok", "dnes", "zajtra" (English "on Saturday", "today", "tomorrow"): for "V sobotu na Sitno".
+    static func onDay(_ trip: NextTrip, at: Date, english: Bool) -> String {
+        switch daysUntil(trip.date, from: at) ?? 99 {
+        case ...0: return english ? "today" : "dnes"
+        case 1: return english ? "tomorrow" : "zajtra"
+        default:
+            if english { return "on \(trip.weekday)" }
+            switch trip.weekday.lowercased() {
+            case "streda": return "v stredu"
+            case "štvrtok": return "vo štvrtok"
+            case "sobota": return "v sobotu"
+            case "nedeľa": return "v nedeľu"
+            case let w: return "v \(w)"
+            }
+        }
+    }
+
+    /// November to March: the widget's hills get snow on the tops.
+    static func isWinter(_ date: String) -> Bool {
+        let parts = date.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return false }
+        return parts[1] >= 11 || parts[1] <= 3
+    }
+
     /// The day as the widget names it: "dnes", "zajtra", else the weekday the page wrote.
     static func dayWord(_ trip: NextTrip, at: Date, english: Bool) -> String {
         switch daysUntil(trip.date, from: at) ?? 99 {

@@ -89,6 +89,8 @@ jobs:
           # trip_json (each trip's own file for the Worker) is not part of the dropped-and-refilled
           # schema; make sure it exists so the query below can read it.
           npx wrangler d1 execute "$DB" --remote --command "$(python -m pipeline.db --trip-json-sql)" -y
+          # load_state: the schema of the last whole load, kept when a load is cut off (pipeline/db.py).
+          npx wrangler d1 execute "$DB" --remote --command "$(python -m pipeline.db --load-state-sql)" -y
           npx wrangler d1 execute "$DB" --remote --json --command "$(python -m pipeline.db --have-sql)" \
             > build/have.json 2>/dev/null || rm -f build/have.json
           python -m pipeline.db --have build/have.json --out build/db.sql --parts build/parts

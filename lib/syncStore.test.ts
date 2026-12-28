@@ -254,9 +254,19 @@ describe("deleting an account and totals", () => {
 });
 
 describe("anything new? (review A62)", () => {
+  it("never tells a version that holds a change the answer missed (review, Dec 2026)", async () => {
+    await store.syncAccount(acc, { plans: [plan("a", 1)] }, NOW);
+    // A quiet sync reads the version before the items: a write landing in between leaves it behind.
+    const quiet = await store.syncAccount(acc, { plans: [{ key: "a", at: 1 }] }, NOW);
+    await store.syncAccount(acc, { plans: [plan("b", 2)] }, NOW);
+    expect((await store.checkAccount(acc, quiet.rev ?? 0)).same).toBe(false);
+  });
+
   it("answers same until something is written, and a quiet sync keeps the version", async () => {
     const first = await store.syncAccount(acc, { plans: [plan("a", 1)] }, NOW);
-    expect(first.rev).toBe(1);
+    // The writer is told the version from before its write, so its own next check syncs once more (review, Dec 2026).
+    expect(first.rev).toBe(0);
+    expect(await store.checkAccount(acc, 0)).toMatchObject({ same: false, rev: 1 });
     expect(await store.checkAccount(acc, 1)).toEqual({ ok: true, same: true, rev: 1 });
     const quiet = await store.syncAccount(acc, { plans: [{ key: "a", at: 1 }] }, NOW);
     expect(quiet.rev).toBe(1);

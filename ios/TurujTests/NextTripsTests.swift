@@ -67,4 +67,18 @@ final class NextTripsTests: XCTestCase {
         XCTAssertNil(Site.path(fromAppLink: URL(string: "turuj://open?path=//example.com")!))
         XCTAssertNil(Site.path(fromAppLink: URL(string: "https://turuj.sk/")!))
     }
+
+    func testDayPhraseForTheSentence() throws {
+        let feed = try XCTUnwrap(NextTrips.from(["v": 1, "lang": "sk", "trips": [trip("sitno", "2026-12-27")]]))
+        let t = try XCTUnwrap(feed.trips.first)
+        XCTAssertEqual(NextTrips.onDay(t, at: at(2026, 12, 25), english: false), "v sobotu")
+        XCTAssertEqual(NextTrips.onDay(t, at: at(2026, 12, 26), english: false), "zajtra")
+        XCTAssertEqual(NextTrips.onDay(t, at: at(2026, 12, 27, 6), english: false), "dnes")
+        var thu = t
+        thu.weekday = "štvrtok"
+        thu.date = "2027-01-07"
+        XCTAssertEqual(NextTrips.onDay(thu, at: at(2026, 12, 25), english: false), "vo štvrtok")
+        XCTAssertTrue(NextTrips.isWinter("2026-12-27"))
+        XCTAssertFalse(NextTrips.isWinter("2027-06-12"))
+    }
 }

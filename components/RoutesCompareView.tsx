@@ -38,7 +38,12 @@ export async function RoutesCompareView({ slug, lang }: { slug: string; lang: La
   return (
     <main className="flex flex-1 flex-col lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
       <RouteCompare slug={slug} destination={trip.destination.name} goal={trip.destination.location} routes={routes} walks={walks}>
-        <nav aria-label={tr(lang, "Navigácia")} className="mt-[env(safe-area-inset-top)] flex items-center gap-3 lg:mt-0">
+        <nav
+          aria-label={tr(lang, "Navigácia")}
+          // Room on the right for the site's account and menu buttons, which float over this row on phones
+          // and tablets (device check, 26 Dec 2026: the title ran under them at 360 px).
+          className="mt-[env(safe-area-inset-top)] flex items-center gap-3 pr-[100px] lg:mt-0 lg:pr-0"
+        >
           <Link
             // Back to the route step it came from, not the trip's intro page (Peter, 23 Dec 2026).
             href={langPath(lang, `/trasa/${slug}#krok-1`)}

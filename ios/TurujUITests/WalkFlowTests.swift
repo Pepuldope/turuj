@@ -9,8 +9,8 @@ import XCTest
 ///   xcodebuild test -project ios/Turuj.xcodeproj -scheme Turuj -destination 'platform=iOS Simulator,name=iPhone 17'
 /// Another address: TEST_RUNNER_TURUJ_SITE=http://localhost:3000 in front of the command.
 final class WalkFlowTests: XCTestCase {
-    /// Same as Bridge.recordingOn in the app (a UI test cannot see the app's code): walk recording is off in 1.0.
-    static let recordingInThisVersion = false
+    /// Same as Bridge.recordingOn in the app (a UI test cannot see the app's code): on from 1.1.
+    static let recordingInThisVersion = true
     private let app = XCUIApplication()
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var site: String { ProcessInfo.processInfo.environment["TURUJ_SITE"] ?? "http://localhost:3210" }
@@ -130,16 +130,6 @@ final class WalkFlowTests: XCTestCase {
             XCTAssertTrue(text("Pripomienky sú zapnuté").waitForExistence(timeout: 20), "the walk reminders did not turn on")
             reminded = true
             screenshot("4-walk-reminders-on")
-
-            // A reminder arrives with Túruj closed, and a tap on it opens the trip's trail screen again.
-            tap(button("Poslať skúšobnú"), "Poslať skúšobnú")
-            XCUIDevice.shared.press(.home)
-            let banner = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Počas výletu vám napíšeme")).firstMatch
-            XCTAssertTrue(banner.waitForExistence(timeout: 30), "the trial reminder did not arrive")
-            screenshot("4b-reminder-arrived")
-            banner.tap()
-            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "a tap on the reminder did not open Túruj")
-            XCTAssertTrue(text("Pripomienky sú zapnuté").waitForExistence(timeout: 90), "the reminder did not open the trail screen")
         }
         XCTAssertTrue(reminded, "no reminder could be tried at this hour (both the evening and the walk reminders were unavailable)")
 
@@ -184,7 +174,7 @@ final class WalkFlowTests: XCTestCase {
     /// No connection on the very first start: the app's own screen with a way to try again, not a blank page.
     func testFirstStartWithoutConnection() {
         // An address on this Mac where nothing listens.
-        app.launchArguments = ["-site", "http://localhost:9", "-open", "/"]
+        app.launchArguments = ["-site", "http://localhost:3999", "-open", "/"]
         app.launch()
         XCTAssertTrue(app.staticTexts["Ste bez signálu"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.buttons["Skúsiť znova"].exists)

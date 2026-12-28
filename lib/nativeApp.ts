@@ -43,6 +43,64 @@ export function canLiveActivity(app: NativeApp | null): boolean {
   return canRecord(app) && !!app?.features?.includes("liveActivity");
 }
 
+/**
+ * Whether this app build signs in with Apple and with Google (app 1.2 on, plan C301). They come together: App Review
+ * 4.8 wants a private option such as Apple wherever Google is offered. Older builds keep email and password only.
+ */
+export function canSignIn(app: NativeApp | null): boolean {
+  return !!app?.features?.includes("signin");
+}
+
+/** What Apple's sheet gave the app: the token to check, a code for deleting the account, and the name on first use. */
+export interface AppleAnswer {
+  identityToken: string;
+  authorizationCode: string;
+  name: string | null;
+}
+
+/** A random nonce: the app hands Apple its SHA-256, the server checks the token carries it. */
+export function newNonce(): string {
+  const a = crypto.getRandomValues(new Uint8Array(24));
+  return [...a].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Apple's sign-in sheet. null when the person closed it; throws when the app could not show it. */
+export async function askApple(nonce: string): Promise<AppleAnswer | null> {
+  const got = (await nativeApp()?.call("signin.apple", { nonce })) as Partial<AppleAnswer> & { cancelled?: boolean } | null;
+  if (!got || got.cancelled) return null;
+  if (typeof got.identityToken !== "string") throw new Error("no token");
+  return { identityToken: got.identityToken, authorizationCode: String(got.authorizationCode ?? ""), name: typeof got.name === "string" && got.name ? got.name : null };
+}
+
+/** Our Google sign-in in Apple's sheet; the ticket and verifier to swap for a session. null when closed. */
+export async function askGoogle(lang: string): Promise<{ ticket: string; verifier: string } | { error: string } | null> {
+  const got = (await nativeApp()?.call("signin.google", { lang })) as { ticket?: string; verifier?: string; error?: string; cancelled?: boolean } | null;
+  if (!got || got.cancelled) return null;
+  if (got.error) return { error: got.error };
+  return typeof got.ticket === "string" && typeof got.verifier === "string" ? { ticket: got.ticket, verifier: got.verifier } : { error: "app" };
+}
+
+/**
+ * Whether this app build can get forecast-got-worse alerts by Apple push (app 1.2 on, C314). The page then hands the
+ * server the plan's watch with the app's push token (lib/eveNative.ts); the evening reminder itself stays on the phone.
+ */
+export function canWeatherAlerts(app: NativeApp | null): boolean {
+  return !!app?.features?.includes("weatherAlerts");
+}
+
+/** The app's Apple push token, or null (notifications off, no signal, an older app). */
+export async function nativePushToken(): Promise<{ apns: string; env: "production" | "sandbox" } | null> {
+  const app = nativeApp();
+  if (!canWeatherAlerts(app)) return null;
+  try {
+    const got = (await app!.call("push.token")) as { token?: unknown; env?: unknown } | null;
+    if (typeof got?.token !== "string" || !/^[0-9a-f]{64,200}$/.test(got.token)) return null;
+    return { apns: got.token, env: got.env === "sandbox" ? "sandbox" : "production" };
+  } catch {
+    return null;
+  }
+}
+
 /** The app once the page knows it runs inside it; null on the server, in a browser, and for the first render. */
 export function useNativeApp(): NativeApp | null {
   const [app, setApp] = useState<NativeApp | null>(null);

@@ -1,15 +1,18 @@
 import { refuseOnPreview } from "@/lib/previewGuard";
 import { getDb } from "@/lib/d1";
-import { REMINDER_KINDS, cancelEve, cancelReminders, cleanName, eveText, messageFor, planEve, planReminders, vapidKeys } from "@/lib/pushPlan";
+import { REMINDER_KINDS, cancelEve, cancelReminders, cancelWatch, cleanName, eveText, planEve, planReminders, planWatch, vapidKeys } from "@/lib/pushPlan";
+import { apnsConfig, apnsEndpoint, apnsSubOf } from "@/lib/apns";
 import type { PlanItem, ReminderKind } from "@/lib/pushPlan";
-import { eveAtFor } from "@/lib/eve";
+import { eveAtFor, eveHourOf } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
 import { OTHER_SITE, TOO_MANY, declaredTooBig, fromOtherSite, overCallLimit } from "@/lib/routeGuard";
 import { isPushEndpoint, pushKeysLookRight, sendPush, vapidPublicKey } from "@/lib/webPush";
 import type { PushSub } from "@/lib/webPush";
 
 // Reminders during a walk (lib/pushPlan.ts). GET: the key the browser subscribes with.
-// POST {action: "plan" | "cancel" | "test", sub, slug, ...}: our pages only, a few calls a minute.
+// POST {action: "plan" | "cancel", sub, slug, ...}: our pages only, a few calls a minute.
+// The iPhone app plans its reminders on the phone; it comes here only for the forecast watch
+// (action "watch" / "watch-cancel", sub = {apns, env}: lib/apns.ts, lib/weatherWatch.ts).
 
 const MAX_BODY = 3000;
 const NO_DB = () => Response.json({ error: "Pripomienky teraz nefungujú." }, { status: 503 });
@@ -62,10 +65,32 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return Response.json({ error: "bad request" }, { status: 400 });
   }
-  const sub = subOf(body.sub);
   const slug = typeof body.slug === "string" && /^[a-z0-9-]{1,140}$/.test(body.slug) ? body.slug : null;
-  if (!sub || !slug) return Response.json({ error: "bad request" }, { status: 400 });
   const lang = body.lang === "en" ? "en" : "sk";
+  if (body.action === "watch" || body.action === "watch-cancel") {
+    const app = apnsSubOf(body.sub);
+    if (!app || !slug) return Response.json({ error: "bad request" }, { status: 400 });
+    // No Apple key on the server yet: say so, and the app keeps only its own reminders.
+    if (!apnsConfig({ APNS_KEY: process.env.APNS_KEY, APNS_KEY_ID: process.env.APNS_KEY_ID })) return Response.json({ planned: false });
+    // The key is for Apple's production server only (TestFlight, App Store): a build run from Xcode gets no alerts.
+    if (app.env === "sandbox" && body.action === "watch") return Response.json({ planned: false });
+    const db = await getDb();
+    if (!db) return NO_DB();
+    try {
+      if (body.action === "watch-cancel") {
+        await cancelWatch(db, apnsEndpoint(app), slug);
+        return Response.json({ ok: true });
+      }
+      const job = eveJob(body, slug, lang);
+      if (!job) return Response.json({ error: "bad request" }, { status: 400 });
+      return Response.json({ planned: await planWatch(db, app, job) });
+    } catch (err) {
+      console.warn("[push] watch failed:", err);
+      return Response.json({ error: "Pripomienky sa teraz nepodarilo nastaviť." }, { status: 503 });
+    }
+  }
+  const sub = subOf(body.sub);
+  if (!sub || !slug) return Response.json({ error: "bad request" }, { status: 400 });
   const db = await getDb();
   if (!db) return NO_DB();
   try {
@@ -73,10 +98,6 @@ export async function POST(request: Request): Promise<Response> {
       const kind = REMINDER_KINDS.includes(body.kind as ReminderKind) ? (body.kind as ReminderKind) : undefined;
       await cancelReminders(db, sub.endpoint, slug, kind);
       return Response.json({ ok: true });
-    }
-    if (body.action === "test") {
-      const got = await sendPush(sub, JSON.stringify(messageFor("test", "", slug, Date.now(), lang)), await vapidKeys(db));
-      return Response.json({ ok: got === "ok" });
     }
     if (body.action === "eve" || body.action === "eve-test") {
       const job = eveJob(body, slug, lang);
@@ -87,9 +108,10 @@ export async function POST(request: Request): Promise<Response> {
         const got = await sendPush(sub, await eveText(job), await vapidKeys(db));
         return Response.json({ ok: got === "ok" });
       }
-      const at = eveAtFor(date);
+      // The hour picked on /nastavenia (17-21, else 19) and whether weather alerts are wanted.
+      const at = eveAtFor(date, eveHourOf(body.hour));
       if (at === null) return Response.json({ error: "bad request" }, { status: 400 });
-      return Response.json({ planned: await planEve(db, sub, job, at) });
+      return Response.json({ planned: await planEve(db, sub, job, at, Date.now(), body.watch !== false) });
     }
     if (body.action === "eve-cancel") {
       await cancelEve(db, sub.endpoint, slug);

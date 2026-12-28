@@ -237,9 +237,12 @@ export function monthTable(at: LatLng, walkMin: number, closures: Closure[] = []
       const w = wallClock(d);
       return w.h * 60 + w.mi;
     };
+    // The month's latest sunrise: a start time before it is in the dark on some day (outside review, Dec 2026).
+    let lastSunrise = minuteOf(plan.sunrise);
     for (let day = 1; day <= DAYS_IN_MONTH[month - 1]; day++) {
       const p = planDay({ date: `${TABLE_YEAR}-${mm}-${String(day).padStart(2, "0")}`, start: "06:00", driveMin: null, hikeMin: walkMin, location: at });
       if (p && minuteOf(p.latestStart) < minuteOf(worst.latestStart)) worst = p;
+      if (p) lastSunrise = Math.max(lastSunrise, minuteOf(p.sunrise));
     }
     const closedDays: number[] = [];
     const who = new Set<string>();
@@ -266,7 +269,7 @@ export function monthTable(at: LatLng, walkMin: number, closures: Closure[] = []
     rows.push({
       month,
       sunset: plan.sunset,
-      latest: closedDays.length === 0 && latest >= plan.sunrise ? latest : null,
+      latest: closedDays.length === 0 && minuteOf(latest) >= lastSunrise ? latest : null,
       closedBy: full ? by : null,
       partial: closedDays.length > 0 && !full ? { by, span: runs.join(", ") } : null,
     });

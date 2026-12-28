@@ -11,7 +11,7 @@ import { useUserLocation } from "@/lib/userLocation";
 import "@/lib/legacyStorage";
 import { useT } from "@/lib/i18n";
 
-type App = "google" | "mapy";
+export type App = "google" | "mapy";
 
 // The visitor's maps app, remembered in this browser for every trip.
 const KEY = "turuj-maps-app";
@@ -30,13 +30,19 @@ function subscribe(cb: () => void) {
   return () => window.removeEventListener(EVENT, cb);
 }
 
-function pickApp(app: App) {
+/** Google Maps or Mapy.com, the same pick on every trip and on /nastavenia. */
+export function pickApp(app: App) {
   try {
     localStorage.setItem(KEY, app);
   } catch {
     // Storage blocked: the pick lasts until the next render only.
   }
   window.dispatchEvent(new Event(EVENT));
+}
+
+/** The remembered maps app, live: a pick on another part of the page shows here at once. */
+export function useMapsApp(): App {
+  return useSyncExternalStore(subscribe, readApp, () => "google" as App);
 }
 
 const segBtn = (on: boolean) =>
@@ -75,7 +81,7 @@ export function NavHandoff({
   // Without a parking lot the drive ends on the nearest road, not at a parking.
   const { parking } = useTripAccess();
   const t = useT();
-  const app = useSyncExternalStore(subscribe, readApp, () => "google" as App);
+  const app = useMapsApp();
   const canWalk = walkFrom !== null && walk.points.length > 1;
   if (!drive && !canWalk) return null;
   const google = app === "google";

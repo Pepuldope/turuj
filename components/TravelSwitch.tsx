@@ -6,6 +6,7 @@ import { useTripSettings } from "@/lib/tripSettings";
 import type { Travel } from "@/lib/tripSettings";
 import type { UiIconName } from "@/lib/uiIcons";
 import { UiIcon } from "@/components/UiIcon";
+import { Reveal } from "@/components/Reveal";
 import { NoParkingChip, NoStopChip } from "@/components/routeBits";
 import { useT } from "@/lib/i18n";
 import type { StopTotal } from "@/lib/stopPick";
@@ -122,7 +123,7 @@ export function TravelSwitch({
         })}
         {walkMin !== null && tile("walk", { label: t("Pešo"), icon: "walker", time: formatDurationShort(walkMin), on: walking, onPick: () => onWalk?.(true) })}
       </div>
-      {noBus && why && (
+      <Reveal open={noBus && why}>
         <p
           role="status"
           className="flex items-start gap-1.5 rounded-xl border-2 border-[var(--warn)] bg-[var(--warn-bg)] px-3 py-2 text-sm text-[var(--warn)]"
@@ -133,8 +134,8 @@ export function TravelSwitch({
             {t("Pri štarte tejto cesty nepoznáme zastávku, preto plánujeme cestu autom. Ak chcete ísť autobusom, vyberte inú cestu so zastávkou.")}
           </span>
         </p>
-      )}
-      {noCar && why && (
+      </Reveal>
+      <Reveal open={noCar && why}>
         <p
           role="status"
           className="flex items-start gap-1.5 rounded-xl border-2 border-[var(--warn)] bg-[var(--warn-bg)] px-3 py-2 text-sm text-[var(--warn)]"
@@ -145,7 +146,7 @@ export function TravelSwitch({
             {t("Pri štarte tejto cesty nie je kde nechať auto, preto plánujeme cestu autobusom alebo vlakom. Ak chcete ísť autom, vyberte inú cestu s parkoviskom.")}
           </span>
         </p>
-      )}
+      </Reveal>
     </div>
   );
 }

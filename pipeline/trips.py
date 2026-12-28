@@ -2337,7 +2337,11 @@ class TripBuilder:
             else "lahka" if duration <= 180 and up <= 400 and max_sac <= 2
             else "stredna"
         )
-        family = difficulty == "lahka" and duration <= 150 and max_sac <= 2
+        # Ladders, chains or a via ferrata on the way are no family walk, however short (outside review, Dec 2026:
+        # Dolné diery "s lávkami a rebríkmi" was marked for families).
+        climbs = any(w.highway == "ladder" or "ladder=yes" in w.tags or any(t.startswith("via_ferrata_scale=") for t in w.tags)
+                     for w in e_way)
+        family = difficulty == "lahka" and duration <= 150 and max_sac <= 2 and not climbs
 
         # marking colours by length
         col_len = {}

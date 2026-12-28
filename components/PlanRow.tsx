@@ -9,6 +9,7 @@ import { planKey, useSavedTrips } from "@/lib/savedTrips";
 import type { SavedTrip } from "@/lib/savedTrips";
 import { useTripSettings } from "@/lib/tripSettings";
 import { UiIcon } from "@/components/UiIcon";
+import { PLAN_START_EVENT, openPlanPage } from "@/components/PlanStartButton";
 
 /**
  * The way back to a plan on the planned trip's own page (Peter, 25 Nov 2026, C213): a row at the bottom of
@@ -30,11 +31,21 @@ export function PlanRow({ slug }: { slug: string }) {
   // "Naplánovať znova" in the visit card). Its choices come back only on a tap, never by themselves (C230, Peter's pick).
   const passed = today && !plan ? trips.filter((x) => x.slug === slug && !x.doneAt && x.date < today).sort((a, b) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time))[0] : undefined;
   if (!today || (!plan && !passed)) return null;
-  const toPlan = () => document.getElementById(PLAN_CARD_ID)?.scrollIntoView({ block: "start", behavior: smoothScroll() });
+  // On step pages the plan card is hidden on this first page, so scrolling to it did nothing (outside review, Dec 2026):
+  // turn to the plan's page instead (Váš deň for a plan ahead, step 1 for one used again). Without step pages, scroll.
+  const toPlan = (page: "result" | "start") => {
+    const card = document.getElementById(PLAN_CARD_ID);
+    if (card && card.offsetParent !== null && card.getClientRects().length > 0) {
+      card.scrollIntoView({ block: "start", behavior: smoothScroll() });
+      return;
+    }
+    if (page === "start") window.dispatchEvent(new Event(PLAN_START_EVENT));
+    else openPlanPage("result");
+  };
   const openIt = (p: SavedTrip) => {
     putBack(p);
     track("plan_open", { from: "trip" });
-    toPlan();
+    toPlan("result");
   };
 
   if (!plan && passed) {
@@ -53,7 +64,7 @@ export function PlanRow({ slug }: { slug: string }) {
           onClick={() => {
             reuse(passed);
             track("plan_open", { from: "passed" });
-            toPlan();
+            toPlan("start");
           }}
           aria-label={t("Použiť znova minulý plán, okrem dňa")}
           className="-my-2 -mr-2 shrink-0 py-2 pr-2 pl-1 text-sm font-bold text-[var(--accent)] underline underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"

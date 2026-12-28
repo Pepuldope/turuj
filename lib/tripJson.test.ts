@@ -46,6 +46,22 @@ describe("trip files from D1", () => {
     expect(kept.headers.get("Cache-Control")).toBe("public, max-age=3600");
   });
 
+  it("tags the file with the row's hash, and answers 304 when the browser has it (review, Dec 2026)", async () => {
+    fakeCache();
+    const c = ctx();
+    const first = await tripJson(get("/data/trips/krivan.json"), fakeDb({ body: BODY, hash: "abc123" } as { body: string }).db, c);
+    expect(first?.headers.get("ETag")).toBe('W/"abc123"');
+    const again = new Request("https://turuj.sk/data/trips/krivan.json", { headers: { "If-None-Match": 'W/"abc123"' } });
+    const res = await tripJson(again, fakeDb({ body: BODY, hash: "abc123" } as { body: string }).db, c);
+    expect(res?.status).toBe(304);
+    expect(await res?.text()).toBe("");
+    // A kept copy answers with the same tag.
+    fakeCache(new Response(BODY, { headers: { "X-Turuj-Hash": "abc123" } }));
+    const hit = await tripJson(again, fakeDb(null).db, c);
+    expect(hit?.status).toBe(304);
+    await c.done();
+  });
+
   it("a hit in the edge cache reads no row", async () => {
     fakeCache(new Response(BODY, { headers: { "Cache-Control": "public, max-age=3600" } }));
     const { db, prepare } = fakeDb({ body: "other" });

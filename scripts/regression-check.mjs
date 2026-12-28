@@ -405,7 +405,7 @@ const CHECKS = [
     said: "15 Nov 2026 (C164): every page in English too, \"so I don't have to do anything later\".",
     title: "Every page has a working /en twin with lang=\"en\"",
     async run() {
-      const paths = ["/", "/ako-to-funguje", "/aplikacia", "/caste-otazky", "/nahlasit-chybu", "/napiste-nam", "/o-nas", "/podmienky", "/poslat-fotku", "/pristupnost", "/statistiky", "/sukromie", "/ulozene", "/uzavery", "/zdroje", `/trasa/${TRIP}`, `/trasa/${TRIP}/cesty`, `/vylety-z/${TOWN}`];
+      const paths = ["/", "/ako-to-funguje", "/aplikacia", "/caste-otazky", "/nahlasit-chybu", "/napiste-nam", "/o-nas", "/podmienky", "/poslat-fotku", "/pristupnost", "/statistiky", "/sukromie", "/ulozene", "/nastavenia", "/uzavery", "/zdroje", `/trasa/${TRIP}`, `/trasa/${TRIP}/cesty`, `/vylety-z/${TOWN}`];
       const ctx = await browser.newContext();
       const bad = [];
       for (const p of paths) {
@@ -643,6 +643,154 @@ async function stepBack(vp) {
   const ok = nextOk && afterNext === "#krok-2" && afterBack === "#krok-1" && afterBrowserBack === "#krok-1";
   return { ok, detail: nextOk ? seen.join(", ") : "no Ďalej button on step 1" };
 }
+
+// R27 (Peter, 24 Dec 2026 17:16, custom route on the phone): "tops of the bottom part are being cut off, the button to
+// go to next step is at the bottom of the list, parking spot list is expanded by default, the more lower button does
+// not show up normally but only at the bottom … you cant focus on the map … the pull tab is absolutely missing", and
+// 17:23 "the top bar is too large. Compare against normal planning steps". The device check (scripts/device-check.mjs)
+// looks for the same kinds of mistakes on every page and every screen; this pins the page they happened on.
+CHECKS.push({
+  id: "R27",
+  said: "24 Dec 2026: custom route on the phone: next-step button at the end of the list, car park list open, no pull tab, \"more below\" only at the end, top bar taller than the normal steps.",
+  title: "Phone custom route works like the normal steps: bar at the bottom, pull tab, folded car parks, \"more below\" pill, same top",
+  async run() {
+    const bad = [];
+    const seen = [];
+    const look = (page) =>
+      page.evaluate(`(() => { const shown = ${SHOWN};
+        const vis = (sel) => [...document.querySelectorAll(sel)].filter(shown);
+        const next = vis("button, a").find((b) => /^(Ďalej|Uložiť:)/.test(b.textContent.trim()));
+        const nr = next && next.getBoundingClientRect();
+        const map = vis(".maplibregl-map")[0];
+        const pill = vis("button").find((b) => /nižšie/.test(b.textContent));
+        return {
+          next: next ? { top: Math.round(nr.top), bottom: Math.round(nr.bottom) } : null,
+          vh: innerHeight,
+          tab: vis('button[aria-label="Zväčšiť alebo zmenšiť mapu"]').length,
+          mapTop: map ? Math.round(map.getBoundingClientRect().top) : null,
+          pill: !!pill && pill.getBoundingClientRect().bottom <= innerHeight,
+          longer: document.documentElement.scrollHeight > innerHeight + 40,
+          starts: vis('[role="radio"]').filter((r) => !/Autom|Autobusom|By car|By bus/.test(r.textContent)).length,
+          moreStarts: vis("button").some((b) => /Zobraziť ďalšie/.test(b.textContent)),
+        }; })()`);
+    // The normal step 1 on the same phone: where its map starts is what the custom route's top has to match.
+    const n = await open(`/trasa/${TRIP}#krok-1`, { vp: PHONE });
+    const normal = await look(n.page);
+    await n.close();
+    const c = await open(`/trasa/${TRIP}/vlastna`, { vp: PHONE });
+    const start = await look(c.page);
+    await c.close();
+    for (const [name, v] of [["start step", start]]) {
+      if (!v.next) bad.push(`${name}: no Ďalej button`);
+      else if (v.next.bottom > v.vh || v.next.top < v.vh - 140) bad.push(`${name}: Ďalej at ${v.next.top}-${v.next.bottom} px, not in the bottom bar of a ${v.vh} px screen`);
+      if (!v.tab) bad.push(`${name}: no pull tab under the map`);
+      if (v.longer && !v.pill) bad.push(`${name}: step goes on below but no "nižšie" pill on the screen`);
+      if (v.starts > 4) bad.push(`${name}: ${v.starts} car parks open at once (3 nearest + "Zobraziť ďalšie")`);
+      if (v.starts && !v.moreStarts && v.starts >= 3) bad.push(`${name}: no "Zobraziť ďalšie" under the car parks`);
+      // Peter's complaint was a taller top; the normal steps leave a thin strip under their bar, so up to 12 px less is fine.
+      if (normal.mapTop != null && v.mapTop != null && (v.mapTop > normal.mapTop + 8 || v.mapTop < normal.mapTop - 12)) bad.push(`${name}: map starts at ${v.mapTop} px, the normal steps' at ${normal.mapTop} px (top bar taller or shorter)`);
+      seen.push(`${name}: Ďalej ${v.next ? `${v.next.top}-${v.next.bottom}` : "none"}/${v.vh}, tab ${v.tab}, map top ${v.mapTop} (normal ${normal.mapTop}), car parks ${v.starts}${v.moreStarts ? " + more" : ""}, pill ${v.pill}`);
+    }
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : seen.join("; ") };
+  },
+});
+
+// R28 (Peter, 27 Dec 2026 14:27): "the english preference does not save after turning the app off". The app opens
+// the Slovak home page; a person who tapped English must get English again (lib/langChoice.ts).
+CHECKS.push({
+  id: "R28",
+  said: "27 Dec 2026: the English choice is lost after closing the app and opening it again.",
+  title: "iPhone app: after a tap on English in the menu, opening the app again shows the English home page",
+  async run() {
+    const ctx = await browser.newContext({ viewport: { width: PHONE.width, height: PHONE.height }, isMobile: true, hasTouch: true, serviceWorkers: "block", locale: "sk-SK" });
+    await ctx.route(/umami/, (r) => r.fulfill({ status: 204, body: "" }));
+    // What the iPhone app puts on every page before the page's own scripts (ios/Turuj/Bridge.swift).
+    await ctx.addInitScript(() => {
+      window.TurujApp = { platform: "ios", version: "test", api: 1, features: ["reminders"], call: () => Promise.resolve(null) };
+      try {
+        localStorage.setItem("turuj-start", JSON.stringify({ lat: 48.1486, lon: 17.1077, label: "Bratislava" }));
+      } catch {
+        // Storage blocked: the check below says so.
+      }
+    });
+    const page = await ctx.newPage();
+    const bad = [];
+    try {
+      await page.goto(`${BASE}/?utm_source=ios`, { waitUntil: "load", timeout: 60000 });
+      await page.waitForTimeout(1500);
+      await page.locator('button[aria-label="Menu"]').first().click().catch(() => bad.push("no menu button"));
+      await page.waitForTimeout(500);
+      const en = page.locator('a[hreflang="en"]').filter({ hasText: "English" }).first();
+      if (!(await en.count())) bad.push('no "English" in the menu');
+      else {
+        await Promise.all([page.waitForURL(/\/en(\?|$|\/)/, { timeout: 30000 }), en.click()]);
+        // The app is closed and opened again: it loads its Slovak start page.
+        await page.goto(`${BASE}/?utm_source=ios`, { waitUntil: "load", timeout: 60000 });
+        await page.waitForTimeout(1500);
+        const path = new URL(page.url()).pathname;
+        if (path !== "/en") bad.push(`opened again on ${path}, not /en`);
+        // And back to Slovak sticks the same way.
+        await page.locator('button[aria-label="Menu"]').first().click().catch(() => bad.push("no Menu button on the English page"));
+        await page.waitForTimeout(500);
+        const sk = page.locator('a[hreflang="sk"]').filter({ hasText: "Slovensky" }).first();
+        if (await sk.count()) {
+          await Promise.all([page.waitForURL((u) => !u.pathname.startsWith("/en"), { timeout: 30000 }), sk.click()]);
+          await page.goto(`${BASE}/?utm_source=ios`, { waitUntil: "load", timeout: 60000 });
+          await page.waitForTimeout(1000);
+          if (new URL(page.url()).pathname !== "/") bad.push(`after Slovensky, opened again on ${new URL(page.url()).pathname}`);
+        } else bad.push('no "Slovensky" in the English menu');
+      }
+    } finally {
+      await ctx.close();
+    }
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "English kept after reopening; Slovensky kept too" };
+  },
+});
+
+// R29 (Peter, 27 Dec 2026 17:31): "ipad works in vertical mode like a big phone, and in horizontal like pc". The
+// computer layout needs 1024 px AND a sideways screen or a mouse (lib/layoutQuery.ts); iPad Pro 13 upright is 1032 px.
+CHECKS.push({
+  id: "R29",
+  said: "27 Dec 2026: an iPad upright works like a big phone, on its side like a computer.",
+  title: "iPad Pro 13: upright gets the phone layout, sideways the computer layout",
+  async run() {
+    const bad = [];
+    const phoneLogo = `(() => { const el = document.querySelector('[data-topbar] a[aria-label="Túruj"][class~="lg:hidden"]'); return !!el && getComputedStyle(el).display !== "none"; })()`;
+    for (const [vp, want] of [
+      [{ width: 1032, height: 1376, isMobile: true, hasTouch: true }, "phone"],
+      [{ width: 1376, height: 1032, isMobile: true, hasTouch: true }, "computer"],
+      [{ width: 1100, height: 1300, isMobile: false, hasTouch: false }, "computer"],
+    ]) {
+      for (const path of ["/", `/trasa/${TRIP}`]) {
+        const v = await open(path, { vp });
+        const phone = await v.page.evaluate(phoneLogo);
+        if ((phone ? "phone" : "computer") !== want) bad.push(`${path} at ${vp.width}x${vp.height}${vp.hasTouch ? " touch" : " mouse"}: ${phone ? "phone" : "computer"} layout, wanted ${want}`);
+        await v.close();
+      }
+    }
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "upright iPad = phone layout, sideways iPad and a tall computer window = computer layout" };
+  },
+});
+
+// R30 (Peter, 27 Dec 2026 18:48): on an upright iPad the content sat in the middle 80% ("no other app ... has this problem").
+CHECKS.push({
+  id: "R30",
+  said: "27 Dec 2026: upright iPad showed the content only in the middle, not left to right.",
+  title: "Upright iPads: home and trip page content, header and photo use the whole width",
+  async run() {
+    const bad = [];
+    for (const vp of [{ width: 1032, height: 1376, isMobile: true, hasTouch: true }, { width: 820, height: 1180, isMobile: true, hasTouch: true }]) {
+      for (const [path, sel] of [["/", "header"], [`/trasa/${TRIP}`, "[data-trip-col] > header"]]) {
+        const v = await open(path, { vp });
+        const r = await v.page.evaluate((sel) => { const h = document.querySelector(sel); if (!h) return null; const b = h.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(innerWidth - b.right) }; }, sel);
+        if (!r) bad.push(`${path} at ${vp.width}: no header`);
+        else if (r.l > 1 || r.r > 1) bad.push(`${path} at ${vp.width}: header stops ${r.l} px from the left, ${r.r} px from the right`);
+        await v.close();
+      }
+    }
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "headers run edge to edge on upright iPads" };
+  },
+});
 
 const results = [];
 for (const c of CHECKS) {

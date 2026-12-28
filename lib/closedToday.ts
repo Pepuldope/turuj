@@ -17,6 +17,26 @@ export function todayMonthDay(now: Date = new Date()): string {
   return `${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
+/**
+ * A closure as a page built ahead carries it (outside review, Dec 2026: tiles knew only the first yearly rule, so
+ * pages closed until further notice carried no mark): "MM-DD" both ends for a yearly rule, "YYYY-MM-DD" for a one-off.
+ */
+export interface ClosedRange {
+  from: string;
+  to: string;
+}
+
+/** True when any of the ranges covers `todayIso` ("YYYY-MM-DD", Slovak date). */
+export function closedOn(ranges: readonly ClosedRange[] | null | undefined, todayIso: string): boolean {
+  return (ranges ?? []).some((r) => (r.from.length === 10 ? todayIso >= r.from && todayIso <= r.to : inYearlyRange(r.from, r.to, todayIso.slice(5))));
+}
+
+/** Today's Slovak calendar date as "YYYY-MM-DD", whatever the device's timezone. */
+export function todayIsoDate(now: Date = new Date()): string {
+  const { y, mo, d } = wallClock(now);
+  return `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+}
+
 /** True when `today` ("MM-DD") is on or between `from` and `to` ("MM-DD", both days count), year ignored. */
 export function inYearlyRange(from: string, to: string, today: string): boolean {
   return from <= to ? today >= from && today <= to : today >= from || today <= to;

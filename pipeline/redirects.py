@@ -24,6 +24,8 @@ FILE = Path("data") / "slug-redirects.json"
 NEAR_KM = 3.0
 # Nothing that close: a trip in the same area still beats a 404 (a lookout in a town park, a spring in a field).
 FAR_KM = 10.0
+# A redirect to a goal this far from the old page's goal leads to another place: temporary, like a near guess.
+SAME_SPOT_KM = 0.5
 
 
 def km(a, b):
@@ -145,6 +147,11 @@ def update(table, prev, live, renames, prev_where=None, live_mains=None, parents
         if target in live:
             final[old] = target
             if near is not None and seen & near:
+                guessed.add(old)
+            # Lands on another spot than the old page was about (a retired place sent on through a rename or its
+            # parent): only a guess too, so temporary (outside review, Dec 2026: 14 such redirects were permanent).
+            elif near is not None and prev_where and live_mains and old in prev_where and target in live_mains \
+                    and km(prev_where[old], live_mains[target]) > SAME_SPOT_KM:
                 guessed.add(old)
     if near is not None:
         near.clear()

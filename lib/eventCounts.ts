@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/d1";
+import { LIFETIME_DETAILS } from "@/lib/lifetimeVisits";
 
 // Monthly totals of the few actions behind the goals in /statistiky and the
 // monthly report (activation, two-minute share, growth loop): one counter row
@@ -31,6 +32,8 @@ export const COUNTED: Record<string, readonly string[]> = {
   plan_took: ["0-2 min", "2-5 min", "5-15 min", "15+ min"],
   // The iPhone app opened for the first time on a phone (about one per download; a reinstall counts again).
   app_first_open: [""],
+  // A browser reached N days (or "mN" months) of visits ever, once per browser (lib/lifetimeVisits.ts).
+  visit_days: LIFETIME_DETAILS,
   heard_from: ["google", "ai", "facebook", "instagram", "tiktok", "kamarat", "skola", "klub", "ine"],
 };
 
@@ -158,6 +161,8 @@ export interface MonthEvents {
   heardFrom: Record<string, number>;
   /** The actions above counted inside the iPhone app, by action name (from 24 Dec 2026); already in the totals above too. */
   app: Record<string, number>;
+  /** Browsers that reached each mark of all-time visit days this month ("1", "2", …, "m2", "before"; from 28 Dec 2026). */
+  visitDays: Record<string, number>;
 }
 
 interface CountRow {
@@ -185,7 +190,7 @@ export function monthTotals(rows: readonly CountRow[]): MonthEvents[] {
   for (const r of rows) {
     const m =
       months.get(r.month) ??
-      { month: r.month, starts: 0, startHow: {}, opened: 0, saved: 0, sent: 0, sentFast: 0, friendOpens: 0, navigations: 0, plusWant: 0, plusNo: 0, planned: 0, plannedTimed: 0, plannedFast: 0, gpx: 0, onTrail: 0, listEmpty: 0, done: 0, doneHow: {}, reviews: 0, dayPick: {}, searchHit: 0, searchMiss: 0, heardFrom: {}, app: {} };
+      { month: r.month, starts: 0, startHow: {}, opened: 0, saved: 0, sent: 0, sentFast: 0, friendOpens: 0, navigations: 0, plusWant: 0, plusNo: 0, planned: 0, plannedTimed: 0, plannedFast: 0, gpx: 0, onTrail: 0, listEmpty: 0, done: 0, doneHow: {}, reviews: 0, dayPick: {}, searchHit: 0, searchMiss: 0, heardFrom: {}, app: {}, visitDays: {} };
     months.set(r.month, m);
     if (r.name === "start_set") {
       m.starts += r.n;
@@ -216,6 +221,7 @@ export function monthTotals(rows: readonly CountRow[]): MonthEvents[] {
       else m.searchMiss += r.n;
     } else if (r.name === "heard_from") m.heardFrom[r.detail] = (m.heardFrom[r.detail] ?? 0) + r.n;
     else if (r.name === "app") m.app[r.detail] = (m.app[r.detail] ?? 0) + r.n;
+    else if (r.name === "visit_days") m.visitDays[r.detail] = (m.visitDays[r.detail] ?? 0) + r.n;
   }
   return [...months.values()];
 }

@@ -40,6 +40,14 @@ Before the first build with the widget, in the Apple developer account (Webikon'
 
 Xcode's automatic signing can do all three by itself when the person signed in to Xcode has that access (Admin, or App Manager with "Access to Certificates, Identifiers & Profiles"). Never with a Personal Team.
 
+## Notifications
+
+Reminders are planned on the phone (`Turuj/Reminders.swift`), so they come without signal. "Time to turn back" and "sunset is close" (group `walk:`) are **Time Sensitive**: they come through Focus and Do Not Disturb, because people walk with Focus on (tester feedback, 27 Dec 2026, C314). The evening-before reminder is not. People can switch Time Sensitive off for Túruj in Settings.
+
+The one message the site sends the app itself is the **forecast-got-worse alert** (`lib/weatherWatch.ts`): from three days before a saved plan's walk the cron asks the forecast again every few hours, and writes at most twice when storms, heavy rain or snow, or strong wind appear in the walk's hours. The page hands the server the plan's watch with the app's push token (`push.token`, `Turuj/PushToken.swift`, `lib/eveNative.ts`); the server sends it by Apple push (`lib/apns.ts`). Nothing is sent until the Cloudflare secrets `APNS_KEY` and `APNS_KEY_ID` hold the push key.
+
+Before the first build with this (1.2), in the Apple developer account: tick **Time Sensitive Notifications** and **Push Notifications** on `sk.turuj.ios`, and make a key with **Apple Push Notifications service (APNs)** under Keys (`Turuj.entitlements` has both entitlements, so signing fails until then).
+
 ## Run and test
 
 Needs Xcode 16 or newer. iOS 17 is the oldest supported system.
@@ -65,6 +73,29 @@ Or open `ios/Turuj.xcodeproj` in Xcode and press Run. A Debug build takes these 
 
 What was checked in the iPhone 17 simulator (iOS 27.2) on 5 Dec 2026: all 15 tests pass against the site on this Mac; against live turuj.sk a trip saved in about 30 s and, from a cold start with no network, the saved trip and Moje výlety opened and an unsaved page showed "Ste bez signálu".
 
+## Upload to TestFlight
+
+Who can: a member of Webikon's team in App Store Connect with the role App Manager (or Admin), access to Certificates, Identifiers & Profiles, and access to the cloud-managed distribution certificate. In Xcode, sign in with that account under **Settings › Accounts**. The team is always Webikon s.r.o., never a Personal Team.
+
+1. Page changes the build needs are live on turuj.sk (the app shows the live site).
+2. On an up-to-date `main`, raise the build number: `CURRENT_PROJECT_VERSION` in `Turuj.xcodeproj/project.pbxproj`, the same number for every target. Apple takes each number once per version. Commit it.
+3. Archive and upload, from the repository's folder:
+
+```sh
+xcodebuild archive -project ios/Turuj.xcodeproj -scheme Turuj -configuration Release \
+  -destination 'generic/platform=iOS' -archivePath ios/build/Turuj.xcarchive -allowProvisioningUpdates
+
+xcodebuild -exportArchive -archivePath ios/build/Turuj.xcarchive \
+  -exportOptionsPlist ios/ExportOptions-TestFlight.plist -exportPath ios/build/export -allowProvisioningUpdates
+```
+
+It ends with "Upload succeeded". Apple then processes the build and e-mails if something is wrong. When it shows under TestFlight in App Store Connect, add it to the internal testing group. By hand in Xcode: **Product › Archive**, then **Distribute App › TestFlight Internal Only**.
+
+These builds are for internal testers only and can't be sent to App Review. For a build that can go to App Review, export with `ios/ExportOptions-AppStore.plist` instead (it still shows in TestFlight first), or in Xcode **Distribute App › App Store Connect**.
+
+- "No Accounts", or a keychain error -25308: Xcode's saved login is broken. Sign in again under **Settings › Accounts**.
+- An e-mail "ITMS-90683: Missing purpose string": the app's code can reach something private that `Info.plist` has no text for. Add the key it names to `Info.plist` and `Info-Debug.plist`, raise the build number and upload again. (Build 3 was refused for `NSHealthShareUsageDescription`: Apple wants it even though Túruj never reads Health.)
+
 ## Before the App Store
 
 Nothing here has run on a real iPhone or been uploaded. Still to do, most of it needs the Apple Developer account:
@@ -80,7 +111,7 @@ Nothing here has run on a real iPhone or been uploaded. Still to do, most of it 
 
 ## Known limits
 
-- iPhone only for now (iPad runs it as an iPhone app).
+- iPhone and iPad (from 1.2): on iPad full screen in every orientation and in Split View / Stage Manager windows. The widget works on iPad; iPad has no Live Activities, so recording runs without the lock screen card there.
 - The evening-before reminder's weather line is the forecast from the last time the trip was open in the app; the web version asks for a fresh forecast at 19:00.
 - A recording ends if iPhone closes the app in the background; what was recorded until then is kept and shows in Moje výlety at the next start.
 - Reminders set in the app are separate from those set in a browser on the same phone.

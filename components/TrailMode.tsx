@@ -261,7 +261,18 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
   if (status === "nodata") {
     body = <p>{t("Trasu tohto výletu teraz nevieme načítať. Pripojte sa na internet alebo výlet uložte znova.")}</p>;
   } else if (status === "denied") {
-    body = <p>{t("Prístup k polohe je zamietnutý. Povoľte ho pre túto stránku v nastaveniach prehliadača.")}</p>;
+    // In the app the switch is in the phone's settings, not a browser's (outside review, Dec 2026).
+    const app = nativeApp();
+    body = app ? (
+      <div className="flex flex-col gap-2">
+        <p>{t("Prístup k polohe je pre Túruj vypnutý v nastaveniach telefónu.")}</p>
+        <button type="button" onClick={() => void app.call("settings.open")} className="w-fit font-semibold text-[var(--accent)] underline">
+          {t("Otvoriť nastavenia")}
+        </button>
+      </div>
+    ) : (
+      <p>{t("Prístup k polohe je zamietnutý. Povoľte ho pre túto stránku v nastaveniach prehliadača.")}</p>
+    );
   } else if (status === "unavailable") {
     body = (
       <div className="flex flex-col gap-2">

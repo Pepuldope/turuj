@@ -52,4 +52,13 @@ describe("Peter's past complaints (source text)", () => {
   it('S07 a toggle says what it does, not a state: no "Zapnuté"/"Vypnuté" labels (Peter 22 Oct 2026)', () => {
     expect(hits(/t\(\s*"(Zapnuté|Vypnuté)"\s*\)/g)).toEqual([]);
   });
+
+  it('S08 every "Zobraziť ďalšie" list uses the shared ShowMore button, so its rows roll out (Peter 26 Dec 2026: custom routes popped)', () => {
+    // components/ShowMore.tsx draws the button and lib/showMore.ts holds its words; a list of its own pops its rows in.
+    expect(hits(/t\(\s*"Zobraziť (ďalš\w*|menej|len)[^"]*"/g, (p) => !/components[\\/]ShowMore\.tsx$/.test(p))).toEqual([]);
+  });
+
+  it("S09 every native fold (<details>) rolls open with .details-roll (Peter 26 Dec 2026: the FAQ answers popped)", () => {
+    expect(hits(/<details(?![^>]*details-roll)[^>]*>/g)).toEqual([]);
+  });
 });

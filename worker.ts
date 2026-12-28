@@ -42,6 +42,7 @@ import { tripJson } from "./lib/tripJson";
 import { pulledResponse } from "./lib/pulledTrips";
 import pulledTrips from "./data/pulled-trips.json";
 import { sendDue } from "./lib/pushPlan";
+import { apnsConfig } from "./lib/apns";
 import { shipTimer } from "./lib/shipTimer";
 import { fromOtherSite } from "./lib/routeGuard";
 import { writesAllowed } from "./lib/previewGuard";
@@ -53,6 +54,9 @@ interface Env {
   // Secrets (set with "wrangler secret put"); both may be missing.
   SHIP_BATCH_TOKEN?: string;
   RESEND_API_KEY?: string;
+  // The iPhone app's Apple push key (lib/apns.ts): weather alerts to the app wait for them.
+  APNS_KEY?: string;
+  APNS_KEY_ID?: string;
 }
 
 interface Ctx {
@@ -299,7 +303,7 @@ async function cron(event: unknown, env: Env, ctx: Ctx) {
     ctx.waitUntil(cleanup(db, at).then((n) => n > 0 && console.log(`[cleanup] removed ${n} rows`), (err) => console.warn("[cleanup] failed:", err)));
   }
   ctx.waitUntil(
-    sendDue(env.VISITS_DB).then(
+    sendDue(env.VISITS_DB, Date.now(), apnsConfig(env)).then(
       (r) => r.sent + r.dropped > 0 && console.log(`[push] sent ${r.sent}, dropped ${r.dropped}`),
       (err) => console.warn("[push] cron failed:", err)
     )

@@ -117,6 +117,21 @@ def lost_watched(prev_trips, new_trips, watch):
     return sorted(keys[k] for k in seen(prev_trips) - seen(new_trips))
 
 
+def lost_places(prev_trips, new_trips, top=300):
+    """Main places among last week's `top` (by rank, a score where 100 is the best known) that have no trip now
+    (outside review, Dec 2026: 70 vanished in three weeks with no note, Východná Vysoká at rank 88). For the run
+    summary, not a stop."""
+    from . import names
+
+    def key(t):
+        d = t.get("destination") or {}
+        return d.get("osm") or names.fold(d.get("name") or t.get("name") or "")
+
+    now = {key(t) for t in new_trips if not t.get("variant_of")}
+    best = sorted((t for t in prev_trips if not t.get("variant_of")), key=lambda t: -(t.get("rank") or 0))[:top]
+    return [(t.get("name"), t.get("rank"), t.get("slug")) for t in best if key(t) not in now]
+
+
 def replay_closures(cm, closures, trips_dir=Path("public/data/trips")):
     """Walk last week's trips through today's closure rules and print each trip whose rules would
     change, so a rule edit shows its effect in the pull-request check. Only rules decided by stretches,
@@ -271,6 +286,7 @@ def main(argv=None):
         if n_prev >= 20 and n_new < 0.7 * n_prev:
             log(f"place count fell from {n_prev} to {n_new}: refusing to publish (use --force)")
             return 1
+        tb.report["lost_places"] = lost_places(json.loads(prev.read_text())["trips"], trips)
         lost = lost_watched(json.loads(prev.read_text())["trips"], trips, cfg.get("watch") or [])
         if lost:
             log(f"well-known places lost their trip since last week: {', '.join(lost)}; refusing to publish "

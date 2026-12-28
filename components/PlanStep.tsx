@@ -1,6 +1,6 @@
 "use client";
 
-import { PLAN_RESULT_HASH } from "@/lib/nextPlan";
+import { PLAN_RESULT_HASH, PLAN_RESULT_HASH_OLD } from "@/lib/nextPlan";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ComponentProps, ReactNode } from "react";
@@ -10,7 +10,7 @@ import { UiIcon } from "@/components/UiIcon";
 import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
 import { hasKeptMap, keptMapKey } from "@/lib/keptMap";
-import { justPickedRoute, landAfterRoutePick, pickedScrollY, noteStepWhileRouteLoads, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
+import { justPickedRoute, landAfterRoutePick, routeLoading, pickedScrollY, noteStepWhileRouteLoads, rememberOpenSteps, stepsKeptFromRoutePick } from "@/lib/planUi";
 import { markAutoScroll } from "@/lib/motion";
 import { PIN_OPEN } from "@/lib/pinHover";
 import { pluralClass } from "@/lib/closedToday";
@@ -19,6 +19,7 @@ import type { MapFit } from "@/lib/mapFocus";
 import { useT } from "@/lib/i18n";
 import { groupPlanWarnings } from "@/lib/planWarnings";
 import type { PlanWarning } from "@/lib/planWarnings";
+import { NARROW_QUERY, WIDE_QUERY } from "@/lib/layoutQuery";
 
 /** One step as the provider knows it. */
 export interface StepDef {
@@ -96,14 +97,14 @@ function underBar(el: Element): { box: HTMLElement | null; top: number } {
   let box: HTMLElement | null = el.parentElement;
   while (box && box !== document.body && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement;
   if (box && box !== document.body) return { box, top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - SCROLL_GAP };
-  const phone = window.matchMedia("(max-width: 1023.98px)").matches;
+  const phone = window.matchMedia(NARROW_QUERY).matches;
   // TopBar sets data-dock: "out" while the bar is slid away.
   const bar = phone && document.documentElement.dataset.dock !== "out" ? document.querySelector<HTMLElement>("[data-topbar]") : null;
   return { box: null, top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - (bar?.offsetHeight ?? 0) - SCROLL_GAP) };
 }
 
 /**
- * Keeps the page at its top for a moment. A saved plan is opened by an address with a hash (#vas-den), and the browser
+ * Keeps the page at its top for a moment. A saved plan was opened by an address with a hash (#vas-den), and the browser
  * goes looking for that place by itself, after the page has put itself at the top: the plan opened at its last cards
  * (test of the iPhone app, 22 Dec 2026). Gives way at once to a finger, wheel or key. Returns the stop function.
  */
@@ -253,20 +254,42 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
   const fitFor = (id: string) => steps.find((s) => s.id === id)?.fit;
   // Phones: one page at a time. The address keeps the page (#krok-2), so the phone's own Back goes a page back.
   const showPage = (to: string, push = true) => {
+    const was = keptPage;
     keptPage = to;
     setPage(to);
     if (to !== "info" && to !== "result") {
       setStill((x) => ({ ...x, [to]: true }));
       setOpen((o) => ({ ...o, [to]: true }));
     }
-    if (push) {
-      const n = to === "info" ? 0 : to === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === to) + 1;
-      const url = `${location.pathname}${location.search}${n ? `#krok-${n}` : ""}`;
-      history.pushState({ planPage: to }, "", url);
+    // While a picked route's page is on its way, a new history entry for the old route's address won that race and
+    // the plan stayed on the old route (outside review, Dec 2026). The new page writes the step into its own address.
+    // A new page moves the focus to its step (outside review, Dec 2026, WCAG 2.4.3): a screen reader hears where it is
+    // now and the keyboard goes on from there, not from the button of the page left behind.
+    if (push && to !== "info") {
+      requestAnimationFrame(() => {
+        const el = to === "result" ? document.getElementById(resultId) : document.getElementById(`plan-step-${to}`);
+        if (!el) return;
+        if (!el.hasAttribute("tabindex") && el.tagName !== "BUTTON") {
+          el.setAttribute("tabindex", "-1");
+          el.style.outline = "none";
+        }
+        el.focus({ preventScroll: true });
+      });
+    }
+    // Back history (outside review, Dec 2026): the page already open adds no second entry, and going to the page
+    // this one was opened from ("Späť") steps the history back instead of adding to it, as the phone's back would.
+    const here = (history.state as { planPage?: string; from?: string } | null) ?? null;
+    if (push && !routeLoading() && to !== was) {
+      if (here?.planPage === was && here?.from === to) history.back();
+      else {
+        const n = to === "info" ? 0 : to === "result" ? steps.length + 1 : steps.findIndex((s) => s.id === to) + 1;
+        const url = `${location.pathname}${location.search}${n ? `#krok-${n}` : ""}`;
+        history.pushState({ planPage: to, from: was }, "", url);
+      }
     }
   };
   const fromHash = () => {
-    if (location.hash === PLAN_RESULT_HASH) return "result";
+    if (location.hash === PLAN_RESULT_HASH || location.hash === PLAN_RESULT_HASH_OLD) return "result";
     const m = /^#krok-(\d+)$/.exec(location.hash);
     const n = m ? Number(m[1]) : 0;
     return n === 0 ? "info" : n > steps.length ? "result" : (steps[n - 1]?.id ?? "info");
@@ -277,7 +300,7 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (location.hash.startsWith("#krok-")) showPage(fromHash(), false);
     // A saved plan opened from Moje výlety or the home strip: straight to Váš deň (Peter, 22 Dec 2026).
-    else if (location.hash === PLAN_RESULT_HASH) {
+    else if (location.hash === PLAN_RESULT_HASH || location.hash === PLAN_RESULT_HASH_OLD) {
       showPage("result", false);
       history.replaceState({ planPage: "result" }, "", `${location.pathname}${location.search}#krok-${steps.length + 1}`);
       letGo = holdTop();
@@ -327,8 +350,12 @@ export function PlanStepsProvider({ steps, resultId, name, children }: { steps: 
     // to the top while the map glided, and back down after (Peter, 19 Dec 2026).
     const stay = pickMount.current ? pickedScrollY() : null;
     pickMount.current = false;
-    markAutoScroll(150);
-    window.scrollTo({ top: stay ?? 0, behavior: "instant" });
+    // The trip's own page on its first run is where the visitor already is: a jump to the top threw a page they had
+    // started to scroll while it loaded back up (outside review, Dec 2026).
+    if (!(page === "info" && shownPage.current === null && stay === null)) {
+      markAutoScroll(150);
+      window.scrollTo({ top: stay ?? 0, behavior: "instant" });
+    }
     if (page !== "info") {
       // Váš deň: the big map beside it shows the whole day, not the last stop looked at.
       const fit = page === "result" ? "day" : fitFor(page);
@@ -918,7 +945,7 @@ export function StepMap({
   const [wide, setWide] = useState(false);
   useEffect(() => {
     if (!always) return;
-    const mq = window.matchMedia("(min-width: 64rem)");
+    const mq = window.matchMedia(WIDE_QUERY);
     const on = () => setWide(mq.matches);
     on();
     mq.addEventListener("change", on);
@@ -1063,7 +1090,7 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
           const px = (v: string) => parseFloat(css.getPropertyValue(v)) || 0;
           const tab = (document.querySelector("[data-step-current] [data-pull-tab]") as HTMLElement | null)?.offsetHeight ?? 24;
           // Computers have no step map over the step: the big map is beside it.
-          const wide = window.matchMedia("(min-width: 64rem)").matches;
+          const wide = window.matchMedia(WIDE_QUERY).matches;
           const under = wide ? px("--plan-head-h") + 12 : px("--plan-head-h") + (px("--plan-map-h") || mapBase()) + tab + 12;
           const y = row.getBoundingClientRect().top + window.scrollY - under;
           markAutoScroll(700);
@@ -1302,7 +1329,8 @@ const mapMax = () => {
   const tab = (document.querySelector("[data-step-current] [data-pull-tab]") as HTMLElement | null)?.offsetHeight ?? 0;
   return Math.max(mapBase(), seen - px("--plan-head-h") - px("--plan-foot-h") - Math.max(tab, 56) - 40);
 };
-const mapBase = () => Math.round(window.innerWidth * 0.6);
+// The resting height, as in globals.css: 60 % of the width, at most 36 % of the screen's height (short, wide screens).
+const mapBase = () => Math.round(Math.min(window.innerWidth * 0.6, Math.max(120, (window.visualViewport?.height ?? window.innerHeight) * 0.36)));
 let animOff: ReturnType<typeof setTimeout> | undefined;
 const setMapH = (h: number, drag = false) => {
   const root = document.documentElement;

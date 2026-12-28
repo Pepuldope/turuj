@@ -4,7 +4,7 @@ import type { Lang } from "@/lib/lang";
 import { NearbyList } from "@/components/NearbyList";
 import type { NearbyItem } from "@/components/NearbyList";
 import { monthDayOf } from "@/lib/closedToday";
-import { closedSeason } from "@/lib/townTrips";
+import { closedRange, closedSeason } from "@/lib/townTrips";
 import { closureRulesFor } from "@/lib/trips";
 import { roundKm } from "@/lib/nearbyTrips";
 import type { Nearby } from "@/lib/nearbyTrips";
@@ -16,10 +16,11 @@ import type { Nearby } from "@/lib/nearbyTrips";
  */
 export function NearbyTrips({ lang, items, walks, offered }: { lang: Lang; items: Nearby[]; walks: Map<string, number>; /** English pages: the trips whose English page search engines are offered; the rest get nofollow. */ offered?: Set<string> }) {
   if (items.length === 0) return null;
-  // The yearly rule only (the page is built once): the browser decides which ones are closed today (NearbyList).
+  // Every rule (the page is built once): the browser decides which ones are closed today (NearbyList).
   const list: NearbyItem[] = items.map(({ trip, m }) => {
     const rule = closureRulesFor(trip).find((r) => r.kind === "rocna");
     const closed = closedSeason(trip, lang);
+    const ranges = closedRange(trip);
     return {
       slug: trip.slug,
       href: langPath(lang, `/trasa/${trip.slug}`),
@@ -29,6 +30,7 @@ export function NearbyTrips({ lang, items, walks, offered }: { lang: Lang; items
       chip: closed ? tr(lang, "zatvorené {when}", { when: closed }) : null,
       from: rule ? monthDayOf(rule.starts_on) : null,
       to: rule ? monthDayOf(rule.ends_on) : null,
+      ranges,
     };
   });
   return (

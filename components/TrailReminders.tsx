@@ -128,8 +128,15 @@ export function TrailReminders({
 
   useEffect(() => {
     const p = readPlanned(slug);
+    const how = support();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCan(support());
+    setCan(how);
+    // Notifications switched off since they were planned: they won't come, so don't say they're on
+    // (outside review, Dec 2026). The browser tells; the app can't be asked, it says so when they're set.
+    if (p && how === "ok" && Notification.permission !== "granted") {
+      setState("denied");
+      return;
+    }
     setPlanned(p);
     if (p) setState("on");
   }, [slug]);
@@ -185,17 +192,6 @@ export function TrailReminders({
     setState("off");
   }
 
-  async function test() {
-    if (can === "app") {
-      // A few seconds from now, so there is time to lock the phone and see it arrive.
-      const m = messageFor("test", name, slug, Date.now(), lang);
-      await setNativeReminders(`test:${slug}`, [{ kind: "test", at: Date.now() + 5000, title: m.title, body: m.body, url: m.url }]);
-      return;
-    }
-    const sub = await currentSub().catch(() => null);
-    if (sub) await post({ action: "test", sub: sub.toJSON(), slug, lang });
-  }
-
   const row = "flex flex-col gap-1 border-t border-[var(--border)] pt-3";
   if (can === "iphone-browser")
     return (
@@ -224,9 +220,6 @@ export function TrailReminders({
           <button type="button" onClick={turnOff} className="font-semibold text-[var(--accent)] underline">
             {t("Vypnúť")}
           </button>
-          <button type="button" onClick={test} className="text-[var(--muted)] underline">
-            {t("Poslať skúšobnú")}
-          </button>
         </div>
       </div>
     );
@@ -247,7 +240,9 @@ export function TrailReminders({
       </div>
       <p className="text-[var(--muted)]">
         {state === "denied"
-          ? t("Upozornenia sú pre Túruj vypnuté v nastaveniach telefónu.")
+          ? can === "app"
+            ? t("Upozornenia sú pre Túruj vypnuté v nastaveniach telefónu.")
+            : t("Upozornenia sú pre túto stránku vypnuté v nastaveniach prehliadača.")
           : state === "failed"
             ? can === "app"
               ? t("Pripomienky sa nepodarilo zapnúť. Skúste to znova.")

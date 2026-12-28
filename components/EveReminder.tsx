@@ -6,7 +6,7 @@ import { useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 import { EVE_MAX_AHEAD_MS, eveAtFor, eveJobFor, eveMessage, eveWanted } from "@/lib/eve";
 import type { EveJob } from "@/lib/eve";
-import { nativeNotifications, setNativeReminders } from "@/lib/nativeApp";
+import { canWeatherAlerts, nativeApp, nativeNotifications, setNativeReminders } from "@/lib/nativeApp";
 import { EVE_NATIVE_AHEAD_MS, cancelEveOnPhone, plantEveOnPhone } from "@/lib/eveNative";
 import { weatherUrl } from "@/components/WeatherBlock";
 import { buildIcs, googleCalendarUrl } from "@/lib/ics";
@@ -20,6 +20,7 @@ import { planKey } from "@/lib/savedTrips";
 import type { DayPlan } from "@/lib/dayPlan";
 import type { Closure, LatLng } from "@/lib/types";
 import { zonedDate } from "@/lib/zoned";
+import { useEveHour, useWeatherAlerts } from "@/lib/notifyPrefs";
 
 // Under the saved trip: the switch for the evening-before reminder (a push at 19:00, lib/eve.ts) and
 // "Pridať do kalendára" for everyone. An iPhone outside the installed app has no web push, so it only
@@ -45,6 +46,7 @@ export function EveReminder({
   onAsked,
   rows = false,
   noLater = false,
+  planSaved,
 }: {
   trip: SavedTrip;
   plan: DayPlan | null;
@@ -61,12 +63,21 @@ export function EveReminder({
   rows?: boolean;
   /** In the sheet after saving: no "Teraz nie", the sheet's own "Hotovo" closes it. */
   noLater?: boolean;
+  /**
+   * The plan on the page is the saved one. False while it shows unsaved changes: the reminder is not written again
+   * from them (outside review, Dec 2026: trying another time rewrote the reminder of the saved plan).
+   */
+  planSaved?: boolean;
 }) {
   const t = useT();
   const lang = useLang();
   const [can, setCan] = useState<Support>("no");
   const [state, setState] = useState<State>("idle");
   const [now] = useState(() => Date.now());
+  // Picked on /nastavenia: the evening hour and whether the forecast watch may alert.
+  const hour = useEveHour();
+  const wx = useWeatherAlerts();
+  const time = `${hour}:00`;
   const [test, setTest] = useState<string | null>(null);
   const [detail, setDetail] = useState("");
 
@@ -77,11 +88,17 @@ export function EveReminder({
 
   /** Túruj itself can remind here: web push in a browser, or the iPhone app planning it on the phone. */
   const canRemind = can === "ok" || can === "app";
+  // The forecast watch comes with the reminder on the web, and in app builds that get Apple push (C314).
+  const aboutText =
+    wx && (can !== "app" || canWeatherAlerts(nativeApp()))
+      ? t("Napíšeme vám o {time} deň vopred: počasie a kedy vyraziť. Ak sa predpoveď výrazne zhorší, dáme vedieť aj skôr.", { time })
+      : t("Napíšeme vám o {time} deň vopred: počasie a kedy vyraziť.", { time });
   const ahead = can === "app" ? EVE_NATIVE_AHEAD_MS : EVE_MAX_AHEAD_MS;
-  const at = eveWanted(trip.date, now, ahead);
+  const at = eveWanted(trip.date, now, ahead, hour);
   // The plan on the page is the saved one only while the day agrees.
   const job: EveJob | null = sun && plan && at !== null ? eveJobFor(trip, plan, sun, lang, closures) : null;
-  const jobKey = job ? JSON.stringify([job, trip.date]) : "";
+  // A new hour or weather choice sends the reminder again, like a change of the plan.
+  const jobKey = job ? JSON.stringify([job, trip.date, at, wx]) : "";
 
   /**
    * In the iPhone app the reminder is planned on the phone, for the same 19:00. Its text is written now, from
@@ -106,7 +123,7 @@ export function EveReminder({
       return got === "planned";
     }
     const sub = await subscribe();
-    return post({ action: "eve", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, date: trip.date, job });
+    return post({ action: "eve", sub: sub.toJSON(), slug: planKey(trip), name: trip.name, lang, date: trip.date, job, hour, watch: wx });
   }
 
   async function plant(): Promise<boolean> {
@@ -126,7 +143,7 @@ export function EveReminder({
   // First time on a device that already allowed notifications: on by default. Later changes of the plan are sent again.
   useEffect(() => {
     const key = planKey(trip);
-    if (!canRemind || !job || trip.eve === false || sentFor.get(key) === jobKey) return;
+    if (!canRemind || !job || planSaved === false || trip.eve === false || sentFor.get(key) === jobKey) return;
     const send = () => {
       sentFor.set(key, jobKey);
       register().then(
@@ -154,7 +171,7 @@ export function EveReminder({
     }
     send();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [can, jobKey, trip.eve]);
+  }, [can, jobKey, trip.eve, planSaved]);
 
   // Moved to a day whose evening before has passed: the old day's reminder must not come.
   const key = planKey(trip);
@@ -244,12 +261,12 @@ export function EveReminder({
   const showSwitch = canRemind && job !== null;
   // A day the reminder can't reach (19:00 the day before has passed, or more than 8 days ahead): the switch
   // stays, washed out and explained, instead of quietly missing (design brief: impossible choices are shown).
-  const evening = eveAtFor(trip.date);
+  const evening = eveAtFor(trip.date, hour);
   const offReason =
     !canRemind || job !== null || evening === null
       ? null
       : evening <= now
-        ? t("Pripomienka chodí o 19:00 deň pred výletom, na tento deň je už neskoro. Pridajte si výlet do kalendára.")
+        ? t("Pripomienka chodí o {time} deň pred výletom, na tento deň je už neskoro. Pridajte si výlet do kalendára.", { time })
         : evening >= now + ahead
           ? t("Pripomienku môžete zapnúť najskôr 8 dní pred výletom.")
           : null;
@@ -310,7 +327,7 @@ export function EveReminder({
       return (
         <div className="flex flex-col gap-3">
         <p>
-          {t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.")}{" "}
+          {aboutText}{" "}
           <button type="button" disabled={state === "busy"} onClick={() => void toggle().then(() => onAsked?.())} className="underline">
             {t("Zrušiť pripomienku")}
           </button>
@@ -322,7 +339,7 @@ export function EveReminder({
       return (
         <div className="flex flex-col gap-2">
           <p className="font-semibold">{t("Pripomenúť večer pred výletom?")}</p>
-          <p>{t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.")}</p>
+          <p>{aboutText}</p>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -365,7 +382,7 @@ export function EveReminder({
               <UiIcon name="cal" size={18} className="shrink-0 text-[var(--muted)]" />
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block text-[15px] font-semibold">{t("Pripomenúť večer pred výletom")}</span>
-                <span className="block text-[13px] text-[var(--muted)]">{t("o 19:00 počasie a kedy vyraziť")}</span>
+                <span className="block text-[13px] text-[var(--muted)]">{t("o {time} počasie a kedy vyraziť", { time })}</span>
               </span>
               {toggleKnob(on)}
             </button>
@@ -427,7 +444,7 @@ export function EveReminder({
             </span>
             <span>{t("Pripomenúť večer pred výletom")}</span>
           </button>
-          {on && <p className="text-xs text-[var(--muted)]">{t("Napíšeme vám o 19:00 deň vopred: počasie a kedy vyraziť.")}</p>}
+          {on && <p className="text-xs text-[var(--muted)]">{aboutText}</p>}
           {warning && <p className="flex items-start gap-1.5 text-xs text-[var(--warn)]"><UiIcon name="warn" size={14} className="mt-px" /><span>{warning}</span></p>}
           {testing && on && (
             <button type="button" onClick={sendTest} className="self-start text-xs underline">

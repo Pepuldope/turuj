@@ -9,8 +9,10 @@ set -euo pipefail
 
 zero=0000000000000000000000000000000000000000
 changed=""
+pushed=""
 while read -r _lref lsha _rref rsha; do
   [ "$lsha" = "$zero" ] && continue                      # deleting a branch
+  pushed+="$lsha"$'\n'
   base="$rsha"
   if [ "$rsha" = "$zero" ]; then base=$(git merge-base "$lsha" origin/main 2>/dev/null || echo ""); fi
   if [ -n "$base" ]; then changed+=$(git diff --name-only "$base" "$lsha"); changed+=$'\n'
@@ -19,6 +21,18 @@ done
 # Docs and workflow files alone can't break lint, types or tests.
 code=$(printf '%s\n' "$changed" | grep -vE '^(docs/|\.github/|.*\.md$|probe-out/)' | grep -v '^$' || true)
 if [ -z "$code" ]; then exit 0; fi
+
+# The checks run on the files on disk (outside review, Dec 2026): they only say something about the push when the
+# disk holds exactly the commit being pushed.
+head=$(git rev-parse HEAD)
+if [ "$(printf '%s' "$pushed" | grep -v '^$' | sort -u)" != "$head" ]; then
+  echo "pre-push: STOPPED. This push sends another commit than the one checked out ($head). Check it out first, then push."
+  exit 1
+fi
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "pre-push: STOPPED. There are changes not committed: the checks would test them, not the commit. Commit or stash them first."
+  exit 1
+fi
 
 echo "pre-push: lint, type check and tests (same as CI; about 1.5 min). Skip only for an emergency: git push --no-verify"
 [ -d node_modules ] || npm ci --no-audit --no-fund

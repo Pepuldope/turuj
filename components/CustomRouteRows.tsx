@@ -54,7 +54,7 @@ export function CustomRouteRows({ page, here, slugs }: { page: string; here: str
                   <span className="rounded-full bg-[#7b3fb0]/12 px-1.5 py-px text-[11px] font-extrabold text-[#7b3fb0]">{t("vlastná")}</span>
                 </span>
                 <span className="text-[13px] text-[var(--muted)]">
-                  {t("{n} km", { n: (Math.round(e.m / 100) / 10).toLocaleString("sk-SK") })} · {e.closed ? t("okruh") : t("bez návratu na štart")}
+                  {t("{n} km", { n: (Math.round(e.m / 100) / 10).toLocaleString("sk-SK") })} · {e.closed ? t("okruh") : e.back ? t("tam a späť") : t("bez návratu na štart")}
                 </span>
               </span>
               <span className="font-data shrink-0 text-[16px]">{formatDuration(e.min)}</span>
@@ -75,7 +75,7 @@ export function CustomRouteRows({ page, here, slugs }: { page: string; here: str
           </span>
           <span className="flex min-w-0 flex-1 flex-col leading-snug">
             <span className="text-[15px] font-extrabold">{t("Vlastná trasa")}</span>
-            <span className="text-[13px] text-[var(--muted)]">{t("Vyberte miesta na mape, Túruj z nich spraví okruh")}</span>
+            <span className="text-[13px] text-[var(--muted)]">{t("Vyberte miesta na mape, Túruj k nim nájde cestu")}</span>
           </span>
           <span aria-hidden>›</span>
         </LangLink>

@@ -4,18 +4,20 @@ import { useModalFocus } from "@/lib/dialogFocus";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { deleteMyAccount, googleHref, onOpenSignIn, signOut, signedIn, useAccount } from "@/lib/account";
+import { deleteMyAccount, googleHref, onOpenSignIn, signInWithApple, signInWithGoogleInApp, signOut, signedIn, useAccount } from "@/lib/account";
 import type { MyAccount } from "@/lib/account";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { PREVIEW_MESSAGE } from "@/lib/previewGuard";
 import { langOfPath, langPath, skPath } from "@/lib/lang";
-import { useNativeApp } from "@/lib/nativeApp";
+import { rememberLang } from "@/lib/langChoice";
+import { canSignIn, useNativeApp } from "@/lib/nativeApp";
 import { useSavedTrips } from "@/lib/savedTrips";
 import { usePresence } from "@/lib/usePresence";
 import { UiIcon } from "@/components/UiIcon";
 import { EASE_IN, EASE_OUT, dockMoved, pop } from "@/lib/dockFlip";
 import { autoScrolling } from "@/lib/motion";
 import type { UiIconName } from "@/lib/uiIcons";
+import { NARROW_QUERY } from "@/lib/layoutQuery";
 
 // The account button and the menu (Peter, 2026-10-29). Phone: a bar along the top that slides
 // away while scrolling down and comes back on the way up. Computer: a small card in the top
@@ -138,7 +140,7 @@ export function TopBar() {
   // Things stuck to the top of the page (the home page's search row) move down under the bar,
   // in the same frame as the bar itself.
   useLayoutEffect(() => {
-    const phone = window.matchMedia("(max-width: 1023.98px)");
+    const phone = window.matchMedia(NARROW_QUERY);
     const apply = () => {
       const root = document.documentElement;
       // Everything at the top moves with the bar's easing: a little overshoot coming in, plain going away.
@@ -331,12 +333,25 @@ function MenuList() {
           )}
         </LangLink>
       ))}
-      <a href={other} hrefLang={lang === "en" ? "sk" : "en"} lang={lang === "en" ? "sk" : "en"} className={`${row} mt-1 border-t border-[var(--border)] pt-3`}>
+      <a
+        href={other}
+        hrefLang={lang === "en" ? "sk" : "en"}
+        lang={lang === "en" ? "sk" : "en"}
+        // Kept for the next time the app opens (lib/langChoice.ts). Peter 27 Dec 2026: the one-tap row, not a toggle.
+        onClick={() => rememberLang(lang === "en" ? "sk" : "en")}
+        className={`${row} mt-1 border-t border-[var(--border)] pt-3`}
+      >
         <span className="text-[var(--muted)]">
           <UiIcon name="globe" size={19} />
         </span>
         <span className="flex-1">{lang === "en" ? "Slovensky" : "English"}</span>
       </a>
+      <LangLink href="/nastavenia" className={row}>
+        <span className="text-[var(--muted)]">
+          <UiIcon name="gear" size={19} />
+        </span>
+        <span className="flex-1">{t("Nastavenia")}</span>
+      </LangLink>
     </nav>
   );
 }
@@ -353,6 +368,9 @@ const ERRORS: Record<string, string> = {
   pw: "Heslo musí mať aspoň 8 znakov.",
   wrongpw: "Email alebo heslo nesedí. Ak ste sa doteraz prihlasovali cez Google alebo kódom, nastavte si heslo cez „Zabudli ste heslo?“.",
   locked: "Priveľa pokusov. Skúste o 15 minút alebo si nastavte nové heslo.",
+  apple: "Prihlásenie cez Apple sa nepodarilo. Skúste to znova alebo sa prihláste emailom.",
+  google: "Prihlásenie cez Google sa nepodarilo. Skúste to znova alebo sa prihláste emailom.",
+  ticket: "Prihlásenie cez Google trvalo pridlho. Skúste to znova.",
 };
 
 /** The iPhone app has no Google sign-in, so its messages don't send people there. */
@@ -361,8 +379,10 @@ const APP_ERRORS: Record<string, string> = {
   wrongpw: "Email alebo heslo nesedí. Ak ste sa doteraz prihlasovali inak, nastavte si heslo cez „Zabudli ste heslo?“.",
 };
 
-/** login and signup are the two tabs; reset ("Zabudli ste heslo?") and code (sign in by email code) hang off login. */
-type Mode = "login" | "signup" | "reset" | "code";
+/** login and signup are the two tabs; reset ("Zabudli ste heslo?") hangs off login. Signing in with only an
+ * email code was taken out (Peter 27 Dec 2026: "low security"); the code now only proves the email on sign-up
+ * and before a new password. */
+type Mode = "login" | "signup" | "reset";
 
 function AccountPanel({ notice, code: why, onDone }: { notice: string | null; code: string | null; onDone: () => void }) {
   const t = useT();
@@ -370,7 +390,10 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
   const { account } = useAccount();
   const [mode, setMode] = useState<Mode>("login");
   const [verify, setVerify] = useState(false);
-  const inApp = useNativeApp() !== null;
+  const app = useNativeApp();
+  const inApp = app !== null;
+  /** App builds that sign in with Apple and Google (lib/nativeApp.ts canSignIn); older ones keep email only. */
+  const appSignIn = canSignIn(app);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -403,6 +426,8 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
             const ok = await deleteMyAccount();
             setBusy(false);
             if (!ok) setError(t("Účet sa teraz nepodarilo zmazať. Skúste neskôr alebo napíšte na info@turuj.sk."));
+            // Apple wasn't told (TN3194): say where to finish it by hand.
+            else if (ok === "apple-manual") setError(t("Účet je zmazaný. Odstráňte Túruj aj v Nastaveniach iPhonu: vaše meno > Prihlásenie s Apple."));
           }}
           className="mt-1 px-2 py-1.5 text-left text-xs font-medium text-[var(--muted)] underline hover:text-[var(--danger)]"
         >
@@ -437,6 +462,13 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
     setBusy(false);
   }
 
+  /** Apple or Google in the app: each opens Apple's sheet; closing it is no error. */
+  const viaApp = (job: () => ReturnType<typeof signInWithApple>) =>
+    run(async () => {
+      const got = await job();
+      if (got && !got.ok && got.error !== "cancelled") fail({ error: got.error });
+    });
+
   const fail = (json: Record<string, unknown>) => setError((inApp ? APP_ERRORS[String(json.error)] : undefined) ?? ERRORS[String(json.error)] ?? ERRORS.off);
 
   const sendCode = () =>
@@ -461,7 +493,7 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
     if ((mode === "signup" || (mode === "reset" && verify)) && password.length < 8) return setError(ERRORS.pw);
     if (!verify) return void sendCode();
     void run(async () => {
-      const body = mode === "signup" ? { email, code, password, name } : mode === "reset" ? { email, code, password } : { email, code };
+      const body = mode === "signup" ? { email, code, password, name } : { email, code, password };
       const { ok, json } = await post("/api/auth/code", body);
       if (ok && json.account) signedIn(json.account as MyAccount);
       else fail(json);
@@ -525,9 +557,7 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
       ? t("Prihlásiť sa")
       : mode === "signup"
         ? verify ? t("Vytvoriť účet") : t("Pokračovať")
-        : mode === "reset"
-          ? verify ? t("Uložiť heslo a prihlásiť sa") : t("Poslať kód")
-          : verify ? t("Prihlásiť sa") : t("Poslať kód");
+        : verify ? t("Uložiť heslo a prihlásiť sa") : t("Poslať kód");
 
   return (
     <div className="flex flex-col gap-3 p-2">
@@ -542,10 +572,8 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
       ) : (
         <div>
           <button type="button" onClick={() => go("login")} className={link}>← {t("Späť na prihlásenie")}</button>
-          <p className="pt-2 text-[17px] font-bold">{mode === "reset" ? t("Nové heslo") : t("Prihlásenie kódom na email")}</p>
-          <p className="text-sm text-[var(--muted)]">
-            {mode === "reset" ? t("Pošleme vám kód na email a potom si nastavíte nové heslo.") : t("Pošleme vám 6-miestny kód, heslo netreba.")}
-          </p>
+          <p className="pt-2 text-[17px] font-bold">{t("Nové heslo")}</p>
+          <p className="text-sm text-[var(--muted)]">{t("Pošleme vám kód na email a potom si nastavíte nové heslo.")}</p>
         </div>
       )}
       {mode === "signup" && !verify && <p className="text-sm text-[var(--muted)]">{t("Účet je zadarmo. Email si overíme jedným kódom.")}</p>}
@@ -580,7 +608,6 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
           mode === "login" && (
             <div className="flex flex-wrap justify-between gap-x-3 gap-y-1">
               <button type="button" className={link} onClick={() => go("reset")}>{t("Zabudli ste heslo?")}</button>
-              <button type="button" className={link} onClick={() => go("code")}>{t("Prihlásiť sa kódom")}</button>
             </div>
           )
         )}
@@ -588,8 +615,32 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
 
       {(mode === "login" || mode === "signup") && !verify && (
         <>
-          {/* Not in the iPhone app: Google refuses to sign people in inside an app's own window, and the App Store
-              asks for Sign in with Apple wherever Google is offered. There, people sign in with their email. */}
+          {/* In the iPhone app Google refuses to sign people in inside the app's own window, and the App Store asks for
+              Sign in with Apple wherever Google is offered. So the app shows both, each in Apple's sign-in sheet, and
+              only in builds that can (canSignIn); older builds offer email only. */}
+          {appSignIn && (
+            <>
+              <div className="flex items-center gap-3 text-xs font-semibold text-[var(--muted)]">
+                <span className="h-px flex-1 bg-[var(--border)]" />
+                {t("alebo")}
+                <span className="h-px flex-1 bg-[var(--border)]" />
+              </div>
+              {/* Apple first and at least as big as Google (App Review 4.8, Apple's button guidelines: black, logo + "Continue with Apple"). */}
+              <button type="button" disabled={busy} onClick={() => void viaApp(signInWithApple)} className="flex items-center justify-center gap-2 rounded-full bg-black px-4 py-2.5 text-[15px] font-bold text-white disabled:opacity-60 dark:bg-white dark:text-black">
+                <AppleLogo />
+                {t("Pokračovať s Apple")}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void viaApp(() => signInWithGoogleInApp(lang))}
+                className="flex items-center justify-center gap-2.5 rounded-full border border-[var(--border)] bg-white px-4 py-2.5 text-[15px] font-bold text-[#1f1f1f] hover:border-[var(--accent)] disabled:opacity-60"
+              >
+                <GoogleG />
+                {t("Pokračovať cez Google")}
+              </button>
+            </>
+          )}
           {!inApp && (
             <>
               <div className="flex items-center gap-3 text-xs font-semibold text-[var(--muted)]">
@@ -614,6 +665,14 @@ function AccountPanel({ notice, code: why, onDone }: { notice: string | null; co
         </>
       )}
     </div>
+  );
+}
+
+function AppleLogo() {
+  return (
+    <svg width="16" height="18" viewBox="0 0 814 1000" aria-hidden="true" fill="currentColor">
+      <path d="M788 341c-6 4-108 62-108 190 0 149 131 201 135 202-1 3-21 72-69 142-43 62-88 124-156 124s-86-40-165-40c-77 0-104 41-166 41s-106-57-156-127C45 791 0 666 0 548 0 358 124 257 246 257c65 0 119 43 160 43 39 0 100-45 174-45 28 0 129 3 196 86zM559 163c31-37 53-88 53-139 0-7-1-14-2-20-50 2-110 34-146 76-28 32-55 83-55 135 0 8 1 16 2 18 3 1 9 2 14 2 45 0 102-30 134-72z" />
+    </svg>
   );
 }
 

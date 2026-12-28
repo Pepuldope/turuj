@@ -50,7 +50,7 @@ export function SavedCustomRoutes() {
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-[15px] font-bold">{label}</span>
                   <span className="truncate text-[13px] text-[var(--muted)]">
-                    {place} · {formatDuration(e.min)} · {t("{n} km", { n: (Math.round(e.m / 100) / 10).toLocaleString("sk-SK") })} · {e.closed ? t("okruh") : t("bez návratu na štart")}
+                    {place} · {formatDuration(e.min)} · {t("{n} km", { n: (Math.round(e.m / 100) / 10).toLocaleString("sk-SK") })} · {e.closed ? t("okruh") : e.back ? t("tam a späť") : t("bez návratu na štart")}
                   </span>
                 </span>
               </LangLink>

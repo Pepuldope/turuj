@@ -22,26 +22,34 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 200
 
       - name: Live build is main
         if: always()
         shell: bash
         run: |
+          # Commits that touch only workflows, docs or the app don't deploy (deploy.yml paths-ignore), so the live build
+          # may be any commit from the newest one that does up to main (outside review, Dec 2026: a false alarm whenever
+          # main's newest commit was such a one). A change held back by the 5-a-day budget goes out at 00:30 Slovak time.
+          site="$(git log -1 --format=%H -- . ':!.github' ':!.githooks' ':!.claude' ':!docs' ':!ios' ':!README.md' ':!AGENTS.md' ':!CLAUDE.md')"
+          ok="$(git log --format=%h --abbrev=12 "${site}^..HEAD" 2>/dev/null || git log -1 --format=%h --abbrev=12)"
           want="$(git rev-parse HEAD | cut -c1-12)"
-          age=$(( $(date -u +%s) - $(git log -1 --format=%ct) ))
+          at=$(git log -1 --format=%ct "$site")
+          last_night=$(date -u -d "$(TZ=Europe/Bratislava date +%F) 00:30 $(TZ=Europe/Bratislava date +%:z)" +%s)
+          [ "$last_night" -gt "$(date -u +%s)" ] && last_night=$((last_night - 86400))
+          age=$(( $(date -u +%s) - at ))
           live=""
           for attempt in 1 2 3; do
             live="$(curl -sSI -m 25 -H 'Cache-Control: no-cache' https://turuj.sk/ | tr -d '\r' | awk 'tolower($1)=="x-nextjs-deployment-id:"{print $2}')" || true
             [ -n "$live" ] && break
             sleep 20
           done
-          echo "live: ${live:-none}  main: $want  (main's last commit is $((age / 60)) min old)"
+          echo "live: ${live:-none}  main: $want  (the newest site commit is $((age / 60)) min old)"
           if [ -z "$live" ]; then
             echo "::error title=Live build unknown::turuj.sk sent no x-nextjs-deployment-id header"
             exit 1
           fi
-          if [ "$live" != "$want" ] && [ "$age" -gt 3600 ]; then
+          if ! grep -qx "$live" <<< "$ok" && [ "$age" -gt 3600 ] && [ "$at" -lt "$last_night" ]; then
             echo "::error title=Live site is not main::turuj.sk runs build $live but main is $want. A deploy may have failed: check the Deploy workflow."
             exit 1
           fi

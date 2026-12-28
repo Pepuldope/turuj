@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { fromDevice, leaveAccount, toDevice } from "@/lib/accountSyncState";
 import type { DeviceLists } from "@/lib/accountSyncState";
-import { cancelEveFor, planKey, readSavedGone, readSavedTrips, tripCacheName, writeSavedGone, writeSavedTrips } from "@/lib/savedTrips";
+import { cancelEveFor, eveToCancel, planKey, routesLeft, readSavedGone, readSavedTrips, tripCacheName, writeSavedGone, writeSavedTrips } from "@/lib/savedTrips";
 import { runSync } from "@/lib/syncCore";
 import type { DeviceState } from "@/lib/syncCore";
 import type { CheckAnswer, SyncAnswer, SyncRequest } from "@/lib/syncMerge";
@@ -181,7 +181,11 @@ async function exchange(account: string) {
   // A change made here while the exchange ran is not in that version: then no shortcut next time.
   const settled = !needsSyncWith(out.synced, readLists());
   writeMemory({ account, synced: out.synced, at, ...(settled && rev !== undefined ? { rev } : {}) });
-  for (const slug of out.removed) {
+  // Reminders follow what another device did (outside review, Dec 2026): a plan deleted there, or moved to another
+  // day or time, must not remind of the old day here. A moved plan gets its new reminder when it is next opened.
+  for (const key of eveToCancel(now.trips, out.lists.trips)) void cancelEveFor(key);
+  // The offline copy belongs to the route: only when its last plan went (a plan key is not a route, review B37).
+  for (const slug of routesLeft(out.removed, out.lists.trips)) {
     try {
       await caches.delete(tripCacheName(slug));
     } catch {

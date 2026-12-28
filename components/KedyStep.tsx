@@ -410,7 +410,7 @@ function StartBlock({
       </div>
       {/* What the departure makes of the day, quietly: the walk's own times and when you are home. */}
       {leg && (
-        <p className="text-[13px] leading-snug text-[var(--muted)]">
+        <p data-plan-hint className="text-[13px] leading-snug text-[var(--muted)]">
           {/* "doma" is under the slider, where it turns red when late: here it said the same a second time (Peter, 16 Nov). */}
           {t("túra")} <span className="font-data text-[15px] text-[var(--foreground)]">{span(parts.start, parts.end)}</span>
         </p>
@@ -670,9 +670,9 @@ function BarLabels({ plan, way, late }: { plan: DayPlan; way: ReturnType<typeof 
   const t = useT();
   const ends = barEnds(plan);
   const word = wayWord(way, t);
-  const ride = (min: number) =>
+  const ride = (min: number, again = false) =>
     min > 0 && (
-      <span className="block text-[13px] leading-tight whitespace-nowrap text-[var(--muted)]">
+      <span data-plan-hint={again ? "" : undefined} className="block text-[13px] leading-tight whitespace-nowrap text-[var(--muted)]">
         {word} <span className="font-data text-[15px] font-semibold">{formatDuration(min)}</span>
       </span>
     );
@@ -693,7 +693,8 @@ function BarLabels({ plan, way, late }: { plan: DayPlan; way: ReturnType<typeof 
               {clockShort(plan.segments[plan.segments.length - 1].end)}
             </span>
           </span>
-          {ride(ends.home.rideMin)}
+          {/* The same ride time as on the left: a computer leaves it out (simpler steps, Peter 26 Dec 2026). */}
+          {ride(ends.home.rideMin, ends.home.rideMin === ends.leave.rideMin)}
         </div>
       )}
     </div>
@@ -873,6 +874,7 @@ export function KedyBody(p: KedyProps) {
                 <>
                   <StartBlock plan={plan} strip={strip} cells={cells!} way={way} late={homeAfterSunset} onSet={setStart} onTyped={p.onTyped} />
                   {!strip && <p className="text-sm text-[var(--muted)]">{p.weather.loading ? t("Načítavame predpoveď počasia…") : p.weather.strip ? t("Predpoveď na tento deň ešte nie je.") : p.weather.failed ? t("Predpoveď počasia sa nepodarilo načítať. Pred odchodom si ju pozrite inde.") : ""}</p>}
+                  {p.weather.aboveFailed && <p className="text-sm text-[var(--muted)]">{t("Predpoveď pre vrchol sa nepodarilo načítať, vietor a chlad hore nepoznáme.")}</p>}
                   <Warnings warnings={warnings} cells={cells} leg={leg} onFix={apply} />
                   {limit && (
                     <p className="text-[13.5px] text-[var(--muted)]">

@@ -39,7 +39,7 @@ export const FAQ_SK: FaqGroup[] = [
       },
       {
         q: "Musím Túruju dať svoju polohu?",
-        a: "Nie. Stačí napísať mesto alebo obec, odkiaľ pôjdete. Ak polohu povolíte, zaokrúhlime ju asi na 100 m a použijeme len na výpočet cesty. Na našom serveri sa neukladá.",
+        a: "Nie. Stačí napísať mesto alebo obec, odkiaľ pôjdete. Ak polohu povolíte, zaokrúhlime ju asi na 100 m a použijeme len na výpočet cesty. Na našom serveri sa neukladá, s jednou výnimkou: ak ste prihlásený, s uloženým výletom sa do účtu uloží aj jeho miesto štartu.",
         link: { label: "Súkromie", href: "/sukromie" },
       },
     ],
@@ -70,7 +70,7 @@ export const FAQ_SK: FaqGroup[] = [
       },
       {
         q: "Je chodník otvorený?",
-        a: "Sezónne uzávery v národných parkoch porovnáme s dňom, na ktorý výlet plánujete, a uzavretý úsek jasne označíme. Pravidlá zatiaľ máme pre TANAP a Malú Fatru. Keď o trase údaje nemáme, napíšeme „Stav chodníka neoverený“, nikdy „otvorené“. Mimoriadne uzávery, napríklad po víchrici, nepoznáme, preto si stav pred odchodom overte.",
+        a: "Sezónne uzávery v národných parkoch porovnáme s dňom, na ktorý výlet plánujete, a uzavretý úsek jasne označíme. Pravidlá zatiaľ máme pre TANAP, Malú Fatru, sprístupnené jaskyne a hrady s otváracou sezónou. Keď o trase údaje nemáme, napíšeme „Stav chodníka neoverený“, nikdy „otvorené“. Mimoriadne uzávery, napríklad po víchrici, nepoznáme, preto si stav pred odchodom overte.",
         link: { label: "Uzávery", href: "/uzavery" },
       },
       {
@@ -163,7 +163,7 @@ export const FAQ_EN: FaqGroup[] = [
       },
       {
         q: "Do I have to share my location?",
-        a: "No. Just type the town or village you're leaving from. If you allow location, we round it to about 100 m and use it only to work out the journey. It isn't stored on our server.",
+        a: "No. Just type the town or village you're leaving from. If you allow location, we round it to about 100 m and use it only to work out the journey. It isn't stored on our server, with one exception: when you're signed in, a saved trip keeps its starting point in your account.",
         link: { label: "Privacy", href: "/sukromie" },
       },
     ],
@@ -194,7 +194,7 @@ export const FAQ_EN: FaqGroup[] = [
       },
       {
         q: "Is the trail open?",
-        a: "We compare seasonal closures in national parks with the day you're planning for and mark any closed section clearly. For now we have the rules for TANAP and Malá Fatra. When we have no data for a trail we say \"trail status not checked\", never \"open\". We don't know about one-off closures, for example after a storm, so check before you go.",
+        a: "We compare seasonal closures in national parks with the day you're planning for and mark any closed section clearly. For now we have the rules for TANAP, Malá Fatra, show caves and castles with an opening season. When we have no data for a trail we say \"trail status not checked\", never \"open\". We don't know about one-off closures, for example after a storm, so check before you go.",
         link: { label: "Trail closures", href: "/uzavery" },
       },
       {

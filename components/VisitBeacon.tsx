@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { applyOptOut, countsHere, track, whenPerson } from "@/lib/analytics";
+import { applyOptOut, countsHere, keepVisitMarks, track, whenPerson } from "@/lib/analytics";
+import { addDay, earlierUse, LIFETIME_KEY, parseTally, slovakDay } from "@/lib/lifetimeVisits";
 import { nativeApp } from "@/lib/nativeApp";
 
 /** Set on the first counted page load inside the iPhone app; the app's storage goes when the app is deleted. */
@@ -15,6 +16,13 @@ import { whenAccountKnown } from "@/lib/account";
  */
 export function VisitBeacon() {
   useEffect(() => {
+    // Read before this visit stores anything: did the browser already use Túruj?
+    let usedBefore = false;
+    try {
+      usedBefore = !localStorage.getItem(LIFETIME_KEY) && earlierUse(localStorage);
+    } catch {
+      // Storage blocked.
+    }
     applyOptOut();
     // A signed-in team account opts this browser out (lib/account.ts) before the visit is sent.
     whenAccountKnown().then(() => {
@@ -27,6 +35,15 @@ export function VisitBeacon() {
           }
         } catch {
           // Counting must never break the app.
+        }
+        // All-time visit days on this browser (lib/lifetimeVisits.ts): a new mark adds one to a plain counter.
+        try {
+          const prev = parseTally(localStorage.getItem(LIFETIME_KEY));
+          const { tally, marks } = addDay(prev, slovakDay(Date.now()), usedBefore);
+          if (tally !== prev) localStorage.setItem(LIFETIME_KEY, JSON.stringify(tally));
+          keepVisitMarks(marks);
+        } catch {
+          // Storage blocked: not counted.
         }
         // First time inside the iPhone app on this phone: about one download (a reinstall counts again).
         try {

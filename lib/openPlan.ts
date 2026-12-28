@@ -14,6 +14,16 @@ import { setTripStops } from "@/lib/tripStops";
 import { routeTrip } from "@/lib/visits";
 import { useUserLocation } from "@/lib/userLocation";
 import { planKey } from "@/lib/savedTrips";
+import type { SavedAccess } from "@/lib/savedTrips";
+import { putAccessBack } from "@/components/TripAccess";
+import { putGoalStayBack } from "@/lib/goalStay";
+
+/** The plan's car park or stop, "Pešo" and stay at the goal, on the page of the trip it was saved for. */
+function putChoicesBack(slug: string, access: SavedAccess | undefined) {
+  if (!access) return;
+  putAccessBack(slug, access);
+  putGoalStayBack(slug, access.stay);
+}
 
 const OPENED_KEY = "turuj-opened-plan";
 
@@ -48,6 +58,7 @@ export function usePutPlanBack(): (trip: SavedTrip) => void {
       openPlan({ date: trip.date, time: trip.time, ...(trip.travel ? { travel: trip.travel } : {}), ...(trip.withKids !== undefined ? { withKids: trip.withKids } : {}) });
       if (trip.start) setManualStart(trip.start, "remembered");
       setTripStops(trip.slug, trip.stops ?? []);
+      putChoicesBack(trip.slug, trip.access);
       noteOpenedPlan(trip);
     },
     [openPlan, setManualStart]
@@ -67,6 +78,7 @@ export function useReusePlan(): (trip: SavedTrip) => void {
       update({ time: trip.time, ...(trip.travel ? { travel: trip.travel } : {}), ...(trip.withKids !== undefined ? { withKids: trip.withKids } : {}) });
       if (trip.start) setManualStart(trip.start, "remembered");
       setTripStops(trip.slug, trip.stops ?? []);
+      putChoicesBack(trip.slug, trip.access);
     },
     [update, setManualStart]
   );
@@ -89,6 +101,7 @@ export function usePlanAgain(): (walk: LastWalk) => void {
         update({ time: plan.time, ...(plan.travel ? { travel: plan.travel } : {}), ...(plan.withKids !== undefined ? { withKids: plan.withKids } : {}) });
         if (plan.start) setManualStart(plan.start, "remembered");
         setTripStops(plan.slug, plan.stops ?? []);
+        putChoicesBack(plan.slug, plan.access);
       } else if (how) {
         // Never a day and never a time. Stops are kept under the trip page's slug, which for a loop is not the route.
         update({ ...(how.travel ? { travel: how.travel } : {}), ...(how.withKids !== undefined ? { withKids: how.withKids } : {}) });

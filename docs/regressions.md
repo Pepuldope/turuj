@@ -45,6 +45,10 @@ script, ~~struck through~~ here) instead of bending it.
 | R24 | 24 Dec 2026: big "Naplánovať výlet" on the first screen, full map under it | Computer intro at 1366x643: the big button ends inside the window, map at least 300 px |
 | R25 | 24 Dec 2026: intro map showed the routes but not where they lead | The map card shows the goal pin (`[data-kind="goal"]`) |
 | R26 | 24 Dec 2026 (a tester): "Áno, zapísať" did nothing; the "Na trase uvidíte" cards looked tappable but were not | Kamzík intro, phone and computer: the link opens the visit window; the sights have no box and no button (Peter's pick C) |
+| R27 | 24 Dec 2026 (custom route on the phone): tops cut off, next-step button at the end of the list, car park list open, "more below" only at the end, no pull tab, top bar taller than the normal steps | Phone custom route start step: Ďalej in the bottom bar on the first screen, pull tab, at most 3 car parks + "Zobraziť ďalšie", the "nižšie" pill when the step goes on, map starts where the normal step 1's does (not lower). The same kinds of mistakes on every page and screen: `scripts/device-check.mjs` |
+| R28 | 27 Dec 2026: the English choice is lost after closing the app and opening it again | iPhone app (stubbed): English in the menu, reopen on the Slovak start page, lands on /en; Slovensky sticks too |
+| R29 | 27 Dec 2026 (iPad app): "ipad works in vertical mode like a big phone, and in horizontal like pc" | iPad Pro 13 upright (1032 px, touch): phone layout on home and trip page; sideways and a tall computer window: computer layout |
+| R30 | 27 Dec 2026 (iPad app): content only in the middle 80%, "no other app or mainstream app has this problem" | Upright iPad Pro 13 and iPad Air: home and trip page headers run edge to edge (cards and maps follow the page width with 24 px margins) |
 | S01 | 29 Nov 2026: "link", NEVER "odkaz" | No "odkaz" anywhere in site text (3 pages fixed when this was added) |
 | ~~S02~~ | AGENTS.md: no green "stihnete" verdicts on saved plans | Retired 23 Dec 2026 before it ran: "Stihnete to za svetla" is right on the live planner; the rule is only about saved plans, which a text search can't tell apart |
 | S03 | positioning rule | The site never promises a "bezpečný výlet / túra / trasa" |
@@ -52,6 +56,8 @@ script, ~~struck through~~ here) instead of bending it.
 | S05 | 23 Dec 2026: Naplánovať reloaded (Next reloads on a made-up popstate) | No `new PopStateEvent` in app code |
 | S06 | 22 Dec 2026 (C295): "Have you ever been here?" | Not in the English lines |
 | S07 | 22 Oct 2026: a toggle says what it does, not its state | No "Zapnuté" / "Vypnuté" labels |
+| S08 | 26 Dec 2026: "show more" on the custom routes page had no animation | Every "Zobraziť ďalšie / menej" button is the shared `ShowMore`, its rows are `Reveal`s (`lib/regressions.test.ts`) |
+| S09 | 26 Dec 2026 (animation check): FAQ answers popped open | Every `<details>` carries `details-roll` (`lib/regressions.test.ts`) |
 | U01 | Safety rule (A38) | Every "back by" keeps 30 min before sunset: `lib/dayPlan.test.ts`, `lib/onTrail.test.ts`, `lib/tripAnswers.test.ts` |
 | U02 | Safety rule | No time that puts the walk into the dark: `lib/kedyTimeline.test.ts`, `lib/kedyWarnings.test.ts` |
 | U03 | Safety rule | Missing closure data never reads as open: `lib/closures.test.ts`, `lib/eve.test.ts` |

@@ -11,14 +11,14 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// Bump when a command is added, so the site can tell what an older app can't do.
     /// 2: "widget.set" (the Home Screen widget with the next saved trip).
     /// 3: "track.start" takes the walk's plan for the Live Activity, and "live.turned".
-    static let api = 3
-    /// Walk recording (background GPS) is switched off for 1.0: Peter 22 Dec 2026 launches with only what is sure to
-    /// work (the site + reminders); recording comes back in 1.1 after test walks. Its code stays; flip this to bring it back
-    /// (and put "location" back under UIBackgroundModes in Info.plist).
-    static let recordingOn = walkTest
-    /// Test walks before recording and the Live Activity ship: on in TestFlight builds (testers only) and in Debug builds
-    /// started with "-walkTest"; never in a build installed from the App Store. To ship them, set recordingOn and
-    /// liveActivityOn to true (ios/HANDOFF-1.1.md, "Shipping to the App Store").
+    /// 4: "signin.apple" and "signin.google" (AppSignIn.swift).
+    /// 5: "push.token" (forecast-got-worse alerts by Apple push).
+    static let api = 5
+    /// Walk recording (background GPS). Off in 1.0; on for everyone from 1.1 (Peter 26 Dec 2026, without a test walk).
+    /// Switching it off again means taking "location" out of UIBackgroundModes in Info.plist too (App Review 2.5.4).
+    static let recordingOn = true
+    /// True in TestFlight builds and in Debug builds started with "-walkTest". Recording and the Live Activity used it
+    /// until 1.1 shipped them to everyone; kept for the next feature tested the same way.
     static let walkTest: Bool = {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-walkTest") { return true }
@@ -29,18 +29,27 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     /// and a build run from Xcode has none.
     static let isTestFlight: Bool = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
     /// The walk on the lock screen and in the Dynamic Island while it is recorded (Live Activity, ios/Turuj/LiveWalk.swift),
-    /// with the way ahead: the next change of trail marking and the next stops. Off until tested on a real walk; it needs
-    /// recordingOn too, because only a recording app gets GPS with the phone locked.
-    static let liveActivityOn = walkTest
+    /// with the way ahead: the next change of trail marking and the next stops. On from 1.1; it needs recordingOn too,
+    /// because only a recording app gets GPS with the phone locked.
+    static let liveActivityOn = true
     /// Saving a finished walk to Apple Health (HealthExport). Off until the HealthKit capability is on for sk.turuj.ios in
     /// Webikon's account and the HealthKit keys are in Turuj.entitlements (ios/HEALTH.md). Needs recording, so it is off while that is.
     static let healthOn = false
+    /// Sign in with Apple and Google (AppSignIn.swift, plan C301). Needs the "Sign in with Apple" capability on sk.turuj.ios
+    /// in Webikon's Apple account: com.apple.developer.applesignin in Turuj.entitlements makes signing fail without it.
+    static let signInOn = true
+    /// Forecast-got-worse alerts for saved trips (C314): the page hands the server the plan with this app's push token
+    /// ("push.token"). Needs Push Notifications on sk.turuj.ios and aps-environment in Turuj.entitlements; the site
+    /// sends nothing until its APNS_KEY secret is set.
+    static let weatherAlertsOn = true
     /// What this app can do, for the page (window.TurujApp.features).
     static var features: [String] {
         var out = ["reminders", "widget"]
         if recordingOn { out.append("track") }
         if recordingOn && liveActivityOn { out.append("liveActivity") }
         if recordingOn && healthOn { out.append("health") }
+        if signInOn { out.append("signin") }
+        if weatherAlertsOn { out.append("weatherAlerts") }
         return out
     }
     private static var featuresJSON: String { "[" + features.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }
@@ -95,6 +104,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
 
         if (cmd.hasPrefix("track.") || cmd.hasPrefix("live.")) && !Self.recordingOn { return replyHandler(nil, "recording is off in this version") }
         if cmd.hasPrefix("health.") && !(Self.recordingOn && Self.healthOn) { return replyHandler(nil, "health is off in this version") }
+        if cmd.hasPrefix("signin.") && !Self.signInOn { return replyHandler(nil, "sign-in is off in this version") }
 
         switch cmd {
         case "info":
@@ -106,6 +116,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "track.start":
             let slug = text("slug")
             guard !slug.isEmpty, slug.count <= 120 else { return replyHandler(nil, "no trip") }
+            // The first walk: the "Pred prvou túrou" screen comes first, so each permission follows a tap that says why.
+            if FirstTripSetup.needed, let controller {
+                let english = controller.webView.url?.path.hasPrefix("/en") ?? false
+                return FirstTripSetup.present(over: controller, english: english) {
+                    self.userContentController(userContentController, didReceive: message, replyHandler: replyHandler)
+                }
+            }
             recorder.start(slug: slug, name: String(text("name").prefix(80))) { state in
                 // With the walk's plan (lib/wayAhead.ts livePlan) the walk also shows on the lock screen.
                 let live = state == "recording" && !LiveWalk.shared.running && LiveWalk.shared.start(plan: args["plan"])
@@ -139,6 +156,14 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             if meta.id == recorder.status["id"] as? String { return replyHandler(["state": "running"], nil) }
             health.save(meta: meta, points: recorder.store.points(id)) { replyHandler(["state": $0], nil) }
 
+        // Signing in with Apple or Google: the page posts the answer to turuj.sk itself (lib/account.ts).
+        case "signin.apple":
+            guard let controller else { return replyHandler(nil, "no window") }
+            AppSignIn.shared.apple(nonce: text("nonce"), over: controller) { replyHandler($0, nil) }
+        case "signin.google":
+            guard let controller else { return replyHandler(nil, "no window") }
+            AppSignIn.shared.google(over: controller) { replyHandler($0, nil) }
+
         // Reminders planned on the phone.
         case "reminders.set":
             let group = text("group")
@@ -152,6 +177,13 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             reminders.cancel(group: group, kind: kind.isEmpty ? nil : kind) { replyHandler(true, nil) }
         case "reminders.planned":
             reminders.planned { replyHandler($0, nil) }
+
+        // The push token for weather alerts: nil (null) when notifications are off or iPhone gave none.
+        case "push.token":
+            guard Self.weatherAlertsOn else { return replyHandler(nil, "weather alerts are off in this version") }
+            PushToken.shared.get { token in
+                replyHandler(token.map { ["token": $0, "env": PushToken.env] }, nil)
+            }
 
         // The Home Screen widget's next trips (ios/TurujWidgets): the page sends them each time the saved list changes,
         // the app keeps them in the app group, and the widget reads them there with no signal.

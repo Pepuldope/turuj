@@ -32,7 +32,7 @@ export async function TownsIndex({ lang }: { lang: Lang }) {
   const rest = towns.filter((t) => !BIG_TOWNS.includes(t.id));
   const letters = byLetter(rest);
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 lg:max-w-4xl lg:gap-8 lg:px-6">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 md:max-lg:max-w-none md:max-lg:px-6 lg:max-w-4xl lg:gap-8 lg:px-6">
       <div className="flex items-center justify-between gap-3">
         <PageBackLink />
         <Here label={tr(lang, "Výlety z miest")} />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closedUntilFor, eveAtFor, eveJobFor, eveMessage, eveWanted } from "./eve";
+import { closedUntilFor, eveAtFor, eveHourOf, eveJobFor, eveMessage, eveWanted } from "./eve";
 import type { EveJob } from "./eve";
 import type { WeatherForecast } from "./weather";
 import { clock, zonedDate } from "./zoned";
@@ -30,6 +30,18 @@ describe("evening reminder timing", () => {
     expect(eveWanted("2026-11-15", day(10))).not.toBeNull();
     expect(eveWanted("2026-11-17", day(10))).toBeNull();
   });
+
+  it("takes the hour picked on /nastavenia, evenings only", () => {
+    expect(clock(eveAtFor("2026-11-08", 21)!)).toBe("21:00");
+    expect(clock(eveAtFor("2026-11-08", 18)!)).toBe("18:00");
+    expect(clock(eveAtFor("2026-11-08", 7)!)).toBe("19:00");
+    expect(eveHourOf("20")).toBe(20);
+    expect(eveHourOf(20.5)).toBe(19);
+    expect(eveHourOf(undefined)).toBe(19);
+    const day = (h: number, m = 0) => zonedDate(2026, 11, 7, h, m).getTime();
+    expect(eveWanted("2026-11-08", day(20, 30), undefined, 21)).toBe(eveAtFor("2026-11-08", 21));
+    expect(eveWanted("2026-11-08", day(20, 30), undefined, 20)).toBeNull();
+  });
 });
 
 describe("evening reminder text", () => {
@@ -53,6 +65,9 @@ describe("evening reminder text", () => {
 
   it("states a known closure with its end date, and says nothing about closures without data", () => {
     expect(eveMessage({ ...job, closedUntil: ["2026-11-30"] }, null).body).toContain("Pozor: trasa je zatvorená do 30. 11. 2026.");
+    // Until further notice is stored as 9999-12-31 (review, Dec 2026).
+    expect(eveMessage({ ...job, closedUntil: ["9999-12-31"] }, null).body).toContain("Pozor: trasa je zatvorená do odvolania.");
+    expect(eveMessage({ ...job, lang: "en", closedUntil: ["9999-12-31"] }, null).body).toContain("until further notice");
     expect(eveMessage(job, forecast("fair_day")).body).not.toMatch(/zatvoren|otvoren/);
   });
 
