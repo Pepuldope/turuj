@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { optedOut, setOptedOut } from "@/lib/analytics";
 import { clearThisDevice } from "@/lib/clearDevice";
+import { offlineMapsWord, offlineOfAll, savedTripsWord } from "@/lib/countWords";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath, skPath } from "@/lib/lang";
 import { rememberLang } from "@/lib/langChoice";
@@ -159,9 +160,9 @@ export function SettingsPage() {
         <h1 className="text-[1.9rem] leading-tight font-extrabold">{t("Nastavenia")}</h1>
         <div className="grid grid-cols-3 gap-2">
           {[
-            [String(trips.length), t("uložené výlety")],
+            [String(trips.length), savedTripsWord(trips.length, t)],
             [`${hour}:00`, t("pripomienka")],
-            [String(offline), t("mapy offline")],
+            [String(offline), offlineMapsWord(offline, t)],
           ].map(([big, small]) => (
             <div key={small} className="flex flex-col rounded-xl bg-[var(--card-bg)] px-3 py-2.5">
               <span className="font-[family-name:var(--font-display)] text-xl font-extrabold tabular-nums">{big}</span>
@@ -277,7 +278,7 @@ export function SettingsPage() {
           <Chev />
         </button>
         <LangLink href="/ulozene" className={`${rowCls} ${line} hover:bg-[var(--segment-bg)]`}>
-          <Lead icon="download" title={t("Mapy bez signálu")} sub={t("{n} z {all} uložených výletov v tomto zariadení", { n: offline, all: trips.length })} />
+          <Lead icon="download" title={t("Mapy bez signálu")} sub={offlineOfAll(offline, trips.length, t)} />
           <Chev />
         </LangLink>
         {countOff !== null && (

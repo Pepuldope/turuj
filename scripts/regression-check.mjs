@@ -792,6 +792,26 @@ CHECKS.push({
   },
 });
 
+// R31 (Peter, 28 Dec 2026): "the stats in settings in slovak have bad wording when low amounts are set in". The word
+// after a number changes with it: 1 uložený výlet, 2-4 uložené výlety, 0 and 5+ uložených výletov (lib/countWords.ts).
+CHECKS.push({
+  id: "R31",
+  said: "28 Dec 2026: Nastavenia said \"1 uložené výlety\" (wrong Slovak word form after low numbers).",
+  title: "Nastavenia with one saved trip says \"1 uložený výlet\" and \"0 máp offline\"",
+  async run() {
+    const trip = { slug: "test-sitno", name: "Sitno", date: "2027-06-12", time: "8:00", sun: { lat: 48.4, lon: 18.88 } };
+    const v = await open("/nastavenia", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const text = await v.page.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
+    await v.close();
+    const bad = [];
+    if (!/1 uložený výlet/.test(text)) bad.push('no "1 uložený výlet"');
+    if (/1 uložené výlety/.test(text)) bad.push('says "1 uložené výlety"');
+    if (!/0 máp offline/.test(text)) bad.push('no "0 máp offline"');
+    if (!/z 1 uloženého výletu/.test(text)) bad.push('no "z 1 uloženého výletu"');
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "word forms right for 1 trip and 0 maps" };
+  },
+});
+
 const results = [];
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
