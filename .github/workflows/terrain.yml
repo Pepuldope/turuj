@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v7
         # The data bots push with their own deploy key, which the main-branch ruleset lets past
         # (the workflow token can't be put on its bypass list). Without the secret this falls back
-        # to the workflow token. "[skip ci]" in the commit keeps the push from starting other runs,
+        # to the workflow token. The skip marker in the commit message keeps the push from starting other runs,
         # as a token push never did.
         with:
           ssh-key: ${{ secrets.BOT_PUSH_KEY }}
