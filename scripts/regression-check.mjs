@@ -514,7 +514,9 @@ const CHECKS = [
       // The map also starts on its own a few seconds after the page goes quiet; a slow load can get there first, so try again.
       let detail = "map already there before the first tap, three times";
       for (let round = 0; round < 3; round++) {
-        const v = await open("/", { vp: PHONE, wait: 1500 });
+        // A tall phone window: the "S deťmi" toggle must be on the first screen, or Playwright scrolls to it before the
+        // tap and the scroll (rightly) starts the map first. Since the photo cards of 28 Dec 2026 it sits below 844 px.
+        const v = await open("/", { vp: { ...PHONE, height: 1100 }, wait: 1500 });
         const kids = v.page.locator("button[aria-pressed]:visible").filter({ hasText: /deťmi/ }).first();
         const canvas = () => v.page.evaluate(() => !!document.querySelector(".maplibregl-canvas"));
         if (await canvas()) {
