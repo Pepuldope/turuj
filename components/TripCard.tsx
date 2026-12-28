@@ -110,7 +110,8 @@ function pillFor(item: TripCardItem, dayWord: string | null, lang: Lang): Pill |
   if (fit.status === "too-late") return { tone: "no", text: isToday ? t("Dnes už nestihnete · skúste zajtra") : t("Vtedy už nestihnete · skúste zajtra") };
   if (fit.status === "too-early") return { tone: "no", text: t("{Day} by ste museli vyraziť pred {h}:00", { Day: day, h: EARLIEST_DEPARTURE_HOUR }) };
   if (fit.status === "too-long") return { tone: "no", text: t("{Day} je na to málo svetla", { Day: day }) };
-  const verb = t(driveMin !== null ? "vyraziť najneskôr" : stop ? "na zastávke najneskôr" : "začať najneskôr");
+  // Plain, calm words (Peter, 28 Dec: the redesign's "Vyrazte do" read as pushy).
+  const verb = t(driveMin !== null ? "odchod do" : stop ? "na zastávke do" : "štart do");
   const tight = isToday && fit.latest.getTime() - Date.now() < TIGHT_MIN * 60000;
   return tight
     ? { tone: "tight", text: `${t("Tesne")} · ${verb}`, time: formatTime(fit.latest) }
@@ -118,16 +119,13 @@ function pillFor(item: TripCardItem, dayWord: string | null, lang: Lang): Pill |
 }
 
 const PILL_CLASS = {
-  ok: "bg-[var(--ok-bg)] text-[var(--ok)]",
+  // Neutral, not green (light redesign, Peter 28 Dec): a time to plan by, not a verdict.
+  ok: "bg-[var(--segment-bg)] text-[var(--foreground)]",
   tight: "bg-[var(--warn-bg)] text-[var(--warn)]",
   no: "bg-[var(--neutral-bg)] text-[var(--muted)]",
   // A closure by law, in the closures' red: not the grey of "not today".
   closed: "bg-[var(--danger-bg)] text-[var(--danger)]",
 };
-
-/** The list card's picture strip fades out over its last 16 px on an eased curve (a mask, so it works on any card colour, dark mode too). */
-const STRIP_FADE =
-  "linear-gradient(to right, #000 calc(100% - 16px), rgba(0,0,0,.82) calc(100% - 12px), rgba(0,0,0,.5) calc(100% - 7px), rgba(0,0,0,.18) calc(100% - 3px), transparent)";
 
 /** public/data/terrain-cards.json (pipeline/terrain.py): every no-photo place's real skyline, and trip slug -> place. */
 interface TerrainCards {
@@ -163,7 +161,7 @@ function useTerrainCards(): { loaded: boolean; cards: TerrainCards | null } {
  * (lib/terrainScene.ts, C201), or, where the terrain data has no entry for it, quiet hills whose outline hints at the kind.
  * Until the terrain file is there only the colour and the icon show, so the hills don't change under the eye.
  */
-function NoPhotoScene({ goal, colour, slug }: { goal: DestinationKind; colour: string; slug: string }) {
+export function NoPhotoScene({ goal, colour, slug }: { goal: DestinationKind; colour: string; slug: string }) {
   const { loaded, cards } = useTerrainCards();
   const id = cards?.trips[slug];
   const entry = id ? cards?.places[id] : undefined;
@@ -271,7 +269,7 @@ export function TripCard({ item, dayWord, transit, active, onClose, onActive, re
       onFocus={() => onActive(trail.slug)}
       style={enter !== undefined ? ({ "--in": Math.min(enter, 8) } as CSSProperties) : undefined}
       className={`${enter !== undefined ? "card-in " : ""}relative grid ${big ? "grid-cols-[64px_minmax(0,1fr)]" : "grid-cols-[84px_minmax(0,1fr)]"} gap-3 overflow-hidden rounded-[var(--radius-card)] border bg-[var(--card-bg)] p-3 transition-colors hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
-        big ? "border-2 border-[var(--accent)] shadow-[0_10px_28px_rgba(20,35,59,0.22)]" : active ? "trip-card-active border-[var(--accent)]" : "border-[var(--border)]"
+        big ? "border-2 border-[var(--accent)] shadow-[0_10px_28px_rgba(20,35,59,0.22)]" : active ? "trip-card-active border-[var(--accent)] shadow-[var(--shadow-float)]" : "border-[var(--border)] shadow-[var(--shadow-float)]"
       }`}
     >
       {/* Picked on the map and closed that day: the warning comes first, above the title (Peter, 8 Nov). */}
@@ -282,13 +280,13 @@ export function TripCard({ item, dayWord, transit, active, onClose, onActive, re
         </span>
       )}
       {!big ? (
-        // List cards: the picture runs the card's full height down the left edge, as wide as the old square
-        // plus its padding, and fades out on the right into the card (Peter, 15 Nov). The grid keeps a spacer column.
+        // List cards: the picture runs the card's full height down the left edge (Peter, 15 Nov), since the light
+        // redesign (28 Dec) as a rounded tile inset in the card. The grid keeps a spacer column.
         <>
           <span
             aria-hidden
-            className={`absolute inset-y-0 left-0 w-[96px] ${dim ? "opacity-50 grayscale-[75%]" : ""}`}
-            style={{ background: colour, maskImage: STRIP_FADE, WebkitMaskImage: STRIP_FADE }}
+            className={`absolute inset-y-2 left-2 w-[88px] overflow-hidden rounded-[12px] ${dim ? "opacity-50 grayscale-[75%]" : ""}`}
+            style={{ background: colour }}
           >
             {thumb ? (
               <FadeImg src={thumb} {...thumbSrcSet(thumb)} style={{ objectPosition: photoFocus(thumb) }} alt="" loading="lazy" decoding="async" crossOrigin="anonymous" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
@@ -300,12 +298,12 @@ export function TripCard({ item, dayWord, transit, active, onClose, onActive, re
           {thumb && (
             <span
               aria-hidden
-              className={`absolute bottom-2 left-2 grid h-[22px] w-[22px] place-items-center rounded-[7px] text-white shadow-[0_0_0_1.5px_#fff] ${dim ? "opacity-50 grayscale-[75%]" : ""}`}
+              className={`absolute bottom-3.5 left-3.5 grid h-[22px] w-[22px] place-items-center rounded-[7px] text-white shadow-[0_0_0_1.5px_#fff] ${dim ? "opacity-50 grayscale-[75%]" : ""}`}
               style={{ background: colour }}
               dangerouslySetInnerHTML={{ __html: kindSvg(goal, 15) }}
             />
           )}
-          {visited && <CardVisitMark className="absolute top-2 left-2 grid" />}
+          {visited && <CardVisitMark className="absolute top-3.5 left-3.5 grid" />}
           <span aria-hidden />
         </>
       ) : thumb ? (

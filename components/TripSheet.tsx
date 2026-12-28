@@ -285,7 +285,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
         <TrackEvent name="trip_open" data={{ trail: trail.slug }} />
         <TripSeenFlag />
         <div data-trip-col className="mx-auto flex w-full max-w-[640px] flex-col gap-7 px-4 pt-4 pb-6 max-lg:[&_p]:leading-[1.55] md:max-w-none md:px-6 md:max-lg:[&_p]:max-w-[75ch] lg:mx-0 lg:px-4 lg:gap-5 lg:w-[460px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain">
-          <header className="relative -mx-4 -mt-4 md:max-lg:-mx-6 flex min-h-[220px] shrink-0 flex-col justify-between sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none">
+          <header className={`relative -mx-4 -mt-4 md:max-lg:-mx-6 flex ${photo ? "min-h-[300px]" : "min-h-[220px]"} shrink-0 flex-col justify-between sm:overflow-hidden sm:rounded-b-[24px] lg:overflow-visible lg:rounded-none`}>
             {photo ? (
               <>
                 {/* Plain img, no cookies or referrer to Wikimedia (as on town tiles). */}
@@ -302,7 +302,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                   height={photo.h}
                   className="absolute inset-0 h-full w-full object-cover text-transparent"
                 />
-                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.25)_0%,rgba(0,0,0,0)_35%,rgba(0,0,0,.55)_100%)]" />
+                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,35,59,.25)_0%,rgba(20,35,59,0)_30%,rgba(20,35,59,0)_45%,rgba(20,35,59,.8)_100%)]" />
                 <a
                   href={photo.page}
                   target="_blank"
@@ -349,7 +349,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                   </Badge>
                 )}
               </div>
-              <h1 className={`${h1.length > 30 ? "text-[1.85rem]" : "text-[2.4rem]"} break-words leading-none font-extrabold tracking-tight [text-shadow:0_1px_3px_rgba(0,0,0,.45),0_1px_14px_rgba(0,0,0,.3)]`}>{h1}</h1>
+              <h1 className={`${h1.length > 30 ? "text-[1.85rem]" : "text-[2.4rem]"} font-display break-words leading-none font-bold tracking-tight [text-shadow:0_1px_3px_rgba(0,0,0,.45),0_1px_14px_rgba(0,0,0,.3)]`}>{h1}</h1>
               {!loopBack && <p className="text-[15px] leading-tight font-bold [text-shadow:0_1px_2px_rgba(0,0,0,.6),0_0_10px_rgba(0,0,0,.45)]">{subtitle(lang, trail.name, trip.destination.kind, isShortVisit(trip.destination.kind, ownWalk?.min ?? trail.duration_min))}</p>}
               <p className="text-[13.5px] font-semibold [text-shadow:0_1px_2px_rgba(0,0,0,.6),0_0_10px_rgba(0,0,0,.45)]">
                 {[trail.region_name ? regionIn(lang, trail.region_name) : null, trip ? tr(lang, "štart {name}", { name: trip.start.name }) : null].filter(Boolean).join(" · ")}
