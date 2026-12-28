@@ -93,6 +93,8 @@ const PAGES = [
   { id: "saved-en", path: "/en/ulozene" },
   { id: "settings", path: "/nastavenia" },
   { id: "settings-en", path: "/en/nastavenia" },
+  { id: "notifications", path: "/nastavenia/upozornenia" },
+  { id: "notifications-en", path: "/en/nastavenia/upozornenia" },
   { id: "towns", path: "/vylety-z" },
   { id: "town", path: "/vylety-z/poprad", core: true },
   { id: "spring", path: "/tipy/jarne-prazdniny" },
