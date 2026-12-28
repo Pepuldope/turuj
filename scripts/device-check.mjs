@@ -95,6 +95,8 @@ const PAGES = [
   { id: "settings-en", path: "/en/nastavenia" },
   { id: "towns", path: "/vylety-z" },
   { id: "town", path: "/vylety-z/poprad", core: true },
+  { id: "spring", path: "/tipy/jarne-prazdniny" },
+  { id: "spring-en", path: "/en/tipy/jarne-prazdniny" },
   { id: "closures", path: "/uzavery" },
   { id: "closures-tanap", path: "/uzavery/tanap" },
   { id: "app", path: "/aplikacia" },

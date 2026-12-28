@@ -3,6 +3,17 @@
 // string shown through t()/tr() has no entry here. Trip, place and town names are never translated.
 
 export const EN: Record<string, string> = {
+  // Spring-holidays page (/tipy/jarne-prazdniny, C65)
+  "Výlety z": "Trips from",
+  "Podľa polohy": "Use my location",
+  "Ďalšie výlety {from}": "More trips {from}",
+  "Jarné prázdniny": "Spring holidays",
+  "Kam cez jarné prázdniny": "Where to go over the spring holidays",
+  "Pekné miesta do hodiny od vás. Zvládnu ich aj deti.": "Nice places within an hour of you. Kids can manage them too.",
+  "Jarné prázdniny {year}:": "Slovak spring school holidays {year}:",
+  "Banskobystrický, Žilinský a Trenčiansky kraj": "Banská Bystrica, Žilina and Trenčín regions",
+  "Košický a Prešovský kraj": "Košice and Prešov regions",
+  "Bratislavský, Nitriansky a Trnavský kraj": "Bratislava, Nitra and Trnava regions",
   "Čas v cieli": "Time at the destination",
   "O 5 minút kratšie": "5 minutes shorter",
   "O 5 minút dlhšie": "5 minutes longer",
