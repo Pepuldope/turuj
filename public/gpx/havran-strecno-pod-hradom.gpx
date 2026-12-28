@@ -241,16 +241,11 @@
   </trkseg></trk>
   <trk><name>Havran</name><desc>havran-strecno-pod-hradom-strecno-pod-hradom-ina-cesta</desc><trkseg>
     <trkpt lat="49.177529" lon="18.862981"><ele>369</ele></trkpt>
-    <trkpt lat="49.177296" lon="18.862822"><ele>368</ele></trkpt>
-    <trkpt lat="49.177178" lon="18.862224"><ele>370</ele></trkpt>
-    <trkpt lat="49.177064" lon="18.862246"><ele>370</ele></trkpt>
-    <trkpt lat="49.176996" lon="18.861941"><ele>370</ele></trkpt>
-    <trkpt lat="49.176832" lon="18.861684"><ele>376</ele></trkpt>
-    <trkpt lat="49.176412" lon="18.861300"><ele>385</ele></trkpt>
-    <trkpt lat="49.175881" lon="18.861057"><ele>396</ele></trkpt>
-    <trkpt lat="49.175567" lon="18.860858"><ele>401</ele></trkpt>
-    <trkpt lat="49.175907" lon="18.860870"><ele>397</ele></trkpt>
-    <trkpt lat="49.176343" lon="18.861026"><ele>390</ele></trkpt>
+    <trkpt lat="49.177489" lon="18.862938"><ele>369</ele></trkpt>
+    <trkpt lat="49.177481" lon="18.862769"><ele>369</ele></trkpt>
+    <trkpt lat="49.177346" lon="18.862239"><ele>372</ele></trkpt>
+    <trkpt lat="49.177204" lon="18.861845"><ele>372</ele></trkpt>
+    <trkpt lat="49.177018" lon="18.861523"><ele>375</ele></trkpt>
     <trkpt lat="49.176689" lon="18.861258"><ele>383</ele></trkpt>
     <trkpt lat="49.176994" lon="18.861044"><ele>397</ele></trkpt>
     <trkpt lat="49.177273" lon="18.861049"><ele>402</ele></trkpt>
@@ -346,16 +341,11 @@
     <trkpt lat="49.177273" lon="18.861049"><ele>402</ele></trkpt>
     <trkpt lat="49.176994" lon="18.861044"><ele>397</ele></trkpt>
     <trkpt lat="49.176689" lon="18.861258"><ele>383</ele></trkpt>
-    <trkpt lat="49.176343" lon="18.861026"><ele>390</ele></trkpt>
-    <trkpt lat="49.175907" lon="18.860870"><ele>397</ele></trkpt>
-    <trkpt lat="49.175567" lon="18.860858"><ele>401</ele></trkpt>
-    <trkpt lat="49.175881" lon="18.861057"><ele>396</ele></trkpt>
-    <trkpt lat="49.176412" lon="18.861300"><ele>385</ele></trkpt>
-    <trkpt lat="49.176832" lon="18.861684"><ele>376</ele></trkpt>
-    <trkpt lat="49.176996" lon="18.861941"><ele>370</ele></trkpt>
-    <trkpt lat="49.177064" lon="18.862246"><ele>370</ele></trkpt>
-    <trkpt lat="49.177178" lon="18.862224"><ele>370</ele></trkpt>
-    <trkpt lat="49.177296" lon="18.862822"><ele>368</ele></trkpt>
+    <trkpt lat="49.177018" lon="18.861523"><ele>375</ele></trkpt>
+    <trkpt lat="49.177204" lon="18.861845"><ele>372</ele></trkpt>
+    <trkpt lat="49.177346" lon="18.862239"><ele>372</ele></trkpt>
+    <trkpt lat="49.177481" lon="18.862769"><ele>369</ele></trkpt>
+    <trkpt lat="49.177489" lon="18.862938"><ele>369</ele></trkpt>
     <trkpt lat="49.177529" lon="18.862981"><ele>369</ele></trkpt>
   </trkseg></trk>
 </gpx>

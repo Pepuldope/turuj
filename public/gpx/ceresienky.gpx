@@ -2,13 +2,16 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Čerešienky</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Čerešienky</name><desc>ceresienky</desc><trkseg>
-    <trkpt lat="48.983263" lon="17.932842"><ele>552</ele></trkpt>
-    <trkpt lat="48.983105" lon="17.931414"><ele>561</ele></trkpt>
-    <trkpt lat="48.983176" lon="17.930213"><ele>571</ele></trkpt>
-    <trkpt lat="48.983232" lon="17.929744"><ele>575</ele></trkpt>
-    <trkpt lat="48.983236" lon="17.929185"><ele>580</ele></trkpt>
-    <trkpt lat="48.983165" lon="17.928859"><ele>584</ele></trkpt>
-    <trkpt lat="48.982895" lon="17.928253"><ele>593</ele></trkpt>
+    <trkpt lat="48.979488" lon="17.924976"><ele>600</ele></trkpt>
+    <trkpt lat="48.979820" lon="17.925156"><ele>603</ele></trkpt>
+    <trkpt lat="48.980050" lon="17.925137"><ele>605</ele></trkpt>
+    <trkpt lat="48.980196" lon="17.925273"><ele>607</ele></trkpt>
+    <trkpt lat="48.980337" lon="17.925178"><ele>607</ele></trkpt>
+    <trkpt lat="48.980700" lon="17.925149"><ele>611</ele></trkpt>
+    <trkpt lat="48.980878" lon="17.925221"><ele>612</ele></trkpt>
+    <trkpt lat="48.981513" lon="17.926040"><ele>610</ele></trkpt>
+    <trkpt lat="48.981860" lon="17.926801"><ele>604</ele></trkpt>
+    <trkpt lat="48.982360" lon="17.927355"><ele>603</ele></trkpt>
     <trkpt lat="48.982651" lon="17.927574"><ele>602</ele></trkpt>
     <trkpt lat="48.982697" lon="17.927020"><ele>606</ele></trkpt>
     <trkpt lat="48.982696" lon="17.926637"><ele>609</ele></trkpt>
@@ -17,7 +20,6 @@
     <trkpt lat="48.982679" lon="17.923125"><ele>631</ele></trkpt>
     <trkpt lat="48.982786" lon="17.922608"><ele>631</ele></trkpt>
     <trkpt lat="48.983129" lon="17.921577"><ele>627</ele></trkpt>
-    <trkpt lat="48.983235" lon="17.921342"><ele>627</ele></trkpt>
     <trkpt lat="48.983611" lon="17.920616"><ele>622</ele></trkpt>
     <trkpt lat="48.984140" lon="17.919748"><ele>616</ele></trkpt>
     <trkpt lat="48.985603" lon="17.917624"><ele>606</ele></trkpt>
@@ -119,7 +121,7 @@
     <trkpt lat="49.024038" lon="17.948953"><ele>651</ele></trkpt>
     <trkpt lat="49.024235" lon="17.949120"><ele>645</ele></trkpt>
     <trkpt lat="49.024607" lon="17.949856"><ele>646</ele></trkpt>
-    <trkpt lat="49.024979" lon="17.950966"><ele>640</ele></trkpt>
+    <trkpt lat="49.024936" lon="17.950791"><ele>641</ele></trkpt>
     <trkpt lat="49.025022" lon="17.951320"><ele>645</ele></trkpt>
     <trkpt lat="49.025016" lon="17.953561"><ele>645</ele></trkpt>
     <trkpt lat="49.024995" lon="17.953762"><ele>645</ele></trkpt>
@@ -156,7 +158,6 @@
     <trkpt lat="49.023939" lon="17.968113"><ele>705</ele></trkpt>
     <trkpt lat="49.024199" lon="17.966167"><ele>694</ele></trkpt>
     <trkpt lat="49.024304" lon="17.964973"><ele>691</ele></trkpt>
-    <trkpt lat="49.024316" lon="17.964519"><ele>690</ele></trkpt>
     <trkpt lat="49.024317" lon="17.963505"><ele>688</ele></trkpt>
     <trkpt lat="49.024257" lon="17.962067"><ele>682</ele></trkpt>
     <trkpt lat="49.024176" lon="17.961155"><ele>666</ele></trkpt>
@@ -170,7 +171,7 @@
     <trkpt lat="49.024995" lon="17.953762"><ele>645</ele></trkpt>
     <trkpt lat="49.025016" lon="17.953561"><ele>645</ele></trkpt>
     <trkpt lat="49.025022" lon="17.951320"><ele>645</ele></trkpt>
-    <trkpt lat="49.024979" lon="17.950966"><ele>640</ele></trkpt>
+    <trkpt lat="49.024936" lon="17.950791"><ele>641</ele></trkpt>
     <trkpt lat="49.024607" lon="17.949856"><ele>646</ele></trkpt>
     <trkpt lat="49.024235" lon="17.949120"><ele>645</ele></trkpt>
     <trkpt lat="49.024038" lon="17.948953"><ele>651</ele></trkpt>
@@ -272,7 +273,6 @@
     <trkpt lat="48.985603" lon="17.917624"><ele>606</ele></trkpt>
     <trkpt lat="48.984140" lon="17.919748"><ele>616</ele></trkpt>
     <trkpt lat="48.983611" lon="17.920616"><ele>622</ele></trkpt>
-    <trkpt lat="48.983235" lon="17.921342"><ele>627</ele></trkpt>
     <trkpt lat="48.983129" lon="17.921577"><ele>627</ele></trkpt>
     <trkpt lat="48.982786" lon="17.922608"><ele>631</ele></trkpt>
     <trkpt lat="48.982679" lon="17.923125"><ele>631</ele></trkpt>
@@ -281,13 +281,16 @@
     <trkpt lat="48.982696" lon="17.926637"><ele>609</ele></trkpt>
     <trkpt lat="48.982697" lon="17.927020"><ele>606</ele></trkpt>
     <trkpt lat="48.982651" lon="17.927574"><ele>602</ele></trkpt>
-    <trkpt lat="48.982895" lon="17.928253"><ele>593</ele></trkpt>
-    <trkpt lat="48.983165" lon="17.928859"><ele>584</ele></trkpt>
-    <trkpt lat="48.983236" lon="17.929185"><ele>580</ele></trkpt>
-    <trkpt lat="48.983232" lon="17.929744"><ele>575</ele></trkpt>
-    <trkpt lat="48.983176" lon="17.930213"><ele>571</ele></trkpt>
-    <trkpt lat="48.983105" lon="17.931414"><ele>561</ele></trkpt>
-    <trkpt lat="48.983263" lon="17.932842"><ele>552</ele></trkpt>
+    <trkpt lat="48.982360" lon="17.927355"><ele>603</ele></trkpt>
+    <trkpt lat="48.981860" lon="17.926801"><ele>604</ele></trkpt>
+    <trkpt lat="48.981513" lon="17.926040"><ele>610</ele></trkpt>
+    <trkpt lat="48.980878" lon="17.925221"><ele>612</ele></trkpt>
+    <trkpt lat="48.980700" lon="17.925149"><ele>611</ele></trkpt>
+    <trkpt lat="48.980337" lon="17.925178"><ele>607</ele></trkpt>
+    <trkpt lat="48.980196" lon="17.925273"><ele>607</ele></trkpt>
+    <trkpt lat="48.980050" lon="17.925137"><ele>605</ele></trkpt>
+    <trkpt lat="48.979820" lon="17.925156"><ele>603</ele></trkpt>
+    <trkpt lat="48.979488" lon="17.924976"><ele>600</ele></trkpt>
   </trkseg></trk>
   <trk><name>Čerešienky</name><desc>ceresienky-horne-srnie-rybniky</desc><trkseg>
     <trkpt lat="49.028509" lon="18.057970"><ele>272</ele></trkpt>

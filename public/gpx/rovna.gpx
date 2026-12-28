@@ -830,21 +830,17 @@
   <trk><name>Rovná</name><desc>rovna-demanovska-hora-plostin-ina-cesta</desc><trkseg>
     <trkpt lat="49.034999" lon="19.579915"><ele>731</ele></trkpt>
     <trkpt lat="49.034881" lon="19.579777"><ele>729</ele></trkpt>
-    <trkpt lat="49.034834" lon="19.579629"><ele>727</ele></trkpt>
-    <trkpt lat="49.034812" lon="19.579408"><ele>724</ele></trkpt>
-    <trkpt lat="49.034851" lon="19.579140"><ele>722</ele></trkpt>
-    <trkpt lat="49.035088" lon="19.578695"><ele>715</ele></trkpt>
-    <trkpt lat="49.035438" lon="19.578527"><ele>709</ele></trkpt>
-    <trkpt lat="49.035566" lon="19.578265"><ele>707</ele></trkpt>
-    <trkpt lat="49.036004" lon="19.577020"><ele>685</ele></trkpt>
-    <trkpt lat="49.035853" lon="19.576861"><ele>687</ele></trkpt>
-    <trkpt lat="49.036047" lon="19.576383"><ele>683</ele></trkpt>
-    <trkpt lat="49.035343" lon="19.575791"><ele>690</ele></trkpt>
-    <trkpt lat="49.034991" lon="19.575552"><ele>696</ele></trkpt>
-    <trkpt lat="49.034306" lon="19.574790"><ele>694</ele></trkpt>
-    <trkpt lat="49.033542" lon="19.574030"><ele>698</ele></trkpt>
-    <trkpt lat="49.033331" lon="19.573707"><ele>695</ele></trkpt>
-    <trkpt lat="49.032718" lon="19.573327"><ele>695</ele></trkpt>
+    <trkpt lat="49.034824" lon="19.579578"><ele>726</ele></trkpt>
+    <trkpt lat="49.034839" lon="19.578990"><ele>721</ele></trkpt>
+    <trkpt lat="49.034652" lon="19.578509"><ele>723</ele></trkpt>
+    <trkpt lat="49.034408" lon="19.578088"><ele>724</ele></trkpt>
+    <trkpt lat="49.034180" lon="19.577274"><ele>724</ele></trkpt>
+    <trkpt lat="49.033968" lon="19.576757"><ele>717</ele></trkpt>
+    <trkpt lat="49.033925" lon="19.576079"><ele>710</ele></trkpt>
+    <trkpt lat="49.032851" lon="19.574409"><ele>701</ele></trkpt>
+    <trkpt lat="49.032540" lon="19.574146"><ele>698</ele></trkpt>
+    <trkpt lat="49.032012" lon="19.574003"><ele>696</ele></trkpt>
+    <trkpt lat="49.032218" lon="19.573106"><ele>698</ele></trkpt>
     <trkpt lat="49.031849" lon="19.572985"><ele>699</ele></trkpt>
     <trkpt lat="49.026652" lon="19.572663"><ele>714</ele></trkpt>
     <trkpt lat="49.022680" lon="19.573730"><ele>727</ele></trkpt>
@@ -1176,21 +1172,17 @@
     <trkpt lat="49.022680" lon="19.573730"><ele>727</ele></trkpt>
     <trkpt lat="49.026652" lon="19.572663"><ele>714</ele></trkpt>
     <trkpt lat="49.031849" lon="19.572985"><ele>699</ele></trkpt>
-    <trkpt lat="49.032718" lon="19.573327"><ele>695</ele></trkpt>
-    <trkpt lat="49.033331" lon="19.573707"><ele>695</ele></trkpt>
-    <trkpt lat="49.033542" lon="19.574030"><ele>698</ele></trkpt>
-    <trkpt lat="49.034306" lon="19.574790"><ele>694</ele></trkpt>
-    <trkpt lat="49.034991" lon="19.575552"><ele>696</ele></trkpt>
-    <trkpt lat="49.035343" lon="19.575791"><ele>690</ele></trkpt>
-    <trkpt lat="49.036047" lon="19.576383"><ele>683</ele></trkpt>
-    <trkpt lat="49.035853" lon="19.576861"><ele>687</ele></trkpt>
-    <trkpt lat="49.036004" lon="19.577020"><ele>685</ele></trkpt>
-    <trkpt lat="49.035566" lon="19.578265"><ele>707</ele></trkpt>
-    <trkpt lat="49.035438" lon="19.578527"><ele>709</ele></trkpt>
-    <trkpt lat="49.035088" lon="19.578695"><ele>715</ele></trkpt>
-    <trkpt lat="49.034851" lon="19.579140"><ele>722</ele></trkpt>
-    <trkpt lat="49.034812" lon="19.579408"><ele>724</ele></trkpt>
-    <trkpt lat="49.034834" lon="19.579629"><ele>727</ele></trkpt>
+    <trkpt lat="49.032218" lon="19.573106"><ele>698</ele></trkpt>
+    <trkpt lat="49.032012" lon="19.574003"><ele>696</ele></trkpt>
+    <trkpt lat="49.032540" lon="19.574146"><ele>698</ele></trkpt>
+    <trkpt lat="49.032851" lon="19.574409"><ele>701</ele></trkpt>
+    <trkpt lat="49.033925" lon="19.576079"><ele>710</ele></trkpt>
+    <trkpt lat="49.033968" lon="19.576757"><ele>717</ele></trkpt>
+    <trkpt lat="49.034180" lon="19.577274"><ele>724</ele></trkpt>
+    <trkpt lat="49.034408" lon="19.578088"><ele>724</ele></trkpt>
+    <trkpt lat="49.034652" lon="19.578509"><ele>723</ele></trkpt>
+    <trkpt lat="49.034839" lon="19.578990"><ele>721</ele></trkpt>
+    <trkpt lat="49.034824" lon="19.579578"><ele>726</ele></trkpt>
     <trkpt lat="49.034881" lon="19.579777"><ele>729</ele></trkpt>
     <trkpt lat="49.034999" lon="19.579915"><ele>731</ele></trkpt>
   </trkseg></trk>

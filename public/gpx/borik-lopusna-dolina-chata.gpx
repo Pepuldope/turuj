@@ -3,26 +3,9 @@
   <metadata><name>Bôrik</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Bôrik</name><desc>borik-lopusna-dolina-chata</desc><trkseg>
     <trkpt lat="49.055048" lon="20.205770"><ele>722</ele></trkpt>
-    <trkpt lat="49.054872" lon="20.205752"><ele>726</ele></trkpt>
-    <trkpt lat="49.054770" lon="20.205652"><ele>729</ele></trkpt>
-    <trkpt lat="49.054774" lon="20.205542"><ele>729</ele></trkpt>
-    <trkpt lat="49.054711" lon="20.205433"><ele>731</ele></trkpt>
-    <trkpt lat="49.054650" lon="20.205513"><ele>734</ele></trkpt>
-    <trkpt lat="49.054628" lon="20.205426"><ele>735</ele></trkpt>
-    <trkpt lat="49.054551" lon="20.205344"><ele>739</ele></trkpt>
-    <trkpt lat="49.054503" lon="20.205430"><ele>741</ele></trkpt>
-    <trkpt lat="49.054472" lon="20.205396"><ele>743</ele></trkpt>
-    <trkpt lat="49.054439" lon="20.205472"><ele>745</ele></trkpt>
-    <trkpt lat="49.054425" lon="20.205354"><ele>745</ele></trkpt>
-    <trkpt lat="49.054334" lon="20.205274"><ele>747</ele></trkpt>
-    <trkpt lat="49.054133" lon="20.204979"><ele>755</ele></trkpt>
-    <trkpt lat="49.054158" lon="20.204169"><ele>753</ele></trkpt>
-    <trkpt lat="49.054116" lon="20.203729"><ele>745</ele></trkpt>
-    <trkpt lat="49.054046" lon="20.203525"><ele>744</ele></trkpt>
-    <trkpt lat="49.054030" lon="20.202919"><ele>736</ele></trkpt>
-    <trkpt lat="49.054149" lon="20.202243"><ele>741</ele></trkpt>
-    <trkpt lat="49.054376" lon="20.201953"><ele>734</ele></trkpt>
-    <trkpt lat="49.054697" lon="20.201729"><ele>728</ele></trkpt>
+    <trkpt lat="49.055073" lon="20.205772"><ele>721</ele></trkpt>
+    <trkpt lat="49.055079" lon="20.205165"><ele>724</ele></trkpt>
+    <trkpt lat="49.054940" lon="20.201716"><ele>724</ele></trkpt>
     <trkpt lat="49.055233" lon="20.201659"><ele>723</ele></trkpt>
     <trkpt lat="49.055259" lon="20.201445"><ele>723</ele></trkpt>
     <trkpt lat="49.055215" lon="20.201163"><ele>723</ele></trkpt>
@@ -174,26 +157,9 @@
     <trkpt lat="49.055215" lon="20.201163"><ele>723</ele></trkpt>
     <trkpt lat="49.055259" lon="20.201445"><ele>723</ele></trkpt>
     <trkpt lat="49.055233" lon="20.201659"><ele>723</ele></trkpt>
-    <trkpt lat="49.054697" lon="20.201729"><ele>728</ele></trkpt>
-    <trkpt lat="49.054376" lon="20.201953"><ele>734</ele></trkpt>
-    <trkpt lat="49.054149" lon="20.202243"><ele>741</ele></trkpt>
-    <trkpt lat="49.054030" lon="20.202919"><ele>736</ele></trkpt>
-    <trkpt lat="49.054046" lon="20.203525"><ele>744</ele></trkpt>
-    <trkpt lat="49.054116" lon="20.203729"><ele>745</ele></trkpt>
-    <trkpt lat="49.054158" lon="20.204169"><ele>753</ele></trkpt>
-    <trkpt lat="49.054133" lon="20.204979"><ele>755</ele></trkpt>
-    <trkpt lat="49.054334" lon="20.205274"><ele>747</ele></trkpt>
-    <trkpt lat="49.054425" lon="20.205354"><ele>745</ele></trkpt>
-    <trkpt lat="49.054439" lon="20.205472"><ele>745</ele></trkpt>
-    <trkpt lat="49.054472" lon="20.205396"><ele>743</ele></trkpt>
-    <trkpt lat="49.054503" lon="20.205430"><ele>741</ele></trkpt>
-    <trkpt lat="49.054551" lon="20.205344"><ele>739</ele></trkpt>
-    <trkpt lat="49.054628" lon="20.205426"><ele>735</ele></trkpt>
-    <trkpt lat="49.054650" lon="20.205513"><ele>734</ele></trkpt>
-    <trkpt lat="49.054711" lon="20.205433"><ele>731</ele></trkpt>
-    <trkpt lat="49.054774" lon="20.205542"><ele>729</ele></trkpt>
-    <trkpt lat="49.054770" lon="20.205652"><ele>729</ele></trkpt>
-    <trkpt lat="49.054872" lon="20.205752"><ele>726</ele></trkpt>
+    <trkpt lat="49.054940" lon="20.201716"><ele>724</ele></trkpt>
+    <trkpt lat="49.055079" lon="20.205165"><ele>724</ele></trkpt>
+    <trkpt lat="49.055073" lon="20.205772"><ele>721</ele></trkpt>
     <trkpt lat="49.055048" lon="20.205770"><ele>722</ele></trkpt>
   </trkseg></trk>
 </gpx>

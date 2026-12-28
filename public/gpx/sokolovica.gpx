@@ -122,9 +122,8 @@
   </trkseg></trk>
   <trk><name>Sokolovica</name><desc>sokolovica-baracka-razcestie-ina-cesta</desc><trkseg>
     <trkpt lat="48.905514" lon="18.188019"><ele>320</ele></trkpt>
-    <trkpt lat="48.905545" lon="18.188394"><ele>322</ele></trkpt>
-    <trkpt lat="48.905605" lon="18.188578"><ele>319</ele></trkpt>
-    <trkpt lat="48.905877" lon="18.188432"><ele>331</ele></trkpt>
+    <trkpt lat="48.905526" lon="18.188202"><ele>322</ele></trkpt>
+    <trkpt lat="48.905622" lon="18.188326"><ele>326</ele></trkpt>
     <trkpt lat="48.906090" lon="18.188535"><ele>334</ele></trkpt>
     <trkpt lat="48.906269" lon="18.188487"><ele>338</ele></trkpt>
     <trkpt lat="48.906409" lon="18.188387"><ele>343</ele></trkpt>
@@ -337,9 +336,8 @@
     <trkpt lat="48.906409" lon="18.188387"><ele>343</ele></trkpt>
     <trkpt lat="48.906269" lon="18.188487"><ele>338</ele></trkpt>
     <trkpt lat="48.906090" lon="18.188535"><ele>334</ele></trkpt>
-    <trkpt lat="48.905877" lon="18.188432"><ele>331</ele></trkpt>
-    <trkpt lat="48.905605" lon="18.188578"><ele>319</ele></trkpt>
-    <trkpt lat="48.905545" lon="18.188394"><ele>322</ele></trkpt>
+    <trkpt lat="48.905622" lon="18.188326"><ele>326</ele></trkpt>
+    <trkpt lat="48.905526" lon="18.188202"><ele>322</ele></trkpt>
     <trkpt lat="48.905514" lon="18.188019"><ele>320</ele></trkpt>
   </trkseg></trk>
   <trk><name>Sokolovica</name><desc>sokolovica-omsenie-ina-cesta</desc><trkseg>

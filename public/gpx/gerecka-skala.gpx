@@ -2,16 +2,15 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Gerecká skala</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Gerecká skala</name><desc>gerecka-skala</desc><trkseg>
-    <trkpt lat="49.039310" lon="19.278304"><ele>723</ele></trkpt>
-    <trkpt lat="49.039617" lon="19.278394"><ele>727</ele></trkpt>
-    <trkpt lat="49.039612" lon="19.278476"><ele>727</ele></trkpt>
-    <trkpt lat="49.039893" lon="19.278559"><ele>732</ele></trkpt>
-    <trkpt lat="49.040261" lon="19.278742"><ele>740</ele></trkpt>
-    <trkpt lat="49.040376" lon="19.278738"><ele>743</ele></trkpt>
+    <trkpt lat="49.039277" lon="19.278315"><ele>722</ele></trkpt>
+    <trkpt lat="49.039516" lon="19.278388"><ele>726</ele></trkpt>
+    <trkpt lat="49.039506" lon="19.278452"><ele>726</ele></trkpt>
+    <trkpt lat="49.039836" lon="19.278537"><ele>731</ele></trkpt>
+    <trkpt lat="49.040325" lon="19.278760"><ele>742</ele></trkpt>
     <trkpt lat="49.040490" lon="19.278639"><ele>745</ele></trkpt>
     <trkpt lat="49.040644" lon="19.278370"><ele>748</ele></trkpt>
-    <trkpt lat="49.041032" lon="19.277864"><ele>758</ele></trkpt>
-    <trkpt lat="49.041111" lon="19.277633"><ele>759</ele></trkpt>
+    <trkpt lat="49.040974" lon="19.277922"><ele>756</ele></trkpt>
+    <trkpt lat="49.041146" lon="19.277575"><ele>760</ele></trkpt>
     <trkpt lat="49.041631" lon="19.276789"><ele>776</ele></trkpt>
     <trkpt lat="49.041968" lon="19.276448"><ele>789</ele></trkpt>
     <trkpt lat="49.042117" lon="19.276013"><ele>796</ele></trkpt>
@@ -57,16 +56,15 @@
     <trkpt lat="49.042117" lon="19.276013"><ele>796</ele></trkpt>
     <trkpt lat="49.041968" lon="19.276448"><ele>789</ele></trkpt>
     <trkpt lat="49.041631" lon="19.276789"><ele>776</ele></trkpt>
-    <trkpt lat="49.041111" lon="19.277633"><ele>759</ele></trkpt>
-    <trkpt lat="49.041032" lon="19.277864"><ele>758</ele></trkpt>
+    <trkpt lat="49.041146" lon="19.277575"><ele>760</ele></trkpt>
+    <trkpt lat="49.040974" lon="19.277922"><ele>756</ele></trkpt>
     <trkpt lat="49.040644" lon="19.278370"><ele>748</ele></trkpt>
     <trkpt lat="49.040490" lon="19.278639"><ele>745</ele></trkpt>
-    <trkpt lat="49.040376" lon="19.278738"><ele>743</ele></trkpt>
-    <trkpt lat="49.040261" lon="19.278742"><ele>740</ele></trkpt>
-    <trkpt lat="49.039893" lon="19.278559"><ele>732</ele></trkpt>
-    <trkpt lat="49.039612" lon="19.278476"><ele>727</ele></trkpt>
-    <trkpt lat="49.039617" lon="19.278394"><ele>727</ele></trkpt>
-    <trkpt lat="49.039310" lon="19.278304"><ele>723</ele></trkpt>
+    <trkpt lat="49.040325" lon="19.278760"><ele>742</ele></trkpt>
+    <trkpt lat="49.039836" lon="19.278537"><ele>731</ele></trkpt>
+    <trkpt lat="49.039506" lon="19.278452"><ele>726</ele></trkpt>
+    <trkpt lat="49.039516" lon="19.278388"><ele>726</ele></trkpt>
+    <trkpt lat="49.039277" lon="19.278315"><ele>722</ele></trkpt>
   </trkseg></trk>
   <trk><name>Gerecká skala</name><desc>gerecka-skala-kalvaria</desc><trkseg>
     <trkpt lat="49.074448" lon="19.285342"><ele>607</ele></trkpt>

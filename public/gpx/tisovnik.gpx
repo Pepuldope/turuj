@@ -708,11 +708,10 @@
     <trkpt lat="48.861896" lon="18.331063"><ele>401</ele></trkpt>
   </trkseg></trk>
   <trk><name>Tisovník</name><desc>tisovnik-zavada-pod-ciernym</desc><trkseg>
-    <trkpt lat="48.825191" lon="18.358472"><ele>367</ele></trkpt>
-    <trkpt lat="48.825180" lon="18.358940"><ele>365</ele></trkpt>
-    <trkpt lat="48.825069" lon="18.359067"><ele>366</ele></trkpt>
-    <trkpt lat="48.824850" lon="18.359203"><ele>366</ele></trkpt>
-    <trkpt lat="48.824563" lon="18.359344"><ele>367</ele></trkpt>
+    <trkpt lat="48.825191" lon="18.358457"><ele>367</ele></trkpt>
+    <trkpt lat="48.825184" lon="18.358907"><ele>365</ele></trkpt>
+    <trkpt lat="48.825028" lon="18.359085"><ele>366</ele></trkpt>
+    <trkpt lat="48.824834" lon="18.359203"><ele>366</ele></trkpt>
     <trkpt lat="48.824421" lon="18.359359"><ele>368</ele></trkpt>
     <trkpt lat="48.823771" lon="18.359195"><ele>372</ele></trkpt>
     <trkpt lat="48.823599" lon="18.359415"><ele>374</ele></trkpt>
@@ -894,10 +893,9 @@
     <trkpt lat="48.823599" lon="18.359415"><ele>374</ele></trkpt>
     <trkpt lat="48.823771" lon="18.359195"><ele>372</ele></trkpt>
     <trkpt lat="48.824421" lon="18.359359"><ele>368</ele></trkpt>
-    <trkpt lat="48.824563" lon="18.359344"><ele>367</ele></trkpt>
-    <trkpt lat="48.824850" lon="18.359203"><ele>366</ele></trkpt>
-    <trkpt lat="48.825069" lon="18.359067"><ele>366</ele></trkpt>
-    <trkpt lat="48.825180" lon="18.358940"><ele>365</ele></trkpt>
-    <trkpt lat="48.825191" lon="18.358472"><ele>367</ele></trkpt>
+    <trkpt lat="48.824834" lon="18.359203"><ele>366</ele></trkpt>
+    <trkpt lat="48.825028" lon="18.359085"><ele>366</ele></trkpt>
+    <trkpt lat="48.825184" lon="18.358907"><ele>365</ele></trkpt>
+    <trkpt lat="48.825191" lon="18.358457"><ele>367</ele></trkpt>
   </trkseg></trk>
 </gpx>
