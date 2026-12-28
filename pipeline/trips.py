@@ -1828,9 +1828,9 @@ class TripBuilder:
         first = foot(parks[0][1])
         base = self._public_score(parks[0][1])
         best = min((p for p in parks[1:] if self._public_score(p[1]) >= base), key=lambda p: foot(p[1]), default=None)
-        if best is None or not foot(best[1]) + gain <= first:
+        if best is None or not math.isfinite(foot(best[1])) or not foot(best[1]) + gain <= first:
             return parks
-        self.report.setdefault("parking_on_foot", []).append((parks[0][1].osm, best[1].osm, int(min(first, 99999)), int(foot(best[1]))))
+        self.report.setdefault("parking_on_foot", []).append((parks[0][1].osm, best[1].osm, int(min(first, 99999)), int(foot(best[1]))))  # first may be unreachable: 99999
         return [best] + [p for p in parks if p is not best]
 
     def _guests_only(self, f):
