@@ -227,7 +227,12 @@ def main(argv=None):
     links, fame_ok = sitelinks_with_cache(qids, root, a.force) if a.wikidata else ({}, True)
     if not fame_ok:
         return 1
-    cm, fm = (RuleMatcher(rs, osm.probes, graph, osm.named, osm.guideposts) for rs in (closures, fees))
+    # The rules find their trail stretches on the whole map: a marked route can have a gap that only an unmarked
+    # way bridges (0862b Hutianske sedlo – Pyšné sedlo, 28 Dec 2026). Same node numbers, so the trips' graph can
+    # use what they find.
+    rule_graph = Graph(osm, cfg["trips"].get("walk_cost")) if keep_only is not None else graph
+    cm, fm = (RuleMatcher(rs, osm.probes, rule_graph, osm.named, osm.guideposts) for rs in (closures, fees))
+    del rule_graph
     unresolved = {**cm.unresolved, **fm.unresolved}
     if a.rules_only:
         for rid, secs in {**cm.sections, **fm.sections}.items():
