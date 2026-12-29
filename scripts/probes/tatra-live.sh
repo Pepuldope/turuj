@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Live check after PR 452 (Tatra routes on marked trails) in a real browser: GitHub's IPs get a challenge for curl.
 set -u
-npm ci --silent >/dev/null 2>&1
+npm i --no-save --silent playwright >/dev/null 2>&1
 npx playwright install --with-deps chromium >/dev/null 2>&1
 cat > probe-live.mjs <<'JS'
 import { chromium } from "playwright";
