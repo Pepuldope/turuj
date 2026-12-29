@@ -739,18 +739,16 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
   const zoomedIn = !!mapView && mapView.zoom >= mapView.areaZoom - 1;
   // Peter, 2026-11-11: a short title saying what the list is, and the order as a small line under it
   // ("Výlety na zajtra" / "najbližšie od Žiliny"), instead of one long "Stihnete zajtra, na mape najbližšie k vášmu štartu".
-  // "v sobotu" -> "na sobotu", "on Saturday" -> "for Saturday".
-  const dayNoun = dayWord ? dayWord.replace(lang === "en" ? /^on\s+/ : /^vo?\s+/, "") : null;
+  // No day in the title (Peter, 29 Dec 2026: "Výlety na zajtra" assumed everyone plans for tomorrow); the day
+  // picker above the list says which day the times are for.
   const startName = start?.source === "manual" ? startTown(start) : null;
   // Only a form we're sure of ("od Žiliny"); otherwise the plain "k vášmu štartu".
   const startGen = startName ? genitiveFrom(startName) : null;
   const fromName = lang === "en" ? startName : startGen?.text;
   const heading = words.length > 0
     ? t("Výsledky pre „{q}“", { q: query.trim() })
-    : dayNoun && !noneFit
-      ? t("Výlety na {day}", { day: dayNoun })
-      : start
-        ? t("Najbližšie výlety")
+    : start
+        ? t("Výlety okolo vás")
         : zoomedIn
           ? t("Výlety v tejto časti mapy")
           : t("Tisíce výletov po celom Slovensku");
@@ -762,9 +760,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
         : startGen?.confident
           ? t("najbližšie od {from}", { from: fromName ?? "" })
           : t("najbližšie k vášmu štartu")
-      : zoomedIn && dayNoun && !noneFit
-        ? t("v tejto časti mapy")
-        : null;
+      : null;
 
   const pickedItem = isDesktop && selected ? bySlug.get(selected) : undefined;
   // The list under it: the picked card is shown on its own above.
@@ -1254,7 +1250,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
 
   return (
     <main className="flex flex-1 flex-col lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
-      <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pt-4 pb-6 md:max-w-none md:px-6 lg:mx-0 lg:px-4 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain">
+      <div ref={columnRef} className="mx-auto flex w-full max-w-[640px] flex-col gap-4 px-4 pt-4 pb-6 md:max-w-none md:px-6 lg:mx-0 lg:px-4 lg:w-[440px] lg:max-w-none lg:shrink-0 relative lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain">
         <PullSky season={season} />
         {/* The same flakes again behind the page (pale, as white vanishes on it), falling on past the header behind the
             start card and trips until they slip behind the map (Peter 1 Dec 2026). The header's own copy covers it up there.

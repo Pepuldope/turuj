@@ -104,7 +104,6 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
   const t = useT();
   // The day map (under Priebeh dňa) is about your day: your route, the ride's end, your stops, the goal and the walker. Not the other routes or the drive.
   const day = focusProp === "day";
-  const others = useMemo(() => (day ? [] : othersProp), [day, othersProp]);
   // The route step's map shows every option at once (quiet grey), a tap on one picks it, as its row in the list does.
   const routesMap = focusProp === "routes";
   const accessMap = focusProp === "access";
@@ -256,6 +255,11 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
   const colourAll = allColours || (!focusProp && planInfo !== false);
   const introCard = !focusProp && !allColours && planInfo === true;
   const routeHover = !day && (routesMap || (!focusProp && routeStepOpen !== false && (!asked || asked.focus === "routes")));
+  // The other routes of the place show on the trip's own page and while choosing the route only. In the later steps
+  // and the day map the plan is on one route, so the others are neither drawn nor tappable: a tap there left the plan
+  // for the other route's intro page (Peter, 29 Dec 2026; replaces the grey lines of C186).
+  const showOthers = routesMap || (!focusProp && (planInfo !== false || (routeStepOpen !== false && (!asked || asked.focus === "routes"))));
+  const others = useMemo(() => (showOthers ? othersProp : []), [showOthers, othersProp]);
   const hoveredAny = useHoveredRoute();
   const hovered = routeHover ? hoveredAny : null;
   // Leaving step 1 with the pointer on a route: drop it, so it isn't still lit when step 1 comes back.
