@@ -28,10 +28,37 @@ def way_cost(w, costs=None):
     return f * costs.get("marked_road_factor", 1.0) if marked else f
 
 
+# Kinds of way (pipeline/osm.py road_class) that are no more than a path: inside a park where walkers must keep to
+# marked trails (pipeline/pathmaps.py MARKED_ONLY_PARKS), an unmarked one of these is off limits. Streets and car
+# roads (a village or a hotel road inside the park) stay walkable. Same rule as the custom route maps (Network).
+PATH_LIKE = {None, "track", "forest_road", "gravel", "paved", "closed"}
+
+
+def off_limits(osm, keep_only):
+    """Indexes of osm.ways that walkers may not use: unmarked paths and forest roads whose middle lies in keep_only
+    (shapely geometry, lon/lat, from pathmaps.marked_only_areas). Report 48 B8, 24 Dec 2026: 8 TANAP routes left the
+    marked trail high up (Hrubá kopa, Sivá kopa...), and ~150 lower ones walked unmarked forest roads."""
+    if keep_only is None or not osm.ways:
+        return set()
+    import shapely
+
+    cand = [i for i, w in enumerate(osm.ways) if not w.routes and w.highway != "pedestrian" and road_class(w) in PATH_LIKE]
+    if not cand:
+        return set()
+    mid = np.array([(float(osm.ways[i].lons[len(osm.ways[i].lons) // 2]), float(osm.ways[i].lats[len(osm.ways[i].lats) // 2]))
+                    for i in cand])
+    inside = shapely.contains_xy(keep_only, mid[:, 0], mid[:, 1])
+    return {i for i, ins in zip(cand, inside) if ins}
+
+
 class Graph:
-    def __init__(self, osm, costs=None):
+    def __init__(self, osm, costs=None, keep_only=None):
+        """keep_only: the areas where walkers keep to marked trails (see off_limits), or None."""
         self.routes = osm.routes
         ways = osm.ways
+        banned = off_limits(osm, keep_only)
+        self.off_limits = len(banned)
+        self.keep_only = keep_only
         all_nodes = np.concatenate([w.nodes for w in ways]) if ways else np.zeros(0, np.int64)
         self.node_ids, inv = np.unique(all_nodes, return_inverse=True)
         n = len(self.node_ids)
@@ -51,7 +78,7 @@ class Graph:
             marked = bool(w.routes)
             # A marked T5 trail with chains (Veľký Rozsutec from Medziholie) is walked; unmarked T4-T5 and any T6
             # are not (report 37 L10). Trips over T4+ are rated hard (trips.py).
-            if w.sac >= 6 or (w.sac >= 4 and not marked):
+            if w.sac >= 6 or (w.sac >= 4 and not marked) or wi in banned:
                 continue
             if marked:
                 marked_idx.append(idx)
@@ -105,6 +132,14 @@ class Graph:
         self.marked_tree = cKDTree(xy[self.marked_nodes]) if len(self.marked_nodes) else None
         self.routable_nodes = np.nonzero(has_edge)[0]
         self.routable_tree = cKDTree(xy[self.routable_nodes]) if len(self.routable_nodes) else None
+
+    def marked_only_at(self, lat, lon):
+        """Whether (lat, lon) lies where walkers must keep to marked trails (TANAP, Pieniny, nature reserves)."""
+        if self.keep_only is None:
+            return False
+        import shapely
+
+        return bool(shapely.contains_xy(self.keep_only, lon, lat))
 
     # ------------------------------------------------------------ snapping --
     def snap(self, lat, lon, max_m, marked_only=False):

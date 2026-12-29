@@ -77,8 +77,9 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def marked_only_areas(pbf):
-    """Shapely geometry (lon/lat) of the areas where walkers keep to marked trails, or None."""
+def marked_only_areas(pbf, reserves=True):
+    """Shapely geometry (lon/lat) of the areas where walkers keep to marked trails, or None. reserves=False: the
+    national parks only (the trip routes, pipeline/run.py: a show cave's own path runs through a reserve)."""
     import osmium
     from shapely import wkb
     from shapely.ops import unary_union
@@ -90,7 +91,7 @@ def marked_only_areas(pbf):
         def area(self, a):
             t = a.tags
             hit = (t.get("boundary") == "national_park" and t.get("name") in MARKED_ONLY_PARKS) or (
-                t.get("protection_title") in MARKED_ONLY_TITLES)
+                reserves and t.get("protection_title") in MARKED_ONLY_TITLES)
             if not hit:
                 return
             try:

@@ -333,6 +333,11 @@ def _report(trips, rep, now, osm_at, drive):
         L += [f"- {a} ({s}) → {b} ({k}), {m} m" for a, s, b, k, m in nm["merged"]]
     if rep.get("foreign"):
         L += ["", "Foreign names left out: " + ", ".join(sorted(set(rep["foreign"])))]
+    if rep.get("shrunk_rules"):
+        L += ["", f"## Closure rules that lost over half their places since last week ({len(rep['shrunk_rules'])})", "",
+              "Check the rule still finds its trail on the map (data/closure-rules.json).", "",
+              "| Rule | Places last week | Now |", "|---|---|---|"]
+        L += [f"| {r} | {b} | {n} |" for r, b, n in rep["shrunk_rules"]]
     if rep.get("lost_places"):
         L += ["", f"## Places among the top 300 that lost their trip since last week ({len(rep['lost_places'])})", "",
               "| Place | Rank last week | Old address |", "|---|---|---|"]
