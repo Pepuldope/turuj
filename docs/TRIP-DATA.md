@@ -42,6 +42,14 @@ most 3 times the gap and 700 m long (a castle may always take 600 m: the way in 
 courtyards), the trip gets an entry fee without an amount, with that way as its source
 (`TripBuilder.to_goal` in pipeline/trips.py).
 
+**TANAP and Pieniny: marked trails only** (since 2026-12-29, report 48 B8). Inside the two national parks
+(Slovak and Polish sides, `pipeline/pathmaps.py` `MARKED_ONLY_PARKS`) the walking graph has no unmarked paths
+or forest roads; streets and car roads stay (`pipeline/graph.py` `off_limits`, config `marked_only_areas`).
+Nature reserves elsewhere are left out of this rule for trips (`marked_only_reserves: false`: a show cave's own
+path runs through one), though the custom route maps keep them. A peak, hut or viewpoint there must lie within
+150 m of a marked trail (`marked_only_snap_m`); a tarn is left out when its trail leads more than 100 m nearer
+another tarn. Closure rules still find their stretches on the whole map.
+
 Key fields of `TripSummary` (see `lib/tripSchema.ts` for all):
 
 - `slug`: one per destination and stable across runs, even when a better start is found (`pipeline/slugs.json`); safe for URLs, saved trips and share links.
