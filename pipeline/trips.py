@@ -108,6 +108,7 @@ GOAL_TAIL_FACTOR = 3.0  # ... and at most this many times the straight-line gap 
 GOAL_TAIL_CASTLE_M = 600
 GOAL_TAIL_SKIP = {"pleso"}
 MARKED_ONLY_SNAP_KINDS = {"vrchol", "chata", "vyhliadka"}  # goals you reach, not see (candidates); tarns: _other_lake_nearer
+LAKE_NEARER_M = 100  # see _other_lake_nearer
 REMAP_M = 300  # a place mapped again under a new OSM id keeps last week's address within this distance (_remapped_slug)
 PAID_TAGS = {"access=customers", "fee=yes"}  # a way only for paying visitors  # a lake is reached at its shore; its mapped point is the middle of the water
 SHORT_MAIN_KINDS = {"hrad", "jaskyna"}  # a show cave or castle: people drive to it, so the car-park visit can be the main route
@@ -2590,7 +2591,8 @@ class TripBuilder:
         return s
 
     def _other_lake_nearer(self, f, node):
-        """Whether another tarn's middle lies nearer to graph node `node` than tarn f's does."""
+        """Whether another tarn's middle lies clearly nearer (by LAKE_NEARER_M) to graph node `node` than tarn f's does.
+        A trail between two tarns leads to both (Veľké and Malé Hincovo pleso, 297 m against 271 m)."""
         if not hasattr(self, "_lakes"):
             self._lakes = [x for k, x in self.osm.destinations if k == "pleso"]
             self._lake_tree = cKDTree(self.proj.xy([x.lat for x in self._lakes], [x.lon for x in self._lakes])) if self._lakes else None
@@ -2598,7 +2600,8 @@ class TripBuilder:
             return False
         la, lo = self.g.lat[node], self.g.lon[node]
         mine = float(haversine(la, lo, f.lat, f.lon))
-        return any(x.osm != f.osm and d < mine for d, x in self._near(self._lake_tree, self._lakes, la, lo, mine))
+        return any(x.osm != f.osm and d < mine - LAKE_NEARER_M
+                   for d, x in self._near(self._lake_tree, self._lakes, la, lo, mine))
 
     def _remapped_slug(self, dest_key, dest_name, where):
         """Last week's address of this place when OSM mapped it again under a new id (a point redrawn as an outline:
