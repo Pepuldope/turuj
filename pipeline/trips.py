@@ -107,7 +107,7 @@ GOAL_TAIL_FACTOR = 3.0  # ... and at most this many times the straight-line gap 
 # in a straight line, 517 m on foot from where the marked trail stops), so it may always take this much.
 GOAL_TAIL_CASTLE_M = 600
 GOAL_TAIL_SKIP = {"pleso"}
-MARKED_ONLY_SNAP_KINDS = {"vrchol", "pleso", "chata", "vyhliadka"}  # goals you reach, not see (candidates)
+MARKED_ONLY_SNAP_KINDS = {"vrchol", "chata", "vyhliadka"}  # goals you reach, not see (candidates); tarns: _other_lake_nearer
 REMAP_M = 300  # a place mapped again under a new OSM id keeps last week's address within this distance (_remapped_slug)
 PAID_TAGS = {"access=customers", "fee=yes"}  # a way only for paying visitors  # a lake is reached at its shore; its mapped point is the middle of the water
 SHORT_MAIN_KINDS = {"hrad", "jaskyna"}  # a show cave or castle: people drive to it, so the car-park visit can be the main route
@@ -501,6 +501,12 @@ class TripBuilder:
             node = self.g.snap(f.lat, f.lon, snap_m, marked_only=not any_path)
             if node is None:
                 self._note(f.name, f"no marked trail within {snap_m} m")
+                continue
+            if kind == "pleso" and self.g.marked_only_at(f.lat, f.lon) and self._other_lake_nearer(f, node):
+                # A tarn's mapped point is the middle of the water, so a big one sits well off the trail on its shore
+                # (Veľké Hincovo pleso). But where the trail comes nearer another tarn, it leads there instead
+                # (Kvetnicové pleso ended at Velické pleso, report 48 B8).
+                self._note(f.name, "left out: the nearest marked trail leads to another tarn")
                 continue
             lims = {**(self.cfg.get("place_limits") or {}).get(f.osm, {}), **((e or {}).get("limits") or {})}
             out.append(Candidate(kind, f, region, node, self.score(kind, f), lims or None, e is not None))
@@ -2582,6 +2588,17 @@ class TripBuilder:
         self.slugs[dest_key] = s
         self.used_slugs.add(s)
         return s
+
+    def _other_lake_nearer(self, f, node):
+        """Whether another tarn's middle lies nearer to graph node `node` than tarn f's does."""
+        if not hasattr(self, "_lakes"):
+            self._lakes = [x for k, x in self.osm.destinations if k == "pleso"]
+            self._lake_tree = cKDTree(self.proj.xy([x.lat for x in self._lakes], [x.lon for x in self._lakes])) if self._lakes else None
+        if self._lake_tree is None:
+            return False
+        la, lo = self.g.lat[node], self.g.lon[node]
+        mine = float(haversine(la, lo, f.lat, f.lon))
+        return any(x.osm != f.osm and d < mine for d, x in self._near(self._lake_tree, self._lakes, la, lo, mine))
 
     def _remapped_slug(self, dest_key, dest_name, where):
         """Last week's address of this place when OSM mapped it again under a new id (a point redrawn as an outline:
