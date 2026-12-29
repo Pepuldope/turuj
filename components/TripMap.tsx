@@ -417,7 +417,9 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
   // (Peter, 15 Nov, C168). With several routes the picked one too (Peter, 16 Nov); the others keep their list colours.
   const drawnTracks = useMemo<MapTrack[]>(() => {
     // The computer's intro card: only the routes on offer, each whole in its own list colour (Peter, 23 Dec 2026).
-    if (introCard) return tracks.map((tk) => (tk.state === "dimmed" ? tk : { ...tk, state: "selected" as const, arrows: false }));
+    // The phone's intro page too: just the routes, each in its list colour, no marking colours or arrows
+    // (Peter, 29 Dec 2026: the sign colours on the picked one were confusing there).
+    if (introCard || allColours) return tracks.map((tk) => (tk.state === "dimmed" ? tk : { ...tk, state: "selected" as const, arrows: false }));
     if (!marks || points.length < 3) return tracks;
     // Cut exactly at the signs (lib/markSigns.ts). Parked up the trail: the skipped stretches keep their marking
     // colours too, only faint (Peter, 17 Nov: with the nearer parking the whole line came out in the route's own colour).
@@ -431,7 +433,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
     // The step maps keep the other routes around the picked one.
     const own = (slug: string) => slug === trail.slug || slug.startsWith(`${trail.slug}-skipped-`);
     return day ? runs : tracks.flatMap((tk) => (tk.slug === trail.slug ? runs : own(tk.slug) ? [] : [tk]));
-  }, [day, marks, cut, points, loop, signs, tracks, trail.slug, introCard]);
+  }, [day, marks, cut, points, loop, signs, tracks, trail.slug, introCard, allColours]);
 
   const goal = trail.goal_location;
   const goalKind = trail.goal ?? "ine";
@@ -587,7 +589,12 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
   const dayMarkers = useMemo<MapMarker[]>(() => {
     // The computer's intro card: a picture of the routes on offer (Peter, 23 Dec 2026) and where they lead, the goal's
     // pin, so the lines don't end in nothing (Peter, 24 Dec 2026). The card is inert, so the pin has no click.
-    if (!day) return introCard ? markers.filter((m) => m.id === "goal").map((m) => ({ ...m, onClick: undefined, action: undefined })) : markers;
+    if (!day)
+      return introCard
+        ? markers.filter((m) => m.id === "goal").map((m) => ({ ...m, onClick: undefined, action: undefined }))
+        : allColours
+          ? markers.filter((m) => m.kind !== "mark")
+          : markers;
     const hhmm = (ms: number) => formatTime(new Date(ms));
     const parkId = transit ? `ts-${stops[stopChoice]?.id}` : `pk-${parkingLots[choice]?.id}`;
     return markers.flatMap((m): MapMarker[] => {
@@ -602,7 +609,7 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
       }
       return [];
     });
-  }, [day, markers, introCard, transit, stops, stopChoice, parkingLots, choice, dayModel, addedStops]);
+  }, [day, markers, introCard, allColours, transit, stops, stopChoice, parkingLots, choice, dayModel, addedStops]);
   // The walker follows the sun dial's moment (lib/dayClock.ts).
   const dayLayer = useMemo(
     () => (day && dayModel ? (ml: Parameters<typeof attachDayWalker>[0], map: Parameters<typeof attachDayWalker>[1]) => attachDayWalker(ml, map, dayModel, { trail: points, approach: walkLeg, ride: rideAt, drive: driveLeg, side: sideLegs.map((l) => l.points) }) : undefined),
