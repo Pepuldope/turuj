@@ -135,7 +135,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       aria-label={t("Odkiaľ vyrážate")}
       data-start-chip={onDone ? undefined : ""}
       // A start set by itself lights up the whole card, not an inset row inside it (Peter 15 and 17 Dec 2026).
-      className={`${onDone ? "flex flex-col gap-2 rounded-xl" : "flex flex-col gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-float)]"} ${flash && !open ? "start-flash" : ""}`}
+      className={`${onDone ? "flex flex-col gap-2 rounded-xl" : "flex flex-col gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)]"} ${flash && !open ? "start-flash" : ""}`}
     >
       <p role="status" className="sr-only">
         {chosen}

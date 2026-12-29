@@ -104,7 +104,6 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
   const t = useT();
   // The day map (under Priebeh dňa) is about your day: your route, the ride's end, your stops, the goal and the walker. Not the other routes or the drive.
   const day = focusProp === "day";
-  const others = useMemo(() => (day ? [] : othersProp), [day, othersProp]);
   // The route step's map shows every option at once (quiet grey), a tap on one picks it, as its row in the list does.
   const routesMap = focusProp === "routes";
   const accessMap = focusProp === "access";
@@ -256,6 +255,11 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
   const colourAll = allColours || (!focusProp && planInfo !== false);
   const introCard = !focusProp && !allColours && planInfo === true;
   const routeHover = !day && (routesMap || (!focusProp && routeStepOpen !== false && (!asked || asked.focus === "routes")));
+  // The other routes of the place show on the trip's own page and while choosing the route only. In the later steps
+  // and the day map the plan is on one route, so the others are neither drawn nor tappable: a tap there left the plan
+  // for the other route's intro page (Peter, 29 Dec 2026; replaces the grey lines of C186).
+  const showOthers = routesMap || (!focusProp && (planInfo !== false || (routeStepOpen !== false && (!asked || asked.focus === "routes"))));
+  const others = useMemo(() => (showOthers ? othersProp : []), [showOthers, othersProp]);
   const hoveredAny = useHoveredRoute();
   const hovered = routeHover ? hoveredAny : null;
   // Leaving step 1 with the pointer on a route: drop it, so it isn't still lit when step 1 comes back.
@@ -288,15 +292,17 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
   const otherTracks = useMemo<MapTrack[]>(
     () =>
       // An other route under the pointer (on the map or in the route list) lights up in its list colour.
+      // While choosing the route every other one is drawn thin in its list colour, not grey, so you can see which goes
+      // where and which one is picked (Peter, 29 Dec 2026).
       others.flatMap((o): MapTrack[] => {
         const pts = fullOthers[o.slug] ?? o.points;
         return o.slug === hovered
           ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "selected" }]
           : o.hoverOnly && !routesMap
             ? []
-            : [{ slug: o.slug, label: o.label, points: pts, color: colourAll ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" }];
+            : [{ slug: o.slug, label: o.label, points: pts, color: colourAll || routeHover ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" }];
       }),
-    [others, hovered, fullOthers, routesMap, colourAll]
+    [others, hovered, fullOthers, routesMap, colourAll, routeHover]
   );
   // Each marking sign sits on the drawn line: the trip's path and the GPX line differ by a few
   // metres, and a sign off the line looked lost (Peter, 2026-10-29). Found in walking order; a sign
