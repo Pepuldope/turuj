@@ -33,9 +33,9 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     /// notifications are off for Túruj. "planned" counts only reminders iPhone took without an error, and is 0 when any
     /// of them failed, so the page says "not planned" rather than promise a reminder that won't come ("failed" = how many).
     func set(group: String, items: [[String: Any]], done: @escaping ([String: Any]) -> Void) {
-        center.requestAuthorization(options: [.alert, .sound]) { [center] granted, _ in
+        center.requestAuthorization(options: [.alert, .sound]) { [center] granted, error in
             #if DEBUG
-            print("TURUJ reminders.set group=\(group) items=\(items.count) granted=\(granted) fast=\(ProcessInfo.processInfo.arguments.contains("-fastReminders"))")
+            print("TURUJ reminders.set group=\(group) items=\(items.count) granted=\(granted) error=\(error.map { "\($0)" } ?? "none") fast=\(ProcessInfo.processInfo.arguments.contains("-fastReminders"))")
             #endif
             guard granted else { return DispatchQueue.main.async { done(["permission": "denied", "planned": 0]) } }
             center.getPendingNotificationRequests { pending in
