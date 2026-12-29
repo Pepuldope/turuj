@@ -3,7 +3,7 @@
 set -u
 npm ci --silent >/dev/null 2>&1
 npx playwright install --with-deps chromium >/dev/null 2>&1
-cat > /tmp/live.mjs <<'JS'
+cat > probe-live.mjs <<'JS'
 import { chromium } from "playwright";
 const b = await chromium.launch();
 const ctx = await b.newContext({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" });
@@ -18,4 +18,4 @@ for (const path of ["/trasa/hruba-kopa", "/trasa/siva-kopa", "/en/trasa/siva-kop
 }
 await b.close();
 JS
-node /tmp/live.mjs
+node probe-live.mjs
