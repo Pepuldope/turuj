@@ -292,15 +292,17 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
   const otherTracks = useMemo<MapTrack[]>(
     () =>
       // An other route under the pointer (on the map or in the route list) lights up in its list colour.
+      // While choosing the route every other one is drawn thin in its list colour, not grey, so you can see which goes
+      // where and which one is picked (Peter, 29 Dec 2026).
       others.flatMap((o): MapTrack[] => {
         const pts = fullOthers[o.slug] ?? o.points;
         return o.slug === hovered
           ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "selected" }]
           : o.hoverOnly && !routesMap
             ? []
-            : [{ slug: o.slug, label: o.label, points: pts, color: colourAll ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" }];
+            : [{ slug: o.slug, label: o.label, points: pts, color: colourAll || routeHover ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" }];
       }),
-    [others, hovered, fullOthers, routesMap, colourAll]
+    [others, hovered, fullOthers, routesMap, colourAll, routeHover]
   );
   // Each marking sign sits on the drawn line: the trip's path and the GPX line differ by a few
   // metres, and a sign off the line looked lost (Peter, 2026-10-29). Found in walking order; a sign

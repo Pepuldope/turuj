@@ -20,7 +20,7 @@ Only the lines that aren't struck through count.
 
 ## Flow
 - **No day in titles** (29 Dec): "Výlety na zajtra" assumed people plan for tomorrow; titles are general ("Výlety okolo vás").
-- **Other routes only while choosing the route** (29 Dec): after the route step they are not on the map and not tappable (replaces the grey lines of C186).
+- **Other routes only while choosing the route** (29 Dec): after the route step they are not on the map and not tappable (replaces the grey lines of C186). In the route step each is a thin line in its own list colour, not grey, so you see which goes where.
 - **Route before day** (29 Nov 12:04): order Trasa > Cesta > Zastávky > Kedy > Váš deň (17 Dec: parking changes the route, so Cesta comes right after Trasa).
 - **The start is never its own step** (29 Nov, "hates it"): it is a chip/card, and "Zadať štart" draws the eye to that card.
 - **Not a form** (29 Nov): the plan must never feel like "filling out an airplane ticket form". Redesign inside the real page, never as a hand-drawn standalone mockup.
