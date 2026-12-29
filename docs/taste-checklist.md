@@ -13,12 +13,14 @@ Only the lines that aren't struck through count.
   ~~Computer steps need extras so they don't look empty (23 Dec 16:49)~~ reverted 17:34: "cramped, pulls attention away".
 - **Each computer step fits the screen** (23 Dec 16:59): 70-95 % of the screen height, scrolling only for long lists; Váš deň scrolls (check R20).
 - **Cards in a step process** (23 Dec 17:41): important info together in one card, decisions in another, extras plain below (own cards only if there are many). Never at the cost of the overview page (Váš deň stays as it is).
-- **Phone needs breathing room** (29 Nov, spacing variant 2): "too much at once" was the complaint; don't pack rows tighter.
+- **Phone needs breathing room, but not too much** (29 Dec): after the redesign "a tiny bit too large, acts eerily": one notch tighter (planner cards 18 px). ~~(29 Nov, spacing variant 2): "too much at once"; don't pack rows tighter.~~
 - **One column, one left edge** on list cards (16 Nov, C175): "too much info, all aligned differently".
 - **Buttons look arranged, not like "sad marbles"** (29 Nov, Moje výlety card buttons).
 - **Content of every length** (27 Oct): 0/1/10/100 items, short and very long names; nothing overlaps or jumps (layout check helps, eyes still look).
 
 ## Flow
+- **No day in titles** (29 Dec): "Výlety na zajtra" assumed people plan for tomorrow; titles are general ("Výlety okolo vás").
+- **Other routes only while choosing the route** (29 Dec): after the route step they are not on the map and not tappable (replaces the grey lines of C186).
 - **Route before day** (29 Nov 12:04): order Trasa > Cesta > Zastávky > Kedy > Váš deň (17 Dec: parking changes the route, so Cesta comes right after Trasa).
 - **The start is never its own step** (29 Nov, "hates it"): it is a chip/card, and "Zadať štart" draws the eye to that card.
 - **Not a form** (29 Nov): the plan must never feel like "filling out an airplane ticket form". Redesign inside the real page, never as a hand-drawn standalone mockup.
