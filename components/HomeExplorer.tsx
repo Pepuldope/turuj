@@ -1164,7 +1164,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
     <section id="vylety" tabIndex={-1} className="flex flex-col gap-3 outline-none">
       {/* Only the heading is read out when the list changes, not every card in it. */}
       <div className="flex flex-col" aria-live="polite">
-        <h2 className="text-base font-bold">
+        <h2 className="font-display text-[19px] leading-tight font-bold">
           {heading}
           {withKids && words.length === 0 && <span className="font-semibold text-[var(--muted)]"> · {t("s deťmi")}</span>}
         </h2>

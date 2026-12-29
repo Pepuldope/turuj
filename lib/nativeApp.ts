@@ -220,7 +220,11 @@ export async function stopRecordingOf(slug: string): Promise<void> {
   if (!app) return;
   try {
     const now = asRecording(await app.call("track.status"));
-    if (now.recording && now.slug === slug) await app.call("track.stop");
+    if (now.recording && now.slug === slug) {
+      const got = (await app.call("track.stop")) as { kept?: boolean; id?: string; endedAt?: number } | null;
+      // "Ukladať túry do Zdravia" on: straight to Health (lib/healthPref.ts; imported late to keep this file's imports light).
+      if (got?.kept) void import("@/lib/healthPref").then((m) => m.autoSaveToHealth(got));
+    }
   } catch {
     // The app did not answer: the recording goes on and can be ended from the trail screen.
   }

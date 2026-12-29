@@ -8,6 +8,7 @@ import { asRecording, asTracks, canLiveActivity, canRecord, canSaveToHealth, onN
 import type { LivePlan } from "@/lib/wayAhead";
 import type { HealthSave, NativeApp, NativeTrack, RecordingStatus } from "@/lib/nativeApp";
 import { track } from "@/lib/analytics";
+import { askHealthAccess, autoSaveToHealth, autoSaves, healthAskDue, healthAsked, healthAutoSince, markHealthAsked, setHealthAuto, syncHealthAuto } from "@/lib/healthPref";
 
 // Only inside the iPhone app (lib/nativeApp.ts): the app records the walk with the phone locked,
 // which a web page can't. These are the page's controls for it; in a browser they render nothing.
@@ -40,7 +41,10 @@ function summary(t: NativeTrack, now: number, lang: "sk" | "en"): string {
   return `${formatDistance(t.distanceM, lang)} · ${formatDurationShort(trackMinutes(t, now))}`;
 }
 
-type Note = "denied" | "kept" | "short" | null;
+type Note = "denied" | "kept" | "short" | "health" | null;
+
+/** The notification at a saved trip's planned start time opens the trail screen with this: tap = start recording. */
+export const START_PARAM = "zaznam";
 
 /** In the trail screen: start and end the recording of this walk. */
 export function WalkRecorder({ slug, name, plan }: { slug: string; name: string; plan?: () => LivePlan | null }) {
@@ -51,6 +55,31 @@ export function WalkRecorder({ slug, name, plan }: { slug: string; name: string;
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<Note>(null);
   const [now, setNow] = useState(() => Date.now());
+  /** The walk just ended, while "Ukladať túry do Zdravia?" is open over the screen (asked once, Peter 28 Dec 2026). */
+  const [ask, setAsk] = useState<{ id?: string; endedAt?: number } | null>(null);
+
+  // The app keeps its own copy of the Health switch (build 12 on), so it can save the walk even with the page gone.
+  useEffect(() => {
+    if (app) void syncHealthAuto();
+  }, [app]);
+
+  // "Sitno: ste na štarte?" (the planned start time) was tapped: the walk starts here, once; Back doesn't start it again.
+  useEffect(() => {
+    if (!app || !canRecord(app)) return;
+    const q = new URLSearchParams(window.location.search);
+    if (q.get(START_PARAM) !== "1") return;
+    q.delete(START_PARAM);
+    const rest = q.toString();
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}`);
+    void app.call("track.status").then(
+      (s) => {
+        if (!asRecording(s).recording) void start();
+      },
+      () => {}
+    );
+    // Only when the screen opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [app]);
 
   // The running time moves on even while no new point comes (a rest on the summit).
   useEffect(() => {
@@ -85,13 +114,29 @@ export function WalkRecorder({ slug, name, plan }: { slug: string; name: string;
     if (!app) return;
     setBusy(true);
     try {
-      const got = (await app.call("track.stop")) as { kept?: boolean };
+      const got = (await app.call("track.stop")) as { kept?: boolean; id?: string; endedAt?: number };
       setNote(got.kept ? "kept" : "short");
+      if (got.kept) {
+        void autoSaveToHealth(got).then((r) => (r === "saved" || r === "already") && setNote("health"));
+        if (healthAskDue(canSaveToHealth(app), healthAutoSince(), healthAsked())) setAsk(got);
+      }
       setStatus({ recording: false });
     } catch {
       // As above.
     }
     setBusy(false);
+  }
+
+  async function answer(yes: boolean) {
+    const walk = ask;
+    setAsk(null);
+    markHealthAsked();
+    if (!yes || !walk) return;
+    // Apple's sheet first (build 12 on), then this walk and every later one.
+    await askHealthAccess();
+    setHealthAuto(true);
+    const r = await autoSaveToHealth(walk);
+    if (r === "saved" || r === "already") setNote("health");
   }
 
   const row = "flex flex-col gap-1 border-t border-[var(--border)] pt-3";
@@ -139,6 +184,33 @@ export function WalkRecorder({ slug, name, plan }: { slug: string; name: string;
           {t("Otvoriť nastavenia")}
         </button>
       )}
+      {ask && <HealthAsk onAnswer={(yes) => void answer(yes)} />}
+    </div>
+  );
+}
+
+/** "Ukladať túry do Zdravia?": once, after the first walk that was kept (design https://claude.ai/artifact/NTvwii1A953kxTxpz3BWpa). */
+function HealthAsk({ onAnswer }: { onAnswer: (yes: boolean) => void }) {
+  const t = useT();
+  return (
+    <div role="dialog" aria-modal="true" aria-labelledby="health-ask-title" className="fixed inset-0 z-50 flex flex-col justify-end bg-black/30">
+      <div className="flex flex-col gap-3.5 rounded-t-[24px] bg-[var(--card-bg)] px-5 pt-6 pb-[calc(32px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
+        <p className="m-0 text-[15px] font-semibold text-[var(--muted)]">{t("Pekná túra!")}</p>
+        <h2 id="health-ask-title" className="m-0 flex items-center gap-2.5 text-[22px] font-bold">
+          <span aria-hidden className="text-[#e0245e]">♥</span>
+          {t("Ukladať túry do Zdravia?")}
+        </h2>
+        <p className="m-0 text-[16px] leading-snug">
+          {t("Túto a každú ďalšiu túru uložíme do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu. Túruj zo Zdravia nič nečíta.")}
+        </p>
+        <p className="m-0 text-[14px] text-[var(--muted)]">{t("Opýtame sa len raz. Zmeníte to v Nastaveniach.")}</p>
+        <button type="button" autoFocus onClick={() => onAnswer(true)} className="min-h-[52px] rounded-[14px] bg-[var(--accent)] text-[17px] font-bold text-white">
+          {t("Áno, ukladať")}
+        </button>
+        <button type="button" onClick={() => onAnswer(false)} className="min-h-12 rounded-[14px] bg-[var(--accent-soft)] text-[16px] font-bold text-[var(--accent)]">
+          {t("Teraz nie")}
+        </button>
+      </div>
     </div>
   );
 }
@@ -160,9 +232,14 @@ export function RecordedWalks() {
         const got = asTracks(list);
         setWalks(got);
         if (!canSaveToHealth(app)) return;
+        const since = healthAutoSince();
         for (const w of got) {
-          void savedInHealth(w.id).then((yes) => {
-            if (yes) setHealth((h) => ({ ...h, [w.id]: "saved" }));
+          void savedInHealth(w.id).then(async (yes) => {
+            if (yes) return setHealth((h) => ({ ...h, [w.id]: "saved" }));
+            // Switch on in Nastavenia: a walk that ended while this page was closed goes to Health now.
+            if (!autoSaves(since, w.endedAt)) return;
+            const state = await saveToHealth(w.id);
+            setHealth((h) => ({ ...h, [w.id]: state === "already" ? "saved" : state }));
           });
         }
       },

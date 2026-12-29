@@ -33,12 +33,12 @@ export function PlanStarter({
   const lang = useLang();
   const several = routes.length > 1;
   return (
-    <section data-plan-starter aria-label={t("Naplánujte si výlet")} className={side ? "hidden flex-col gap-3" : "flex flex-col gap-3 rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-card)] lg:p-5"}>
+    <section data-plan-starter aria-label={t("Naplánujte si výlet")} className={side ? "hidden flex-col gap-3" : "flex flex-col gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-[18px] shadow-[var(--shadow-float)] lg:p-5"}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h2 className="text-[1.35rem] leading-tight font-extrabold">{t("Naplánujte si výlet")}</h2>
+          <h2 className="font-display text-[1.35rem] leading-tight font-bold">{several ? t("Vyberte si trasu") : t("Naplánujte si výlet")}</h2>
           <p className="text-[14px] leading-snug text-[var(--muted)]">
-            {several ? t("Vyberte trasu. V ďalších krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.") : t("V pár krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.")}
+            {several ? t("V ďalších krokoch pridáme cestu, zastávky a čas odchodu, aby ste boli doma za svetla.") : t("V pár krokoch pridáme cestu, zastávky a kedy vyraziť, aby ste boli doma za svetla.")}
           </p>
         </div>
         {/* On a computer the card's big "Naplánovať výlet" sits above the map (TripSheet, data-intro-start); phones have
@@ -50,8 +50,8 @@ export function PlanStarter({
         )}
       </div>
       {several ? (
-        // The rows follow the card's corners (12 px minus the 1 px border), so their hover outline isn't cut off.
-        <ul className="flex flex-col divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)] [&>li:first-child_a]:rounded-t-[11px] [&>li:last-child_a]:rounded-b-[11px]">
+        // Each route its own soft rounded row (light redesign, 28 Dec), the picked one tinted blue by RouteRows.
+        <ul className="flex flex-col gap-2 [&>li]:overflow-hidden [&>li]:rounded-[14px] [&>li]:bg-[var(--background)]">
           <RouteRows routes={routes} at={at} walks={walks} />
         </ul>
       ) : (

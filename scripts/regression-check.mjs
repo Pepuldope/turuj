@@ -405,7 +405,7 @@ const CHECKS = [
     said: "15 Nov 2026 (C164): every page in English too, \"so I don't have to do anything later\".",
     title: "Every page has a working /en twin with lang=\"en\"",
     async run() {
-      const paths = ["/", "/ako-to-funguje", "/aplikacia", "/caste-otazky", "/nahlasit-chybu", "/napiste-nam", "/o-nas", "/podmienky", "/poslat-fotku", "/pristupnost", "/statistiky", "/sukromie", "/ulozene", "/nastavenia", "/uzavery", "/zdroje", `/trasa/${TRIP}`, `/trasa/${TRIP}/cesty`, `/vylety-z/${TOWN}`];
+      const paths = ["/", "/ako-to-funguje", "/aplikacia", "/caste-otazky", "/nahlasit-chybu", "/napiste-nam", "/o-nas", "/podmienky", "/poslat-fotku", "/pristupnost", "/statistiky", "/sukromie", "/ulozene", "/nastavenia", "/nastavenia/upozornenia", "/uzavery", "/zdroje", `/trasa/${TRIP}`, `/trasa/${TRIP}/cesty`, `/vylety-z/${TOWN}`];
       const ctx = await browser.newContext();
       const bad = [];
       for (const p of paths) {
@@ -514,7 +514,9 @@ const CHECKS = [
       // The map also starts on its own a few seconds after the page goes quiet; a slow load can get there first, so try again.
       let detail = "map already there before the first tap, three times";
       for (let round = 0; round < 3; round++) {
-        const v = await open("/", { vp: PHONE, wait: 1500 });
+        // A tall phone window: the "S deťmi" toggle must be on the first screen, or Playwright scrolls to it before the
+        // tap and the scroll (rightly) starts the map first. Since the photo cards of 28 Dec 2026 it sits below 844 px.
+        const v = await open("/", { vp: { ...PHONE, height: 1100 }, wait: 1500 });
         const kids = v.page.locator("button[aria-pressed]:visible").filter({ hasText: /deťmi/ }).first();
         const canvas = () => v.page.evaluate(() => !!document.querySelector(".maplibregl-canvas"));
         if (await canvas()) {
@@ -789,6 +791,26 @@ CHECKS.push({
       }
     }
     return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "headers run edge to edge on upright iPads" };
+  },
+});
+
+// R31 (Peter, 28 Dec 2026): "the stats in settings in slovak have bad wording when low amounts are set in". The word
+// after a number changes with it: 1 uložený výlet, 2-4 uložené výlety, 0 and 5+ uložených výletov (lib/countWords.ts).
+CHECKS.push({
+  id: "R31",
+  said: "28 Dec 2026: Nastavenia said \"1 uložené výlety\" (wrong Slovak word form after low numbers).",
+  title: "Nastavenia with one saved trip says \"1 uložený výlet\" and \"0 máp offline\"",
+  async run() {
+    const trip = { slug: "test-sitno", name: "Sitno", date: "2027-06-12", time: "8:00", sun: { lat: 48.4, lon: 18.88 } };
+    const v = await open("/nastavenia", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const text = await v.page.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
+    await v.close();
+    const bad = [];
+    if (!/1 uložený výlet/.test(text)) bad.push('no "1 uložený výlet"');
+    if (/1 uložené výlety/.test(text)) bad.push('says "1 uložené výlety"');
+    if (!/0 máp offline/.test(text)) bad.push('no "0 máp offline"');
+    if (!/z 1 uloženého výletu/.test(text)) bad.push('no "z 1 uloženého výletu"');
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "word forms right for 1 trip and 0 maps" };
   },
 });
 

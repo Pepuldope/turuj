@@ -135,7 +135,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       aria-label={t("Odkiaľ vyrážate")}
       data-start-chip={onDone ? undefined : ""}
       // A start set by itself lights up the whole card, not an inset row inside it (Peter 15 and 17 Dec 2026).
-      className={`${onDone ? "flex flex-col gap-2 rounded-xl" : "flex flex-col gap-2 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)]"} ${flash && !open ? "start-flash" : ""}`}
+      className={`${onDone ? "flex flex-col gap-2 rounded-xl" : "flex flex-col gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-float)]"} ${flash && !open ? "start-flash" : ""}`}
     >
       <p role="status" className="sr-only">
         {chosen}
@@ -169,7 +169,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       ) : (
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-[19px] leading-tight font-bold">{t("Odkiaľ vyrážate?")}</h2>
+            <h2 className="font-display text-[20px] leading-tight font-bold">{t("Odkiaľ vyrážate?")}</h2>
             <p className="mt-0.5 text-[13.5px] text-[var(--muted)]">{t("Zoradíme výlety podľa cesty a ukážeme, kedy vyraziť.")}</p>
           </div>
           {(start || onDone) && (
@@ -183,7 +183,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
       <Reveal open={expanded}>
         <div className="flex flex-col gap-2 pt-1">
           <form
-            className="flex h-12 items-center gap-2 rounded-xl border-2 border-[var(--accent)] bg-[var(--card-bg)] px-3 shadow-[0_2px_8px_rgba(23,105,209,0.12)] has-[input:focus]:ring-1 has-[input:focus]:ring-[var(--accent)]"
+            className="flex h-12 items-center gap-2 rounded-full border-2 border-[var(--accent)] bg-[var(--card-bg)] px-4 shadow-[0_2px_8px_rgba(23,105,209,0.12)] has-[input:focus]:ring-1 has-[input:focus]:ring-[var(--accent)]"
             onSubmit={(e) => {
               e.preventDefault();
               // The phone's search key submits the form (Android sends no usable Enter keydown), often before the list
@@ -286,7 +286,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
               setOpen(false);
             }}
             disabled={status === "locating"}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] text-base font-bold text-[var(--accent-contrast)] disabled:opacity-70"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] text-base font-bold text-[var(--accent-contrast)] disabled:opacity-70"
           >
             <UiIcon name="pin" size={18} />
             {status === "locating" ? t("Hľadáme vašu polohu…") : t("Použiť moju polohu")}
@@ -303,7 +303,7 @@ export function StartChip({ onDone }: { /** Shown in a panel (the trip page's "Z
                 setOpen(false);
                 browse.scrollIntoView({ block: "center", behavior: smoothScroll() });
               }}
-              className="flex h-10 items-center justify-center gap-2 rounded-[10px] border border-dashed border-[var(--border)] text-sm font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
+              className="flex h-10 items-center justify-center gap-2 rounded-full text-sm font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
             >
               <UiIcon name="pin" size={16} />
               {t("Vybrať bod na mape")}

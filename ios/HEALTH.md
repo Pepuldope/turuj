@@ -56,3 +56,15 @@ the points file (lat, lon, height, time, accuracy). Nothing else.
   Until then the GPX share already in the app works for Strava (upload on strava.com), Garmin, Komoot and Mapy.com.
 - **Reading from Health** (steps, heart rate): nothing in Túruj needs it, and it adds a second permission and
   stricter review.
+
+## Build 12 (28 Dec 2026): testable at home, asks once, saves by itself
+
+Peter: "I was not able to test it", "it is kind of deep", "I would want it to activate itself". Design: https://claude.ai/artifact/NTvwii1A953kxTxpz3BWpa
+
+- `health.ask`: Apple's Health sheet without a walk. The Nastavenia switch "Ukladať túry do Zdravia" calls it the moment it is turned on.
+- `health.auto {on}`: the app's own copy of that switch (UserDefaults `healthAuto`). With it on, `track.stop` saves the walk to Health itself. The page's save after it answers "already" (one workout: `saving` set + `healthSavedTracks`).
+- Feature `healthAuto` tells the page this build has both. Older builds keep the page-only path.
+- After the first kept walk, the page asks once: "Ukladať túry do Zdravia?" (Áno, ukladať / Teraz nie; `turuj-health-asked`).
+- "Sitno: ste na štarte?" at the plan's start time: a local notification planned with the evening reminder (`lib/eveNative.ts` startReminder, kind `start`). Tap opens `/ulozene?na-trase=<plan>&zaznam=1`, which starts recording. No new permission (Peter picked the planned time over "Always" location).
+
+Test at home: TestFlight build 12 → Nastavenia → turn on "Ukladať túry do Zdravia" → Apple's sheet → allow → the pill says Povolené. Then record a 2-minute walk around the block, end it, and look in Zdravie → Prehľadávať → Aktivita → Tréningy.

@@ -5,14 +5,15 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { optedOut, setOptedOut } from "@/lib/analytics";
 import { clearThisDevice } from "@/lib/clearDevice";
+import { offlineMapsWord, offlineOfAll, savedTripsWord } from "@/lib/countWords";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath, skPath } from "@/lib/lang";
 import { rememberLang } from "@/lib/langChoice";
-import { canWeatherAlerts, nativeNotifications, useNativeApp } from "@/lib/nativeApp";
-import { EVE_HOURS, setEveHour, setWeatherAlerts, useEveHour, useWeatherAlerts } from "@/lib/notifyPrefs";
+import { asTracks, canWeatherAlerts, nativeNotifications, useNativeApp } from "@/lib/nativeApp";
+import { useEveHour, useEveReminders, useWalkReminders, useWeatherAlerts } from "@/lib/notifyPrefs";
+import { askHealthAccess, autoSaveToHealth, markHealthAsked, setHealthAuto, useHealthAuto } from "@/lib/healthPref";
 import { openSignIn, useAccount } from "@/lib/account";
 import { useSavedTrips } from "@/lib/savedTrips";
-import { replantEve } from "@/lib/movePlan";
 import { useUserLocation } from "@/lib/userLocation";
 import { pickApp, useMapsApp } from "@/components/NavHandoff";
 import { StartSheet } from "@/components/StartPill";
@@ -24,17 +25,17 @@ import type { UiIconName } from "@/lib/uiIcons";
 // a small summary on top, then cards: trips, notifications, permissions, account and data. Kids and car or bus are
 // picked with each trip. The menu keeps its one-tap language row.
 
-const card = "flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)]";
-const rowCls = "flex min-h-[3.5rem] w-full items-center gap-3 px-4 py-2.5 text-left";
-const line = "border-t border-[var(--border)]";
-const seg = (on: boolean) =>
+export const card = "flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)]";
+export const rowCls = "flex min-h-[3.5rem] w-full items-center gap-3 px-4 py-2.5 text-left";
+export const line = "border-t border-[var(--border)]";
+export const seg = (on: boolean) =>
   `min-h-10 rounded-full px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
     on ? "bg-[var(--accent)] text-[var(--accent-contrast)]" : "text-[var(--foreground)] hover:bg-[var(--card-bg)]"
   }`;
 
-type Perm = "granted" | "denied" | "prompt" | "unknown" | "unavailable";
+export type Perm = "granted" | "denied" | "prompt" | "unknown" | "unavailable";
 
-function Icon({ name }: { name: UiIconName }) {
+export function Icon({ name }: { name: UiIconName }) {
   return (
     <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
       <UiIcon name={name} size={17} />
@@ -42,7 +43,7 @@ function Icon({ name }: { name: UiIconName }) {
   );
 }
 
-function Lead({ icon, title, sub }: { icon: UiIconName; title: string; sub?: string | null }) {
+export function Lead({ icon, title, sub }: { icon: UiIconName; title: string; sub?: string | null }) {
   return (
     <>
       <Icon name={icon} />
@@ -54,9 +55,9 @@ function Lead({ icon, title, sub }: { icon: UiIconName; title: string; sub?: str
   );
 }
 
-const Chev = () => <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />;
+export const Chev = () => <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />;
 
-function Switch({ on, label, onFlip }: { on: boolean; label: string; onFlip: () => void }) {
+export function Switch({ on, label, onFlip }: { on: boolean; label: string; onFlip: () => void }) {
   return (
     <button
       type="button"
@@ -71,7 +72,7 @@ function Switch({ on, label, onFlip }: { on: boolean; label: string; onFlip: () 
   );
 }
 
-function Section({ title, children }: { title?: string; children: ReactNode }) {
+export function Section({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section aria-label={title} className="flex flex-col gap-2">
       {title && <h2 className="mx-1.5 text-[13px] font-bold text-[var(--muted)]">{title}</h2>}
@@ -80,7 +81,7 @@ function Section({ title, children }: { title?: string; children: ReactNode }) {
   );
 }
 
-function PermPill({ state }: { state: Perm }) {
+export function PermPill({ state }: { state: Perm }) {
   const t = useT();
   if (state === "unavailable") return null;
   const ok = state === "granted";
@@ -99,6 +100,9 @@ export function SettingsPage() {
   const maps = useMapsApp();
   const hour = useEveHour();
   const wx = useWeatherAlerts();
+  const eveOn = useEveReminders();
+  const walkOn = useWalkReminders();
+  const healthAuto = useHealthAuto();
   const { trips } = useSavedTrips();
   const { start } = useUserLocation();
   const { loaded, account } = useAccount();
@@ -145,11 +149,11 @@ export function SettingsPage() {
     };
   }, [app]);
 
-  const withEve = trips.filter((trip) => trip.eve === true);
   const offline = trips.filter((trip) => trip.offline === "ok").length;
-  // A new hour or weather choice reaches the reminders already planned, not only the next ones.
-  const replanAll = () => setTimeout(() => withEve.forEach((trip) => void replantEve(trip, lang)), 0);
   const weatherShown = canPush && (!app || canWeatherAlerts(app));
+  const notifySummary =
+    [eveOn ? t("večer o {time}", { time: `${hour}:00` }) : null, weatherShown && wx ? t("počasie") : null, walkOn ? t("na trase") : null].filter(Boolean).join(" · ") ||
+    t("všetko vypnuté");
   const other = lang === "en" ? "sk" : "en";
   const here = usePathname() ?? "/nastavenia";
 
@@ -159,9 +163,9 @@ export function SettingsPage() {
         <h1 className="text-[1.9rem] leading-tight font-extrabold">{t("Nastavenia")}</h1>
         <div className="grid grid-cols-3 gap-2">
           {[
-            [String(trips.length), t("uložené výlety")],
+            [String(trips.length), savedTripsWord(trips.length, t)],
             [`${hour}:00`, t("pripomienka")],
-            [String(offline), t("mapy offline")],
+            [String(offline), offlineMapsWord(offline, t)],
           ].map(([big, small]) => (
             <div key={small} className="flex flex-col rounded-xl bg-[var(--card-bg)] px-3 py-2.5">
               <span className="font-[family-name:var(--font-display)] text-xl font-extrabold tabular-nums">{big}</span>
@@ -199,48 +203,12 @@ export function SettingsPage() {
         </div>
       </Section>
 
-      <Section title={t("Upozornenia")}>
-        <div className="flex flex-col gap-2.5 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <Lead icon="moon" title={t("Večer pred výletom")} sub={t("Počasie a kedy vyraziť")} />
-          </div>
-          <div role="radiogroup" aria-label={t("Večer pred výletom")} className="grid grid-cols-4 gap-[3px] rounded-full bg-[var(--segment-bg)] p-[3px]">
-            {EVE_HOURS.map((h) => (
-              <button
-                key={h}
-                type="button"
-                role="radio"
-                aria-checked={hour === h}
-                onClick={() => {
-                  setEveHour(h);
-                  replanAll();
-                }}
-                className={seg(hour === h)}
-              >
-                {h}:00
-              </button>
-            ))}
-          </div>
-        </div>
-        {weatherShown && (
-          <label className={`${rowCls} ${line} cursor-pointer`}>
-            <Lead icon="cloud" title={t("Keď sa zhorší počasie")} sub={t("Dáme vedieť skôr, ak prídu búrky či silný vietor")} />
-            <Switch
-              on={wx}
-              label={t("Keď sa zhorší počasie")}
-              onFlip={() => {
-                setWeatherAlerts(!wx);
-                replanAll();
-              }}
-            />
-          </label>
-        )}
-        {app && (
-          <button type="button" onClick={() => void app.call("settings.open")} className={`${rowCls} ${line} hover:bg-[var(--segment-bg)]`}>
-            <Lead icon="walker" title={t("Na trase")} sub={t("Čas otočiť sa a západ slnka prejdú aj cez Sústredenie (v nastaveniach iPhonu: Upozornenia, Časovo citlivé)")} />
-            <Chev />
-          </button>
-        )}
+      {/* Every notification on its own page (Peter 28 Dec 2026, option A); here one row with what is on. */}
+      <Section>
+        <LangLink href="/nastavenia/upozornenia" className={`${rowCls} hover:bg-[var(--segment-bg)]`}>
+          <Lead icon="bell" title={t("Upozornenia")} sub={notifySummary} />
+          <Chev />
+        </LangLink>
       </Section>
 
       <Section title={app ? t("Povolenia v iPhone") : t("Povolenia v prehliadači")}>
@@ -248,17 +216,47 @@ export function SettingsPage() {
           <Lead icon="pin" title={t("Poloha")} sub={t("Výlety podľa vzdialenosti, kde ste na trase")} />
           <PermPill state={perms.location} />
         </div>
-        {perms.notify !== "unavailable" && (
-          <div className={`${rowCls} ${line}`}>
-            <Lead icon="bell" title={t("Upozornenia")} sub={t("Pripomienky pred výletom a na trase")} />
-            <PermPill state={perms.notify} />
-          </div>
-        )}
+        {/* Notifications: their own permission row on the Upozornenia page. */}
         {perms.health !== "unavailable" && (
           <div className={`${rowCls} ${line}`}>
             <Lead icon="heart" title={t("Apple Zdravie")} sub={t("Ukladá prejdené túry")} />
             <PermPill state={perms.health} />
           </div>
+        )}
+        {perms.health !== "unavailable" && (
+          <label className={`${rowCls} ${line} cursor-pointer`}>
+            <Lead
+              icon="heart"
+              title={t("Ukladať túry do Zdravia")}
+              sub={
+                perms.health === "denied"
+                  ? t("Zápis do Zdravia je pre Túruj vypnutý: Zdravie → profil → Aplikácie → Túruj.")
+                  : t("Každá ukončená túra sa uloží sama. Pri zapnutí sa iPhone hneď opýta na povolenie.")
+              }
+            />
+            <Switch
+              on={healthAuto}
+              label={t("Ukladať túry do Zdravia")}
+              onFlip={() => {
+                const on = !healthAuto;
+                setHealthAuto(on);
+                if (!on || !app) return;
+                markHealthAsked();
+                // Build 12 on: Apple's Health sheet right away, so it can be tried at home (Peter 28 Dec 2026).
+                // Older builds: the walk just done counts too, and saving it is what makes iPhone ask.
+                void askHealthAccess().then((p) => {
+                  if (p === "allowed") setPerms((x) => ({ ...x, health: "granted" }));
+                  else if (p === "denied") setPerms((x) => ({ ...x, health: "denied" }));
+                  return app.call("track.list");
+                }).then(async (list) => {
+                  for (const w of asTracks(list)) await autoSaveToHealth(w);
+                  const h = (await app.call("health.status", { id: "" }).catch(() => null)) as { permission?: string } | null;
+                  if (h?.permission === "allowed") setPerms((p) => ({ ...p, health: "granted" }));
+                  else if (h?.permission === "denied") setPerms((p) => ({ ...p, health: "denied" }));
+                }, () => {});
+              }}
+            />
+          </label>
         )}
         <div className={`${line} px-4 py-3`}>
           {app ? (
@@ -277,7 +275,7 @@ export function SettingsPage() {
           <Chev />
         </button>
         <LangLink href="/ulozene" className={`${rowCls} ${line} hover:bg-[var(--segment-bg)]`}>
-          <Lead icon="download" title={t("Mapy bez signálu")} sub={t("{n} z {all} uložených výletov v tomto zariadení", { n: offline, all: trips.length })} />
+          <Lead icon="download" title={t("Mapy bez signálu")} sub={offlineOfAll(offline, trips.length, t)} />
           <Chev />
         </LangLink>
         {countOff !== null && (
