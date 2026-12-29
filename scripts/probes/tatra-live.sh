@@ -1,21 +1,6 @@
 #!/usr/bin/env bash
-# Live check after PR 452 (Tatra routes on marked trails) in a real browser: GitHub's IPs get a challenge for curl.
-set -u
-npm i --no-save --silent playwright >/dev/null 2>&1
-npx playwright install --with-deps chromium >/dev/null 2>&1
-cat > probe-live.mjs <<'JS'
-import { chromium } from "playwright";
-const b = await chromium.launch();
-const ctx = await b.newContext({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" });
-await ctx.route(/umami/, (r) => r.fulfill({ status: 204, body: "" }));
-const p = await ctx.newPage();
-for (const path of ["/trasa/hruba-kopa", "/trasa/siva-kopa", "/en/trasa/siva-kopa", "/trasa/sivy-vrch", "/trasa/kvetnicove-pleso-vysne-hagy",
-  "/trasa/ostry-rohac", "/trasa/velke-hincovo-pleso", "/trasa/velke-rohacske-pleso", "/trasa/kmetov-vodopad", "/trasa/demanovska-ladova-jaskyna"]) {
-  const res = await p.goto("https://turuj.sk" + path + "?nepocitat=1", { waitUntil: "domcontentloaded" }).catch((e) => null);
-  await p.waitForTimeout(2500);
-  const h1 = await p.locator("h1").first().textContent().catch(() => "");
-  console.log(`LIVE ${path} ${res ? res.status() : "ERR"} | ${(await p.title()).slice(0, 70)} | h1: ${(h1 || "").trim().slice(0, 60)}`);
-}
-await b.close();
-JS
-node probe-live.mjs
+# Live check after PR 452: turuj.sk challenges GitHub's IPs, so the live Worker's own workers.dev address (same deploy).
+for p in /trasa/hruba-kopa /trasa/siva-kopa /en/trasa/siva-kopa /trasa/sivy-vrch /trasa/kvetnicove-pleso-vysne-hagy /trasa/ostry-rohac /trasa/velke-hincovo-pleso /trasa/velke-rohacske-pleso /trasa/kmetov-vodopad /trasa/demanovska-ladova-jaskyna /trasa/belianska-kopa-biela-voda-ina-cesta; do
+  code=$(curl -s -o /tmp/pg.html -w '%{http_code}' -A 'Mozilla/5.0 (Macintosh) Chrome/131' "https://turuj.nemcok-peter123.workers.dev$p?nepocitat=1")
+  echo "LIVE $p $code $(grep -o '<title>[^<]*' /tmp/pg.html | head -1 | cut -c8-90) | $(grep -o 'Hrubá kopa[^<]\{0,40\}\|po značke[^<]\{0,30\}' /tmp/pg.html | head -1)"
+done
