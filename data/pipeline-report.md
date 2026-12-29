@@ -1,12 +1,12 @@
 # Trip pipeline report
 
-Run: 2026-12-29T08:31:51+00:00 · OSM data: 2026-12-28T21:21:02Z
+Run: 2026-12-29T10:26:23+00:00 · OSM data: 2026-12-28T21:21:02Z
 
 **4564 trips**
 
 | Region | Trips | Family | Candidates |
 |---|---|---|---|
-| tatry | 350 | 50 | 334 |
+| tatry | 350 | 50 | 345 |
 | slovensky-raj | 97 | 21 | 63 |
 | mala-fatra | 219 | 29 | 124 |
 | male-karpaty | 367 | 157 | 205 |
@@ -47,7 +47,7 @@ Flag ⚠ when off by more than 15 %.
 
 ## Places with more than one route
 
-1625 of 2138 places have other routes; 2451 other routes in all, 363 of them another way from a start the place already has.
+1624 of 2139 places have other routes; 2450 other routes in all, 363 of them another way from a start the place already has.
 
 | Place | Main route (start, time) | Other routes |
 |---|---|---|
@@ -759,11 +759,12 @@ Merged (left out → kept, metres apart):
 
 Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skała, Białowodzka Turniczka, Busa-tető, Cegiełka, Chyżów Wierszek, Csunya-fő, Cubryńska Kopka, Cubryńska Strażnica, Cubryński Słup, Cubryński Zwornik, Cubryński Ząb, Czerteż, Czoło, Czuba nad Uboczą, Dolina Długa, Dolina Jarząbcza, Dolina Pięciu Stawów Polskich, Dolina Pyszniańska, Dolina Starorobociańska, Dolina Sucha Stawiańska, Dolina Zielona Gąsienicowa, Dolina Świńska, Dolinka pod Kołem, Dymiąca Woda, Długi Gronik, Faltynowe Kąty, Garb Średni/Stredný hrb, Goryczkowy Kocioł, Góra Pięciu Kopców, Góra Pstrzyńska, Gąsienicowa Turnia, Głazista Czubka, Hawrań, Homorú-tető, Hucałki, Hukowa Skała, Ipolyvece, madármegfigyelő kilátó, Jaferowy Żleb, Jarząbczy Kopieniec, Jałowa Kiczera, Jałowcowy Garb, Kamienisty Żleb, Korom-tetö, Koryciańska Czuba, Kotłowa Czubka, Krzywań, Kubuś, Kudłowa Hora, Lófej-tető, Magasleselkedő, Marszałkowa, Mała Furkaska, Mała Sucha Czuba Kondracka, Małe Jasło, Małe Żabie Oko, Małojurski Groń, Maślanka, Maśniakowa, Mięguszowiecka Baszta, Mnichowy Żleb, Mędralowa Zachodnia, Nad Księży Gąszcz, Nagy-kő, Niżne Rysy, Skrajna Turnia, Niżne Rysy, Zadnia Turnia, Niżni Wodogrzmot, Ortás (mérőtorony), Owczy Żleb, Parzątczak, Peroła, Piszkor-fő, Pośredni Wodogrzmot, Pośrednia Sucha Czuba Kondracka, Przełom Dunajca, Przełęcz nad Łapszanką, Pydychów Groń, Rożki, Répás-tető, Schron Górski Chata Pod Skalanką, Schronisko PTTK Orlica, Schronisko PTTK na Wielkiej Raczy, Siwiańskie Turnie, Skrajna Sucha Dolina Smreczyńska, Sołowy Wierch, Syhła, Szélmalom-tető, Tunel Kolejowy Łupków, Tyrałowa Czuba, Utas-fő, Ułutyn, Vösdobor (mérőtorony), Widok na Tatry, Widok pod Bugajem, Wielki Groń, Wierch nad Łazem, Wieża widokowa na Eliaszówce, Wieża widokowa na Przełęczy nad Roztokami Górnymi, Witowski Przysłop, Wodospad Pod Mynaszką, Wodospad Pod Upłazem, Wysokie Bereście Południowe, Wyżni Wodogrzmot, Wyżnia Chochołowska Dolina, Zadnia Sucha Dolina Smreczyńska, Zarzędowe Smreki, Załazie, amatőrcsillagász észlelőhely (7,0 mn sötét-égbolt), wieża widokowa na Wielkiej Raczy, Łasznawa, Łysa Skałka, Łysina, Świnia Skała
 
-## Places among the top 300 that lost their trip since last week (1)
+## Places among the top 300 that lost their trip since last week (2)
 
 | Place | Rank last week | Old address |
 |---|---|---|
-| Dlhé pleso | 72 | /trasa/dlhe-pleso |
+| Malé Hincovo pleso | 79 | /trasa/male-hincovo-pleso-hola-uboc |
+| Malé Kozie pleso | 72 | /trasa/male-kozie-pleso |
 
 ## Well-known places (config `watch`)
 
@@ -1166,8 +1167,8 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 | Vyšný Klátov, rázcestie | Vyšný Klátov | node/255733617 |
 | Rázcestie pod Jahodnou | Vyšný Klátov, okolie | node/173407586 |
 | Rázcestie Prte | Zuberec, okolie | node/243453531 |
-| Rázcestie Zverovka | Zverovka | node/244881275 |
 | Rázcestie Šindľovec | Zverovka | node/1888793050 |
+| Rázcestie Zverovka | Zverovka | node/244881275 |
 | Odbočka na Hradisko | Záturčie, okolie | node/312934226 |
 | Rázc. nad Skalným jarkom | Červená Voda, okolie | node/11052486341 |
 | Odbočka pri Heliose | Štrbské Pleso | node/306246045 |
@@ -1177,7 +1178,7 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 
 ## Rejected candidates
 
-- almost the same walk as another trip: 104
+- almost the same walk as another trip: 105
 - loop does not meet the way up: 262
 - mostly unmarked: 38
 - no trailhead within reach: 17
@@ -1185,7 +1186,7 @@ Foreign names left out: Apostoły, Barát-fő, Barátfői kilátó, Biała Skał
 - only along a road between villages: 23
 - sight in a city centre: 8
 - sight in a town: 7
-- start already has enough trips: 40
+- start already has enough trips: 43
 - too flat (city walk): 10
 - too long: 51
 - trailheads too close: 1
@@ -1321,11 +1322,11 @@ Stretches of malafatra-jarna-uzavera:
 
 Car road = tertiary, unclassified, residential, service open to cars. Paved = an asphalt track or path. Closed = a road closed to cars (not counted as car road).
 
-- routes: 4564, main routes: 2138
+- routes: 4564, main routes: 2139
 - routes with 1 km+ on car roads: 802 (main 390)
 - routes with a quarter+ on car roads: 203 (main 176)
 - routes with half+ on car roads or paved: 185
-- km on each kind, all routes: tertiary 153, minor 209, street 1378, service 545, paved 2418, closed 579, sidewalk 110
+- km on each kind, all routes: tertiary 153, minor 209, street 1378, service 545, paved 2418, closed 571, sidewalk 110
 
 Main routes with the most on car roads:
 
@@ -4553,7 +4554,7 @@ Routes with over 800 m one way on open village roads (unclassified): 25
 | krahulsky-vrch-predne-plane-zruby | stiavnicke-kremnicke-vrchy | Predné pláne, zruby | 4.9 | 249 | 2:00 | lahka |  |
 | hadova | stiavnicke-kremnicke-vrchy | Hodrušské jazero | 4.5 | 315 | 2:15 | lahka |  |
 | hadova-birnbaumstolna | stiavnicke-kremnicke-vrchy | Birnbaumštôlňa | 6.9 | 368 | 3:00 | lahka |  |
-| hadova-hadova-parkovisko-2 | stiavnicke-kremnicke-vrchy | Hadová, parkovisko | 9.3 | 475 | 3:45 | stredna |  |
+| hadova-hadova-parkovisko | stiavnicke-kremnicke-vrchy | Hadová, parkovisko | 9.3 | 475 | 3:45 | stredna |  |
 | kanderka | stiavnicke-kremnicke-vrchy | Sedlo Peciny | 4.6 | 152 | 1:45 | lahka |  |
 | kanderka-veterne-sedlo | stiavnicke-kremnicke-vrchy | Veterné sedlo | 2.9 | 109 | 1:15 | lahka |  |
 | strela | stiavnicke-kremnicke-vrchy | Banský Studenec | 12.9 | 543 | 4:45 | stredna |  |
@@ -5010,6 +5011,7 @@ Routes with over 800 m one way on open village roads (unclassified): 25
 | strbske-pleso | tatry | Štrbské Pleso | 2.5 | 16 | 0:45 | lahka |  |
 | strbske-pleso-byvala-vazecka-chata-ina-cesta | tatry | Bývalá Važecká chata | 19.1 | 217 | 5:30 | stredna |  |
 | strbske-pleso-tatranska-strba | tatry | Tatranská Štrba | 11.2 | 484 | 4:15 | stredna |  |
+| velke-hincovo-pleso | tatry | Štrbské Pleso | 14.3 | 730 | 5:45 | stredna | tanap-sezonna-uzavera |
 | banikov | tatry | Zverovka | 13.0 | 1098 | 7:30 | tazka | tanap-sezonna-uzavera |
 | volovec-zapadne-tatry | tatry | Zverovka | 13.9 | 1017 | 7:15 | tazka | tanap-sezonna-uzavera |
 | volovec-zapadne-tatry-razcestie-zverovka | tatry | Zverovka | 15.4 | 1059 | 7:45 | tazka | tanap-sezonna-uzavera |
@@ -5048,8 +5050,6 @@ Routes with over 800 m one way on open village roads (unclassified): 25
 | brestova | tatry | Pod Spálenou | 8.4 | 886 | 6:00 | tazka | tanap-sezonna-uzavera |
 | brestova-pod-spalenou-ina-cesta | tatry | Pod Spálenou | 9.3 | 899 | 6:00 | tazka | tanap-sezonna-uzavera |
 | litvorove-pleso | tatry | Lysá Poľana | 24.3 | 969 | 8:45 | tazka | tanap-sezonna-uzavera |
-| male-hincovo-pleso-hola-uboc | tatry | Štrbské Pleso | 13.7 | 711 | 5:45 | stredna | tanap-sezonna-uzavera |
-| male-hincovo-pleso-hola-uboc-popradske-pleso | tatry | Popradské Pleso, zastávka TEŽ | 14.0 | 682 | 5:30 | stredna | tanap-sezonna-uzavera |
 | pfinnova-kopa | tatry | Starý Smokovec (pozemná lanovka) | 19.0 | 1158 | 8:45 | tazka | tanap-sezonna-uzavera |
 | pleso-nad-skokom | tatry | Štrbské Pleso | 8.9 | 453 | 3:45 | stredna | tanap-sezonna-uzavera |
 | sivy-vrch | tatry | Zuberec, okolie | 15.6 | 1022 | 7:30 | tazka | tanap-sezonna-uzavera |
@@ -5102,7 +5102,7 @@ Routes with over 800 m one way on open village roads (unclassified): 25
 | belianska-kopa-tatranska-kotlina | tatry | Tatranská kotlina (zastávka SAD) | 20.5 | 1090 | 8:30 | tazka | tanap-sezonna-uzavera |
 | cervene-pleso | tatry | Biela voda | 17.2 | 893 | 7:00 | tazka | tanap-sezonna-uzavera |
 | cervene-pleso-biela-voda-ina-cesta | tatry | Biela voda | 19.2 | 1037 | 8:00 | tazka | tanap-sezonna-uzavera |
-| male-kozie-pleso | tatry | Štrbské Pleso | 10.9 | 583 | 4:30 | stredna | tanap-sezonna-uzavera |
+| nizne-kozie-pleso | tatry | Štrbské Pleso | 11.2 | 603 | 4:45 | stredna | tanap-sezonna-uzavera |
 | tatliakova-chata | tatry | Zverovka | 7.1 | 304 | 2:45 | lahka |  |
 | zabie-javorove-pleso | tatry | Tatranská Javorina | 19.8 | 976 | 7:45 | tazka | tanap-sezonna-uzavera |
 | zbojnicka-chata | tatry | Starý Smokovec (pozemná lanovka) | 16.1 | 955 | 7:15 | tazka |  |
@@ -5164,6 +5164,7 @@ Routes with over 800 m one way on open village roads (unclassified): 25
 | kasne | tatry | Zverovka | 13.1 | 890 | 6:30 | tazka | tanap-sezonna-uzavera |
 | kasne-razcestie-oravice | tatry | Oravice | 22.4 | 1091 | 8:45 | tazka | tanap-sezonna-uzavera |
 | salatinska-kopa | tatry | Pod Spálenou | 12.4 | 1303 | 8:45 | tazka | tanap-sezonna-uzavera |
+| velke-zabie-pleso-mengusovske | tatry | Štrbské Pleso | 13.9 | 700 | 5:30 | stredna | tanap-sezonna-uzavera |
 | vysne-wahlenbergovo-pleso | tatry | Liečebný dom Solisko | 12.8 | 852 | 6:15 | tazka | tanap-sezonna-uzavera |
 | vysne-wahlenbergovo-pleso-liecebny-dom-solisko-ina-cesta | tatry | Liečebný dom Solisko | 16.7 | 1067 | 8:00 | tazka | tanap-sezonna-uzavera |
 | vysne-wahlenbergovo-pleso-strbske-pleso-cerpacka | tatry | Štrbské Pleso čerpačka | 11.1 | 917 | 6:30 | tazka | tanap-sezonna-uzavera |
@@ -5243,7 +5244,7 @@ Routes with over 800 m one way on open village roads (unclassified): 25
 | bobrovecke-cierne-pleso | tatry | Jalovec, okolie | 13.7 | 612 | 5:15 | stredna | tanap-sezonna-uzavera |
 | horne-bobrovecke-pleso | tatry | Jalovec, okolie | 16.7 | 768 | 6:15 | tazka | tanap-sezonna-uzavera |
 | horne-bobrovecke-pleso-pod-spalenou | tatry | Pod Spálenou | 13.4 | 1258 | 8:30 | tazka | tanap-sezonna-uzavera |
-| mlynicke-pleso-strbske-pleso | tatry | Štrbské Pleso | 5.1 | 189 | 2:00 | lahka |  |
+| mlynicke-pleso | tatry | Štrbské Pleso | 5.1 | 189 | 2:00 | lahka |  |
 | nizne-pleso | tatry | Žiarska dolina (ústie) | 9.7 | 412 | 3:45 | stredna |  |
 | vysne-pleso | tatry | Žiarska dolina (ústie) | 11.3 | 569 | 4:30 | stredna | tanap-sezonna-uzavera |
 | povazska-lesna-zeleznica | tatry | Pribylina, okolie | 6.0 | 106 | 2:00 | lahka |  |
@@ -5991,4 +5992,4 @@ Routes with over 800 m one way on open village roads (unclassified): 25
 | vystrkov-podhajska | zahorie-podunajsko | Podhájska | 9.3 | 160 | 3:00 | lahka |  |
 | vystrkov-radava-ina-cesta | zahorie-podunajsko | Radava | 16.8 | 280 | 5:00 | stredna |  |
 
-Drive table: 141 towns x 2138 main trips, 0 pairs without a route.
+Drive table: 141 towns x 2139 main trips, 0 pairs without a route.

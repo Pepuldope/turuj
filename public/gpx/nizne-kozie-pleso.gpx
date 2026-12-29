@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Malé Kozie pleso</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Malé Kozie pleso</name><desc>male-kozie-pleso</desc><trkseg>
+  <metadata><name>Nižné Kozie pleso</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Nižné Kozie pleso</name><desc>nizne-kozie-pleso</desc><trkseg>
     <trkpt lat="49.123187" lon="20.064155"><ele>1353</ele></trkpt>
     <trkpt lat="49.123655" lon="20.063886"><ele>1354</ele></trkpt>
     <trkpt lat="49.123816" lon="20.063738"><ele>1357</ele></trkpt>
@@ -155,7 +155,6 @@
     <trkpt lat="49.159909" lon="20.042727"><ele>1887</ele></trkpt>
     <trkpt lat="49.159986" lon="20.042552"><ele>1890</ele></trkpt>
     <trkpt lat="49.160110" lon="20.042079"><ele>1895</ele></trkpt>
-    <trkpt lat="49.160555" lon="20.041901"><ele>1916</ele></trkpt>
     <trkpt lat="49.160615" lon="20.041852"><ele>1918</ele></trkpt>
     <trkpt lat="49.160704" lon="20.041551"><ele>1921</ele></trkpt>
     <trkpt lat="49.160758" lon="20.041569"><ele>1924</ele></trkpt>
@@ -164,6 +163,20 @@
     <trkpt lat="49.161243" lon="20.041570"><ele>1936</ele></trkpt>
     <trkpt lat="49.161545" lon="20.041162"><ele>1938</ele></trkpt>
     <trkpt lat="49.161842" lon="20.040928"><ele>1941</ele></trkpt>
+    <trkpt lat="49.162060" lon="20.040692"><ele>1945</ele></trkpt>
+    <trkpt lat="49.162417" lon="20.040518"><ele>1950</ele></trkpt>
+    <trkpt lat="49.162459" lon="20.040453"><ele>1950</ele></trkpt>
+    <trkpt lat="49.162616" lon="20.040398"><ele>1953</ele></trkpt>
+    <trkpt lat="49.162810" lon="20.040398"><ele>1956</ele></trkpt>
+    <trkpt lat="49.162871" lon="20.040330"><ele>1957</ele></trkpt>
+    <trkpt lat="49.162938" lon="20.040372"><ele>1957</ele></trkpt>
+    <trkpt lat="49.162871" lon="20.040330"><ele>1957</ele></trkpt>
+    <trkpt lat="49.162810" lon="20.040398"><ele>1956</ele></trkpt>
+    <trkpt lat="49.162616" lon="20.040398"><ele>1953</ele></trkpt>
+    <trkpt lat="49.162459" lon="20.040453"><ele>1950</ele></trkpt>
+    <trkpt lat="49.162417" lon="20.040518"><ele>1950</ele></trkpt>
+    <trkpt lat="49.162060" lon="20.040692"><ele>1945</ele></trkpt>
+    <trkpt lat="49.161842" lon="20.040928"><ele>1941</ele></trkpt>
     <trkpt lat="49.161545" lon="20.041162"><ele>1938</ele></trkpt>
     <trkpt lat="49.161243" lon="20.041570"><ele>1936</ele></trkpt>
     <trkpt lat="49.161175" lon="20.041578"><ele>1936</ele></trkpt>
@@ -171,7 +184,6 @@
     <trkpt lat="49.160758" lon="20.041569"><ele>1924</ele></trkpt>
     <trkpt lat="49.160704" lon="20.041551"><ele>1921</ele></trkpt>
     <trkpt lat="49.160615" lon="20.041852"><ele>1918</ele></trkpt>
-    <trkpt lat="49.160555" lon="20.041901"><ele>1916</ele></trkpt>
     <trkpt lat="49.160110" lon="20.042079"><ele>1895</ele></trkpt>
     <trkpt lat="49.159986" lon="20.042552"><ele>1890</ele></trkpt>
     <trkpt lat="49.159909" lon="20.042727"><ele>1887</ele></trkpt>
