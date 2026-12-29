@@ -19,6 +19,7 @@ import { mapLocale } from "@/lib/mapLocale";
 import { keepMap, mapShown, takeKeptMap } from "@/lib/keptMap";
 import type { KeptLive, KeptMap } from "@/lib/keptMap";
 import { foldAttribution } from "@/lib/mapAttribution";
+import { keepGesturesOnResize, MAP_GROW } from "@/lib/mapGestures";
 import { announcePinOpen, isHoverablePin, setHoveredPin, setPinOpen, useHoveredPin, useOpenPins } from "@/lib/pinHover";
 
 type MapLibre = typeof import("maplibre-gl");
@@ -300,6 +301,83 @@ function edgePad(map: MlMap) {
   return { top: Math.min(52, Math.floor(h / 4)), bottom: Math.min(16, Math.floor(h / 10)), left: 14, right: 14 };
 }
 
+/**
+ * A phone step's map grown by a touch (PlanStep growMap, Peter 29 Dec 2026: the first drag on the map should go on
+ * moving it). The map takes its grown height at once, before MapLibre sees the touch, and is set so that what shows
+ * stays where it is; the box then opens round it, so nothing moves under the finger and no resize ends the drag.
+ * A plain tap (the map not moved) glides back to the middle it had, as a grow did before. Once the box gets smaller
+ * again (the pull tab, a swipe off the map) the map follows the box as before. Returns the clean-up.
+ */
+function followGrow(el: HTMLElement, slot: HTMLElement, map: MlMap): () => void {
+  let grownTo = 0;
+  let slotH = 0;
+  let endTouch: (() => void) | null = null;
+  const release = () => {
+    if (!grownTo) return;
+    grownTo = 0;
+    el.style.height = "";
+  };
+  const onGrow = (ev: Event) => {
+    const h = Math.round((ev as CustomEvent<number>).detail);
+    if (!(ev.target instanceof Node) || !ev.target.contains(el)) return;
+    const w = el.clientWidth;
+    const before = el.clientHeight;
+    if (!w || !before || h <= before + 1) return;
+    const from = map.getCenter();
+    // The point that will be the middle of the taller map, measured now, while the map is still short.
+    const middle = map.unproject([w / 2, h / 2]);
+    el.style.height = `${h}px`;
+    grownTo = h;
+    slotH = slot.clientHeight;
+    map.resize();
+    map.jumpTo({ center: middle });
+    endTouch?.();
+    let moved = false;
+    const onMove = (m: { originalEvent?: unknown }) => {
+      if (m.originalEvent) moved = true;
+    };
+    map.on("movestart", onMove);
+    const grewAt = performance.now();
+    const up = () => {
+      endTouch?.();
+      if (moved) return;
+      // Once the box has opened (0.3 s, globals.css): a resize while it opens would cut the glide short.
+      window.setTimeout(
+        () => {
+          if (grownTo !== h) return;
+          if (reducedMotion()) map.jumpTo({ center: from });
+          else map.easeTo({ center: from, duration: 350 });
+        },
+        Math.max(0, 340 - (performance.now() - grewAt))
+      );
+    };
+    const off = () => {
+      map.off("movestart", onMove);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", off);
+      endTouch = null;
+    };
+    endTouch = off;
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", off);
+  };
+  // The box got smaller (or bigger than the map, a turned phone): the map follows the box again.
+  const watch = new ResizeObserver(() => {
+    if (!grownTo) return;
+    const now = slot.clientHeight;
+    if (now < slotH - 0.5 || now > grownTo + 1) release();
+    else slotH = now;
+  });
+  watch.observe(slot);
+  document.addEventListener(MAP_GROW, onGrow);
+  return () => {
+    endTouch?.();
+    watch.disconnect();
+    document.removeEventListener(MAP_GROW, onGrow);
+    release();
+  };
+}
+
 /** Size the map's canvas to its box if they differ. A fit made on a stale size frames the wrong area: the computer's
  * map moves between the intro card and the full pane, and the route sat in a corner (Peter, 23 Dec 2026). */
 function syncSize(map: MlMap) {
@@ -445,6 +523,7 @@ export function TrailMap({
     let cancelled = false;
     let entry: KeptMap | null = null;
     let observer: ResizeObserver | null = null;
+    let unbindGrow: (() => void) | null = null;
 
     // Puts the map into this component's slot and hands it to the effects below once it is loaded.
     function bind(e: KeptMap) {
@@ -484,6 +563,7 @@ export function TrailMap({
         }, 180);
       });
       observer.observe(e.el);
+      unbindGrow = followGrow(e.el, containerRef.current!, map);
       for (const ev of ["pointerdown", "wheel", "touchstart"]) e.el.addEventListener(ev, () => (touchedRef.current = true), { passive: true });
       const ready = () => !cancelled && setCtx({ ml: e.ml, map });
       if (e.loaded) ready();
@@ -546,6 +626,7 @@ export function TrailMap({
         },
       };
       map.touchZoomRotate.disableRotation();
+      keepGesturesOnResize(map);
       foldAttribution(el, map);
       map.on("moveend", () => {
         const c = map.getCenter();
@@ -746,6 +827,7 @@ export function TrailMap({
     return () => {
       cancelled = true;
       observer?.disconnect();
+      unbindGrow?.();
       if (entry) {
         if (persistRef.current) mapShown(persistRef.current, false);
         entry.onLoad = null;

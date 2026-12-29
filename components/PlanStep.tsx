@@ -3,7 +3,8 @@
 import { PLAN_RESULT_HASH, PLAN_RESULT_HASH_OLD } from "@/lib/nextPlan";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import { MAP_GROW } from "@/lib/mapGestures";
 import { PhoneTripMap } from "@/components/PhoneTripMap";
 import { PLAN_PAGE_EVENT, PLAN_START_EVENT } from "@/components/PlanStartButton";
 import { UiIcon } from "@/components/UiIcon";
@@ -1346,10 +1347,14 @@ const setMapH = (h: number, drag = false) => {
   else delete root.dataset.mapOpen;
 };
 /** Touching a phone step's map grows it (Peter, 16 Dec 2026); the tab under it pulls the step back up. */
-function growMap() {
+function growMap(e: ReactPointerEvent<HTMLDivElement>) {
   const root = document.documentElement;
   if (!root.dataset.planPage || root.dataset.planPage === "info" || "mapOpen" in root.dataset) return;
-  setMapH(mapMax());
+  const h = mapMax();
+  // The touch that grows the map goes on moving it (Peter, 29 Dec 2026): the map takes its grown size now, before
+  // MapLibre sees the touch, and keeps what is under the finger in place while the box opens round it (TrailMap).
+  e.currentTarget.dispatchEvent(new CustomEvent(MAP_GROW, { detail: h, bubbles: true }));
+  setMapH(h);
 }
 
 /**
