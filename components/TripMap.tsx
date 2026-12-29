@@ -1,5 +1,6 @@
 "use client";
 
+import { cutAlong } from "@/lib/routeOverlap";
 import { customColourAt } from "@/lib/customSaved";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -300,9 +301,11 @@ export function TripMap({ detail, gpxUrl, path, others: othersProp = [], loop: o
           ? [{ slug: o.slug, label: o.label, points: pts, color: o.colour, state: "selected" }]
           : o.hoverOnly && !routesMap
             ? []
-            : [{ slug: o.slug, label: o.label, points: pts, color: colourAll || routeHover ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" }];
+            : // Where it runs along the picked route it is left out, so the picked one keeps its colour there
+              // (Peter, 29 Dec 2026: a green route over the blue one made that stretch look green).
+              cutAlong(pts, points).map((run) => ({ slug: o.slug, label: o.label, points: run, color: colourAll || routeHover ? o.colour : OTHER_ROUTE_COLOUR, state: "normal" as const }));
       }),
-    [others, hovered, fullOthers, routesMap, colourAll, routeHover]
+    [others, hovered, fullOthers, routesMap, colourAll, routeHover, points]
   );
   // Each marking sign sits on the drawn line: the trip's path and the GPX line differ by a few
   // metres, and a sign off the line looked lost (Peter, 2026-10-29). Found in walking order; a sign
