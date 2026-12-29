@@ -2,12 +2,12 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Vodopád na Jaziercoch</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Vodopád na Jaziercoch</name><desc>na-jaziercoch</desc><trkseg>
-    <trkpt lat="49.039310" lon="19.278304"><ele>723</ele></trkpt>
-    <trkpt lat="49.039241" lon="19.278269"><ele>722</ele></trkpt>
+    <trkpt lat="49.039277" lon="19.278315"><ele>722</ele></trkpt>
+    <trkpt lat="49.039184" lon="19.278626"><ele>720</ele></trkpt>
     <trkpt lat="49.039121" lon="19.278980"><ele>719</ele></trkpt>
     <trkpt lat="49.039113" lon="19.279351"><ele>717</ele></trkpt>
     <trkpt lat="49.038914" lon="19.279331"><ele>714</ele></trkpt>
-    <trkpt lat="49.038784" lon="19.279128"><ele>712</ele></trkpt>
+    <trkpt lat="49.038769" lon="19.279085"><ele>712</ele></trkpt>
     <trkpt lat="49.038452" lon="19.279144"><ele>705</ele></trkpt>
     <trkpt lat="49.038418" lon="19.279212"><ele>704</ele></trkpt>
     <trkpt lat="49.038405" lon="19.279425"><ele>702</ele></trkpt>
@@ -179,12 +179,12 @@
     <trkpt lat="49.038405" lon="19.279425"><ele>702</ele></trkpt>
     <trkpt lat="49.038418" lon="19.279212"><ele>704</ele></trkpt>
     <trkpt lat="49.038452" lon="19.279144"><ele>705</ele></trkpt>
-    <trkpt lat="49.038784" lon="19.279128"><ele>712</ele></trkpt>
+    <trkpt lat="49.038769" lon="19.279085"><ele>712</ele></trkpt>
     <trkpt lat="49.038914" lon="19.279331"><ele>714</ele></trkpt>
     <trkpt lat="49.039113" lon="19.279351"><ele>717</ele></trkpt>
     <trkpt lat="49.039121" lon="19.278980"><ele>719</ele></trkpt>
-    <trkpt lat="49.039241" lon="19.278269"><ele>722</ele></trkpt>
-    <trkpt lat="49.039310" lon="19.278304"><ele>723</ele></trkpt>
+    <trkpt lat="49.039184" lon="19.278626"><ele>720</ele></trkpt>
+    <trkpt lat="49.039277" lon="19.278315"><ele>722</ele></trkpt>
   </trkseg></trk>
   <trk><name>Vodopád na Jaziercoch</name><desc>na-jaziercoch-ustie-vysneho-brankova</desc><trkseg>
     <trkpt lat="48.993547" lon="19.289216"><ele>570</ele></trkpt>

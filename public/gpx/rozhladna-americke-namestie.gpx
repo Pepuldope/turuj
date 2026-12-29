@@ -2,6 +2,73 @@
 <gpx version="1.1" creator="Túruj (OpenStreetMap)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Rozhľadňa Americké námestie</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Rozhľadňa Americké námestie</name><desc>rozhladna-americke-namestie</desc><trkseg>
+    <trkpt lat="48.182797" lon="17.098627"><ele>411</ele></trkpt>
+    <trkpt lat="48.182858" lon="17.098414"><ele>418</ele></trkpt>
+    <trkpt lat="48.182963" lon="17.098231"><ele>420</ele></trkpt>
+    <trkpt lat="48.183165" lon="17.097385"><ele>422</ele></trkpt>
+    <trkpt lat="48.183302" lon="17.096304"><ele>424</ele></trkpt>
+    <trkpt lat="48.183590" lon="17.096045"><ele>424</ele></trkpt>
+    <trkpt lat="48.183633" lon="17.095962"><ele>424</ele></trkpt>
+    <trkpt lat="48.183687" lon="17.095774"><ele>423</ele></trkpt>
+    <trkpt lat="48.183722" lon="17.095778"><ele>424</ele></trkpt>
+    <trkpt lat="48.183730" lon="17.095741"><ele>424</ele></trkpt>
+    <trkpt lat="48.183708" lon="17.095520"><ele>424</ele></trkpt>
+    <trkpt lat="48.183581" lon="17.095280"><ele>425</ele></trkpt>
+    <trkpt lat="48.183476" lon="17.095174"><ele>430</ele></trkpt>
+    <trkpt lat="48.183418" lon="17.095169"><ele>432</ele></trkpt>
+    <trkpt lat="48.183296" lon="17.094267"><ele>439</ele></trkpt>
+    <trkpt lat="48.183090" lon="17.093699"><ele>443</ele></trkpt>
+    <trkpt lat="48.182816" lon="17.093140"><ele>440</ele></trkpt>
+    <trkpt lat="48.182560" lon="17.091841"><ele>430</ele></trkpt>
+    <trkpt lat="48.182446" lon="17.091736"><ele>428</ele></trkpt>
+    <trkpt lat="48.181773" lon="17.091525"><ele>430</ele></trkpt>
+    <trkpt lat="48.181455" lon="17.091375"><ele>427</ele></trkpt>
+    <trkpt lat="48.181279" lon="17.091195"><ele>419</ele></trkpt>
+    <trkpt lat="48.180827" lon="17.090557"><ele>408</ele></trkpt>
+    <trkpt lat="48.180751" lon="17.090342"><ele>408</ele></trkpt>
+    <trkpt lat="48.180720" lon="17.089880"><ele>406</ele></trkpt>
+    <trkpt lat="48.180581" lon="17.089233"><ele>405</ele></trkpt>
+    <trkpt lat="48.180465" lon="17.088992"><ele>406</ele></trkpt>
+    <trkpt lat="48.180276" lon="17.088904"><ele>405</ele></trkpt>
+    <trkpt lat="48.180189" lon="17.088807"><ele>404</ele></trkpt>
+    <trkpt lat="48.180152" lon="17.088674"><ele>402</ele></trkpt>
+    <trkpt lat="48.180151" lon="17.088267"><ele>396</ele></trkpt>
+    <trkpt lat="48.179954" lon="17.087696"><ele>382</ele></trkpt>
+    <trkpt lat="48.179842" lon="17.087165"><ele>377</ele></trkpt>
+    <trkpt lat="48.179954" lon="17.087696"><ele>382</ele></trkpt>
+    <trkpt lat="48.180151" lon="17.088267"><ele>396</ele></trkpt>
+    <trkpt lat="48.180152" lon="17.088674"><ele>402</ele></trkpt>
+    <trkpt lat="48.180189" lon="17.088807"><ele>404</ele></trkpt>
+    <trkpt lat="48.180276" lon="17.088904"><ele>405</ele></trkpt>
+    <trkpt lat="48.180465" lon="17.088992"><ele>406</ele></trkpt>
+    <trkpt lat="48.180581" lon="17.089233"><ele>405</ele></trkpt>
+    <trkpt lat="48.180720" lon="17.089880"><ele>406</ele></trkpt>
+    <trkpt lat="48.180751" lon="17.090342"><ele>408</ele></trkpt>
+    <trkpt lat="48.180827" lon="17.090557"><ele>408</ele></trkpt>
+    <trkpt lat="48.181279" lon="17.091195"><ele>419</ele></trkpt>
+    <trkpt lat="48.181455" lon="17.091375"><ele>427</ele></trkpt>
+    <trkpt lat="48.181773" lon="17.091525"><ele>430</ele></trkpt>
+    <trkpt lat="48.182446" lon="17.091736"><ele>428</ele></trkpt>
+    <trkpt lat="48.182560" lon="17.091841"><ele>430</ele></trkpt>
+    <trkpt lat="48.182816" lon="17.093140"><ele>440</ele></trkpt>
+    <trkpt lat="48.183090" lon="17.093699"><ele>443</ele></trkpt>
+    <trkpt lat="48.183296" lon="17.094267"><ele>439</ele></trkpt>
+    <trkpt lat="48.183418" lon="17.095169"><ele>432</ele></trkpt>
+    <trkpt lat="48.183476" lon="17.095174"><ele>430</ele></trkpt>
+    <trkpt lat="48.183581" lon="17.095280"><ele>425</ele></trkpt>
+    <trkpt lat="48.183708" lon="17.095520"><ele>424</ele></trkpt>
+    <trkpt lat="48.183730" lon="17.095741"><ele>424</ele></trkpt>
+    <trkpt lat="48.183722" lon="17.095778"><ele>424</ele></trkpt>
+    <trkpt lat="48.183687" lon="17.095774"><ele>423</ele></trkpt>
+    <trkpt lat="48.183633" lon="17.095962"><ele>424</ele></trkpt>
+    <trkpt lat="48.183590" lon="17.096045"><ele>424</ele></trkpt>
+    <trkpt lat="48.183302" lon="17.096304"><ele>424</ele></trkpt>
+    <trkpt lat="48.183165" lon="17.097385"><ele>422</ele></trkpt>
+    <trkpt lat="48.182963" lon="17.098231"><ele>420</ele></trkpt>
+    <trkpt lat="48.182858" lon="17.098414"><ele>418</ele></trkpt>
+    <trkpt lat="48.182797" lon="17.098627"><ele>411</ele></trkpt>
+  </trkseg></trk>
+  <trk><name>Rozhľadňa Americké námestie</name><desc>rozhladna-americke-namestie-cerveny-most</desc><trkseg>
     <trkpt lat="48.172213" lon="17.074181"><ele>184</ele></trkpt>
     <trkpt lat="48.172204" lon="17.074107"><ele>184</ele></trkpt>
     <trkpt lat="48.173721" lon="17.074087"><ele>196</ele></trkpt>
