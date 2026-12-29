@@ -25,6 +25,7 @@ import { moreLabel } from "@/components/PlanStep";
 import { Reveal } from "@/components/Reveal";
 import { ShowMore } from "@/components/ShowMore";
 import { WIDE_QUERY } from "@/lib/layoutQuery";
+import { spacesWord } from "@/lib/countWords";
 
 type Mode = "car" | "bus";
 
@@ -180,7 +181,7 @@ function Picto({ svg, size }: { svg: string; size: number }) {
 
 function parkName(s: Start, t: T): string {
   if (s.name) return s.name;
-  return s.cap ? t("Parkovisko · {n} miest", { n: s.cap }) : t("Parkovisko");
+  return s.cap ? `${t("Parkovisko")} · ${spacesWord(s.cap, t)}` : t("Parkovisko");
 }
 
 /**
@@ -932,7 +933,7 @@ export function CustomRoute({
       : start.name
         ? t("z parkoviska {name}", { name: start.name })
         : start.cap
-          ? t("z parkoviska ({n} miest)", { n: start.cap })
+          ? `${t("z parkoviska")} (${spacesWord(start.cap, t)})`
           : t("z parkoviska");
 
   const headRef = useRef<HTMLElement>(null);
@@ -1220,7 +1221,7 @@ export function CustomRoute({
     ];
     const facts = [
       s.min !== null ? t("{t} pešo do cieľa", { t: formatDuration(s.min) }) : null,
-      mode === "car" && s.cap ? t("{n} miest", { n: s.cap }) : null,
+      mode === "car" && s.cap ? spacesWord(s.cap, t) : null,
       fee,
       ele !== undefined && Number.isFinite(ele) ? t("{m} m n. m.", { m: Math.round(ele) }) : null,
       mode === "bus" && s.tram ? t("aj električka") : null,
@@ -1588,7 +1589,7 @@ export function CustomRoute({
                         <span className="text-[15px] font-bold break-words">{mode === "bus" ? s.name : parkName(s, t)}</span>
                         <span className="text-xs text-[var(--muted)]">
                           {s.min !== null ? t("{t} pešo do cieľa", { t: formatDuration(s.min) }) : t("{m} od cieľa", { m: `${km(s.far, lang)} km` })}
-                          {mode === "car" && s.name && s.cap ? ` · ${t("{n} miest", { n: s.cap })}` : ""}
+                          {mode === "car" && s.name && s.cap ? ` · ${spacesWord(s.cap, t)}` : ""}
                           {mode === "bus" && s.tram ? ` · ${t("aj električka")}` : ""}
                         </span>
                       </span>

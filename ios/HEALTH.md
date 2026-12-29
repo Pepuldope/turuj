@@ -1,11 +1,9 @@
-# Apple Health (after 1.0)
+# Apple Health (from 1.3)
 
 A finished walk recorded in the app can be saved to the iPhone's **Health** app as a **hiking workout** with its
 start and end time, distance, climb and route on a map. Túruj only writes; it never reads anything from Health.
 
-Status (22 Dec 2026): native code on branch `claude/project-thread-9eh1t4`, **switched off** (`Bridge.healthOn = false`),
-never compiled or run (written without a Mac). It needs walk recording (`Bridge.recordingOn`), which is also off until a
-real test walk.
+Status (28 Dec 2026): **switched on for 1.3** (`Bridge.healthOn = true`, HealthKit keys in `Turuj.entitlements`, build 1.3 (11)). Compiled and unit-tested on a GitHub Mac; saving to Health is checked by Peter from TestFlight. It needs walk recording (`Bridge.recordingOn`, on since 1.1).
 
 ## What is in the code
 
@@ -32,10 +30,10 @@ the points file (lat, lon, height, time, accuracy). Nothing else.
    `com.apple.developer.healthkit` = true and `com.apple.developer.healthkit.access` = empty array (or Xcode → target
    Turuj → Signing & Capabilities → + Capability → HealthKit, which does the same), then `Bridge.healthOn = true`.
    Doing this before step 1 makes signing fail.
-3. **Site:** a "Uložiť do Zdravia" button after a walk in Moje výlety (`lib/nativeApp.ts`, shown only when
-   `TurujApp.features` has `"health"`), English line in `lib/en.ts`, and a paragraph in `/sukromie` + `/en/privacy`:
-   the walk can be saved to Apple Health on the user's tap, only on the phone, Túruj reads nothing from Health and
-   sends nothing from it anywhere.
+3. **Site (PR 406):** "Uložiť do Zdravia" on each recorded walk in Moje výlety (`components/WalkRecorder.tsx`
+   `RecordedWalks`, `lib/nativeApp.ts` `canSaveToHealth` / `saveToHealth`), shown only when `TurujApp.features` has
+   `"health"`; English lines in `lib/en.ts`; an "Apple Zdravie" paragraph in `/sukromie` and its English twin.
+   Merge it with the app update that turns recording on, so the privacy page doesn't describe it too early.
 4. **App Store Connect:** App Privacy answers do **not** change (Health data never leaves the phone through Túruj,
    so it is not "collected"). Add one line to the description and the review notes: "Saves recorded hikes to Apple
    Health (write only)". Apple asks that the Health link is clear in the app (2.5.1): the button text does that.
@@ -58,3 +56,15 @@ the points file (lat, lon, height, time, accuracy). Nothing else.
   Until then the GPX share already in the app works for Strava (upload on strava.com), Garmin, Komoot and Mapy.com.
 - **Reading from Health** (steps, heart rate): nothing in Túruj needs it, and it adds a second permission and
   stricter review.
+
+## Build 12 (28 Dec 2026): testable at home, asks once, saves by itself
+
+Peter: "I was not able to test it", "it is kind of deep", "I would want it to activate itself". Design: https://claude.ai/artifact/NTvwii1A953kxTxpz3BWpa
+
+- `health.ask`: Apple's Health sheet without a walk. The Nastavenia switch "Ukladať túry do Zdravia" calls it the moment it is turned on.
+- `health.auto {on}`: the app's own copy of that switch (UserDefaults `healthAuto`). With it on, `track.stop` saves the walk to Health itself. The page's save after it answers "already" (one workout: `saving` set + `healthSavedTracks`).
+- Feature `healthAuto` tells the page this build has both. Older builds keep the page-only path.
+- After the first kept walk, the page asks once: "Ukladať túry do Zdravia?" (Áno, ukladať / Teraz nie; `turuj-health-asked`).
+- "Sitno: ste na štarte?" at the plan's start time: a local notification planned with the evening reminder (`lib/eveNative.ts` startReminder, kind `start`). Tap opens `/ulozene?na-trase=<plan>&zaznam=1`, which starts recording. No new permission (Peter picked the planned time over "Always" location).
+
+Test at home: TestFlight build 12 → Nastavenia → turn on "Ukladať túry do Zdravia" → Apple's sheet → allow → the pill says Povolené. Then record a 2-minute walk around the block, end it, and look in Zdravie → Prehľadávať → Aktivita → Tréningy.

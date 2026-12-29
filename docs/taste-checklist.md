@@ -32,6 +32,7 @@ Only the lines that aren't struck through count.
 - **Never point at something that isn't on the page** ("z ponuky nižšie" when there is no list below, 22 Oct).
 - **Plain Slovak, not "AI-sounding"**: short sentences, no marketing words, no "bezpečný výlet" (S03), no "5 minút" pitch on the site (school only).
 - **Hints and warnings stand out** (29 Nov): especially the no-start hint in every step; sunset warnings stay one line, never blockers.
+- **Calm words, not pushy** (28 Dec, light redesign): "Vyrazte do" read as pushy; times say "Štart do / Odchod do", headings describe ("Vyberte si trasu", "O výlete"), they don't order.
 - **"aj pre deti"**, never "pre deti" alone (16 Nov) — also checked (S04).
 
 ## Look
@@ -42,6 +43,7 @@ Only the lines that aren't struck through count.
 - **Arrows on day strips: arrows only, no mouse drag; big and filled** (29 Nov).
 - **Temperature numbers**: amber looked a bit fuzzy (29 Nov), may be revisited.
 - **Dark left stripe + round "?" for highlights** (29 Nov, liked).
+- **Weekly-tip look across the site** (28 Dec): photos lead, rounded soft cards, pill buttons. **Go easy on yellow**: a big yellow band "looks weird"; yellow stays for hints/warnings only, time chips are neutral grey.
 
 ## Before every preview message
 1. Read the Preview run summary: layout check and regression check tables; fix every ❌.

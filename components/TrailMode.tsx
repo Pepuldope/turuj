@@ -25,6 +25,7 @@ import { getSunTimes } from "@/lib/sun";
 import type { MarkColour, TripDetail } from "@/lib/tripSchema";
 import type { BBox, LatLng } from "@/lib/types";
 import { clockShort, wallClock } from "@/lib/zoned";
+import { useWalkReminders } from "@/lib/notifyPrefs";
 
 /** The trip under way and where on its walk the visitor was last seen, so a reopened app goes on from there. */
 const ACTIVE_KEY = "turuj-on-trail";
@@ -100,6 +101,8 @@ type Status = "loading" | "locating" | "on" | "denied" | "unavailable" | "nodata
  */
 export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => void }) {
   const t = useT();
+  // Switched off on the Upozornenia page: the trail screen offers no reminders (Peter 28 Dec 2026).
+  const walkOn = useWalkReminders();
   const lang = useLang();
   const { patch } = useSavedTrips();
   const dlg = useRef<HTMLDivElement>(null);
@@ -356,7 +359,7 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
             {t("Otočili sme sa")}
           </button>
         )}
-        <TrailReminders slug={trip.slug} name={trip.name} turnAt={walk.loop ? null : time.latestAtGoal} sunset={sunset} pastGoal={pos.pastGoal} now={now} />
+        {walkOn && <TrailReminders slug={trip.slug} name={trip.name} turnAt={walk.loop ? null : time.latestAtGoal} sunset={sunset} pastGoal={pos.pastGoal} now={now} />}
       </div>
     );
   }

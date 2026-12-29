@@ -19,6 +19,11 @@
 	<true/>
 	<!-- Forecast-got-worse alerts sent by the site's cron (lib/weatherWatch.ts, lib/apns.ts). Needs "Push
 	     Notifications" on sk.turuj.ios. App Store signing turns "development" into "production" by itself. -->
+	<!-- Apple Health, write only (ios/HEALTH.md, Turuj/HealthExport.swift). Needs "HealthKit" ticked on sk.turuj.ios. -->
+	<key>com.apple.developer.healthkit</key>
+	<true/>
+	<key>com.apple.developer.healthkit.access</key>
+	<array/>
 	<key>aps-environment</key>
 	<string>development</string>
 </dict>

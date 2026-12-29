@@ -1,7 +1,9 @@
 import { eveMessage } from "@/lib/eve";
-import { weatherAlertsOn } from "@/lib/notifyPrefs";
+import { startRemindersOn, weatherAlertsOn } from "@/lib/notifyPrefs";
 import type { EveJob } from "@/lib/eve";
-import { cancelNativeReminders, eveGroup, nativePushToken, setNativeReminders } from "@/lib/nativeApp";
+import { canRecord, cancelNativeReminders, eveGroup, nativeApp, nativePushToken, setNativeReminders } from "@/lib/nativeApp";
+import type { NativeReminder } from "@/lib/nativeApp";
+import { tr } from "@/lib/lang";
 import type { WeatherForecast } from "@/lib/weather";
 
 // The evening-before reminder in the iPhone app: planned on the phone itself, so it comes without signal.
@@ -31,9 +33,10 @@ const next = (key: string) => {
  */
 export async function plantEveOnPhone(key: string, job: EveJob, at: number, forecastUrl: string): Promise<"planned" | "denied" | "failed"> {
   const mine = next(key);
+  const start = canRecord(nativeApp()) && startRemindersOn() ? startReminder(key, job) : null;
   const set = (forecast: WeatherForecast | null) => {
     const m = eveMessage(job, forecast);
-    return setNativeReminders(eveGroup(key), [{ kind: "eve", at, title: m.title, body: m.body, url: m.url }]);
+    return setNativeReminders(eveGroup(key), [{ kind: "eve", at, title: m.title, body: m.body, url: m.url }, ...(start ? [start] : [])]);
   };
   const got = await set(null);
   // Weather alerts turned off on /nastavenia: no watch, and an earlier one goes.
@@ -51,6 +54,24 @@ export async function plantEveOnPhone(key: string, job: EveJob, at: number, fore
     })();
   }
   return got;
+}
+
+/**
+ * "Sitno: ste na štarte?" at the plan's start time (Peter 28 Dec 2026 picked the planned time over sensing the place,
+ * which needs "Always" location). A tap opens the trail screen and starts recording (components/WalkRecorder.tsx).
+ * It rides with the evening reminder: same switch, moved and cancelled with it. The plan's start already keeps the
+ * walk out of the dark (lib/dayPlan.ts), so the time is never a new one.
+ */
+export function startReminder(key: string, job: EveJob, now = Date.now()): NativeReminder | null {
+  if (!(job.from > now)) return null;
+  const lang = job.lang;
+  return {
+    kind: "start",
+    at: job.from,
+    title: tr(lang, "{name}: ste na štarte?", { name: job.name }),
+    body: tr(lang, "Ťuknite a záznam túry sa spustí."),
+    url: `${lang === "en" ? "/en" : ""}/ulozene?na-trase=${encodeURIComponent(key)}&zaznam=1`,
+  };
 }
 
 export function cancelEveOnPhone(key: string): Promise<void> {
