@@ -650,13 +650,14 @@ class TripBuilder:
                     continue
                 others = trip.pop("_others")
                 same_start = [x for x in chosen if x["start"]["osm"] == trip["start"]["osm"]]
-                if len(same_start) >= self.t["max_trips_per_start"] and self.fame(c.feature) < FAMOUS and not c.included:
+                watched = names.fold(c.feature.name) in self.watch
+                if len(same_start) >= self.t["max_trips_per_start"] and self.fame(c.feature) < FAMOUS and not c.included and not watched:
                     self._reject("start already has enough trips")
                     continue
                 # A peak with its own Wikipedia article is a goal of its own, even one ridge away (Ostrý Roháč), and so
                 # is a watched well-known place (config `watch`: on marked trails only, Ostrý Roháč's walk from Zverovka
                 # came within 10% of Plačlivé's, test rebuild 28 Dec 2026).
-                if not c.included and self.fame(c.feature) < VERY_FAMOUS and names.fold(c.feature.name) not in self.watch and any(
+                if not c.included and self.fame(c.feature) < VERY_FAMOUS and not watched and any(
                         _same_goal(x["destination"]["kind"], c.kind)
                         and abs(x["distance_m"] - trip["distance_m"]) < 0.1 * trip["distance_m"]
                         and haversine(x["destination"]["location"]["lat"], x["destination"]["location"]["lon"],
