@@ -814,6 +814,57 @@ CHECKS.push({
   },
 });
 
+// R32 (Peter, 29 Dec 2026): "people have a tendency to start interacting with the map straight away. That does not
+// currently work since the first interaction they make makes the bottom part go down." The touch that grows a step's
+// map has to keep moving it (lib/mapGestures.ts, TrailMap followGrow). A finger drag from the resting map: a pin on
+// the map must follow the finger the whole way, and the map must end up grown.
+CHECKS.push({
+  id: "R32",
+  said: "29 Dec 2026: on a planning step the first drag on the map only grew the map; the map itself did not move.",
+  title: "Phone step: the first drag on the map grows it and moves the map with the finger",
+  async run() {
+    const v = await open(`/trasa/${TRIP}#krok-1`, { wait: 1500 });
+    const { page, ctx } = v;
+    const MAP = "[data-step-current] [data-step-map]";
+    await page.waitForSelector(`${MAP} .maplibregl-canvas`, { timeout: 30000 });
+    await page.waitForTimeout(2500);
+    const box = await page.locator(`${MAP} .step-map-box`).boundingBox();
+    const pin = () =>
+      page.evaluate((sel) => {
+        const m = document.querySelector(`${sel} .maplibregl-marker`);
+        if (!m) return null;
+        const r = m.getBoundingClientRect();
+        return [r.x, r.y];
+      }, MAP);
+    const p0 = await pin();
+    if (!box || !p0) {
+      await v.close();
+      return { ok: false, detail: "no step map or no pin on it to measure" };
+    }
+    const cdp = await ctx.newCDPSession(page);
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 20; i++) {
+      await page.waitForTimeout(25);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x - i * 6, y: y + i * 4 }] });
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(600);
+    const p1 = await pin();
+    const grown = await page.evaluate(() => "mapOpen" in document.documentElement.dataset);
+    await v.close();
+    const dx = Math.round(p1[0] - p0[0]);
+    const dy = Math.round(p1[1] - p0[1]);
+    // The finger went 120 px left and 80 px down.
+    const follows = Math.abs(dx + 120) <= 12 && Math.abs(dy - 80) <= 12;
+    return {
+      ok: follows && grown,
+      detail: `${grown ? "map grew" : "map did NOT grow"}; finger moved -120, +80 px, the pin ${dx}, ${dy > 0 ? "+" : ""}${dy} px`,
+    };
+  },
+});
+
 const results = [];
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;

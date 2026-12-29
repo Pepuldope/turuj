@@ -7,6 +7,7 @@ import type { GeoJSONSource, Map as MlMap, MapMouseEvent, SymbolLayerSpecificati
 import { PathPlanner, type PathData, type Walk } from "@/lib/customRoute";
 import { MAP_STYLE_URL, MARKING_COLOR, mapPixelRatio } from "@/lib/mapLayers";
 import { keepMapSharp } from "@/lib/mapSharp";
+import { keepGesturesOnResize } from "@/lib/mapGestures";
 import { mapLocale } from "@/lib/mapLocale";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
@@ -476,6 +477,8 @@ export function CustomRoute({
         fitBoundsOptions: { padding: 16 },
       });
       keepMapSharp(m);
+      // A finger on the map keeps moving it when the box takes its new size (Peter, 29 Dec 2026).
+      keepGesturesOnResize(m);
       // The credits button opens by itself on a wide map; keep it a small "i" until tapped (Peter, 26 Dec 2026).
       const shut = () => boxRef.current?.querySelectorAll(".maplibregl-ctrl-attrib").forEach((e) => {
         e.classList.remove("maplibregl-compact-show");
