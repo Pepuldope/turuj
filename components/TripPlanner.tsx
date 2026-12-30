@@ -110,9 +110,10 @@ interface Props extends ShareInfo {
 }
 
 /** One of the page's three cards, set off from the darker page so each step reads on its own. */
-// More air on a phone (Peter, 29 Nov 2026: "too much at once"; variant 2 of the spacing comparison). The wide screen keeps its spacing.
+// More air on a phone (Peter, 29 Nov 2026: "too much at once"; variant 2 of the spacing comparison), a notch less since
+// 29 Dec 2026 ("a tiny bit too large"). The wide screen keeps its spacing.
 const part =
-  "flex flex-col gap-[22px] rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-card)] lg:gap-4 lg:p-4";
+  "flex flex-col gap-[18px] rounded-[var(--radius-card)] border border-[var(--card-edge)] bg-[var(--card-bg)] p-[18px] shadow-[var(--shadow-card)] lg:gap-4 lg:p-4";
 
 
 /**
@@ -591,7 +592,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   const dayLine = date ? (date === today || (today && date === addDaysIso(today, 1)) ? `${dayWord} · ${shortDate(date, lang)}` : dayWord) : dayWord;
 
   return (
-    <div data-plan-root className="flex flex-col gap-5">
+    <div data-plan-root className="flex flex-col gap-4">
       {starter}
       {/* The trip's facts: what it is, how others found it, a shorter way and closures. The choices are in the plan card below. */}
       <section data-plan-intro aria-label={t("Plán výletu")} className={part}>

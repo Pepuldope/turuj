@@ -33,7 +33,7 @@ export function PlanStarter({
   const lang = useLang();
   const several = routes.length > 1;
   return (
-    <section data-plan-starter aria-label={t("Naplánujte si výlet")} className={side ? "hidden flex-col gap-3" : "flex flex-col gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-[18px] shadow-[var(--shadow-float)] lg:p-5"}>
+    <section data-plan-starter aria-label={t("Naplánujte si výlet")} className={side ? "hidden flex-col gap-3" : "flex flex-col gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-float)] lg:p-5"}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2 className="font-display text-[1.35rem] leading-tight font-bold">{several ? t("Vyberte si trasu") : t("Naplánujte si výlet")}</h2>
@@ -51,7 +51,7 @@ export function PlanStarter({
       </div>
       {several ? (
         // Each route its own soft rounded row (light redesign, 28 Dec), the picked one tinted blue by RouteRows.
-        <ul className="flex flex-col gap-2 [&>li]:overflow-hidden [&>li]:rounded-[14px] [&>li]:bg-[var(--background)]">
+        <ul className="flex flex-col gap-1.5 [&>li]:overflow-hidden [&>li]:rounded-[14px] [&>li]:bg-[var(--background)]">
           <RouteRows routes={routes} at={at} walks={walks} />
         </ul>
       ) : (

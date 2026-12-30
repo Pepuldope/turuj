@@ -42,7 +42,7 @@ export function KnownTripsStrip({ items, month, hasStart, transit }: { items: re
       <h2 id="zname-vylety" className="font-display px-4 text-[19px] leading-tight font-bold">
         {knownTitle(month, lang)}
       </h2>
-      <ul className="flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pt-1 pb-4 [scrollbar-width:none]">
+      <ul className="flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pt-1 pb-3 [scrollbar-width:none]">
         {picks.map(({ item }) => (
           <KnownCard key={item.detail.trail.slug} item={item} transit={transit} />
         ))}
@@ -67,7 +67,7 @@ function KnownCard({ item, transit }: { item: TripCardItem; transit: boolean }) 
         href={`/trasa/${trail.slug}`}
         className="flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-[var(--card-bg)] shadow-[var(--shadow-float)] transition-transform duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
       >
-        <span aria-hidden className="relative block h-[124px] shrink-0 overflow-hidden" style={{ background: colour }}>
+        <span aria-hidden className="relative block h-[112px] shrink-0 overflow-hidden" style={{ background: colour }}>
           {thumb ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={thumb} {...thumbSrcSet(thumb)} sizes="220px" style={{ objectPosition: photoFocus(thumb) }} alt="" loading="lazy" decoding="async" crossOrigin="anonymous" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
@@ -81,7 +81,7 @@ function KnownCard({ item, transit }: { item: TripCardItem; transit: boolean }) 
             dangerouslySetInnerHTML={{ __html: kindSvg(goal, 15) }}
           />
         </span>
-        <span className="flex flex-1 flex-col gap-1 p-3">
+        <span className="flex flex-1 flex-col gap-0.5 px-3 pt-2.5 pb-3">
           <span className="line-clamp-2 text-[16px] leading-snug font-bold">{trail.name}</span>
           <span className="font-data flex flex-wrap items-center gap-x-3 text-[13px] font-semibold text-[var(--muted)]">
             {item.driveMin !== null && (
