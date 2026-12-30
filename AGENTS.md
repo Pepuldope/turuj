@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -40,3 +40,11 @@ Outside review A38 (6 Dec 2026). Each rule names the test or check that holds it
 - Show visual changes to Peter as a clickable prototype before building them.
 - Peter's past complaints (23 Dec 2026): before showing a preview, read the "Regression check" and "Device check" tables in the Preview run summary and fix every red row (the device check tries every page on phones, the iPhone app, foldables, iPads both ways round, laptops and monitors: `scripts/devices.mjs`; all three checks run against a local copy on the GitHub machine, never against workers.dev or turuj.sk, which share one free 100k Workers requests a day); then go through `docs/taste-checklist.md`. A new clear bug from Peter gets a check in `scripts/regression-check.mjs` + a row in `docs/regressions.md` in the same PR as its fix. Newest comment wins: retire old rows, don't bend them.
 - Failure emails (16 Dec 2026): never add a workflow file for a one-off check: use `.github/workflows/probe.yml` (always ends green, result in its summary). A "Weekly trip data" run on your branch also ends green when a check fails: look for "BRANCH REBUILD FAILED" in its summary before trusting it. Every failed run emails Peter (threads act as him), so a failure must mean something real broke. `.githooks/pre-push` runs lint, type check and tests before every push that touches code (switched on by `.claude/settings.json`); never push with `--no-verify` to get round a red check.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
