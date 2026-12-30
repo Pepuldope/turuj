@@ -1927,4 +1927,14 @@ export const EN: Record<string, string> = {
   "všetko vypnuté": "all off",
   "Ste na štarte?": "Are you at the start?",
   "V čase odchodu, ťuknutím začnete záznam": "At your leaving time; one tap starts recording",
+  // Moje výlety buttons, option A (Peter 30 Dec 2026)
+  "Zobraziť plán": "Show plan",
+  "Presunúť na iný deň": "Move to another day",
+  "Zrušiť tento plán? Výlet zmizne z Moje výlety aj s pripomienkou.": "Cancel this plan? The trip leaves My trips, and its reminder goes too.",
+  "Áno, zrušiť plán": "Yes, cancel plan",
+  "Nie, nechať": "No, keep it",
+  "Ďalšie možnosti": "More options",
+  "Odstrániť záznam": "Delete recording",
+  "Áno, odstrániť": "Yes, delete",
+  "Upraviť: {name}": "Edit: {name}",
 };
