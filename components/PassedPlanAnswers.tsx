@@ -108,7 +108,7 @@ export function PassedPlanAnswers({ trip, from, here = false, onWent }: { trip: 
  * browser). The picked day shows its closure state from the rules saved with the plan, never "open". Moving keeps the
  * time, start and stops, and takes the evening reminder along (lib/movePlan.ts).
  */
-function MoveSheet({ trip, from, onClose }: { trip: SavedTrip; from: AnswerFrom; onClose: () => void }) {
+export function MoveSheet({ trip, from, onClose }: { trip: SavedTrip; from: AnswerFrom; onClose: () => void }) {
   const t = useT();
   const lang = useLang();
   const { today } = useTripSettings();

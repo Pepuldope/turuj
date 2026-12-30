@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { UiIcon } from "@/components/UiIcon";
+import { PILL, ROUND } from "@/components/ActionMenu";
 import { LangLink, useT } from "@/lib/i18n";
 import { formatDuration } from "@/lib/format";
 import { customColourAt, readSaved, removeSaved, setActiveCustom, useSavedText } from "@/lib/customSaved";
@@ -34,17 +35,17 @@ export function SavedCustomRoutes() {
         <h2 id="vlastne-trasy" className="text-lg font-extrabold">{t("Vlastné trasy")}</h2>
         <p className="text-[13.5px] text-[var(--muted)]">{t("Trasy, ktoré ste si nakreslili na mape. Ešte to nie sú výlety: deň s trasou naplánujete, keď na ňu ťuknete.")}</p>
       </div>
-      <ul className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card-bg)]">
+      <ul className="flex flex-col gap-2.5">
         {saved.map(({ e, i }) => {
           const label = e.names?.length ? t("Body: {names}", { names: e.names.slice(0, 3).join(" → ") }) : t("Vaša trasa");
           // Routes saved before placeName existed show their trip's address, capitalised.
           const place = e.placeName ?? e.place.charAt(0).toUpperCase() + e.place.slice(1).replace(/-/g, " ");
           return (
-            <li key={`${i}-${e.place}`} className="flex items-stretch border-b border-[var(--border)] last:border-b-0">
+            <li key={`${i}-${e.place}`} className="flex items-center gap-2 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] py-2 pr-2.5 shadow-[var(--shadow-float)]">
               <LangLink
                 href={`/trasa/${e.place}#krok-2`}
                 onClick={() => setActiveCustom(e.place, i)}
-                className="flex min-h-14 min-w-0 flex-1 items-center gap-3 px-3 py-2 select-none hover:bg-[var(--segment-bg)]"
+                className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-l-[20px] py-1 pl-3.5 select-none"
               >
                 <span aria-hidden className="h-3.5 w-3.5 shrink-0 rounded-full border-[3.5px] bg-[var(--card-bg)]" style={{ borderColor: customColourAt(i) }} />
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -54,18 +55,16 @@ export function SavedCustomRoutes() {
                   </span>
                 </span>
               </LangLink>
-              <LangLink
-                href={`/trasa/${e.place}/vlastna?r=${i}`}
-                className="grid w-[72px] shrink-0 place-items-center border-l border-[var(--border)] text-[13px] font-bold text-[#7b3fb0] hover:bg-[var(--segment-bg)]"
-              >
-                {t("Upraviť")}
+              {/* Edit and delete as round pills (Peter 30 Dec 2026, option A); the bin asks with a red "Zmazať" first. */}
+              <LangLink href={`/trasa/${e.place}/vlastna?r=${i}`} aria-label={t("Upraviť: {name}", { name: label })} className={ROUND}>
+                <UiIcon name="pencil" size={18} />
               </LangLink>
               <button
                 type="button"
                 onClick={() => (asking === i ? (removeSaved(i), setAsking(null)) : setAsking(i))}
                 onBlur={() => setAsking((a) => (a === i ? null : a))}
                 aria-label={asking === i ? t("Naozaj zmazať: {name}", { name: label }) : t("Zmazať trasu: {name}", { name: label })}
-                className={`grid shrink-0 cursor-pointer place-items-center border-l border-[var(--border)] text-[13px] font-bold ${asking === i ? "w-[84px] bg-[#b3261e] text-white" : "w-12 text-[var(--muted)] hover:bg-[var(--segment-bg)] hover:text-[var(--foreground)]"}`}
+                className={asking === i ? `${PILL} shrink-0 bg-[var(--danger)] text-[var(--card-bg)]` : ROUND}
               >
                 {asking === i ? t("Zmazať") : <UiIcon name="trash" size={18} />}
               </button>
