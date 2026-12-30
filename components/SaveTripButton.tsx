@@ -386,7 +386,10 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   const placeThumb = useThumb(saved?.place ?? saved?.slug ?? "");
   const photo = thumb ?? placeThumb;
   // The short dark note at the bottom after a save (Peter liked it in design A, 30 Dec 2026): says once where Moje
-  // výlety is, then goes; it never takes you there.
+  // výlety is, then goes; it never takes you there. It sits over the "Viac nižšie" pill, and on a computer it is a
+  // little bigger (Peter 30 Dec 2026: bigger, then 20:15 not as big as the full column).
+  // Centred with `left`, never a translate: the slide-in animation (.pres-bar) owns `translate`, and a translate here
+  // made it fly in from the middle of the screen (Peter 30 Dec 2026 20:59).
   const [note, setNote] = useState(false);
   const notePresence = usePresence(note, 220);
   useEffect(() => {
@@ -623,15 +626,15 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
           <div
             role="status"
             data-state={notePresence.state}
-            className="pres pres-bar fixed inset-x-3 bottom-[calc(96px+env(safe-area-inset-bottom))] z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-[#14233b] px-3.5 py-3 text-white shadow-[var(--shadow-float)] lg:right-auto lg:left-[calc(var(--plan-col-w,420px)/2)] lg:w-[min(400px,calc(var(--plan-col-w,420px)-24px))] lg:-translate-x-1/2"
+            className="pres pres-bar fixed inset-x-3 bottom-[calc(68px+env(safe-area-inset-bottom))] z-[60] mx-auto flex min-h-[60px] max-w-md items-center gap-3 rounded-2xl bg-[#14233b] px-3.5 py-3 text-white shadow-[var(--shadow-float)] lg:right-auto lg:left-[max(12px,calc((var(--plan-col-w,420px)-430px)/2))] lg:mx-0 lg:min-h-[64px] lg:w-[min(430px,calc(var(--plan-col-w,420px)-24px))] lg:max-w-none lg:px-4"
           >
-            <span aria-hidden className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#2e9e57]">
-              <UiIcon name="check" size={17} />
+            <span aria-hidden className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#2e9e57] lg:h-[34px] lg:w-[34px]">
+              <UiIcon name="check" size={17} className="lg:h-[19px] lg:w-[19px]" />
             </span>
             <span className="min-w-0 flex-1 leading-tight">
-              <b className="block text-[15px]">{t("Uložené v Mojich výletoch")}</b>
+              <b className="block text-[15px] lg:text-[16px]">{t("Uložené v Mojich výletoch")}</b>
               <span className="block text-[13px] text-[#c9d6e6] lg:hidden">{t("Nájdete ho v spodnej lište na úvode.")}</span>
-              <span className="hidden text-[13px] text-[#c9d6e6] lg:block">{t("Nájdete ho hore pod Moje výlety.")}</span>
+              <span className="hidden text-[13.5px] text-[#c9d6e6] lg:block">{t("Nájdete ho hore pod Moje výlety.")}</span>
             </span>
           </div>,
           document.body
