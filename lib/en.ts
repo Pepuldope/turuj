@@ -1927,4 +1927,12 @@ export const EN: Record<string, string> = {
   "všetko vypnuté": "all off",
   "Ste na štarte?": "Are you at the start?",
   "V čase odchodu, ťuknutím začnete záznam": "At your leaving time; one tap starts recording",
+  "Otvoriť Moje výlety": "Open My trips",
+  "Plánujete víkend?": "Planning the weekend?",
+  "Uložte si výlet a nájdete ho tu, s časom odchodu aj mapou bez signálu.": "Save a trip and you'll find it here, with the time to leave and a map that works without signal.",
+  "{n} ďalší": "{n} more",
+  "{n} ďalšie": "{n} more",
+  "{n} ďalších": "{n} more",
+  "Objaviť": "Explore",
+  "Hlavné menu": "Main menu",
 };

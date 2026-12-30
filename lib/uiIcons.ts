@@ -64,6 +64,8 @@ export const UI_ICON = {
   camera: '<path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/>',
   facebook: '<path d="M14 21v-8h2.8l.5-3.2H14V7.9c0-.9.4-1.6 1.7-1.6h1.7V3.5A20 20 0 0 0 15 3.3c-2.5 0-4.1 1.5-4.1 4.2v2.3H8.2V13h2.7v8z" fill="currentColor"/>',
   instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/>',
+  // The bottom bar's "Objaviť" tab (C318, 30 Dec 2026).
+  compass: '<circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.6 8.4 13.6 13.6 8.4 15.6 10.4 10.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
 } as const;
 
 export type UiIconName = keyof typeof UI_ICON;
