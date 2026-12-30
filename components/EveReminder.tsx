@@ -47,6 +47,7 @@ export function EveReminder({
   rows = false,
   noLater = false,
   planSaved,
+  step = false,
 }: {
   trip: SavedTrip;
   plan: DayPlan | null;
@@ -68,6 +69,8 @@ export function EveReminder({
    * from them (outside review, Dec 2026: trying another time rewrote the reminder of the saved plan).
    */
   planSaved?: boolean;
+  /** Question 1 of the window after saving (round 4, Peter 30 Dec 2026): the question with two side-by-side buttons; onAsked moves on. */
+  step?: boolean;
 }) {
   const t = useT();
   const lang = useLang();
@@ -80,6 +83,7 @@ export function EveReminder({
   const time = `${hour}:00`;
   const [test, setTest] = useState<string | null>(null);
   const [detail, setDetail] = useState("");
+  const [calendarOpen, setCalendarOpen] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -320,6 +324,54 @@ export function EveReminder({
 
   // The question in the green box right after saving (Peter, 18 Nov). Where Túruj can send the reminder: one big
   // button; where it can't (an iPhone outside the installed app, a day too near or too far): the calendar instead.
+  if (ask && step) {
+    const btn = "min-h-[52px] rounded-[14px] px-3 text-[16px] font-extrabold disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+    const soft = `${btn} bg-[var(--segment-bg)] text-[var(--foreground)]`;
+    const main = `${btn} bg-[var(--accent)] text-[var(--accent-contrast)]`;
+    const remind = showSwitch && !on;
+    const title = on ? t("Pripomienka je zapnutá") : remind ? t("Pripomenúť večer pred?") : t("Pripomenúť výlet z kalendára?");
+    const text = on || remind ? aboutText : offReason ?? (can === "iphone-browser" ? t("Na iPhone príde pripomienka z kalendára. Upozornenia od Túruja fungujú po pridaní na plochu.") : null);
+    return (
+      <div className="flex flex-col gap-3.5">
+        <div className="flex items-start gap-3">
+          <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+            <UiIcon name={remind || on ? "bell" : "cal"} size={22} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="font-display block text-[20px] leading-tight font-bold">{title}</span>
+            {text && <span className="mt-0.5 block text-[14.5px] leading-snug text-[var(--muted)]">{text}</span>}
+          </span>
+        </div>
+        {warning && <p className="flex items-start gap-1.5 text-[13px] text-[var(--warn)]"><UiIcon name="warn" size={14} className="mt-px" /><span>{warning}</span></p>}
+        {remind ? (
+          <div className="grid grid-cols-2 gap-2.5">
+            <button type="button" onClick={onAsked} className={soft}>
+              {t("Teraz nie")}
+            </button>
+            <button type="button" disabled={state === "busy"} onClick={() => void toggle().then((ok) => ok && onAsked?.())} className={main}>
+              {t("Pripomenúť")}
+            </button>
+          </div>
+        ) : (
+          <button type="button" onClick={onAsked} className={main}>
+            {t("Ďalej")}
+          </button>
+        )}
+        {remind || on ? (
+          calendarOpen ? (
+            calendarButtons
+          ) : (
+            <button type="button" onClick={() => setCalendarOpen(true)} className="min-h-10 self-center px-3 text-sm font-bold text-[var(--accent)]">
+              {t("Radšej si to dám do kalendára")}
+            </button>
+          )
+        ) : (
+          calendarButtons
+        )}
+      </div>
+    );
+  }
+
   if (ask) {
     const later = noLater ? null : (
       <button type="button" onClick={onAsked} className="min-h-10 px-2 text-sm underline">

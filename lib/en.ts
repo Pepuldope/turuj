@@ -1935,4 +1935,12 @@ export const EN: Record<string, string> = {
   "{n} ďalších": "{n} more",
   "Objaviť": "Explore",
   "Hlavné menu": "Main menu",
+  "Pripomenúť večer pred?": "Remind you the evening before?",
+  "Pripomenúť": "Remind me",
+  "Pripomienka je zapnutá": "The reminder is on",
+  "Radšej si to dám do kalendára": "I'd rather add it to my calendar",
+  "Otázka {n} z {all}": "Question {n} of {all}",
+  "Nájdete ho v spodnej lište na úvode.": "You'll find it in the bar at the bottom of the home page.",
+  "Nájdete ho hore pod Moje výlety.": "You'll find it at the top under My trips.",
+  "Ďalej": "Next",
 };

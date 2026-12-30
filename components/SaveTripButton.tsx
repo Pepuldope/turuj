@@ -27,6 +27,9 @@ import { ShareButton } from "@/components/ShareButton";
 import { activeClosures } from "@/lib/closures";
 import { ClosureGuard } from "@/components/ClosureGuard";
 import { HeardFrom } from "@/components/HeardFrom";
+import { thumbSrcSet, useThumb } from "@/components/TripCard";
+import { photoFocus } from "@/lib/photoFocus";
+import { usePresence } from "@/lib/usePresence";
 import { EveReminder } from "@/components/EveReminder";
 import type { ShareInfo } from "@/components/ShareButton";
 import type { TripWeather } from "@/components/WeatherBlock";
@@ -372,8 +375,31 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   // Once up, the sheet stays until "Hotovo" or a tap beside it (Peter, 22 Dec 2026: answering the reminder must not
   // close it before the feedback question), so it remembers what it opened with.
   const wantSheet = paged && !!saved && status !== "saving" && (askEve || askHeard);
-  const [held, setHeld] = useState<{ eve: boolean } | null>(null);
-  if (wantSheet && !held) setHeld({ eve: askEve });
+  const [held, setHeld] = useState<{ eve: boolean; heard: boolean } | null>(null);
+  if (wantSheet && !held) setHeld({ eve: askEve, heard: askHeard });
+  // Round 4 (Peter 30 Dec 2026): one question at a time, the reminder first, then "Ako ste sa o Túruj dozvedeli?";
+  // the window closes after the last answer and the page stays on Váš deň.
+  const stepNow: "eve" | "heard" | null = held?.eve && askEve ? "eve" : held?.heard && askHeard ? "heard" : null;
+  const steps = held ? Number(held.eve) + Number(held.heard) : 0;
+  const stepNo = stepNow === "heard" && held?.eve ? 1 : 0;
+  const thumb = useThumb(saved?.slug ?? "");
+  const placeThumb = useThumb(saved?.place ?? saved?.slug ?? "");
+  const photo = thumb ?? placeThumb;
+  // The short dark note at the bottom after a save (Peter liked it in design A, 30 Dec 2026): says once where Moje
+  // výlety is, then goes; it never takes you there.
+  const [note, setNote] = useState(false);
+  const notePresence = usePresence(note, 220);
+  useEffect(() => {
+    if (!note) return;
+    const id = setTimeout(() => setNote(false), 4500);
+    return () => clearTimeout(id);
+  }, [note]);
+  const lastStatus = useRef(status);
+  useEffect(() => {
+    const was = lastStatus.current;
+    lastStatus.current = status;
+    if (was === "saving" && status !== "saving" && saved && paged && !saving.autoSaved && !wantSheet) setNote(true);
+  }, [status, saved, paged, saving.autoSaved, wantSheet]);
   const sheet = held !== null && !!saved;
   // Closing slides the sheet down (a box on a computer shrinks away) and fades the backdrop before it goes, like the
   // other sheets (Peter 26 Dec 2026: this one popped in and out).
@@ -384,6 +410,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
     if (closing) return;
     saving.doneAskEve();
     saving.doneAskHeard();
+    setNote(true);
     if (reducedMotion()) return setHeld(null);
     setClosing(true);
     closeTimer.current = setTimeout(() => {
@@ -398,6 +425,9 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   useEffect(() => {
     closeRef.current = closeSheet;
   });
+  useEffect(() => {
+    if (sheet && !closing && stepNow === null) closeRef.current();
+  }, [sheet, closing, stepNow]);
   useEffect(() => {
     if (!sheet) return;
     const back = document.activeElement as HTMLElement | null;
@@ -547,29 +577,62 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
             <div ref={panel} tabIndex={-1} data-state={closing ? "closed" : "open"} className="pres pres-sheet-box relative flex max-h-[85vh] flex-col gap-3 overflow-y-auto rounded-t-[22px] outline-none border-t border-[var(--border)] bg-[var(--card-bg)] px-4 pt-2.5 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)] lg:w-[480px] lg:rounded-[22px] lg:border lg:p-5">
               {/* A computer gets a box in the middle (since 23 Dec 2026 its plan is the phone's pages too): no grab bar there. */}
               <span aria-hidden="true" className="h-1.5 w-10 self-center rounded-full bg-[var(--border)] lg:hidden" />
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">
-                  <UiIcon name="check" size={20} />
+              {/* The trip's photo with what was saved (round 4, Peter 30 Dec 2026: P3's one question at a time with P1's photo). */}
+              <div className="relative h-[140px] shrink-0 overflow-hidden rounded-2xl bg-[var(--accent)] text-white">
+                {photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={photo} {...thumbSrcSet(photo)} sizes="480px" style={{ objectPosition: photoFocus(photo) }} alt="" crossOrigin="anonymous" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+                ) : (
+                  <UiIcon name="peak" size={72} className="absolute top-3 right-3 opacity-25" />
+                )}
+                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_25%,rgba(10,20,35,.82)_100%)]" />
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-white py-1 pr-2.5 pl-1.5 text-[13.5px] font-extrabold text-[var(--ok)]">
+                  <UiIcon name="check" size={16} />
+                  {saving.autoSaved ? t("Zmena uložená") : t("Uložené")}
                 </span>
-                <div className="min-w-0 flex-1 leading-tight">
-                  <p id="saved-sheet-title" className="text-lg font-bold">
-                    {t("Uložené v Mojich výletoch")}
-                  </p>
-                  <p className="text-[14px] text-[var(--muted)]">
+                {steps > 1 && (
+                  <span className="absolute top-[18px] right-3 flex gap-1.5" aria-label={t("Otázka {n} z {all}", { n: stepNo + 1, all: steps })}>
+                    {[0, 1].map((k) => (
+                      <span key={k} className={`h-[7px] rounded-full transition-all motion-reduce:transition-none ${k === stepNo ? "w-[18px] bg-white" : "w-[7px] bg-white/55"}`} />
+                    ))}
+                  </span>
+                )}
+                <span className="absolute inset-x-3.5 bottom-3 leading-tight">
+                  <strong id="saved-sheet-title" className="font-display block truncate text-[22px]">{saved.name}</strong>
+                  <span className="block text-[14px]">
                     {day ? `${day.word} ${day.date}` : shortDate(saved.date, lang)} · {t(saved.driveMin !== null ? "vyraziť o" : "začať o")} {saved.time}
-                  </p>
-                </div>
+                  </span>
+                </span>
               </div>
-              {held.eve && (
-                <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
-                  <EveReminder planSaved={!saving.unsaved} ask noLater trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
-                </div>
+              {stepNow === "eve" && (
+                <EveReminder planSaved={!saving.unsaved} ask step trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} onAsked={saving.doneAskEve} />
               )}
-              {askHeard && <HeardFrom onDone={saving.doneAskHeard} />}
-              <button type="button" onClick={closeSheet} className={primary}>
-                {t("Hotovo")}
-              </button>
+              {stepNow === "heard" && (
+                <>
+                  <p className="font-display px-0.5 text-[20px] leading-tight font-bold">{t("Ako ste sa o Túruj dozvedeli?")}</p>
+                  <HeardFrom tiles onDone={saving.doneAskHeard} />
+                </>
+              )}
             </div>
+          </div>,
+          document.body
+        )}
+
+      {notePresence.mounted &&
+        createPortal(
+          <div
+            role="status"
+            data-state={notePresence.state}
+            className="pres pres-bar fixed inset-x-3 bottom-[calc(96px+env(safe-area-inset-bottom))] z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-[#14233b] px-3.5 py-3 text-white shadow-[var(--shadow-float)] lg:right-auto lg:left-[calc(var(--plan-col-w,420px)/2)] lg:w-[min(400px,calc(var(--plan-col-w,420px)-24px))] lg:-translate-x-1/2"
+          >
+            <span aria-hidden className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#2e9e57]">
+              <UiIcon name="check" size={17} />
+            </span>
+            <span className="min-w-0 flex-1 leading-tight">
+              <b className="block text-[15px]">{t("Uložené v Mojich výletoch")}</b>
+              <span className="block text-[13px] text-[#c9d6e6] lg:hidden">{t("Nájdete ho v spodnej lište na úvode.")}</span>
+              <span className="hidden text-[13px] text-[#c9d6e6] lg:block">{t("Nájdete ho hore pod Moje výlety.")}</span>
+            </span>
           </div>,
           document.body
         )}
