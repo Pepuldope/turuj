@@ -1,5 +1,6 @@
 "use client";
 
+import { useHideTabBar } from "@/lib/tabBar";
 import { useModalFocus } from "@/lib/dialogFocus";
 import { UiIcon } from "@/components/UiIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -100,6 +101,8 @@ type Status = "loading" | "locating" | "on" | "denied" | "unavailable" | "nodata
  * locked, so opening it again simply takes a new fix and goes on from the last spot.
  */
 export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => void }) {
+  // The phone's bottom bar steps aside for the trail screen (C318).
+  useHideTabBar(true);
   const t = useT();
   // Switched off on the Upozornenia page: the trail screen offers no reminders (Peter 28 Dec 2026).
   const walkOn = useWalkReminders();

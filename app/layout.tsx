@@ -12,6 +12,7 @@ import { UserLocationProvider } from "@/lib/userLocation";
 import { TripSettingsProvider } from "@/lib/tripSettings";
 import { Analytics } from "@/components/Analytics";
 import { VisitBeacon } from "@/components/VisitBeacon";
+import { TabBar } from "@/components/TabBar";
 import { TopBar } from "@/components/TopBar";
 import { SkipToTrips } from "@/components/SkipToTrips";
 import { LangProvider } from "@/lib/i18n";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <SkipToTrips />
               <TopBar />
               {children}
+              <TabBar />
             </TripSettingsProvider>
           </UserLocationProvider>
         </LangProvider>

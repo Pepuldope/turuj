@@ -34,6 +34,7 @@ import { SeasonScene } from "@/components/SeasonScene";
 import { PullSky, SunPull } from "@/components/SunPull";
 import { UiIcon } from "@/components/UiIcon";
 import { AppBar } from "@/components/AppBar";
+import { useHideTabBar } from "@/lib/tabBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { track, trackListEmpty } from "@/lib/analytics";
@@ -1337,6 +1338,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
 
         <SiteFooter />
         <AppBar hidden={isDesktop || fullMap || !!sheet} />
+        <HideBar hide={fullMap || !!sheet} />
       </div>
 
       {isDesktop && <div className="sticky top-0 h-dvh flex-1 border-l border-[var(--border)]">{map}</div>}
@@ -1645,4 +1647,10 @@ function revealPicked(ref: { current: HTMLElement | null }) {
     else stop();
   };
   setTimeout(() => check(4), 500);
+}
+
+/** The phone's bottom bar steps aside while the map fills the screen or a trip preview sheet is open (C318). */
+function HideBar({ hide }: { hide: boolean }) {
+  useHideTabBar(hide);
+  return null;
 }
