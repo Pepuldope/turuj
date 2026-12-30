@@ -1943,4 +1943,14 @@ export const EN: Record<string, string> = {
   "Nájdete ho v spodnej lište na úvode.": "You'll find it in the bar at the bottom of the home page.",
   "Nájdete ho hore pod Moje výlety.": "You'll find it at the top under My trips.",
   "Ďalej": "Next",
+  // Moje výlety buttons, option A (Peter 30 Dec 2026)
+  "Zobraziť plán": "Show plan",
+  "Presunúť na iný deň": "Move to another day",
+  "Zrušiť tento plán? Výlet zmizne z Moje výlety aj s pripomienkou.": "Cancel this plan? The trip leaves My trips, and its reminder goes too.",
+  "Áno, zrušiť plán": "Yes, cancel plan",
+  "Nie, nechať": "No, keep it",
+  "Ďalšie možnosti": "More options",
+  "Odstrániť záznam": "Delete recording",
+  "Áno, odstrániť": "Yes, delete",
+  "Upraviť: {name}": "Edit: {name}",
 };

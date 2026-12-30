@@ -865,6 +865,38 @@ CHECKS.push({
   },
 });
 
+// R33 (Peter, 30 Dec 2026): Moje výlety buttons were "very bad and not really visually or functionally sound": up to
+// five buttons a card, and "Odstrániť" took a plan away in one tap. Option A: one main button, share and "⋯"; a
+// future plan has no "Začať výlet"; "Zrušiť plán" in the "⋯" window asks first.
+CHECKS.push({
+  id: "R33",
+  said: "30 Dec 2026: Moje výlety cards had up to five same-weight buttons and deleted a plan in one tap.",
+  title: "Moje výlety: a future plan shows at most 3 buttons, no \"Začať výlet\", and cancelling asks first",
+  async run() {
+    const trip = { slug: "test-sitno", name: "Sitno", date: "2027-06-12", time: "8:00", driveMin: 60, hikeMin: 180, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2026-12-30T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    const card = page.locator("[data-plan-card]").first();
+    // The sun dial's own play button is part of the drawing, not an action.
+    const labels = await card.locator("button").evaluateAll((bs) => bs.filter((b) => b.getClientRects().length).map((b) => b.getAttribute("aria-label") || b.textContent.trim()).filter((l) => !/^Prehrať/.test(l)));
+    if (labels.length > 3) bad.push(`${labels.length} buttons: ${labels.join(", ")}`);
+    if (labels.some((l) => /Začať výlet/.test(l))) bad.push("future plan offers Začať výlet");
+    const more = card.locator('button[aria-label="Ďalšie možnosti"]');
+    if (!(await more.count())) bad.push("no ⋯ button");
+    else {
+      await more.click();
+      await page.getByRole("button", { name: "Zrušiť plán" }).click();
+      await page.waitForTimeout(400);
+      const still = await page.locator("[data-plan-card]").count();
+      if (!still) bad.push("one tap on Zrušiť plán removed the plan without asking");
+      if (!(await page.getByRole("button", { name: "Áno, zrušiť plán" }).count())) bad.push("no \"Áno, zrušiť plán\" question");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `buttons: ${labels.join(", ")}; cancel asks first` };
+  },
+});
+
 const results = [];
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
