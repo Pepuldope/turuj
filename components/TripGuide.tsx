@@ -104,7 +104,7 @@ export function GuideCard({ guide: g, name, kind }: { guide: PlaceGuide; name: s
             </a>
           </span>
         ))}
-        {" · "}údaje o trase © prispievatelia OpenStreetMap. Uzávery a poplatky na dnešný deň sú v políčkach nižšie.
+        {" · "}údaje o trase © prispievatelia OpenStreetMap. Uzávery a poplatky sú v políčkach nižšie.
       </p>
     </article>
   );

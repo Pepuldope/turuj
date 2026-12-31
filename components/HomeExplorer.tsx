@@ -5,7 +5,7 @@ import { startTransition, useCallback, useDeferredValue, useEffect, useId, useLa
 import type { Difficulty, LatLng, TrailDetail } from "@/lib/types";
 import { driveDestination, longerFit, nearestStop, realMatchesFirst, primaryTrailhead, routeWalk, sunLocation, trailDetailFrom } from "@/lib/data";
 import { formatKm, pickWalk, walkMinutes } from "@/lib/walkFacts";
-import { activeClosures } from "@/lib/closures";
+import { activeClosures, closedLine } from "@/lib/closures";
 import { hikeMinutes } from "@/lib/dayPlan";
 import { addDaysIso, dayFit, dayInSentence, isoDate } from "@/lib/days";
 import { TOWN_EXACT_KM, quickDriveMin, transitMinutes } from "@/lib/drive";
@@ -45,6 +45,7 @@ import { suggestTowns } from "@/lib/townSuggest";
 import { decimal, regionIn } from "@/lib/lang";
 import { StartChip } from "@/components/StartChip";
 import { NextPlanStrip } from "@/components/NextPlanStrip";
+import { showSettledHome } from "@/lib/homeSettle";
 import { AllTripsLink, KnownTripsStrip } from "@/components/KnownTripsStrip";
 import { useVisitedTrips } from "@/lib/visits";
 import { TownButton } from "@/components/TownButton";
@@ -156,18 +157,24 @@ function loadAllTrails(): Promise<TrailDetail[] | null> {
 }
 
 /** Every trip from public/data/trips/list.json (via its packed copy), best known first; `initial` until it has loaded. */
-function useAllTrails(initial: TrailDetail[]): TrailDetail[] {
+function useAllTrails(initial: TrailDetail[]): { trails: TrailDetail[]; done: boolean } {
   const [all, setAll] = useState<TrailDetail[] | null>(allTrailsDone);
+  // The fetch has answered (or failed): the list won't change by itself any more.
+  const [done, setDone] = useState(allTrailsDone !== null);
   useEffect(() => {
     if (allTrailsDone) return;
     let cancelled = false;
     // Offline: the trips rendered with the page are still there.
-    loadAllTrails().then((trips) => !cancelled && trips && setAll(trips));
+    loadAllTrails().then((trips) => {
+      if (cancelled) return;
+      if (trips) setAll(trips);
+      setDone(true);
+    });
     return () => {
       cancelled = true;
     };
   }, []);
-  return all ?? initial;
+  return { trails: all ?? initial, done };
 }
 
 /** A start this far from its table town gets the real drives from /api/drives (a town button sits on the town). */
@@ -256,7 +263,7 @@ function fitsDay(i: TripCardItem): boolean {
 }
 
 export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
-  const trails = useAllTrails(initial);
+  const { trails, done: listDone } = useAllTrails(initial);
   // Back on the list: stops added on a trip page don't follow into the next one.
   useEffect(() => clearAllStops(), []);
   // Kids are back on home as a chip (outside review A33, Peter 10 Dec 2026; C155 had taken the switch away and
@@ -279,6 +286,9 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const transit = travel === "transit";
   const { start, ready: startReady, picking, setManualStart } = useUserLocation();
+  // The lower part shows once the phone's own plans, start and full trip list are in (lib/homeSettle.ts).
+  const settled = today !== null && startReady && listDone;
+  useEffect(() => (settled ? showSettledHome() : undefined), [settled]);
   const [selected, setSelected] = useState<string | null>(null);
   // A trip found by search stands alone on the map (Peter 16 Dec 2026): the other trips come back once it is closed.
   const [searched, setSearched] = useState<string | null>(null);
@@ -448,6 +458,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
           distanceM: start && th ? haversineM(start, th.location) : null,
           fit: date && today && sun ? dayFit({ date, now, driveMin, hikeMin, location: sun }) : null,
           closed: date !== null && activeClosures(detail.closures, date).length > 0,
+          closedText: date !== null ? closedLine(detail.closures, date, today ?? date, lang) : null,
           stop: byBus ? stop : null,
           nearStop: stop,
           noStop: transit && !stop,
@@ -467,7 +478,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
     const noneFit = fitting.length === 0 && open.length > 0;
     // Places on the list only through a longer route come after every real match, late ones included.
     return { listedAll: [...realMatchesFirst([...fitting, ...late]), ...all.filter(out)], noneFit };
-  }, [trails, destinations, drives, startDrives, driveStatus, withKids, easier, goalFilter, diffFilter, timeFilter, farFilter, date, today, start, transit]);
+  }, [trails, destinations, drives, startDrives, driveStatus, withKids, easier, goalFilter, diffFilter, timeFilter, farFilter, date, today, start, transit, lang]);
 
   const bySlug = useMemo(() => new Map(listedAll.map((i) => [i.detail.trail.slug, i])), [listedAll]);
 
@@ -1188,7 +1199,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
             <span>
               {date === today
                 ? t("Dnes už za svetla nestihnete žiadny výlet. Ukazujeme všetky.")
-                : t("{Day} za svetla nestihnete žiadny výlet. Ukazujeme všetky.", { Day: dayWord.charAt(0).toUpperCase() + dayWord.slice(1) })}
+                : t("Za svetla teraz nestihnete žiadny výlet. Ukazujeme všetky.")}
             </span>
           </p>
           {date === today && (
@@ -1293,6 +1304,8 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
           </div>
         </header>
 
+        {/* Everything up to the list waits, unseen and untappable, until it stops changing (lib/homeSettle.ts). No box of its own: the layout is as without it. */}
+        <div data-home-settle className="contents">
         <div className="relative z-[1] -mx-1 -mt-14 flex flex-col gap-3">
           <NextPlanStrip />
           <StartChip />
@@ -1335,6 +1348,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
         )}
 
         {list}
+        </div>
 
         <SiteFooter />
         <AppBar hidden={isDesktop || fullMap || !!sheet} />

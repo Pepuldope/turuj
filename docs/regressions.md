@@ -53,6 +53,7 @@ script, ~~struck through~~ here) instead of bending it.
 | R32 | 29 Dec 2026: on a planning step people touch the map straight away, but the first touch only grew the map; the drag itself did nothing | Phone step 1: a finger drag that starts on the resting map grows it and moves the map with the finger (a pin follows within 12 px) |
 | R33 | 30 Dec 2026: Moje výlety cards had up to five same-weight buttons, and "Odstrániť" deleted a plan in one tap | A future plan card shows at most 3 buttons and no "Začať výlet"; "Zrušiť plán" in the "⋯" window asks "Áno, zrušiť plán" first |
 | R34 | 31 Dec 2026: taps on the phone's bottom bar got lost (read as a scroll or seemed to hit the page behind); the Účet tab only copied the top-right button | The bar has touch-action none, nothing covers it, a touch tap on Moje výlety opens it, and there is no Účet tab |
+| R35 | 31 Dec 2026 (iPhone app): opening the app again "starts on a weird page or kind of sends in a ghost input" | Phone home in the app with a saved trip and a start: visible layout shift under 0.05 in the first 5 s, and Moje výlety ends up shown |
 | S01 | 29 Nov 2026: "link", NEVER "odkaz" | No "odkaz" anywhere in site text (3 pages fixed when this was added) |
 | ~~S02~~ | AGENTS.md: no green "stihnete" verdicts on saved plans | Retired 23 Dec 2026 before it ran: "Stihnete to za svetla" is right on the live planner; the rule is only about saved plans, which a text search can't tell apart |
 | S03 | positioning rule | The site never promises a "bezpečný výlet / túra / trasa" |
@@ -62,6 +63,7 @@ script, ~~struck through~~ here) instead of bending it.
 | S07 | 22 Oct 2026: a toggle says what it does, not its state | No "Zapnuté" / "Vypnuté" labels |
 | S08 | 26 Dec 2026: "show more" on the custom routes page had no animation | Every "Zobraziť ďalšie / menej" button is the shared `ShowMore`, its rows are `Reveal`s (`lib/regressions.test.ts`) |
 | S09 | 26 Dec 2026 (animation check): FAQ answers popped open | Every `<details>` carries `details-roll` (`lib/regressions.test.ts`) |
+| S10 | 31 Dec 2026: a closed trip on home said it is closed "zajtra", as if only tomorrow mattered | Home cards name no day (no "{Day}" lines); a closed card says "Teraz uzavretý · otvára sa …", "Uzavretý do odvolania" or the from-to dates (`lib/regressions.test.ts`, `lib/closures.test.ts`) |
 | U01 | Safety rule (A38) | Every "back by" keeps 30 min before sunset: `lib/dayPlan.test.ts`, `lib/onTrail.test.ts`, `lib/tripAnswers.test.ts` |
 | U02 | Safety rule | No time that puts the walk into the dark: `lib/kedyTimeline.test.ts`, `lib/kedyWarnings.test.ts` |
 | U03 | Safety rule | Missing closure data never reads as open: `lib/closures.test.ts`, `lib/eve.test.ts` |

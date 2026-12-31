@@ -1,4 +1,5 @@
 import { MONTH_SHORT_EN, tr } from "@/lib/lang";
+import { addDaysIso } from "@/lib/days";
 import type { Lang } from "@/lib/lang";
 import type { Closure } from "@/lib/types";
 
@@ -98,4 +99,30 @@ export function closureManager(c: Closure, lang: Lang = "sk"): string {
   if (c.id.startsWith("ssj-")) return tr(lang, "Správa slovenských jaskýň");
   if (c.id.startsWith("hrad-")) return tr(lang, "správca hradu");
   return tr(lang, "správca územia");
+}
+
+/**
+ * The closed line on a home card (Peter, 31 Dec 2026: it said "Zajtra je chodník uzavretý", as if only tomorrow
+ * mattered). Says the trip is closed now with the day it opens again, when we know it; "do odvolania" when the
+ * closure has no end; and the from-to dates when it is open today but closed on the day the list plans for.
+ * `day` is the list's day, `today` the Slovak date (both YYYY-MM-DD). Null when nothing covers `day`.
+ */
+export function closedLine(closures: Closure[], day: string, today: string, lang: Lang = "sk"): string | null {
+  const active = activeClosures(closures, day);
+  if (active.length === 0) return null;
+  if (active.some(openEnded)) return tr(lang, "Uzavretý do odvolania");
+  if (activeClosures(closures, today).length === 0) {
+    return tr(lang, "Uzavretý {span}", { span: closureSpan(active[0], lang) });
+  }
+  // The first day no closure covers (closures can follow one another); a year is enough to look ahead.
+  let open: string | null = null;
+  for (let i = 1; i <= 366 && open === null; i++) {
+    const d = addDaysIso(day, i);
+    if (activeClosures(closures, d).length === 0) open = d;
+  }
+  if (open === null) return tr(lang, "Teraz uzavretý");
+  // No year: it is always within the coming year, and the card has little room.
+  const [, m, d] = open.split("-").map(Number);
+  const when = lang === "en" ? `${d} ${MONTH_SHORT_EN[m - 1]}` : `${d}.\u00a0${m}.`;
+  return tr(lang, "Teraz uzavretý · otvára sa {when}", { when });
 }
