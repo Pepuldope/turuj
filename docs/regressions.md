@@ -54,6 +54,7 @@ script, ~~struck through~~ here) instead of bending it.
 | R33 | 30 Dec 2026: Moje výlety cards had up to five same-weight buttons, and "Odstrániť" deleted a plan in one tap | A future plan card shows at most 3 buttons and no "Začať výlet"; "Zrušiť plán" in the "⋯" window asks "Áno, zrušiť plán" first |
 | R34 | 31 Dec 2026: taps on the phone's bottom bar got lost (read as a scroll or seemed to hit the page behind); the Účet tab only copied the top-right button | The bar has touch-action none, nothing covers it, a touch tap on Moje výlety opens it, and there is no Účet tab |
 | R35 | 31 Dec 2026 (iPhone app): opening the app again "starts on a weird page or kind of sends in a ghost input" | Phone home in the app with a saved trip and a start: visible layout shift under 0.05 in the first 5 s, and Moje výlety ends up shown |
+| R36 | 31 Dec 2026: the time slider under the day picture looked like a spacer (same pale colour as the card, card-wide, round) | Saved plan on a phone: the slider sits 10+ px in from the picture's edges and fills blue up to the knob (Peter's pick A) |
 | S01 | 29 Nov 2026: "link", NEVER "odkaz" | No "odkaz" anywhere in site text (3 pages fixed when this was added) |
 | ~~S02~~ | AGENTS.md: no green "stihnete" verdicts on saved plans | Retired 23 Dec 2026 before it ran: "Stihnete to za svetla" is right on the live planner; the rule is only about saved plans, which a text search can't tell apart |
 | S03 | positioning rule | The site never promises a "bezpečný výlet / túra / trasa" |

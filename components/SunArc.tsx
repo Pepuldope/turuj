@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import type { DayPlan } from "@/lib/dayPlan";
 import { formatDuration, formatDurationShort, formatTime } from "@/lib/format";
 import { publishDayMoment, UNMARKED_COLOUR } from "@/lib/dayClock";
@@ -29,7 +29,12 @@ const H = HOR + 50;
 const RULER = HOR + 26;
 const PAD = 8;
 /** Knob size of the phone slider, px (.time-slider in globals.css). */
-const SLIDER_KNOB = 36;
+const SLIDER_KNOB = 28;
+/**
+ * The phone slider sits this far in from each side of the picture, px (Peter, 31 Dec 2026: a card-wide pale bar
+ * looked like a spacer between two parts of the card). Matches px-3.5 on its wrapper.
+ */
+const SLIDER_INSET = 14;
 /** Zoomed in on a short trip, the dial still shows at least this many hours. */
 const ZOOM_MIN_H = 6;
 /** Walk lens: on a short trip the walk gets this share of the dial's width, the rides squeeze into the rest. */
@@ -459,12 +464,14 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
   // picture, so it follows the walk lens too.
   const knob = SLIDER_KNOB / 2;
   const travel = sliderW > 2 * knob ? sliderW - 2 * knob : 0;
-  const slideX = (v: number) => (travel ? ((knob + (v / SLIDE) * travel) / sliderW) * W : PAD + (v / SLIDE) * (W - 2 * PAD));
+  // The picture is the slider plus its inset on both sides.
+  const picW = sliderW + 2 * SLIDER_INSET;
+  const slideX = (v: number) => (travel ? ((SLIDER_INSET + knob + (v / SLIDE) * travel) / picW) * W : PAD + (v / SLIDE) * (W - 2 * PAD));
   const slideLo = Math.max(scene.lo, scene.tAt(slideX(0)));
   const slideHi = Math.min(scene.hi, scene.tAt(slideX(SLIDE)));
   const slideOf = (at: number) => {
     const px = scene.x(Math.max(slideLo, Math.min(slideHi, at)));
-    const v = travel ? ((px / W) * sliderW - knob) / travel : (px - PAD) / (W - 2 * PAD);
+    const v = travel ? ((px / W) * picW - SLIDER_INSET - knob) / travel : (px - PAD) / (W - 2 * PAD);
     return Math.round(Math.max(0, Math.min(1, v)) * SLIDE);
   };
   // On the drawn arc right above the time line (with the walk lens that is not quite the height at t).
@@ -897,7 +904,7 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
       </div>
 
       {/* Phones: a plain slider right under the picture, easier to hit with a thumb. Computers point with the mouse. */}
-      <div className="-mt-1 pb-1 sm:hidden">
+      <div className="-mt-1 px-3.5 pb-1 sm:hidden">
         <input
           ref={sliderRef}
           type="range"
@@ -907,6 +914,8 @@ export function SunArc({ plan, profile, sun, hasDrive, byBus = false, byTrain = 
           value={slideOf(t)}
           onChange={(e) => take(scene.tAt(slideX(Number(e.target.value))))}
           className="time-slider"
+          // The part of the day already behind the knob fills blue, so the bar reads as a timeline to drag.
+          style={{ "--fill": `${sliderW ? ((knob + (slideOf(t) / SLIDE) * travel) / sliderW) * 100 : 0}%` } as CSSProperties}
           aria-label={tx("Čas počas dňa")}
           aria-valuetext={formatTime(new Date(t))}
         />

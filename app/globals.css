@@ -41,6 +41,7 @@
   --card-bg: #ffffff;
   --border: #dde7f1;
   --segment-bg: #edf3f9;      /* track behind segmented buttons */
+  --slider-rest: #c3d0df;     /* the not-yet part of the phone time slider */
   --sky-night: #14233b;
   --sky-twilight: #f7c9b5;
   --night-ink: #d6e4f7;       /* text and moons on --sky-night, 12:1 (17:1 in dark mode, where the night is darker still) */
@@ -92,6 +93,7 @@
     --card-bg: #172233;
     --border: #283750;
     --segment-bg: #1d2a3e;
+    --slider-rest: #3a4b66;
     --sky-night: #05080f;
     --sky-twilight: #5b3a4a;
     --sky-day: #3b3524;
@@ -806,35 +808,37 @@ textarea::placeholder {
   cursor: pointer;
   touch-action: pan-y;
 }
+/* Thin line set in from the card's edges, the walked part blue up to the knob (--fill, set in components/SunArc.tsx).
+   Peter, 31 Dec 2026: the old card-wide pale bar looked like a spacer. */
 .time-slider::-webkit-slider-runnable-track {
-  height: 12px;
+  height: 6px;
   border-radius: 999px;
-  background: var(--segment-bg);
-  border: 1px solid var(--border);
+  background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--slider-rest) var(--fill, 0%));
 }
 .time-slider::-moz-range-track {
-  height: 12px;
+  height: 6px;
   border-radius: 999px;
-  background: var(--segment-bg);
-  border: 1px solid var(--border);
+  background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--slider-rest) var(--fill, 0%));
 }
 .time-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 36px;
-  height: 36px;
-  margin-top: -13px;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
   border-radius: 999px;
-  background: var(--accent);
-  border: 4px solid #fff;
-  box-shadow: 0 2px 8px rgba(20, 35, 59, 0.35);
+  background: #fff;
+  border: 3px solid var(--accent);
+  box-shadow: 0 2px 6px rgba(20, 35, 59, 0.3);
 }
 .time-slider::-moz-range-thumb {
-  width: 36px;
-  height: 36px;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
-  background: var(--accent);
-  border: 4px solid #fff;
-  box-shadow: 0 2px 8px rgba(20, 35, 59, 0.35);
+  background: #fff;
+  border: 3px solid var(--accent);
+  box-shadow: 0 2px 6px rgba(20, 35, 59, 0.3);
 }
 .time-slider:focus-visible { outline: none; }
 .time-slider:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }

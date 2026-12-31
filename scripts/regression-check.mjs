@@ -987,6 +987,33 @@ CHECKS.push({
   },
 });
 
+// R36 (Peter, 31 Dec 2026, iPhone screenshot of a saved trip): "the slider looks like a spacer in the middle of the
+// card, because it is the same color as the background, plus the roundedness and near proximity to the size of the
+// card make it look weird". Option A: a thin line set in from the picture's edges, walked part blue up to the knob.
+CHECKS.push({
+  id: "R36",
+  said: "31 Dec 2026: the time slider under the day picture looked like a spacer (card colour, card-wide, round).",
+  title: "Phone time slider: set in from the picture's edges, thin, with a blue walked part",
+  async run() {
+    const trip = { slug: "test-sitno", name: "Sitno", date: "2027-06-12", time: "8:00", driveMin: 60, hikeMin: 180, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2026-12-30T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const r = await v.page.evaluate(() => {
+      const s = [...document.querySelectorAll("input.time-slider")].find((e) => e.getClientRects().length);
+      if (!s) return null;
+      const pic = s.parentElement.previousElementSibling;
+      const a = s.getBoundingClientRect(), b = pic.getBoundingClientRect();
+      return { left: Math.round(a.left - b.left), right: Math.round(b.right - a.right), fill: s.style.getPropertyValue("--fill") };
+    });
+    await v.close();
+    if (!r) return { ok: false, detail: "no time slider on a saved plan card" };
+    const bad = [];
+    if (r.left < 10 || r.right < 10) bad.push(`slider ${r.left} px / ${r.right} px from the picture's edges (want 10+)`);
+    const f = parseFloat(r.fill);
+    if (!(f > 0 && f < 100)) bad.push(`blue walked part is "${r.fill}"`);
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `inset ${r.left}/${r.right} px, walked part ${r.fill}` };
+  },
+});
+
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
   const t0 = Date.now();
