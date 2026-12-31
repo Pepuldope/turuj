@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { usePathname } from "next/navigation";
 import { openSignIn } from "@/lib/account";
 import { track } from "@/lib/analytics";
@@ -27,6 +27,7 @@ export function TabBar() {
   const { trips } = useSavedTrips();
   const planned = trips.filter((trip) => !trip.doneAt).length;
   const show = !barlessPath(path) && !hiddenByPage && !typing;
+  const firm = useFirmTaps();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -53,7 +54,8 @@ export function TabBar() {
       <nav
         aria-label={t("Hlavné menu")}
         data-state={show ? "open" : "closed"}
-        className={`fixed inset-x-0 bottom-0 z-30 flex border-t border-[var(--border)] bg-[var(--card-bg)] pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(20,35,59,.06)] transition-transform duration-200 motion-reduce:transition-none lg:hidden ${show ? "" : "pointer-events-none translate-y-full"}`}
+        {...firm}
+        className={`fixed inset-x-0 bottom-0 z-30 flex touch-none select-none [-webkit-touch-callout:none] border-t border-[var(--border)] bg-[var(--card-bg)] pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(20,35,59,.06)] transition-transform duration-200 motion-reduce:transition-none lg:hidden ${show ? "" : "pointer-events-none translate-y-full"}`}
         style={{ height: `calc(${TAB_BAR_PX}px + env(safe-area-inset-bottom))` }}
       >
         <LangLink href="/" aria-current={path === "/" ? "page" : undefined} className={tab}>
@@ -89,4 +91,43 @@ function useTyping(): boolean {
     };
   }, []);
   return typing;
+}
+
+/**
+ * Taps on the bar always count (Peter 31 Dec 2026: a tap was sometimes lost, read as a tiny scroll, or seemed to reach the
+ * page behind). The bar never scrolls (touch-none), and when a finger goes down and up on the same tab without moving
+ * far but the phone sends no click (it stopped a scroll with that touch, or the finger moved a few pixels), the tab is
+ * clicked once from here. A click the phone does send is left alone, so nothing runs twice.
+ */
+function useFirmTaps() {
+  const down = useRef<{ el: Element; x: number; y: number } | null>(null);
+  const clicked = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const tabOf = (target: EventTarget | null) => (target instanceof Element ? target.closest("a,button") : null);
+  return {
+    onPointerDown(e: PointerEvent) {
+      if (e.pointerType === "mouse") return;
+      const el = tabOf(e.target);
+      down.current = el ? { el, x: e.clientX, y: e.clientY } : null;
+      clicked.current = false;
+    },
+    onPointerUp(e: PointerEvent) {
+      const start = down.current;
+      down.current = null;
+      if (!start || e.pointerType === "mouse") return;
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 32) return;
+      const el = start.el;
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => {
+        if (!clicked.current && el.isConnected && el instanceof HTMLElement) el.click();
+      }, 120);
+    },
+    onPointerCancel() {
+      down.current = null;
+    },
+    onClickCapture() {
+      clicked.current = true;
+    },
+  };
 }
