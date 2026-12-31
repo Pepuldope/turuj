@@ -61,4 +61,11 @@ describe("Peter's past complaints (source text)", () => {
   it("S09 every native fold (<details>) rolls open with .details-roll (Peter 26 Dec 2026: the FAQ answers popped)", () => {
     expect(hits(/<details(?![^>]*details-roll)[^>]*>/g)).toEqual([]);
   });
+
+  it("S10 home cards name no day the visitor didn't pick, and a closed trip says until when (Peter 31 Dec 2026: \"closed tomorrow\")", () => {
+    // Home has no day picker: a closed card says "Teraz uzavretý · otvára sa 16. 6." (lib/closures.ts closedLine).
+    const home = (p: string) => /components[\\/](TripCard|HomeExplorer)\.tsx$/.test(p);
+    expect(hits(/t\(\s*"\{Day\}[^"]*"/g, home)).toEqual([]);
+    expect(hits(/t\(\s*"[^"]*je chodník uzavretý[^"]*"/g, home)).toEqual([]);
+  });
 });

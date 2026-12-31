@@ -70,6 +70,8 @@ export interface TripCardItem {
   fit: DayFit | null;
   /** A closure (e.g. TANAP winter) covers the picked day. */
   closed: boolean;
+  /** "Teraz uzavretý · otvára sa 16. 6." (lib/closures.ts closedLine): when the closure ends, not just the list's day. */
+  closedText: string | null;
   /** By train/bus: the stop the walk starts from. */
   stop: TransitStop | null;
   /** The nearest stop, whatever the travel choice. */
@@ -103,13 +105,13 @@ type Pill = { tone: "ok" | "tight" | "no" | "closed"; text: string; time?: strin
 function pillFor(item: TripCardItem, dayWord: string | null, lang: Lang): Pill | null {
   const { fit, closed, driveMin, stop } = item;
   const t = (sk: string, vars?: Record<string, string | number>) => tr(lang, sk, vars);
-  const day = capitalize(dayWord ?? t("v tento deň"));
   const isToday = dayWord === "dnes" || dayWord === "today";
-  if (closed) return { tone: "closed", text: t("{Day} je chodník uzavretý", { Day: day }) };
+  if (closed) return { tone: "closed", text: item.closedText ?? t("Teraz uzavretý") };
   if (!fit) return null;
   if (fit.status === "too-late") return { tone: "no", text: isToday ? t("Dnes už nestihnete · skúste zajtra") : t("Vtedy už nestihnete · skúste zajtra") };
-  if (fit.status === "too-early") return { tone: "no", text: t("{Day} by ste museli vyraziť pred {h}:00", { Day: day, h: EARLIEST_DEPARTURE_HOUR }) };
-  if (fit.status === "too-long") return { tone: "no", text: t("{Day} je na to málo svetla", { Day: day }) };
+  // Home has no day picker, so these lines name no day (Peter, 31 Dec 2026: home isn't only about tomorrow).
+  if (fit.status === "too-early") return { tone: "no", text: t("Museli by ste vyraziť pred {h}:00", { h: EARLIEST_DEPARTURE_HOUR }) };
+  if (fit.status === "too-long") return { tone: "no", text: t("Na tento výlet je teraz málo svetla") };
   // Plain, calm words (Peter, 28 Dec: the redesign's "Vyrazte do" read as pushy).
   const verb = t(driveMin !== null ? "odchod do" : stop ? "na zastávke do" : "štart do");
   const tight = isToday && fit.latest.getTime() - Date.now() < TIGHT_MIN * 60000;
@@ -468,7 +470,7 @@ export function TripCard({ item, dayWord, transit, active, onClose, onActive, re
         {pill && !sidePill && !(big && pill.tone === "closed") && (
           <span
             title={pill.time ? t("Najneskôr, kedy treba vyraziť, aby ste boli späť za svetla") : undefined}
-            className={`mt-0.5 inline-flex items-baseline gap-1.5 self-start rounded-full px-2.5 py-1 text-[12.5px] font-semibold whitespace-nowrap ${PILL_CLASS[pill.tone]}`}
+            className={`mt-0.5 inline-flex items-baseline gap-1.5 self-start px-2.5 py-1 text-[12.5px] font-semibold ${pill.tone === "closed" ? "rounded-xl" : "rounded-full whitespace-nowrap"} ${PILL_CLASS[pill.tone]}`}
           >
             {pill.tone === "closed" && <UiIcon name="warn" size={13} className="self-center" />}
             {pill.text}

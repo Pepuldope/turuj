@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeClosures, closurePeriod, closureRulesStale, closureSpan, isClosureActive } from "./closures";
+import { activeClosures, closedLine, closurePeriod, closureRulesStale, closureSpan, isClosureActive } from "./closures";
 import type { Closure } from "./types";
 
 function closure(kind: Closure["kind"], starts_on: string, ends_on: string, id = "c1"): Closure {
@@ -96,5 +96,31 @@ describe("closure with no end date (Čachtický hrad, report 37 L2)", () => {
     expect(closureSpan(c, "en")).toBe("from 5 Oct 2026 until further notice");
     expect(isClosureActive(c, "2027-06-01")).toBe(true);
     expect(isClosureActive(c, "2026-10-04")).toBe(false);
+  });
+});
+
+describe("closed line on home cards (Peter 31 Dec 2026: not just 'tomorrow')", () => {
+  const winter = closure("rocna", "2026-11-01", "2027-06-15");
+  it("closed now: names the day it opens again", () => {
+    expect(closedLine([winter], "2027-01-01", "2026-12-31")).toBe("Teraz uzavretý · otvára sa 16.\u00a06.");
+    expect(closedLine([winter], "2027-01-02", "2027-01-01")).toBe("Teraz uzavretý · otvára sa 16.\u00a06.");
+    expect(closedLine([winter], "2027-01-02", "2027-01-01", "en")).toBe("Closed now · opens 16 Jun");
+  });
+  it("never names a day of the week", () => {
+    expect(closedLine([winter], "2027-01-02", "2027-01-01")).not.toMatch(/[Zz]ajtra|[Dd]nes/);
+  });
+  it("closures that follow each other: opens after the last one", () => {
+    const a = closure("jednorazova", "2027-01-01", "2027-01-10", "a");
+    const b = closure("jednorazova", "2027-01-11", "2027-02-20", "b");
+    expect(closedLine([a, b], "2027-01-05", "2027-01-04")).toBe("Teraz uzavretý · otvára sa 21.\u00a02.");
+  });
+  it("no end: do odvolania", () => {
+    expect(closedLine([closure("jednorazova", "2026-05-01", "9999-12-31")], "2027-01-02", "2027-01-01")).toBe("Uzavretý do odvolania");
+  });
+  it("open today but closed on the list's day: from-to dates", () => {
+    expect(closedLine([winter], "2026-11-01", "2026-10-31")).toBe("Uzavretý 1. 11.–15. 6.");
+  });
+  it("open that day: no line", () => {
+    expect(closedLine([winter], "2026-07-01", "2026-06-30")).toBeNull();
   });
 });
