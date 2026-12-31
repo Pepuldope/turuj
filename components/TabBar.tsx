@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { usePathname } from "next/navigation";
-import { openSignIn } from "@/lib/account";
 import { track } from "@/lib/analytics";
 import { LangLink, useT } from "@/lib/i18n";
 import { skPath } from "@/lib/lang";
@@ -15,7 +14,7 @@ import type { UiIconName } from "@/lib/uiIcons";
 export const TAB_BAR_PX = 60;
 
 /**
- * Phone and iPhone app: Objaviť · Moje výlety · Účet along the bottom (Peter 30 Dec 2026, C318: Moje výlety was not a
+ * Phone and iPhone app: Objaviť · Moje výlety · Z mesta along the bottom (Peter 30 Dec 2026, C318: Moje výlety was not a
  * main focus of the site). Never on a computer (lg and up), on a trip's pages while planning, on the trail screen (it holds a
  * hide) or while typing. Pages with their own fixed things near the bottom read --tabbar-h to sit above it.
  */
@@ -66,10 +65,11 @@ export function TabBar() {
           {icon("bookmark", planned)}
           {t("Moje výlety")}
         </LangLink>
-        <button type="button" onClick={() => openSignIn()} className={tab}>
-          {icon("person")}
-          {t("Účet")}
-        </button>
+        {/* Not Účet: it only opened the sign-in window the round button top right opens (Peter 31 Dec 2026). */}
+        <LangLink href="/vylety-z" aria-current={path === "/vylety-z" || path.startsWith("/vylety-z/") ? "page" : undefined} className={tab}>
+          {icon("pin")}
+          {t("Z mesta")}
+        </LangLink>
       </nav>
     </>
   );

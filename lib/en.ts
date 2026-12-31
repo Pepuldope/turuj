@@ -1934,6 +1934,7 @@ export const EN: Record<string, string> = {
   "{n} ďalšie": "{n} more",
   "{n} ďalších": "{n} more",
   "Objaviť": "Explore",
+  "Z mesta": "From town",
   "Hlavné menu": "Main menu",
   "Pripomenúť večer pred?": "Remind you the evening before?",
   "Pripomenúť": "Remind me",

@@ -18,7 +18,6 @@ import { EASE_IN, EASE_OUT, dockMoved, pop } from "@/lib/dockFlip";
 import { autoScrolling } from "@/lib/motion";
 import type { UiIconName } from "@/lib/uiIcons";
 import { NARROW_QUERY } from "@/lib/layoutQuery";
-import { barlessPath } from "@/lib/tabBar";
 
 // The account button and the menu (Peter, 2026-10-29). Phone: a bar along the top that slides
 // away while scrolling down and comes back on the way up. Computer: a small card in the top
@@ -275,8 +274,7 @@ export function TopBar() {
             onClick={() => toggle("account")}
             aria-expanded={panel === "account"}
             aria-label={account ? t("Účet") : t("Prihlásiť sa")}
-            // Where the phone's bottom bar shows, its Účet tab is the account button (C318); trip pages keep this one.
-            className={`${barlessPath(skPath(path)) ? "grid" : "hidden"} h-10 w-10 place-items-center rounded-full border text-[15px] font-bold lg:hidden ${
+            className={`grid h-10 w-10 place-items-center rounded-full border text-[15px] font-bold lg:hidden ${
               initial ? "border-transparent bg-[var(--accent)] text-[var(--accent-contrast)]" : "border-[var(--border)] bg-[var(--card-bg)] hover:bg-[var(--segment-bg)]"
             }`}
           >

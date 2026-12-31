@@ -897,6 +897,38 @@ CHECKS.push({
   },
 });
 
+// R34 (Peter, 31 Dec 2026): taps on the phone's bottom bar were sometimes lost (read as a tiny scroll, or seemed to reach
+// the page behind), and its Účet tab only opened the sign-in window the round button top right opens.
+CHECKS.push({
+  id: "R34",
+  said: "31 Dec 2026: bottom bar taps got lost or went through; the Účet tab was a useless copy of the top-right button.",
+  title: "Phone bottom bar: never scrolls, owns every tap on it, a tap opens the tab, and no Účet tab",
+  async run() {
+    const v = await open("/");
+    const { page } = v;
+    const bad = [];
+    const nav = page.locator('nav[aria-label="Hlavné menu"]');
+    if (!(await nav.count())) bad.push("no bottom bar on the phone home");
+    else {
+      const info = await nav.evaluate((n) => {
+        const r = n.getBoundingClientRect();
+        const hits = [0.17, 0.5, 0.83].flatMap((f) => [r.top + 8, r.bottom - 8].map((y) => n.contains(document.elementFromPoint(r.left + r.width * f, y))));
+        return { touch: getComputedStyle(n).touchAction, hits, tabs: [...n.querySelectorAll("a,button")].map((e) => e.textContent.trim()) };
+      });
+      if (info.touch !== "none") bad.push(`bar touch-action is ${info.touch}, so a finger can start a scroll on it`);
+      if (info.hits.some((h) => !h)) bad.push("something else sits on top of the bar");
+      if (info.tabs.some((t) => /Účet/.test(t))) bad.push("Účet tab is back");
+      const mine = nav.getByRole("link", { name: /Moje výlety/ });
+      const box = await mine.boundingBox();
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await page.waitForURL(/\/ulozene/, { timeout: 5000 }).catch(() => bad.push("a tap on Moje výlety did not open it"));
+      bad.length || (v.detail = info.tabs.join(" · "));
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `tabs: ${v.detail}` };
+  },
+});
+
 const results = [];
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
