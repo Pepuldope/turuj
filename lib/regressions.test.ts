@@ -67,5 +67,7 @@ describe("Peter's past complaints (source text)", () => {
     const home = (p: string) => /components[\\/](TripCard|HomeExplorer)\.tsx$/.test(p);
     expect(hits(/t\(\s*"\{Day\}[^"]*"/g, home)).toEqual([]);
     expect(hits(/t\(\s*"[^"]*je chodník uzavretý[^"]*"/g, home)).toEqual([]);
+    // The pop-up over the map says it too (Peter 31 Dec: "the most critical place").
+    expect(hits(/item\.closed && \(/g, (p) => /HomeExplorer\.tsx$/.test(p)).length).toBeGreaterThan(0);
   });
 });

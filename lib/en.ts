@@ -313,6 +313,8 @@ export const EN: Record<string, string> = {
   "Museli by ste vyraziť pred {h}:00": "You'd have to leave before {h}:00",
   "Momentálne uzavretý": "Currently closed",
   "Momentálne uzavretý · otvára sa {when}": "Currently closed · opens {when}",
+  "Uzavretý · otvára sa {when}": "Closed · opens {when}",
+  "Uzavretý": "Closed",
   "Uzavretý do odvolania": "Closed until further notice",
   "Uzavretý {span}": "Closed {span}",
   "Na tento výlet je momentálne málo svetla": "Not enough daylight for this trip these days",
