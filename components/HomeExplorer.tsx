@@ -1441,17 +1441,11 @@ function MiniCard({ item }: { item: TripCardItem }) {
       {/* Closed: the most important thing on the pop-up over the map (Peter, 31 Dec 2026), so the card's full width
           and bigger text, not squeezed under the facts ("I don't like how small it is"). */}
       {item.closed && (
-        // Two planned rows, not one that wraps; the sign centred on both (Peter 31 Dec: 17 px was "a little big").
-        <p className="flex items-center gap-2 rounded-xl bg-[var(--danger-bg)] px-3 py-2 text-[var(--danger)]">
-          <UiIcon name="warn" size={17} className="shrink-0" />
-          <span className="flex flex-col">
-            <span className="text-[15px] leading-tight font-bold">{(item.closedText ?? t("Momentálne uzavretý")).split(" · ")[0]}</span>
-            {item.closedText?.includes(" · ") && (
-              <span className="text-[13.5px] leading-tight font-semibold">
-                {item.closedText.split(" · ")[1].charAt(0).toUpperCase() + item.closedText.split(" · ")[1].slice(1)}
-              </span>
-            )}
-          </span>
+        // One slim full-width row (Peter's pick B, 31 Dec 2026, after two rows read "too roomy"): same size as the
+        // list card's line. Design: https://claude.ai/artifact/XyhzkhrgJFpRyUvw4CpJZt
+        <p className="flex items-center gap-[7px] rounded-[10px] bg-[var(--danger-bg)] px-[11px] py-[7px] text-[14px] leading-snug font-bold text-[var(--danger)]">
+          <UiIcon name="warn" size={15} className="shrink-0" />
+          <span>{item.closedText ?? t("Momentálne uzavretý")}</span>
         </p>
       )}
     </div>
