@@ -898,13 +898,13 @@ CHECKS.push({
 });
 
 const results = [];
-// R34 (Peter, 31 Dec 2026): opening the iPhone app "starts on a weird page or kind of sends in a ghost input". The
+// R35 (Peter, 31 Dec 2026): opening the iPhone app "starts on a weird page or kind of sends in a ghost input". The
 // home is built for a first-time visitor; on a phone with saved trips and a start, Moje výlety and "Vyrážate z" came in
 // after it showed and pushed everything below the header down by up to 280 px, so an early tap hit whatever slid under
 // it. Now that part waits unseen until it has settled (lib/homeSettle.ts). A layout shift is only counted for what can
 // be seen, so the page's shifts in its first seconds must stay near zero, and the home must still end up shown.
 CHECKS.push({
-  id: "R34",
+  id: "R35",
   said: "31 Dec 2026: opening the app again, it starts on a weird page or sends a ghost tap.",
   title: "Phone home with saved trips (iPhone app): nothing visible jumps while the page loads, and it ends up shown",
   async run() {
@@ -940,7 +940,7 @@ CHECKS.push({
     // Pictures while it loads make the browser draw frames as a phone does (an undrawn change is no shift).
     await page.goto(BASE + "/?utm_source=ios", { waitUntil: "commit", timeout: 60000 });
     for (const t0 = Date.now(); Date.now() - t0 < 5000; ) {
-      await page.screenshot({ path: `${OUT}/R34-frame.png` }).catch(() => {});
+      await page.screenshot({ path: `${OUT}/R35-frame.png` }).catch(() => {});
       await page.waitForTimeout(150);
     }
     const got = await page.evaluate(() => ({

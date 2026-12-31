@@ -52,7 +52,7 @@ script, ~~struck through~~ here) instead of bending it.
 | R31 | 28 Dec 2026: Slovak counts on Nastavenia had the wrong word form for low numbers ("1 uložené výlety") | Nastavenia with one saved trip says "1 uložený výlet", "0 máp offline", "z 1 uloženého výletu" |
 | R32 | 29 Dec 2026: on a planning step people touch the map straight away, but the first touch only grew the map; the drag itself did nothing | Phone step 1: a finger drag that starts on the resting map grows it and moves the map with the finger (a pin follows within 12 px) |
 | R33 | 30 Dec 2026: Moje výlety cards had up to five same-weight buttons, and "Odstrániť" deleted a plan in one tap | A future plan card shows at most 3 buttons and no "Začať výlet"; "Zrušiť plán" in the "⋯" window asks "Áno, zrušiť plán" first |
-| R34 | 31 Dec 2026 (iPhone app): opening the app again "starts on a weird page or kind of sends in a ghost input" | Phone home in the app with a saved trip and a start: visible layout shift under 0.05 in the first 5 s, and Moje výlety ends up shown |
+| R35 | 31 Dec 2026 (iPhone app): opening the app again "starts on a weird page or kind of sends in a ghost input" | Phone home in the app with a saved trip and a start: visible layout shift under 0.05 in the first 5 s, and Moje výlety ends up shown |
 | S01 | 29 Nov 2026: "link", NEVER "odkaz" | No "odkaz" anywhere in site text (3 pages fixed when this was added) |
 | ~~S02~~ | AGENTS.md: no green "stihnete" verdicts on saved plans | Retired 23 Dec 2026 before it ran: "Stihnete to za svetla" is right on the live planner; the rule is only about saved plans, which a text search can't tell apart |
 | S03 | positioning rule | The site never promises a "bezpečný výlet / túra / trasa" |
