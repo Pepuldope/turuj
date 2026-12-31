@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { activeClosures } from "@/lib/closures";
 import { planDay } from "@/lib/dayPlan";
 import { UiIcon } from "@/components/UiIcon";
+import { FindTripCard } from "@/components/NextPlanStrip";
 import { MoreButton, PILL_MAIN, ROUND } from "@/components/ActionMenu";
 import { thumbSrcSet, useThumb } from "@/components/TripCard";
 import { photoFocus } from "@/lib/photoFocus";
@@ -25,7 +26,7 @@ import { clock } from "@/lib/zoned";
 import { useShareSend } from "@/components/ShareButton";
 import { VERDICT_SHORT, formatDateSk, formatDuration, formatTime } from "@/lib/format";
 import { useSavedTrips, keySlug, planKey } from "@/lib/savedTrips";
-import { pickCustom, useSavedText } from "@/lib/customSaved";
+import { pickCustom } from "@/lib/customSaved";
 import { noteOpenedPlan } from "@/lib/openPlan";
 import { useVisits } from "@/lib/visits";
 import type { SavedTrip } from "@/lib/savedTrips";
@@ -53,7 +54,6 @@ function byKey(trips: SavedTrip[], key: string): SavedTrip | undefined {
 
 export function SavedTripsList() {
   const { trips, remove, patch } = useSavedTrips();
-  const customSaved = useSavedText().length > 2;
   const { visits } = useVisits();
   // Only the installed app talks about working without signal (Peter, 25 Nov 2026); in a browser tab it read as if the website needed no internet.
   const installed = useInstalled();
@@ -124,19 +124,11 @@ export function SavedTripsList() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trips]);
 
-  const empty = (
-    <p className="rounded-xl border border-dashed border-[var(--border)] p-4 text-sm opacity-80">
-      {installed
-        ? t("Zatiaľ tu nemáte žiadny výlet. Na stránke trasy ťuknite na „Uložiť výlet“, uloží sa aj s mapou, aby fungoval bez signálu.")
-        : t("Zatiaľ tu nemáte žiadny výlet. Na stránke trasy ťuknite na „Uložiť výlet“.")}
-    </p>
-  );
   // No plan was ever saved: the note, and under it the places ticked by hand on their trip pages, if any.
   if (trips.length === 0) {
     return (
       <>
-        {/* Only custom routes saved: they are listed just below, so no "nothing here yet" note. */}
-        {!customSaved && empty}
+        <FindTripCard installed={installed} />
         <VisitedList />
       </>
     );
@@ -163,6 +155,12 @@ export function SavedTripsList() {
         />
       )}
       <div className="flex flex-col">
+        {/* Nothing ahead, only trips already done: the same way back to finding one. */}
+        {planned.length === 0 && (
+          <div className="pb-5">
+            <FindTripCard installed={installed} />
+          </div>
+        )}
         <Reveal open={planned.length > 0} className="roll-gap [--roll-gap:20px]" appear={touched} animate={touched}>
           <Reveal open={visits.length > 0} animate={touched} appear={touched}>
             <h2 className="pb-5 text-base font-bold">{t("Plánované")}</h2>
