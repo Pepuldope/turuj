@@ -1,5 +1,8 @@
 "use client";
 
+import { MoreButton, PILL_SOFT } from "@/components/ActionMenu";
+import { UiIcon } from "@/components/UiIcon";
+
 import { useCallback, useEffect, useState } from "react";
 import { formatDateSk, formatDistance, formatDurationShort } from "@/lib/format";
 import { useLang, useT } from "@/lib/i18n";
@@ -264,7 +267,7 @@ export function RecordedWalks() {
   if (!app || !canRecord(app) || walks.length === 0) return null;
 
   async function remove(w: NativeTrack) {
-    if (!app || !window.confirm(t("Odstrániť záznam výletu {name}?", { name: w.name }))) return;
+    if (!app) return;
     await app.call("track.delete", { id: w.id }).catch(() => {});
     read();
   }
@@ -283,7 +286,6 @@ export function RecordedWalks() {
     return null;
   }
 
-  const button = "rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]";
   return (
     <section aria-labelledby="recorded-walks" className="flex flex-col gap-3">
       <h2 id="recorded-walks" className="text-base font-bold">
@@ -291,39 +293,55 @@ export function RecordedWalks() {
       </h2>
       <ul className="flex flex-col gap-3">
         {walks.map((w) => (
-          <li key={w.id} className="flex flex-col gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+          <li key={w.id} className="flex flex-col gap-2.5 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-float)]">
             <div>
-              <p className="font-bold">{w.name}</p>
+              <p className="font-display text-lg font-extrabold">{w.name}</p>
               <p className="text-sm text-[var(--muted)] tabular-nums">
                 {formatDateSk(isoDayOf(w.startedAt), lang)} · {summary(w, w.endedAt ?? w.startedAt, lang)}
                 {w.ascentM >= 10 ? ` · ${t("stúpanie {m} m", { m: Math.round(w.ascentM) })}` : ""}
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            {/* GPX as the one button, Health and delete behind "⋯" (Peter 30 Dec 2026, option A): Health saves by itself
+                when switched on, so it is a line here, and a button only while the walk is not in Health. */}
+            <div className="flex gap-2">
               <button
                 type="button"
-                className={button}
+                className={`${PILL_SOFT} flex-1`}
                 onClick={() => {
                   track("walk_gpx", { trail: w.slug });
                   void app.call("track.share", { id: w.id }).catch(() => {});
                 }}
               >
+                <UiIcon name="download" size={18} />
                 {t("Uložiť GPX")}
               </button>
-              {withHealth && (
-                <button
-                  type="button"
-                  className={button}
-                  disabled={health[w.id] === "saving" || health[w.id] === "saved"}
-                  onClick={() => void toHealth(w)}
-                >
-                  {health[w.id] === "saved" ? t("Uložené v Zdraví") : health[w.id] === "saving" ? t("Ukladá sa…") : t("Uložiť do Zdravia")}
-                </button>
-              )}
-              <button type="button" className={`${button} text-[var(--muted)]`} onClick={() => void remove(w)}>
-                {t("Odstrániť")}
-              </button>
+              <MoreButton
+                title={w.name}
+                items={[
+                  ...(withHealth && health[w.id] !== "saved" && health[w.id] !== "saving"
+                    ? [{ label: t("Uložiť do Zdravia"), icon: "heart" as const, onPick: () => void toHealth(w) }]
+                    : []),
+                  {
+                    label: t("Odstrániť záznam"),
+                    icon: "trash" as const,
+                    onPick: () => void remove(w),
+                    danger: { question: t("Odstrániť záznam výletu {name}?", { name: w.name }), yes: t("Áno, odstrániť") },
+                  },
+                ]}
+              />
             </div>
+            {withHealth && (health[w.id] === "saved" || health[w.id] === "saving") && (
+              <p className="flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ok)]" role="status">
+                {health[w.id] === "saved" ? (
+                  <>
+                    <UiIcon name="check" size={16} />
+                    {t("Uložené v Zdraví")}
+                  </>
+                ) : (
+                  <span className="text-[var(--muted)]">{t("Ukladá sa…")}</span>
+                )}
+              </p>
+            )}
             {withHealth && healthNote(health[w.id]) && (
               <p className="text-sm text-[var(--muted)]" role="status">
                 {healthNote(health[w.id])}

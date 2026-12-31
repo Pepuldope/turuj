@@ -74,7 +74,7 @@ export function AppBar({ hidden }: { hidden?: boolean }) {
   const presence = usePresence(show && (ios || !installed) && !hidden && scrolled && !typing, 220);
   if (!presence.mounted) return null;
   return (
-    <div data-state={presence.state} className="pres pres-bar fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-[#14233b] p-3 pl-4 text-white shadow-[var(--shadow-float)]">
+    <div data-state={presence.state} className="pres pres-bar fixed inset-x-3 bottom-[calc(12px+max(var(--tabbar-h,0px),env(safe-area-inset-bottom)))] z-30 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-[#14233b] p-3 pl-4 text-white shadow-[var(--shadow-float)]">
       <span className="max-[359px]:hidden"><UiIcon name="phone" size={22} /></span>
       <span className="flex min-w-0 flex-1 flex-col leading-tight">
         <b className="text-[15px]">{ios ? t("Túruj pre iPhone") : t("Túruj ako appka")}</b>

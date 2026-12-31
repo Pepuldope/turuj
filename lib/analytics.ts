@@ -32,7 +32,7 @@ export type AnalyticsEvent =
   | "plan_cancelled" // "Zrušiť" on a plan whose day has passed removed it (from: home / ask / list); a total, never tied to an account
   | "plan_open" // the way back to a saved plan was used: the strip on the home page (from: home) or "Otvoriť" in the first card of the planned trip's page (from: trip); also "Naplánovať znova" on a visited place (from: again) and "Použiť znova" on a plan whose day has passed (from: passed)
   | "plan_autosave" // a saved plan, opened as saved, saved its own change while edited (C234)
-  | "my_trips_open" // a link to Moje výlety: "Pozrieť v Mojich výletoch" after saving (from: saved), "všetky výlety" in the home plan strip (from: home-plan), the Moje výlety strip on the home page (from: home)
+  | "my_trips_open" // a link to Moje výlety: "Pozrieť v Mojich výletoch" after saving (from: saved), "všetky výlety" in the home plan strip (from: home-plan), the Moje výlety row on the home page (from: home), the phone's bottom bar (from: tabbar)
   | "plan_commit" // North Star: the first save, send, navigation or GPX for a trail in this page load (sent by track())
   | "list_empty" // the home trip list came back empty for the chosen filters (trackListEmpty)
   | "heard_from" // one-tap "Ako ste sa o nás dozvedeli?" after the first saved trip on this device

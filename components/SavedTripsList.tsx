@@ -1,7 +1,6 @@
 "use client";
 
 import { PLAN_RESULT_HASH } from "@/lib/nextPlan";
-import { track } from "@/lib/analytics";
 import { useInstalled } from "@/lib/installApp";
 import { setTripStops } from "@/lib/tripStops";
 import { useEffect, useRef, useState } from "react";
@@ -15,6 +14,11 @@ import { useRouter } from "next/navigation";
 import { activeClosures } from "@/lib/closures";
 import { planDay } from "@/lib/dayPlan";
 import { UiIcon } from "@/components/UiIcon";
+import { MoreButton, PILL_MAIN, ROUND } from "@/components/ActionMenu";
+import { thumbSrcSet, useThumb } from "@/components/TripCard";
+import { photoFocus } from "@/lib/photoFocus";
+import { cancelPlan } from "@/lib/movePlan";
+import { createPortal } from "react-dom";
 import { isoDate, shareDay } from "@/lib/days";
 import { sharePath, shareText } from "@/lib/links";
 import { clock } from "@/lib/zoned";
@@ -23,14 +27,13 @@ import { VERDICT_SHORT, formatDateSk, formatDuration, formatTime } from "@/lib/f
 import { useSavedTrips, keySlug, planKey } from "@/lib/savedTrips";
 import { pickCustom, useSavedText } from "@/lib/customSaved";
 import { noteOpenedPlan } from "@/lib/openPlan";
-import { markVisited, useVisits } from "@/lib/visits";
+import { useVisits } from "@/lib/visits";
 import type { SavedTrip } from "@/lib/savedTrips";
 import { useTripSettings } from "@/lib/tripSettings";
 import { useUserLocation } from "@/lib/userLocation";
 import { Reveal } from "@/components/Reveal";
-import { ReviewSheet } from "@/components/ReviewSheet";
 import { VisitedList } from "@/components/VisitedList";
-import { PassedPlanAnswers } from "@/components/PassedPlanAnswers";
+import { MoveSheet, PassedPlanAnswers } from "@/components/PassedPlanAnswers";
 import { VisitSheet } from "@/components/VisitSheet";
 import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
 import { SunArc } from "@/components/SunArc";
@@ -49,12 +52,11 @@ function byKey(trips: SavedTrip[], key: string): SavedTrip | undefined {
 }
 
 export function SavedTripsList() {
-  const { trips, remove, patch, patchRoute } = useSavedTrips();
+  const { trips, remove, patch } = useSavedTrips();
   const customSaved = useSavedText().length > 2;
   const { visits } = useVisits();
   // Only the installed app talks about working without signal (Peter, 25 Nov 2026); in a browser tab it read as if the website needed no internet.
   const installed = useInstalled();
-  const [reviewing, setReviewing] = useState<SavedTrip | null>(null);
   // "Boli sme tu" on a plan whose day has passed: the same window as on the home strip and the trip page (C229).
   const [confirming, setConfirming] = useState<SavedTrip | null>(null);
   // A card leaving "Plánované" for "Navštívené" rolls out of its list and into the other (Peter, 17 Nov), but only
@@ -143,15 +145,6 @@ export function SavedTripsList() {
   // Bol som tu (Peter, 2026-10-22): planned trips first, the places the group has been to below ("Navštívené",
   // from the visits, C213), then a quick review.
   const planned = trips.filter((x) => !x.doneAt);
-  const went = (trip: SavedTrip) => {
-    setTouched(true);
-    patch(planKey(trip), { doneAt: new Date().toISOString() });
-    markVisited(trip);
-    track("trip_done", { trail: trip.slug, how: "list" });
-    // Also for a trip rated before (Peter, 26 Nov 2026: after taking the visit back and "Už sme tu boli" again
-    // no rating window came): it opens with the old answers, and a second rating replaces the first.
-    setReviewing(trip);
-  };
 
   return (
     <>
@@ -169,22 +162,12 @@ export function SavedTripsList() {
           onClose={() => setConfirming(null)}
         />
       )}
-      {reviewing && (
-        <ReviewSheet
-          slug={reviewing.slug}
-          name={reviewing.name}
-          onDone={(sent) => {
-            if (sent) patchRoute(reviewing.slug, { reviewed: true });
-            setReviewing(null);
-          }}
-        />
-      )}
       <div className="flex flex-col">
         <Reveal open={planned.length > 0} className="roll-gap [--roll-gap:20px]" appear={touched} animate={touched}>
           <Reveal open={visits.length > 0} animate={touched} appear={touched}>
             <h2 className="pb-5 text-base font-bold">{t("Plánované")}</h2>
           </Reveal>
-          <TripList trips={trips} today={today} open={open} remove={remove} went={went} ask={setConfirming} start={startTrip} animate={touched} />
+          <TripList trips={trips} today={today} open={open} remove={remove} ask={setConfirming} start={startTrip} animate={touched} />
         </Reveal>
         <VisitedList />
       </div>
@@ -197,7 +180,6 @@ function TripList({
   today,
   open,
   remove,
-  went,
   ask,
   start,
   animate,
@@ -207,7 +189,6 @@ function TripList({
   today: string;
   open: (trip: SavedTrip) => void;
   remove: (slug: string) => void;
-  went: (trip: SavedTrip) => void;
   ask: (trip: SavedTrip) => void;
   start: (trip: SavedTrip) => void;
 }) {
@@ -215,7 +196,7 @@ function TripList({
     <ul className="flex flex-col">
       {trips.map((trip) => (
         <Reveal as="li" key={planKey(trip)} open={!trip.doneAt} className="roll-gap [--roll-gap:12px]" appear={animate} animate={animate}>
-          <TripCard trip={trip} today={today} open={open} remove={remove} went={went} ask={ask} start={start} />
+          <TripCard trip={trip} today={today} open={open} remove={remove} ask={ask} start={start} />
         </Reveal>
       ))}
     </ul>
@@ -312,7 +293,6 @@ function TripCard({
   today,
   open,
   remove,
-  went,
   ask,
   start,
 }: {
@@ -320,7 +300,6 @@ function TripCard({
   today: string;
   open: (trip: SavedTrip) => void;
   remove: (slug: string) => void;
-  went: (trip: SavedTrip) => void;
   ask: (trip: SavedTrip) => void;
   start: (trip: SavedTrip) => void;
 }) {
@@ -339,6 +318,13 @@ function TripCard({
     fixed: trip.fixed ?? null,
   });
   const past = trip.date < today;
+  const onDay = trip.date === today;
+  const [now] = useState(() => Date.now());
+  // On the trip day, once the walk should be over, the card asks "Boli ste tam?" as on a passed day.
+  const asked = past || (onDay && !!plan && plan.hikeEnd.getTime() < now);
+  const [moving, setMoving] = useState(false);
+  const thumb = useThumb(trip.slug);
+  const [noPhoto, setNoPhoto] = useState(false);
   const good = plan?.verdict === "ok" || plan?.verdict === "close";
   const weather = useSavedWeather(trip, plan, past);
   const installed = useInstalled();
@@ -365,22 +351,40 @@ function TripCard({
               open(trip);
             }}
             data-plan-card
-            className="flex cursor-pointer flex-col gap-2 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)] p-4 transition-colors hover:border-[var(--accent)]"
+            className="flex cursor-pointer flex-col gap-2.5 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)] transition-colors hover:border-[var(--accent)] md:p-4"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-              <h2 className="text-lg font-semibold">{trip.name}</h2>
-              <span className="text-sm tabular-nums">
-                {formatDateSk(trip.date, lang)}
-                {past ? ` · ${t("už prebehol")}` : (
-                  // When to leave, said in words: "o 7:40" alone read as any time of the day (Peter's testers, 29 Nov 2026).
-                  <>
-                    {" · "}
-                    <span className="font-bold">
-                      {t(trip.driveMin !== null ? "Vyrazte o" : "Začnite o")} {trip.time}
-                    </span>
-                  </>
-                )}
-              </span>
+            {/* Photo first, as on the home cards (Peter 30 Dec 2026, option A design); no photo or no signal: none. */}
+            <div className="flex items-start gap-3">
+              {thumb && !noPhoto && (
+                // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia thumb, as on the home cards
+                <img
+                  src={thumb}
+                  {...thumbSrcSet(thumb)}
+                  sizes="64px"
+                  style={{ objectPosition: photoFocus(thumb) }}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setNoPhoto(true)}
+                  className="h-16 w-16 shrink-0 rounded-[14px] bg-[var(--segment-bg)] object-cover"
+                />
+              )}
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <h2 className="font-display text-[19px] leading-tight font-extrabold break-words">{trip.name}</h2>
+                <span className="text-sm tabular-nums">
+                  {formatDateSk(trip.date, lang)}
+                  {past ? ` · ${t("už prebehol")}` : (
+                    // When to leave, said in words: "o 7:40" alone read as any time of the day (Peter's testers, 29 Nov 2026).
+                    <>
+                      {" · "}
+                      <span className="font-bold">
+                        {t(trip.driveMin !== null ? "Vyrazte o" : "Začnite o")} {trip.time}
+                      </span>
+                    </>
+                  )}
+                </span>
+              </div>
             </div>
             {trip.custom && (
               <p className="flex items-center gap-1.5 text-[13.5px] font-semibold">
@@ -406,7 +410,7 @@ function TripCard({
             )}
             {plan && (
               <>
-                <div className="-mx-4 overflow-hidden border-y border-[var(--border)]">
+                <div className="-mx-3.5 overflow-hidden border-y border-[var(--border)] md:-mx-4">
                   <SunArc plan={plan} profile={trip.profile ?? null} sun={trip.sun} hasDrive={trip.driveMin !== null} byBus={transit} byTrain={byTrain} weather={weather.below} />
                 </div>
                 <p className="text-sm">
@@ -423,57 +427,49 @@ function TripCard({
                 <SavedWeatherLines plan={plan} below={weather.below} above={weather.above} copyAt={weather.copyAt} missing={weather.missing} />
               </>
             )}
-            {past ? (
-              // The day has passed (C229): went, another day, or cancel, as on the home strip.
+            {asked ? (
+              // The day has passed (C229), or the walk on the trip day is over (Peter 30 Dec 2026, option A: no
+              // separate "Boli sme tu? Zapísať" button): went, another day, or cancel, as on the home strip.
               <div className="flex flex-col gap-2.5 pt-1">
                 <PassedPlanAnswers trip={trip} from="list" onWent={() => ask(trip)} />
               </div>
             ) : (
-            <div className="flex flex-wrap gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => start(trip)}
-                className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--accent-contrast)]"
-              >
-                {t("Začať výlet")}
-              </button>
-              <button
-                type="button"
-                onClick={() => open(trip)}
-                className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]"
-              >
-                {t("Otvoriť")}
-              </button>
-              {plan && (
-                <button
-                  type="button"
-                  onClick={send}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]"
-                >
-                  {t("Zdieľať")}
-                </button>
-              )}
-              {/* Only on the trip day itself (report 38, J15): on a future plan "Už sme tu boli ✓" read as already ticked,
-                  and one tap took the plan away. Past days have their own answers above. */}
-              {trip.date === today && (
-                <button
-                  type="button"
-                  onClick={() => went(trip)}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-bold hover:border-[var(--accent)]"
-                >
-                  {t("Boli sme tu? Zapísať")}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => remove(planKey(trip))}
-                className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]"
-              >
-                {t("Odstrániť")}
-              </button>
-            </div>
+              // One blue button that fits the day, share, and the rarer actions behind "⋯" (Peter 30 Dec 2026, design
+              // option A in story/2026-12-30-saved-trips-buttons-canvas). The trail screen only on the trip day itself.
+              <div className="flex gap-2 pt-1">
+                {onDay ? (
+                  <button type="button" onClick={() => start(trip)} className={`${PILL_MAIN} flex-1`}>
+                    <UiIcon name="play" size={16} />
+                    {t("Začať výlet")}
+                  </button>
+                ) : (
+                  <button type="button" onClick={() => open(trip)} className={`${PILL_MAIN} flex-1`}>
+                    <UiIcon name="map" size={18} />
+                    {t("Zobraziť plán")}
+                  </button>
+                )}
+                {plan && (
+                  <button type="button" onClick={send} aria-label={t("Zdieľať")} className={ROUND}>
+                    <UiIcon name="share" size={20} />
+                  </button>
+                )}
+                <MoreButton
+                  title={trip.name}
+                  items={[
+                    ...(onDay ? [{ label: t("Zobraziť plán"), icon: "map" as const, onPick: () => open(trip) }] : []),
+                    { label: t("Presunúť na iný deň"), icon: "cal" as const, onPick: () => setMoving(true) },
+                    {
+                      label: t("Zrušiť plán"),
+                      icon: "trash" as const,
+                      onPick: () => cancelPlan(trip, remove, "list"),
+                      danger: { question: t("Zrušiť tento plán? Výlet zmizne z Moje výlety aj s pripomienkou."), yes: t("Áno, zrušiť plán") },
+                    },
+                  ]}
+                />
+              </div>
             )}
-            {!past && sender.box}
+            {moving && createPortal(<MoveSheet trip={trip} from="list" onClose={() => setMoving(false)} />, document.body)}
+            {!asked && sender.box}
           </div>
   );
 }
