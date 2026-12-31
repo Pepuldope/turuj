@@ -1441,13 +1441,13 @@ function MiniCard({ item }: { item: TripCardItem }) {
       {/* Closed: the most important thing on the pop-up over the map (Peter, 31 Dec 2026), so the card's full width
           and bigger text, not squeezed under the facts ("I don't like how small it is"). */}
       {item.closed && (
-        // Two planned rows, not one that wraps: "Momentálne uzavretý" big, the opening day under it.
-        <p className="flex items-start gap-2.5 rounded-xl bg-[var(--danger-bg)] px-3 py-2.5 text-[var(--danger)]">
-          <UiIcon name="warn" size={20} className="mt-0.5 shrink-0" />
+        // Two planned rows, not one that wraps; the sign centred on both (Peter 31 Dec: 17 px was "a little big").
+        <p className="flex items-center gap-2 rounded-xl bg-[var(--danger-bg)] px-3 py-2 text-[var(--danger)]">
+          <UiIcon name="warn" size={17} className="shrink-0" />
           <span className="flex flex-col">
-            <span className="text-[17px] leading-snug font-bold">{(item.closedText ?? t("Momentálne uzavretý")).split(" · ")[0]}</span>
+            <span className="text-[15px] leading-tight font-bold">{(item.closedText ?? t("Momentálne uzavretý")).split(" · ")[0]}</span>
             {item.closedText?.includes(" · ") && (
-              <span className="text-[15px] leading-snug font-semibold">
+              <span className="text-[13.5px] leading-tight font-semibold">
                 {item.closedText.split(" · ")[1].charAt(0).toUpperCase() + item.closedText.split(" · ")[1].slice(1)}
               </span>
             )}
