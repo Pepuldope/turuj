@@ -1538,7 +1538,7 @@ export function CustomRoute({
 
           {shutText ? (
             <section role="note" className="flex flex-col gap-2 rounded-2xl border border-[#b3261e]/40 bg-[#b3261e]/5 p-4 text-[15px] leading-snug">
-              <strong>{t("Vlastnú trasu tu teraz nenaplánujete: chodníky sú uzavreté.")}</strong>
+              <strong>{t("Vlastnú trasu tu momentálne nenaplánujete: chodníky sú uzavreté.")}</strong>
               {shutText.split("\n").map((r) => (
                 <span key={r}>{r}</span>
               ))}

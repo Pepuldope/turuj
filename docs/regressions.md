@@ -118,7 +118,7 @@ script, ~~struck through~~ here) instead of bending it.
 | S07 | 22 Oct 2026: a toggle says what it does, not its state | No "Zapnuté" / "Vypnuté" labels |
 | S08 | 26 Dec 2026: "show more" on the custom routes page had no animation | Every "Zobraziť ďalšie / menej" button is the shared `ShowMore`, its rows are `Reveal`s (`lib/regressions.test.ts`) |
 | S09 | 26 Dec 2026 (animation check): FAQ answers popped open | Every `<details>` carries `details-roll` (`lib/regressions.test.ts`) |
-| S10 | 31 Dec 2026: a closed trip on home said it is closed "zajtra", as if only tomorrow mattered | Home cards name no day (no "{Day}" lines); a closed card says "Teraz uzavretý · otvára sa …", "Uzavretý do odvolania" or the from-to dates (`lib/regressions.test.ts`, `lib/closures.test.ts`) |
+| S10 | 31 Dec 2026: a closed trip on home said it is closed "zajtra", as if only tomorrow mattered | Home cards name no day (no "{Day}" lines); a closed card says "Momentálne uzavretý · otvára sa …", "Uzavretý do odvolania" or the from-to dates (`lib/regressions.test.ts`, `lib/closures.test.ts`) |
 | U01 | Safety rule (A38) | Every "back by" keeps 30 min before sunset: `lib/dayPlan.test.ts`, `lib/onTrail.test.ts`, `lib/tripAnswers.test.ts` |
 | U02 | Safety rule | No time that puts the walk into the dark: `lib/kedyTimeline.test.ts`, `lib/kedyWarnings.test.ts` |
 | U03 | Safety rule | Missing closure data never reads as open: `lib/closures.test.ts`, `lib/eve.test.ts` |

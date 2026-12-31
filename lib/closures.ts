@@ -120,9 +120,9 @@ export function closedLine(closures: Closure[], day: string, today: string, lang
     const d = addDaysIso(day, i);
     if (activeClosures(closures, d).length === 0) open = d;
   }
-  if (open === null) return tr(lang, "Teraz uzavretý");
+  if (open === null) return tr(lang, "Momentálne uzavretý");
   // No year: it is always within the coming year, and the card has little room.
   const [, m, d] = open.split("-").map(Number);
   const when = lang === "en" ? `${d} ${MONTH_SHORT_EN[m - 1]}` : `${d}.\u00a0${m}.`;
-  return tr(lang, "Teraz uzavretý · otvára sa {when}", { when });
+  return tr(lang, "Momentálne uzavretý · otvára sa {when}", { when });
 }
