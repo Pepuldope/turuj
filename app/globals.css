@@ -1869,3 +1869,11 @@ html[data-plan-page]:not([data-plan-page="info"]),
 html[data-plan-page]:not([data-plan-page="info"]) body {
   overscroll-behavior-y: none;
 }
+
+/* The home's lower part on a phone that has been here before, until it has settled (lib/homeSettle.ts): unseen and
+   untappable, so a tap can't land on something that is about to slide under the finger (Peter, 31 Dec 2026). */
+html.home-wait [data-home-settle],
+html.home-wait [data-home-settle] * {
+  /* Every element: some (an open .reveal-body) set visibility themselves and would show through. */
+  visibility: hidden !important;
+}
