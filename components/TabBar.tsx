@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { track } from "@/lib/analytics";
-import { LangLink, useT } from "@/lib/i18n";
-import { skPath } from "@/lib/lang";
+import { LangLink, useLang, useT } from "@/lib/i18n";
+import { langPath, skPath } from "@/lib/lang";
 import { barlessPath, useTabBarHidden } from "@/lib/tabBar";
 import { UiIcon } from "@/components/UiIcon";
 import type { UiIconName } from "@/lib/uiIcons";
+
+const TABS = ["/", "/vylety-z", "/ulozene", "/nastavenia"] as const;
 
 /** The bar's height above the phone's own bottom edge (the home indicator's safe area comes on top). */
 export const TAB_BAR_PX = 60;
@@ -24,6 +26,32 @@ export function TabBar() {
   const typing = useTyping();
   const show = !barlessPath(path) && !hiddenByPage && !typing;
   const firm = useFirmTaps();
+  const lang = useLang();
+  const router = useRouter();
+  // The tab you tapped lights up at once, before its page is in (Peter 31 Dec 2026: switching felt slow).
+  const [pressed, setPressed] = useState<{ href: string; from: string } | null>(null);
+  const at = pressed && pressed.from === path ? pressed.href : path;
+  const here = (href: string) => (href === "/" ? at === "/" : at === href || at.startsWith(`${href}/`)) ? ("page" as const) : undefined;
+  const press = (href: string) => () => setPressed({ href, from: path });
+
+  // The tabs' pages load ahead once the page has settled, so a tap switches with no wait (Peter 31 Dec 2026:
+  // 300-1200 ms). Only the four tab pages, only while the bar shows, when the phone is idle, never with data saving on
+  // or on 2G. Each is a small static page (a few kB); the router keeps them a while, so moving between tabs refetches little.
+  useEffect(() => {
+    if (!show || saveData()) return;
+    // After the page has drawn and the phone is idle, so the page you are on never waits for these.
+    let idle = 0;
+    const id = window.setTimeout(() => {
+      const go = () => {
+        for (const href of TABS) if (href !== path) router.prefetch(langPath(lang, href));
+      };
+      idle = "requestIdleCallback" in window ? window.requestIdleCallback(go, { timeout: 3000 }) : (go(), 0);
+    }, 1500);
+    return () => {
+      window.clearTimeout(id);
+      if (idle) window.cancelIdleCallback(idle);
+    };
+  }, [show, path, lang, router]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -52,25 +80,31 @@ export function TabBar() {
       >
         {/* Four tabs (Peter 31 Dec 2026): the two ways to find a trip on the left, your own things on the right, Nastavenia
             last. Účet went: it only opened the sign-in window the round button top right opens. */}
-        <LangLink href="/" aria-current={path === "/" ? "page" : undefined} className={tab}>
+        <LangLink href="/" onClick={press("/")} aria-current={here("/")} className={tab}>
           {icon("compass")}
           {t("Objaviť")}
         </LangLink>
-        <LangLink href="/vylety-z" aria-current={path === "/vylety-z" || path.startsWith("/vylety-z/") ? "page" : undefined} className={tab}>
+        <LangLink href="/vylety-z" onClick={press("/vylety-z")} aria-current={here("/vylety-z")} className={tab}>
           {icon("pin")}
           {t("Z mesta")}
         </LangLink>
-        <LangLink href="/ulozene" onClick={() => track("my_trips_open", { from: "tabbar" })} aria-current={path === "/ulozene" ? "page" : undefined} className={tab}>
+        <LangLink href="/ulozene" onClick={() => (press("/ulozene")(), track("my_trips_open", { from: "tabbar" }))} aria-current={here("/ulozene")} className={tab}>
           {icon("bookmark")}
           {t("Moje výlety")}
         </LangLink>
-        <LangLink href="/nastavenia" aria-current={path === "/nastavenia" ? "page" : undefined} className={tab}>
+        <LangLink href="/nastavenia" onClick={press("/nastavenia")} aria-current={here("/nastavenia")} className={tab}>
           {icon("gear")}
           {t("Nastavenia")}
         </LangLink>
       </nav>
     </>
   );
+}
+
+/** The phone asked to save data, or the connection is slow (2G): load nothing ahead. */
+function saveData(): boolean {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return !!c && (c.saveData === true || /(^|-)2g$/.test(c.effectiveType ?? ""));
 }
 
 /** A text field has focus: the phone's keyboard is up, and the bar would ride on top of it. */
