@@ -203,6 +203,38 @@ function PlanCard({ plan, today }: { plan: SavedTrip; today: string }) {
 }
 
 /** Two tilted trip photos for the empty card; quiet tiles while the photo list loads. */
+/**
+ * Moje výlety with nothing planned (Peter 31 Dec 2026): say so plainly and give two ways to go and find a trip, the home
+ * list and the trips from your town.
+ */
+export function FindTripCard({ installed }: { installed: boolean }) {
+  const t = useT();
+  const btn = "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[14px] px-3 text-[15px] font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+  return (
+    <div data-find-trip className="rounded-[20px] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-card)]">
+      <div className="flex items-center gap-3.5">
+        <EmptyPhotos />
+        <div className="min-w-0 flex-1">
+          <strong className="block text-[16.5px] leading-tight">{t("Zatiaľ nemáte naplánovaný výlet")}</strong>
+          <span className="mt-0.5 block text-[13.5px] leading-snug text-[var(--muted)]">
+            {installed ? t("Vyberte si jeden a uložte ho, nájdete ho tu aj s mapou bez signálu.") : t("Vyberte si jeden a uložte ho, nájdete ho tu.")}
+          </span>
+        </div>
+      </div>
+      <div className="mt-3.5 flex gap-2.5">
+        <LangLink href="/" className={`${btn} bg-[var(--accent)] text-[var(--accent-contrast)]`}>
+          <UiIcon name="compass" size={19} />
+          {t("Nájsť výlet")}
+        </LangLink>
+        <LangLink href="/vylety-z" className={`${btn} bg-[var(--segment-bg)] text-[var(--foreground)]`}>
+          <UiIcon name="pin" size={19} />
+          {t("Z môjho mesta")}
+        </LangLink>
+      </div>
+    </div>
+  );
+}
+
 function EmptyPhotos() {
   const a = useThumb("devinska-kobyla");
   const b = useThumb("kamzik");
