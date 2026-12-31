@@ -459,6 +459,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
           fit: date && today && sun ? dayFit({ date, now, driveMin, hikeMin, location: sun }) : null,
           closed: date !== null && activeClosures(detail.closures, date).length > 0,
           closedText: date !== null ? closedLine(detail.closures, date, today ?? date, lang) : null,
+          closedShort: date !== null ? closedLine(detail.closures, date, today ?? date, lang, true) : null,
           stop: byBus ? stop : null,
           nearStop: stop,
           noStop: transit && !stop,
@@ -1434,6 +1435,13 @@ function MiniCard({ item }: { item: TripCardItem }) {
           <span>{formatKm(item.walkM, useLang())}</span>
           <span>{t(DIFFICULTY_LABEL[trail.difficulty])}</span>
         </p>
+        {/* Closed: the most important thing on the pop-up over the map (Peter, 31 Dec 2026). */}
+        {item.closed && (
+          <p className="mt-1.5 inline-flex items-start gap-1.5 rounded-xl bg-[var(--danger-bg)] px-2.5 py-1 text-[13.5px] font-semibold text-[var(--danger)]">
+            <UiIcon name="warn" size={14} className="mt-0.5 shrink-0" />
+            {item.closedText ?? t("Momentálne uzavretý")}
+          </p>
+        )}
       </div>
     </div>
   );

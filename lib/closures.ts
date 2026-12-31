@@ -106,8 +106,10 @@ export function closureManager(c: Closure, lang: Lang = "sk"): string {
  * mattered). Says the trip is closed now with the day it opens again, when we know it; "do odvolania" when the
  * closure has no end; and the from-to dates when it is open today but closed on the day the list plans for.
  * `day` is the list's day, `today` the Slovak date (both YYYY-MM-DD). Null when nothing covers `day`.
+ * `short` for the list card's one-line pill (Peter 31 Dec: the long one broke over two lines and cut the date off):
+ * "Uzavretý · otvára sa 16. 6."; the map pop-up has room for "Momentálne uzavretý · otvára sa 16. 6.".
  */
-export function closedLine(closures: Closure[], day: string, today: string, lang: Lang = "sk"): string | null {
+export function closedLine(closures: Closure[], day: string, today: string, lang: Lang = "sk", short = false): string | null {
   const active = activeClosures(closures, day);
   if (active.length === 0) return null;
   if (active.some(openEnded)) return tr(lang, "Uzavretý do odvolania");
@@ -120,9 +122,9 @@ export function closedLine(closures: Closure[], day: string, today: string, lang
     const d = addDaysIso(day, i);
     if (activeClosures(closures, d).length === 0) open = d;
   }
-  if (open === null) return tr(lang, "Momentálne uzavretý");
+  if (open === null) return tr(lang, short ? "Uzavretý" : "Momentálne uzavretý");
   // No year: it is always within the coming year, and the card has little room.
   const [, m, d] = open.split("-").map(Number);
   const when = lang === "en" ? `${d} ${MONTH_SHORT_EN[m - 1]}` : `${d}.\u00a0${m}.`;
-  return tr(lang, "Momentálne uzavretý · otvára sa {when}", { when });
+  return tr(lang, short ? "Uzavretý · otvára sa {when}" : "Momentálne uzavretý · otvára sa {when}", { when });
 }

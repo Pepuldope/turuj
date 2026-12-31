@@ -106,6 +106,9 @@ describe("closed line on home cards (Peter 31 Dec 2026: not just 'tomorrow')", (
     expect(closedLine([winter], "2027-01-02", "2027-01-01")).toBe("Momentálne uzavretý · otvára sa 16.\u00a06.");
     expect(closedLine([winter], "2027-01-02", "2027-01-01", "en")).toBe("Currently closed · opens 16 Jun");
   });
+  it("short form for the list card's one-line pill", () => {
+    expect(closedLine([winter], "2027-01-02", "2027-01-01", "sk", true)).toBe("Uzavretý · otvára sa 16.\u00a06.");
+  });
   it("never names a day of the week", () => {
     expect(closedLine([winter], "2027-01-02", "2027-01-01")).not.toMatch(/[Zz]ajtra|[Dd]nes/);
   });
