@@ -5,7 +5,7 @@ import { startTransition, useCallback, useDeferredValue, useEffect, useId, useLa
 import type { Difficulty, LatLng, TrailDetail } from "@/lib/types";
 import { driveDestination, longerFit, nearestStop, realMatchesFirst, primaryTrailhead, routeWalk, sunLocation, trailDetailFrom } from "@/lib/data";
 import { formatKm, pickWalk, walkMinutes } from "@/lib/walkFacts";
-import { activeClosures } from "@/lib/closures";
+import { activeClosures, closedLine } from "@/lib/closures";
 import { hikeMinutes } from "@/lib/dayPlan";
 import { addDaysIso, dayFit, dayInSentence, isoDate } from "@/lib/days";
 import { TOWN_EXACT_KM, quickDriveMin, transitMinutes } from "@/lib/drive";
@@ -458,6 +458,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
           distanceM: start && th ? haversineM(start, th.location) : null,
           fit: date && today && sun ? dayFit({ date, now, driveMin, hikeMin, location: sun }) : null,
           closed: date !== null && activeClosures(detail.closures, date).length > 0,
+          closedText: date !== null ? closedLine(detail.closures, date, today ?? date, lang) : null,
           stop: byBus ? stop : null,
           nearStop: stop,
           noStop: transit && !stop,
@@ -477,7 +478,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
     const noneFit = fitting.length === 0 && open.length > 0;
     // Places on the list only through a longer route come after every real match, late ones included.
     return { listedAll: [...realMatchesFirst([...fitting, ...late]), ...all.filter(out)], noneFit };
-  }, [trails, destinations, drives, startDrives, driveStatus, withKids, easier, goalFilter, diffFilter, timeFilter, farFilter, date, today, start, transit]);
+  }, [trails, destinations, drives, startDrives, driveStatus, withKids, easier, goalFilter, diffFilter, timeFilter, farFilter, date, today, start, transit, lang]);
 
   const bySlug = useMemo(() => new Map(listedAll.map((i) => [i.detail.trail.slug, i])), [listedAll]);
 
@@ -1198,7 +1199,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
             <span>
               {date === today
                 ? t("Dnes už za svetla nestihnete žiadny výlet. Ukazujeme všetky.")
-                : t("{Day} za svetla nestihnete žiadny výlet. Ukazujeme všetky.", { Day: dayWord.charAt(0).toUpperCase() + dayWord.slice(1) })}
+                : t("Za svetla teraz nestihnete žiadny výlet. Ukazujeme všetky.")}
             </span>
           </p>
           {date === today && (
