@@ -851,7 +851,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
   const popover = isDesktop && preview && (peekTrip || preview.kind === "trail") && (
     <div
       className={`absolute z-10 w-[300px] rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-3 shadow-[var(--shadow-float)] ${peekTrip ? "pointer-events-none" : ""}`}
-      style={{ left: `min(${preview.x + 18}px, calc(100% - 308px))`, top: `max(8px, min(${preview.y - 60}px, calc(100% - ${peekTrip ? 110 : 300}px)))` }}
+      style={{ left: `min(${preview.x + 18}px, calc(100% - 308px))`, top: `max(8px, min(${preview.y - 60}px, calc(100% - ${peekTrip ? (peekTrip.closed ? 170 : 110) : 300}px)))` }}
     >
       {peekTrip ? (
         <MiniCard item={peekTrip} />
@@ -1406,7 +1406,8 @@ function MiniCard({ item }: { item: TripCardItem }) {
   // The visited mark here too (Peter, 26 Nov 2026): the card that pops up over the map is the same place as its list card.
   const visited = useVisitedTrips().has(trail.slug);
   return (
-    <div className="flex items-start gap-3 pr-8">
+    <div className="flex flex-col gap-3">
+      <div className="flex items-start gap-3 pr-8">
       <span className="relative shrink-0">
         <GoalTile goal={goal} size={44} />
         {visited && <CardVisitMark className="absolute -top-1.5 -left-1.5 grid ring-1 ring-[#14233b]/15" />}
@@ -1435,14 +1436,24 @@ function MiniCard({ item }: { item: TripCardItem }) {
           <span>{formatKm(item.walkM, useLang())}</span>
           <span>{t(DIFFICULTY_LABEL[trail.difficulty])}</span>
         </p>
-        {/* Closed: the most important thing on the pop-up over the map (Peter, 31 Dec 2026). */}
-        {item.closed && (
-          <p className="mt-1.5 inline-flex items-start gap-1.5 rounded-xl bg-[var(--danger-bg)] px-2.5 py-1 text-[13.5px] font-semibold text-[var(--danger)]">
-            <UiIcon name="warn" size={14} className="mt-0.5 shrink-0" />
-            {item.closedText ?? t("Momentálne uzavretý")}
-          </p>
-        )}
+        </div>
       </div>
+      {/* Closed: the most important thing on the pop-up over the map (Peter, 31 Dec 2026), so the card's full width
+          and bigger text, not squeezed under the facts ("I don't like how small it is"). */}
+      {item.closed && (
+        // Two planned rows, not one that wraps: "Momentálne uzavretý" big, the opening day under it.
+        <p className="flex items-start gap-2.5 rounded-xl bg-[var(--danger-bg)] px-3 py-2.5 text-[var(--danger)]">
+          <UiIcon name="warn" size={20} className="mt-0.5 shrink-0" />
+          <span className="flex flex-col">
+            <span className="text-[17px] leading-snug font-bold">{(item.closedText ?? t("Momentálne uzavretý")).split(" · ")[0]}</span>
+            {item.closedText?.includes(" · ") && (
+              <span className="text-[15px] leading-snug font-semibold">
+                {item.closedText.split(" · ")[1].charAt(0).toUpperCase() + item.closedText.split(" · ")[1].slice(1)}
+              </span>
+            )}
+          </span>
+        </p>
+      )}
     </div>
   );
 }
