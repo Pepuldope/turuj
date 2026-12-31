@@ -11,7 +11,6 @@ import { PassedPlanAnswers } from "@/components/PassedPlanAnswers";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 import { nextPlan, planDay, planToAsk, PLAN_RESULT_HASH } from "@/lib/nextPlan";
-import { pluralClass } from "@/lib/closedToday";
 import { thumbSrcSet, useThumb } from "@/components/TripCard";
 import { photoFocus } from "@/lib/photoFocus";
 import { usePutPlanBack } from "@/lib/openPlan";
@@ -83,7 +82,6 @@ function MyTripsRow({ trips, visits, today, showEmpty }: { trips: readonly Saved
   const t = useT();
   const ahead = plansAhead(trips, today);
   const shown = ahead.slice(0, 2);
-  const more = ahead.length - shown.length;
   const history = myTripsParts(myTripsCounts(trips, visits)).length > 0;
   if (shown.length === 0 && !showEmpty) return null;
   return (
@@ -123,7 +121,7 @@ function MyTripsRow({ trips, visits, today, showEmpty }: { trips: readonly Saved
               </li>
             )}
           </ul>
-          {shown.length > 1 && <OpenMyTrips more={more} />}
+          {shown.length > 1 && <OpenMyTrips />}
         </>
       )}
     </section>
@@ -142,9 +140,8 @@ function plansAhead(trips: readonly SavedTrip[], today: string): SavedTrip[] {
   return out;
 }
 
-const MORE = { one: "{n} ďalší", few: "{n} ďalšie", many: "{n} ďalších" } as const;
-
-function OpenMyTrips({ more = 0 }: { more?: number }) {
+// No count of the other plans here: counts read as notifications (Peter 31 Dec 2026); only Nastavenia shows one.
+function OpenMyTrips() {
   const t = useT();
   return (
     <LangLink
@@ -154,7 +151,6 @@ function OpenMyTrips({ more = 0 }: { more?: number }) {
     >
       <UiIcon name="bookmark" size={19} className="shrink-0 text-[var(--accent)]" />
       <strong className="min-w-0 flex-1 text-[15px]">{t("Otvoriť Moje výlety")}</strong>
-      {more > 0 && <span className="text-[13.5px] whitespace-nowrap text-[var(--muted)]">{t(MORE[pluralClass(more)], { n: more })}</span>}
       <UiIcon name="chev" size={18} className="shrink-0 text-[var(--accent)]" />
     </LangLink>
   );

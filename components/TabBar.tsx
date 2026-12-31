@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { track } from "@/lib/analytics";
 import { LangLink, useT } from "@/lib/i18n";
 import { skPath } from "@/lib/lang";
-import { useSavedTrips } from "@/lib/savedTrips";
 import { barlessPath, useTabBarHidden } from "@/lib/tabBar";
 import { UiIcon } from "@/components/UiIcon";
 import type { UiIconName } from "@/lib/uiIcons";
@@ -14,7 +13,7 @@ import type { UiIconName } from "@/lib/uiIcons";
 export const TAB_BAR_PX = 60;
 
 /**
- * Phone and iPhone app: Objaviť · Moje výlety · Z mesta along the bottom (Peter 30 Dec 2026, C318: Moje výlety was not a
+ * Phone and iPhone app: Objaviť · Z mesta · Moje výlety · Nastavenia along the bottom (Peter 30 Dec 2026, C318: Moje výlety was not a
  * main focus of the site). Never on a computer (lg and up), on a trip's pages while planning, on the trail screen (it holds a
  * hide) or while typing. Pages with their own fixed things near the bottom read --tabbar-h to sit above it.
  */
@@ -23,8 +22,6 @@ export function TabBar() {
   const path = skPath(usePathname() ?? "/");
   const hiddenByPage = useTabBarHidden();
   const typing = useTyping();
-  const { trips } = useSavedTrips();
-  const planned = trips.filter((trip) => !trip.doneAt).length;
   const show = !barlessPath(path) && !hiddenByPage && !typing;
   const firm = useFirmTaps();
 
@@ -35,15 +32,11 @@ export function TabBar() {
   }, [show]);
 
   if (barlessPath(path)) return null;
-  const tab = "relative flex flex-1 flex-col items-center justify-center gap-0.5 pt-1.5 text-[12px] font-semibold text-[var(--muted)] aria-[current=page]:font-extrabold aria-[current=page]:text-[var(--accent)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent)]";
-  const icon = (name: UiIconName, badge?: number) => (
+  const tab = "relative flex flex-1 flex-col items-center justify-center gap-0.5 pt-1.5 whitespace-nowrap text-[11.5px] font-semibold text-[var(--muted)] aria-[current=page]:font-extrabold aria-[current=page]:text-[var(--accent)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent)]";
+  // No count on the tab: a number there reads as unread notifications (Peter 31 Dec 2026); home shows the plans.
+  const icon = (name: UiIconName) => (
     <span className="relative grid h-6 place-items-center">
       <UiIcon name={name} size={24} />
-      {!!badge && (
-        <span className="absolute -top-1.5 left-[calc(50%+5px)] grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--accent)] px-1 text-[11px] leading-none font-extrabold text-[var(--accent-contrast)]">
-          {badge}
-        </span>
-      )}
     </span>
   );
   return (
@@ -57,18 +50,23 @@ export function TabBar() {
         className={`fixed inset-x-0 bottom-0 z-30 flex touch-none select-none [-webkit-touch-callout:none] border-t border-[var(--border)] bg-[var(--card-bg)] pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(20,35,59,.06)] transition-transform duration-200 motion-reduce:transition-none lg:hidden ${show ? "" : "pointer-events-none translate-y-full"}`}
         style={{ height: `calc(${TAB_BAR_PX}px + env(safe-area-inset-bottom))` }}
       >
+        {/* Four tabs (Peter 31 Dec 2026): the two ways to find a trip on the left, your own things on the right, Nastavenia
+            last. Účet went: it only opened the sign-in window the round button top right opens. */}
         <LangLink href="/" aria-current={path === "/" ? "page" : undefined} className={tab}>
           {icon("compass")}
           {t("Objaviť")}
         </LangLink>
-        <LangLink href="/ulozene" onClick={() => track("my_trips_open", { from: "tabbar" })} aria-current={path === "/ulozene" ? "page" : undefined} className={tab}>
-          {icon("bookmark", planned)}
-          {t("Moje výlety")}
-        </LangLink>
-        {/* Not Účet: it only opened the sign-in window the round button top right opens (Peter 31 Dec 2026). */}
         <LangLink href="/vylety-z" aria-current={path === "/vylety-z" || path.startsWith("/vylety-z/") ? "page" : undefined} className={tab}>
           {icon("pin")}
           {t("Z mesta")}
+        </LangLink>
+        <LangLink href="/ulozene" onClick={() => track("my_trips_open", { from: "tabbar" })} aria-current={path === "/ulozene" ? "page" : undefined} className={tab}>
+          {icon("bookmark")}
+          {t("Moje výlety")}
+        </LangLink>
+        <LangLink href="/nastavenia" aria-current={path === "/nastavenia" ? "page" : undefined} className={tab}>
+          {icon("gear")}
+          {t("Nastavenia")}
         </LangLink>
       </nav>
     </>
