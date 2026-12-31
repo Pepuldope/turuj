@@ -70,7 +70,7 @@ export interface TripCardItem {
   fit: DayFit | null;
   /** A closure (e.g. TANAP winter) covers the picked day. */
   closed: boolean;
-  /** "Teraz uzavretý · otvára sa 16. 6." (lib/closures.ts closedLine): when the closure ends, not just the list's day. */
+  /** "Momentálne uzavretý · otvára sa 16. 6." (lib/closures.ts closedLine): when the closure ends, not just the list's day. */
   closedText: string | null;
   /** By train/bus: the stop the walk starts from. */
   stop: TransitStop | null;
@@ -106,12 +106,12 @@ function pillFor(item: TripCardItem, dayWord: string | null, lang: Lang): Pill |
   const { fit, closed, driveMin, stop } = item;
   const t = (sk: string, vars?: Record<string, string | number>) => tr(lang, sk, vars);
   const isToday = dayWord === "dnes" || dayWord === "today";
-  if (closed) return { tone: "closed", text: item.closedText ?? t("Teraz uzavretý") };
+  if (closed) return { tone: "closed", text: item.closedText ?? t("Momentálne uzavretý") };
   if (!fit) return null;
   if (fit.status === "too-late") return { tone: "no", text: isToday ? t("Dnes už nestihnete · skúste zajtra") : t("Vtedy už nestihnete · skúste zajtra") };
   // Home has no day picker, so these lines name no day (Peter, 31 Dec 2026: home isn't only about tomorrow).
   if (fit.status === "too-early") return { tone: "no", text: t("Museli by ste vyraziť pred {h}:00", { h: EARLIEST_DEPARTURE_HOUR }) };
-  if (fit.status === "too-long") return { tone: "no", text: t("Na tento výlet je teraz málo svetla") };
+  if (fit.status === "too-long") return { tone: "no", text: t("Na tento výlet je momentálne málo svetla") };
   // Plain, calm words (Peter, 28 Dec: the redesign's "Vyrazte do" read as pushy).
   const verb = t(driveMin !== null ? "odchod do" : stop ? "na zastávke do" : "štart do");
   const tight = isToday && fit.latest.getTime() - Date.now() < TIGHT_MIN * 60000;

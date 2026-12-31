@@ -1199,7 +1199,7 @@ export function HomeExplorer({ trails: initial, knownTowns, builtOn }: Props) {
             <span>
               {date === today
                 ? t("Dnes už za svetla nestihnete žiadny výlet. Ukazujeme všetky.")
-                : t("Za svetla teraz nestihnete žiadny výlet. Ukazujeme všetky.")}
+                : t("Za svetla momentálne nestihnete žiadny výlet. Ukazujeme všetky.")}
             </span>
           </p>
           {date === today && (
