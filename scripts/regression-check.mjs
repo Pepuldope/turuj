@@ -897,6 +897,7 @@ CHECKS.push({
   },
 });
 
+
 // R34 (Peter, 31 Dec 2026): taps on the phone's bottom bar were sometimes lost (read as a tiny scroll, or seemed to reach
 // the page behind), and its Účet tab only opened the sign-in window the round button top right opens.
 CHECKS.push({
@@ -1011,6 +1012,32 @@ CHECKS.push({
     const f = parseFloat(r.fill);
     if (!(f > 0 && f < 100)) bad.push(`blue walked part is "${r.fill}"`);
     return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `inset ${r.left}/${r.right} px, walked part ${r.fill}` };
+  },
+});
+
+// R37 (Peter, 1 Jan 2027): the "Boli ste tam?" box under a passed plan: "other day is nonsensical and cancel could be
+// interpreted as just closing the box". Now "Áno, boli sme", "Presunúť", "Zmazať plán"; deleting asks in the box first.
+CHECKS.push({
+  id: "R37",
+  said: "1 Jan 2027: the passed-plan box said \"Iný deň\" and \"Zrušiť\" (unclear; Zrušiť deleted the plan in one tap).",
+  title: "Moje výlety, passed plan: \"Áno, boli sme\", \"Presunúť\", \"Zmazať plán\", and deleting asks first",
+  async run() {
+    const trip = { slug: "test-sitno", name: "Sitno", date: "2026-11-14", time: "8:00", driveMin: 60, hikeMin: 180, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2026-11-10T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    const card = page.locator("[data-plan-card]").first();
+    const labels = await card.locator("button").evaluateAll((bs) => bs.filter((b) => b.getClientRects().length).map((b) => b.textContent.trim()));
+    for (const want of ["Áno, boli sme", "Presunúť", "Zmazať plán"]) if (!labels.includes(want)) bad.push(`no "${want}"`);
+    for (const old of ["Iný deň", "Zrušiť", "Boli sme tu"]) if (labels.includes(old)) bad.push(`still "${old}"`);
+    if (labels.includes("Zmazať plán")) {
+      await card.getByRole("button", { name: "Zmazať plán" }).click();
+      await page.waitForTimeout(300);
+      if (!(await page.locator("[data-plan-card]").count())) bad.push("one tap on Zmazať plán removed the plan");
+      if (!(await card.getByRole("button", { name: "Áno, zmazať" }).count())) bad.push("no \"Áno, zmazať\" question");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `buttons: ${labels.filter((l) => !/^Prehrať/.test(l)).join(", ")}; delete asks first` };
   },
 });
 
