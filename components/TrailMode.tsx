@@ -38,6 +38,8 @@ const UNMARKED_COLOUR = "#8a6a4a";
 interface Active {
   slug: string;
   day: string;
+  /** "← Moje výlety" was tapped: the walk is kept, but Moje výlety no longer jumps back to it by itself. */
+  left?: boolean;
   memo: number | null;
 }
 
@@ -54,6 +56,15 @@ export function activeTrip(): Active | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * The visitor went back to Moje výlety from the trail screen (Peter 1 Jan 2027: after starting a trip, Moje výlety kept
+ * opening its map instead of the list). The walk stays for "Začať výlet" and a reopened app; only the jump back stops.
+ */
+export function leaveActive() {
+  const v = activeTrip();
+  if (v) writeActive({ ...v, left: true });
 }
 
 function writeActive(v: Active | null) {
@@ -181,6 +192,9 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
       stop();
     };
   }, [live, walk, trip.slug]);
+
+  // Leaving the screen any way but closing the app (← Moje výlety, Back, the tab bar) stops Moje výlety jumping back to it.
+  useEffect(() => () => leaveActive(), []);
 
   // No page scrolling behind the screen.
   useEffect(() => {
