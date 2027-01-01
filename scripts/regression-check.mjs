@@ -1230,6 +1230,43 @@ CHECKS.push({
   },
 });
 
+// R43 (Peter, 1 Jan 2027, Mac): "the top bar things blink when scrolling up" on Moje výlety. On a computer the pill
+// never hides, but the phone bar's "coming back" pop (scale + fade) still ran on it at every scroll up.
+CHECKS.push({
+  id: "R43",
+  said: "1 Jan 2027: on a computer the top-right pill blinked every time the page was scrolled up.",
+  title: "Computer: scrolling down and back up runs no animation on the top bar",
+  async run() {
+    const trips = Array.from({ length: 8 }, (_, i) => ({ slug: `test-${i}`, name: `Výlet ${i}`, date: "2027-06-12", time: "8:00", driveMin: 60, hikeMin: 180, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2026-12-30T10:00:00Z", offline: "none" }));
+    const v = await open("/ulozene", { vp: DESKTOP, storage: { "turuj-start": BA, "turuj-saved-trips": trips } });
+    const { page } = v;
+    await page.mouse.move(600, 500);
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => {
+      window.__barAnims = 0;
+      const bar = document.querySelector("[data-topbar]");
+      const seen = new Set();
+      const tick = () => {
+        for (const a of document.getAnimations()) {
+          const t = a.effect && a.effect.target;
+          if (bar && t instanceof Element && bar.contains(t) && !seen.has(a)) {
+            seen.add(a);
+            window.__barAnims++;
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+    await page.mouse.wheel(0, -300);
+    await page.waitForTimeout(700);
+    const n = await page.evaluate(() => window.__barAnims);
+    await v.close();
+    return { ok: n === 0, detail: n ? `${n} animation(s) ran on the top bar while scrolling up` : "no animation on the top bar" };
+  },
+});
+
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
   const t0 = Date.now();
