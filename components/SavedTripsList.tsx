@@ -6,7 +6,13 @@ import { setTripStops } from "@/lib/tripStops";
 import { useEffect, useRef, useState } from "react";
 import type { DayPlan } from "@/lib/dayPlan";
 import { useCachedJson } from "@/lib/useDriveRoute";
-import { FORECAST_DAYS, forecastForDay, mergeForecast, tripWeatherReport, weatherNotes } from "@/lib/weather";
+import {
+  FORECAST_DAYS,
+  forecastForDay,
+  mergeForecast,
+  tripWeatherReport,
+  weatherNotes,
+} from "@/lib/weather";
 import type { WeatherForecast } from "@/lib/weather";
 import { weatherUrl, wetText } from "@/components/WeatherBlock";
 import type { Lang } from "@/lib/lang";
@@ -24,7 +30,12 @@ import { isoDate, shareDay } from "@/lib/days";
 import { sharePath, shareText } from "@/lib/links";
 import { clock } from "@/lib/zoned";
 import { useShareSend } from "@/components/ShareButton";
-import { VERDICT_SHORT, formatDateSk, formatDuration, formatTime } from "@/lib/format";
+import {
+  VERDICT_SHORT,
+  formatDateSk,
+  formatDuration,
+  formatTime,
+} from "@/lib/format";
 import { useSavedTrips, keySlug, planKey } from "@/lib/savedTrips";
 import { pickCustom } from "@/lib/customSaved";
 import { noteOpenedPlan } from "@/lib/openPlan";
@@ -48,7 +59,12 @@ function todayIso(): string {
 /** Saved trips on this device. Renders from the saved snapshots alone, so it works offline. */
 /** A plan by its key (?otvorit=, ?na-trase=); an address from before C235 names the slug: then the route's nearest plan. */
 function byKey(trips: SavedTrip[], key: string): SavedTrip | undefined {
-  return trips.find((x) => planKey(x) === key) ?? trips.filter((x) => x.slug === key).sort((a, b) => a.date.localeCompare(b.date))[0];
+  return (
+    trips.find((x) => planKey(x) === key) ??
+    trips
+      .filter((x) => x.slug === key)
+      .sort((a, b) => a.date.localeCompare(b.date))[0]
+  );
 }
 
 export function SavedTripsList() {
@@ -66,9 +82,15 @@ export function SavedTripsList() {
   const [demo, setDemo] = useState<"plan" | "walk" | null>(null);
   useEffect(() => {
     const host = window.location.hostname;
-    if (!host.endsWith(".workers.dev") && host !== "localhost" && host !== "127.0.0.1") return;
+    if (
+      !host.endsWith(".workers.dev") &&
+      host !== "localhost" &&
+      host !== "127.0.0.1"
+    )
+      return;
     const kind = new URLSearchParams(window.location.search).get("ukazka");
-    const pick = kind === "po-vylete" ? "plan" : kind === "po-zazname" ? "walk" : null;
+    const pick =
+      kind === "po-vylete" ? "plan" : kind === "po-zazname" ? "walk" : null;
     if (pick) queueMicrotask(() => setDemo(pick));
   }, []);
   const { openPlan } = useTripSettings();
@@ -81,11 +103,16 @@ export function SavedTripsList() {
   // reopened app finds it (offline, the saved page is served whatever the query).
   const [onTrail, setOnTrail] = useState<string | null>(null);
   useEffect(() => {
-    const sync = () => setOnTrail(new URLSearchParams(window.location.search).get("na-trase"));
+    const sync = () =>
+      setOnTrail(new URLSearchParams(window.location.search).get("na-trase"));
     // Opened the app again during a walk started today: straight back to it.
     const going = activeTrip();
     if (!new URLSearchParams(window.location.search).has("na-trase") && going) {
-      window.history.replaceState(null, "", `?na-trase=${encodeURIComponent(going.slug)}`);
+      window.history.replaceState(
+        null,
+        "",
+        `?na-trase=${encodeURIComponent(going.slug)}`,
+      );
     }
     sync();
     window.addEventListener("popstate", sync);
@@ -93,7 +120,11 @@ export function SavedTripsList() {
   }, []);
   const startTrip = (trip: SavedTrip) => {
     trackTrailStart(trip.slug);
-    window.history.pushState(null, "", `?na-trase=${encodeURIComponent(planKey(trip))}`);
+    window.history.pushState(
+      null,
+      "",
+      `?na-trase=${encodeURIComponent(planKey(trip))}`,
+    );
     setOnTrail(planKey(trip));
   };
   const closeTrip = () => {
@@ -104,7 +135,12 @@ export function SavedTripsList() {
 
   function open(trip: SavedTrip) {
     // openPlan, not update: the home list's own day comes back when the visitor returns to it (lib/tripSettings.tsx).
-    openPlan({ date: trip.date, time: trip.time, ...(trip.travel ? { travel: trip.travel } : {}), ...(trip.withKids !== undefined ? { withKids: trip.withKids } : {}) });
+    openPlan({
+      date: trip.date,
+      time: trip.time,
+      ...(trip.travel ? { travel: trip.travel } : {}),
+      ...(trip.withKids !== undefined ? { withKids: trip.withKids } : {}),
+    });
     if (trip.start) setManualStart(trip.start, "remembered");
     setTripStops(trip.slug, trip.stops ?? []);
     noteOpenedPlan(trip);
@@ -133,10 +169,33 @@ export function SavedTripsList() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trips]);
 
+  // The preview sample (?ukazka=), on an empty list too: a preview has no saved trips.
+  const sample = demo && (
+    <TripDone
+      slug="sitno"
+      name="Sitno"
+      date={todayIso()}
+      numbers={
+        demo === "walk"
+          ? { distanceM: 5640, minutes: 168, ascentM: 412, from: "walk" }
+          : { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" }
+      }
+      planned={
+        demo === "walk"
+          ? { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" }
+          : null
+      }
+      reviewed={false}
+      sample
+      onClose={() => setDemo(null)}
+    />
+  );
+
   // No plan was ever saved: the note, and under it the places ticked by hand on their trip pages, if any.
   if (trips.length === 0) {
     return (
       <>
+        {sample}
         <FindTripCard installed={installed} />
         <VisitedList />
       </>
@@ -151,18 +210,7 @@ export function SavedTripsList() {
     <>
       {walking && <TrailMode trip={walking} onClose={closeTrip} />}
       {/* "Áno, boli sme": the visit is saved and the done screen shows (Peter 1 Jan 2027, design A). */}
-      {demo && (
-        <TripDone
-          slug="sitno"
-          name="Sitno"
-          date={todayIso()}
-          numbers={demo === "walk" ? { distanceM: 5640, minutes: 168, ascentM: 412, from: "walk" } : { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" }}
-          planned={demo === "walk" ? { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" } : null}
-          reviewed={false}
-          sample
-          onClose={() => setDemo(null)}
-        />
-      )}
+      {sample}
       {confirming && (
         <PlanDone
           trip={confirming}
@@ -177,14 +225,27 @@ export function SavedTripsList() {
             <FindTripCard installed={installed} />
           </div>
         )}
-        <Reveal open={planned.length > 0} className="roll-gap [--roll-gap:20px]" appear={touched} animate={touched}>
+        <Reveal
+          open={planned.length > 0}
+          className="roll-gap [--roll-gap:20px]"
+          appear={touched}
+          animate={touched}
+        >
           <Reveal open={visits.length > 0} animate={touched} appear={touched}>
             <h2 className="pb-5 text-base font-bold">{t("Plánované")}</h2>
           </Reveal>
-          <TripList trips={trips} today={today} open={open} remove={remove} ask={(trip) => {
-            setTouched(true);
-            setConfirming(trip);
-          }} start={startTrip} animate={touched} />
+          <TripList
+            trips={trips}
+            today={today}
+            open={open}
+            remove={remove}
+            ask={(trip) => {
+              setTouched(true);
+              setConfirming(trip);
+            }}
+            start={startTrip}
+            animate={touched}
+          />
         </Reveal>
         <VisitedList />
       </div>
@@ -212,8 +273,22 @@ function TripList({
   return (
     <ul className="flex flex-col">
       {trips.map((trip) => (
-        <Reveal as="li" key={planKey(trip)} open={!trip.doneAt} className="roll-gap [--roll-gap:12px]" appear={animate} animate={animate}>
-          <TripCard trip={trip} today={today} open={open} remove={remove} ask={ask} start={start} />
+        <Reveal
+          as="li"
+          key={planKey(trip)}
+          open={!trip.doneAt}
+          className="roll-gap [--roll-gap:12px]"
+          appear={animate}
+          animate={animate}
+        >
+          <TripCard
+            trip={trip}
+            today={today}
+            open={open}
+            remove={remove}
+            ask={ask}
+            start={start}
+          />
         </Reveal>
       ))}
     </ul>
@@ -239,50 +314,119 @@ function useSavedWeather(trip: SavedTrip, plan: DayPlan | null, past: boolean) {
   const { patch } = useSavedTrips();
   const [now] = useState(() => Date.now());
   const saved = trip.weather;
-  const over = past || (!!plan && plan.segments[plan.segments.length - 1].end.getTime() < now);
-  const inRange = !!plan && !over && plan.hikeStart.getTime() - now < FORECAST_DAYS * DAY;
+  const over =
+    past ||
+    (!!plan && plan.segments[plan.segments.length - 1].end.getTime() < now);
+  const inRange =
+    !!plan && !over && plan.hikeStart.getTime() - now < FORECAST_DAYS * DAY;
   const url = saved?.url ?? weatherUrl(trip.sun);
   const live = useCachedJson<WeatherForecast>(inRange ? url : null);
-  const liveTop = useCachedJson<WeatherForecast>(inRange ? (saved?.topUrl ?? null) : null);
-  const below = live.data ? mergeForecast(saved?.below, forecastForDay(live.data, trip.date)) : null;
-  const above = liveTop.data ? mergeForecast(saved?.above, forecastForDay(liveTop.data, trip.date)) : null;
+  const liveTop = useCachedJson<WeatherForecast>(
+    inRange ? (saved?.topUrl ?? null) : null,
+  );
+  const below = live.data
+    ? mergeForecast(saved?.below, forecastForDay(live.data, trip.date))
+    : null;
+  const above = liveTop.data
+    ? mergeForecast(saved?.above, forecastForDay(liveTop.data, trip.date))
+    : null;
   const key = `${live.data?.updated}|${liveTop.data?.updated}`;
   useEffect(() => {
     if (!below) return;
-    if (saved && saved.below?.updated === below.updated && (above === null || saved.above?.updated === above.updated)) return;
+    if (
+      saved &&
+      saved.below?.updated === below.updated &&
+      (above === null || saved.above?.updated === above.updated)
+    )
+      return;
     patch(planKey(trip), {
-      weather: { url, topUrl: saved?.topUrl ?? null, below, above: above ?? saved?.above ?? null, at: new Date().toISOString() },
+      weather: {
+        url,
+        topUrl: saved?.topUrl ?? null,
+        below,
+        above: above ?? saved?.above ?? null,
+        at: new Date().toISOString(),
+      },
     });
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   const none = { below: null, above: null, copyAt: null };
   if (over) {
-    if (saved?.below?.steps.length) return { below: saved.below, above: saved.above, copyAt: saved.at, missing: null };
+    if (saved?.below?.steps.length)
+      return {
+        below: saved.below,
+        above: saved.above,
+        copyAt: saved.at,
+        missing: null,
+      };
     return { ...none, missing: plan ? ("lost" as const) : null };
   }
   if (!inRange) return { ...none, missing: plan ? ("far" as const) : null };
-  if (below) return { below, above: above ?? saved?.above ?? null, copyAt: null, missing: null };
+  if (below)
+    return {
+      below,
+      above: above ?? saved?.above ?? null,
+      copyAt: null,
+      missing: null,
+    };
   const loading = live.status === "loading" || live.status === "idle";
-  if (saved?.below) return { below: saved.below, above: saved.above, copyAt: loading ? null : saved.at, missing: null };
+  if (saved?.below)
+    return {
+      below: saved.below,
+      above: saved.above,
+      copyAt: loading ? null : saved.at,
+      missing: null,
+    };
   return { ...none, missing: loading ? null : ("signal" as const) };
 }
 
 /** The weather lines under the dial: the day in words and temperatures, rain, storm/wind/frost notes, and how old a saved copy is. */
-function SavedWeatherLines({ plan, below, above, copyAt, missing }: { plan: DayPlan; below: WeatherForecast | null; above: WeatherForecast | null; copyAt: string | null; missing: "far" | "signal" | "lost" | null }) {
+function SavedWeatherLines({
+  plan,
+  below,
+  above,
+  copyAt,
+  missing,
+}: {
+  plan: DayPlan;
+  below: WeatherForecast | null;
+  above: WeatherForecast | null;
+  copyAt: string | null;
+  missing: "far" | "signal" | "lost" | null;
+}) {
   const t = useT();
   const lang = useLang();
   if (!below) {
     if (!missing) return null;
     const text =
-      missing === "far" ? t("Predpoveď na tento deň ešte nie je.") : missing === "lost" ? t("Predpoveď na tento deň sa neuložila.") : t("Predpoveď počasia sa načíta, keď budete mať signál.");
+      missing === "far"
+        ? t("Predpoveď na tento deň ešte nie je.")
+        : missing === "lost"
+          ? t("Predpoveď na tento deň sa neuložila.")
+          : t("Predpoveď počasia sa načíta, keď budete mať signál.");
     return <p className="text-[13px] text-[var(--muted)]">{text}</p>;
   }
   const from = plan.segments[0].start;
   const to = plan.segments[plan.segments.length - 1].end;
-  const report = tripWeatherReport(below, above, from, to, { from: plan.hikeStart, to: plan.hikeEnd }, lang);
-  if (!report) return <p className="text-[13px] text-[var(--muted)]">{t("Predpoveď na tento deň ešte nie je.")}</p>;
+  const report = tripWeatherReport(
+    below,
+    above,
+    from,
+    to,
+    { from: plan.hikeStart, to: plan.hikeEnd },
+    lang,
+  );
+  if (!report)
+    return (
+      <p className="text-[13px] text-[var(--muted)]">
+        {t("Predpoveď na tento deň ešte nie je.")}
+      </p>
+    );
   const notes = weatherNotes(below, above, plan.hikeStart, plan.hikeEnd, lang);
   const stormy = notes.some((n) => n.strong);
-  const temp = report.tempMin === report.tempMax ? `${report.tempMax}` : t("{a} až {b}", { a: report.tempMin, b: report.tempMax });
+  const temp =
+    report.tempMin === report.tempMax
+      ? `${report.tempMax}`
+      : t("{a} až {b}", { a: report.tempMin, b: report.tempMax });
   const worst = report.worst.charAt(0).toUpperCase() + report.worst.slice(1);
   return (
     <div className="flex flex-col gap-1 text-sm">
@@ -291,16 +435,36 @@ function SavedWeatherLines({ plan, below, above, copyAt, missing }: { plan: DayP
         <span className="font-medium">
           {worst}, {temp.replaceAll("-", "−")}&nbsp;°C
         </span>
-        {report.topMin !== null && <span className="opacity-70">, {t("na vrchole až {t} °C", { t: String(report.topMin).replace("-", "−") }).replace(" °C", "\u00a0°C")}</span>}
+        {report.topMin !== null && (
+          <span className="opacity-70">
+            ,{" "}
+            {t("na vrchole až {t} °C", {
+              t: String(report.topMin).replace("-", "−"),
+            }).replace(" °C", "\u00a0°C")}
+          </span>
+        )}
       </p>
-      {report.wet && !stormy && <p className="text-[13px] font-semibold text-[var(--warn)]">{wetText(report.wet, lang)}</p>}
+      {report.wet && !stormy && (
+        <p className="text-[13px] font-semibold text-[var(--warn)]">
+          {wetText(report.wet, lang)}
+        </p>
+      )}
       {notes.map((n) => (
-        <p key={n.text} className={`flex items-start gap-1.5 text-[13px] font-semibold ${n.strong ? "text-[var(--danger)]" : "text-[var(--warn)]"}`}>
-          {n.strong && <UiIcon name="warn" size={16} className="mt-0.5 shrink-0" />}
+        <p
+          key={n.text}
+          className={`flex items-start gap-1.5 text-[13px] font-semibold ${n.strong ? "text-[var(--danger)]" : "text-[var(--warn)]"}`}
+        >
+          {n.strong && (
+            <UiIcon name="warn" size={16} className="mt-0.5 shrink-0" />
+          )}
           <span>{n.text}</span>
         </p>
       ))}
-      {copyAt && <p className="text-[13px] text-[var(--muted)]">{t("Uložená predpoveď z {when}.", { when: copyTime(copyAt, lang) })}</p>}
+      {copyAt && (
+        <p className="text-[13px] text-[var(--muted)]">
+          {t("Uložená predpoveď z {when}.", { when: copyTime(copyAt, lang) })}
+        </p>
+      )}
     </div>
   );
 }
@@ -351,142 +515,245 @@ function TripCard({
   const send = () => {
     if (!plan) return;
     const byStop = transit && trip.driveMin !== null;
-    const url = new URL(sharePath(trip.slug, { date: trip.date, meet: clock(plan.hikeStart), transit: byStop, withKids: !!trip.withKids, pick: 0 }, lang), window.location.origin).toString();
-    const text = shareText({ name: trip.name, dayLabel: shareDay(trip.date, today, lang), withKids: !!trip.withKids, closedOnDay: activeClosures(trip.closures ?? [], trip.date).length > 0, url }, lang);
+    const url = new URL(
+      sharePath(
+        trip.slug,
+        {
+          date: trip.date,
+          meet: clock(plan.hikeStart),
+          transit: byStop,
+          withKids: !!trip.withKids,
+          pick: 0,
+        },
+        lang,
+      ),
+      window.location.origin,
+    ).toString();
+    const text = shareText(
+      {
+        name: trip.name,
+        dayLabel: shareDay(trip.date, today, lang),
+        withKids: !!trip.withKids,
+        closedOnDay: activeClosures(trip.closures ?? [], trip.date).length > 0,
+        url,
+      },
+      lang,
+    );
     sender.send({ text, url, slug: trip.slug });
   };
   return (
-          <div
-            // A tap anywhere on the card that is not one of its buttons opens the planned trip, as "Otvoriť" does
-            // (Peter, 26 Nov 2026). Not while text is being selected. The keyboard has the "Otvoriť" button.
-            onClick={(e) => {
-              // A window opened from the card (the calendar of "Iný deň") is drawn on the page's body, but React still
-              // passes its clicks up to here: only clicks inside the card itself open the trip.
-              if (!e.currentTarget.contains(e.target as Node)) return;
-              if ((e.target as Element).closest("button, a, input, select, label, summary, [role='button']")) return;
-              if (window.getSelection()?.toString()) return;
-              open(trip);
-            }}
-            data-plan-card
-            className="flex cursor-pointer flex-col gap-2.5 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)] transition-colors hover:border-[var(--accent)] md:p-4"
-          >
-            {/* Photo first, as on the home cards (Peter 30 Dec 2026, option A design); no photo or no signal: none. */}
-            <div className="flex items-start gap-3">
-              {thumb && !noPhoto && (
-                // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia thumb, as on the home cards
-                <img
-                  src={thumb}
-                  {...thumbSrcSet(thumb)}
-                  sizes="64px"
-                  style={{ objectPosition: photoFocus(thumb) }}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => setNoPhoto(true)}
-                  className="h-16 w-16 shrink-0 rounded-[14px] bg-[var(--segment-bg)] object-cover"
-                />
-              )}
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <h2 className="font-display text-[19px] leading-tight font-extrabold break-words">{trip.name}</h2>
-                <span className="text-sm tabular-nums">
-                  {formatDateSk(trip.date, lang)}
-                  {past ? ` · ${t("už prebehol")}` : (
-                    // When to leave, said in words: "o 7:40" alone read as any time of the day (Peter's testers, 29 Nov 2026).
-                    <>
-                      {" · "}
-                      <span className="font-bold">
-                        {t(trip.driveMin !== null ? "Vyrazte o" : "Začnite o")} {trip.time}
-                      </span>
-                    </>
-                  )}
-                </span>
-              </div>
-            </div>
-            {trip.custom && (
-              <p className="flex items-center gap-1.5 text-[13.5px] font-semibold">
-                <span aria-hidden className="h-3 w-3 shrink-0 rounded-full border-[3px] border-[#7b3fb0] bg-[var(--card-bg)]" />
-                <span className="truncate">
-                  {t("Vlastná trasa")}
-                  {trip.custom.names?.length ? `: ${t("Body: {names}", { names: trip.custom.names.slice(0, 3).join(" → ") })}` : ""}
-                </span>
-              </p>
-            )}
-            <p className="text-sm opacity-70">
-              {trip.start ? t("Štart: {name}", { name: t(trip.start.label) }) : t("Bez miesta štartu")}
-              {trip.driveMin !== null && ` · ${t(byTrain ? "vlakom" : transit ? "autobusom" : "autom")} ${formatDuration(trip.driveMin)}`}
-              {` · ${t("túra")} ${formatDuration(trip.hikeMin)}`}
-              {trip.withKids && ` · ${t("s deťmi")}`}
-              {installed && ` · ${trip.offline === "ok" ? t("funguje bez signálu") : t("len so signálom")}`}
-            </p>
-            {!past && trip.closures && activeClosures(trip.closures, trip.date).length > 0 && (
-              <p className="flex items-start gap-1.5 text-[13px] font-semibold text-[var(--danger)]">
-                <UiIcon name="warn" size={16} className="mt-0.5 shrink-0" />
-                <span>{t("V deň výletu ({date}) je tu zatvorené", { date: formatDateSk(trip.date, lang) })}</span>
-              </p>
-            )}
-            {plan && (
+    <div
+      // A tap anywhere on the card that is not one of its buttons opens the planned trip, as "Otvoriť" does
+      // (Peter, 26 Nov 2026). Not while text is being selected. The keyboard has the "Otvoriť" button.
+      onClick={(e) => {
+        // A window opened from the card (the calendar of "Iný deň") is drawn on the page's body, but React still
+        // passes its clicks up to here: only clicks inside the card itself open the trip.
+        if (!e.currentTarget.contains(e.target as Node)) return;
+        if (
+          (e.target as Element).closest(
+            "button, a, input, select, label, summary, [role='button']",
+          )
+        )
+          return;
+        if (window.getSelection()?.toString()) return;
+        open(trip);
+      }}
+      data-plan-card
+      className="flex cursor-pointer flex-col gap-2.5 rounded-[20px] border border-[var(--border)] bg-[var(--card-bg)] p-3.5 shadow-[var(--shadow-float)] transition-colors hover:border-[var(--accent)] md:p-4"
+    >
+      {/* Photo first, as on the home cards (Peter 30 Dec 2026, option A design); no photo or no signal: none. */}
+      <div className="flex items-start gap-3">
+        {thumb && !noPhoto && (
+          // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia thumb, as on the home cards
+          <img
+            src={thumb}
+            {...thumbSrcSet(thumb)}
+            sizes="64px"
+            style={{ objectPosition: photoFocus(thumb) }}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setNoPhoto(true)}
+            className="h-16 w-16 shrink-0 rounded-[14px] bg-[var(--segment-bg)] object-cover"
+          />
+        )}
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <h2 className="font-display text-[19px] leading-tight font-extrabold break-words">
+            {trip.name}
+          </h2>
+          <span className="text-sm tabular-nums">
+            {formatDateSk(trip.date, lang)}
+            {past ? (
+              ` · ${t("už prebehol")}`
+            ) : (
+              // When to leave, said in words: "o 7:40" alone read as any time of the day (Peter's testers, 29 Nov 2026).
               <>
-                <div className="-mx-3.5 overflow-hidden border-y border-[var(--border)] md:-mx-4">
-                  <SunArc plan={plan} profile={trip.profile ?? null} sun={trip.sun} hasDrive={trip.driveMin !== null} byBus={transit} byTrain={byTrain} weather={weather.below} />
-                </div>
-                <p className="text-sm">
-                  <span className="opacity-70">{t("koniec túry")} {formatTime(plan.hikeEnd)} </span>
-                  {/* No green "you'll make it" (decided 21 Oct, outside review A55): a fitting plan shows the sunset plainly. */}
-                  {good ? (
-                    <span className="opacity-70">
-                      · {t("západ slnka")} {formatTime(plan.sunset)}
-                    </span>
-                  ) : (
-                    <span className="font-medium text-[var(--warn)]">{t(VERDICT_SHORT[plan.verdict])}</span>
-                  )}
-                </p>
-                <SavedWeatherLines plan={plan} below={weather.below} above={weather.above} copyAt={weather.copyAt} missing={weather.missing} />
+                {" · "}
+                <span className="font-bold">
+                  {t(trip.driveMin !== null ? "Vyrazte o" : "Začnite o")}{" "}
+                  {trip.time}
+                </span>
               </>
             )}
-            {asked ? (
-              // The day has passed (C229), or the walk on the trip day is over (Peter 30 Dec 2026, option A: no
-              // separate "Boli sme tu? Zapísať" button): went, another day, or cancel, as on the home strip.
-              <div className="flex flex-col gap-2.5 pt-1">
-                <PassedPlanAnswers trip={trip} from="list" onWent={() => ask(trip)} />
-              </div>
-            ) : (
-              // One blue button that fits the day, share, and the rarer actions behind "⋯" (Peter 30 Dec 2026, design
-              // option A in story/2026-12-30-saved-trips-buttons-canvas). The trail screen only on the trip day itself.
-              <div className="flex gap-2 pt-1">
-                {onDay ? (
-                  <button type="button" onClick={() => start(trip)} className={`${PILL_MAIN} flex-1`}>
-                    <UiIcon name="play" size={16} />
-                    {t("Začať výlet")}
-                  </button>
-                ) : (
-                  <button type="button" onClick={() => open(trip)} className={`${PILL_MAIN} flex-1`}>
-                    <UiIcon name="map" size={18} />
-                    {t("Zobraziť plán")}
-                  </button>
-                )}
-                {plan && (
-                  <button type="button" onClick={send} aria-label={t("Zdieľať")} className={ROUND}>
-                    <UiIcon name="share" size={20} />
-                  </button>
-                )}
-                <MoreButton
-                  title={trip.name}
-                  items={[
-                    ...(onDay ? [{ label: t("Zobraziť plán"), icon: "map" as const, onPick: () => open(trip) }] : []),
-                    { label: t("Presunúť na iný deň"), icon: "cal" as const, onPick: () => setMoving(true) },
-                    {
-                      label: t("Zrušiť plán"),
-                      icon: "trash" as const,
-                      onPick: () => cancelPlan(trip, remove, "list"),
-                      danger: { question: t("Zrušiť tento plán? Výlet zmizne z Moje výlety aj s pripomienkou."), yes: t("Áno, zrušiť plán") },
-                    },
-                  ]}
-                />
-              </div>
-            )}
-            {moving && createPortal(<MoveSheet trip={trip} from="list" onClose={() => setMoving(false)} />, document.body)}
-            {!asked && sender.box}
+          </span>
+        </div>
+      </div>
+      {trip.custom && (
+        <p className="flex items-center gap-1.5 text-[13.5px] font-semibold">
+          <span
+            aria-hidden
+            className="h-3 w-3 shrink-0 rounded-full border-[3px] border-[#7b3fb0] bg-[var(--card-bg)]"
+          />
+          <span className="truncate">
+            {t("Vlastná trasa")}
+            {trip.custom.names?.length
+              ? `: ${t("Body: {names}", { names: trip.custom.names.slice(0, 3).join(" → ") })}`
+              : ""}
+          </span>
+        </p>
+      )}
+      <p className="text-sm opacity-70">
+        {trip.start
+          ? t("Štart: {name}", { name: t(trip.start.label) })
+          : t("Bez miesta štartu")}
+        {trip.driveMin !== null &&
+          ` · ${t(byTrain ? "vlakom" : transit ? "autobusom" : "autom")} ${formatDuration(trip.driveMin)}`}
+        {` · ${t("túra")} ${formatDuration(trip.hikeMin)}`}
+        {trip.withKids && ` · ${t("s deťmi")}`}
+        {installed &&
+          ` · ${trip.offline === "ok" ? t("funguje bez signálu") : t("len so signálom")}`}
+      </p>
+      {!past &&
+        trip.closures &&
+        activeClosures(trip.closures, trip.date).length > 0 && (
+          <p className="flex items-start gap-1.5 text-[13px] font-semibold text-[var(--danger)]">
+            <UiIcon name="warn" size={16} className="mt-0.5 shrink-0" />
+            <span>
+              {t("V deň výletu ({date}) je tu zatvorené", {
+                date: formatDateSk(trip.date, lang),
+              })}
+            </span>
+          </p>
+        )}
+      {plan && (
+        <>
+          <div className="-mx-3.5 overflow-hidden border-y border-[var(--border)] md:-mx-4">
+            <SunArc
+              plan={plan}
+              profile={trip.profile ?? null}
+              sun={trip.sun}
+              hasDrive={trip.driveMin !== null}
+              byBus={transit}
+              byTrain={byTrain}
+              weather={weather.below}
+            />
           </div>
+          <p className="text-sm">
+            <span className="opacity-70">
+              {t("koniec túry")} {formatTime(plan.hikeEnd)}{" "}
+            </span>
+            {/* No green "you'll make it" (decided 21 Oct, outside review A55): a fitting plan shows the sunset plainly. */}
+            {good ? (
+              <span className="opacity-70">
+                · {t("západ slnka")} {formatTime(plan.sunset)}
+              </span>
+            ) : (
+              <span className="font-medium text-[var(--warn)]">
+                {t(VERDICT_SHORT[plan.verdict])}
+              </span>
+            )}
+          </p>
+          <SavedWeatherLines
+            plan={plan}
+            below={weather.below}
+            above={weather.above}
+            copyAt={weather.copyAt}
+            missing={weather.missing}
+          />
+        </>
+      )}
+      {asked ? (
+        // The day has passed (C229), or the walk on the trip day is over (Peter 30 Dec 2026, option A: no
+        // separate "Boli sme tu? Zapísať" button): went, another day, or cancel, as on the home strip.
+        <div className="flex flex-col gap-2.5 pt-1">
+          <PassedPlanAnswers trip={trip} from="list" onWent={() => ask(trip)} />
+        </div>
+      ) : (
+        // One blue button that fits the day, share, and the rarer actions behind "⋯" (Peter 30 Dec 2026, design
+        // option A in story/2026-12-30-saved-trips-buttons-canvas). The trail screen only on the trip day itself.
+        <div className="flex gap-2 pt-1">
+          {onDay ? (
+            <button
+              type="button"
+              onClick={() => start(trip)}
+              className={`${PILL_MAIN} flex-1`}
+            >
+              <UiIcon name="play" size={16} />
+              {t("Začať výlet")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => open(trip)}
+              className={`${PILL_MAIN} flex-1`}
+            >
+              <UiIcon name="map" size={18} />
+              {t("Zobraziť plán")}
+            </button>
+          )}
+          {plan && (
+            <button
+              type="button"
+              onClick={send}
+              aria-label={t("Zdieľať")}
+              className={ROUND}
+            >
+              <UiIcon name="share" size={20} />
+            </button>
+          )}
+          <MoreButton
+            title={trip.name}
+            items={[
+              ...(onDay
+                ? [
+                    {
+                      label: t("Zobraziť plán"),
+                      icon: "map" as const,
+                      onPick: () => open(trip),
+                    },
+                  ]
+                : []),
+              {
+                label: t("Presunúť na iný deň"),
+                icon: "cal" as const,
+                onPick: () => setMoving(true),
+              },
+              {
+                label: t("Zrušiť plán"),
+                icon: "trash" as const,
+                onPick: () => cancelPlan(trip, remove, "list"),
+                danger: {
+                  question: t(
+                    "Zrušiť tento plán? Výlet zmizne z Moje výlety aj s pripomienkou.",
+                  ),
+                  yes: t("Áno, zrušiť plán"),
+                },
+              },
+            ]}
+          />
+        </div>
+      )}
+      {moving &&
+        createPortal(
+          <MoveSheet
+            trip={trip}
+            from="list"
+            onClose={() => setMoving(false)}
+          />,
+          document.body,
+        )}
+      {!asked && sender.box}
+    </div>
   );
 }
