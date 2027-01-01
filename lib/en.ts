@@ -1960,4 +1960,9 @@ export const EN: Record<string, string> = {
   "Odstrániť záznam": "Delete recording",
   "Áno, odstrániť": "Yes, delete",
   "Upraviť: {name}": "Edit: {name}",
+  // "Boli ste tam?" box, option A (Peter 1 Jan 2027)
+  "Presunúť": "Move",
+  "Zmazať plán": "Delete plan",
+  "Zmazať tento plán? Výlet zmizne aj s pripomienkou.": "Delete this plan? The trip goes, and its reminder too.",
+  "Áno, zmazať": "Yes, delete",
 };
