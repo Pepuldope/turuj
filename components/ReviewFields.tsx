@@ -21,12 +21,16 @@ export const NO_ANSWERS: ReviewAnswers = { stars: 0, fit: null, crowded: null, t
 export const chip = (on: boolean) =>
   `rounded-full border px-3 py-1.5 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${on ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]" : "border-[var(--border)] bg-[var(--card-bg)]"}`;
 
-/** The stars and the three choices of the quick review; with `detail` off only the stars (an old visit). */
-export function ReviewFields({ value, onChange, detail }: { value: ReviewAnswers; onChange: (v: ReviewAnswers) => void; detail: boolean }) {
+/**
+ * The stars and the three choices of the quick review; with `detail` off only the stars (an old visit). `choices`:
+ * only the three choices, where the stars are drawn by the screen itself (the done screen's stars on the photo).
+ */
+export function ReviewFields({ value, onChange, detail, choices = false }: { value: ReviewAnswers; onChange: (v: ReviewAnswers) => void; detail: boolean; choices?: boolean }) {
   const tx = useT();
   const { stars, fit, crowded, timing } = value;
   return (
     <>
+      {!choices && (
       <div className="flex justify-center gap-1.5" role="radiogroup" aria-label={tx("Hviezdičky")}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button
@@ -42,6 +46,7 @@ export function ReviewFields({ value, onChange, detail }: { value: ReviewAnswers
           </button>
         ))}
       </div>
+      )}
       {detail && (
         <>
           <div className="flex flex-col gap-1.5">

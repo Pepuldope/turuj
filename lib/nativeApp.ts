@@ -214,20 +214,30 @@ export function asTracks(v: unknown): NativeTrack[] {
   return Array.isArray(v) ? v.map(asTrack).filter((t): t is NativeTrack => t !== null) : [];
 }
 
-/** Ends the recording if it is this trip's (the walker tapped "Ukončiť" on the trail screen). Another trip's goes on. */
-export async function stopRecordingOf(slug: string): Promise<void> {
+/** A recording that was just ended: its numbers, and whether the app kept it (too short ones are dropped). */
+export type EndedWalk = NativeTrack & { kept: boolean };
+
+/**
+ * Ends the recording if it is this trip's (the walker tapped "Ukončiť" on the trail screen) and says what was walked,
+ * for the done screen. Another trip's goes on (null), and so does nothing when nothing was recording (null).
+ */
+export async function stopRecordingOf(slug: string): Promise<EndedWalk | null> {
   const app = nativeApp();
-  if (!app) return;
+  if (!app) return null;
   try {
     const now = asRecording(await app.call("track.status"));
     if (now.recording && now.slug === slug) {
       const got = (await app.call("track.stop")) as { kept?: boolean; id?: string; endedAt?: number } | null;
       // "Ukladať túry do Zdravia" on: straight to Health (lib/healthPref.ts; imported late to keep this file's imports light).
       if (got?.kept) void import("@/lib/healthPref").then((m) => m.autoSaveToHealth(got));
+      const { recording: _r, ...walk } = now;
+      void _r;
+      return { ...walk, id: typeof got?.id === "string" ? got.id : walk.id, endedAt: typeof got?.endedAt === "number" ? got.endedAt : Date.now(), kept: got?.kept === true };
     }
   } catch {
     // The app did not answer: the recording goes on and can be ended from the trail screen.
   }
+  return null;
 }
 
 /** How long a recorded walk took, in minutes (a running one: up to `now`). */

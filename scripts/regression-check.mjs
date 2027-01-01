@@ -897,6 +897,42 @@ CHECKS.push({
   },
 });
 
+// R38 (Peter, 1 Jan 2027): "the post trip screens looked awful". A plan whose day has passed: "yes, we went" opens the
+// done screen (design A, look "White 2"): the photo at the top takes the free height, so the screen has no blank space
+// below Hotovo; Hotovo closes it and the place is in Navštívené.
+CHECKS.push({
+  id: "R38",
+  said: "1 Jan 2027: the after-trip screens looked awful (a plain pop-up, then nothing).",
+  title: "After a trip: \"yes, we went\" opens the done screen with no blank space, Hotovo lands in Navštívené",
+  async run() {
+    const trip = { slug: TRIP, name: "Kamzík", date: "2026-12-20", time: "9:00", driveMin: 20, hikeMin: 90, start: null, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2026-12-19T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    const went = page.getByRole("button", { name: /^(Áno, boli sme|Boli sme tu)$/ }).first();
+    if (!(await went.count())) bad.push("no \"yes, we went\" button on the passed plan");
+    else {
+      await went.click();
+      await page.waitForTimeout(700);
+      const dlg = page.getByRole("dialog", { name: "Pekná túra!" });
+      if (!(await dlg.count())) bad.push("no done screen (\"Pekná túra!\")");
+      else {
+        const done = dlg.getByRole("button", { name: "Hotovo" });
+        const box = await done.boundingBox();
+        const gap = box ? PHONE.height - (box.y + box.height) : 999;
+        if (gap > 60) bad.push(`${Math.round(gap)} px blank below Hotovo`);
+        await done.click();
+        await page.waitForTimeout(700);
+        if (await page.getByRole("dialog", { name: "Pekná túra!" }).count()) bad.push("Hotovo did not close it");
+        if (!(await page.locator("[data-visited-list]").count())) bad.push("the place is not in Navštívené");
+      }
+    }
+    await page.screenshot({ path: `${OUT}/R38-after.png` }).catch(() => {});
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "done screen filled the phone; Hotovo closed it; Navštívené shows the place" };
+  },
+});
+
 // R34 (Peter, 31 Dec 2026): taps on the phone's bottom bar were sometimes lost (read as a tiny scroll, or seemed to reach
 // the page behind), and its Účet tab only opened the sign-in window the round button top right opens.
 CHECKS.push({

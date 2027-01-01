@@ -35,8 +35,7 @@ import { useUserLocation } from "@/lib/userLocation";
 import { Reveal } from "@/components/Reveal";
 import { VisitedList } from "@/components/VisitedList";
 import { MoveSheet, PassedPlanAnswers } from "@/components/PassedPlanAnswers";
-import { VisitSheet } from "@/components/VisitSheet";
-import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
+import { PlanDone } from "@/components/TripDone";
 import { SunArc } from "@/components/SunArc";
 import { TrailMode, activeTrip, trackTrailStart } from "@/components/TrailMode";
 import { useLang, useT } from "@/lib/i18n";
@@ -53,7 +52,7 @@ function byKey(trips: SavedTrip[], key: string): SavedTrip | undefined {
 }
 
 export function SavedTripsList() {
-  const { trips, remove, patch } = useSavedTrips();
+  const { trips, remove } = useSavedTrips();
   const { visits } = useVisits();
   // Only the installed app talks about working without signal (Peter, 25 Nov 2026); in a browser tab it read as if the website needed no internet.
   const installed = useInstalled();
@@ -141,16 +140,11 @@ export function SavedTripsList() {
   return (
     <>
       {walking && <TrailMode trip={walking} onClose={closeTrip} />}
+      {/* "Áno, boli sme": the visit is saved and the done screen shows (Peter 1 Jan 2027, design A). */}
       {confirming && (
-        <VisitSheet
-          name={confirming.name}
-          slug={confirming.slug}
-          plan={{ date: confirming.date }}
-          reviewed={!!confirming.reviewed}
-          onSave={(date) => {
-            setTouched(true);
-            confirmPlanVisit(confirming, date, patch, "list");
-          }}
+        <PlanDone
+          trip={confirming}
+          how="list"
           onClose={() => setConfirming(null)}
         />
       )}
@@ -165,7 +159,10 @@ export function SavedTripsList() {
           <Reveal open={visits.length > 0} animate={touched} appear={touched}>
             <h2 className="pb-5 text-base font-bold">{t("Plánované")}</h2>
           </Reveal>
-          <TripList trips={trips} today={today} open={open} remove={remove} ask={setConfirming} start={startTrip} animate={touched} />
+          <TripList trips={trips} today={today} open={open} remove={remove} ask={(trip) => {
+            setTouched(true);
+            setConfirming(trip);
+          }} start={startTrip} animate={touched} />
         </Reveal>
         <VisitedList />
       </div>

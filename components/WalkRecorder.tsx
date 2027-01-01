@@ -11,7 +11,9 @@ import { asRecording, asTracks, canLiveActivity, canRecord, canSaveToHealth, onN
 import type { LivePlan } from "@/lib/wayAhead";
 import type { HealthSave, NativeApp, NativeTrack, RecordingStatus } from "@/lib/nativeApp";
 import { track } from "@/lib/analytics";
-import { askHealthAccess, autoSaveToHealth, autoSaves, healthAskDue, healthAsked, healthAutoSince, markHealthAsked, setHealthAuto, syncHealthAuto } from "@/lib/healthPref";
+import { useVisits } from "@/lib/visits";
+import { walksWithoutVisit } from "@/lib/tripDone";
+import { autoSaveToHealth, autoSaves, healthAutoSince, syncHealthAuto } from "@/lib/healthPref";
 
 // Only inside the iPhone app (lib/nativeApp.ts): the app records the walk with the phone locked,
 // which a web page can't. These are the page's controls for it; in a browser they render nothing.
@@ -58,8 +60,6 @@ export function WalkRecorder({ slug, name, plan }: { slug: string; name: string;
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<Note>(null);
   const [now, setNow] = useState(() => Date.now());
-  /** The walk just ended, while "Ukladať túry do Zdravia?" is open over the screen (asked once, Peter 28 Dec 2026). */
-  const [ask, setAsk] = useState<{ id?: string; endedAt?: number } | null>(null);
 
   // The app keeps its own copy of the Health switch (build 12 on), so it can save the walk even with the page gone.
   useEffect(() => {
@@ -119,27 +119,12 @@ export function WalkRecorder({ slug, name, plan }: { slug: string; name: string;
     try {
       const got = (await app.call("track.stop")) as { kept?: boolean; id?: string; endedAt?: number };
       setNote(got.kept ? "kept" : "short");
-      if (got.kept) {
-        void autoSaveToHealth(got).then((r) => (r === "saved" || r === "already") && setNote("health"));
-        if (healthAskDue(canSaveToHealth(app), healthAutoSince(), healthAsked())) setAsk(got);
-      }
+      if (got.kept) void autoSaveToHealth(got).then((r) => (r === "saved" || r === "already") && setNote("health"));
       setStatus({ recording: false });
     } catch {
       // As above.
     }
     setBusy(false);
-  }
-
-  async function answer(yes: boolean) {
-    const walk = ask;
-    setAsk(null);
-    markHealthAsked();
-    if (!yes || !walk) return;
-    // Apple's sheet first (build 12 on), then this walk and every later one.
-    await askHealthAccess();
-    setHealthAuto(true);
-    const r = await autoSaveToHealth(walk);
-    if (r === "saved" || r === "already") setNote("health");
   }
 
   const row = "flex flex-col gap-1 border-t border-[var(--border)] pt-3";
@@ -154,9 +139,12 @@ export function WalkRecorder({ slug, name, plan }: { slug: string; name: string;
             <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--danger)] motion-safe:animate-pulse" />
             {t("Trasa sa zaznamenáva")}
           </strong>
-          <button type="button" onClick={stop} disabled={busy} className={pill}>
-            {t("Ukončiť záznam")}
-          </button>
+          {/* This trip's walk ends with "Sme späť, ukončiť výlet" below (the done screen); another trip's can be ended here. */}
+          {other && (
+            <button type="button" onClick={stop} disabled={busy} className={pill}>
+              {t("Ukončiť záznam")}
+            </button>
+          )}
         </div>
         <p className="tabular-nums" aria-live="off">
           {other ? t("Zaznamenáva sa iný výlet: {name}.", { name: status.name }) : summary(status, now, lang)}
@@ -187,44 +175,45 @@ export function WalkRecorder({ slug, name, plan }: { slug: string; name: string;
           {t("Otvoriť nastavenia")}
         </button>
       )}
-      {ask && <HealthAsk onAnswer={(yes) => void answer(yes)} />}
     </div>
   );
 }
 
-/** "Ukladať túry do Zdravia?": once, after the first walk that was kept (design https://claude.ai/artifact/NTvwii1A953kxTxpz3BWpa). */
-function HealthAsk({ onAnswer }: { onAnswer: (yes: boolean) => void }) {
-  const t = useT();
-  return (
-    <div role="dialog" aria-modal="true" aria-labelledby="health-ask-title" className="fixed inset-0 z-50 flex flex-col justify-end bg-black/30">
-      <div className="flex flex-col gap-3.5 rounded-t-[24px] bg-[var(--card-bg)] px-5 pt-6 pb-[calc(32px+env(safe-area-inset-bottom))] shadow-[var(--shadow-float)]">
-        <p className="m-0 text-[15px] font-semibold text-[var(--muted)]">{t("Pekná túra!")}</p>
-        <h2 id="health-ask-title" className="m-0 flex items-center gap-2.5 text-[22px] font-bold">
-          <span aria-hidden className="text-[#e0245e]">♥</span>
-          {t("Ukladať túry do Zdravia?")}
-        </h2>
-        <p className="m-0 text-[16px] leading-snug">
-          {t("Túto a každú ďalšiu túru uložíme do aplikácie Zdravie ako turistiku: čas, vzdialenosť, stúpanie a trasu. Túruj zo Zdravia nič nečíta.")}
-        </p>
-        <p className="m-0 text-[14px] text-[var(--muted)]">{t("Opýtame sa len raz. Zmeníte to v Nastaveniach.")}</p>
-        <button type="button" autoFocus onClick={() => onAnswer(true)} className="min-h-[52px] rounded-[14px] bg-[var(--accent)] text-[17px] font-bold text-white">
-          {t("Áno, ukladať")}
-        </button>
-        <button type="button" onClick={() => onAnswer(false)} className="min-h-12 rounded-[14px] bg-[var(--accent-soft)] text-[16px] font-bold text-[var(--accent)]">
-          {t("Teraz nie")}
-        </button>
-      </div>
-    </div>
-  );
+/** The walks recorded on this phone (iPhone app), read again when one ends or the app comes back; [] elsewhere. */
+export function useWalkList(): NativeTrack[] {
+  const app = useNativeApp();
+  const [walks, setWalks] = useState<NativeTrack[]>([]);
+  useEffect(() => {
+    if (!app || !canRecord(app)) return;
+    let gone = false;
+    const read = () => app.call("track.list").then((list) => !gone && setWalks(asTracks(list)), () => {});
+    void read();
+    const offTrack = onNativeEvent("track", (d) => {
+      if (d.recording !== true) void read();
+    });
+    const offFront = onNativeEvent("front", () => void read());
+    return () => {
+      gone = true;
+      offTrack();
+      offFront();
+    };
+  }, [app]);
+  return walks;
 }
 
-/** On Moje výlety: the walks recorded on this phone, each to save as a GPX file or delete. Nothing when there are none. */
+/**
+ * On Moje výlety: the walks recorded on this phone that no visit stands for, each to save as a GPX file or delete.
+ * A walk on a visit's day shows with that place in Navštívené instead (one card per trip, Peter 1 Jan 2027).
+ * Nothing when there are none.
+ */
 export function RecordedWalks() {
   const t = useT();
   const lang = useLang();
   const app = useNativeApp();
-  const [walks, setWalks] = useState<NativeTrack[]>([]);
-  /** Per walk: what the last "Uložiť do Zdravia" tap answered, or "saved" when it was in Health already. */
+  const { visits } = useVisits();
+  const [all, setWalks] = useState<NativeTrack[]>([]);
+  const walks = walksWithoutVisit(all, visits);
+  /** Per walk: what the last "Uložiť do aplikácie Zdravie" tap answered, or "saved" when it was in Health already. */
   const [health, setHealth] = useState<Record<string, HealthSave | "saving">>({});
   const withHealth = canSaveToHealth(app);
 
@@ -279,10 +268,10 @@ export function RecordedWalks() {
   }
 
   function healthNote(state: HealthSave | "saving" | undefined): string | null {
-    if (state === "denied") return t("Zápis do Zdravia je pre Túruj vypnutý: Zdravie → profil → Aplikácie → Túruj.");
+    if (state === "denied") return t("Zápis do aplikácie Zdravie je pre Túruj vypnutý: Zdravie → profil → Aplikácie → Túruj.");
     if (state === "unavailable") return t("Toto zariadenie nemá aplikáciu Zdravie.");
-    if (state === "empty") return t("Záznam je príliš krátky na uloženie do Zdravia.");
-    if (state === "error" || state === "running") return t("Do Zdravia sa to nepodarilo uložiť. Skúste znova.");
+    if (state === "empty") return t("Záznam je príliš krátky na uloženie do aplikácie Zdravie.");
+    if (state === "error" || state === "running") return t("Do aplikácie Zdravie sa to nepodarilo uložiť. Skúste znova.");
     return null;
   }
 
@@ -319,7 +308,7 @@ export function RecordedWalks() {
                 title={w.name}
                 items={[
                   ...(withHealth && health[w.id] !== "saved" && health[w.id] !== "saving"
-                    ? [{ label: t("Uložiť do Zdravia"), icon: "heart" as const, onPick: () => void toHealth(w) }]
+                    ? [{ label: t("Uložiť do aplikácie Zdravie"), icon: "heart" as const, onPick: () => void toHealth(w) }]
                     : []),
                   {
                     label: t("Odstrániť záznam"),
@@ -333,10 +322,12 @@ export function RecordedWalks() {
             {withHealth && (health[w.id] === "saved" || health[w.id] === "saving") && (
               <p className="flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ok)]" role="status">
                 {health[w.id] === "saved" ? (
-                  <>
+                  // A tap opens Apple's Health app (the app hands links that are not ours to the system; Peter 1 Jan 2027).
+                  <a href="x-apple-health://" className="inline-flex min-h-11 items-center gap-1.5 hover:underline">
                     <UiIcon name="check" size={16} />
-                    {t("Uložené v Zdraví")}
-                  </>
+                    {t("Uložené v aplikácii Zdravie")}
+                    <UiIcon name="chev" size={14} />
+                  </a>
                 ) : (
                   <span className="text-[var(--muted)]">{t("Ukladá sa…")}</span>
                 )}
