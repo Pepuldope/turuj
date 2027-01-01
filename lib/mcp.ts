@@ -33,6 +33,8 @@ const KIND_EN: Record<string, string> = {
   pleso: "tarn or lake", vodopad: "waterfall", jaskyna: "show cave", roklina: "gorge", ine: "other",
 };
 
+const DIFFICULTY_EN: Record<string, string> = { lahka: "easy", stredna: "moderate", tazka: "hard" };
+
 const DAY_HELP = "Day of the trip: YYYY-MM-DD, or dnes/today, zajtra/tomorrow, sobota/saturday or another weekday (up to 30 days ahead). Default today.";
 
 export const TOOLS = [
@@ -108,7 +110,7 @@ function tripFacts(t: TripListItem, data: McpData, town: LinkTown | null, day: s
     name: t.name,
     kind: KIND_EN[t.destination.kind] ?? t.destination.kind,
     area: t.region_name,
-    walk: { distance_km: Math.round(t.distance_m / 100) / 10, ascent_m: Math.round(t.ascent_m), walking_time_min: kids ? Math.round(t.duration_min * 1.3) : t.duration_min, difficulty: t.difficulty },
+    walk: { distance_km: Math.round(t.distance_m / 100) / 10, ascent_m: Math.round(t.ascent_m), walking_time_min: kids ? Math.round(t.duration_min * 1.3) : t.duration_min, difficulty: DIFFICULTY_EN[t.difficulty] ?? t.difficulty },
     family_friendly: t.family_friendly,
     ...(t.drive_min !== null ? { drive_one_way_min: t.drive_min } : {}),
     ...(t.destination.ele_m !== null ? { elevation_m: t.destination.ele_m } : {}),
