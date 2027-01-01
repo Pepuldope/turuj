@@ -101,6 +101,18 @@ export function readSharedPlan(search: string): SharedPlan | null {
   };
 }
 
+/**
+ * A smart link's day and kids pace (lib/smartLink.ts: /vylet?do=…&den=…&deti=1 lands on /trasa/<slug>?den=…&deti=1):
+ * no meeting time, so the page keeps working out the departure itself. Null when there is neither.
+ */
+export function readLinkDay(search: string): { date: string | null; withKids: boolean } | null {
+  const q = new URLSearchParams(search);
+  const raw = q.get(SHARE_PARAMS.date) ?? "";
+  const date = realDate(raw) ? raw : null;
+  const withKids = q.get(SHARE_PARAMS.kids) === "1";
+  return date || withKids ? { date, withKids } : null;
+}
+
 /** The walk in three numbers, as the trip page states them. */
 export interface WalkFacts {
   distanceM: number;

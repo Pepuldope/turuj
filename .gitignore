@@ -64,6 +64,7 @@ rail-gtfs.zip
 public/data/photo-thumbs.json
 public/data/photo-keys.json
 public/data/home-list.json
+public/data/link-names.json
 /layout-check/
 /regression-check/
 /device-check/

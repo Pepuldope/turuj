@@ -16,7 +16,7 @@ import { haversineM } from "@/lib/geo";
 import { walkThereMinutes } from "@/lib/walkThere";
 import { formatKm, walkMinutes } from "@/lib/walkFacts";
 import { fitOnMap } from "@/lib/mapFocus";
-import { parkingPlace, readSharedPlan } from "@/lib/links";
+import { SHARE_PARAMS, parkingPlace, readLinkDay, readSharedPlan } from "@/lib/links";
 import { track } from "@/lib/analytics";
 import type { SharedPlan, WalkRoute } from "@/lib/links";
 import { useTripSettings } from "@/lib/tripSettings";
@@ -356,7 +356,20 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
   const [expired, setExpired] = useState<SharedPlan | null>(null);
   useEffect(() => {
     const fromLink = readSharedPlan(window.location.search);
-    if (!fromLink || !today) return;
+    if (!today) return;
+    if (!fromLink) {
+      // A smart link (/vylet, written by an AI assistant or by hand) brings only the day and the kids pace.
+      const ask = readLinkDay(window.location.search);
+      if (!ask) return;
+      const url = new URL(window.location.href);
+      url.searchParams.delete(SHARE_PARAMS.date);
+      url.searchParams.delete(SHARE_PARAMS.kids);
+      window.history.replaceState(null, "", url.pathname + url.search);
+      const date = ask.date && ask.date >= today ? ask.date : null;
+      track("link_open", { trail: trip.slug, day: date !== null, kids: ask.withKids });
+      update({ ...(date ? { date } : {}), ...(ask.withKids ? { withKids: true, easier: true } : {}) });
+      return;
+    }
     track("shared_open", { trail: trip.slug, expired: fromLink.date < today });
     window.history.replaceState(null, "", window.location.pathname);
     if (fromLink.date < today) {
