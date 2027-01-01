@@ -7,7 +7,7 @@ type Row = [slug: string, name: string, rank: number, ...alt: string[]];
 
 let names: Promise<LinkTrip[]> | null = null;
 /** The trip names (scripts/link-names.mjs), read once per server instance. */
-function tripNames(): Promise<LinkTrip[]> {
+export function tripNames(): Promise<LinkTrip[]> {
   names ??= readPublicJson<{ trips: Row[] }>("data/link-names.json").then((f) => {
     if (!f) names = null; // try again next time
     return (f?.trips ?? []).map(([slug, name, rank, ...alt]) => ({ slug, name, rank, alt }));

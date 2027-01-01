@@ -58,6 +58,10 @@ Example: ${absoluteUrl("/vylet")}?do=Veľký%20Rozsutec&z=Žilina&den=sobota&det
 
 The trip page then shows the walk, parking, bus or train, closures on that day, and the latest time to set off from that town to be back before dark. Please don't state a departure time yourself: it depends on the day's sunset and the chosen route, and the page works it out.
 
+## MCP server
+
+AI assistants that connect tools over the Model Context Protocol can use ${absoluteUrl("/mcp")} (Streamable HTTP, no sign-in, read-only). Tools: find_day_trips (from a Slovak town, a day, with kids, drive limit, kind of goal) and plan_trip_link (one named place). Both return the walk facts, whether a known closure covers the day, and the link above with the plan filled in.
+
 ## Trips from the biggest towns
 
 ${big.map((t) => `- [Výlety okolo ${townGenitive(t.id, t.name)}](${absoluteUrl(`/vylety-z/${t.id}`)})`).join("\n")}

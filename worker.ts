@@ -33,6 +33,7 @@ import { GET as whoAmI } from "./app/api/auth/me/route";
 import { GET as reviewTotals } from "./app/api/review/route";
 import { GET as tripList } from "./app/api/vylety/route";
 import { smartLinkRedirect } from "./lib/smartLinkRoute";
+import { mcpEndpoint } from "./lib/mcpRoute";
 import { weatherKey } from "./lib/apiKeys";
 import { sessionToken } from "./lib/auth";
 import { cleanup } from "./lib/cleanup";
@@ -281,6 +282,8 @@ async function answer(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     // Anything odd in the fast path: Next.js answers as before.
     console.warn("[fast] fell back to Next.js:", err);
   }
+  // The MCP server for AI assistants (lib/mcp.ts): POST, so it never takes the page fast path above.
+  if (new URL(req.url).pathname === "/mcp") return runWithCloudflareRequestContext(req, env, ctx, () => mcpEndpoint(req));
   const route = req.method === "GET" ? DATA_ROUTES[new URL(req.url).pathname] : undefined;
   if (route) {
     if (new URL(req.url).pathname === "/api/auth/me" && !sessionToken(req)) return route(req);
