@@ -11,7 +11,6 @@ import { PassedPlanAnswers } from "@/components/PassedPlanAnswers";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 import { nextPlan, planDay, planToAsk, PLAN_RESULT_HASH } from "@/lib/nextPlan";
-import { pluralClass } from "@/lib/closedToday";
 import { thumbSrcSet, useThumb } from "@/components/TripCard";
 import { photoFocus } from "@/lib/photoFocus";
 import { usePutPlanBack } from "@/lib/openPlan";
@@ -83,7 +82,6 @@ function MyTripsRow({ trips, visits, today, showEmpty }: { trips: readonly Saved
   const t = useT();
   const ahead = plansAhead(trips, today);
   const shown = ahead.slice(0, 2);
-  const more = ahead.length - shown.length;
   const history = myTripsParts(myTripsCounts(trips, visits)).length > 0;
   if (shown.length === 0 && !showEmpty) return null;
   return (
@@ -123,7 +121,7 @@ function MyTripsRow({ trips, visits, today, showEmpty }: { trips: readonly Saved
               </li>
             )}
           </ul>
-          {shown.length > 1 && <OpenMyTrips more={more} />}
+          {shown.length > 1 && <OpenMyTrips />}
         </>
       )}
     </section>
@@ -142,9 +140,8 @@ function plansAhead(trips: readonly SavedTrip[], today: string): SavedTrip[] {
   return out;
 }
 
-const MORE = { one: "{n} ďalší", few: "{n} ďalšie", many: "{n} ďalších" } as const;
-
-function OpenMyTrips({ more = 0 }: { more?: number }) {
+// No count of the other plans here: counts read as notifications (Peter 31 Dec 2026); only Nastavenia shows one.
+function OpenMyTrips() {
   const t = useT();
   return (
     <LangLink
@@ -154,7 +151,6 @@ function OpenMyTrips({ more = 0 }: { more?: number }) {
     >
       <UiIcon name="bookmark" size={19} className="shrink-0 text-[var(--accent)]" />
       <strong className="min-w-0 flex-1 text-[15px]">{t("Otvoriť Moje výlety")}</strong>
-      {more > 0 && <span className="text-[13.5px] whitespace-nowrap text-[var(--muted)]">{t(MORE[pluralClass(more)], { n: more })}</span>}
       <UiIcon name="chev" size={18} className="shrink-0 text-[var(--accent)]" />
     </LangLink>
   );
@@ -207,6 +203,38 @@ function PlanCard({ plan, today }: { plan: SavedTrip; today: string }) {
 }
 
 /** Two tilted trip photos for the empty card; quiet tiles while the photo list loads. */
+/**
+ * Moje výlety with nothing planned (Peter 31 Dec 2026): say so plainly and give two ways to go and find a trip, the home
+ * list and the trips from your town.
+ */
+export function FindTripCard({ installed }: { installed: boolean }) {
+  const t = useT();
+  const btn = "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[14px] px-3 text-[15px] font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+  return (
+    <div data-find-trip className="rounded-[20px] bg-[var(--card-bg)] p-4 shadow-[var(--shadow-card)]">
+      <div className="flex items-center gap-3.5">
+        <EmptyPhotos />
+        <div className="min-w-0 flex-1">
+          <strong className="block text-[16.5px] leading-tight">{t("Zatiaľ nemáte naplánovaný výlet")}</strong>
+          <span className="mt-0.5 block text-[13.5px] leading-snug text-[var(--muted)]">
+            {installed ? t("Vyberte si jeden a uložte ho, nájdete ho tu aj s mapou bez signálu.") : t("Vyberte si jeden a uložte ho, nájdete ho tu.")}
+          </span>
+        </div>
+      </div>
+      <div className="mt-3.5 flex gap-2.5">
+        <LangLink href="/" className={`${btn} bg-[var(--accent)] text-[var(--accent-contrast)]`}>
+          <UiIcon name="compass" size={19} />
+          {t("Nájsť výlet")}
+        </LangLink>
+        <LangLink href="/vylety-z" className={`${btn} bg-[var(--segment-bg)] text-[var(--foreground)]`}>
+          <UiIcon name="pin" size={19} />
+          {t("Z môjho mesta")}
+        </LangLink>
+      </div>
+    </div>
+  );
+}
+
 function EmptyPhotos() {
   const a = useThumb("devinska-kobyla");
   const b = useThumb("kamzik");

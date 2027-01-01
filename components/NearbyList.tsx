@@ -67,9 +67,9 @@ function Card({ item, hidden, animate }: { item: NearbyItem; hidden?: boolean; a
 
 function closedHeading(lang: Lang, n: number): string {
   const c = pluralClass(n);
-  if (c === "one") return tr(lang, "{n} ďalší výlet v okolí je teraz uzavretý", { n });
-  if (c === "few") return tr(lang, "{n} ďalšie výlety v okolí sú teraz uzavreté", { n });
-  return tr(lang, "{n} ďalších výletov v okolí je teraz uzavretých", { n });
+  if (c === "one") return tr(lang, "{n} ďalší výlet v okolí je momentálne uzavretý", { n });
+  if (c === "few") return tr(lang, "{n} ďalšie výlety v okolí sú momentálne uzavreté", { n });
+  return tr(lang, "{n} ďalších výletov v okolí je momentálne uzavretých", { n });
 }
 
 /**

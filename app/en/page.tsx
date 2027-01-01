@@ -4,6 +4,7 @@ import { closedLast } from "@/lib/homeOrder";
 import { getKnownTownIds } from "@/lib/townTrips";
 import { Here } from "@/components/CameFrom";
 import { HomeExplorer } from "@/components/HomeExplorer";
+import { HOME_WAIT_SCRIPT } from "@/lib/homeSettle";
 import { JsonLd } from "@/components/JsonLd";
 import { webApplicationLd } from "@/lib/appScreens";
 import { pageMetadata } from "@/lib/seo";
@@ -58,6 +59,8 @@ export default async function EnglishHome() {
           ],
         }}
       />
+      {/* Before the home is drawn: on a phone that has been here before, its lower part waits until it has settled (lib/homeSettle.ts). */}
+      <script dangerouslySetInnerHTML={{ __html: HOME_WAIT_SCRIPT }} />
       <HomeExplorer trails={trails} knownTowns={knownTowns} builtOn={isoDate(new Date())} />
       <Here label="Všetky výlety" translate />
     </>

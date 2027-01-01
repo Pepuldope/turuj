@@ -161,10 +161,10 @@ export function SettingsPage() {
     <div className="flex flex-col gap-5">
       <header className="flex flex-col gap-4 rounded-[var(--radius-card)] bg-[var(--accent-soft)] p-4">
         <h1 className="text-[1.9rem] leading-tight font-extrabold">{t("Nastavenia")}</h1>
-        <div className="grid grid-cols-3 gap-2">
+        {/* Only the two counts; the reminder time went (Peter 31 Dec 2026), it is in Upozornenia below. */}
+        <div className="grid grid-cols-2 gap-2">
           {[
             [String(trips.length), savedTripsWord(trips.length, t)],
-            [`${hour}:00`, t("pripomienka")],
             [String(offline), offlineMapsWord(offline, t)],
           ].map(([big, small]) => (
             <div key={small} className="flex flex-col rounded-xl bg-[var(--card-bg)] px-3 py-2.5">
