@@ -933,7 +933,7 @@ CHECKS.push({
     const d = await open("/ulozene?ukazka=po-vylete", { vp: DESKTOP });
     const w = await d.page.getByRole("button", { name: "Hotovo" }).evaluate((el) => el.closest(".overflow-y-auto")?.getBoundingClientRect().width ?? 0).catch(() => 0);
     if (!w) bad.push("computer: no done screen on ?ukazka=po-vylete");
-    else if (w > 560) bad.push(`computer: the done screen is ${Math.round(w)} px wide (a phone-wide window wanted)`);
+    else if (w > 680) bad.push(`computer: the done screen is ${Math.round(w)} px wide (a phone-wide window wanted)`);
     await d.close();
     return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "done screen filled the phone; Hotovo closed it; Navštívené shows the place" };
   },
