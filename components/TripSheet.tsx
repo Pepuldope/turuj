@@ -57,6 +57,7 @@ import { markSigns } from "@/lib/markSigns";
 import { isShortVisit, startLines, subtitle } from "@/lib/tripAnswers";
 import { photoFocus } from "@/lib/photoFocus";
 import { HeroPhoto } from "@/components/HeroPhoto";
+import { IntroRow } from "@/components/IntroRow";
 import { RouteLegend, SightCards, SightPhotos, pickSights } from "@/components/TripTour";
 import { photoLicenseUrl } from "@/lib/photoLicense";
 import { bannerScene, terrainKeyOf } from "@/lib/terrainScene";
@@ -462,6 +463,7 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
               </>
             }
             visit={
+              <>
               <VisitRow
                 slug={trail.slug}
                 name={trail.name}
@@ -472,6 +474,9 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 walks={walks}
                 goal={{ kind: goal, name: trip.destination.name, location: trip.destination.location }}
               />
+              {/* The way back to the intro page from Váš deň (Peter's pick H2, 1 Jan 2027). */}
+              <IntroRow photo={photo?.url} />
+              </>
             }
             outro={
               <>
