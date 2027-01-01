@@ -1277,9 +1277,10 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
             }}
             aria-label={myTrips ? t("Moje výlety") : t("O výlete")}
             title={myTrips ? t("Moje výlety") : t("O výlete")}
-            className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] pr-4 pl-3 text-[14px] font-bold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <UiIcon name="back" size={18} />
+            <span aria-hidden>{myTrips ? t("Moje výlety") : t("O výlete")}</span>
           </button>
           <div aria-hidden className="flex min-h-11 min-w-0 flex-col justify-center">
             <span className="truncate text-[17px] leading-tight font-extrabold">{name}</span>
