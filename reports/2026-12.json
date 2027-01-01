@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "made_at": "2027-01-01T08:49:14+00:00",
+  "made_at": "2027-01-01T12:48:27+00:00",
   "visits": [
     {
       "month": "2026-10",
@@ -28,7 +28,7 @@
     },
     {
       "month": "2027-01",
-      "visitors": 16,
+      "visitors": 39,
       "visitors_2plus_days": 0,
       "visitors_4plus_days": 0,
       "avg_days": 1,
@@ -678,19 +678,31 @@
       "month": "2027-01",
       "name": "start_set",
       "detail": "town_page",
-      "n": 2
+      "n": 4
     },
     {
       "month": "2027-01",
       "name": "trip_open",
       "detail": "",
-      "n": 23
+      "n": 56
     },
     {
       "month": "2027-01",
       "name": "visit_days",
       "detail": "1",
-      "n": 16
+      "n": 39
+    },
+    {
+      "month": "2027-01",
+      "name": "visit_days",
+      "detail": "2",
+      "n": 1
+    },
+    {
+      "month": "2027-01",
+      "name": "visit_days",
+      "detail": "m2",
+      "n": 1
     }
   ],
   "kpis": {
