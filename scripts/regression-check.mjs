@@ -1169,6 +1169,67 @@ CHECKS.push({
   },
 });
 
+// R41 (Peter, 1 Jan 2027): after starting a trip, "instead of going into the saved trips page, you end up on the trips
+// page as if it were started - so on the map": Moje výlety jumped back to the walk started today every time.
+CHECKS.push({
+  id: "R41",
+  said: "1 Jan 2027: after starting a trip, Moje výlety kept opening its map instead of the list.",
+  title: "Moje výlety: after ← Moje výlety on the trail screen, opening Moje výlety again shows the list",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const today = sk(new Date());
+    const trip = { slug: "test-sitno", name: "Sitno", date: today, time: "8:00", driveMin: null, hikeMin: 120, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    // The trail screen keeps its day without leading zeros (components/TrailMode.tsx today()).
+    const onTrailDay = today.split("-").map(Number).join("-");
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip], "turuj-on-trail": { slug: "test-sitno", day: onTrailDay, memo: null } } });
+    const { page } = v;
+    const bad = [];
+    if (!/na-trase=/.test(page.url())) bad.push("a walk started today did not reopen (it should on the first visit)");
+    const back = page.locator("button:visible", { hasText: "← Moje výlety" }).first();
+    if (!(await back.count())) bad.push("no ← Moje výlety on the trail screen");
+    else {
+      await back.click();
+      await page.waitForTimeout(500);
+    }
+    // open() seeds storage again on every load, so the second visit is a fresh page with what the first one left behind.
+    const left = await page.evaluate(() => JSON.parse(localStorage.getItem("turuj-on-trail") || "null"));
+    await v.close();
+    if (!left?.left) bad.push("leaving the trail screen did not note it");
+    const w = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip], "turuj-on-trail": left ?? {} } });
+    if (/na-trase=/.test(w.page.url())) bad.push("Moje výlety jumped back to the trail screen after leaving it");
+    if (!(await w.page.locator("[data-plan-card]").count())) bad.push("no plan cards shown");
+    await w.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "reopens once, then the list" };
+  },
+});
+
+// R42 (Peter, 1 Jan 2027): "if you are going from saved trips to trip overview, the back button on the top left should
+// take you to my trips but currently it is taking you to its intro page".
+CHECKS.push({
+  id: "R42",
+  said: "1 Jan 2027: from Moje výlety to a plan, the top-left back button went to the trip's intro page.",
+  title: "Plan opened from Moje výlety: the top-left back button goes back to Moje výlety",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const trip = { slug: TRIP, name: "Kamzík", date: sk(new Date(Date.now() + 5 * 86400000)), time: "8:00", driveMin: 10, hikeMin: 120, start: BA, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    await page.locator("[data-plan-card]").first().getByRole("button", { name: "Zobraziť plán" }).click();
+    await page.waitForURL(/\/trasa\//, { timeout: 20000 });
+    await page.waitForTimeout(3000);
+    const back = page.locator('button[aria-label="Moje výlety"]:visible').first();
+    if (!(await back.count())) bad.push("the top-left button is not \"Moje výlety\"");
+    else {
+      await back.click();
+      await page.waitForTimeout(2500);
+      if (!/\/ulozene/.test(page.url())) bad.push(`landed on ${new URL(page.url()).pathname + new URL(page.url()).hash}`);
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "back to Moje výlety" };
+  },
+});
+
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
   const t0 = Date.now();

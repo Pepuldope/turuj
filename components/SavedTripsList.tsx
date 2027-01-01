@@ -85,7 +85,7 @@ export function SavedTripsList() {
     const sync = () => setOnTrail(new URLSearchParams(window.location.search).get("na-trase"));
     // Opened the app again during a walk started today: straight back to it.
     const going = activeTrip();
-    if (!new URLSearchParams(window.location.search).has("na-trase") && going) {
+    if (!new URLSearchParams(window.location.search).has("na-trase") && going && !going.left) {
       window.history.replaceState(null, "", `?na-trase=${encodeURIComponent(going.slug)}`);
     }
     sync();
