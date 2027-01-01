@@ -6,6 +6,7 @@ import { UiIcon } from "@/components/UiIcon";
 import { APP_BAR_KEY } from "@/components/AppBar";
 import { useTripStops } from "@/lib/tripStops";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { reducedMotion } from "@/lib/motion";
 import { usePlanSteps } from "@/components/PlanStep";
@@ -187,7 +188,8 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
     return () => window.clearTimeout(id);
   }, [autoSaved]);
 
-  async function onSave(from: SaveFrom = "card", move = false) {
+  /** `then` gets the saved plan's key right after it is stored ("Začať výlet" opens the trail screen with it). */
+  async function onSave(from: SaveFrom = "card", move = false, then?: (key: string) => void) {
     setTouched(true);
     // While the drive or the trains load, the plan is still missing them: saving now would keep a wrong day.
     if (!date || !time || !sun || loading) return;
@@ -237,7 +239,8 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       savedAt: new Date().toISOString(),
       offline: "pending",
     });
-    setAskEve(from);
+    if (then) then(thisKey);
+    else setAskEve(from);
 
     if (!("serviceWorker" in navigator)) {
       patch(thisKey, { offline: "failed" });
@@ -288,6 +291,12 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
     },
     /** Another plan of this route that "Radšej ho presunúť sem" would move to the picked day; null when this day has its plan. */
     movable,
+    /** This route already has a plan for today: "Začať teraz" on another day's plan would make a second one. */
+    todayTaken: !!today && own.some((t) => t.date === today),
+    /** Moves a plan to today ("Ideme hneď dnes? Začať teraz"); train times belong to the old day, as in movePlan. */
+    moveToToday: (key: string) => {
+      if (today) patch(key, { date: today, skipAsk: false, fixed: null });
+    },
     doneAskEve: () => setAskEve(null),
     doneAskHeard: () => setAskHeard(false),
   };
@@ -312,13 +321,52 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   const installed = useInstalled();
   const lang = useLang();
   const { today } = useTripSettings();
+  const router = useRouter();
+
+  // "Začať výlet" right on the plan (Peter 1 Jan 2027, option B): a plan for today starts from here, not only from Moje
+  // výlety. It saves the plan first (changes too) and opens the trail screen, where the app records the walk.
+  const startable = !!date && date === today && !closedDay && !!share;
+  const go = (key: string) => {
+    track("on_trail", { trail: saved?.slug ?? share?.slug ?? key, from: "plan" });
+    router.push(langPath(lang, `/ulozene?na-trase=${encodeURIComponent(key)}&zaznam=1`));
+  };
+  const onStart = () => {
+    if (saved && !changed && status !== "saving") return go(planKey(saved));
+    void onSave("card", false, go);
+  };
+  // Another day's plan can be walked today too: saved (or kept) as it is, moved to today, then the trail screen.
+  const laterDay = !!date && !!today && date > today && !closedDay && !!share && !saving.todayTaken;
+  const onStartToday = () => {
+    const moveGo = (key: string) => {
+      saving.moveToToday(key);
+      go(key);
+    };
+    if (saved && !changed && status !== "saving") return moveGo(planKey(saved));
+    void onSave("card", false, moveGo);
+  };
+  const startTodayLink = laterDay && status !== "saving" && (
+    <button
+      type="button"
+      onClick={onStartToday}
+      disabled={saving.notReady}
+      className="self-center px-2 py-2 text-[14.5px] font-semibold text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+    >
+      {t("Ideme hneď dnes? Začať teraz")}
+    </button>
+  );
+  const startButton = startable && (
+    <button type="button" onClick={onStart} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${primary}`}>
+      <UiIcon name="play" size={17} />
+      {t("Začať výlet")}
+    </button>
+  );
 
   // "pending" while this page isn't saving: the save was cut off (page closed, phone asleep).
   const showButton = !saved || changed || saved.offline === "failed" || saved.offline === "pending" || saved.offline === "none" || status === "saving";
   const day = saved && today ? planDay(saved.date, today, lang) : null;
 
   const saveButton = (
-        <button type="button" onClick={() => onSave()} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${closedDay ? `${secondary} min-h-11 w-full` : primary}`}>
+        <button type="button" onClick={() => onSave()} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${closedDay || startable ? `${secondary} min-h-12 w-full !text-base` : primary}`}>
           {status !== "saving" && <UiIcon name="bookmark" size={19} />}
           {status === "saving"
             ? // The raw counter "(0/?)" looked like an error next to "Uložené" (report 38, J21): only the installed app, which keeps the
@@ -335,7 +383,9 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
                 : t("Uložiť zmeny")
               : saving.movable && date
                 ? t("Uložiť aj na {date}", { date: shortDate(date, lang) })
-                : t("Uložiť výlet")}
+                : startable
+                  ? t("Len uložiť")
+                  : t("Uložiť výlet")}
         </button>
   );
   // Another plan of this route is on another day (C235, pick B): saving adds this day; one tap moves that plan here instead.
@@ -461,7 +511,22 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
     <div className="flex flex-col gap-3">
       {/* A closed day says so right above the button or the saved block (the closure warning moves with Save). Without a closure nothing stands here: "Stav chodníka neoverený" has its own box near the top of the page (Peter, 27 Nov 2026: a grey line here looked like part of the button). */}
       <ClosureGuard closures={closures} date={date} />
-      {withButton &&
+      {/* A plan for today (option B): "Začať výlet" takes the main place (also in the phone's bottom bar, which presses this
+          row's first button) and saving steps back to a quiet button under it. */}
+      {startable ? (
+        <>
+          {share ? (
+            <div data-save-row className="flex items-stretch gap-2 [&>button:first-child]:min-w-0 [&>button:first-child]:flex-1">
+              {startButton}
+              {shareButton(false)}
+            </div>
+          ) : (
+            startButton
+          )}
+          {withButton && saveButton}
+        </>
+      ) : (
+        withButton &&
         (share ? (
           <div data-save-row className="flex items-stretch gap-2 [&>button:first-child]:min-w-0 [&>button:first-child]:flex-1">
             {saveButton}
@@ -469,8 +534,10 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
           </div>
         ) : (
           saveButton
-        ))}
+        ))
+      )}
       {showButton && !saved && keepLine}
+      {startTodayLink}
 
       {/* Order: the green saved block, the reminder question under it, then the first-save question, the error, the switch. */}
       {/* A phone's "Váš deň" (Peter's pick P1, 22 Dec 2026: the green box, reminder box and calendar buttons looked

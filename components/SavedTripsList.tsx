@@ -18,7 +18,7 @@ import { FindTripCard } from "@/components/NextPlanStrip";
 import { MoreButton, PILL_MAIN, ROUND } from "@/components/ActionMenu";
 import { thumbSrcSet, useThumb } from "@/components/TripCard";
 import { photoFocus } from "@/lib/photoFocus";
-import { cancelPlan } from "@/lib/movePlan";
+import { cancelPlan, movePlan } from "@/lib/movePlan";
 import { createPortal } from "react-dom";
 import { isoDate, shareDay } from "@/lib/days";
 import { sharePath, shareText } from "@/lib/links";
@@ -39,6 +39,7 @@ import { VisitSheet } from "@/components/VisitSheet";
 import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
 import { SunArc } from "@/components/SunArc";
 import { TrailMode, activeTrip, trackTrailStart } from "@/components/TrailMode";
+import { START_PARAM } from "@/components/WalkRecorder";
 import { useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 
@@ -84,7 +85,9 @@ export function SavedTripsList() {
   }, []);
   const startTrip = (trip: SavedTrip) => {
     trackTrailStart(trip.slug);
-    window.history.pushState(null, "", `?na-trase=${encodeURIComponent(planKey(trip))}`);
+    // "Začať výlet" also starts the recording in the iPhone app (Peter 1 Jan 2027: "start the trip and record it"):
+    // WalkRecorder reads ?zaznam=1 once, and "Ukončiť záznam" stops it; a walk too short is not kept.
+    window.history.pushState(null, "", `?na-trase=${encodeURIComponent(planKey(trip))}&${START_PARAM}=1`);
     setOnTrail(planKey(trip));
   };
   const closeTrip = () => {
@@ -318,8 +321,12 @@ function TripCard({
   const past = trip.date < today;
   const onDay = trip.date === today;
   const [now] = useState(() => Date.now());
-  // On the trip day, once the walk should be over, the card asks "Boli ste tam?" as on a passed day.
-  const asked = past || (onDay && !!plan && plan.hikeEnd.getTime() < now);
+  // On the trip day, once the walk should be over, "Začať výlet" stays (Peter 1 Jan 2027: after the 31 Dec change
+  // there was no way to start a trip in the evening or later than planned, so no recording either); a quiet line
+  // under it asks "Už ste tam boli?". Only a passed day turns into the "Boli ste tam?" box.
+  const walkOver = onDay && !!plan && plan.hikeEnd.getTime() < now;
+  const asked = past;
+  const { patch } = useSavedTrips();
   const [moving, setMoving] = useState(false);
   const thumb = useThumb(trip.slug);
   const [noPhoto, setNoPhoto] = useState(false);
@@ -455,6 +462,19 @@ function TripCard({
                   title={trip.name}
                   items={[
                     ...(onDay ? [{ label: t("Zobraziť plán"), icon: "map" as const, onPick: () => open(trip) }] : []),
+                    // A plan for another day can be walked today (Peter 1 Jan 2027): it moves to today and the trail screen opens.
+                    ...(!onDay
+                      ? [
+                          {
+                            label: t("Začať dnes"),
+                            icon: "play" as const,
+                            onPick: () => {
+                              movePlan(trip, today, patch, lang, "list");
+                              start(trip);
+                            },
+                          },
+                        ]
+                      : []),
                     { label: t("Presunúť na iný deň"), icon: "cal" as const, onPick: () => setMoving(true) },
                     {
                       label: t("Zrušiť plán"),
@@ -465,6 +485,14 @@ function TripCard({
                   ]}
                 />
               </div>
+            )}
+            {walkOver && (
+              <p className="text-[14px]">
+                {t("Už ste tam boli?")}{" "}
+                <button type="button" onClick={() => ask(trip)} className="font-semibold text-[var(--accent)] underline underline-offset-[3px]">
+                  {t("Zapísať")}
+                </button>
+              </p>
             )}
             {moving && createPortal(<MoveSheet trip={trip} from="list" onClose={() => setMoving(false)} />, document.body)}
             {!asked && sender.box}

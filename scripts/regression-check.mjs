@@ -1014,6 +1014,40 @@ CHECKS.push({
   },
 });
 
+// R37 (Peter, 1 Jan 2027, TestFlight app): "you can no longer start the trip and record it". Since 31 Dec "Začať výlet"
+// showed only on the trip day and went once the planned walk was over; another day's plan had no way to start at all.
+CHECKS.push({
+  id: "R37",
+  said: "1 Jan 2027: a trip could no longer be started (and so not recorded) in the evening or on another day's plan.",
+  title: "Moje výlety: today's plan keeps \"Začať výlet\" after the planned end; another day's plan has \"Začať dnes\" in \"⋯\"",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const today = sk(new Date());
+    const later = sk(new Date(Date.now() + 9 * 86400000));
+    const base = { driveMin: null, hikeMin: 30, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    const trips = [
+      { ...base, slug: "test-sitno", name: "Sitno", date: today, time: "0:05" },
+      { ...base, slug: "test-klak", name: "Kľak", date: later, time: "8:00" },
+    ];
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": trips } });
+    const { page } = v;
+    const bad = [];
+    const cards = page.locator("[data-plan-card]");
+    const todayCard = cards.filter({ hasText: "Sitno" }).first();
+    if (!(await todayCard.getByRole("button", { name: "Začať výlet" }).count())) bad.push("today's plan after its walk has no Začať výlet");
+    const laterCard = cards.filter({ hasText: "Kľak" }).first();
+    const more = laterCard.locator('button[aria-label="Ďalšie možnosti"]');
+    if (!(await more.count())) bad.push("later plan has no ⋯");
+    else {
+      await more.click();
+      await page.waitForTimeout(300);
+      if (!(await page.getByRole("button", { name: "Začať dnes" }).count())) bad.push("no Začať dnes in ⋯");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "Začať výlet after the walk; Začať dnes in ⋯" };
+  },
+});
+
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
   const t0 = Date.now();
