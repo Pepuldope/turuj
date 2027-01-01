@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { GOAL_LABEL } from "@/lib/format";
+import { GOAL_LABEL, formatDistance, formatDurationShort } from "@/lib/format";
 import { useLang, useT } from "@/lib/i18n";
 import { kindSvg } from "@/lib/kindIcons";
 import { routeNameIn } from "@/lib/lang";
@@ -21,6 +21,9 @@ import { routeLabel } from "@/components/routeBits";
 import { useThumb } from "@/components/TripCard";
 import { UiIcon } from "@/components/UiIcon";
 import { VisitsSheet } from "@/components/VisitsSheet";
+import { useWalkList } from "@/components/WalkRecorder";
+import { walkOfVisit } from "@/lib/tripDone";
+import { trackMinutes } from "@/lib/nativeApp";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-[var(--accent)]";
 const LOOP = "/okruh";
@@ -97,6 +100,8 @@ export function VisitedList() {
   const t = useT();
   const lang = useLang();
   const places = useMemo(() => visitedPlaces(visits), [visits]);
+  // In the iPhone app: the walk recorded on a visit's day shows with the place (one card per trip, Peter 1 Jan 2027).
+  const walks = useWalkList();
   const infos = useTripInfos(places.map((p) => p.key));
   const [open, setOpen] = useState<string | null>(null);
   const [rating, setRating] = useState<string | null>(null);
@@ -119,7 +124,9 @@ export function VisitedList() {
     const reviewed = mine !== undefined || !!trips.find((x) => x.slug === reviewSlug)?.reviewed;
     // The route walked last, by its step 1 name, at a place with several (Peter, 26 Nov 2026: stars, day and route at a glance).
     const brief = trip?.routes && trip.routes.length > 1 ? trip.routes.find((r) => r.slug === latest.route) : undefined;
-    return { place, trip, gone: info?.state === "gone", name: trip?.name ?? latest.name, route: brief ? routeNameIn(lang, routeLabel(brief)) : null, reviewSlug, mine, reviewed };
+    const walk = walkOfVisit(walks, latest);
+    const walkLine = walk ? `${formatDistance(walk.distanceM, lang)} · ${formatDurationShort(trackMinutes(walk, walk.endedAt ?? walk.startedAt))}` : null;
+    return { place, trip, gone: info?.state === "gone", name: trip?.name ?? latest.name, route: brief ? routeNameIn(lang, routeLabel(brief)) : null, reviewSlug, mine, reviewed, walkLine };
   });
   const row = (key: string | null) => rows.find((r) => r.place.key === key);
   const opened = row(open);
@@ -145,7 +152,7 @@ export function VisitedList() {
           <ul className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card-bg)]">
             {section.places.map((p) => {
               const r = row(p.key)!;
-              return <PlaceRow key={p.key} place={p} name={r.name} kind={r.trip?.destination.kind ?? null} route={r.route} gone={r.gone} mine={r.mine} reviewed={r.reviewed} onOpen={() => setOpen(p.key)} onRate={() => setRating(p.key)} />;
+              return <PlaceRow key={p.key} place={p} name={r.name} kind={r.trip?.destination.kind ?? null} route={r.route} gone={r.gone} mine={r.mine} reviewed={r.reviewed} walkLine={r.walkLine} onOpen={() => setOpen(p.key)} onRate={() => setRating(p.key)} />;
             })}
           </ul>
         </div>
@@ -163,6 +170,7 @@ export function VisitedList() {
           canAdd={!!opened.trip}
           gone={opened.gone}
           openHref={opened.gone ? undefined : `/trasa/${opened.place.key}`}
+          walks={walks}
           onClose={() => setOpen(null)}
         />
       )}
@@ -188,10 +196,13 @@ function PlaceRow({
   gone,
   mine,
   reviewed,
+  walkLine,
   onOpen,
   onRate,
 }: {
   place: VisitedPlace;
+  /** "5,6 km · 2 h 48": the walk the app recorded on the latest visit, if any. */
+  walkLine: string | null;
   name: string;
   /** The route of the latest visit, at a place with several routes; it takes the kind's place in the line. */
   route: string | null;
@@ -237,6 +248,7 @@ function PlaceRow({
             )}
             {gone && ` · ${t("už nie je v ponuke")}`}
           </span>
+          {walkLine && <span className="text-[13px] font-semibold tabular-nums">{walkLine}</span>}
         </span>
       </button>
       {gone ? null : mine !== undefined ? (

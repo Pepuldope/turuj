@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
 import { track } from "@/lib/analytics";
 import { useLang, useT } from "@/lib/i18n";
 import { useMyStars } from "@/lib/reviewed";
@@ -17,6 +16,7 @@ import { ReviewSheet } from "@/components/ReviewSheet";
 import type { RoutePickData } from "@/components/RoutePick";
 import { VisitMark } from "@/components/VisitMark";
 import { VisitSheet } from "@/components/VisitSheet";
+import { PlanDone } from "@/components/TripDone";
 import { PassedPlanAnswers } from "@/components/PassedPlanAnswers";
 import { VisitsSheet } from "@/components/VisitsSheet";
 
@@ -80,7 +80,7 @@ export function VisitRow({
   walks: Record<string, RouteWalk>;
   goal: { kind: DestinationKind; name: string; location: GeoPoint };
 }) {
-  const { trips, patch, patchRoute, today, saved, mine, ask } = useVisitState(slug, place, routes);
+  const { trips, patchRoute, today, saved, mine, ask } = useVisitState(slug, place, routes);
   const reviewedMap = useMyStars();
   const t = useT();
   const lang = useLang();
@@ -111,7 +111,7 @@ export function VisitRow({
   const dialogs = open && createPortal(
     <>
       {open === "ask" && saved && (
-        <VisitSheet name={name} slug={slug} plan={{ date: saved.date }} reviewed={reviewed} onSave={(date) => confirmPlanVisit(saved, date, patch, "ask")} onClose={close} />
+        <PlanDone trip={saved} how="ask" reviewed={reviewed} onClose={close} />
       )}
       {open === "hand" && (
         <VisitSheet

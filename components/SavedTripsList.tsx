@@ -35,8 +35,7 @@ import { useUserLocation } from "@/lib/userLocation";
 import { Reveal } from "@/components/Reveal";
 import { VisitedList } from "@/components/VisitedList";
 import { MoveSheet, PassedPlanAnswers } from "@/components/PassedPlanAnswers";
-import { VisitSheet } from "@/components/VisitSheet";
-import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
+import { PlanDone, TripDone } from "@/components/TripDone";
 import { SunArc } from "@/components/SunArc";
 import { TrailMode, activeTrip, trackTrailStart } from "@/components/TrailMode";
 import { START_PARAM } from "@/components/WalkRecorder";
@@ -54,7 +53,7 @@ function byKey(trips: SavedTrip[], key: string): SavedTrip | undefined {
 }
 
 export function SavedTripsList() {
-  const { trips, remove, patch } = useSavedTrips();
+  const { trips, remove } = useSavedTrips();
   const { visits } = useVisits();
   // Only the installed app talks about working without signal (Peter, 25 Nov 2026); in a browser tab it read as if the website needed no internet.
   const installed = useInstalled();
@@ -63,6 +62,16 @@ export function SavedTripsList() {
   // A card leaving "Plánované" for "Navštívené" rolls out of its list and into the other (Peter, 17 Nov), but only
   // once the visitor has pressed something: the trips come out of storage right after hydration, and that is not an event.
   const [touched, setTouched] = useState(false);
+  // Preview only (*.workers.dev, localhost): ?ukazka=po-vylete or ?ukazka=po-zazname opens the done screen with a
+  // sample trip, so Peter can look at it without a passed plan (1 Jan 2027). Saves nothing; not on turuj.sk.
+  const [demo, setDemo] = useState<"plan" | "walk" | null>(null);
+  useEffect(() => {
+    const host = window.location.hostname;
+    if (!host.endsWith(".workers.dev") && host !== "localhost" && host !== "127.0.0.1") return;
+    const kind = new URLSearchParams(window.location.search).get("ukazka");
+    const pick = kind === "po-vylete" ? "plan" : kind === "po-zazname" ? "walk" : null;
+    if (pick) queueMicrotask(() => setDemo(pick));
+  }, []);
   const { openPlan } = useTripSettings();
   const { setManualStart } = useUserLocation();
   const router = useRouter();
@@ -127,10 +136,25 @@ export function SavedTripsList() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trips]);
 
+  // The preview sample (?ukazka=), on an empty list too: a preview has no saved trips.
+  const sample = demo && (
+    <TripDone
+      slug="sitno"
+      name="Sitno"
+      date={todayIso()}
+      numbers={demo === "walk" ? { distanceM: 5640, minutes: 168, ascentM: 412, from: "walk" } : { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" }}
+      planned={demo === "walk" ? { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" } : null}
+      reviewed={false}
+      sample
+      onClose={() => setDemo(null)}
+    />
+  );
+
   // No plan was ever saved: the note, and under it the places ticked by hand on their trip pages, if any.
   if (trips.length === 0) {
     return (
       <>
+        {sample}
         <FindTripCard installed={installed} />
         <VisitedList />
       </>
@@ -144,19 +168,9 @@ export function SavedTripsList() {
   return (
     <>
       {walking && <TrailMode trip={walking} onClose={closeTrip} />}
-      {confirming && (
-        <VisitSheet
-          name={confirming.name}
-          slug={confirming.slug}
-          plan={{ date: confirming.date }}
-          reviewed={!!confirming.reviewed}
-          onSave={(date) => {
-            setTouched(true);
-            confirmPlanVisit(confirming, date, patch, "list");
-          }}
-          onClose={() => setConfirming(null)}
-        />
-      )}
+      {sample}
+      {/* "Áno, boli sme": the visit is saved and the done screen shows (Peter 1 Jan 2027, design A). */}
+      {confirming && <PlanDone trip={confirming} how="list" onClose={() => setConfirming(null)} />}
       <div className="flex flex-col">
         {/* Nothing ahead, only trips already done: the same way back to finding one. */}
         {planned.length === 0 && (
@@ -168,7 +182,10 @@ export function SavedTripsList() {
           <Reveal open={visits.length > 0} animate={touched} appear={touched}>
             <h2 className="pb-5 text-base font-bold">{t("Plánované")}</h2>
           </Reveal>
-          <TripList trips={trips} today={today} open={open} remove={remove} ask={setConfirming} start={startTrip} animate={touched} />
+          <TripList trips={trips} today={today} open={open} remove={remove} ask={(trip) => {
+              setTouched(true);
+              setConfirming(trip);
+            }} start={startTrip} animate={touched} />
         </Reveal>
         <VisitedList />
       </div>
