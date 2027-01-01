@@ -1225,8 +1225,9 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
                   type="button"
                   onClick={() => press(0)}
                   disabled={ends.save.off}
-                  className="flex min-h-[52px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:cursor-default disabled:opacity-60"
+                  className={`flex min-h-[52px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-base font-extrabold disabled:cursor-default disabled:opacity-60 ${ends.save.label === t("Začať výlet") ? "bg-[var(--go)] text-[var(--go-contrast)]" : "bg-[var(--accent)] text-[var(--accent-contrast)]"}`}
                 >
+                  {ends.save.label === t("Začať výlet") && <UiIcon name="play" size={16} />}
                   <span className="truncate">{ends.save.label}</span>
                 </button>
               )}

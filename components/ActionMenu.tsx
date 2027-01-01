@@ -14,6 +14,8 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 /** The round grey "⋯" button and the blue / grey pills of the cards in Moje výlety (Peter 30 Dec 2026, option A). */
 export const PILL = `inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full px-4 text-[15px] font-bold whitespace-nowrap md:min-h-11 ${focus}`;
 export const PILL_MAIN = `${PILL} bg-[var(--accent)] text-[var(--accent-contrast)]`;
+/** "Začať výlet": the logo's green, set apart from the blue main buttons (Peter 1 Jan 2027). */
+export const PILL_GO = `${PILL} bg-[var(--go)] text-[var(--go-contrast)]`;
 export const PILL_SOFT = `${PILL} bg-[var(--segment-bg)] text-[var(--foreground)] hover:brightness-95`;
 export const ROUND = `grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--segment-bg)] text-[var(--foreground)] hover:brightness-95 md:h-11 md:w-11 ${focus}`;
 
