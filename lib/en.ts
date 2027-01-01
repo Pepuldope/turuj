@@ -1135,6 +1135,11 @@ export const EN: Record<string, string> = {
 
   // Trail screen: "Začať výlet" on Moje výlety (C10)
   "Začať výlet": "Start trip",
+  "Začať dnes": "Start today",
+  "Len uložiť": "Just save",
+  "Ideme hneď dnes? Začať teraz": "Going today instead? Start now",
+  "Už ste tam boli?": "Been there already?",
+  "Zapísať": "Note it",
   "Ukončiť": "End",
   "Cestou tam": "On the way there",
   "Cestou späť": "On the way back",

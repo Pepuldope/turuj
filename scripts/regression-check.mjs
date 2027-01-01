@@ -897,11 +897,11 @@ CHECKS.push({
   },
 });
 
-// R38 (Peter, 1 Jan 2027): "the post trip screens looked awful". A plan whose day has passed: "yes, we went" opens the
+// R40 (Peter, 1 Jan 2027): "the post trip screens looked awful". A plan whose day has passed: "yes, we went" opens the
 // done screen (design A, look "White 2"): the photo at the top takes the free height, so the screen has no blank space
 // below Hotovo; Hotovo closes it and the place is in Navštívené.
 CHECKS.push({
-  id: "R38",
+  id: "R40",
   said: "1 Jan 2027: the after-trip screens looked awful (a plain pop-up, then nothing).",
   title: "After a trip: \"yes, we went\" opens the done screen with no blank space, Hotovo lands in Navštívené",
   async run() {
@@ -927,7 +927,7 @@ CHECKS.push({
         if (!(await page.locator("[data-visited-list]").count())) bad.push("the place is not in Navštívené");
       }
     }
-    await page.screenshot({ path: `${OUT}/R38-after.png` }).catch(() => {});
+    await page.screenshot({ path: `${OUT}/R40-after.png` }).catch(() => {});
     await v.close();
     return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "done screen filled the phone; Hotovo closed it; Navštívené shows the place" };
   },
@@ -1073,6 +1073,93 @@ CHECKS.push({
     }
     await v.close();
     return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `buttons: ${labels.filter((l) => !/^Prehrať/.test(l)).join(", ")}; delete asks first` };
+  },
+});
+
+// R38 (Peter, 1 Jan 2027, TestFlight app): "you can no longer start the trip and record it". Since 31 Dec "Začať výlet"
+// showed only on the trip day and went once the planned walk was over; another day's plan had no way to start at all.
+CHECKS.push({
+  id: "R38",
+  said: "1 Jan 2027: a trip could no longer be started (and so not recorded) in the evening or on another day's plan.",
+  title: "Moje výlety: today's plan keeps \"Začať výlet\" after the planned end; another day's plan has \"Začať dnes\" in \"⋯\"",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const today = sk(new Date());
+    const later = sk(new Date(Date.now() + 9 * 86400000));
+    const base = { driveMin: null, hikeMin: 30, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    const trips = [
+      { ...base, slug: "test-sitno", name: "Sitno", date: today, time: "0:05" },
+      { ...base, slug: "test-klak", name: "Kľak", date: later, time: "8:00" },
+    ];
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": trips } });
+    const { page } = v;
+    const bad = [];
+    const cards = page.locator("[data-plan-card]");
+    const todayCard = cards.filter({ hasText: "Sitno" }).first();
+    const go = todayCard.getByRole("button", { name: "Začať výlet" });
+    if (!(await go.count())) bad.push("today's plan after its walk has no Začať výlet");
+    else {
+      // Peter 1 Jan 2027: Začať výlet looked just like Zobraziť plán; it is leaf green now.
+      const bg = (l) => l.evaluate((el) => getComputedStyle(el).backgroundColor);
+      const plan = cards.filter({ hasText: "Kľak" }).first().getByRole("button", { name: "Zobraziť plán" });
+      if ((await plan.count()) && (await bg(go.first())) === (await bg(plan.first()))) bad.push("Začať výlet has the same colour as Zobraziť plán");
+    }
+    const laterCard = cards.filter({ hasText: "Kľak" }).first();
+    const more = laterCard.locator('button[aria-label="Ďalšie možnosti"]');
+    if (!(await more.count())) bad.push("later plan has no ⋯");
+    else {
+      await more.click();
+      await page.waitForTimeout(300);
+      if (!(await page.getByRole("button", { name: "Začať dnes" }).count())) bad.push("no Začať dnes in ⋯");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "Začať výlet after the walk; Začať dnes in ⋯" };
+  },
+});
+
+// R39 (Peter, 1 Jan 2027): "I dont like how a saved trip when editing and changing the day makes it save separately";
+// and the window after saving "shows up delayed" (it waited for the offline map copy).
+CHECKS.push({
+  id: "R39",
+  said: "1 Jan 2027: changing the day of a saved trip saved a second plan; the window after saving came up late.",
+  title: "Trip page: the window after Save comes up within 1.5 s; a new day on the saved plan moves it (still one plan)",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const day = sk(new Date(Date.now() + 2 * 86400000));
+    const v = await open(`/trasa/${TRIP}${"#otvorit-den"}`, { storage: { "turuj-start": BA }, wait: 500 });
+    const { page } = v;
+    await page.evaluate((d) => { sessionStorage.setItem("turuj-trip-v3", JSON.stringify({ date: d, time: "08:00" })); }, day);
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(4000);
+    const bad = [];
+    const save = page.locator("button:visible", { hasText: "Uložiť výlet" }).last();
+    await save.waitFor({ timeout: 20000 });
+    await page.waitForFunction((el) => !el.disabled, await save.elementHandle(), { timeout: 20000 });
+    const t0 = Date.now();
+    await save.click();
+    try {
+      await page.locator('[role="dialog"]:visible, [role="status"].pres-bar:visible').first().waitFor({ timeout: 1500 });
+    } catch {
+      bad.push(`nothing came up within 1.5 s of Save`);
+    }
+    const took = Date.now() - t0;
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(600);
+    const plans = () => page.evaluate(() => JSON.parse(localStorage.getItem("turuj-saved-trips") || "[]").map((t) => t.date));
+    const before = await plans();
+    await page.evaluate(() => { location.hash = "#krok-4"; });
+    await page.waitForTimeout(2500);
+    const days = page.locator('[aria-label="Deň výletu"] button');
+    if ((await days.count()) < 5) bad.push("no day buttons on step 4");
+    else {
+      await days.nth(4).click();
+      await page.waitForTimeout(2500);
+      const after = await plans();
+      if (after.length !== 1) bad.push(`${after.length} plans after changing the day (was ${before.join(", ")}, now ${after.join(", ")})`);
+      else if (after[0] === before[0]) bad.push("the plan kept its old day");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `window after ${took} ms; the plan moved to the new day` };
   },
 });
 
