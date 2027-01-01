@@ -176,10 +176,10 @@ export function TripDone({
           <p className="-mt-2 text-[13px] text-[var(--muted)]">{source}</p>
 
           <div className="flex flex-col items-center gap-1.5">
-            <p className="text-[17px] font-bold">
-              {t("Aký bol výlet?")} <span className="text-[13px] font-medium text-[var(--muted)]">· {t("nepovinné")}</span>
+            <p className="text-[20px] font-bold md:text-[24px]">
+              {t("Aký bol výlet?")} <span className="text-[14px] font-medium text-[var(--muted)] md:text-[16px]">· {t("nepovinné")}</span>
             </p>
-            <div className="flex justify-center gap-1" role="radiogroup" aria-label={t("Hviezdičky")}>
+            <div className="flex w-full max-w-[340px] justify-between md:max-w-[440px]" role="radiogroup" aria-label={t("Hviezdičky")}>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
                   key={n}
@@ -188,7 +188,7 @@ export function TripDone({
                   aria-checked={answers.stars === n}
                   aria-label={t("{n} z 5", { n })}
                   onClick={() => setAnswers({ ...answers, stars: n })}
-                  className={`px-1 text-[40px] leading-none transition-transform active:scale-90 ${focus} ${n <= answers.stars ? "text-[#f5b301]" : "text-[var(--border)]"}`}
+                  className={`px-1 text-[50px] leading-none md:text-[64px] transition-transform active:scale-90 ${focus} ${n <= answers.stars ? "text-[#f5b301]" : "text-[var(--border)]"}`}
                 >
                   ★
                 </button>
