@@ -1,0 +1,703 @@
+{
+  "month": "2026-12",
+  "made_at": "2027-01-01T08:49:14+00:00",
+  "visits": [
+    {
+      "month": "2026-10",
+      "visitors": 151,
+      "visitors_2plus_days": 19,
+      "visitors_4plus_days": 8,
+      "avg_days": 1.38,
+      "visitors_4plus_use_days": 0
+    },
+    {
+      "month": "2026-11",
+      "visitors": 606,
+      "visitors_2plus_days": 23,
+      "visitors_4plus_days": 6,
+      "avg_days": 1.12,
+      "visitors_4plus_use_days": 3
+    },
+    {
+      "month": "2026-12",
+      "visitors": 1336,
+      "visitors_2plus_days": 26,
+      "visitors_4plus_days": 7,
+      "avg_days": 1.05,
+      "visitors_4plus_use_days": 5
+    },
+    {
+      "month": "2027-01",
+      "visitors": 16,
+      "visitors_2plus_days": 0,
+      "visitors_4plus_days": 0,
+      "avg_days": 1,
+      "visitors_4plus_use_days": 0
+    }
+  ],
+  "events": {
+    "starts": 320,
+    "saved": 61,
+    "sent": 2,
+    "sent_fast": 0,
+    "friend_opens": 7,
+    "navigations": 13,
+    "plus_want": 0,
+    "plus_no": 0,
+    "planned": 72,
+    "planned_timed": 72,
+    "planned_fast": 46,
+    "gpx": 12,
+    "on_trail": 9,
+    "list_empty": 7,
+    "opened": 1831,
+    "search_hit": 34,
+    "search_miss": 0,
+    "start_how": {
+      "gps": 70,
+      "map_pick": 4,
+      "remembered": 104,
+      "suggestion": 26,
+      "town_page": 97,
+      "typed": 19
+    },
+    "day_pick": {
+      "dnes": 12,
+      "iny": 64,
+      "zajtra": 8
+    }
+  },
+  "event_rows": [
+    {
+      "month": "2026-10",
+      "name": "nav_open",
+      "detail": "",
+      "n": 12
+    },
+    {
+      "month": "2026-10",
+      "name": "share_sent",
+      "detail": "2-5 min",
+      "n": 1
+    },
+    {
+      "month": "2026-10",
+      "name": "shared_open",
+      "detail": "",
+      "n": 2
+    },
+    {
+      "month": "2026-10",
+      "name": "start_set",
+      "detail": "gps",
+      "n": 19
+    },
+    {
+      "month": "2026-10",
+      "name": "start_set",
+      "detail": "manual",
+      "n": 11
+    },
+    {
+      "month": "2026-10",
+      "name": "start_set",
+      "detail": "remembered",
+      "n": 90
+    },
+    {
+      "month": "2026-10",
+      "name": "trip_saved",
+      "detail": "0-2 min",
+      "n": 2
+    },
+    {
+      "month": "2026-10",
+      "name": "trip_saved",
+      "detail": "15+ min",
+      "n": 1
+    },
+    {
+      "month": "2026-10",
+      "name": "trip_saved",
+      "detail": "2-5 min",
+      "n": 6
+    },
+    {
+      "month": "2026-10",
+      "name": "trip_saved",
+      "detail": "5-15 min",
+      "n": 2
+    },
+    {
+      "month": "2026-11",
+      "name": "day_pick",
+      "detail": "dnes",
+      "n": 5
+    },
+    {
+      "month": "2026-11",
+      "name": "day_pick",
+      "detail": "iny",
+      "n": 52
+    },
+    {
+      "month": "2026-11",
+      "name": "day_pick",
+      "detail": "zajtra",
+      "n": 5
+    },
+    {
+      "month": "2026-11",
+      "name": "gpx_download",
+      "detail": "",
+      "n": 1
+    },
+    {
+      "month": "2026-11",
+      "name": "heard_from",
+      "detail": "kamarat",
+      "n": 3
+    },
+    {
+      "month": "2026-11",
+      "name": "list_empty",
+      "detail": "",
+      "n": 4
+    },
+    {
+      "month": "2026-11",
+      "name": "nav_open",
+      "detail": "",
+      "n": 11
+    },
+    {
+      "month": "2026-11",
+      "name": "plan_commit",
+      "detail": "gpx",
+      "n": 2
+    },
+    {
+      "month": "2026-11",
+      "name": "plan_commit",
+      "detail": "nav",
+      "n": 5
+    },
+    {
+      "month": "2026-11",
+      "name": "plan_commit",
+      "detail": "save",
+      "n": 17
+    },
+    {
+      "month": "2026-11",
+      "name": "plan_commit",
+      "detail": "share",
+      "n": 3
+    },
+    {
+      "month": "2026-11",
+      "name": "plan_took",
+      "detail": "0-2 min",
+      "n": 13
+    },
+    {
+      "month": "2026-11",
+      "name": "plan_took",
+      "detail": "2-5 min",
+      "n": 5
+    },
+    {
+      "month": "2026-11",
+      "name": "plan_took",
+      "detail": "5-15 min",
+      "n": 5
+    },
+    {
+      "month": "2026-11",
+      "name": "review_sent",
+      "detail": "",
+      "n": 2
+    },
+    {
+      "month": "2026-11",
+      "name": "share_sent",
+      "detail": "0-2 min",
+      "n": 3
+    },
+    {
+      "month": "2026-11",
+      "name": "share_sent",
+      "detail": "2-5 min",
+      "n": 2
+    },
+    {
+      "month": "2026-11",
+      "name": "share_sent",
+      "detail": "5-15 min",
+      "n": 5
+    },
+    {
+      "month": "2026-11",
+      "name": "shared_open",
+      "detail": "",
+      "n": 4
+    },
+    {
+      "month": "2026-11",
+      "name": "start_set",
+      "detail": "gps",
+      "n": 48
+    },
+    {
+      "month": "2026-11",
+      "name": "start_set",
+      "detail": "manual",
+      "n": 15
+    },
+    {
+      "month": "2026-11",
+      "name": "start_set",
+      "detail": "map_pick",
+      "n": 2
+    },
+    {
+      "month": "2026-11",
+      "name": "start_set",
+      "detail": "remembered",
+      "n": 96
+    },
+    {
+      "month": "2026-11",
+      "name": "start_set",
+      "detail": "suggestion",
+      "n": 9
+    },
+    {
+      "month": "2026-11",
+      "name": "start_set",
+      "detail": "town_button",
+      "n": 1
+    },
+    {
+      "month": "2026-11",
+      "name": "start_set",
+      "detail": "town_page",
+      "n": 13
+    },
+    {
+      "month": "2026-11",
+      "name": "start_set",
+      "detail": "typed",
+      "n": 8
+    },
+    {
+      "month": "2026-11",
+      "name": "trip_done",
+      "detail": "list",
+      "n": 4
+    },
+    {
+      "month": "2026-11",
+      "name": "trip_open",
+      "detail": "",
+      "n": 262
+    },
+    {
+      "month": "2026-11",
+      "name": "trip_saved",
+      "detail": "0-2 min",
+      "n": 11
+    },
+    {
+      "month": "2026-11",
+      "name": "trip_saved",
+      "detail": "2-5 min",
+      "n": 4
+    },
+    {
+      "month": "2026-11",
+      "name": "trip_saved",
+      "detail": "5-15 min",
+      "n": 5
+    },
+    {
+      "month": "2026-11",
+      "name": "trip_search",
+      "detail": "hit",
+      "n": 14
+    },
+    {
+      "month": "2026-11",
+      "name": "trip_search",
+      "detail": "miss",
+      "n": 3
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "app_first_open",
+      "n": 12
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "day_pick",
+      "n": 3
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "heard_from",
+      "n": 1
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "list_empty",
+      "n": 1
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "nav_open",
+      "n": 1
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "on_trail",
+      "n": 4
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "plan_commit",
+      "n": 5
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "plan_took",
+      "n": 5
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "review_sent",
+      "n": 2
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "start_set",
+      "n": 16
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "trip_done",
+      "n": 2
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "trip_open",
+      "n": 21
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "trip_saved",
+      "n": 5
+    },
+    {
+      "month": "2026-12",
+      "name": "app",
+      "detail": "trip_search",
+      "n": 2
+    },
+    {
+      "month": "2026-12",
+      "name": "app_first_open",
+      "detail": "",
+      "n": 12
+    },
+    {
+      "month": "2026-12",
+      "name": "day_pick",
+      "detail": "dnes",
+      "n": 12
+    },
+    {
+      "month": "2026-12",
+      "name": "day_pick",
+      "detail": "iny",
+      "n": 64
+    },
+    {
+      "month": "2026-12",
+      "name": "day_pick",
+      "detail": "zajtra",
+      "n": 8
+    },
+    {
+      "month": "2026-12",
+      "name": "gpx_download",
+      "detail": "",
+      "n": 12
+    },
+    {
+      "month": "2026-12",
+      "name": "heard_from",
+      "detail": "ai",
+      "n": 1
+    },
+    {
+      "month": "2026-12",
+      "name": "heard_from",
+      "detail": "kamarat",
+      "n": 1
+    },
+    {
+      "month": "2026-12",
+      "name": "list_empty",
+      "detail": "",
+      "n": 7
+    },
+    {
+      "month": "2026-12",
+      "name": "nav_open",
+      "detail": "",
+      "n": 13
+    },
+    {
+      "month": "2026-12",
+      "name": "on_trail",
+      "detail": "",
+      "n": 9
+    },
+    {
+      "month": "2026-12",
+      "name": "plan_commit",
+      "detail": "gpx",
+      "n": 5
+    },
+    {
+      "month": "2026-12",
+      "name": "plan_commit",
+      "detail": "nav",
+      "n": 11
+    },
+    {
+      "month": "2026-12",
+      "name": "plan_commit",
+      "detail": "save",
+      "n": 56
+    },
+    {
+      "month": "2026-12",
+      "name": "plan_took",
+      "detail": "0-2 min",
+      "n": 46
+    },
+    {
+      "month": "2026-12",
+      "name": "plan_took",
+      "detail": "15+ min",
+      "n": 1
+    },
+    {
+      "month": "2026-12",
+      "name": "plan_took",
+      "detail": "2-5 min",
+      "n": 17
+    },
+    {
+      "month": "2026-12",
+      "name": "plan_took",
+      "detail": "5-15 min",
+      "n": 8
+    },
+    {
+      "month": "2026-12",
+      "name": "review_sent",
+      "detail": "",
+      "n": 3
+    },
+    {
+      "month": "2026-12",
+      "name": "share_sent",
+      "detail": "2-5 min",
+      "n": 1
+    },
+    {
+      "month": "2026-12",
+      "name": "share_sent",
+      "detail": "5-15 min",
+      "n": 1
+    },
+    {
+      "month": "2026-12",
+      "name": "shared_open",
+      "detail": "",
+      "n": 7
+    },
+    {
+      "month": "2026-12",
+      "name": "start_set",
+      "detail": "gps",
+      "n": 70
+    },
+    {
+      "month": "2026-12",
+      "name": "start_set",
+      "detail": "map_pick",
+      "n": 4
+    },
+    {
+      "month": "2026-12",
+      "name": "start_set",
+      "detail": "remembered",
+      "n": 104
+    },
+    {
+      "month": "2026-12",
+      "name": "start_set",
+      "detail": "suggestion",
+      "n": 26
+    },
+    {
+      "month": "2026-12",
+      "name": "start_set",
+      "detail": "town_page",
+      "n": 97
+    },
+    {
+      "month": "2026-12",
+      "name": "start_set",
+      "detail": "typed",
+      "n": 19
+    },
+    {
+      "month": "2026-12",
+      "name": "trip_done",
+      "detail": "list",
+      "n": 2
+    },
+    {
+      "month": "2026-12",
+      "name": "trip_done",
+      "detail": "page",
+      "n": 3
+    },
+    {
+      "month": "2026-12",
+      "name": "trip_open",
+      "detail": "",
+      "n": 1831
+    },
+    {
+      "month": "2026-12",
+      "name": "trip_saved",
+      "detail": "0-2 min",
+      "n": 37
+    },
+    {
+      "month": "2026-12",
+      "name": "trip_saved",
+      "detail": "15+ min",
+      "n": 2
+    },
+    {
+      "month": "2026-12",
+      "name": "trip_saved",
+      "detail": "2-5 min",
+      "n": 13
+    },
+    {
+      "month": "2026-12",
+      "name": "trip_saved",
+      "detail": "5-15 min",
+      "n": 9
+    },
+    {
+      "month": "2026-12",
+      "name": "trip_search",
+      "detail": "hit",
+      "n": 34
+    },
+    {
+      "month": "2026-12",
+      "name": "visit_days",
+      "detail": "1",
+      "n": 224
+    },
+    {
+      "month": "2026-12",
+      "name": "visit_days",
+      "detail": "2",
+      "n": 3
+    },
+    {
+      "month": "2026-12",
+      "name": "visit_days",
+      "detail": "before",
+      "n": 1
+    },
+    {
+      "month": "2027-01",
+      "name": "app",
+      "detail": "app_first_open",
+      "n": 1
+    },
+    {
+      "month": "2027-01",
+      "name": "app",
+      "detail": "start_set",
+      "n": 1
+    },
+    {
+      "month": "2027-01",
+      "name": "app",
+      "detail": "trip_open",
+      "n": 5
+    },
+    {
+      "month": "2027-01",
+      "name": "app_first_open",
+      "detail": "",
+      "n": 1
+    },
+    {
+      "month": "2027-01",
+      "name": "start_set",
+      "detail": "gps",
+      "n": 1
+    },
+    {
+      "month": "2027-01",
+      "name": "start_set",
+      "detail": "town_page",
+      "n": 2
+    },
+    {
+      "month": "2027-01",
+      "name": "trip_open",
+      "detail": "",
+      "n": 23
+    },
+    {
+      "month": "2027-01",
+      "name": "visit_days",
+      "detail": "1",
+      "n": 16
+    }
+  ],
+  "kpis": {
+    "planned": 72,
+    "activation": 0.228,
+    "two_minute_share": 0.639,
+    "two_minute_basis": "plan_commit",
+    "growth_loop": 3.5
+  }
+}
