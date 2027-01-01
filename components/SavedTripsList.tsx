@@ -15,7 +15,7 @@ import { activeClosures } from "@/lib/closures";
 import { planDay } from "@/lib/dayPlan";
 import { UiIcon } from "@/components/UiIcon";
 import { FindTripCard } from "@/components/NextPlanStrip";
-import { MoreButton, PILL_MAIN, ROUND } from "@/components/ActionMenu";
+import { MoreButton, PILL_GO, PILL_MAIN, ROUND } from "@/components/ActionMenu";
 import { thumbSrcSet, useThumb } from "@/components/TripCard";
 import { photoFocus } from "@/lib/photoFocus";
 import { cancelPlan, movePlan } from "@/lib/movePlan";
@@ -443,7 +443,7 @@ function TripCard({
               // option A in story/2026-12-30-saved-trips-buttons-canvas). The trail screen only on the trip day itself.
               <div className="flex gap-2 pt-1">
                 {onDay ? (
-                  <button type="button" onClick={() => start(trip)} className={`${PILL_MAIN} flex-1`}>
+                  <button type="button" onClick={() => start(trip)} className={`${PILL_GO} flex-1`}>
                     <UiIcon name="play" size={16} />
                     {t("Začať výlet")}
                   </button>

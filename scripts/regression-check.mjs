@@ -1061,7 +1061,14 @@ CHECKS.push({
     const bad = [];
     const cards = page.locator("[data-plan-card]");
     const todayCard = cards.filter({ hasText: "Sitno" }).first();
-    if (!(await todayCard.getByRole("button", { name: "Začať výlet" }).count())) bad.push("today's plan after its walk has no Začať výlet");
+    const go = todayCard.getByRole("button", { name: "Začať výlet" });
+    if (!(await go.count())) bad.push("today's plan after its walk has no Začať výlet");
+    else {
+      // Peter 1 Jan 2027: Začať výlet looked just like Zobraziť plán; it is leaf green now.
+      const bg = (l) => l.evaluate((el) => getComputedStyle(el).backgroundColor);
+      const plan = cards.filter({ hasText: "Kľak" }).first().getByRole("button", { name: "Zobraziť plán" });
+      if ((await plan.count()) && (await bg(go.first())) === (await bg(plan.first()))) bad.push("Začať výlet has the same colour as Zobraziť plán");
+    }
     const laterCard = cards.filter({ hasText: "Kľak" }).first();
     const more = laterCard.locator('button[aria-label="Ďalšie možnosti"]');
     if (!(await more.count())) bad.push("later plan has no ⋯");
@@ -1072,6 +1079,52 @@ CHECKS.push({
     }
     await v.close();
     return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "Začať výlet after the walk; Začať dnes in ⋯" };
+  },
+});
+
+// R39 (Peter, 1 Jan 2027): "I dont like how a saved trip when editing and changing the day makes it save separately";
+// and the window after saving "shows up delayed" (it waited for the offline map copy).
+CHECKS.push({
+  id: "R39",
+  said: "1 Jan 2027: changing the day of a saved trip saved a second plan; the window after saving came up late.",
+  title: "Trip page: the window after Save comes up within 1.5 s; a new day on the saved plan moves it (still one plan)",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const day = sk(new Date(Date.now() + 2 * 86400000));
+    const v = await open(`/trasa/${TRIP}${"#otvorit-den"}`, { storage: { "turuj-start": BA }, wait: 500 });
+    const { page } = v;
+    await page.evaluate((d) => { sessionStorage.setItem("turuj-trip-v3", JSON.stringify({ date: d, time: "08:00" })); }, day);
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(4000);
+    const bad = [];
+    const save = page.locator("button:visible", { hasText: "Uložiť výlet" }).last();
+    await save.waitFor({ timeout: 20000 });
+    await page.waitForFunction((el) => !el.disabled, await save.elementHandle(), { timeout: 20000 });
+    const t0 = Date.now();
+    await save.click();
+    try {
+      await page.locator('[role="dialog"]:visible, [role="status"].pres-bar:visible').first().waitFor({ timeout: 1500 });
+    } catch {
+      bad.push(`nothing came up within 1.5 s of Save`);
+    }
+    const took = Date.now() - t0;
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(600);
+    const plans = () => page.evaluate(() => JSON.parse(localStorage.getItem("turuj-saved-trips") || "[]").map((t) => t.date));
+    const before = await plans();
+    await page.evaluate(() => { location.hash = "#krok-4"; });
+    await page.waitForTimeout(2500);
+    const days = page.locator('[aria-label="Deň výletu"] button');
+    if ((await days.count()) < 5) bad.push("no day buttons on step 4");
+    else {
+      await days.nth(4).click();
+      await page.waitForTimeout(2500);
+      const after = await plans();
+      if (after.length !== 1) bad.push(`${after.length} plans after changing the day (was ${before.join(", ")}, now ${after.join(", ")})`);
+      else if (after[0] === before[0]) bad.push("the plan kept its old day");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `window after ${took} ms; the plan moved to the new day` };
   },
 });
 
