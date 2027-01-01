@@ -897,7 +897,123 @@ CHECKS.push({
   },
 });
 
+// R34 (Peter, 31 Dec 2026): taps on the phone's bottom bar were sometimes lost (read as a tiny scroll, or seemed to reach
+// the page behind), and its Účet tab only opened the sign-in window the round button top right opens.
+CHECKS.push({
+  id: "R34",
+  said: "31 Dec 2026: bottom bar taps got lost or went through; the Účet tab was a useless copy of the top-right button.",
+  title: "Phone bottom bar: never scrolls, owns every tap on it, a tap opens the tab, and no Účet tab",
+  async run() {
+    const v = await open("/");
+    const { page } = v;
+    const bad = [];
+    const nav = page.locator('nav[aria-label="Hlavné menu"]');
+    if (!(await nav.count())) bad.push("no bottom bar on the phone home");
+    else {
+      const info = await nav.evaluate((n) => {
+        const r = n.getBoundingClientRect();
+        const hits = [0.17, 0.5, 0.83].flatMap((f) => [r.top + 8, r.bottom - 8].map((y) => n.contains(document.elementFromPoint(r.left + r.width * f, y))));
+        return { touch: getComputedStyle(n).touchAction, hits, tabs: [...n.querySelectorAll("a,button")].map((e) => e.textContent.trim()) };
+      });
+      if (info.touch !== "none") bad.push(`bar touch-action is ${info.touch}, so a finger can start a scroll on it`);
+      if (info.hits.some((h) => !h)) bad.push("something else sits on top of the bar");
+      if (info.tabs.some((t) => /Účet/.test(t))) bad.push("Účet tab is back");
+      const mine = nav.getByRole("link", { name: /Moje výlety/ });
+      const box = await mine.boundingBox();
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await page.waitForURL(/\/ulozene/, { timeout: 5000 }).catch(() => bad.push("a tap on Moje výlety did not open it"));
+      bad.length || (v.detail = info.tabs.join(" · "));
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `tabs: ${v.detail}` };
+  },
+});
+
 const results = [];
+// R35 (Peter, 31 Dec 2026): opening the iPhone app "starts on a weird page or kind of sends in a ghost input". The
+// home is built for a first-time visitor; on a phone with saved trips and a start, Moje výlety and "Vyrážate z" came in
+// after it showed and pushed everything below the header down by up to 280 px, so an early tap hit whatever slid under
+// it. Now that part waits unseen until it has settled (lib/homeSettle.ts). A layout shift is only counted for what can
+// be seen, so the page's shifts in its first seconds must stay near zero, and the home must still end up shown.
+CHECKS.push({
+  id: "R35",
+  said: "31 Dec 2026: opening the app again, it starts on a weird page or sends a ghost tap.",
+  title: "Phone home with saved trips (iPhone app): nothing visible jumps while the page loads, and it ends up shown",
+  async run() {
+    // Two plans in the coming days: home shows them as photo cards above "Vyrážate z" (the biggest jump).
+    const day = (n) => new Date(Date.now() + n * 86400000).toLocaleDateString("sv-SE", { timeZone: "Europe/Bratislava" });
+    const plan = (slug, name, date) => ({ slug, name, date, time: "8:00", driveMin: 60, hikeMin: 180, start: BA, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2026-12-30T10:00:00Z", offline: "none" });
+    const trips = [plan("sitno", "Sitno", day(3)), plan("kamzik", "Kamzík", day(10))];
+    const ctx = await browser.newContext({ viewport: { width: PHONE.width, height: PHONE.height }, isMobile: true, hasTouch: true, serviceWorkers: "block", locale: "sk-SK" });
+    await ctx.route(/umami/, (r) => r.fulfill({ status: 204, body: "" }));
+    await ctx.addInitScript((s) => {
+      try {
+        for (const [k, v] of Object.entries(s)) localStorage.setItem(k, JSON.stringify(v));
+      } catch {
+        // Storage blocked: the page starts empty.
+      }
+      // As the app puts it on every page before the page's own scripts (ios/Turuj/Bridge.swift).
+      window.TurujApp = { platform: "ios", version: "1.3", api: 9, features: ["reminders"], call: async () => ({}) };
+      window.__shift = 0;
+      window.__worst = "";
+      new PerformanceObserver((l) => {
+        for (const e of l.getEntries()) {
+          if (e.hadRecentInput) continue;
+          window.__shift += e.value;
+          const src = (e.sources || [])[0];
+          if (src && e.value > 0.01) window.__worst ||= `${src.node?.nodeName ?? "?"} moved ${Math.round(src.previousRect.y)} -> ${Math.round(src.currentRect.y)} px`;
+        }
+      }).observe({ type: "layout-shift", buffered: true });
+    }, { "turuj-start": BA, "turuj-saved-trips": trips });
+    const page = await ctx.newPage();
+    // A phone's speed: on a fast computer the page is ready before it is first drawn and nothing can be seen to jump.
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
+    // Pictures while it loads make the browser draw frames as a phone does (an undrawn change is no shift).
+    await page.goto(BASE + "/?utm_source=ios", { waitUntil: "commit", timeout: 60000 });
+    for (const t0 = Date.now(); Date.now() - t0 < 5000; ) {
+      await page.screenshot({ path: `${OUT}/R35-frame.png` }).catch(() => {});
+      await page.waitForTimeout(150);
+    }
+    const got = await page.evaluate(() => ({
+      shift: window.__shift,
+      worst: window.__worst,
+      waiting: document.documentElement.classList.contains("home-wait"),
+      shown: !!document.querySelector("#moje-vylety-home") && getComputedStyle(document.querySelector("#moje-vylety-home")).visibility === "visible",
+    }));
+    await ctx.close();
+    const ok = got.shift < 0.05 && !got.waiting && got.shown;
+    return { ok, detail: `layout shift ${got.shift.toFixed(3)} (under 0.05 is fine)${got.worst ? `, ${got.worst}` : ""}; ${got.waiting ? "STILL WAITING" : "home shown"}; Moje výlety ${got.shown ? "visible" : "NOT VISIBLE"}` };
+  },
+});
+
+// R36 (Peter, 31 Dec 2026, iPhone screenshot of a saved trip): "the slider looks like a spacer in the middle of the
+// card, because it is the same color as the background, plus the roundedness and near proximity to the size of the
+// card make it look weird". Option A: a thin line set in from the picture's edges, walked part blue up to the knob.
+CHECKS.push({
+  id: "R36",
+  said: "31 Dec 2026: the time slider under the day picture looked like a spacer (card colour, card-wide, round).",
+  title: "Phone time slider: set in from the picture's edges, thin, with a blue walked part",
+  async run() {
+    const trip = { slug: "test-sitno", name: "Sitno", date: "2027-06-12", time: "8:00", driveMin: 60, hikeMin: 180, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2026-12-30T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const r = await v.page.evaluate(() => {
+      const s = [...document.querySelectorAll("input.time-slider")].find((e) => e.getClientRects().length);
+      if (!s) return null;
+      const pic = s.parentElement.previousElementSibling;
+      const a = s.getBoundingClientRect(), b = pic.getBoundingClientRect();
+      return { left: Math.round(a.left - b.left), right: Math.round(b.right - a.right), fill: s.style.getPropertyValue("--fill") };
+    });
+    await v.close();
+    if (!r) return { ok: false, detail: "no time slider on a saved plan card" };
+    const bad = [];
+    if (r.left < 10 || r.right < 10) bad.push(`slider ${r.left} px / ${r.right} px from the picture's edges (want 10+)`);
+    const f = parseFloat(r.fill);
+    if (!(f > 0 && f < 100)) bad.push(`blue walked part is "${r.fill}"`);
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `inset ${r.left}/${r.right} px, walked part ${r.fill}` };
+  },
+});
+
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
   const t0 = Date.now();
