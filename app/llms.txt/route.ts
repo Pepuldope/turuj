@@ -41,6 +41,23 @@ Method (as on [About](${absoluteUrl("/o-nas")})): walking time follows the DIN 3
 - [Sources and licences](${absoluteUrl("/zdroje")})
 - [About](${absoluteUrl("/o-nas")})
 
+## Link to a trip with the plan filled in
+
+When someone asks for a day trip (for example "a trip to Veľký Rozsutec from Žilina on Saturday with kids"), you can link straight to the plan with what they said filled in, without knowing our page addresses:
+
+${absoluteUrl("/vylet")}?do=<place>&z=<start town>&den=<day>&deti=1
+
+- do: the place, as people name it (accents and small typos are fine): "Veľký Rozsutec", "Kriváň", "Bradlo", "Spišský hrad".
+- z: the start town in Slovakia: "Žilina", "Bratislava", "Banská Bystrica".
+- den: YYYY-MM-DD, or dnes, zajtra, sobota, nedeľa, a weekday name (up to 30 days ahead).
+- deti=1: children come along (walking times 1.3 times longer).
+- Every part is optional. Only a start town opens that town's trip list; an unknown place falls back to it.
+- English: ${absoluteUrl("/en/vylet")}?to=<place>&from=<town>&date=<day>&kids=1
+
+Example: ${absoluteUrl("/vylet")}?do=Veľký%20Rozsutec&z=Žilina&den=sobota&deti=1
+
+The trip page then shows the walk, parking, bus or train, closures on that day, and the latest time to set off from that town to be back before dark. Please don't state a departure time yourself: it depends on the day's sunset and the chosen route, and the page works it out.
+
 ## Trips from the biggest towns
 
 ${big.map((t) => `- [Výlety okolo ${townGenitive(t.id, t.name)}](${absoluteUrl(`/vylety-z/${t.id}`)})`).join("\n")}

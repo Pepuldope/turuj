@@ -32,6 +32,7 @@ import { runWithCloudflareRequestContext } from "./.open-next/cloudflare/init.js
 import { GET as whoAmI } from "./app/api/auth/me/route";
 import { GET as reviewTotals } from "./app/api/review/route";
 import { GET as tripList } from "./app/api/vylety/route";
+import { smartLinkRedirect } from "./lib/smartLinkRoute";
 import { weatherKey } from "./lib/apiKeys";
 import { sessionToken } from "./lib/auth";
 import { cleanup } from "./lib/cleanup";
@@ -218,6 +219,9 @@ async function fastPage(req: Request, env: Env): Promise<Response | null> {
 const DATA_ROUTES: Record<string, (req: Request) => Promise<Response>> = {
   "/api/review": reviewTotals,
   "/api/vylety": tripList,
+  // The smart link (lib/smartLink.ts): a redirect worked out from a small names file, no Next.js start.
+  "/vylet": (req) => smartLinkRedirect(req, "sk"),
+  "/en/vylet": (req) => smartLinkRedirect(req, "en"),
   // Every page asks who is signed in (T1, 2026-11-08: it answered 503 under load). Without a session
   // cookie the answer is "nobody" and costs no database call, and no Next.js start (see fetch below).
   "/api/auth/me": whoAmI,
