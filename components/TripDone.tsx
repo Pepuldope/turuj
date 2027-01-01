@@ -139,10 +139,13 @@ export function TripDone({
 
   return createPortal(
     <div ref={dlg} role="dialog" aria-modal="true" aria-label={t("Pekná túra!")} className="fixed inset-0 z-50 outline-none">
-      <div data-state={motion} className="pres pres-backdrop absolute inset-0 flex flex-col overflow-y-auto overscroll-contain bg-[var(--card-bg)]">
+      {/* Phone: the whole screen. Computer: a window as wide as a phone over the dimmed page, not a screen-wide photo
+          (Peter 1 Jan 2027: "a bit jarring on desktop. But on phone its good"). */}
+      <div data-state={motion} onClick={(e) => e.target === e.currentTarget && close()} className="pres pres-backdrop absolute inset-0 flex md:items-center md:justify-center md:bg-black/45 md:p-6">
+        <div className="flex h-full w-full flex-col overflow-y-auto overscroll-contain bg-[var(--card-bg)] md:h-auto md:max-h-full md:w-[460px] md:rounded-[24px] md:shadow-[var(--shadow-float)]">
         {/* The photo at the top melts into the page's white (Peter 1 Jan 2027, design round 4 "White 2"), and takes all the
             height the rest leaves free, so no blank space is left at the bottom; it gives way when the questions open. */}
-        <div className="relative min-h-[300px] flex-1 shrink-0 basis-[300px] overflow-hidden">
+        <div className="relative min-h-[300px] flex-1 shrink-0 basis-[300px] overflow-hidden md:h-[230px] md:min-h-0 md:flex-none md:basis-auto">
           {photo ? (
             // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia photo, as on the trip cards
             <img
@@ -250,6 +253,7 @@ export function TripDone({
               {t("Zavrieť bez hodnotenia")}
             </button>
           )}
+        </div>
         </div>
       </div>
     </div>,
