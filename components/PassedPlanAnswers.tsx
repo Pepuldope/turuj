@@ -1,7 +1,7 @@
 "use client";
 
 import { useModalFocus } from "@/lib/dialogFocus";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { activeClosures } from "@/lib/closures";
 import { shortDate, weekdayInSentence } from "@/lib/days";
@@ -17,86 +17,60 @@ import { DayCalendar } from "@/components/DayCalendar";
 import { UiIcon } from "@/components/UiIcon";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
-const btn = `inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-1 text-[13.5px] whitespace-nowrap ${focus}`;
-const second = `${btn} border border-[var(--border)] bg-[var(--card-bg)] font-semibold hover:border-[var(--accent)]`;
+const btn = `inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full px-3 text-[15px] whitespace-nowrap ${focus}`;
+const second = `${btn} bg-[var(--card-bg)] font-bold hover:brightness-95`;
 
 /**
- * A plan whose day has passed, three answers at once (C229, Peter 26 Nov 2026, design S2-C in
- * brand-ux/mockups/2026-11-26-saved-trips/final.html, section 3): "Boli sme tu", "Iný deň", "Zrušiť" in one row
- * ranked by width. Where a label does not fit with its icon (small phones, the longer English labels) the row
- * becomes two in a row with a full-width "Zrušiť plán" below; icons are never dropped and sit centred with their
- * labels. Used on the home strip, the trip page's visit row and the card in Moje výlety.
+ * A plan whose day has passed (C229): "Boli ste tam …?" with its answers. Peter 1 Jan 2027 (option A in the design
+ * story/2026-12-30-saved-trips-buttons-canvas, page "Boli ste tam? box"): the old "Boli sme tu / Iný deň / Zrušiť" read
+ * unclear ("Iný deň" said nothing, "Zrušiť" looked like closing the box while it deleted the plan). Now a wide
+ * "Áno, boli sme" on top, "Presunúť" (to another day) and "Zmazať plán" below in two equal halves; deleting asks
+ * first, in the box itself. Used on the home strip, the trip page's visit row and the card in Moje výlety.
  */
 export function PassedPlanAnswers({ trip, from, here = false, onWent }: { trip: SavedTrip; from: AnswerFrom; here?: boolean; onWent: () => void }) {
   const t = useT();
   const lang = useLang();
   const { remove } = useSavedTrips();
   const [moving, setMoving] = useState(false);
-  const [narrow, setNarrow] = useState(false);
-  const row = useRef<HTMLDivElement>(null);
-  // The row's width at which the three did not fit: wider than that, they are tried in one row again.
-  const failedAt = useRef(Infinity);
-
-  useLayoutEffect(() => {
-    const el = row.current;
-    if (!el) return;
-    const check = () => {
-      const w = el.clientWidth;
-      if (!narrow) {
-        // A label fits when it and its icon keep 4 px of air on each side; touching the edge reads as cramped (320 px phones
-        // have about 2 px).
-        const need = (b: Element) => Array.from(b.children).reduce((sum, k) => sum + k.getBoundingClientRect().width, 0) + 6 * (b.children.length - 1) + 8;
-        const over = Array.from(el.children).some((b) => need(b) > b.clientWidth + 0.5);
-        if (over) {
-          failedAt.current = w;
-          setNarrow(true);
-        }
-      } else if (w > failedAt.current) setNarrow(false);
-    };
-    check();
-    const ro = new ResizeObserver(check);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [narrow, lang]);
-
-  // The page's own fonts can arrive after the first look and measure differently from the stand-ins: try one row once more.
-  useEffect(() => {
-    void document.fonts?.ready.then(() => {
-      failedAt.current = Infinity;
-      setNarrow(false);
-    });
-  }, []);
+  const [asking, setAsking] = useState(false);
 
   // A pale blue box with a bright blue frame (Peter, 27 Nov 2026, option A, in all three places: under Save on the trip
-  // page "its too easy to ignore"; it is an important question).
+  // page "its too easy to ignore"; it is an important question). Even padding; the buttons line up with the question.
   return (
     <>
-      <div className="flex flex-col gap-2.5 rounded-xl border-[1.5px] border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-3">
-      <p className="px-0.5 text-[15px] leading-snug font-semibold">
-        {t(here ? "Boli ste tu" : "Boli ste tam")} {weekdayInSentence(trip.date, lang)}{" "}
-        <b className="font-data whitespace-nowrap text-[17px]">{shortDate(trip.date, lang)}</b>?
-      </p>
-      <div
-        ref={row}
-        className={`grid gap-2 ${narrow ? "grid-cols-2" : "grid-cols-[minmax(0,44fr)_minmax(0,32fr)_minmax(0,24fr)]"}`}
-      >
+      <div className="flex flex-col gap-3 rounded-2xl border-[1.5px] border-[var(--accent)] bg-[var(--accent-soft)] p-3.5">
+        <p className="text-[15px] leading-snug font-semibold">
+          {t(here ? "Boli ste tu" : "Boli ste tam")} {weekdayInSentence(trip.date, lang)}{" "}
+          <b className="font-data whitespace-nowrap text-[17px]">{shortDate(trip.date, lang)}</b>?
+        </p>
         <button type="button" onClick={onWent} className={`${btn} bg-[var(--accent)] font-bold text-[var(--accent-contrast)]`}>
           <UiIcon name="check" size={16} />
-          <span>{t("Boli sme tu")}</span>
+          <span>{t("Áno, boli sme")}</span>
         </button>
-        <button type="button" onClick={() => setMoving(true)} className={second}>
-          <UiIcon name="cal" size={15} />
-          <span>{t("Iný deň")}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => cancelPlan(trip, remove, from)}
-          className={narrow ? `${second} col-span-2 min-h-10` : second}
-        >
-          <UiIcon name="close" size={14} />
-          <span>{t(narrow ? "Zrušiť plán" : "Zrušiť")}</span>
-        </button>
-      </div>
+        {asking ? (
+          <div className="flex flex-col gap-2" role="group" aria-label={t("Zmazať plán")}>
+            <p className="text-[14px] leading-snug">{t("Zmazať tento plán? Výlet zmizne aj s pripomienkou.")}</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => cancelPlan(trip, remove, from)} className={`${btn} bg-[var(--danger)] font-bold text-[var(--card-bg)]`}>
+                <span>{t("Áno, zmazať")}</span>
+              </button>
+              <button type="button" onClick={() => setAsking(false)} className={second}>
+                <span>{t("Nie, nechať")}</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => setMoving(true)} className={second}>
+              <UiIcon name="cal" size={15} />
+              <span>{t("Presunúť")}</span>
+            </button>
+            <button type="button" onClick={() => setAsking(true)} className={`${second} text-[var(--danger)]`}>
+              <UiIcon name="trash" size={15} />
+              <span>{t("Zmazať plán")}</span>
+            </button>
+          </div>
+        )}
       </div>
       {moving && createPortal(<MoveSheet trip={trip} from={from} onClose={() => setMoving(false)} />, document.body)}
     </>
