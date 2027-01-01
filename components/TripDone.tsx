@@ -51,8 +51,11 @@ export function TripDone({
   walkId,
   reviewed,
   onReviewed,
+  sample = false,
   onClose,
 }: {
+  /** The preview's sample (?ukazka=): sends no review and asks nothing of Health. */
+  sample?: boolean;
   /** The trip walked: its photo and the review are of this trip. */
   slug: string;
   name: string;
@@ -116,6 +119,7 @@ export function TripDone({
   const changed = answers.stars !== before.stars || answers.fit !== before.fit || answers.crowded !== before.crowded || answers.timing !== before.timing;
 
   async function done() {
+    if (sample) return close();
     if (health === "ask") markHealthAsked();
     if (answers.stars === 0 || !changed) return close();
     setSending("sending");

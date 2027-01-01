@@ -35,7 +35,7 @@ import { useUserLocation } from "@/lib/userLocation";
 import { Reveal } from "@/components/Reveal";
 import { VisitedList } from "@/components/VisitedList";
 import { MoveSheet, PassedPlanAnswers } from "@/components/PassedPlanAnswers";
-import { PlanDone } from "@/components/TripDone";
+import { PlanDone, TripDone } from "@/components/TripDone";
 import { SunArc } from "@/components/SunArc";
 import { TrailMode, activeTrip, trackTrailStart } from "@/components/TrailMode";
 import { useLang, useT } from "@/lib/i18n";
@@ -61,6 +61,16 @@ export function SavedTripsList() {
   // A card leaving "Plánované" for "Navštívené" rolls out of its list and into the other (Peter, 17 Nov), but only
   // once the visitor has pressed something: the trips come out of storage right after hydration, and that is not an event.
   const [touched, setTouched] = useState(false);
+  // Preview only (*.workers.dev, localhost): ?ukazka=po-vylete or ?ukazka=po-zazname opens the done screen with a
+  // sample trip, so Peter can look at it without a passed plan (1 Jan 2027). Saves nothing; not on turuj.sk.
+  const [demo, setDemo] = useState<"plan" | "walk" | null>(null);
+  useEffect(() => {
+    const host = window.location.hostname;
+    if (!host.endsWith(".workers.dev") && host !== "localhost" && host !== "127.0.0.1") return;
+    const kind = new URLSearchParams(window.location.search).get("ukazka");
+    const pick = kind === "po-vylete" ? "plan" : kind === "po-zazname" ? "walk" : null;
+    if (pick) queueMicrotask(() => setDemo(pick));
+  }, []);
   const { openPlan } = useTripSettings();
   const { setManualStart } = useUserLocation();
   const router = useRouter();
@@ -141,6 +151,18 @@ export function SavedTripsList() {
     <>
       {walking && <TrailMode trip={walking} onClose={closeTrip} />}
       {/* "Áno, boli sme": the visit is saved and the done screen shows (Peter 1 Jan 2027, design A). */}
+      {demo && (
+        <TripDone
+          slug="sitno"
+          name="Sitno"
+          date={todayIso()}
+          numbers={demo === "walk" ? { distanceM: 5640, minutes: 168, ascentM: 412, from: "walk" } : { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" }}
+          planned={demo === "walk" ? { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" } : null}
+          reviewed={false}
+          sample
+          onClose={() => setDemo(null)}
+        />
+      )}
       {confirming && (
         <PlanDone
           trip={confirming}
