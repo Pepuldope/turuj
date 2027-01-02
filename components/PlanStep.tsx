@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import type { ComponentProps, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { MAP_GROW } from "@/lib/mapGestures";
 import { PhoneTripMap } from "@/components/PhoneTripMap";
-import { PLAN_PAGE_EVENT, PLAN_START_EVENT } from "@/components/PlanStartButton";
+import { MyPlanStart, PLAN_PAGE_EVENT, PLAN_START_EVENT, useMyPlan } from "@/components/PlanStartButton";
 import { UiIcon } from "@/components/UiIcon";
 import { backClick, useCameFrom } from "@/components/CameFrom";
 import { useRouter } from "next/navigation";
@@ -1008,6 +1008,8 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
   const myTrips = came && /^(\/en)?\/ulozene$/.test(came.path) ? came : null;
   const router = useRouter();
   const isInfo = api.page === "info";
+  // A saved plan of this trip: the intro's main button opens it (Peter's pick P1, 2 Jan 2027).
+  const myPlan = useMyPlan();
   const head = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -1201,7 +1203,9 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
           </span>
         </button>
       </div>
-      {info ? (
+      {info && myPlan ? (
+        <MyPlanStart plan={myPlan} />
+      ) : info ? (
         <button
           type="button"
           onClick={() => onPage(api.steps[0].id)}

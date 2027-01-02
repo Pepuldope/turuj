@@ -2,7 +2,6 @@
 
 import { PLAN_RESULT_HASH } from "@/lib/nextPlan";
 import { useInstalled } from "@/lib/installApp";
-import { setTripStops } from "@/lib/tripStops";
 import { useEffect, useRef, useState } from "react";
 import type { DayPlan } from "@/lib/dayPlan";
 import { useCachedJson } from "@/lib/useDriveRoute";
@@ -10,6 +9,7 @@ import { FORECAST_DAYS, forecastForDay, mergeForecast, tripWeatherReport, weathe
 import type { WeatherForecast } from "@/lib/weather";
 import { weatherUrl, wetText } from "@/components/WeatherBlock";
 import type { Lang } from "@/lib/lang";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { activeClosures } from "@/lib/closures";
 import { planDay } from "@/lib/dayPlan";
@@ -26,12 +26,8 @@ import { clock } from "@/lib/zoned";
 import { useShareSend } from "@/components/ShareButton";
 import { VERDICT_SHORT, formatDateSk, formatDuration, formatTime } from "@/lib/format";
 import { useSavedTrips, keySlug, planKey } from "@/lib/savedTrips";
-import { pickCustom } from "@/lib/customSaved";
-import { noteOpenedPlan } from "@/lib/openPlan";
 import { useVisits } from "@/lib/visits";
 import type { SavedTrip } from "@/lib/savedTrips";
-import { useTripSettings } from "@/lib/tripSettings";
-import { useUserLocation } from "@/lib/userLocation";
 import { Reveal } from "@/components/Reveal";
 import { VisitedList } from "@/components/VisitedList";
 import { MoveSheet, PassedPlanAnswers } from "@/components/PassedPlanAnswers";
@@ -40,6 +36,7 @@ import { SunArc } from "@/components/SunArc";
 import { TrailMode, activeTrip, trackTrailStart } from "@/components/TrailMode";
 import { START_PARAM } from "@/components/WalkRecorder";
 import { useLang, useT } from "@/lib/i18n";
+import { useApplySaved } from "@/components/useOpenSaved";
 import { langPath } from "@/lib/lang";
 
 function todayIso(): string {
@@ -72,8 +69,7 @@ export function SavedTripsList() {
     const pick = kind === "po-vylete" ? "plan" : kind === "po-zazname" ? "walk" : null;
     if (pick) queueMicrotask(() => setDemo(pick));
   }, []);
-  const { openPlan } = useTripSettings();
-  const { setManualStart } = useUserLocation();
+  const applySaved = useApplySaved();
   const router = useRouter();
   const t = useT();
   const lang = useLang();
@@ -106,13 +102,7 @@ export function SavedTripsList() {
   const walking = onTrail ? byKey(trips, onTrail) : undefined;
 
   function open(trip: SavedTrip) {
-    // openPlan, not update: the home list's own day comes back when the visitor returns to it (lib/tripSettings.tsx).
-    openPlan({ date: trip.date, time: trip.time, ...(trip.travel ? { travel: trip.travel } : {}), ...(trip.withKids !== undefined ? { withKids: trip.withKids } : {}) });
-    if (trip.start) setManualStart(trip.start, "remembered");
-    setTripStops(trip.slug, trip.stops ?? []);
-    noteOpenedPlan(trip);
-    // A day on a custom route opens with that route picked again (kept in this list, or put back if it was deleted).
-    if (trip.custom) pickCustom(trip.custom);
+    applySaved(trip);
     const href = langPath(lang, `/trasa/${trip.slug}`) + PLAN_RESULT_HASH;
     // Offline, a full page load lets the service worker serve the saved copy
     // (client-side navigation would need a network fetch).
@@ -377,21 +367,35 @@ function TripCard({
           >
             {/* Photo first, as on the home cards (Peter 30 Dec 2026, option A design); no photo or no signal: none. */}
             <div className="flex items-start gap-3">
-              {thumb && !noPhoto && (
-                // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia thumb, as on the home cards
-                <img
-                  src={thumb}
-                  {...thumbSrcSet(thumb)}
-                  sizes="64px"
-                  style={{ objectPosition: photoFocus(thumb) }}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => setNoPhoto(true)}
-                  className="h-16 w-16 shrink-0 rounded-[14px] bg-[var(--segment-bg)] object-cover"
-                />
-              )}
+              {/* The photo opens the trip's intro page (Peter's pick, 2 Jan 2027): its main button then leads back to this plan
+                  ("Môj plán", components/PlanStartButton.tsx). No photo or no signal: the mountain sign. */}
+              <Link
+                href={langPath(lang, `/trasa/${trip.slug}`)}
+                aria-label={t("O výlete")}
+                title={t("O výlete")}
+                className="relative grid h-16 w-16 shrink-0 place-items-center rounded-[14px] bg-[var(--segment-bg)] text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                {thumb && !noPhoto ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia thumb, as on the home cards
+                  <img
+                    src={thumb}
+                    {...thumbSrcSet(thumb)}
+                    sizes="64px"
+                    style={{ objectPosition: photoFocus(thumb) }}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setNoPhoto(true)}
+                    className="h-16 w-16 shrink-0 rounded-[14px] bg-[var(--segment-bg)] object-cover"
+                  />
+                ) : (
+                  <UiIcon name="peak" size={24} />
+                )}
+                <span aria-hidden className="absolute -right-1 -bottom-1 grid h-6 w-6 place-items-center rounded-full border-2 border-[var(--card-bg)] bg-[var(--accent)] text-[13px] leading-none font-extrabold text-[var(--accent-contrast)]">
+                  i
+                </span>
+              </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <h2 className="font-display text-[19px] leading-tight font-extrabold break-words">{trip.name}</h2>
                 <span className="text-sm tabular-nums">

@@ -1267,6 +1267,39 @@ CHECKS.push({
   },
 });
 
+// R44 (Peter, 1-2 Jan 2027): "when you have a trip saved, you cannot really go into its intro page... unless you search
+// the trip up again"; picked P1: the photo on Moje výlety opens the intro page, whose main button is "Môj plán".
+CHECKS.push({
+  id: "R44",
+  said: "1 Jan 2027: a saved trip's intro page was only reachable by searching the trip again.",
+  title: "Moje výlety: the photo opens the intro page, whose main button opens the saved plan (Môj plán)",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const trip = { slug: TRIP, name: "Kamzík", date: sk(new Date(Date.now() + 5 * 86400000)), time: "8:00", driveMin: 10, hikeMin: 120, start: BA, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    const link = page.locator('[data-plan-card] a[aria-label="O výlete"]').first();
+    if (!(await link.count())) bad.push("no O výlete photo link on the card");
+    else {
+      await link.click();
+      await page.waitForURL(/\/trasa\//, { timeout: 20000 });
+      await page.waitForTimeout(3000);
+      if (/#krok/.test(page.url())) bad.push("the photo opened the plan, not the intro page");
+      const mine = page.locator("button:visible", { hasText: "Môj plán" }).first();
+      if (!(await mine.count())) bad.push("the intro page has no \"Môj plán\" button");
+      else {
+        await mine.click();
+        await page.waitForTimeout(2500);
+        const at = await page.evaluate(() => document.documentElement.dataset.planPage);
+        if (at !== "result") bad.push(`Môj plán opened "${at}", not Váš deň`);
+      }
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "photo -> intro -> Môj plán -> Váš deň" };
+  },
+});
+
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
   const t0 = Date.now();

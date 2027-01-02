@@ -57,7 +57,6 @@ import { markSigns } from "@/lib/markSigns";
 import { isShortVisit, startLines, subtitle } from "@/lib/tripAnswers";
 import { photoFocus } from "@/lib/photoFocus";
 import { HeroPhoto } from "@/components/HeroPhoto";
-import { IntroRow } from "@/components/IntroRow";
 import { RouteLegend, SightCards, SightPhotos, pickSights } from "@/components/TripTour";
 import { photoLicenseUrl } from "@/lib/photoLicense";
 import { bannerScene, terrainKeyOf } from "@/lib/terrainScene";
@@ -462,7 +461,6 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 <ClosureBanner closures={closures} region={trail.region_name} nearbyHref={nearby.length > 0 ? "#ine-vylety" : "/"} />
               </>
             }
-            introRow={<IntroRow photo={photo?.url} />}
             visit={
               <VisitRow
                 slug={trail.slug}
