@@ -145,7 +145,7 @@ export function TripDone({
         <div className="flex h-full w-full flex-col overflow-y-auto overscroll-contain bg-[var(--card-bg)] md:h-auto md:max-h-full md:w-[600px] md:rounded-[28px] md:shadow-[var(--shadow-float)]">
         {/* The photo at the top melts into the page's white (Peter 1 Jan 2027, design round 4 "White 2"), and takes all the
             height the rest leaves free, so no blank space is left at the bottom; it gives way when the questions open. */}
-        <div className="relative min-h-[300px] flex-1 shrink-0 basis-[300px] overflow-hidden md:h-[320px] md:min-h-0 md:flex-none md:basis-auto">
+        <div className="relative min-h-[300px] flex-1 shrink-0 basis-[300px] overflow-hidden md:h-[300px] md:min-h-0 md:flex-none md:basis-auto">
           {photo ? (
             // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia photo, as on the trip cards
             <img
@@ -162,10 +162,10 @@ export function TripDone({
           )}
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,color-mix(in_srgb,var(--card-bg)_85%,transparent)_82%,var(--card-bg)_100%)]" />
         </div>
-        <div className="relative mx-auto -mt-[70px] flex w-full max-w-[520px] shrink-0 flex-col gap-4 px-[18px] md:max-w-none md:gap-5 md:px-8 pb-[max(26px,env(safe-area-inset-bottom))] md:pb-8">
+        <div className="relative mx-auto -mt-[70px] flex w-full max-w-[520px] shrink-0 flex-col gap-4 px-[18px] pb-[max(26px,env(safe-area-inset-bottom))] md:max-w-none md:[zoom:1.3]">
           <div className="flex flex-col gap-0.5">
             <p className="text-[15px] font-bold text-[var(--accent)]">{t("Pekná túra!")}</p>
-            <h2 className="font-display text-[34px] leading-[1.05] md:text-[40px] font-extrabold break-words">{name}</h2>
+            <h2 className="font-display text-[34px] leading-[1.05] font-extrabold break-words">{name}</h2>
             <p className="text-[15px] text-[var(--muted)]">{longDay(date, lang)}</p>
           </div>
           <dl className="flex gap-2.5 border-y border-[var(--border)] py-3">
@@ -175,7 +175,7 @@ export function TripDone({
           </dl>
           <p className="-mt-2 text-[13px] text-[var(--muted)]">{source}</p>
 
-          <div className="flex flex-col items-center gap-1.5">
+          <div className="-mt-1.5 flex flex-col items-center gap-1">
             <p className="text-[17px] font-bold">
               {t("Aký bol výlet?")} <span className="text-[13px] font-medium text-[var(--muted)]">· {t("nepovinné")}</span>
             </p>
