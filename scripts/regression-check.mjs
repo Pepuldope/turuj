@@ -1280,6 +1280,28 @@ CHECKS.push({
   },
 });
 
+// R45 (Peter, 2 Jan 2027): on a saved plan "Zdieľať" stood alone under the card, "just small and alone": it is a row of
+// the saved plan's card now, next to Moje výlety.
+CHECKS.push({
+  id: "R45",
+  said: "2 Jan 2027: on a saved plan the share button stood alone under the card.",
+  title: "Saved plan, Váš deň: Zdieľať is a row of the Uložené card, not a button on its own",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const trip = { slug: TRIP, name: "Kamzík", date: sk(new Date(Date.now() + 5 * 86400000)), time: "8:00", driveMin: 10, hikeMin: 120, start: BA, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2027-01-01T10:00:00Z", offline: "ok" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    await page.locator("[data-plan-card]").first().getByRole("button", { name: "Zobraziť plán" }).click();
+    await page.waitForURL(/\/trasa\//, { timeout: 20000 });
+    await page.waitForTimeout(3500);
+    const inCard = await page.locator("[data-save-wrap] .divide-y button:visible", { hasText: "Zdieľať" }).count();
+    const all = await page.locator("[data-save-wrap] button:visible", { hasText: "Zdieľať" }).count();
+    await v.close();
+    const ok = inCard === 1 && all === 1;
+    return { ok, detail: ok ? "one Zdieľať row in the card" : `share rows in the card: ${inCard}, share buttons in the save block: ${all}` };
+  },
+});
+
 for (const c of CHECKS) {
   if (c.retired || (ONLY.length && !ONLY.includes(c.id))) continue;
   const t0 = Date.now();

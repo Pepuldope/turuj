@@ -919,6 +919,7 @@ export const EN: Record<string, string> = {
   "O výlete": "About the trip",
   "Môj plán · {day}": "My plan · {day}",
   "Naplánovať iný deň": "Plan another day",
+  "pošlite deň a miesto štartu": "send the day and where you start",
   "{name}: {facts}. Kde zaparkovať, kedy najneskôr vyraziť a stihnúť návrat za svetla.": "{name}: {facts}. Where to park, and the latest time to leave and be back in daylight.",
   "Uložiť výlet": "Save trip",
   "Uložiť a zdieľať": "Save and share",

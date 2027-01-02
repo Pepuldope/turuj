@@ -569,6 +569,21 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
               </span>
               <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />
             </LangLink>
+            {/* Share as one of the card's rows once the plan is saved (Peter 2 Jan 2027: alone under the card it looked small and lost). */}
+            {!withButton && share && (
+              <ShareButton
+                {...share}
+                plan={loading ? null : plan}
+                date={date}
+                time={time}
+                hikeMin={hikeMin}
+                hasDrive={route !== null || driveMin !== null}
+                closures={closures}
+                label="Zdieľať"
+                row="pošlite deň a miesto štartu"
+                className="flex min-h-14 w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-default disabled:opacity-60"
+              />
+            )}
             {!askEve && <EveReminder planSaved={!saving.unsaved} rows trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
           </div>
           <p className="text-center text-[13px] text-[var(--muted)]">
@@ -709,8 +724,6 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
           <span>{t("Výlet je uložený, ale kópia bez signálu sa nepodarila. Skúste to znova so signálom.")}</span>
         </p>
       )}
-
-      {!withButton && status !== "saving" && shareButton(true)}
 
       {!paged && saved && status !== "saving" && !askEve && <EveReminder planSaved={!saving.unsaved} trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
     </div>
