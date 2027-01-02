@@ -9,7 +9,6 @@ import { FORECAST_DAYS, forecastForDay, mergeForecast, tripWeatherReport, weathe
 import type { WeatherForecast } from "@/lib/weather";
 import { weatherUrl, wetText } from "@/components/WeatherBlock";
 import type { Lang } from "@/lib/lang";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { activeClosures } from "@/lib/closures";
 import { planDay } from "@/lib/dayPlan";
@@ -367,35 +366,21 @@ function TripCard({
           >
             {/* Photo first, as on the home cards (Peter 30 Dec 2026, option A design); no photo or no signal: none. */}
             <div className="flex items-start gap-3">
-              {/* The photo opens the trip's intro page (Peter's pick, 2 Jan 2027): its main button then leads back to this plan
-                  ("Môj plán", components/PlanStartButton.tsx). No photo or no signal: the mountain sign. */}
-              <Link
-                href={langPath(lang, `/trasa/${trip.slug}`)}
-                aria-label={t("O výlete")}
-                title={t("O výlete")}
-                className="relative grid h-16 w-16 shrink-0 place-items-center rounded-[14px] bg-[var(--segment-bg)] text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                {thumb && !noPhoto ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia thumb, as on the home cards
-                  <img
-                    src={thumb}
-                    {...thumbSrcSet(thumb)}
-                    sizes="64px"
-                    style={{ objectPosition: photoFocus(thumb) }}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={() => setNoPhoto(true)}
-                    className="h-16 w-16 shrink-0 rounded-[14px] bg-[var(--segment-bg)] object-cover"
-                  />
-                ) : (
-                  <UiIcon name="peak" size={24} />
-                )}
-                <span aria-hidden className="absolute -right-1 -bottom-1 grid h-6 w-6 place-items-center rounded-full border-2 border-[var(--card-bg)] bg-[var(--accent)] text-[13px] leading-none font-extrabold text-[var(--accent-contrast)]">
-                  i
-                </span>
-              </Link>
+              {thumb && !noPhoto && (
+                // eslint-disable-next-line @next/next/no-img-element -- a remote Wikimedia thumb, as on the home cards
+                <img
+                  src={thumb}
+                  {...thumbSrcSet(thumb)}
+                  sizes="64px"
+                  style={{ objectPosition: photoFocus(thumb) }}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setNoPhoto(true)}
+                  className="h-16 w-16 shrink-0 rounded-[14px] bg-[var(--segment-bg)] object-cover"
+                />
+              )}
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <h2 className="font-display text-[19px] leading-tight font-extrabold break-words">{trip.name}</h2>
                 <span className="text-sm tabular-nums">
