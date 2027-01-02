@@ -897,6 +897,48 @@ CHECKS.push({
   },
 });
 
+// R40 (Peter, 1 Jan 2027): "the post trip screens looked awful". A plan whose day has passed: "yes, we went" opens the
+// done screen (design A, look "White 2"): the photo at the top takes the free height, so the screen has no blank space
+// below Hotovo; Hotovo closes it and the place is in Navštívené.
+CHECKS.push({
+  id: "R40",
+  said: "1 Jan 2027: the after-trip screens looked awful (a plain pop-up, then nothing).",
+  title: "After a trip: \"yes, we went\" opens the done screen with no blank space, Hotovo lands in Navštívené",
+  async run() {
+    const trip = { slug: TRIP, name: "Kamzík", date: "2026-12-20", time: "9:00", driveMin: 20, hikeMin: 90, start: null, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2026-12-19T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    const went = page.getByRole("button", { name: /^(Áno, boli sme|Boli sme tu)$/ }).first();
+    if (!(await went.count())) bad.push("no \"yes, we went\" button on the passed plan");
+    else {
+      await went.click();
+      await page.waitForTimeout(700);
+      const dlg = page.getByRole("dialog", { name: "Pekná túra!" });
+      if (!(await dlg.count())) bad.push("no done screen (\"Pekná túra!\")");
+      else {
+        const done = dlg.getByRole("button", { name: "Hotovo" });
+        const box = await done.boundingBox();
+        const gap = box ? PHONE.height - (box.y + box.height) : 999;
+        if (gap > 60) bad.push(`${Math.round(gap)} px blank below Hotovo`);
+        await done.click();
+        await page.waitForTimeout(700);
+        if (await page.getByRole("dialog", { name: "Pekná túra!" }).count()) bad.push("Hotovo did not close it");
+        if (!(await page.locator("[data-visited-list]").count())) bad.push("the place is not in Navštívené");
+      }
+    }
+    await page.screenshot({ path: `${OUT}/R40-after.png` }).catch(() => {});
+    await v.close();
+    // Computer (Peter 1 Jan 2027 22:26: "a bit jarring on desktop"): a window as wide as a phone, not a screen-wide photo.
+    const d = await open("/ulozene?ukazka=po-vylete", { vp: DESKTOP });
+    const w = await d.page.getByRole("button", { name: "Hotovo" }).evaluate((el) => el.closest(".overflow-y-auto")?.getBoundingClientRect().width ?? 0).catch(() => 0);
+    if (!w) bad.push("computer: no done screen on ?ukazka=po-vylete");
+    else if (w > 680) bad.push(`computer: the done screen is ${Math.round(w)} px wide (a phone-wide window wanted)`);
+    await d.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "done screen filled the phone; Hotovo closed it; Navštívené shows the place" };
+  },
+});
+
 // R34 (Peter, 31 Dec 2026): taps on the phone's bottom bar were sometimes lost (read as a tiny scroll, or seemed to reach
 // the page behind), and its Účet tab only opened the sign-in window the round button top right opens.
 CHECKS.push({
@@ -1011,6 +1053,217 @@ CHECKS.push({
     const f = parseFloat(r.fill);
     if (!(f > 0 && f < 100)) bad.push(`blue walked part is "${r.fill}"`);
     return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `inset ${r.left}/${r.right} px, walked part ${r.fill}` };
+  },
+});
+
+// R37 (Peter, 1 Jan 2027): the "Boli ste tam?" box under a passed plan: "other day is nonsensical and cancel could be
+// interpreted as just closing the box". Now "Áno, boli sme", "Presunúť", "Zmazať plán"; deleting asks in the box first.
+CHECKS.push({
+  id: "R37",
+  said: "1 Jan 2027: the passed-plan box said \"Iný deň\" and \"Zrušiť\" (unclear; Zrušiť deleted the plan in one tap).",
+  title: "Moje výlety, passed plan: \"Áno, boli sme\", \"Presunúť\", \"Zmazať plán\", and deleting asks first",
+  async run() {
+    const trip = { slug: "test-sitno", name: "Sitno", date: "2026-11-14", time: "8:00", driveMin: 60, hikeMin: 180, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2026-11-10T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    const card = page.locator("[data-plan-card]").first();
+    const labels = await card.locator("button").evaluateAll((bs) => bs.filter((b) => b.getClientRects().length).map((b) => b.textContent.trim()));
+    for (const want of ["Áno, boli sme", "Presunúť", "Zmazať plán"]) if (!labels.includes(want)) bad.push(`no "${want}"`);
+    for (const old of ["Iný deň", "Zrušiť", "Boli sme tu"]) if (labels.includes(old)) bad.push(`still "${old}"`);
+    if (labels.includes("Zmazať plán")) {
+      await card.getByRole("button", { name: "Zmazať plán" }).click();
+      await page.waitForTimeout(300);
+      if (!(await page.locator("[data-plan-card]").count())) bad.push("one tap on Zmazať plán removed the plan");
+      if (!(await card.getByRole("button", { name: "Áno, zmazať" }).count())) bad.push("no \"Áno, zmazať\" question");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `buttons: ${labels.filter((l) => !/^Prehrať/.test(l)).join(", ")}; delete asks first` };
+  },
+});
+
+// R38 (Peter, 1 Jan 2027, TestFlight app): "you can no longer start the trip and record it". Since 31 Dec "Začať výlet"
+// showed only on the trip day and went once the planned walk was over; another day's plan had no way to start at all.
+CHECKS.push({
+  id: "R38",
+  said: "1 Jan 2027: a trip could no longer be started (and so not recorded) in the evening or on another day's plan.",
+  title: "Moje výlety: today's plan keeps \"Začať výlet\" after the planned end; another day's plan has \"Začať dnes\" in \"⋯\"",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const today = sk(new Date());
+    const later = sk(new Date(Date.now() + 9 * 86400000));
+    const base = { driveMin: null, hikeMin: 30, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    const trips = [
+      { ...base, slug: "test-sitno", name: "Sitno", date: today, time: "0:05" },
+      { ...base, slug: "test-klak", name: "Kľak", date: later, time: "8:00" },
+    ];
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": trips } });
+    const { page } = v;
+    const bad = [];
+    const cards = page.locator("[data-plan-card]");
+    const todayCard = cards.filter({ hasText: "Sitno" }).first();
+    const go = todayCard.getByRole("button", { name: "Začať výlet" });
+    if (!(await go.count())) bad.push("today's plan after its walk has no Začať výlet");
+    else {
+      // Peter 1 Jan 2027: Začať výlet looked just like Zobraziť plán; it is leaf green now.
+      const bg = (l) => l.evaluate((el) => getComputedStyle(el).backgroundColor);
+      const plan = cards.filter({ hasText: "Kľak" }).first().getByRole("button", { name: "Zobraziť plán" });
+      if ((await plan.count()) && (await bg(go.first())) === (await bg(plan.first()))) bad.push("Začať výlet has the same colour as Zobraziť plán");
+    }
+    const laterCard = cards.filter({ hasText: "Kľak" }).first();
+    const more = laterCard.locator('button[aria-label="Ďalšie možnosti"]');
+    if (!(await more.count())) bad.push("later plan has no ⋯");
+    else {
+      await more.click();
+      await page.waitForTimeout(300);
+      if (!(await page.getByRole("button", { name: "Začať dnes" }).count())) bad.push("no Začať dnes in ⋯");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "Začať výlet after the walk; Začať dnes in ⋯" };
+  },
+});
+
+// R39 (Peter, 1 Jan 2027): "I dont like how a saved trip when editing and changing the day makes it save separately";
+// and the window after saving "shows up delayed" (it waited for the offline map copy).
+CHECKS.push({
+  id: "R39",
+  said: "1 Jan 2027: changing the day of a saved trip saved a second plan; the window after saving came up late.",
+  title: "Trip page: the window after Save comes up within 1.5 s; a new day on the saved plan moves it (still one plan)",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const day = sk(new Date(Date.now() + 2 * 86400000));
+    const v = await open(`/trasa/${TRIP}${"#otvorit-den"}`, { storage: { "turuj-start": BA }, wait: 500 });
+    const { page } = v;
+    await page.evaluate((d) => { sessionStorage.setItem("turuj-trip-v3", JSON.stringify({ date: d, time: "08:00" })); }, day);
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(4000);
+    const bad = [];
+    const save = page.locator("button:visible", { hasText: "Uložiť výlet" }).last();
+    await save.waitFor({ timeout: 20000 });
+    await page.waitForFunction((el) => !el.disabled, await save.elementHandle(), { timeout: 20000 });
+    const t0 = Date.now();
+    await save.click();
+    try {
+      await page.locator('[role="dialog"]:visible, [role="status"].pres-bar:visible').first().waitFor({ timeout: 1500 });
+    } catch {
+      bad.push(`nothing came up within 1.5 s of Save`);
+    }
+    const took = Date.now() - t0;
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(600);
+    const plans = () => page.evaluate(() => JSON.parse(localStorage.getItem("turuj-saved-trips") || "[]").map((t) => t.date));
+    const before = await plans();
+    await page.evaluate(() => { location.hash = "#krok-4"; });
+    await page.waitForTimeout(2500);
+    const days = page.locator('[aria-label="Deň výletu"] button');
+    if ((await days.count()) < 5) bad.push("no day buttons on step 4");
+    else {
+      await days.nth(4).click();
+      await page.waitForTimeout(2500);
+      const after = await plans();
+      if (after.length !== 1) bad.push(`${after.length} plans after changing the day (was ${before.join(", ")}, now ${after.join(", ")})`);
+      else if (after[0] === before[0]) bad.push("the plan kept its old day");
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : `window after ${took} ms; the plan moved to the new day` };
+  },
+});
+
+// R41 (Peter, 1 Jan 2027): after starting a trip, "instead of going into the saved trips page, you end up on the trips
+// page as if it were started - so on the map": Moje výlety jumped back to the walk started today every time.
+CHECKS.push({
+  id: "R41",
+  said: "1 Jan 2027: after starting a trip, Moje výlety kept opening its map instead of the list.",
+  title: "Moje výlety: after ← Moje výlety on the trail screen, opening Moje výlety again shows the list",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const today = sk(new Date());
+    const trip = { slug: "test-sitno", name: "Sitno", date: today, time: "8:00", driveMin: null, hikeMin: 120, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    // The trail screen keeps its day without leading zeros (components/TrailMode.tsx today()).
+    const onTrailDay = today.split("-").map(Number).join("-");
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip], "turuj-on-trail": { slug: "test-sitno", day: onTrailDay, memo: null } } });
+    const { page } = v;
+    const bad = [];
+    if (!/na-trase=/.test(page.url())) bad.push("a walk started today did not reopen (it should on the first visit)");
+    const back = page.locator("button:visible", { hasText: "← Moje výlety" }).first();
+    if (!(await back.count())) bad.push("no ← Moje výlety on the trail screen");
+    else {
+      await back.click();
+      await page.waitForTimeout(500);
+    }
+    // open() seeds storage again on every load, so the second visit is a fresh page with what the first one left behind.
+    const left = await page.evaluate(() => JSON.parse(localStorage.getItem("turuj-on-trail") || "null"));
+    await v.close();
+    if (!left?.left) bad.push("leaving the trail screen did not note it");
+    const w = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip], "turuj-on-trail": left ?? {} } });
+    if (/na-trase=/.test(w.page.url())) bad.push("Moje výlety jumped back to the trail screen after leaving it");
+    if (!(await w.page.locator("[data-plan-card]").count())) bad.push("no plan cards shown");
+    await w.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "reopens once, then the list" };
+  },
+});
+
+// R42 (Peter, 1 Jan 2027): "if you are going from saved trips to trip overview, the back button on the top left should
+// take you to my trips but currently it is taking you to its intro page".
+CHECKS.push({
+  id: "R42",
+  said: "1 Jan 2027: from Moje výlety to a plan, the top-left back button went to the trip's intro page.",
+  title: "Plan opened from Moje výlety: the top-left back button goes back to Moje výlety",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const trip = { slug: TRIP, name: "Kamzík", date: sk(new Date(Date.now() + 5 * 86400000)), time: "8:00", driveMin: 10, hikeMin: 120, start: BA, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    await page.locator("[data-plan-card]").first().getByRole("button", { name: "Zobraziť plán" }).click();
+    await page.waitForURL(/\/trasa\//, { timeout: 20000 });
+    await page.waitForTimeout(3000);
+    const back = page.locator('button[aria-label="Moje výlety"]:visible').first();
+    if (!(await back.count())) bad.push("the top-left button is not \"Moje výlety\"");
+    else {
+      await back.click();
+      await page.waitForTimeout(2500);
+      if (!/\/ulozene/.test(page.url())) bad.push(`landed on ${new URL(page.url()).pathname + new URL(page.url()).hash}`);
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "back to Moje výlety" };
+  },
+});
+
+// R43 (Peter, 1 Jan 2027, Mac): "the top bar things blink when scrolling up" on Moje výlety. On a computer the pill
+// never hides, but the phone bar's "coming back" pop (scale + fade) still ran on it at every scroll up.
+CHECKS.push({
+  id: "R43",
+  said: "1 Jan 2027: on a computer the top-right pill blinked every time the page was scrolled up.",
+  title: "Computer: scrolling down and back up runs no animation on the top bar",
+  async run() {
+    const trips = Array.from({ length: 8 }, (_, i) => ({ slug: `test-${i}`, name: `Výlet ${i}`, date: "2027-06-12", time: "8:00", driveMin: 60, hikeMin: 180, start: null, sun: { lat: 48.4, lon: 18.88 }, savedAt: "2026-12-30T10:00:00Z", offline: "none" }));
+    const v = await open("/ulozene", { vp: DESKTOP, storage: { "turuj-start": BA, "turuj-saved-trips": trips } });
+    const { page } = v;
+    await page.mouse.move(600, 500);
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => {
+      window.__barAnims = 0;
+      const bar = document.querySelector("[data-topbar]");
+      const seen = new Set();
+      const tick = () => {
+        for (const a of document.getAnimations()) {
+          const t = a.effect && a.effect.target;
+          if (bar && t instanceof Element && bar.contains(t) && !seen.has(a)) {
+            seen.add(a);
+            window.__barAnims++;
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+    await page.mouse.wheel(0, -300);
+    await page.waitForTimeout(700);
+    const n = await page.evaluate(() => window.__barAnims);
+    await v.close();
+    return { ok: n === 0, detail: n ? `${n} animation(s) ran on the top bar while scrolling up` : "no animation on the top bar" };
   },
 });
 

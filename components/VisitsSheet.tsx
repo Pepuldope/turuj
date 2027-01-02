@@ -11,6 +11,10 @@ import { lastWalk } from "@/lib/visitedList";
 import { addVisitByHand, dropVisit, editVisit, planVisitId } from "@/lib/visits";
 import type { Visit } from "@/lib/visits";
 import { parseWhen, whenLabel } from "@/lib/visitWhen";
+import { walkOfVisit } from "@/lib/tripDone";
+import { nativeApp, trackMinutes } from "@/lib/nativeApp";
+import type { NativeTrack } from "@/lib/nativeApp";
+import { formatDistance, formatDurationShort } from "@/lib/format";
 import { MyStars } from "@/components/MyStars";
 import { ReviewSheet } from "@/components/ReviewSheet";
 import { routeNameOf, UNKNOWN_ROUTE } from "@/components/RoutePick";
@@ -44,9 +48,12 @@ export function VisitsSheet({
   canAdd = true,
   gone = false,
   openHref,
+  walks = [],
   onClose,
 }: {
   visits: Visit[];
+  /** In the iPhone app: the walks recorded on this phone; a visit's own shows under it, with its GPX file. */
+  walks?: NativeTrack[];
   name: string;
   slug: string;
   place: string;
@@ -192,8 +199,9 @@ export function VisitsSheet({
                 </li>
               );
             }
+            const walk = walkOfVisit(walks, v);
             return (
-              <li key={v.id} className="flex items-stretch gap-2">
+              [<li key={v.id} className="flex items-stretch gap-2">
                 <button type="button" onClick={() => setInner({ kind: "edit", visit: v })} className={`flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-[var(--border)] px-3.5 py-2.5 text-left ${focus}`}>
                   <VisitMark done />
                   <span className="min-w-0 flex-1">
@@ -213,6 +221,8 @@ export function VisitsSheet({
                   <UiIcon name="trash" size={20} />
                 </button>
               </li>
+              ,
+              walk && <WalkOfVisit key={`${v.id}-walk`} walk={walk} />]
             );
           })}
         </ul>
@@ -261,5 +271,30 @@ export function VisitsSheet({
         </div>
       </div>
     </div>
+  );
+}
+
+/** Under a visit: what the app recorded that day, and its GPX file (one card per trip, Peter 1 Jan 2027). */
+function WalkOfVisit({ walk }: { walk: NativeTrack }) {
+  const tx = useT();
+  const lang = useLang();
+  return (
+    <li className="-mt-1 flex items-center gap-2 pl-3.5">
+      <span className="min-w-0 flex-1 text-[13.5px] tabular-nums text-[var(--muted)]">
+        {formatDistance(walk.distanceM, lang)} · {formatDurationShort(trackMinutes(walk, walk.endedAt ?? walk.startedAt))}
+        {walk.ascentM >= 10 ? ` · ${tx("stúpanie {m} m", { m: Math.round(walk.ascentM) })}` : ""}
+      </span>
+      <button
+        type="button"
+        onClick={() => {
+          track("walk_gpx", { trail: walk.slug });
+          void nativeApp()?.call("track.share", { id: walk.id }).catch(() => {});
+        }}
+        className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-[var(--segment-bg)] px-3.5 text-[13.5px] font-bold ${focus}`}
+      >
+        <UiIcon name="download" size={16} />
+        {tx("Uložiť GPX")}
+      </button>
+    </li>
   );
 }

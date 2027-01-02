@@ -128,10 +128,11 @@ export function TopBar() {
   }, []);
   const visible = shown || panel !== null;
   // Coming back into view, the bar's row pops a little as it slides in (not on the first paint).
+  // Phone only: on a computer the pill never hides, so the pop made it blink on every scroll up (Peter, 1 Jan 2027).
   const rowRef = useRef<HTMLDivElement>(null);
   const wasVisible = useRef(visible);
   useEffect(() => {
-    if (visible && !wasVisible.current) pop(rowRef.current);
+    if (visible && !wasVisible.current && window.matchMedia(NARROW_QUERY).matches) pop(rowRef.current);
     wasVisible.current = visible;
   }, [visible]);
 

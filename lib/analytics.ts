@@ -12,6 +12,7 @@ export type AnalyticsEvent =
   | "share" // "Zdieľať výlet" tapped
   | "share_sent" // the share sheet sent it, or the text was copied
   | "shared_open" // a friend opened a shared plan link
+  | "link_open" // a smart link (/vylet, often written by an AI assistant) opened a trip with its day (day) or kids pace (kids) set
   | "own_trip_link" // "Naplánujte si vlastný výlet" tapped on a friend's shared plan
   | "gpx_download" // "Stiahnuť GPX trasu" tapped
   | "nav_open" // hand-off to Google Maps / a map app

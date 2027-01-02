@@ -6,6 +6,8 @@ import { UiIcon } from "@/components/UiIcon";
 import { APP_BAR_KEY } from "@/components/AppBar";
 import { useTripStops } from "@/lib/tripStops";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { replantEve } from "@/lib/movePlan";
 import { createPortal } from "react-dom";
 import { reducedMotion } from "@/lib/motion";
 import { usePlanSteps } from "@/components/PlanStep";
@@ -122,11 +124,20 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
   const [touched, setTouched] = useState(false);
   // The first trip saved on this device: ask once how they heard of us (after the share offer).
   const [askHeard, setAskHeard] = useState(false);
+  // How many times the plan itself was stored, counted when it is: the note or questions after a save come up then, not after the offline copy
+  // (Peter 1 Jan 2027: the window after saving showed up late, while the map was still being copied).
+  const [storedAt, setStoredAt] = useState(0);
 
   // A route can hold several plans (C235, Peter's pick B, 27 Nov 2026): the day picked on the page decides which one
   // this is. The same day changes that plan; another day saves one more, and the other plans stay.
   const own = trips.filter((t) => t.slug === slug);
-  const saved = (date ? own.find((t) => t.date === date) : undefined) ?? null;
+  // The saved plan being edited (shown exactly as saved first, see `editing` below): changing its day MOVES it (Peter
+  // 1 Jan 2027: "I dont like how a saved trip when editing and changing the day makes it save separately"). Only when
+  // the new day already has its own plan of this route does the page show that one instead.
+  const [editing, setEditing] = useState<string | null>(null);
+  const editingTrip = editing ? own.find((t) => planKey(t) === editing) : undefined;
+  const dayTrip = date ? own.find((t) => t.date === date) : undefined;
+  const saved = (editingTrip && (!dayTrip || dayTrip === editingTrip) ? editingTrip : dayTrip) ?? null;
   // The plan "Radšej ho presunúť sem" moves: the one opened from Moje výlety or the plan row, else the nearest ahead, else the newest.
   const opened = openedPlanKey();
   const others = own.filter((t) => t !== saved);
@@ -151,17 +162,20 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
   // A saved plan saves its own changes while it is edited (C234, Peter 26 + 29 Nov 2026: "only if its already been saved
   // and you are just editing it"). It starts only once the page has shown this plan exactly as saved (opened with
   // "Otvoriť", or the same choices), so a trip opened fresh from the home list with other defaults never overwrites a
-  // plan: that one keeps "Uložiť zmeny". A new day is not an edit (it is another plan, C235), so the day never autosaves.
+  // plan: that one keeps "Uložiť zmeny". A new day moves the plan being edited (Peter 1 Jan 2027, replacing C235's "a new day is
+  // another plan"); a fresh page on another day still saves one more plan.
   const savedKey = saved ? planKey(saved) : null;
   const sameStops = saved !== null && JSON.stringify(saved.stops ?? []) === JSON.stringify(stops);
-  const [editing, setEditing] = useState<string | null>(null);
   if (savedKey && !changed && sameStops && !loading && editing !== savedKey) setEditing(savedKey);
   const [autoSaved, setAutoSaved] = useState(0);
-  const autoKey = saved && editing === savedKey && !routeChanged && (changed || !sameStops) && saved.date === date && !loading && status !== "saving" ? savedKey : null;
+  // Not held back while the offline copy is still being made: that copy only marks the plan "offline" when done.
+  const autoKey = saved && editing === savedKey && !routeChanged && (changed || !sameStops) && !loading ? savedKey : null;
   useEffect(() => {
     if (!autoKey || !time) return;
     const id = window.setTimeout(() => {
+      const moved = saved && date && saved.date !== date ? { ...saved, date } : null;
       patch(autoKey, {
+        ...(moved ? { date: moved.date, skipAsk: false } : {}),
         time,
         start: start ? { lat: start.lat, lon: start.lon, label: start.label } : null,
         driveMin,
@@ -177,9 +191,14 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       });
       setAutoSaved(Date.now());
       track("plan_autosave", { trail: slug });
+      // A new day: the evening-before reminder moves with the plan, as "Presunúť" does (lib/movePlan.ts).
+      if (moved) {
+        track("plan_moved", { from: "edit" });
+        if (moved.eve === true) void replantEve(moved, lang);
+      }
     }, 600);
     return () => window.clearTimeout(id);
-  }, [autoKey, time, start, driveMin, hikeMin, travel, transit, withKids, profile, stops, access, patch, slug]);
+  }, [autoKey, date, saved, lang, time, start, driveMin, hikeMin, travel, transit, withKids, profile, stops, access, patch, slug]);
   // The green box says "Zmena uložená" for a few seconds after a change was saved by itself.
   useEffect(() => {
     if (!autoSaved) return;
@@ -187,7 +206,8 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
     return () => window.clearTimeout(id);
   }, [autoSaved]);
 
-  async function onSave(from: SaveFrom = "card", move = false) {
+  /** `then` gets the saved plan's key right after it is stored ("Začať výlet" opens the trail screen with it). */
+  async function onSave(from: SaveFrom = "card", move = false, then?: (key: string) => void) {
     setTouched(true);
     // While the drive or the trains load, the plan is still missing them: saving now would keep a wrong day.
     if (!date || !time || !sun || loading) return;
@@ -237,7 +257,11 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
       savedAt: new Date().toISOString(),
       offline: "pending",
     });
-    setAskEve(from);
+    if (then) then(thisKey);
+    else {
+      setAskEve(from);
+      setStoredAt((n) => n + 1);
+    }
 
     if (!("serviceWorker" in navigator)) {
       patch(thisKey, { offline: "failed" });
@@ -288,6 +312,13 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
     },
     /** Another plan of this route that "Radšej ho presunúť sem" would move to the picked day; null when this day has its plan. */
     movable,
+    /** This route already has a plan for today: "Začať teraz" on another day's plan would make a second one. */
+    todayTaken: !!today && own.some((t) => t.date === today),
+    /** Moves a plan to today ("Ideme hneď dnes? Začať teraz"); train times belong to the old day, as in movePlan. */
+    moveToToday: (key: string) => {
+      if (today) patch(key, { date: today, skipAsk: false, fixed: null });
+    },
+    storedAt,
     doneAskEve: () => setAskEve(null),
     doneAskHeard: () => setAskHeard(false),
   };
@@ -312,13 +343,52 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   const installed = useInstalled();
   const lang = useLang();
   const { today } = useTripSettings();
+  const router = useRouter();
+
+  // "Začať výlet" right on the plan (Peter 1 Jan 2027, option B): a plan for today starts from here, not only from Moje
+  // výlety. It saves the plan first (changes too) and opens the trail screen, where the app records the walk.
+  const startable = !!date && date === today && !closedDay && !!share;
+  const go = (key: string) => {
+    track("on_trail", { trail: saved?.slug ?? share?.slug ?? key, from: "plan" });
+    router.push(langPath(lang, `/ulozene?na-trase=${encodeURIComponent(key)}&zaznam=1`));
+  };
+  const onStart = () => {
+    if (saved && !changed && status !== "saving") return go(planKey(saved));
+    void onSave("card", false, go);
+  };
+  // Another day's plan can be walked today too: saved (or kept) as it is, moved to today, then the trail screen.
+  const laterDay = !!date && !!today && date > today && !closedDay && !!share && !saving.todayTaken;
+  const onStartToday = () => {
+    const moveGo = (key: string) => {
+      saving.moveToToday(key);
+      go(key);
+    };
+    if (saved && !changed && status !== "saving") return moveGo(planKey(saved));
+    void onSave("card", false, moveGo);
+  };
+  const startTodayLink = laterDay && status !== "saving" && (
+    <button
+      type="button"
+      onClick={onStartToday}
+      disabled={saving.notReady}
+      className="self-center px-2 py-2 text-[14.5px] font-semibold text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+    >
+      {t("Ideme hneď dnes? Začať teraz")}
+    </button>
+  );
+  const startButton = startable && (
+    <button type="button" onClick={onStart} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${primary} !bg-[var(--go)] !text-[var(--go-contrast)]`}>
+      <UiIcon name="play" size={17} />
+      {t("Začať výlet")}
+    </button>
+  );
 
   // "pending" while this page isn't saving: the save was cut off (page closed, phone asleep).
   const showButton = !saved || changed || saved.offline === "failed" || saved.offline === "pending" || saved.offline === "none" || status === "saving";
   const day = saved && today ? planDay(saved.date, today, lang) : null;
 
   const saveButton = (
-        <button type="button" onClick={() => onSave()} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${closedDay ? `${secondary} min-h-11 w-full` : primary}`}>
+        <button type="button" onClick={() => onSave()} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${closedDay || startable ? `${secondary} min-h-12 w-full !text-base` : primary}`}>
           {status !== "saving" && <UiIcon name="bookmark" size={19} />}
           {status === "saving"
             ? // The raw counter "(0/?)" looked like an error next to "Uložené" (report 38, J21): only the installed app, which keeps the
@@ -335,7 +405,9 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
                 : t("Uložiť zmeny")
               : saving.movable && date
                 ? t("Uložiť aj na {date}", { date: shortDate(date, lang) })
-                : t("Uložiť výlet")}
+                : startable
+                  ? t("Len uložiť")
+                  : t("Uložiť výlet")}
         </button>
   );
   // Another plan of this route is on another day (C235, pick B): saving adds this day; one tap moves that plan here instead.
@@ -374,7 +446,7 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
   const paged = usePlanSteps()?.paged ?? false;
   // Once up, the sheet stays until "Hotovo" or a tap beside it (Peter, 22 Dec 2026: answering the reminder must not
   // close it before the feedback question), so it remembers what it opened with.
-  const wantSheet = paged && !!saved && status !== "saving" && (askEve || askHeard);
+  const wantSheet = paged && !!saved && (askEve || askHeard);
   const [held, setHeld] = useState<{ eve: boolean; heard: boolean } | null>(null);
   if (wantSheet && !held) setHeld({ eve: askEve, heard: askHeard });
   // Round 4 (Peter 30 Dec 2026): one question at a time, the reminder first, then "Ako ste sa o Túruj dozvedeli?";
@@ -397,12 +469,12 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
     const id = setTimeout(() => setNote(false), 4500);
     return () => clearTimeout(id);
   }, [note]);
-  const lastStatus = useRef(status);
-  useEffect(() => {
-    const was = lastStatus.current;
-    lastStatus.current = status;
-    if (was === "saving" && status !== "saving" && saved && paged && !saving.autoSaved && !wantSheet) setNote(true);
-  }, [status, saved, paged, saving.autoSaved, wantSheet]);
+  // Right when the plan is stored, not once the offline copy is done (Peter 1 Jan 2027: it came up late).
+  const [seenStored, setSeenStored] = useState(saving.storedAt);
+  if (saving.storedAt !== seenStored) {
+    setSeenStored(saving.storedAt);
+    if (saved && paged && !wantSheet) setNote(true);
+  }
   const sheet = held !== null && !!saved;
   // Closing slides the sheet down (a box on a computer shrinks away) and fades the backdrop before it goes, like the
   // other sheets (Peter 26 Dec 2026: this one popped in and out).
@@ -461,7 +533,22 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
     <div className="flex flex-col gap-3">
       {/* A closed day says so right above the button or the saved block (the closure warning moves with Save). Without a closure nothing stands here: "Stav chodníka neoverený" has its own box near the top of the page (Peter, 27 Nov 2026: a grey line here looked like part of the button). */}
       <ClosureGuard closures={closures} date={date} />
-      {withButton &&
+      {/* A plan for today (option B): "Začať výlet" takes the main place (also in the phone's bottom bar, which presses this
+          row's first button) and saving steps back to a quiet button under it. */}
+      {startable ? (
+        <>
+          {share ? (
+            <div data-save-row className="flex items-stretch gap-2 [&>button:first-child]:min-w-0 [&>button:first-child]:flex-1">
+              {startButton}
+              {shareButton(false)}
+            </div>
+          ) : (
+            startButton
+          )}
+          {withButton && saveButton}
+        </>
+      ) : (
+        withButton &&
         (share ? (
           <div data-save-row className="flex items-stretch gap-2 [&>button:first-child]:min-w-0 [&>button:first-child]:flex-1">
             {saveButton}
@@ -469,8 +556,10 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
           </div>
         ) : (
           saveButton
-        ))}
+        ))
+      )}
       {showButton && !saved && keepLine}
+      {startTodayLink}
 
       {/* Order: the green saved block, the reminder question under it, then the first-save question, the error, the switch. */}
       {/* A phone's "Váš deň" (Peter's pick P1, 22 Dec 2026: the green box, reminder box and calendar buttons looked

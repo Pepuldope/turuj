@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         // drawn by Next.js (a query skips the Worker's fast path). OAI-SearchBot read them ~18,000 times in
         // a week (29 Nov), part of its 503s. The plain form pages stay open.
         disallow: [
-          "/api/", "/ulozene", "/trasa/*/cesty", "/en/ulozene", "/en/trasa/*/cesty",
+          "/api/", "/mcp", "/ulozene", "/trasa/*/cesty", "/en/ulozene", "/en/trasa/*/cesty",
           "/nahlasit-chybu?", "/en/nahlasit-chybu?", "/napiste-nam?", "/en/napiste-nam?", "/poslat-fotku?", "/en/poslat-fotku?",
         ],
         // G12: Cloudflare's Content Signals, passed through verbatim: search and AI answers yes, model training no.

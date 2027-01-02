@@ -7,6 +7,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { TrailMap } from "@/components/TrailMapClient";
 import { TrailReminders, endReminders } from "@/components/TrailReminders";
 import { WalkRecorder } from "@/components/WalkRecorder";
+import { TripDone } from "@/components/TripDone";
+import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
+import { planNumbers, walkNumbers } from "@/lib/tripDone";
+import type { DoneNumbers } from "@/lib/tripDone";
 import { canLiveActivity, nativeApp, stopRecordingOf } from "@/lib/nativeApp";
 import { livePlan, trailStops } from "@/lib/wayAhead";
 import type { LivePlan } from "@/lib/wayAhead";
@@ -38,6 +42,8 @@ const UNMARKED_COLOUR = "#8a6a4a";
 interface Active {
   slug: string;
   day: string;
+  /** "← Moje výlety" was tapped: the walk is kept, but Moje výlety no longer jumps back to it by itself. */
+  left?: boolean;
   memo: number | null;
 }
 
@@ -54,6 +60,15 @@ export function activeTrip(): Active | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * The visitor went back to Moje výlety from the trail screen (Peter 1 Jan 2027: after starting a trip, Moje výlety kept
+ * opening its map instead of the list). The walk stays for "Začať výlet" and a reopened app; only the jump back stops.
+ */
+export function leaveActive() {
+  const v = activeTrip();
+  if (v) writeActive({ ...v, left: true });
 }
 
 function writeActive(v: Active | null) {
@@ -182,6 +197,9 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
     };
   }, [live, walk, trip.slug]);
 
+  // Leaving the screen any way but closing the app (← Moje výlety, Back, the tab bar) stops Moje výlety jumping back to it.
+  useEffect(() => () => leaveActive(), []);
+
   // No page scrolling behind the screen.
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -226,12 +244,19 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
 
   const bounds = useMemo(() => (trail ? (trail.bbox ?? boundsOf(trail.path)) : null), [trail]);
 
-  const finish = () => {
+  /** "Sme späť, ukončiť výlet" was tapped: the done screen, with the recording's numbers or the plan's. */
+  const [ended, setEnded] = useState<{ numbers: DoneNumbers; walkId?: string } | null>(null);
+  const [ending, setEnding] = useState(false);
+  // One button ends it all (Peter 1 Jan 2027, design A): the recording stops, the plan becomes a visit on this day,
+  // and the done screen comes, so no "Boli ste tam?" follows a walk the group just ended.
+  const finish = async () => {
+    if (ending) return;
+    setEnding(true);
     writeActive(null);
     endReminders(trip.slug);
-    // In the iPhone app: the trip is over, so is its recording (kept in Moje výlety).
-    void stopRecordingOf(trip.slug);
-    onClose();
+    const walked = await stopRecordingOf(trip.slug);
+    confirmPlanVisit(trip, today(), patch, "trail");
+    setEnded(walked?.kept ? { numbers: walkNumbers(walked), walkId: walked.id } : { numbers: planNumbers({ ...trip, trail: trail ?? trip.trail }) });
   };
   const turned = () => {
     if (!pos || !walk || !fix) return;
@@ -367,6 +392,21 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
     );
   }
 
+  if (ended)
+    return (
+      <TripDone
+        slug={trip.slug}
+        name={trip.name}
+        date={today()}
+        numbers={ended.numbers}
+        planned={ended.numbers.from === "walk" ? planNumbers({ ...trip, trail: trail ?? trip.trail }) : null}
+        walkId={ended.walkId}
+        reviewed={!!trip.reviewed}
+        onReviewed={() => patch(planKey(trip), { reviewed: true })}
+        onClose={onClose}
+      />
+    );
+
   return (
     <div ref={dlg} className="fixed inset-0 z-50 flex flex-col bg-[var(--background)] pt-[env(safe-area-inset-top)] outline-none" role="dialog" aria-modal="true" aria-label={trip.name}>
       <header className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-2.5">
@@ -374,9 +414,8 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
           ← {t("Moje výlety")}
         </button>
         <h1 className="min-w-0 flex-1 truncate text-center text-base font-bold">{trip.name}</h1>
-        <button type="button" onClick={finish} className="shrink-0 rounded-full border border-[var(--border)] px-3 py-1 text-sm font-semibold">
-          {t("Ukončiť")}
-        </button>
+        {/* Keeps the title centred now that ending is the big button below. */}
+        <span aria-hidden className="w-[92px] shrink-0" />
       </header>
       <div className="relative min-h-0 flex-1">
         {trail && <TrailMap tracks={tracks} markers={markers} bounds={bounds} network={NETWORK_ON ? "context" : undefined} ariaLabel={t("Mapa výletu {name}", { name: trip.name })} className="h-full w-full" />}
@@ -387,6 +426,15 @@ export function TrailMode({ trip, onClose }: { trip: SavedTrip; onClose: () => v
         <div className="flex flex-col gap-2.5 pt-2.5 empty:hidden">
           <WalkRecorder slug={trip.slug} name={trip.name} plan={plan} />
         </div>
+        <button
+          type="button"
+          onClick={() => void finish()}
+          disabled={ending}
+          className="mt-3 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 text-[15.5px] font-bold text-[var(--accent-contrast)] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        >
+          <UiIcon name="check" size={18} />
+          {t("Sme späť, ukončiť výlet")}
+        </button>
         <p className="pt-3 text-xs text-[var(--muted)]">
           {t("Poloha sa obnovuje, kým je Túruj otvorený. Po zamknutí mobilu ju pri ďalšom otvorení zistíme znova.")}
         </p>

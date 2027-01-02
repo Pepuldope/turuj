@@ -32,6 +32,8 @@ import { runWithCloudflareRequestContext } from "./.open-next/cloudflare/init.js
 import { GET as whoAmI } from "./app/api/auth/me/route";
 import { GET as reviewTotals } from "./app/api/review/route";
 import { GET as tripList } from "./app/api/vylety/route";
+import { smartLinkRedirect } from "./lib/smartLinkRoute";
+import { mcpEndpoint } from "./lib/mcpRoute";
 import { weatherKey } from "./lib/apiKeys";
 import { sessionToken } from "./lib/auth";
 import { cleanup } from "./lib/cleanup";
@@ -218,6 +220,9 @@ async function fastPage(req: Request, env: Env): Promise<Response | null> {
 const DATA_ROUTES: Record<string, (req: Request) => Promise<Response>> = {
   "/api/review": reviewTotals,
   "/api/vylety": tripList,
+  // The smart link (lib/smartLink.ts): a redirect worked out from a small names file, no Next.js start.
+  "/vylet": (req) => smartLinkRedirect(req, "sk"),
+  "/en/vylet": (req) => smartLinkRedirect(req, "en"),
   // Every page asks who is signed in (T1, 2026-11-08: it answered 503 under load). Without a session
   // cookie the answer is "nobody" and costs no database call, and no Next.js start (see fetch below).
   "/api/auth/me": whoAmI,
@@ -277,6 +282,8 @@ async function answer(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     // Anything odd in the fast path: Next.js answers as before.
     console.warn("[fast] fell back to Next.js:", err);
   }
+  // The MCP server for AI assistants (lib/mcp.ts): POST, so it never takes the page fast path above.
+  if (new URL(req.url).pathname === "/mcp") return runWithCloudflareRequestContext(req, env, ctx, () => mcpEndpoint(req));
   const route = req.method === "GET" ? DATA_ROUTES[new URL(req.url).pathname] : undefined;
   if (route) {
     if (new URL(req.url).pathname === "/api/auth/me" && !sessionToken(req)) return route(req);

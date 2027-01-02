@@ -227,16 +227,16 @@ export function SettingsPage() {
           <label className={`${rowCls} ${line} cursor-pointer`}>
             <Lead
               icon="heart"
-              title={t("Ukladať túry do Zdravia")}
+              title={t("Ukladať túry do aplikácie Zdravie")}
               sub={
                 perms.health === "denied"
-                  ? t("Zápis do Zdravia je pre Túruj vypnutý: Zdravie → profil → Aplikácie → Túruj.")
+                  ? t("Zápis do aplikácie Zdravie je pre Túruj vypnutý: Zdravie → profil → Aplikácie → Túruj.")
                   : t("Každá ukončená túra sa uloží sama. Pri zapnutí sa iPhone hneď opýta na povolenie.")
               }
             />
             <Switch
               on={healthAuto}
-              label={t("Ukladať túry do Zdravia")}
+              label={t("Ukladať túry do aplikácie Zdravie")}
               onFlip={() => {
                 const on = !healthAuto;
                 setHealthAuto(on);

@@ -8,6 +8,8 @@ import { MAP_GROW } from "@/lib/mapGestures";
 import { PhoneTripMap } from "@/components/PhoneTripMap";
 import { PLAN_PAGE_EVENT, PLAN_START_EVENT } from "@/components/PlanStartButton";
 import { UiIcon } from "@/components/UiIcon";
+import { backClick, useCameFrom } from "@/components/CameFrom";
+import { useRouter } from "next/navigation";
 import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
 import { hasKeptMap, keptMapKey } from "@/lib/keptMap";
@@ -1001,6 +1003,10 @@ const BAR: Record<string, { short: string; icon: UiIconName }> = {
  */
 function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string; done: Record<string, boolean>; onPage: (to: string) => void }) {
   const t = useT();
+  // A plan opened from Moje výlety: the round back button goes back there, not to the trip's intro page (Peter 1 Jan 2027).
+  const came = useCameFrom();
+  const myTrips = came && /^(\/en)?\/ulozene$/.test(came.path) ? came : null;
+  const router = useRouter();
   const isInfo = api.page === "info";
   const head = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
@@ -1225,8 +1231,9 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
                   type="button"
                   onClick={() => press(0)}
                   disabled={ends.save.off}
-                  className="flex min-h-[52px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 text-base font-extrabold text-[var(--accent-contrast)] disabled:cursor-default disabled:opacity-60"
+                  className={`flex min-h-[52px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-base font-extrabold disabled:cursor-default disabled:opacity-60 ${ends.save.label === t("Začať výlet") ? "bg-[var(--go)] text-[var(--go-contrast)]" : "bg-[var(--accent)] text-[var(--accent-contrast)]"}`}
                 >
+                  {ends.save.label === t("Začať výlet") && <UiIcon name="play" size={16} />}
                   <span className="truncate">{ends.save.label}</span>
                 </button>
               )}
@@ -1263,9 +1270,13 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
               button and the trip's name beside it; the pill, the name and "O výlete ›" under it looked off together. */}
           <button
             type="button"
-            onClick={() => onPage("info")}
-            aria-label={t("O výlete")}
-            title={t("O výlete")}
+            onClick={(e) => {
+              if (!myTrips) return onPage("info");
+              backClick(e, myTrips);
+              if (!e.defaultPrevented) router.push(myTrips.href);
+            }}
+            aria-label={myTrips ? t("Moje výlety") : t("O výlete")}
+            title={myTrips ? t("Moje výlety") : t("O výlete")}
             className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <UiIcon name="back" size={18} />

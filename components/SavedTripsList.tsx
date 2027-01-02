@@ -15,10 +15,10 @@ import { activeClosures } from "@/lib/closures";
 import { planDay } from "@/lib/dayPlan";
 import { UiIcon } from "@/components/UiIcon";
 import { FindTripCard } from "@/components/NextPlanStrip";
-import { MoreButton, PILL_MAIN, ROUND } from "@/components/ActionMenu";
+import { MoreButton, PILL_GO, PILL_MAIN, ROUND } from "@/components/ActionMenu";
 import { thumbSrcSet, useThumb } from "@/components/TripCard";
 import { photoFocus } from "@/lib/photoFocus";
-import { cancelPlan } from "@/lib/movePlan";
+import { cancelPlan, movePlan } from "@/lib/movePlan";
 import { createPortal } from "react-dom";
 import { isoDate, shareDay } from "@/lib/days";
 import { sharePath, shareText } from "@/lib/links";
@@ -35,10 +35,10 @@ import { useUserLocation } from "@/lib/userLocation";
 import { Reveal } from "@/components/Reveal";
 import { VisitedList } from "@/components/VisitedList";
 import { MoveSheet, PassedPlanAnswers } from "@/components/PassedPlanAnswers";
-import { VisitSheet } from "@/components/VisitSheet";
-import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
+import { PlanDone, TripDone } from "@/components/TripDone";
 import { SunArc } from "@/components/SunArc";
 import { TrailMode, activeTrip, trackTrailStart } from "@/components/TrailMode";
+import { START_PARAM } from "@/components/WalkRecorder";
 import { useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
 
@@ -53,7 +53,7 @@ function byKey(trips: SavedTrip[], key: string): SavedTrip | undefined {
 }
 
 export function SavedTripsList() {
-  const { trips, remove, patch } = useSavedTrips();
+  const { trips, remove } = useSavedTrips();
   const { visits } = useVisits();
   // Only the installed app talks about working without signal (Peter, 25 Nov 2026); in a browser tab it read as if the website needed no internet.
   const installed = useInstalled();
@@ -62,6 +62,16 @@ export function SavedTripsList() {
   // A card leaving "Plánované" for "Navštívené" rolls out of its list and into the other (Peter, 17 Nov), but only
   // once the visitor has pressed something: the trips come out of storage right after hydration, and that is not an event.
   const [touched, setTouched] = useState(false);
+  // Preview only (*.workers.dev, localhost): ?ukazka=po-vylete or ?ukazka=po-zazname opens the done screen with a
+  // sample trip, so Peter can look at it without a passed plan (1 Jan 2027). Saves nothing; not on turuj.sk.
+  const [demo, setDemo] = useState<"plan" | "walk" | null>(null);
+  useEffect(() => {
+    const host = window.location.hostname;
+    if (!host.endsWith(".workers.dev") && host !== "localhost" && host !== "127.0.0.1") return;
+    const kind = new URLSearchParams(window.location.search).get("ukazka");
+    const pick = kind === "po-vylete" ? "plan" : kind === "po-zazname" ? "walk" : null;
+    if (pick) queueMicrotask(() => setDemo(pick));
+  }, []);
   const { openPlan } = useTripSettings();
   const { setManualStart } = useUserLocation();
   const router = useRouter();
@@ -75,7 +85,7 @@ export function SavedTripsList() {
     const sync = () => setOnTrail(new URLSearchParams(window.location.search).get("na-trase"));
     // Opened the app again during a walk started today: straight back to it.
     const going = activeTrip();
-    if (!new URLSearchParams(window.location.search).has("na-trase") && going) {
+    if (!new URLSearchParams(window.location.search).has("na-trase") && going && !going.left) {
       window.history.replaceState(null, "", `?na-trase=${encodeURIComponent(going.slug)}`);
     }
     sync();
@@ -84,7 +94,9 @@ export function SavedTripsList() {
   }, []);
   const startTrip = (trip: SavedTrip) => {
     trackTrailStart(trip.slug);
-    window.history.pushState(null, "", `?na-trase=${encodeURIComponent(planKey(trip))}`);
+    // "Začať výlet" also starts the recording in the iPhone app (Peter 1 Jan 2027: "start the trip and record it"):
+    // WalkRecorder reads ?zaznam=1 once, and "Ukončiť záznam" stops it; a walk too short is not kept.
+    window.history.pushState(null, "", `?na-trase=${encodeURIComponent(planKey(trip))}&${START_PARAM}=1`);
     setOnTrail(planKey(trip));
   };
   const closeTrip = () => {
@@ -124,10 +136,25 @@ export function SavedTripsList() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trips]);
 
+  // The preview sample (?ukazka=), on an empty list too: a preview has no saved trips.
+  const sample = demo && (
+    <TripDone
+      slug="sitno"
+      name="Sitno"
+      date={todayIso()}
+      numbers={demo === "walk" ? { distanceM: 5640, minutes: 168, ascentM: 412, from: "walk" } : { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" }}
+      planned={demo === "walk" ? { distanceM: 5400, minutes: 150, ascentM: 390, from: "plan" } : null}
+      reviewed={false}
+      sample
+      onClose={() => setDemo(null)}
+    />
+  );
+
   // No plan was ever saved: the note, and under it the places ticked by hand on their trip pages, if any.
   if (trips.length === 0) {
     return (
       <>
+        {sample}
         <FindTripCard installed={installed} />
         <VisitedList />
       </>
@@ -141,19 +168,9 @@ export function SavedTripsList() {
   return (
     <>
       {walking && <TrailMode trip={walking} onClose={closeTrip} />}
-      {confirming && (
-        <VisitSheet
-          name={confirming.name}
-          slug={confirming.slug}
-          plan={{ date: confirming.date }}
-          reviewed={!!confirming.reviewed}
-          onSave={(date) => {
-            setTouched(true);
-            confirmPlanVisit(confirming, date, patch, "list");
-          }}
-          onClose={() => setConfirming(null)}
-        />
-      )}
+      {sample}
+      {/* "Áno, boli sme": the visit is saved and the done screen shows (Peter 1 Jan 2027, design A). */}
+      {confirming && <PlanDone trip={confirming} how="list" onClose={() => setConfirming(null)} />}
       <div className="flex flex-col">
         {/* Nothing ahead, only trips already done: the same way back to finding one. */}
         {planned.length === 0 && (
@@ -165,7 +182,10 @@ export function SavedTripsList() {
           <Reveal open={visits.length > 0} animate={touched} appear={touched}>
             <h2 className="pb-5 text-base font-bold">{t("Plánované")}</h2>
           </Reveal>
-          <TripList trips={trips} today={today} open={open} remove={remove} ask={setConfirming} start={startTrip} animate={touched} />
+          <TripList trips={trips} today={today} open={open} remove={remove} ask={(trip) => {
+              setTouched(true);
+              setConfirming(trip);
+            }} start={startTrip} animate={touched} />
         </Reveal>
         <VisitedList />
       </div>
@@ -318,8 +338,12 @@ function TripCard({
   const past = trip.date < today;
   const onDay = trip.date === today;
   const [now] = useState(() => Date.now());
-  // On the trip day, once the walk should be over, the card asks "Boli ste tam?" as on a passed day.
-  const asked = past || (onDay && !!plan && plan.hikeEnd.getTime() < now);
+  // On the trip day, once the walk should be over, "Začať výlet" stays (Peter 1 Jan 2027: after the 31 Dec change
+  // there was no way to start a trip in the evening or later than planned, so no recording either); a quiet line
+  // under it asks "Už ste tam boli?". Only a passed day turns into the "Boli ste tam?" box.
+  const walkOver = onDay && !!plan && plan.hikeEnd.getTime() < now;
+  const asked = past;
+  const { patch } = useSavedTrips();
   const [moving, setMoving] = useState(false);
   const thumb = useThumb(trip.slug);
   const [noPhoto, setNoPhoto] = useState(false);
@@ -436,7 +460,7 @@ function TripCard({
               // option A in story/2026-12-30-saved-trips-buttons-canvas). The trail screen only on the trip day itself.
               <div className="flex gap-2 pt-1">
                 {onDay ? (
-                  <button type="button" onClick={() => start(trip)} className={`${PILL_MAIN} flex-1`}>
+                  <button type="button" onClick={() => start(trip)} className={`${PILL_GO} flex-1`}>
                     <UiIcon name="play" size={16} />
                     {t("Začať výlet")}
                   </button>
@@ -455,6 +479,19 @@ function TripCard({
                   title={trip.name}
                   items={[
                     ...(onDay ? [{ label: t("Zobraziť plán"), icon: "map" as const, onPick: () => open(trip) }] : []),
+                    // A plan for another day can be walked today (Peter 1 Jan 2027): it moves to today and the trail screen opens.
+                    ...(!onDay
+                      ? [
+                          {
+                            label: t("Začať dnes"),
+                            icon: "play" as const,
+                            onPick: () => {
+                              movePlan(trip, today, patch, lang, "list");
+                              start(trip);
+                            },
+                          },
+                        ]
+                      : []),
                     { label: t("Presunúť na iný deň"), icon: "cal" as const, onPick: () => setMoving(true) },
                     {
                       label: t("Zrušiť plán"),
@@ -465,6 +502,14 @@ function TripCard({
                   ]}
                 />
               </div>
+            )}
+            {walkOver && (
+              <p className="text-[14px]">
+                {t("Už ste tam boli?")}{" "}
+                <button type="button" onClick={() => ask(trip)} className="font-semibold text-[var(--accent)] underline underline-offset-[3px]">
+                  {t("Zapísať")}
+                </button>
+              </p>
             )}
             {moving && createPortal(<MoveSheet trip={trip} from="list" onClose={() => setMoving(false)} />, document.body)}
             {!asked && sender.box}

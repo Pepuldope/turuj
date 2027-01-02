@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { createPortal } from "react-dom";
 import { track } from "@/lib/analytics";
-import { confirmPlanVisit } from "@/lib/confirmPlanVisit";
 import { useReviewed } from "@/lib/reviewed";
 import type { SavedTrip } from "@/lib/savedTrips";
-import { VisitSheet } from "@/components/VisitSheet";
+import { PlanDone } from "@/components/TripDone";
 import { PassedPlanAnswers } from "@/components/PassedPlanAnswers";
 import { LangLink, useLang, useT } from "@/lib/i18n";
 import { langPath } from "@/lib/lang";
@@ -27,7 +25,7 @@ import { UiIcon } from "@/components/UiIcon";
  * appears only after the page has loaded.
  */
 export function NextPlanStrip() {
-  const { trips, patch } = useSavedTrips();
+  const { trips } = useSavedTrips();
   const { visits } = useVisits();
   const reviewedMap = useReviewed();
   // The plan the window is open for: kept here, because confirming it takes the plan out of the question.
@@ -38,17 +36,8 @@ export function NextPlanStrip() {
   const ask = today && upNext?.date !== today ? planToAsk(trips, today) : null;
   // On the page's body, not inside the strip: the strip sits in a low layer of the home page, and the search
   // box, the map's buttons and the top bar would otherwise be drawn over the window.
-  const sheet = confirming && createPortal(
-    <VisitSheet
-      name={confirming.name}
-      slug={confirming.slug}
-      plan={{ date: confirming.date }}
-      reviewed={!!confirming.reviewed || reviewedMap[confirming.slug] !== undefined}
-      onSave={(date) => confirmPlanVisit(confirming, date, patch, "home")}
-      onClose={() => setConfirming(null)}
-    />,
-    document.body
-  );
+  // The done screen draws itself on the page's body (the strip sits in a low layer of the home page).
+  const sheet = confirming && <PlanDone trip={confirming} how="home" reviewed={!!confirming.reviewed || reviewedMap[confirming.slug] !== undefined} onClose={() => setConfirming(null)} />;
   if (!today) return sheet || null;
   return (
     <>
