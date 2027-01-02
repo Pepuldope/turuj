@@ -2,7 +2,6 @@
 
 import { PLAN_RESULT_HASH } from "@/lib/nextPlan";
 import { useInstalled } from "@/lib/installApp";
-import { setTripStops } from "@/lib/tripStops";
 import { useEffect, useRef, useState } from "react";
 import type { DayPlan } from "@/lib/dayPlan";
 import { useCachedJson } from "@/lib/useDriveRoute";
@@ -26,12 +25,8 @@ import { clock } from "@/lib/zoned";
 import { useShareSend } from "@/components/ShareButton";
 import { VERDICT_SHORT, formatDateSk, formatDuration, formatTime } from "@/lib/format";
 import { useSavedTrips, keySlug, planKey } from "@/lib/savedTrips";
-import { pickCustom } from "@/lib/customSaved";
-import { noteOpenedPlan } from "@/lib/openPlan";
 import { useVisits } from "@/lib/visits";
 import type { SavedTrip } from "@/lib/savedTrips";
-import { useTripSettings } from "@/lib/tripSettings";
-import { useUserLocation } from "@/lib/userLocation";
 import { Reveal } from "@/components/Reveal";
 import { VisitedList } from "@/components/VisitedList";
 import { MoveSheet, PassedPlanAnswers } from "@/components/PassedPlanAnswers";
@@ -40,6 +35,7 @@ import { SunArc } from "@/components/SunArc";
 import { TrailMode, activeTrip, trackTrailStart } from "@/components/TrailMode";
 import { START_PARAM } from "@/components/WalkRecorder";
 import { useLang, useT } from "@/lib/i18n";
+import { useApplySaved } from "@/components/useOpenSaved";
 import { langPath } from "@/lib/lang";
 
 function todayIso(): string {
@@ -72,8 +68,7 @@ export function SavedTripsList() {
     const pick = kind === "po-vylete" ? "plan" : kind === "po-zazname" ? "walk" : null;
     if (pick) queueMicrotask(() => setDemo(pick));
   }, []);
-  const { openPlan } = useTripSettings();
-  const { setManualStart } = useUserLocation();
+  const applySaved = useApplySaved();
   const router = useRouter();
   const t = useT();
   const lang = useLang();
@@ -106,13 +101,7 @@ export function SavedTripsList() {
   const walking = onTrail ? byKey(trips, onTrail) : undefined;
 
   function open(trip: SavedTrip) {
-    // openPlan, not update: the home list's own day comes back when the visitor returns to it (lib/tripSettings.tsx).
-    openPlan({ date: trip.date, time: trip.time, ...(trip.travel ? { travel: trip.travel } : {}), ...(trip.withKids !== undefined ? { withKids: trip.withKids } : {}) });
-    if (trip.start) setManualStart(trip.start, "remembered");
-    setTripStops(trip.slug, trip.stops ?? []);
-    noteOpenedPlan(trip);
-    // A day on a custom route opens with that route picked again (kept in this list, or put back if it was deleted).
-    if (trip.custom) pickCustom(trip.custom);
+    applySaved(trip);
     const href = langPath(lang, `/trasa/${trip.slug}`) + PLAN_RESULT_HASH;
     // Offline, a full page load lets the service worker serve the saved copy
     // (client-side navigation would need a network fetch).

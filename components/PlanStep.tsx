@@ -6,10 +6,8 @@ import { createPortal } from "react-dom";
 import type { ComponentProps, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { MAP_GROW } from "@/lib/mapGestures";
 import { PhoneTripMap } from "@/components/PhoneTripMap";
-import { PLAN_PAGE_EVENT, PLAN_START_EVENT } from "@/components/PlanStartButton";
+import { MyPlanStart, PLAN_PAGE_EVENT, PLAN_START_EVENT, useMyPlan } from "@/components/PlanStartButton";
 import { UiIcon } from "@/components/UiIcon";
-import { backClick, useCameFrom } from "@/components/CameFrom";
-import { useRouter } from "next/navigation";
 import type { UiIconName } from "@/lib/uiIcons";
 import { fitOnMap } from "@/lib/mapFocus";
 import { hasKeptMap, keptMapKey } from "@/lib/keptMap";
@@ -1003,11 +1001,9 @@ const BAR: Record<string, { short: string; icon: UiIconName }> = {
  */
 function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string; done: Record<string, boolean>; onPage: (to: string) => void }) {
   const t = useT();
-  // A plan opened from Moje výlety: the round back button goes back there, not to the trip's intro page (Peter 1 Jan 2027).
-  const came = useCameFrom();
-  const myTrips = came && /^(\/en)?\/ulozene$/.test(came.path) ? came : null;
-  const router = useRouter();
   const isInfo = api.page === "info";
+  // A saved plan of this trip: the intro's main button opens it (Peter's pick P1, 2 Jan 2027).
+  const myPlan = useMyPlan();
   const head = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -1201,7 +1197,9 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
           </span>
         </button>
       </div>
-      {info ? (
+      {info && myPlan ? (
+        <MyPlanStart plan={myPlan} />
+      ) : info ? (
         <button
           type="button"
           onClick={() => onPage(api.steps[0].id)}
@@ -1270,13 +1268,11 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
               button and the trip's name beside it; the pill, the name and "O výlete ›" under it looked off together. */}
           <button
             type="button"
-            onClick={(e) => {
-              if (!myTrips) return onPage("info");
-              backClick(e, myTrips);
-              if (!e.defaultPrevented) router.push(myTrips.href);
-            }}
-            aria-label={myTrips ? t("Moje výlety") : t("O výlete")}
-            title={myTrips ? t("Moje výlety") : t("O výlete")}
+            // Back to the trip's intro page, which opens this saved plan again with "Môj plán" (Peter 2 Jan 2027; it
+            // went to Moje výlety for a day, 1 Jan). The intro's "← Moje výlety" goes on to the list.
+            onClick={() => onPage("info")}
+            aria-label={t("O výlete")}
+            title={t("O výlete")}
             className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <UiIcon name="back" size={18} />

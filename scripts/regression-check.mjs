@@ -1203,32 +1203,7 @@ CHECKS.push({
   },
 });
 
-// R42 (Peter, 1 Jan 2027): "if you are going from saved trips to trip overview, the back button on the top left should
-// take you to my trips but currently it is taking you to its intro page".
-CHECKS.push({
-  id: "R42",
-  said: "1 Jan 2027: from Moje výlety to a plan, the top-left back button went to the trip's intro page.",
-  title: "Plan opened from Moje výlety: the top-left back button goes back to Moje výlety",
-  async run() {
-    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
-    const trip = { slug: TRIP, name: "Kamzík", date: sk(new Date(Date.now() + 5 * 86400000)), time: "8:00", driveMin: 10, hikeMin: 120, start: BA, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
-    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
-    const { page } = v;
-    const bad = [];
-    await page.locator("[data-plan-card]").first().getByRole("button", { name: "Zobraziť plán" }).click();
-    await page.waitForURL(/\/trasa\//, { timeout: 20000 });
-    await page.waitForTimeout(3000);
-    const back = page.locator('button[aria-label="Moje výlety"]:visible').first();
-    if (!(await back.count())) bad.push("the top-left button is not \"Moje výlety\"");
-    else {
-      await back.click();
-      await page.waitForTimeout(2500);
-      if (!/\/ulozene/.test(page.url())) bad.push(`landed on ${new URL(page.url()).pathname + new URL(page.url()).hash}`);
-    }
-    await v.close();
-    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "back to Moje výlety" };
-  },
-});
+// R42 retired 2 Jan 2027 (newest comment wins): the plan's back arrow goes to the intro page again (R44).
 
 // R43 (Peter, 1 Jan 2027, Mac): "the top bar things blink when scrolling up" on Moje výlety. On a computer the pill
 // never hides, but the phone bar's "coming back" pop (scale + fade) still ran on it at every scroll up.
@@ -1264,6 +1239,66 @@ CHECKS.push({
     const n = await page.evaluate(() => window.__barAnims);
     await v.close();
     return { ok: n === 0, detail: n ? `${n} animation(s) ran on the top bar while scrolling up` : "no animation on the top bar" };
+  },
+});
+
+// R44 (Peter, 1-2 Jan 2027): "when you have a trip saved, you cannot really go into its intro page... unless you search
+// the trip up again"; 2 Jan: "going back takes you to the plan, which is basically the intro page, which is okay, and having
+// the intro page have your plan already preloaded is good". Moje výlety -> plan -> back arrow -> intro ("Môj plán") -> plan.
+CHECKS.push({
+  id: "R44",
+  said: "1-2 Jan 2027: a saved trip's intro page was only reachable by searching; the plan's back arrow leads there, with the plan ready.",
+  title: "Saved plan: the back arrow opens the intro page, whose main button \"Môj plán\" reopens the plan; \"← Moje výlety\" there",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const trip = { slug: TRIP, name: "Kamzík", date: sk(new Date(Date.now() + 5 * 86400000)), time: "8:00", driveMin: 10, hikeMin: 120, start: BA, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2027-01-01T10:00:00Z", offline: "none" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    const bad = [];
+    await page.locator("[data-plan-card]").first().getByRole("button", { name: "Zobraziť plán" }).click();
+    await page.waitForURL(/\/trasa\//, { timeout: 20000 });
+    await page.waitForTimeout(3000);
+    const back = page.locator('button[aria-label="O výlete"]:visible').first();
+    if (!(await back.count())) bad.push("no back arrow to the intro page");
+    else {
+      await back.click();
+      await page.waitForTimeout(2000);
+      const at = await page.evaluate(() => document.documentElement.dataset.planPage);
+      if (at !== "info") bad.push(`the back arrow opened "${at}", not the intro page`);
+      if (!(await page.locator("a:visible", { hasText: "Moje výlety" }).count())) bad.push("the intro page has no \"← Moje výlety\"");
+      const mine = page.locator("button:visible", { hasText: "Môj plán" }).first();
+      if (!(await mine.count())) bad.push("the intro page has no \"Môj plán\" button");
+      else {
+        await mine.click();
+        await page.waitForTimeout(2500);
+        const again = await page.evaluate(() => document.documentElement.dataset.planPage);
+        if (again !== "result") bad.push(`Môj plán opened "${again}", not Váš deň`);
+      }
+    }
+    await v.close();
+    return { ok: !bad.length, detail: bad.length ? bad.join("; ") : "plan -> intro (Môj plán, ← Moje výlety) -> plan" };
+  },
+});
+
+// R45 (Peter, 2 Jan 2027): on a saved plan "Zdieľať" stood alone under the card, "just small and alone": it is a row of
+// the saved plan's card now, next to Moje výlety.
+CHECKS.push({
+  id: "R45",
+  said: "2 Jan 2027: on a saved plan the share button stood alone under the card.",
+  title: "Saved plan, Váš deň: Zdieľať is a row of the Uložené card, not a button on its own",
+  async run() {
+    const sk = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bratislava" }).format(d);
+    const trip = { slug: TRIP, name: "Kamzík", date: sk(new Date(Date.now() + 5 * 86400000)), time: "8:00", driveMin: 10, hikeMin: 120, start: BA, sun: { lat: 48.18, lon: 17.09 }, savedAt: "2027-01-01T10:00:00Z", offline: "ok" };
+    const v = await open("/ulozene", { storage: { "turuj-start": BA, "turuj-saved-trips": [trip] } });
+    const { page } = v;
+    await page.locator("[data-plan-card]").first().getByRole("button", { name: "Zobraziť plán" }).click();
+    await page.waitForURL(/\/trasa\//, { timeout: 20000 });
+    await page.waitForTimeout(3500);
+    const inCard = await page.locator("[data-save-wrap] .divide-y button:visible", { hasText: "Zdieľať" }).count();
+    const all = await page.locator("[data-save-wrap] button:visible", { hasText: "Zdieľať" }).count();
+    await v.close();
+    const ok = inCard === 1 && all === 1;
+    return { ok, detail: ok ? "one Zdieľať row in the card" : `share rows in the card: ${inCard}, share buttons in the save block: ${all}` };
   },
 });
 
