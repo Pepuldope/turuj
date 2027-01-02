@@ -312,12 +312,6 @@ export function useTripSave({ slug, place, route, name, gpxUrl, bbox, sun, tripP
     },
     /** Another plan of this route that "Radšej ho presunúť sem" would move to the picked day; null when this day has its plan. */
     movable,
-    /** This route already has a plan for today: "Začať teraz" on another day's plan would make a second one. */
-    todayTaken: !!today && own.some((t) => t.date === today),
-    /** Moves a plan to today ("Ideme hneď dnes? Začať teraz"); train times belong to the old day, as in movePlan. */
-    moveToToday: (key: string) => {
-      if (today) patch(key, { date: today, skipAsk: false, fixed: null });
-    },
     storedAt,
     doneAskEve: () => setAskEve(null),
     doneAskHeard: () => setAskHeard(false),
@@ -356,26 +350,6 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
     if (saved && !changed && status !== "saving") return go(planKey(saved));
     void onSave("card", false, go);
   };
-  // Another day's plan can be walked today too: saved (or kept) as it is, moved to today, then the trail screen.
-  const laterDay = !!date && !!today && date > today && !closedDay && !!share && !saving.todayTaken;
-  const onStartToday = () => {
-    const moveGo = (key: string) => {
-      saving.moveToToday(key);
-      go(key);
-    };
-    if (saved && !changed && status !== "saving") return moveGo(planKey(saved));
-    void onSave("card", false, moveGo);
-  };
-  const startTodayLink = laterDay && status !== "saving" && (
-    <button
-      type="button"
-      onClick={onStartToday}
-      disabled={saving.notReady}
-      className="self-center px-2 py-2 text-[14.5px] font-semibold text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
-    >
-      {t("Ideme hneď dnes? Začať teraz")}
-    </button>
-  );
   const startButton = startable && (
     <button type="button" onClick={onStart} disabled={status === "saving" || saving.notReady} className={`inline-flex items-center justify-center gap-2 ${primary} !bg-[var(--go)] !text-[var(--go-contrast)]`}>
       <UiIcon name="play" size={17} />
@@ -559,7 +533,6 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
         ))
       )}
       {showButton && !saved && keepLine}
-      {startTodayLink}
 
       {/* Order: the green saved block, the reminder question under it, then the first-save question, the error, the switch. */}
       {/* A phone's "Váš deň" (Peter's pick P1, 22 Dec 2026: the green box, reminder box and calendar buttons looked
@@ -596,6 +569,21 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
               </span>
               <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />
             </LangLink>
+            {/* Share as one of the card's rows once the plan is saved (Peter 2 Jan 2027: alone under the card it looked small and lost). */}
+            {!withButton && share && (
+              <ShareButton
+                {...share}
+                plan={loading ? null : plan}
+                date={date}
+                time={time}
+                hikeMin={hikeMin}
+                hasDrive={route !== null || driveMin !== null}
+                closures={closures}
+                label="Zdieľať"
+                row="pošlite deň a miesto štartu"
+                className="flex min-h-14 w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-default disabled:opacity-60"
+              />
+            )}
             {!askEve && <EveReminder planSaved={!saving.unsaved} rows trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
           </div>
           <p className="text-center text-[13px] text-[var(--muted)]">
@@ -736,8 +724,6 @@ export function SaveTripButton({ sun, tripPlan, closures = [], saving, where = n
           <span>{t("Výlet je uložený, ale kópia bez signálu sa nepodarila. Skúste to znova so signálom.")}</span>
         </p>
       )}
-
-      {!withButton && status !== "saving" && shareButton(true)}
 
       {!paged && saved && status !== "saving" && !askEve && <EveReminder planSaved={!saving.unsaved} trip={saved} plan={plan} sun={sun} closures={closures} where={where} onChange={(eve) => patch({ eve })} />}
     </div>

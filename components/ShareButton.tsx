@@ -40,6 +40,8 @@ interface Props extends ShareInfo {
   className?: string;
   /** After the share sheet closes or the text is copied. */
   onShared?: () => void;
+  /** A row in a list card (the saved plan's card, Peter 2 Jan 2027: share alone under the card looked small and lost): this line under the label. */
+  row?: string;
 }
 
 /**
@@ -47,7 +49,7 @@ interface Props extends ShareInfo {
  * Friends leave from different places (Peter, 2026-10-22), so what goes out is the day and the place where the walk
  * starts (car park or stop, with a map pin), never a made-up time or the sender's start; each friend's page works out their own departure.
  */
-export function ShareButton({ plan, date, time, hasDrive, closures = [], label = "Zdieľať výlet", className, onShared, ...trip }: Props) {
+export function ShareButton({ plan, date, time, hasDrive, closures = [], label = "Zdieľať výlet", className, onShared, row, ...trip }: Props) {
   const { withKids, today } = useTripSettings();
   const t = useT();
   const lang = useLang();
@@ -77,10 +79,21 @@ export function ShareButton({ plan, date, time, hasDrive, closures = [], label =
 
   return (
     <>
-      <button type="button" onClick={share} disabled={!plan} className={className}>
-        <UiIcon name="share" size={18} />
-        {t(label)}
-      </button>
+      {row !== undefined ? (
+        <button type="button" onClick={share} disabled={!plan} className={className}>
+          <UiIcon name="share" size={18} className="shrink-0 text-[var(--muted)]" />
+          <span className="min-w-0 flex-1 text-left leading-tight">
+            <span className="block text-[15px] font-semibold">{t(label)}</span>
+            <span className="block text-[13px] text-[var(--muted)]">{t(row)}</span>
+          </span>
+          <UiIcon name="chev" size={18} className="shrink-0 text-[var(--muted)]" />
+        </button>
+      ) : (
+        <button type="button" onClick={share} disabled={!plan} className={className}>
+          <UiIcon name="share" size={18} />
+          {t(label)}
+        </button>
+      )}
       {sender.box}
     </>
   );
