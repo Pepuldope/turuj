@@ -1,6 +1,7 @@
 "use client";
 
 import { openPlanPage } from "@/components/PlanStartButton";
+import { useState } from "react";
 import { usePlanSteps } from "@/components/PlanStep";
 import { UiIcon } from "@/components/UiIcon";
 import { useT } from "@/lib/i18n";
@@ -14,6 +15,8 @@ import { photoFocus } from "@/lib/photoFocus";
 export function IntroRow({ photo }: { photo?: string | null }) {
   const t = useT();
   const api = usePlanSteps();
+  // Wikimedia can refuse the photo: the mountain sign instead of a broken picture.
+  const [broken, setBroken] = useState(false);
   if (!api) return null;
   return (
     <button
@@ -23,7 +26,7 @@ export function IntroRow({ photo }: { photo?: string | null }) {
       className="flex w-full items-center gap-2.5 border-t border-[var(--border)] pt-3 text-left focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
     >
       <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-[var(--segment-bg)] text-[var(--accent)]">
-        {photo ? (
+        {photo && !broken ? (
           // eslint-disable-next-line @next/next/no-img-element -- plain img, no cookies or referrer to Wikimedia
           <img
             src={photo}
@@ -33,6 +36,7 @@ export function IntroRow({ photo }: { photo?: string | null }) {
             decoding="async"
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"
+            onError={() => setBroken(true)}
             className="h-full w-full object-cover"
             style={{ objectPosition: photoFocus(photo) }}
           />

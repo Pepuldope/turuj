@@ -1277,9 +1277,10 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
             }}
             aria-label={myTrips ? t("Moje výlety") : t("O výlete")}
             title={myTrips ? t("Moje výlety") : t("O výlete")}
-            className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)] pr-4 pl-3 text-[14px] font-bold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            // The same pill as the intro page's "← Všetky výlety" (TripBackLink; Peter 2 Jan 2027: the style was off).
+            className="inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)]/90 px-3 py-1.5 text-sm font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            <UiIcon name="back" size={18} />
+            <UiIcon name="back" size={15} className="shrink-0" />
             <span aria-hidden>{myTrips ? t("Moje výlety") : t("O výlete")}</span>
           </button>
           <div aria-hidden className="flex min-h-11 min-w-0 flex-col justify-center">

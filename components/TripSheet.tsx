@@ -462,8 +462,8 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 <ClosureBanner closures={closures} region={trail.region_name} nearbyHref={nearby.length > 0 ? "#ine-vylety" : "/"} />
               </>
             }
+            introRow={<IntroRow photo={photo?.url} />}
             visit={
-              <>
               <VisitRow
                 slug={trail.slug}
                 name={trail.name}
@@ -474,9 +474,6 @@ export async function TripSheet({ trip, detail, loopBack, lang = "sk" }: { trip:
                 walks={walks}
                 goal={{ kind: goal, name: trip.destination.name, location: trip.destination.location }}
               />
-              {/* The way back to the intro page from Váš deň (Peter's pick H2, 1 Jan 2027). */}
-              <IntroRow photo={photo?.url} />
-              </>
             }
             outro={
               <>

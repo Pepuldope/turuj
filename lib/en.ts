@@ -1140,7 +1140,6 @@ export const EN: Record<string, string> = {
   "Začať výlet": "Start trip",
   "Začať dnes": "Start today",
   "Len uložiť": "Just save",
-  "Ideme hneď dnes? Začať teraz": "Going today instead? Start now",
   "Už ste tam boli?": "Been there already?",
   "Zapísať": "Note it",
   "Ukončiť": "End",

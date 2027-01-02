@@ -88,6 +88,8 @@ interface Props extends ShareInfo {
   outro?: ReactNode;
   /** The visited row (components/VisitRow.tsx), the plan card's last row under Save. */
   visit?: ReactNode;
+  /** "O výlete" (components/IntroRow.tsx): right under the day, the way back to the trip's intro page (Peter's pick H2, 2 Jan 2027). */
+  introRow?: ReactNode;
   /** How many routes the trip has: with one there is no route choice, only a line of plain info. */
   routeCount?: number;
   /** The "Kadiaľ pôjdete" step (several routes only; components/RouteChoice.tsx). */
@@ -128,7 +130,7 @@ function meetingAt(date: string, hhmm: string): Date {
   return zonedDate(y, mo, d, h, mi);
 }
 
-export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, routeCount = 1, routeName = null, routesStep, starter, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
+export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxAction = null, bbox, place, route, closures = [], walk, intro, children, outro, visit, introRow, routeCount = 1, routeName = null, routesStep, starter, accessMap, placesMap, dayMap, places, hasPlaces = false, trail, tanap = false, ...trip }: Props) {
   const { start } = useUserLocation();
   const { today, update, withKids } = useTripSettings();
   const t = useT();
@@ -840,6 +842,7 @@ export function TripPlanner({ sun, goal, profile: routeProfile, gpxUrl, gpxActio
           </section>
         )}
 
+        {introRow}
         {/* Saving sits at the end of the day card (Peter's pick, 26 Nov 2026), also with no plan yet. */}
         <div data-nosnippet data-save-wrap className="border-t border-[var(--border)] pt-4 [&_a]:cursor-pointer [&_button:not(:disabled):not([aria-disabled])]:cursor-pointer">
           <SaveTripButton sun={sun} tripPlan={tripPlan} closures={dayClosures} saving={saving} where={calendarPlace} share={trip} />
