@@ -1278,10 +1278,13 @@ function PagedChrome({ api, name, done, onPage }: { api: StepsApi; name?: string
             aria-label={myTrips ? t("Moje výlety") : t("O výlete")}
             title={myTrips ? t("Moje výlety") : t("O výlete")}
             // The same pill as the intro page's "← Všetky výlety" (TripBackLink; Peter 2 Jan 2027: the style was off).
-            className="inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)]/90 px-3 py-1.5 text-sm font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            // A 44 px tap area around the smaller pill (check R21).
+            className="group inline-flex min-h-11 shrink-0 cursor-pointer items-center focus-visible:outline-none"
           >
-            <UiIcon name="back" size={15} className="shrink-0" />
-            <span aria-hidden>{myTrips ? t("Moje výlety") : t("O výlete")}</span>
+            <span className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--card-bg)]/90 px-3 py-1.5 text-sm font-semibold whitespace-nowrap group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[var(--accent)]">
+              <UiIcon name="back" size={15} className="shrink-0" />
+              <span aria-hidden>{myTrips ? t("Moje výlety") : t("O výlete")}</span>
+            </span>
           </button>
           <div aria-hidden className="flex min-h-11 min-w-0 flex-col justify-center">
             <span className="truncate text-[17px] leading-tight font-extrabold">{name}</span>
